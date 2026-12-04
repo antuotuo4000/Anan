@@ -676,6 +676,13 @@ window.ANAN_REPORTS_CATALOG = {
       "zh": "甲骨文",
       "en": "Oracle",
       "sub": "Oracle Corporation (NYSE: ORCL)"
+    },
+    {
+      "id": "sap",
+      "ticker": "SAP",
+      "zh": "思爱普 SAP",
+      "en": "SAP SE",
+      "sub": "SAP SE (NYSE: SAP / XETR: SAP)"
     }
   ],
   "reports": [
@@ -6308,6 +6315,51 @@ window.ANAN_REPORTS_CATALOG = {
         "biz"
       ],
       "isNew": true
+    },
+    {
+      "entity": "sap",
+      "file": "drv_sap_01.html",
+      "zhTitle": "SAP SE 2025Q4 及全年财报深度分析：€770 亿云积压与 €82.4 亿现金流收官",
+      "enTitle": "SAP SE Q4 & FY2025 Earnings Deep Dive · €77B Cloud Backlog & €8.24B FCF",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "sap",
+      "file": "drv_sap_02.html",
+      "zhTitle": "SAP SE 2026Q1 财报深度分析：云营收提速至 27% 与 30% 营业利润率",
+      "enTitle": "SAP SE Q1 2026 Earnings Deep Dive · 27% Cloud Growth & €3.2B FCF",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "sap",
+      "file": "drv_sap_03.html",
+      "zhTitle": "SAP SE 2026Q2 及上半年财报深度分析：CCB 逆势提速至 €229 亿与 AI 并购护城河",
+      "enTitle": "SAP SE Q2 & H1 2026 Earnings Deep Dive · €22.9B CCB & AI M&A",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "sap",
+      "file": "drv_sap_04.html",
+      "zhTitle": "SAP SE 2026Q3 里程碑财报深度分析：史上首破 €100 亿营收与 €30 亿利润，Joule Work 点燃 AI 订单潮",
+      "enTitle": "SAP SE Q3 2026 Milestone Earnings · €10B Revenue, €3B Profit & Joule Work AI Surge",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "isNew": true,
+      "featured": true
     }
   ]
 };
