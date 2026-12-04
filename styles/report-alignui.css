@@ -1,0 +1,778 @@
+/* ==========================================================================
+   Anan Research · AlignUI Pro Blocks (https://pro.alignui.com/blocks)
+   Complete Architectural Layout & Visual Redesign for All 4 Research Reports.
+   Preserves 100% of report content, data, charts, and interactivity while
+   completely rebuilding the layout into AlignUI Pro's Swiss hairline frame,
+   vertical pixel rulers, tray-bezel bento blocks, floating rounded Pro navbar,
+   Light / Warm Paper / Dark skins, 5 Accents, and 3 Corner Radii.
+   ========================================================================== */
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* AlignUI Pro Neutral Light Tokens */
+  --bg-canvas: #ffffff !important;
+  --bg-canvas-elevated: #f7f7f7 !important;
+  --bg-paper: #ffffff !important;
+  --bg-paper-solid: #ffffff !important;
+  --bg-subtle: #f7f7f7 !important;
+  --bg-tray: #f7f7f7;
+  --bg-hover: #f5f5f5 !important;
+  --bg-active: rgba(51, 92, 255, 0.08) !important;
+  --bg-appbar: rgba(255, 255, 255, 0.94) !important;
+  --bg-code: #f7f7f7 !important;
+
+  /* AlignUI Pro Swiss Hairlines */
+  --border-subtle: #ebebeb !important;
+  --border-default: #d4d4d4 !important;
+  --border-strong: var(--align-primary, #335cff) !important;
+  --divider: #ebebeb !important;
+
+  /* AlignUI Pro Ink Hierarchy */
+  --text-primary: #171717 !important;
+  --text-secondary: #5c5c5c !important;
+  --text-muted: #7b7b7b !important;
+  --text-inverse: #ffffff !important;
+
+  /* AlignUI Pro Accent & Radius Tokens */
+  --align-primary: #335cff;
+  --align-primary-dark: #2547d0;
+  --align-primary-soft: rgba(51, 92, 255, 0.09);
+  --align-primary-border: rgba(51, 92, 255, 0.22);
+  --align-orange: #f2552c;
+  --align-orange-soft: rgba(242, 85, 44, 0.10);
+  --align-radius-sm: 6px;
+  --align-radius-md: 10px;
+  --align-radius-lg: 14px;
+  --align-radius-xl: 18px;
+  --align-shadow-xs: 0 1px 2px 0 rgba(10, 13, 20, 0.04);
+  --align-shadow-bar: 0 4px 20px -2px rgba(14, 18, 27, 0.06), 0 1px 3px rgba(14, 18, 27, 0.04);
+
+  /* Override Legacy Report Variables */
+  --mui-primary-main: var(--align-primary) !important;
+  --mui-primary-light: var(--align-primary-dark) !important;
+  --mui-primary-lighter: var(--align-primary) !important;
+  --mui-primary-bg: var(--align-primary-soft) !important;
+  --mui-primary-border: var(--align-primary-border) !important;
+
+  --mui-success-main: #1fc16b !important;
+  --mui-success-text: #15803d !important;
+  --mui-success-bg: rgba(31, 193, 107, 0.10) !important;
+  --mui-success-border: rgba(31, 193, 107, 0.25) !important;
+
+  --mui-warning-main: #f2552c !important;
+  --mui-warning-text: #c2410c !important;
+  --mui-warning-bg: rgba(242, 85, 44, 0.10) !important;
+  --mui-warning-border: rgba(242, 85, 44, 0.25) !important;
+
+  --mui-error-main: #fb3748 !important;
+  --mui-error-text: #be123c !important;
+  --mui-error-bg: rgba(251, 55, 72, 0.10) !important;
+  --mui-error-border: rgba(251, 55, 72, 0.25) !important;
+
+  --mui-violet-text: #6d28d9 !important;
+  --mui-violet-bg: rgba(124, 58, 237, 0.08) !important;
+  --mui-violet-border: rgba(124, 58, 237, 0.20) !important;
+
+  --hero-glow: none !important;
+  --blueprint-grid: none !important;
+  --shadow-card: var(--align-shadow-xs) !important;
+  --shadow-popover: 0 16px 36px -12px rgba(14, 18, 27, 0.15), 0 0 0 1px #ebebeb !important;
+
+  --chart-grid: rgba(23, 23, 23, 0.07) !important;
+  --chart-tick: #7b7b7b !important;
+  --chart-c1: var(--align-primary) !important;
+  --chart-c2: #1fc16b !important;
+  --chart-c3: #f2552c !important;
+  --chart-c4: #22d3bb !important;
+}
+
+/* Warm Paper Skin */
+html[data-theme="paper"] {
+  color-scheme: light;
+  --bg-canvas: #f8f4ec !important;
+  --bg-canvas-elevated: #efe9dc !important;
+  --bg-paper: #fbf8f1 !important;
+  --bg-paper-solid: #fbf8f1 !important;
+  --bg-subtle: #efe9dc !important;
+  --bg-tray: #f1ebdf;
+  --bg-hover: #e7dfd0 !important;
+  --bg-active: rgba(51, 92, 255, 0.09) !important;
+  --bg-appbar: rgba(248, 244, 236, 0.94) !important;
+  --bg-code: #efe9dc !important;
+
+  --border-subtle: #e5dccb !important;
+  --border-default: #cfc3ae !important;
+  --divider: #e5dccb !important;
+
+  --text-primary: #1f1b16 !important;
+  --text-secondary: #574e42 !important;
+  --text-muted: #827766 !important;
+  --text-inverse: #fbf8f1 !important;
+
+  --chart-grid: rgba(31, 27, 22, 0.08) !important;
+  --chart-tick: #827766 !important;
+}
+
+/* AlignUI Pro Charcoal Dark Skin */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #121212 !important;
+  --bg-canvas-elevated: #171717 !important;
+  --bg-paper: #171717 !important;
+  --bg-paper-solid: #171717 !important;
+  --bg-subtle: #1e1e1f !important;
+  --bg-tray: #1a1a1c;
+  --bg-hover: #262628 !important;
+  --bg-active: rgba(96, 134, 255, 0.14) !important;
+  --bg-appbar: rgba(20, 20, 22, 0.94) !important;
+  --bg-code: #1c1c1e !important;
+
+  --border-subtle: #2a2a2d !important;
+  --border-default: #3a3a3e !important;
+  --divider: #2a2a2d !important;
+
+  --text-primary: #ffffff !important;
+  --text-secondary: #a3a3a3 !important;
+  --text-muted: #7b7b7b !important;
+  --text-inverse: #171717 !important;
+
+  --mui-success-text: #4ade80 !important;
+  --mui-warning-text: #ff8a5b !important;
+  --mui-error-text: #fb7185 !important;
+  --mui-violet-text: #c4b5fd !important;
+
+  --align-shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.32);
+  --align-shadow-bar: 0 8px 28px rgba(0, 0, 0, 0.44);
+  --shadow-card: var(--align-shadow-xs) !important;
+  --shadow-popover: 0 20px 44px rgba(0, 0, 0, 0.58), 0 0 0 1px #2a2a2d !important;
+  --chart-grid: rgba(255, 255, 255, 0.08) !important;
+  --chart-tick: #8e8e93 !important;
+}
+
+/* 5 AlignUI Pro Accent Palettes */
+html[data-accent="blue"] {
+  --align-primary: #335cff;
+  --align-primary-dark: #2547d0;
+  --align-primary-soft: rgba(51, 92, 255, 0.09);
+  --align-primary-border: rgba(51, 92, 255, 0.24);
+}
+html[data-accent="orange"] {
+  --align-primary: #f2552c;
+  --align-primary-dark: #d9441e;
+  --align-primary-soft: rgba(242, 85, 44, 0.10);
+  --align-primary-border: rgba(242, 85, 44, 0.28);
+}
+html[data-accent="green"] {
+  --align-primary: #1fc16b;
+  --align-primary-dark: #178c4e;
+  --align-primary-soft: rgba(31, 193, 107, 0.10);
+  --align-primary-border: rgba(31, 193, 107, 0.28);
+}
+html[data-accent="teal"] {
+  --align-primary: #0ea5a0;
+  --align-primary-dark: #0f766e;
+  --align-primary-soft: rgba(34, 211, 187, 0.12);
+  --align-primary-border: rgba(34, 211, 187, 0.30);
+}
+html[data-accent="neutral"] {
+  --align-primary: #171717;
+  --align-primary-dark: #000000;
+  --align-primary-soft: rgba(23, 23, 23, 0.07);
+  --align-primary-border: rgba(23, 23, 23, 0.18);
+}
+html[data-theme="dark"][data-accent="neutral"] {
+  --align-primary: #ffffff;
+  --align-primary-dark: #e5e5e5;
+  --align-primary-soft: rgba(255, 255, 255, 0.12);
+  --align-primary-border: rgba(255, 255, 255, 0.24);
+}
+
+/* 3 Corner Radius Scales */
+html[data-radius="small"] {
+  --align-radius-sm: 4px;
+  --align-radius-md: 6px;
+  --align-radius-lg: 10px;
+  --align-radius-xl: 12px;
+}
+html[data-radius="medium"] {
+  --align-radius-sm: 6px;
+  --align-radius-md: 10px;
+  --align-radius-lg: 14px;
+  --align-radius-xl: 18px;
+}
+html[data-radius="large"] {
+  --align-radius-sm: 10px;
+  --align-radius-md: 14px;
+  --align-radius-lg: 18px;
+  --align-radius-xl: 24px;
+}
+
+/* ==========================================================================
+   1. Base Canvas, Vertical Margin Rulers & Swiss Hairline Frame
+   ========================================================================== */
+html, body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif !important;
+  background-color: var(--bg-canvas) !important;
+  background-image: none !important;
+  color: var(--text-primary) !important;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+#readingProgressBar {
+  background: var(--align-orange) !important;
+  height: 2.5px !important;
+}
+
+/* AlignUI Pro Floating Rounded Navbar (Standalone Mode) */
+.mui-appbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 80 !important;
+  background: transparent !important;
+  border-bottom: none !important;
+  box-shadow: none !important;
+  padding: 12px 16px 0 !important;
+  height: auto !important;
+}
+.mui-appbar-inner {
+  max-width: 1260px !important;
+  margin: 0 auto !important;
+  height: 56px !important;
+  padding: 0 12px 0 14px !important;
+  border-radius: 16px !important;
+  background: var(--bg-appbar) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid var(--border-subtle) !important;
+  box-shadow: var(--align-shadow-bar) !important;
+}
+
+/* Embedded Mode inside Homepage Reader Iframe: Crisp Flush Sub-Toolbar */
+html.is-embedded .mui-appbar {
+  padding: 0 !important;
+  background: var(--bg-appbar) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+html.is-embedded .mui-appbar-inner {
+  max-width: 100% !important;
+  height: 50px !important;
+  border-radius: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 16px !important;
+}
+
+.brand-monogram {
+  background: var(--align-orange) !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 9px !important;
+  box-shadow: 0 2px 6px rgba(242, 85, 44, 0.28) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* AlignUI Pro Blocks Top Quick Pills (Home & Blocks Hub) */
+.anan-pro-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.anan-pro-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 140ms ease;
+}
+.anan-pro-nav-pill:hover {
+  background: var(--bg-paper-solid);
+  border-color: var(--border-default);
+  color: var(--text-primary);
+}
+.anan-pro-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--align-orange-soft);
+  color: var(--align-orange);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+html.is-embedded .anan-pro-nav-group,
+html.is-embedded .crumb-link,
+html.is-embedded .breadcrumbs > span.hide-sm {
+  display: none !important;
+}
+
+.crumb-link { color: var(--text-secondary) !important; font-weight: 500 !important; }
+.crumb-link:hover { color: var(--text-primary) !important; }
+.crumb-current { color: var(--text-primary) !important; font-weight: 500 !important; }
+
+/* Pill Search & Segmented Lang/Skin Controls */
+.quick-search-input {
+  border-radius: 999px !important;
+  background: var(--bg-subtle) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+}
+.quick-search-input:focus {
+  background: var(--bg-paper-solid) !important;
+  border-color: var(--border-default) !important;
+  box-shadow: 0 0 0 3px var(--align-primary-soft) !important;
+}
+.quick-search-kbd {
+  border-radius: 999px !important;
+  background: var(--bg-paper-solid) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-muted) !important;
+}
+.mui-lang-switch {
+  background: var(--bg-subtle) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 999px !important;
+  padding: 2px !important;
+}
+.mui-lang-btn { border-radius: 999px !important; color: var(--text-secondary) !important; font-weight: 500 !important; }
+.mui-lang-btn.active {
+  background: var(--bg-paper-solid) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 1px 2px rgba(10, 13, 20, 0.08) !important;
+}
+.mui-icon-btn, .mui-theme-icon-btn {
+  border-radius: 999px !important;
+  background: var(--bg-subtle) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+}
+.mui-icon-btn:hover, .mui-theme-icon-btn:hover {
+  background: var(--bg-paper-solid) !important;
+  border-color: var(--border-default) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ==========================================================================
+   2. Architectural Hairline Shell & Vertical Pixel Rulers (pro.alignui.com/blocks)
+   ========================================================================== */
+.layout-shell {
+  position: relative !important;
+  max-width: 1260px !important;
+  margin: 0 auto !important;
+  padding: 20px 24px 64px !important;
+  border-left: 1px solid var(--border-subtle) !important;
+  border-right: 1px solid var(--border-subtle) !important;
+  gap: 24px !important;
+}
+
+/* Subtle AlignUI Pro Side Pixel Rulers */
+.anan-pro-ruler {
+  position: fixed;
+  top: 96px;
+  bottom: 48px;
+  width: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.62rem;
+  color: var(--border-default);
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.65;
+  z-index: 10;
+}
+.anan-pro-ruler span { writing-mode: vertical-rl; transform: rotate(180deg); }
+.anan-pro-ruler-left { left: max(6px, calc(50% - 664px)); }
+.anan-pro-ruler-right { right: max(6px, calc(50% - 664px)); }
+@media (max-width: 1360px) { .anan-pro-ruler { display: none; } }
+
+/* ==========================================================================
+   3. Redesigned AlignUI Pro Sidebar (Clean Architectural Ledger)
+   ========================================================================== */
+.mui-sidebar {
+  top: 84px !important;
+}
+.sidebar-card {
+  background: var(--bg-paper-solid) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--align-radius-xl) !important;
+  box-shadow: var(--align-shadow-xs) !important;
+  padding: 18px !important;
+}
+.sidebar-title {
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text-primary) !important;
+}
+.sidebar-subtitle {
+  font-size: 0.78rem !important;
+  line-height: 1.55 !important;
+  color: var(--text-secondary) !important;
+}
+.sidebar-mini-kpis {
+  background: var(--bg-tray) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--align-radius-md) !important;
+  padding: 10px 12px !important;
+}
+.sidebar-mini-val {
+  font-variant-numeric: tabular-nums !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+}
+.mui-nav-link {
+  position: relative !important;
+  border-radius: var(--align-radius-md) !important;
+  color: var(--text-secondary) !important;
+  font-weight: 500 !important;
+  border: 1px solid transparent !important;
+  padding: 9px 11px !important;
+  transition: all 140ms ease !important;
+}
+.mui-nav-link:hover {
+  background: var(--bg-subtle) !important;
+  color: var(--text-primary) !important;
+}
+.mui-nav-link.active {
+  background: var(--bg-subtle) !important;
+  border-color: var(--border-subtle) !important;
+  color: var(--text-primary) !important;
+  box-shadow: var(--align-shadow-xs) !important;
+}
+.mui-nav-link.active::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 7px;
+  bottom: 7px;
+  width: 2.5px;
+  border-radius: 2px;
+  background: var(--align-orange);
+}
+
+/* ==========================================================================
+   4. AlignUI Pro Blocks Editorial Hero, Executive/Product Switcher & Tray Bento Cards
+   ========================================================================== */
+.main-content {
+  gap: 24px !important;
+}
+
+/* Executive / Product Hub Switcher -> AlignUI Pro Filter Deck */
+.ip-hub-banner {
+  background: var(--bg-tray) !important;
+  background-image: none !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--align-radius-xl) !important;
+  box-shadow: none !important;
+  padding: 18px 20px !important;
+}
+.ip-hub-pill,
+.co-hub-pill,
+.co-hub-btn {
+  border-radius: 999px !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--bg-paper-solid) !important;
+  color: var(--text-secondary) !important;
+  font-weight: 500 !important;
+  transition: all 140ms ease !important;
+}
+.ip-hub-pill:hover,
+.co-hub-pill:hover,
+.co-hub-btn:hover {
+  border-color: var(--border-default) !important;
+  color: var(--text-primary) !important;
+}
+.ip-hub-pill.active,
+.co-hub-pill.active,
+.co-hub-btn.active {
+  background: var(--text-primary) !important;
+  border-color: var(--text-primary) !important;
+  color: var(--text-inverse) !important;
+  box-shadow: var(--align-shadow-xs) !important;
+}
+
+/* Hero Card -> AlignUI Pro Blocks Header Band */
+.hero-card {
+  background: var(--bg-paper-solid) !important;
+  background-image: none !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--align-radius-xl) !important;
+  box-shadow: var(--align-shadow-xs) !important;
+  padding: 28px 28px 26px !important;
+}
+.hero-overline {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  padding: 5px 12px !important;
+  border-radius: 999px !important;
+  background: var(--bg-subtle) !important;
+  border: 1px solid var(--border-subtle) !important;
+  color: var(--text-secondary) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+}
+.hero-h1 {
+  font-size: clamp(1.65rem, 3.1vw, 2.45rem) !important;
+  line-height: 1.18 !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.03em !important;
+  color: var(--text-primary) !important;
+  margin-top: 14px !important;
+}
+.hero-h1 .gradient-accent,
+.gradient-accent {
+  background: none !important;
+  -webkit-text-fill-color: var(--align-primary) !important;
+  color: var(--align-primary) !important;
+}
+.lead-prose {
+  color: var(--text-secondary) !important;
+  font-size: 0.95rem !important;
+  line-height: 1.72 !important;
+}
+
+/* AlignUI Pro Outer Tray + Inner Crisp Block Cards */
+section.mui-paper {
+  background: var(--bg-paper-solid) !important;
+  background-image: none !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--align-radius-xl) !important;
+  box-shadow: var(--align-shadow-xs) !important;
+  padding: 26px 26px 28px !important;
+}
+.sec-header {
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding-bottom: 16px !important;
+  margin-bottom: 22px !important;
+}
+.sec-header h2 {
+  font-size: clamp(1.18rem, 2vw, 1.42rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.024em !important;
+  color: var(--text-primary) !important;
+}
+
+/* Stats & Metrics Block Cards (pro.alignui.com/blocks Stats style) */
+.kpi-card {
+  background: var(--bg-tray) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--align-radius-lg) !important;
+  box-shadow: none !important;
+  padding: 16px 18px !important;
+  transition: border-color 150ms, background 150ms, transform 150ms !important;
+}
+.kpi-card:hover {
+  background: var(--bg-paper-solid) !important;
+  border-color: var(--border-default) !important;
+  transform: translateY(-1px);
+}
+.kpi-label {
+  font-size: 0.76rem !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+}
+.kpi-value {
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.028em !important;
+  color: var(--text-primary) !important;
+}
+.kpi-desc {
+  font-size: 0.76rem !important;
+  line-height: 1.5 !important;
+  color: var(--text-muted) !important;
+}
+
+/* Bento Feature / Matrix / Chart / Arch Cards inside Soft Bezel Trays */
+.feature-card,
+.matrix-card,
+.chart-card,
+.check-card,
+.arch-blueprint,
+.arch-node {
+  background: var(--bg-paper-solid) !important;
+  background-image: none !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--align-radius-lg) !important;
+  box-shadow: var(--align-shadow-xs) !important;
+}
+.chart-card,
+.arch-blueprint {
+  background: var(--bg-tray) !important;
+  padding: 18px !important;
+}
+.matrix-card-head {
+  background: var(--bg-tray) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding: 12px 16px !important;
+}
+.matrix-card-title {
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  color: var(--text-primary) !important;
+}
+
+/* Interactive Checklist Cards */
+.check-card {
+  cursor: pointer;
+  transition: border-color 140ms, background 140ms !important;
+}
+.check-card:hover {
+  background: var(--bg-tray) !important;
+  border-color: var(--border-default) !important;
+}
+.check-card.checked {
+  background: var(--bg-tray) !important;
+  border-color: var(--align-primary-border) !important;
+}
+
+/* Badges, Buttons, Segmented Controls, Alerts & Tables */
+.mui-chip {
+  border-radius: 999px !important;
+  font-weight: 500 !important;
+  font-size: 0.72rem !important;
+}
+.mui-btn,
+.mui-seg-btn {
+  border-radius: var(--align-radius-md) !important;
+  font-weight: 500 !important;
+}
+.mui-btn-primary,
+.mui-seg-btn.active {
+  background: var(--align-primary) !important;
+  border-color: var(--align-primary) !important;
+  color: #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(10, 13, 20, 0.12) !important;
+}
+html[data-theme="dark"][data-accent="neutral"] .mui-btn-primary,
+html[data-theme="dark"][data-accent="neutral"] .mui-seg-btn.active {
+  color: #171717 !important;
+}
+.mui-alert {
+  border-radius: var(--align-radius-lg) !important;
+  border: 1px solid var(--border-subtle) !important;
+  background: var(--bg-tray) !important;
+}
+
+table { border-collapse: collapse; }
+table th {
+  background: var(--bg-tray) !important;
+  color: var(--text-secondary) !important;
+  font-weight: 500 !important;
+  font-size: 0.78rem !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding: 11px 13px !important;
+}
+table td {
+  border-bottom: 1px solid var(--border-subtle) !important;
+  color: var(--text-primary);
+  padding: 11px 13px !important;
+  font-variant-numeric: tabular-nums;
+}
+table tr:hover td { background: var(--bg-hover) !important; }
+
+/* AlignUI Monumental Mini-Footer Injected into Reports (Standalone Mode) */
+.anan-report-footer {
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 28px 24px 0;
+  border-left: 1px solid var(--border-subtle);
+  border-right: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+}
+.anan-report-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.anan-report-footer-copy {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+.anan-report-wordmark {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+}
+.anan-report-wordmark svg {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  max-height: 130px;
+  margin: 0 auto -8px;
+}
+.anan-report-wordmark text {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-weight: 700;
+  fill: none;
+  stroke: var(--border-default);
+  stroke-width: 1.3;
+  letter-spacing: 0.16em;
+  opacity: 0.6;
+}
+.anan-report-wordmark-fade {
+  position: absolute;
+  left: 0; right: 0; bottom: 0; height: 55%;
+  background: linear-gradient(to bottom, transparent 0%, var(--bg-canvas) 100%);
+}
+html.is-embedded .anan-report-footer { display: none !important; }
+
+/* ==========================================================================
+   5. iPad & Mobile Refinements (Zero iOS Zoom + Clean Single-Column Flow)
+   ========================================================================== */
+@media (max-width: 960px) {
+  .layout-shell {
+    border-left: none !important;
+    border-right: none !important;
+    padding: 16px 14px 48px !important;
+  }
+  .mui-appbar { padding: 8px 10px 0 !important; }
+  .mui-appbar-inner { height: 52px !important; border-radius: 14px !important; }
+  .anan-report-footer { border-left: none; border-right: none; padding: 24px 16px 0; }
+}
+
+@media (max-width: 720px) {
+  input,
+  .quick-search-input,
+  .mui-input-outlined,
+  select,
+  textarea {
+    font-size: 16px !important;
+    touch-action: manipulation;
+  }
+  .mui-appbar { padding: 0 !important; background: var(--bg-appbar) !important; border-bottom: 1px solid var(--border-subtle) !important; }
+  .mui-appbar-inner { border-radius: 0 !important; border: none !important; box-shadow: none !important; padding: 0 12px !important; }
+  .hero-card,
+  section.mui-paper { padding: 18px 16px 20px !important; border-radius: 16px !important; }
+  .ip-hub-banner { padding: 14px !important; border-radius: 15px !important; }
+  .anan-pro-nav-pill.hide-xs { display: none; }
+}

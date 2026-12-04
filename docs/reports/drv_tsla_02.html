@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <meta name="description" content="特斯拉 Tesla, Inc. (NASDAQ: TSLA) 商业模式全景架构拆解：垂直整合制造底座、1,020万辆真实世界数据飞轮、FSD $99/月纯订阅软件与 Megapack 33.1%高毛利电网收费站、-44天应收应付净敞口与 $454.5亿现金储备重资本复利机器（基于 FY2025 10-K 与 Q3 2026 10-Q）。" />
+ <title>特斯拉公司 Tesla, Inc. (TSLA) 商业模式架构深度拆解 | 数据中心</title>
+ 
+ <style>
+ /* ==========================================================================
+ MUI Official Branding Design System (https://mui.com/) — High-Clarity Precision
+ Light Mode First (#F8FAFC / #FFFFFF) + Dark Obsidian (#090D16) + Sapphire (#0073E6)
+ Distinct Architectural Layout: Command Deck · 5-Node Pipeline · Dual Workbenches
+ ========================================================================== */
+ html[data-theme="dark"] {
+ color-scheme: dark;
+ --bg-canvas: #090D16;
+ --bg-canvas-elevated: #0C1320;
+ --bg-paper: rgba(15, 25, 36, 0.94);
+ --bg-paper-solid: #0F1924;
+ --bg-subtle: rgba(19, 35, 55, 0.72);
+ --bg-hover: rgba(51, 153, 255, 0.08);
+ --bg-active: rgba(0, 115, 230, 0.16);
+ --bg-appbar: rgba(9, 13, 22, 0.88);
+ --border-subtle: rgba(51, 153, 255, 0.14);
+ --border-default: rgba(148, 163, 184, 0.18);
+ --border-strong: rgba(51, 153, 255, 0.44);
+ --divider: rgba(148, 163, 184, 0.12);
+ --text-primary: #F3F6F9;
+ --text-secondary: #B2BAC2;
+ --text-muted: #8896A6;
+ --mui-primary-main: #0073E6;
+ --mui-primary-light: #3399FF;
+ --mui-primary-lighter: #66B2FF;
+ --mui-primary-bg: rgba(0, 115, 230, 0.16);
+ --mui-primary-border: rgba(51, 153, 255, 0.35);
+ --mui-success-main: #1AA251;
+ --mui-success-text: #66BB6A;
+ --mui-success-bg: rgba(26, 162, 81, 0.14);
+ --mui-success-border: rgba(102, 187, 106, 0.34);
+ --mui-warning-main: #DEA500;
+ --mui-warning-text: #FFB74D;
+ --mui-warning-bg: rgba(255, 183, 77, 0.14);
+ --mui-warning-border: rgba(255, 183, 77, 0.34);
+ --mui-error-main: #EB0014;
+ --mui-error-text: #FF6B6B;
+ --mui-error-bg: rgba(235, 0, 20, 0.14);
+ --mui-error-border: rgba(255, 107, 107, 0.34);
+ --mui-violet-text: #A78BFA;
+ --mui-violet-bg: rgba(139, 92, 246, 0.14);
+ --mui-violet-border: rgba(167, 139, 250, 0.32);
+ --hero-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.20), rgba(9, 13, 22, 0) 70%);
+ --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 26px rgba(0, 0, 0, 0.32);
+ --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(51, 153, 255, 0.22);
+ }
+ :root, html[data-theme="light"] {
+ color-scheme: light;
+ --bg-canvas: #F8FAFC;
+ --bg-canvas-elevated: #F1F5F9;
+ --bg-paper: #FFFFFF;
+ --bg-paper-solid: #FFFFFF;
+ --bg-subtle: #F1F5F9;
+ --bg-hover: rgba(0, 115, 230, 0.06);
+ --bg-active: rgba(0, 115, 230, 0.11);
+ --bg-appbar: rgba(255, 255, 255, 0.90);
+ --border-subtle: #E2E8F0;
+ --border-default: #CBD5E1;
+ --border-strong: #0073E6;
+ --divider: #E2E8F0;
+ --text-primary: #0F1924;
+ --text-secondary: #334155;
+ --text-muted: #5B6B7C;
+ --mui-primary-main: #0073E6;
+ --mui-primary-light: #0059B2;
+ --mui-primary-lighter: #0059B2;
+ --mui-primary-bg: rgba(0, 115, 230, 0.09);
+ --mui-primary-border: rgba(0, 115, 230, 0.28);
+ --mui-success-main: #15803D;
+ --mui-success-text: #15803D;
+ --mui-success-bg: rgba(21, 128, 61, 0.09);
+ --mui-success-border: rgba(21, 128, 61, 0.26);
+ --mui-warning-main: #B45309;
+ --mui-warning-text: #B45309;
+ --mui-warning-bg: rgba(180, 83, 9, 0.09);
+ --mui-warning-border: rgba(180, 83, 9, 0.26);
+ --mui-error-main: #C62828;
+ --mui-error-text: #C62828;
+ --mui-error-bg: rgba(198, 40, 40, 0.08);
+ --mui-error-border: rgba(198, 40, 40, 0.26);
+ --mui-violet-text: #6D28D9;
+ --mui-violet-bg: rgba(109, 40, 217, 0.08);
+ --mui-violet-border: rgba(109, 40, 217, 0.25);
+ --hero-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.09), rgba(248, 250, 252, 0) 70%);
+ --shadow-card: 0 1px 3px rgba(15, 25, 36, 0.04), 0 6px 20px rgba(15, 25, 36, 0.04);
+ --shadow-popover: 0 14px 34px rgba(15, 25, 36, 0.14), 0 0 0 1px #CBD5E1;
+ }
+
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+ body {
+ font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+ background-color: var(--bg-canvas); background-image: var(--hero-glow); background-attachment: fixed;
+ color: var(--text-primary); line-height: 1.65; overflow-x: hidden; min-height: 100vh;
+ }
+ .mono { font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+ a { color: var(--mui-primary-lighter); text-decoration: none; transition: all 0.16s ease; }
+ a:hover { text-decoration: underline; }
+
+ .cite-link {
+ display: inline-flex; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 600; line-height: 1.3;
+ padding: 1px 7px; margin: 0 2px; border-radius: 6px; background: var(--mui-primary-bg);
+ border: 1px solid var(--mui-primary-border); color: var(--mui-primary-lighter);
+ white-space: nowrap; vertical-align: baseline; text-decoration: none !important;
+ }
+ .cite-link:hover { background: var(--bg-active); border-color: var(--mui-primary-light); transform: translateY(-0.5px); }
+
+ #readingProgressBar {
+ position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+ background: linear-gradient(90deg, #0073E6 0%, #3399FF 60%, #22C55E 100%); z-index: 1300; transition: width 0.08s linear;
+ }
+ #chartTooltip {
+ position: fixed; pointer-events: none; z-index: 1400; display: none; min-width: 190px; max-width: 300px;
+ padding: 9px 12px; border-radius: 10px; background: var(--bg-paper-solid); border: 1px solid var(--border-strong);
+ box-shadow: var(--shadow-popover); font-size: 0.76rem; color: var(--text-primary); line-height: 1.45;
+ }
+ #muiSnackbar {
+ position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
+ z-index: 1400; padding: 9px 16px; border-radius: 10px; background: #0F1924; color: #FFFFFF;
+ border: 1px solid rgba(51, 153, 255, 0.4); box-shadow: var(--shadow-popover); font-size: 0.8rem; font-weight: 600;
+ transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+ }
+ #muiSnackbar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+ /* Sticky AppBar */
+ .mui-appbar {
+ position: sticky; top: 0; z-index: 1100; height: 60px; background: var(--bg-appbar);
+ backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-subtle);
+ }
+ .mui-appbar-inner {
+ max-width: 1560px; height: 100%; margin: 0 auto; padding: 0 20px;
+ display: flex; align-items: center; justify-content: space-between; gap: 12px;
+ }
+ .appbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+ .appbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+ .mui-icon-btn, .mui-theme-icon-btn {
+ display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+ border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-paper);
+ color: var(--text-primary); cursor: pointer; transition: all 0.16s ease; flex-shrink: 0;
+ }
+ .mui-icon-btn:hover, .mui-theme-icon-btn:hover { border-color: var(--border-strong); background: var(--bg-hover); color: var(--mui-primary-main); }
+ .brand-monogram {
+ width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #0073E6 0%, #004C99 100%);
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(0, 115, 230, 0.32);
+ color: #FFFFFF; font-weight: 800; font-size: 0.78rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+ }
+ .breadcrumbs { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .breadcrumbs .crumb-link { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 7px; color: var(--text-secondary); font-weight: 600; text-decoration: none; }
+ .breadcrumbs .crumb-link:hover { color: var(--mui-primary-lighter); background: var(--bg-hover); }
+ .breadcrumbs .crumb-current { color: var(--text-primary); font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+
+ .quick-search-wrap { position: relative; width: 215px; flex-shrink: 0; }
+ .quick-search-input {
+ width: 100%; height: 34px; padding: 0 44px 0 32px; border-radius: 10px;
+ border: 1px solid var(--border-subtle); background: var(--bg-paper); color: var(--text-primary); font-size: 0.8rem; outline: none; transition: all 0.16s ease;
+ }
+ .quick-search-input:focus { border-color: var(--mui-primary-light); box-shadow: 0 0 0 3px var(--mui-primary-bg); }
+ .quick-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; display: flex; }
+ .quick-search-kbd {
+ position: absolute; right: 7px; top: 50%; transform: translateY(-50%); font-size: 0.68rem; font-weight: 700;
+ padding: 1px 5px; border-radius: 5px; border: 1px solid var(--border-default); background: var(--bg-subtle); color: var(--text-muted); pointer-events: none;
+ }
+ .quick-jump-popover {
+ position: absolute; top: 40px; right: 0; width: 320px; max-height: 340px; overflow-y: auto;
+ border-radius: 12px; background: var(--bg-paper-solid); box-shadow: var(--shadow-popover); padding: 6px; display: none; z-index: 1250;
+ }
+ .quick-jump-popover.open { display: block; }
+ .quick-jump-item {
+ display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; padding: 8px 10px;
+ border: none; border-radius: 8px; background: transparent; color: var(--text-primary); cursor: pointer; font-family: inherit;
+ }
+ .quick-jump-item:hover { background: var(--bg-hover); }
+ .quick-jump-item-title { font-size: 0.82rem; font-weight: 700; color: var(--mui-primary-lighter); }
+ .quick-jump-item-sub { font-size: 0.74rem; color: var(--text-secondary); }
+
+ .mui-lang-switch {
+ display: inline-flex; align-items: center; padding: 2px; border-radius: 10px;
+ border: 1px solid var(--border-subtle); background: var(--bg-subtle); gap: 2px; height: 34px;
+ }
+ .mui-lang-btn {
+ border: none; background: transparent; color: var(--text-secondary); font-family: inherit;
+ font-size: 0.76rem; font-weight: 700; height: 28px; padding: 0 10px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease;
+ }
+ .mui-lang-btn.active { background: var(--bg-paper-solid); color: var(--mui-primary-main); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12); }
+ html[data-theme="dark"] .mui-lang-btn.active { color: var(--mui-primary-lighter); }
+
+ .mui-chip {
+ display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 2px 10px; border-radius: 999px;
+ font-size: 0.74rem; font-weight: 700; border: 1px solid var(--border-subtle); background: var(--bg-subtle); color: var(--text-secondary);
+ }
+ .mui-chip-primary { background: var(--mui-primary-bg); border-color: var(--mui-primary-border); color: var(--mui-primary-lighter); }
+ .mui-chip-success { background: var(--mui-success-bg); border-color: var(--mui-success-border); color: var(--mui-success-text); }
+ .mui-chip-warning { background: var(--mui-warning-bg); border-color: var(--mui-warning-border); color: var(--mui-warning-text); }
+ .mui-chip-error { background: var(--mui-error-bg); border-color: var(--mui-error-border); color: var(--mui-error-text); }
+ .mui-chip-violet { background: var(--mui-violet-bg); border-color: var(--mui-violet-border); color: var(--mui-violet-text); }
+
+ .mui-segmented {
+ display: inline-flex; flex-wrap: wrap; align-items: center; padding: 3px; border-radius: 10px;
+ background: var(--bg-subtle); border: 1px solid var(--border-subtle); gap: 2px;
+ }
+ .mui-seg-btn {
+ border: none; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: 0.77rem; font-weight: 700;
+ padding: 5px 11px; border-radius: 7px; cursor: pointer; transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+ }
+ .mui-seg-btn:hover { color: var(--text-primary); }
+ .mui-seg-btn.active { background: var(--bg-paper-solid); color: var(--mui-primary-main); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12); }
+ html[data-theme="dark"] .mui-seg-btn.active { color: var(--mui-primary-lighter); }
+
+ /* Layout Shell & Sidebar */
+ .layout-shell {
+ max-width: 1560px; margin: 0 auto; display: grid; grid-template-columns: 280px minmax(0, 1fr);
+ gap: 26px; padding: 22px 20px 72px; align-items: start;
+ }
+ html[data-sidebar-collapsed="1"] .layout-shell { grid-template-columns: minmax(0, 1fr); }
+ html[data-sidebar-collapsed="1"] .mui-sidebar { display: none; }
+
+ .mui-sidebar { display: flex; flex-direction: column; gap: 12px; }
+ .sidebar-card { background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-card); }
+ .sidebar-brand-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+ .sidebar-title { font-size: 0.98rem; font-weight: 800; color: var(--text-primary); }
+ .sidebar-subtitle { font-size: 0.77rem; color: var(--text-secondary); line-height: 1.45; margin-top: 4px; }
+ .sidebar-mini-kpis { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--divider); }
+ .sidebar-mini-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.75rem; }
+ .sidebar-mini-label { color: var(--text-muted); }
+ .sidebar-mini-val { font-weight: 700; color: var(--text-primary); }
+ .nav-section-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px; padding-left: 6px; }
+ .mui-nav-list { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+ .mui-nav-link {
+ display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 9px;
+ font-size: 0.80rem; font-weight: 600; color: var(--text-secondary); text-decoration: none !important; transition: all 0.15s ease;
+ }
+ .mui-nav-link:hover { background: var(--bg-hover); color: var(--text-primary); }
+ .mui-nav-link.active { background: var(--mui-primary-bg); color: var(--mui-primary-lighter); font-weight: 700; }
+ .nav-idx { font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: var(--bg-subtle); color: var(--text-muted); }
+ .mui-nav-link.active .nav-idx { background: rgba(0, 115, 230, 0.22); color: var(--mui-primary-lighter); }
+
+ /* Suite Hub inside Sidebar */
+ .co-side-nav { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--border-subtle); }
+ .co-side-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+ .co-side-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+ .co-hub-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 5px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); margin-bottom: 10px; }
+ .co-hub-pill { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 4px 8px; border-radius: 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; border: none; background: transparent; color: var(--text-secondary); font-family: inherit; }
+ .co-hub-pill[data-co-cat="ALL"] { grid-column: 1 / -1; }
+ .co-hub-pill.active { background: var(--bg-paper-solid); color: var(--mui-primary-main); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12); }
+ html[data-theme="dark"] .co-hub-pill.active { color: var(--mui-primary-lighter); }
+ .co-side-list { display: flex; flex-direction: column; gap: 6px; }
+ .co-hub-item {
+ display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; font-family: inherit; cursor: pointer;
+ padding: 7px 8px; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-paper); transition: all 0.16s ease;
+ }
+ .co-hub-item.co-hub-hidden { display: none !important; }
+ .co-hub-item:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+ .co-hub-item.active { border-color: #0073E6; background: var(--mui-primary-bg); box-shadow: 0 0 0 1px #0073E6; }
+ .co-hub-ticker { flex-shrink: 0; width: 26px; height: 26px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.66rem; font-weight: 800; background: var(--mui-primary-bg); color: var(--mui-primary-lighter); border: 1px solid var(--mui-primary-border); }
+ .co-hub-item.active .co-hub-ticker { background: linear-gradient(180deg, #0073E6 0%, #0059B2 100%); color: #FFFFFF; }
+ .co-hub-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+ .co-hub-title { font-size: 0.73rem; font-weight: 700; line-height: 1.3; color: var(--text-primary); }
+ .co-hub-meta { font-size: 0.63rem; color: var(--text-muted); }
+
+ .portal-reading-tools { display: flex; flex-direction: column; gap: 8px; }
+ .portal-reading-tools .side-theme-group, .portal-reading-tools .side-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+ .portal-reading-tools button { font: inherit; font-size: 0.76rem; font-weight: 600; min-height: 30px; color: var(--text-secondary); border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-subtle); cursor: pointer; }
+ .portal-reading-tools button.active, .portal-reading-tools button:hover { color: var(--mui-primary-lighter); border-color: var(--border-strong); background: var(--bg-paper-solid); }
+
+ .drawer-backdrop { position: fixed; inset: 0; background: rgba(9, 13, 22, 0.48); backdrop-filter: blur(3px); z-index: 1150; display: none; }
+ .drawer-backdrop.open { display: block; }
+ @media (max-width: 1023px) {
+ .layout-shell { grid-template-columns: minmax(0, 1fr) !important; padding: 14px 14px 56px; }
+ .mui-sidebar {
+ position: fixed; top: 60px; left: 0; bottom: 0; z-index: 1200; width: min(320px, 88vw);
+ background: var(--bg-canvas); padding: 12px; border-right: 1px solid var(--border-subtle);
+ transform: translateX(-105%); transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1); overflow-y: auto; display: flex !important;
+ }
+ .mui-sidebar.open { transform: translateX(0); }
+ .hide-sm { display: none !important; }
+ .quick-search-wrap { width: 145px; }
+ }
+
+ /* Business Model Workbench Layout */
+ .bm-workspace { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+ .bm-command-deck { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: stretch; }
+ @media (max-width: 1080px) { .bm-command-deck { grid-template-columns: minmax(0, 1fr); } }
+
+ .bm-thesis-deck {
+ background-color: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 18px;
+ padding: 26px 28px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+ position: relative; overflow: hidden;
+ }
+ .bm-thesis-deck::after {
+ content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+ background: linear-gradient(90deg, #0073E6 0%, #3399FF 55%, #16A34A 100%);
+ }
+ .bm-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+ .bm-display-h1 { font-size: clamp(1.48rem, 2.3vw, 2.08rem); font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 12px; }
+ .bm-gradient-txt {
+ background: linear-gradient(92deg, #0073E6 0%, #0099FF 52%, #15803D 100%);
+ -webkit-background-clip: text; background-clip: text; color: transparent;
+ }
+ html[data-theme="dark"] .bm-gradient-txt {
+ background: linear-gradient(92deg, #66B2FF 0%, #3399FF 50%, #66BB6A 100%);
+ -webkit-background-clip: text; background-clip: text; color: transparent;
+ }
+ .bm-lead { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.74; }
+ .bm-lead strong { color: var(--text-primary); }
+
+ .bm-lens-panel {
+ background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 14px 16px;
+ display: flex; flex-direction: column; gap: 10px;
+ }
+ .bm-lens-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+ .bm-equation-bar {
+ padding: 9px 12px; border-radius: 9px; background: var(--mui-primary-bg); border: 1px dashed var(--mui-primary-border);
+ font-size: 0.79rem; font-weight: 700; color: var(--mui-primary-lighter);
+ }
+ .bm-lens-body { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.62; }
+
+ .bm-telemetry-ledger {
+ background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 18px;
+ padding: 20px 22px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+ }
+ .bm-ledger-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--divider); }
+ .bm-ledger-title { font-size: 0.86rem; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+ .bm-pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18); }
+ .bm-telemetry-rows { display: flex; flex-direction: column; gap: 10px; }
+ .bm-tel-item { padding: 10px 12px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); transition: transform 0.15s ease, border-color 0.15s ease; }
+ .bm-tel-item:hover { border-color: var(--mui-primary-border); transform: translateX(2px); }
+ .bm-tel-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+ .bm-tel-lbl { font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); }
+ .bm-tel-val { font-size: 1.12rem; font-weight: 800; color: var(--text-primary); }
+ .bm-tel-bar-track { height: 5px; border-radius: 999px; background: var(--border-subtle); margin: 6px 0 5px; overflow: hidden; display: flex; }
+ .bm-tel-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0073E6, #3399FF); }
+ .bm-tel-sub { display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--text-muted); }
+
+ .bm-panel { background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 24px 26px; box-shadow: var(--shadow-card); }
+ .bm-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--divider); }
+ .bm-kicker { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mui-primary-main); display: block; margin-bottom: 3px; }
+ html[data-theme="dark"] .bm-kicker { color: var(--mui-primary-light); }
+ .bm-h2 { font-size: 1.22rem; font-weight: 800; letter-spacing: -0.015em; color: var(--text-primary); }
+ .bm-head-desc { font-size: 0.82rem; color: var(--text-secondary); margin-top: 3px; }
+
+ .bm-pipeline-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+ @media (max-width: 1120px) { .bm-pipeline-track { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+ @media (max-width: 680px) { .bm-pipeline-track { grid-template-columns: minmax(0, 1fr); } }
+ .bm-node-btn {
+ text-align: left; padding: 13px 14px; border-radius: 13px; border: 1px solid var(--border-subtle);
+ background: var(--bg-subtle); color: var(--text-primary); cursor: pointer; font-family: inherit;
+ transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; gap: 6px;
+ }
+ .bm-node-btn:hover { border-color: var(--border-strong); background: var(--bg-hover); transform: translateY(-2px); }
+ .bm-node-btn.active { border-color: #0073E6; background: var(--bg-active); box-shadow: 0 0 0 1px #0073E6, 0 6px 16px rgba(0, 115, 230, 0.14); }
+ html[data-theme="dark"] .bm-node-btn.active { border-color: #3399FF; box-shadow: 0 0 0 1px #3399FF; }
+ .bm-node-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+ .bm-node-step { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; background: var(--mui-primary-bg); color: var(--mui-primary-lighter); border: 1px solid var(--mui-primary-border); }
+ .bm-node-btn.active .bm-node-step { background: linear-gradient(180deg, #0073E6 0%, #0059B2 100%); color: #FFFFFF; border-color: #0059B2; }
+ .bm-node-tag { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); }
+ .bm-node-title { font-size: 0.85rem; font-weight: 800; line-height: 1.3; }
+ .bm-node-kpi { font-size: 0.73rem; font-weight: 700; color: var(--mui-primary-lighter); }
+
+ .bm-node-inspector {
+ border-radius: 15px; border: 1px solid var(--border-subtle); background-color: var(--bg-subtle);
+ padding: 20px 22px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: center;
+ }
+ @media (max-width: 900px) { .bm-node-inspector { grid-template-columns: minmax(0, 1fr); } }
+ .bm-ins-prose h3 { font-size: 1.05rem; font-weight: 800; margin: 8px 0; color: var(--text-primary); }
+ .bm-ins-prose p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.72; }
+ .bm-ins-formula { margin-top: 12px; padding: 9px 12px; border-radius: 9px; background: var(--bg-paper); border-left: 3px solid var(--mui-primary-main); font-size: 0.79rem; color: var(--text-primary); font-weight: 600; }
+ .bm-ins-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+ .bm-ins-card { padding: 12px 13px; border-radius: 11px; background: var(--bg-paper); border: 1px solid var(--border-subtle); }
+ .bm-ins-card b { display: block; font-size: 1.1rem; font-weight: 800; color: var(--mui-primary-lighter); }
+ .bm-ins-card span { font-size: 0.73rem; color: var(--text-muted); display: block; margin-top: 2px; }
+
+ .bm-split-75 { display: grid; grid-template-columns: 7fr 5fr; gap: 18px; align-items: stretch; }
+ .bm-split-57 { display: grid; grid-template-columns: 5fr 7fr; gap: 18px; align-items: stretch; }
+ .bm-split-66 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+ @media (max-width: 1040px) { .bm-split-75, .bm-split-57, .bm-split-66 { grid-template-columns: minmax(0, 1fr); } }
+
+ .bm-subpanel {
+ background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 16px;
+ padding: 20px 22px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+ }
+ .bm-subhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+ .bm-subhead h3 { font-size: 1.02rem; font-weight: 800; color: var(--text-primary); }
+ .bm-canvas-box { position: relative; width: 100%; height: 305px; border-radius: 12px; background: var(--bg-paper-solid); border: 1px solid var(--border-subtle); padding: 10px; }
+ .bm-canvas-box canvas { width: 100%; height: 100%; display: block; }
+ .bm-chart-caption { font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
+
+ .bm-tier-list { display: flex; flex-direction: column; gap: 9px; }
+ .bm-tier-card { padding: 11px 13px; border-radius: 11px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); transition: all 0.15s ease; }
+ .bm-tier-card:hover { border-color: var(--mui-primary-border); background: var(--bg-hover); }
+ .bm-tier-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+ .bm-tier-name { font-size: 0.83rem; font-weight: 800; color: var(--text-primary); }
+ .bm-tier-desc { font-size: 0.76rem; color: var(--text-secondary); line-height: 1.55; }
+
+ .bm-cohort-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+ .bm-cohort-stat { padding: 12px; border-radius: 11px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); }
+ .bm-cohort-stat .lbl { font-size: 0.72rem; color: var(--text-muted); }
+ .bm-cohort-stat .val { font-size: 1.14rem; font-weight: 800; color: var(--text-primary); margin: 2px 0; }
+ .bm-cohort-stat .delta { font-size: 0.71rem; font-weight: 700; color: var(--mui-success-text); }
+ .bm-ratchet-note { padding: 12px 14px; border-radius: 11px; background: var(--mui-primary-bg); border: 1px solid var(--mui-primary-border); font-size: 0.80rem; color: var(--text-secondary); line-height: 1.6; }
+
+ .bm-sim-sliders { display: flex; flex-direction: column; gap: 11px; }
+ .bm-slider-row { display: flex; flex-direction: column; gap: 4px; }
+ .bm-slider-lbl { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
+ .bm-slider-lbl b { color: var(--mui-primary-lighter); }
+ .bm-slider-row input[type="range"] { width: 100%; accent-color: #0073E6; height: 6px; cursor: pointer; }
+ .bm-sim-outputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+ @media (max-width: 640px) { .bm-sim-outputs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+ .bm-sim-out { padding: 10px 8px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); text-align: center; }
+ .bm-sim-out b { display: block; font-size: 1.01rem; font-weight: 800; color: var(--mui-primary-lighter); }
+ .bm-sim-out span { font-size: 0.69rem; color: var(--text-muted); }
+
+ .bm-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-subtle); margin-bottom: 18px; }
+ .bm-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; min-width: 780px; background: var(--bg-paper-solid); }
+ .bm-table th { text-align: left; padding: 11px 13px; background: var(--bg-subtle); color: var(--text-muted); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-subtle); }
+ .bm-table td { padding: 11px 13px; border-bottom: 1px solid var(--divider); color: var(--text-secondary); vertical-align: middle; }
+ .bm-table tr:last-child td { border-bottom: none; }
+ .bm-table tr.is-tesla td { background: var(--mui-primary-bg); color: var(--text-primary); font-weight: 600; }
+ .bm-table tr:hover td { background: var(--bg-hover); }
+
+ .bm-stress-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+ @media (max-width: 960px) { .bm-stress-grid { grid-template-columns: minmax(0, 1fr); } }
+ .bm-stress-card { padding: 16px; border-radius: 13px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+ .bm-stress-card h4 { font-size: 0.89rem; font-weight: 800; color: var(--text-primary); margin-top: 6px; }
+ .bm-stress-card p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; }
+ .bm-check-label { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; font-weight: 700; color: var(--mui-primary-lighter); cursor: pointer; padding-top: 8px; border-top: 1px dashed var(--border-default); }
+ .bm-check-label input { accent-color: #0073E6; width: 15px; height: 15px; cursor: pointer; }
+
+ .bm-sources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+ .bm-source-item { display: flex; flex-direction: column; gap: 3px; padding: 11px 13px; border-radius: 11px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); text-decoration: none !important; transition: all 0.15s ease; }
+ .bm-source-item:hover { border-color: var(--mui-primary-main); background: var(--bg-hover); transform: translateY(-1px); }
+ .bm-source-item b { font-size: 0.80rem; color: var(--mui-primary-lighter); }
+ .bm-source-item span { font-size: 0.72rem; color: var(--text-secondary); }
+
+ @media (max-width: 720px) {
+ .mui-chip, .mui-segmented button, .cite-link { white-space: normal !important; max-width: 100%; overflow-wrap: anywhere; }
+ .mui-appbar-inner { padding: 0 12px; }
+ }
+ @media print {
+ .mui-appbar, .mui-sidebar, #readingProgressBar { display: none !important; }
+ .layout-shell { display: block !important; padding: 0 !important; }
+ }
+ </style>
+<!-- PORTAL_MUI_OPT_CSS_START -->
+  <script id="portalDetailPreferences">
+    (function () {
+      try {
+        var theme = window.localStorage.getItem('mui_portal_theme_v4');
+        theme = (theme || '').replace(/^"|"$/g, '');
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+        if (window.localStorage.getItem('mui_portal_sidebar_collapsed_v1') === '1') {
+          document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style id="portalMuiOptStyle">@media (min-width:1024px){.mui-sidebar{top:72px !important;max-height:none !important;overflow-y:visible !important;padding-bottom:24px !important;gap:10px !important;}html[data-sidebar-collapsed="1"] .mui-sidebar{display:none !important;}html[data-sidebar-collapsed="1"] .layout-shell{grid-template-columns:minmax(0,1fr) !important;}}.sidebar-card{padding:12px 14px !important;flex-shrink:0 !important;}.sidebar-subtitle{margin:4px 0 8px !important;font-size:0.77rem !important;line-height:1.4 !important;}.sidebar-mini-kpis{gap:4px !important;padding-top:8px !important;}.mui-sidebar .mui-nav-list{gap:2px !important;}.mui-ext-nav-link{padding:4px 8px !important;font-size:0.77rem !important;line-height:1.32 !important;}.mui-ext-nav-left > span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}.mui-nav-link{padding:5px 10px !important;font-size:0.80rem !important;}.mui-chip{box-sizing:border-box !important;display:inline-flex !important;flex-wrap:wrap !important;align-items:center !important;max-width:100% !important;min-width:0 !important;white-space:normal !important;height:auto !important;min-height:24px;line-height:1.35 !important;padding:3px 10px !important;overflow-wrap:anywhere !important;word-break:break-word !important;text-align:left !important;}.appbar-left .mui-chip{white-space:nowrap !important;flex-wrap:nowrap !important;max-width:190px !important;overflow:hidden !important;text-overflow:ellipsis !important;display:inline-block !important;}.sidebar-brand-top,.hero-overline,.mui-hero-badges,.kpi-top,.matrix-card-head{flex-wrap:wrap !important;gap:6px !important;max-width:100% !important;min-width:0 !important;}@media (max-width:1023px){.mui-sidebar{width:min(320px,88vw) !important;max-width:88vw !important;box-sizing:border-box !important;overflow-x:hidden !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;}.mui-sidebar .sidebar-card{width:100% !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important;overflow:visible !important;}.co-side-home{padding:4px 10px;min-height:28px;font-size:0.72rem;}.co-hub-btn{min-height:36px;font-size:0.76rem;}.co-hub-pills{grid-template-columns:repeat(2,minmax(0,1fr)) !important;overflow:visible !important;gap:6px;padding:6px;}.co-hub-pill{min-height:38px;padding:7px 10px;font-size:0.78rem;}.co-side-list{max-height:none !important;overflow:visible !important;gap:7px !important;padding:4px 2px !important;margin:0 !important;}.co-hub-item{height:auto !important;min-height:0 !important;padding:9px 10px !important;}}.co-side-nav{margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-subtle,#e2e8f0);}.co-side-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;}.co-side-title{font-size:0.72rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-muted,#64748b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.co-side-home{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:6px;font-size:0.70rem;font-weight:700;text-decoration:none !important;flex-shrink:0;color:#0073E6 !important;background:rgba(0,115,230,0.08);border:1px solid rgba(0,115,230,0.22);transition:all 0.16s cubic-bezier(0.4,0,0.2,1);}.co-side-home:hover{background:rgba(0,115,230,0.15);border-color:#0073E6;}[data-theme="dark"] .co-side-home,html.dark .co-side-home{color:#66B2FF !important;background:rgba(51,153,255,0.14);border-color:rgba(51,153,255,0.3);}.co-side-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}.co-hub-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 8px;border-radius:8px;font-size:0.74rem;font-weight:700;border:1px solid var(--border-default,#cbd5e1);background:var(--bg-paper,#ffffff);color:var(--text-primary,#0f172a) !important;text-decoration:none !important;cursor:pointer;transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),border-color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1),color 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-btn:hover{border-color:#3399FF;color:#0073E6 !important;background:rgba(0,115,230,0.06);transform:translateY(-1px);}.co-hub-btn:active{transform:translateY(0) scale(0.98);}.co-hub-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:5px;border-radius:10px;background:var(--bg-subtle,#f1f5f9);border:1px solid var(--border-subtle,#e2e8f0);margin-bottom:10px;}.co-hub-pill{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:6px 10px;border-radius:8px;font-size:0.76rem;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--text-secondary,#475569);transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-pill[data-co-cat="ALL"]{grid-column:1 / -1;}.co-hub-pill:not(.active):hover{color:var(--text-primary,#0f172a);background:rgba(255,255,255,0.55);}[data-theme="dark"] .co-hub-pill:not(.active):hover,html.dark .co-hub-pill:not(.active):hover{color:#F8FAFC;background:rgba(255,255,255,0.06);}.co-hub-pill.active{background:var(--bg-paper,#ffffff);color:#0073E6;box-shadow:0 1px 3px rgba(15,25,36,0.12);}[data-theme="dark"] .co-hub-pill.active,html.dark .co-hub-pill.active{color:#66B2FF;}.co-side-list{display:flex;flex-direction:column;gap:6px;max-height:none !important;overflow:visible !important;padding:4px 2px;margin:0;}.co-hub-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;border:1px solid var(--border-subtle,#e2e8f0);background:var(--bg-paper,#ffffff);text-decoration:none !important;min-width:0;transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),border-color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-item.co-hub-hidden{display:none !important;}.co-hub-item:hover{border-color:#3399FF;background:rgba(0,115,230,0.05);transform:translateY(-1px);}.co-hub-item:active{transform:translateY(0) scale(0.99);}.co-hub-item.active{border-color:#0073E6;background:rgba(0,115,230,0.08);box-shadow:0 0 0 1px #0073E6,0 2px 8px rgba(0,115,230,0.14);}[data-theme="dark"] .co-hub-item.active,html.dark .co-hub-item.active{border-color:#3399FF;background:rgba(51,153,255,0.14);box-shadow:0 0 0 1px #3399FF,0 2px 8px rgba(0,115,230,0.24);}.co-hub-ticker{flex-shrink:0;width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:0.66rem;font-weight:800;background:rgba(0,115,230,0.09) !important;color:#0073E6 !important;border:1px solid rgba(0,115,230,0.22) !important;transition:all 0.16s cubic-bezier(0.4,0,0.2,1);}[data-theme="dark"] .co-hub-ticker,html.dark .co-hub-ticker{background:rgba(51,153,255,0.14) !important;color:#66B2FF !important;border-color:rgba(51,153,255,0.28) !important;}.co-hub-item.active .co-hub-ticker{background:linear-gradient(180deg,#0073E6 0%,#0059B2 100%) !important;color:#FFFFFF !important;border-color:#0059B2 !important;}.co-hub-info{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1;}.co-hub-title{font-size:0.73rem;font-weight:700;line-height:1.3;color:var(--text-primary,#0f172a) !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}.co-hub-meta{font-size:0.63rem;color:var(--text-muted,#64748b) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}main > section,.section-block,.mui-section{content-visibility:visible !important;contain-intrinsic-size:none !important;}@media (max-width:720px){html,body{overflow-x:hidden;max-width:100vw;}.mui-chip,.mui-segmented button,.cite-link{white-space:normal !important;max-width:100%;overflow-wrap:anywhere;}.mui-input-outlined{max-width:100%;min-width:0;}.mui-appbar{padding:0 12px !important;}.mui-sidebar .mui-nav-link,.mui-sidebar .mui-ext-nav-link{min-height:36px;}}@media (max-width:440px){.appbar-left .mui-chip{display:none !important;}}</style>
+  <style id="portalDetailChrome">html{--portal-detail-width:1560px;--portal-detail-gutter:20px}.mui-appbar{position:sticky!important;top:0!important;height:60px!important;z-index:1100!important;padding:0!important;background:var(--bg-appbar,rgba(255,255,255,.92))!important;border-bottom:1px solid var(--border-subtle,#dce5ef)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.mui-appbar .mui-appbar-inner{display:flex!important;justify-content:space-between;align-items:center;gap:12px;box-sizing:border-box;width:100%;max-width:var(--portal-detail-width);height:100%;padding:0 var(--portal-detail-gutter)!important;margin:0 auto}.mui-appbar .appbar-left,.mui-appbar .appbar-right{display:flex;align-items:center;gap:8px;min-width:0}.mui-appbar .appbar-left{flex:1}.mui-appbar .appbar-right{flex-shrink:0}.mui-appbar:is(.breadcrumbs,.appbar-breadcrumb){display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;font-size:.85rem}.mui-appbar:is(.crumb-current,.appbar-breadcrumb-cur){overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:700}.mui-appbar:is(#sidebarToggleBtn,#drawerToggleBtn,#appbarThemeBtn,#themeToggle){display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 34px;width:34px!important;height:34px!important;padding:0!important;border-radius:10px!important;border:1px solid var(--border-subtle,#dce5ef)!important;background:var(--bg-paper,#fff)!important;color:var(--text-secondary,#334155)!important;cursor:pointer}.mui-appbar:is(#sidebarToggleBtn,#drawerToggleBtn,#appbarThemeBtn,#themeToggle):hover{color:var(--mui-primary-lighter,#0073e6)!important;border-color:var(--mui-primary-lighter,#0073e6)!important}.mui-appbar #langSwitchGroup{display:inline-flex!important;align-items:center;gap:2px;height:34px;padding:2px!important;border-radius:10px;background:var(--bg-subtle,#f1f5f9);border:1px solid var(--border-subtle,#dce5ef);flex-shrink:0}.mui-appbar #langSwitchGroup button{height:28px;padding:0 10px!important;border:0;border-radius:7px;font:inherit;font-size:.76rem;font-weight:700;background:transparent;color:var(--text-secondary,#334155);cursor:pointer;white-space:nowrap}.mui-appbar #langSwitchGroup button.active{background:var(--bg-paper,#fff);color:var(--mui-primary-lighter,#0059b2);box-shadow:0 1px 3px rgba(15,25,36,.12)}.mui-appbar .quick-search-wrap{position:relative;width:220px;flex-shrink:0}.mui-appbar .quick-search-input{width:100%;height:34px;border-radius:10px;background:var(--bg-paper,#fff);border:1px solid var(--border-subtle,#dce5ef);color:var(--text-primary,#0f1924)}#appbarThemeLabel{display:none!important}main code:not(pre code){font:inherit;color:inherit;background:none;border:0;padding:0;box-shadow:none}#muiSidebar .sidebar-card{border-radius:14px;border:1px solid var(--border-subtle,#dce5ef);background:var(--bg-paper,#fff);box-shadow:var(--shadow-card,0 1px 3px rgba(15,25,36,.05))}#muiSidebar .portal-reading-tools{display:flex;flex-direction:column;gap:8px}#muiSidebar .portal-reading-tools .side-theme-group,#muiSidebar .portal-reading-tools .side-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#muiSidebar .portal-reading-tools button{font:inherit;font-size:.76rem;min-height:30px;color:var(--text-secondary,#334155);border:1px solid var(--border-subtle,#dce5ef);border-radius:8px;background:var(--bg-subtle,#f1f5f9);cursor:pointer}#muiSidebar .portal-reading-tools button[aria-pressed="true"],#muiSidebar .portal-reading-tools button:hover{color:var(--mui-primary-lighter,#0059b2);border-color:var(--mui-primary-lighter,#0073e6)}#muiSidebar .portal-reading-tools button svg{margin-right:4px;vertical-align:middle}.portal-detail-extras{display:flex;flex-wrap:wrap;gap:5px}.portal-detail-extras:empty{display:none}#portalDetailBackdrop{display:none;position:fixed;inset:0;z-index:1190;background:rgba(9,13,22,.5)}@media(min-width:1024px){html .layout-shell{grid-template-columns:280px minmax(0,1fr)!important}html[data-sidebar-collapsed="1"] .layout-shell{grid-template-columns:minmax(0,1fr)!important;box-sizing:border-box;width:100%!important;max-width:var(--portal-detail-width)!important;margin-inline:auto!important;padding-inline:var(--portal-detail-gutter)!important}#muiSidebar{position:static!important;align-self:start;width:auto!important;transform:none!important;height:auto!important;max-height:none!important;overflow:visible!important;z-index:auto!important}html[data-sidebar-collapsed="1"] #muiSidebar{display:none!important}}@media(max-width:1023px){html .layout-shell{grid-template-columns:minmax(0,1fr)!important}#muiSidebar{position:fixed!important;inset:0 auto 0 0!important;width:min(320px,88vw)!important;max-height:100dvh!important;z-index:1200!important;display:flex!important;padding:16px 12px!important;background:var(--bg-paper-solid,var(--bg-canvas,#fff));transform:translateX(-104%)!important;visibility:hidden;transition:transform .24s ease,visibility .24s;overflow:auto!important}body.portal-detail-drawer #muiSidebar{transform:translateX(0)!important;visibility:visible}body.portal-detail-drawer #portalDetailBackdrop{display:block}}@media(max-width:850px){.mui-appbar .mui-appbar-inner{padding:0 12px!important}.mui-appbar .appbar-left .mui-chip{display:none!important}}@media(max-width:760px){.mui-appbar .quick-search-wrap{display:none!important}}@media print{.mui-appbar,#muiSidebar,#portalDetailBackdrop{display:none!important}}</style>
+  <script id="portalDetailMenu">
+    (function () {
+      var root = document.documentElement;
+      var sidebarKey = 'mui_portal_sidebar_collapsed_v1';
+      var wide = matchMedia('(min-width:1024px)');
+      function setCollapsed(active) {
+        if (active) root.setAttribute('data-sidebar-collapsed', '1');
+        else root.removeAttribute('data-sidebar-collapsed');
+      }
+      function syncSidebar() {
+        try { setCollapsed(localStorage.getItem(sidebarKey) === '1'); } catch (error) {}
+      }
+      function closeDrawer() {
+        if (document.body) document.body.classList.remove('portal-detail-drawer');
+        updateSidebarButton();
+      }
+      function updateSidebarButton() {
+        var control = document.querySelector('.mui-appbar :is(#sidebarToggleBtn,#drawerToggleBtn)');
+        if (!control) return;
+        var expanded = wide.matches ? root.getAttribute('data-sidebar-collapsed') !== '1'
+          : document.body.classList.contains('portal-detail-drawer');
+        control.setAttribute('aria-expanded', String(expanded));
+        control.setAttribute('aria-controls', 'muiSidebar');
+      }
+      function syncMenu() {
+        var zh = document.getElementById('langZhBtn');
+        var en = document.getElementById('langEnBtn');
+        if (!zh || !en) return;
+        var english = en.classList.contains('active') || (!zh.classList.contains('active') && root.lang === 'en');
+        if (root.lang !== (english ? 'en' : 'zh-CN')) root.lang = english ? 'en' : 'zh-CN';
+        zh.setAttribute('aria-pressed', String(!english));
+        en.setAttribute('aria-pressed', String(english));
+        var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        document.querySelectorAll('#muiSidebar [data-portal-theme],#muiSidebar [data-side-theme]').forEach(function (button) {
+          var pressed = (button.dataset.portalTheme || button.dataset.sideTheme) === theme;
+          button.setAttribute('aria-pressed', String(pressed));
+        });
+        for (var id of ['sideThemeLightBtn','sideThemeDarkBtn']) {
+          var button = document.getElementById(id);
+          if (button) button.setAttribute('aria-pressed', String(id === (theme === 'dark' ? 'sideThemeDarkBtn' : 'sideThemeLightBtn')));
+        }
+        document.querySelectorAll('#companySubfolderHub [data-i18n-zh],.portal-reading-tools [data-portal-zh],.portal-menu-text').forEach(function (node) {
+          var label = node.getAttribute(english ? 'data-portal-en' : 'data-portal-zh')
+            || node.getAttribute(english ? 'data-i18n-en' : 'data-i18n-zh');
+          if (label && node.textContent !== label) node.textContent = label;
+        });
+        var themeButton = document.querySelector('.mui-appbar :is(#appbarThemeBtn,#themeToggle)');
+        if (themeButton) {
+          var themeLabel = english ? (theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')
+            : (theme === 'dark' ? '切换浅色模式' : '切换深色模式');
+          themeButton.setAttribute('aria-label', themeLabel);
+          themeButton.title = themeLabel;
+        }
+        updateSidebarButton();
+      }
+      function addTools() {
+        var sidebar = document.getElementById('muiSidebar');
+        if (!sidebar) return;
+        var tools = sidebar.querySelector('.sidebar-actions') || document.getElementById('portalReadingTools');
+        if (!tools) return;
+        tools.classList.add('portal-reading-tools');
+        var extras = document.createElement('div');
+        extras.className = 'portal-detail-extras';
+        var controls = document.querySelectorAll('.mui-appbar :is(#appbarDensityBtn,#densityComfortBtn,#densityCompactBtn,#densityComfBtn,#densityCompBtn)');
+        controls.forEach(function (button) { extras.appendChild(button); });
+        if (extras.childElementCount) tools.appendChild(extras);
+      }
+      syncSidebar();
+      document.addEventListener('click', function (event) {
+        var toggle = event.target.closest('.mui-appbar :is(#sidebarToggleBtn,#drawerToggleBtn)');
+        if (toggle) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          if (wide.matches) {
+            var collapsed = root.getAttribute('data-sidebar-collapsed') !== '1';
+            setCollapsed(collapsed);
+            try { localStorage.setItem(sidebarKey, collapsed ? '1' : '0'); } catch (error) {}
+            window.dispatchEvent(new Event('resize'));
+          } else document.body.classList.toggle('portal-detail-drawer');
+          updateSidebarButton();
+          return;
+        }
+        if (event.target.closest('#portalDetailBackdrop,#muiSidebar .mui-nav-link')) closeDrawer();
+        var mode = event.target.closest('[data-portal-theme]');
+        if (mode && (root.getAttribute('data-theme') || 'light') !== mode.dataset.portalTheme) {
+          document.querySelector('.mui-appbar :is(#appbarThemeBtn,#themeToggle)')?.click();
+        }
+        if (event.target.closest('[data-portal-print]')) window.print();
+        if (event.target.closest('[data-portal-export]')) {
+          var original = document.getElementById('exportHtmlBtn') || document.getElementById('sideExportBtn');
+          if (original) original.click();
+          else {
+            var url = URL.createObjectURL(new Blob(['<!doctype html>', root.outerHTML], {type:'text/html;charset=utf-8'}));
+            var link = document.createElement('a');
+            link.href = url;
+            link.download = location.pathname.split('/').pop() || 'report.html';
+            link.click();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          }
+        }
+        if (event.target.closest('#langZhBtn,#langEnBtn')) queueMicrotask(syncMenu);
+      }, true);
+      window.addEventListener('storage', function (event) {
+        if (event.key === sidebarKey) syncSidebar();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeDrawer();
+      });
+      wide.addEventListener('change', closeDrawer);
+      document.addEventListener('DOMContentLoaded', function () {
+        addTools();
+        var en = document.getElementById('langEnBtn');
+        var observer = new MutationObserver(syncMenu);
+        observer.observe(root, {attributes:true,attributeFilter:['lang','data-lang','data-theme','data-sidebar-collapsed']});
+        if (en) observer.observe(en, {attributes:true,attributeFilter:['class']});
+        syncMenu();
+      });
+    })();
+  </script>
+
+  <script id="portalReportProse">
+    (function () {
+      'use strict';
+      var markup = /<a\s+([^<>]*\bclass=["']cite-link["'][^<>]*)>([^<>]*)<\/a>|<(em|strong|code)>([^<>]*)<\/\3>|\*\*([^*\r\n]+)\*\*|`([^`\r\n]+)`|(?<![\w*])\*(\S(?:[^*\r\n]*?\S)?)\*(?![\w*])/gi;
+      var skip = 'a, code, pre, script, style, textarea, template, [contenteditable]';
+
+      function makeCitation(attributes, label) {
+        var href = /(?:^|\s)href=(?:"([^"]+)"|'([^']+)')/i.exec(attributes);
+        if (!href) return null;
+        var url;
+        try { url = new URL((href[1] || href[2]).replace(/&amp;/g, '&')); }
+        catch (error) { return null; }
+        if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+        var link = document.createElement('a');
+        link.className = 'cite-link';
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = label.replace(/&amp;/g, '&');
+        return link;
+      }
+
+      function formatText(node) {
+        var value = node.nodeValue;
+        markup.lastIndex = 0;
+        if (!markup.test(value) || !node.parentElement || node.parentElement.closest(skip)) return;
+        markup.lastIndex = 0;
+        var result = document.createDocumentFragment(), offset = 0, match;
+        while ((match = markup.exec(value))) {
+          var element = null;
+          if (match[1]) {
+            element = makeCitation(match[1], match[2]);
+          } else if (match[6]) {
+            element = document.createTextNode(match[6]);
+          } else {
+            element = document.createElement(match[3] ? match[3].toLowerCase() : match[7] ? 'em' : 'strong');
+            element.textContent = match[4] || match[5] || match[7] || '';
+          }
+          if (!element) continue;
+          result.append(value.slice(offset, match.index), element);
+          offset = markup.lastIndex;
+        }
+        if (!offset) return;
+        result.append(value.slice(offset));
+        node.replaceWith(result);
+      }
+
+      function formatVisibleReportProse(root) {
+        if (root.nodeType === Node.TEXT_NODE) { formatText(root); return; }
+        if (root.nodeType !== Node.ELEMENT_NODE || root.closest(skip)) return;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        var pending = [], node;
+        while ((node = walker.nextNode())) pending.push(node);
+        pending.forEach(formatText);
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var main = document.querySelector('main');
+        if (!main) return;
+        formatVisibleReportProse(main);
+        // Only inspect the nodes a report or language switch actually changes.
+        new MutationObserver(function (changes) {
+          changes.forEach(function (change) {
+            if (change.type === 'characterData') formatText(change.target);
+            else change.addedNodes.forEach(formatVisibleReportProse);
+          });
+        }).observe(main, {subtree:true, childList:true, characterData:true});
+      });
+    })();
+  </script>
+<!-- PORTAL_MUI_OPT_CSS_END -->
+  <link rel="stylesheet" href="../assets/site-header.css" />
+  <link rel="stylesheet" href="../assets/report-sidebar.css" />
+  <script src="../assets/reports-catalog.js"></script>
+</head>
+<body id="top">
+<div id="portalDetailBackdrop" aria-hidden="true"></div>
+ <div id="readingProgressBar"></div>
+ <div id="drawerBackdrop" class="drawer-backdrop"></div>
+ <div id="chartTooltip"></div>
+ <div id="muiSnackbar" role="status" aria-live="polite"></div>
+
+ <!-- Sticky MUI AppBar -->
+ <header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
+  <script src="../assets/site-header.js"></script>
+
+ <div class="layout-shell">
+ <!-- Left MUI Documentation Sidebar -->
+ <aside id="muiSidebar" class="mui-sidebar" aria-label="研究章节目录与站点导航">
+      <div class="sidebar-card">
+        <div class="sidebar-brand-top">
+          <span class="mui-chip mui-chip-primary mono">TSLA · BUSINESS MODEL</span>
+        </div>
+        <div class="sidebar-title">特斯拉商业模式架构图谱</div>
+        <p class="sidebar-subtitle">零经销商DTC硬件入口 × 1,020万辆真实世界数据底座 × 33.1%毛利储能与$99/月FSD订阅 × $454.5亿现金池</p>
+        <div class="sidebar-mini-kpis">
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">商业原型</span><span class="sidebar-mini-val mono">物理AI终端 + 能源电网税</span></div>
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">汽车 / 储能毛利(Q3&#x27;26)</span><span class="sidebar-mini-val mono">18.1% vs 33.1%</span></div>
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">TTM经营现金流 / 净现金</span><span class="sidebar-mini-val mono">$18.71B · +$36.2B</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-card" aria-label="站点导航与章节目录">
+        <div class="co-side-nav" id="companySubfolderHub" data-series-rendered="zh|__default__" data-default-cap="当前激活：特斯拉公司 Tesla, Inc. (TSLA) 商业模式架构深度拆解（商业模式）。"><div class="co-series-head"><span class="co-series-title">特斯拉 · 系列总览</span><span class="co-series-pill">5/5 ALL LIVE</span></div><div class="co-series-grid"><a class="co-series-num" href="./drv_tsla_01.html" title="特斯拉 Tesla, Inc. (TSLA) 企业文化与组织架构深度研究报告" data-cap="当前激活：特斯拉 Tesla, Inc. (TSLA) 企业文化与组织架构深度研究报告（企业文化）。">01</a><a class="co-series-num is-active" href="#" title="特斯拉公司 Tesla, Inc. (TSLA) 商业模式架构深度拆解" data-cap="当前激活：特斯拉公司 Tesla, Inc. (TSLA) 商业模式架构深度拆解（商业模式）。" aria-current="page">02</a><a class="co-series-num" href="./drv_tsla_03.html" title="特斯拉 2026–2032 未来战略与物理AI新增长曲线观测站" data-cap="当前激活：特斯拉 2026–2032 未来战略与物理AI新增长曲线观测站（商业模式）。">03</a><a class="co-series-num" href="./drv_tsla_04.html" title="特斯拉企业文化与组织操作系统图谱：第一性原理、五步算法与无COO铁军" data-cap="当前激活：特斯拉企业文化与组织操作系统图谱：第一性原理、五步算法与无COO铁军（企业文化）。">04</a><a class="co-series-num" href="./drv_tsla_05.html" title="特斯拉 12 大核心产品深度研报中枢（Model Y/3 · Cybertruck · Semi · FSD · Cybercab…" data-cap="当前激活：特斯拉 12 大核心产品深度研报中枢（Model Y/3 · Cybertruck · Semi · FSD · Cybercab…（产品与服务）。">05</a></div><div class="co-series-caption" id="co-series-cap">当前激活：特斯拉公司 Tesla, Inc. (TSLA) 商业模式架构深度拆解（商业模式）。</div><div class="co-series-foot"><a href="../index.html" class="co-series-link">← 首页</a><a href="../google-executives.html?company=tsla" class="co-series-link">全部 5 份目录 →</a></div></div>
+
+        <div class="nav-divider"></div>
+
+        <div class="nav-section-label">核心研究章节 (01 – 06)</div>
+        <ul class="mui-nav-list" id="tocNavList">
+          <li><a href="#mod-deck" class="mui-nav-link active" data-sec="mod-deck"><span class="nav-idx mono">M0</span><span data-i18n-zh="双栏指挥舱与三透镜公式" data-i18n-en="Command Deck &amp; Formula">双栏指挥舱与三透镜公式</span></a></li>
+          <li><a href="#mod-pipeline" class="mui-nav-link" data-sec="mod-pipeline"><span class="nav-idx mono">M1</span><span data-i18n-zh="五阶价值链传导沙盘" data-i18n-en="5-Node Value Pipeline">五阶价值链传导沙盘</span></a></li>
+          <li><a href="#mod-profit-pool" class="mui-nav-link" data-sec="mod-profit-pool"><span class="nav-idx mono">M2</span><span data-i18n-zh="现金流瀑布与高毛利引擎" data-i18n-en="Cash Waterfall &amp; Tollbooth">现金流瀑布与高毛利引擎</span></a></li>
+          <li><a href="#mod-cohort" class="mui-nav-link" data-sec="mod-cohort"><span class="nav-idx mono">M3</span><span data-i18n-zh="光储充FSD棘轮与单客LTV" data-i18n-en="Ecosystem Cohort LTV">光储充FSD棘轮与单客LTV</span></a></li>
+          <li><a href="#mod-capital" class="mui-nav-link" data-sec="mod-capital"><span class="nav-idx mono">M4</span><span data-i18n-zh="账期浮存与AI复利推演器" data-i18n-en="Working Capital &amp; AI Sim">账期浮存与AI复利推演器</span></a></li>
+          <li><a href="#mod-matrix" class="mui-nav-link" data-sec="mod-matrix"><span class="nav-idx mono">M5</span><span data-i18n-zh="车企/科技矩阵与风险压测" data-i18n-en="Peer Matrix &amp; Stress Audit">车企/科技矩阵与风险压测</span></a></li>
+        </ul>
+      </nav>
+      <div style="display:none;" aria-hidden="true"><button type="button" id="coHubNextBtn"></button><button type="button" id="coHubPrevBtn"></button><button type="button" id="exportHtmlBtn"></button><span id="portalReadingTools"></span><button type="button" id="printPdfBtn"></button><button type="button" id="sideDarkBtn"></button><button type="button" id="sideLightBtn"></button></div>
+    </aside>
+
+ <!-- Main Workspace -->
+ <main class="bm-workspace">
+
+ <!-- MODULE 0: ASYMMETRIC COMMAND DECK -->
+ <section id="mod-deck" class="bm-command-deck">
+ <div class="bm-thesis-deck">
+ <div>
+ <div class="bm-badge-row">
+ <span class="mui-chip mui-chip-primary mono" data-i18n-zh="商业范式：零经销商移动算力终端 × 真实世界物理AI与电网收费站" data-i18n-en="ARCHETYPE: Zero-Dealer Mobile Compute Fleet × Physical AI &amp; Grid Tollbooth">商业范式：零经销商移动算力终端 × 真实世界物理AI与电网收费站</span>
+ <span class="mui-chip mui-chip-success mono">FY25 10-K &amp; Q3'26 10-Q</span>
+ <span class="mui-chip mui-chip-violet mono">市值 ~$1.54T · 零追索权债务仅 $3M</span>
+ </div>
+
+ <h1 class="bm-display-h1" data-i18n-zh="特斯拉商业模式解构：<span class='bm-gradient-txt'>用极限降本的智能终端铺设 1,020 万辆车队，靠 33% 毛利储能与 FSD 纯订阅软件兑现复利</span>" data-i18n-en="Deconstructing Tesla's Business Model: <span class='bm-gradient-txt'>Seed a 10.2M-Vehicle Fleet via Manufacturing Deflation, Compound via 33% GM Energy &amp; FSD SaaS</span>">
+ 特斯拉商业模式解构：<span class="bm-gradient-txt">用极限降本的智能终端铺设 1,020 万辆车队，靠 33% 毛利储能与 FSD 纯订阅软件兑现复利</span>
+ </h1>
+
+ <p class="bm-lead" id="heroLeadText">
+ 华尔街多空分歧长达十年的根源，在于用“传统周期性整车厂”估值框架去套量一台<strong>三阶物理 AI 与能源现金流机器</strong>：第一阶通过一体化压铸、4680 干法电极与 100% 直营 DTC 渠道（仅 15 天库存周转、零经销商返点截留），在全球铺开超 <strong>1,020 万辆搭载端侧推理芯片的智能车队</strong>，推动 TTM 营收连续两季突破千亿美元（<strong>~$1,035.8亿</strong>；FY2025 全年 <strong>$948.27亿</strong>）
+ <a class="cite-link" href="https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf" target="_blank" rel="noopener noreferrer">FY25 财报公报 ↗</a>
+ <a class="cite-link" href="https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf" target="_blank" rel="noopener noreferrer">Q3'26 季报 ↗</a>；第二阶依托全球每日采集逾 500 年人类驾驶等效视频的影子车队，在 2026 年全面将 FSD 转向 <strong>$99/月纯订阅制（活跃付费户达 174 万，北美新车附着率 &gt;75%）</strong>，并叠加 <strong>8,904 座 NACS 标准超充站</strong>与动态安全分车险（Q3'26 服务营收 +33% 至 $46.1亿，毛利创 $7.34亿新高）；第三阶将同源电池与功率电子规模外溢至 <strong>Megapack 电网储能（FY25 部署 46.7 GWh +49%，Q3'26 毛利率高达 33.1%）</strong>，手握 <strong>$454.5亿现金及投资</strong>（TTM 经营现金流 $187.1亿）自筹逾 $200亿/年物理 AI 与 Robotaxi/Optimus 算力产线
+ <a class="cite-link" href="https://www.geminiq.com/blog/tesla-earnings-q3-2026" target="_blank" rel="noopener noreferrer">Q3'26 10-Q 拆解 ↗</a>。
+ </p>
+ </div>
+
+ <!-- Interactive 3-Lens Formula Switcher -->
+ <div class="bm-lens-panel">
+ <div class="bm-lens-head">
+ <span class="mono" style="font-size:0.74rem;font-weight:800;color:var(--text-muted);" data-i18n-zh="切换商业本质透镜：" data-i18n-en="SWITCH ECONOMIC LENS:">切换商业本质透镜：</span>
+ <div class="mui-segmented" id="lensTabs">
+ <button type="button" class="mui-seg-btn active" data-lens="0" data-i18n-zh="① 直营与影子数据飞轮" data-i18n-en="① DTC &amp; Shadow-Data">① 直营与影子数据飞轮</button>
+ <button type="button" class="mui-seg-btn" data-lens="1" data-i18n-zh="② 储能与FSD毛利剪刀差" data-i18n-en="② Energy &amp; FSD Scissors">② 储能与FSD毛利剪刀差</button>
+ <button type="button" class="mui-seg-btn" data-lens="2" data-i18n-zh="③ 递延浮存与自筹重基建" data-i18n-en="③ Deferred Float &amp; CapEx">③ 递延浮存与自筹重基建</button>
+ </div>
+ </div>
+ <div class="bm-equation-bar mono" id="lensFormula">
+ 单车全生命周期毛利 LTV = 首购整车毛利 (~$7,200) + FSD 月度订阅 ($99/月 × 85%+边际毛利) + NACS 超充/动态车险 + 免费贡献 500年/日影子训练视频
+ </div>
+ <div class="bm-lens-body" id="lensBody">
+ 传统车企把车批发给 4S 经销商那一刻商业关系即告终结（还需让渡 8%–12% 渠道价差与每年数十亿美元传统广告费），而特斯拉每交付一辆 Model Y 都是<strong>“带硬件毛利的移动数据采集终端与软件宿主”</strong>——车主买单硬件折旧的同时，实时向 Cortex 超算反哺长尾路况数据。
+ </div>
+ </div>
+ </div>
+
+ <!-- Right: Live Financial Telemetry Ledger -->
+ <aside class="bm-telemetry-ledger" aria-label="FY2025 与 Q3 2026 核心经济遥测">
+ <div class="bm-ledger-head">
+ <div class="bm-ledger-title">
+ <span class="bm-pulse-dot"></span>
+ <span data-i18n-zh="TSLA 商业模型核心遥测账本" data-i18n-en="TSLA Business Model Telemetry">TSLA 商业模型核心遥测账本</span>
+ </div>
+ <a class="cite-link mono" href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm" target="_blank" rel="noopener noreferrer">10-K 原文 ↗</a>
+ </div>
+
+ <div class="bm-telemetry-rows">
+ <div class="bm-tel-item">
+ <div class="bm-tel-top">
+ <span class="bm-tel-lbl" data-i18n-zh="TTM 总营收 (FY25: $94.83B · 非车占比升至 26.7%)" data-i18n-en="TTM Revenue (FY25: $94.83B · Non-Auto 26.7%)">TTM 总营收 (FY25: $94.83B · 非车占比升至 26.7%)</span>
+ <span class="bm-tel-val mono">$103.6B</span>
+ </div>
+ <div class="bm-tel-bar-track">
+ <div class="bm-tel-bar-fill" style="width:73.3%;"></div>
+ <div style="width:13.5%;background:#16A34A;"></div>
+ <div style="width:13.2%;background:#7C3AED;"></div>
+ </div>
+ <div class="bm-tel-sub mono"><span>FY25 Auto $69.5B</span><span>Energy $12.8B (+27%) · Svc $12.5B (+19%)</span></div>
+ </div>
+
+ <div class="bm-tel-item">
+ <div class="bm-tel-top">
+ <span class="bm-tel-lbl" data-i18n-zh="Q3'26 综合毛利率 (储能毛利率创 33.1% 历史峰值)" data-i18n-en="Q3'26 Gross Margin (Energy at Record 33.1% GM)">Q3'26 综合毛利率 (储能毛利率创 33.1% 历史峰值)</span>
+ <span class="bm-tel-val mono">19.6% <small style="font-size:0.74rem;color:var(--mui-success-text);">+160bps</small></span>
+ </div>
+ <div class="bm-tel-bar-track">
+ <div class="bm-tel-bar-fill" style="width:66.5%;"></div>
+ <div style="width:33.5%;background:#16A34A;"></div>
+ </div>
+ <div class="bm-tel-sub mono"><span>Auto ex-cred 18.1%</span><span>Energy GP $954M · Svc GP $734M (15.9%)</span></div>
+ </div>
+
+ <div class="bm-tel-item">
+ <div class="bm-tel-top">
+ <span class="bm-tel-lbl" data-i18n-zh="现金储备 vs 追索权债务 (Q3'26 TTM OCF $18.71B)" data-i18n-en="Cash Fortress vs Debt (TTM OCF $18.71B)">现金储备 vs 追索权债务 (Q3'26 TTM OCF $18.71B)</span>
+ <span class="bm-tel-val mono">$45.45B <small style="font-size:0.74rem;color:var(--mui-success-text);">净现金+$36.2B</small></span>
+ </div>
+ <div class="bm-tel-bar-track">
+ <div class="bm-tel-bar-fill" style="width:83%;background:linear-gradient(90deg,#16A34A,#22C55E);"></div>
+ </div>
+ <div class="bm-tel-sub mono"><span>FY25 FCF $6.22B (+74%)</span><span>2026E AI/产线 CapEx &gt;$20B</span></div>
+ </div>
+
+ <div class="bm-tel-item">
+ <div class="bm-tel-top">
+ <span class="bm-tel-lbl" data-i18n-zh="累计智能车队 × FSD 活跃付费订阅户" data-i18n-en="Cumulative Fleet × Active Paid FSD Subs">累计智能车队 × FSD 活跃付费订阅户</span>
+ <span class="bm-tel-val mono">10.2M+ / 1.74M</span>
+ </div>
+ <div class="bm-tel-bar-track">
+ <div class="bm-tel-bar-fill" style="width:86%;"></div>
+ </div>
+ <div class="bm-tel-sub mono"><span>北美新车 FSD 渗透 &gt;75%</span><span>递延收入池 $7.06B · 超充桩 84,465</span></div>
+ </div>
+ </div>
+ </aside>
+ </section>
+
+ <!-- MODULE 1: 5-NODE VALUE-CHAIN PIPELINE -->
+ <section id="mod-pipeline" class="bm-panel">
+ <div class="bm-panel-head">
+ <div>
+ <span class="bm-kicker mono">MODULE 01 · END-TO-END VALUE CAPTURE PIPELINE</span>
+ <h2 class="bm-h2" data-i18n-zh="五阶商业价值传导沙盘：从一体化压铸车间到软件与电网年金" data-i18n-en="5-Node Value-Chain Pipeline: From Giga Press Floor to SaaS &amp; Grid Annuities">五阶商业价值传导沙盘：从一体化压铸车间到软件与电网年金</h2>
+ <p class="bm-head-desc" data-i18n-zh="点击下方任一价值链节点，拆解特斯拉如何将重资产制造转化为高毛利数据、能源与无人车队过路费。" data-i18n-en="Click any node to inspect how Tesla converts manufacturing scale into AI data, energy, and fleet annuities.">点击下方任一价值链节点，拆解特斯拉如何将重资产制造转化为高毛利数据、能源与无人车队过路费。</p>
+ </div>
+ <span class="mui-chip mui-chip-primary mono" data-i18n-zh="点击节点交互拆解 (01 → 05)" data-i18n-en="Interactive 5-Stage Flow">点击节点交互拆解 (01 → 05)</span>
+ </div>
+
+ <div class="bm-pipeline-track" id="pipelineTrack">
+ <button type="button" class="bm-node-btn active" data-node="0">
+ <div class="bm-node-top"><span class="bm-node-step mono">01</span><span class="bm-node-tag mono">GIGA DEFLATION</span></div>
+ <div class="bm-node-title" data-i18n-zh="第一性原理垂直制造降本" data-i18n-en="Vertical Manufacturing Deflation">第一性原理垂直制造降本</div>
+ <div class="bm-node-kpi mono">Giga Press + 4680 干法正负极</div>
+ </button>
+
+ <button type="button" class="bm-node-btn" data-node="1">
+ <div class="bm-node-top"><span class="bm-node-step mono">02</span><span class="bm-node-tag mono">DIRECT DTC</span></div>
+ <div class="bm-node-title" data-i18n-zh="零经销商直营与极简SKU定锚" data-i18n-en="Zero-Dealer DTC &amp; Hero SKUs">零经销商直营与极简SKU定锚</div>
+ <div class="bm-node-kpi mono">Model 3/Y 占销量 96.9% · 15天库存</div>
+ </button>
+
+ <button type="button" class="bm-node-btn" data-node="2">
+ <div class="bm-node-top"><span class="bm-node-step mono">03</span><span class="bm-node-tag mono">NACS &amp; INSURANCE</span></div>
+ <div class="bm-node-title" data-i18n-zh="NACS 超充标准与动态车险锁死" data-i18n-en="NACS Charging &amp; Insurance Moat">NACS 超充标准与动态车险锁死</div>
+ <div class="bm-node-kpi mono">8,904 站 · 服务 Q3 毛利 $734M</div>
+ </button>
+
+ <button type="button" class="bm-node-btn" data-node="3">
+ <div class="bm-node-top"><span class="bm-node-step mono">04</span><span class="bm-node-tag mono">FSD &amp; ROBOTAXI</span></div>
+ <div class="bm-node-title" data-i18n-zh="FSD 纯订阅 SaaS 与无人网约车" data-i18n-en="FSD SaaS &amp; Unsupervised Robotaxi">FSD 纯订阅 SaaS 与无人网约车</div>
+ <div class="bm-node-kpi mono">174万付费户 · 北美渗透 &gt;75%</div>
+ </button>
+
+ <button type="button" class="bm-node-btn" data-node="4">
+ <div class="bm-node-top"><span class="bm-node-step mono">05</span><span class="bm-node-tag mono">GRID ARBITRAGE</span></div>
+ <div class="bm-node-title" data-i18n-zh="Megapack 储能与虚拟电厂复利" data-i18n-en="Megapack &amp; VPP Grid Arbitrage">Megapack 储能与虚拟电厂复利</div>
+ <div class="bm-node-kpi mono">46.7 GWh (+49%) · Q3 毛利 33.1%</div>
+ </button>
+ </div>
+
+ <div class="bm-node-inspector" id="nodeInspector">
+ <div class="bm-ins-prose">
+ <span class="mui-chip mui-chip-primary mono" id="nodeBadge">NODE 01 · FIRST-PRINCIPLES VERTICAL MANUFACTURING</span>
+ <h3 id="nodeTitle">“制造机器的机器”：把传统车企外包给 Tier-1 的黑盒利润全部内化重构</h3>
+ <p id="nodeDesc">
+ 传统车企将逾 70% 零部件与控制器外包给博世、大陆等一级供应商，导致每辆车背负超过 150 个孤立 ECU 与层层供应商加价。特斯拉自研区域控制器（48V 架构）、电驱逆变器、热泵八通阀、奥斯汀干法正负极 4680 电芯乃至北美首座锂辉石直炼氢氧化锂精炼厂（30 GWh），用超大型一体化压铸（Giga Press）将后底板 70 余个冲压焊接件合为一铸，奠定Cybercab 单英里成本压降至 $0.30 以下的物理底座。
+ </p>
+ <div class="bm-ins-formula mono" id="nodeFormula">
+ 商业传导：自研三电/电子架构 + 一体化压铸 + 本土锂精炼抗关税 → 支撑 Q3'26 剔除积分汽车毛利率逆势回升至 18.1%
+ </div>
+ </div>
+ <div class="bm-ins-kpis" id="nodeKpis">
+ <div class="bm-ins-card"><b class="mono">18.1%</b><span>Q3'26 汽车毛利率(不含积分)</span></div>
+ <div class="bm-ins-card"><b class="mono">40 GWh</b><span>德州 4680 干法电极电芯产能</span></div>
+ <div class="bm-ins-card"><b class="mono">30 GWh</b><span>北美自建氢氧化锂精炼产能</span></div>
+ <div class="bm-ins-card"><b class="mono">&gt;225万台</b><span>全球四大整车超级工厂年产能</span></div>
+ </div>
+ </div>
+ </section>
+
+ <!-- MODULE 2: 7:5 SPLIT — WATERFALL / MARGIN SCISSORS + 4-TIER ECOSYSTEM TOLLBOOTH -->
+ <section id="mod-profit-pool" class="bm-split-75">
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 02A · REVENUE-TO-CASH WATERFALL &amp; MARGIN SCISSORS</span>
+ <h3 data-i18n-zh="FY2025 $948.3亿 现金转化瀑布与三大业务毛利率剪刀差" data-i18n-en="FY2025 $94.83B Cash Waterfall &amp; Segment Margin Scissors">FY2025 $948.3亿 现金转化瀑布与三大业务毛利率剪刀差</h3>
+ </div>
+ <div class="mui-segmented" id="pChartTabs">
+ <button type="button" class="mui-seg-btn active" data-pview="waterfall" data-i18n-zh="营收→现金流瀑布" data-i18n-en="Rev → Cash Waterfall">营收→现金流瀑布</button>
+ <button type="button" class="mui-seg-btn" data-pview="scissors" data-i18n-zh="分部毛利率剪刀差" data-i18n-en="Segment GM Scissors">分部毛利率剪刀差</button>
+ </div>
+ </div>
+
+ <div class="bm-canvas-box">
+ <canvas id="profitCanvas"></canvas>
+ </div>
+
+ <p class="bm-chart-caption">
+ 数据来源：<a class="cite-link" href="https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf" target="_blank" rel="noopener noreferrer">Tesla FY25 Update ↗</a> 与
+ <a class="cite-link" href="https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf" target="_blank" rel="noopener noreferrer">Q3 2026 Update ↗</a>。
+ 结构性质变：尽管 2023–2025 年整车主动降价抢占存量车队份额，但<strong>能源业务毛利率飙升至 29.8%（Q3'26 达 33.1%）</strong>，且经营现金流（FY25 $14.75B / TTM Q3'26 $18.71B）高达 GAAP 净利润的 3.9 倍。
+ </p>
+ </div>
+
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 02B · HIGH-MARGIN RECURRING &amp; INFRASTRUCTURE STACK</span>
+ <h3 data-i18n-zh="超越卖车的四层高毛利收费站（非整车营收突破 $29B 年化）" data-i18n-en="4-Tier Post-Vehicle Profit Engines (&gt;$29B Annualized Run-Rate)">超越卖车的四层高毛利收费站（非整车营收突破 $29B 年化）</h3>
+ </div>
+ <div class="mui-segmented" id="tierFilter">
+ <button type="button" class="mui-seg-btn active" data-tcat="all" data-i18n-zh="全部" data-i18n-en="All">全部</button>
+ <button type="button" class="mui-seg-btn" data-tcat="ai" data-i18n-zh="AI与软件" data-i18n-en="AI &amp; SaaS">AI与软件</button>
+ <button type="button" class="mui-seg-btn" data-tcat="grid" data-i18n-zh="能源与基建" data-i18n-en="Grid &amp; Infra">能源与基建</button>
+ </div>
+ </div>
+
+ <div class="bm-tier-list" id="tierList">
+ <div class="bm-tier-card" data-tier="ai">
+ <div class="bm-tier-top">
+ <span class="bm-tier-name" data-i18n-zh="① FSD $99/月纯订阅 SaaS 与车队里程抽成" data-i18n-en="① FSD $99/mo Pure Subscription &amp; Robotaxi Take-Rate">① FSD $99/月纯订阅 SaaS 与车队里程抽成</span>
+ <span class="mui-chip mui-chip-success mono">边际毛利 ~85%+</span>
+ </div>
+ <div class="bm-tier-desc">2026 年取消一次性买断、全面转向月度经常性订阅（ARR），活跃付费户跃升至 174 万；奥斯汀 Cybercab 无人网约车队已投入 6am–午夜商业运营。</div>
+ </div>
+
+ <div class="bm-tier-card" data-tier="grid">
+ <div class="bm-tier-top">
+ <span class="bm-tier-name" data-i18n-zh="② Megapack 公用事业储能与 Autobidder 电力算法" data-i18n-en="② Megapack Utility Storage &amp; Autobidder Trading">② Megapack 公用事业储能与 Autobidder 电力算法</span>
+ <span class="mui-chip mui-chip-primary mono">Q3'26 毛利率 33.1%</span>
+ </div>
+ <div class="bm-tier-desc">AI 数据中心缺电潮引爆电网级配储刚需，拉斯拉普与上海双 40 GWh 超级储能工厂满产，休斯顿 50 GWh Megapack 3/Megablock 接力放量。</div>
+ </div>
+
+ <div class="bm-tier-card" data-tier="grid">
+ <div class="bm-tier-top">
+ <span class="bm-tier-name" data-i18n-zh="③ Supercharger 北美充电标准 (SAE J3400) 过路费" data-i18n-en="③ Supercharger NACS (SAE J3400) Cross-OEM Tollbooth">③ Supercharger 北美充电标准 (SAE J3400) 过路费</span>
+ <span class="mui-chip mui-chip-violet mono">8,904站 / 84,465桩</span>
+ </div>
+ <div class="bm-tier-desc">福特、通用、Rivian、奔驰等全数接入特斯拉 NACS 接口，把昔日重资产成本中心彻底转化为向全行业电动车收电费差价的“数字加油站垄断网”。</div>
+ </div>
+
+ <div class="bm-tier-card" data-tier="ai">
+ <div class="bm-tier-top">
+ <span class="bm-tier-name" data-i18n-zh="④ FSD 联动动态车险 (Tesla Insurance) 与法规积分" data-i18n-en="④ FSD-Linked Telematics Insurance &amp; Regulatory Credits">④ FSD 联动动态车险 (Tesla Insurance) 与法规积分</span>
+ <span class="mui-chip mui-chip-warning mono">开启FSD享保费折扣</span>
+ </div>
+ <div class="bm-tier-desc">利用实时驾驶行为与 FSD 开启里程动态下调保费（部分州保费节省可直接抵消 $99 FSD 月费），同时 FY25 零排放积分净赚 $19.93亿 纯利。</div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- MODULE 3: 5:7 REVERSED SPLIT — ECOSYSTEM COHORT LTV & INVENTORY/MARGIN EFFICIENCY -->
+ <section id="mod-cohort" class="bm-split-57">
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 03A · SOLAR-STORAGE-EV-FSD RATCHET</span>
+ <h3 data-i18n-zh="家庭能源与出行闭环：单客分层 5 年累计毛利模型" data-i18n-en="Home Energy &amp; Autonomy Loop: 5-Year Cohort LTV">家庭能源与出行闭环：单客分层 5 年累计毛利模型</h3>
+ </div>
+ </div>
+
+ <div class="mui-segmented" id="cohortTabs">
+ <button type="button" class="mui-seg-btn" data-cohort="solo" data-i18n-zh="纯硬件车主 (单车)" data-i18n-en="Hardware-Only (EV)">纯硬件车主 (单车)</button>
+ <button type="button" class="mui-seg-btn active" data-cohort="fsd" data-i18n-zh="FSD+超充订阅户" data-i18n-en="EV + FSD + Supercharger">FSD+超充订阅户</button>
+ <button type="button" class="mui-seg-btn" data-cohort="home" data-i18n-zh="光储充AI全栈户" data-i18n-en="Full Solar+PW3+EV+FSD">光储充AI全栈户</button>
+ </div>
+
+ <div class="bm-cohort-metrics" id="cohortMetrics">
+ <div class="bm-cohort-stat">
+ <div class="lbl">典型资产配置</div>
+ <div class="val" style="font-size:0.95rem;">Model Y + FSD 订阅 + 车险/超充</div>
+ <div class="delta">北美超 75% 新车交付即激活 FSD</div>
+ </div>
+ <div class="bm-cohort-stat">
+ <div class="lbl">FSD 开启保费对冲效应</div>
+ <div class="val mono">-$35~-$90/月</div>
+ <div class="delta">按 FSD 安全里程返还车险折扣</div>
+ </div>
+ <div class="bm-cohort-stat">
+ <div class="lbl">年均经常性软件与服务收入</div>
+ <div class="val mono">$2,180 / 年</div>
+ <div class="delta">$99×12 FSD + 高级车载娱乐 + 超充/维保</div>
+ </div>
+ <div class="bm-cohort-stat">
+ <div class="lbl">5年累计单客毛利 LTV</div>
+ <div class="val mono">$14,850</div>
+ <div class="delta">约为纯卖车一次性毛利的 2.05 倍</div>
+ </div>
+ </div>
+
+ <div class="bm-ratchet-note" id="cohortNote">
+ <strong>保险×FSD 飞轮死锁（Telematics Flywheel）：</strong>特斯拉在得州、加州、佛州等地打通了“开启 FSD 里程越高 → 事故率越低 → 次月 Tesla Insurance 保费越便宜”的闭环
+ <a class="cite-link" href="https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf" target="_blank" rel="noopener noreferrer">FY25 Update P.11 ↗</a>，甚至可直接抵消 $99/月 FSD 订阅费，令传统车企与传统财险公司根本无法模仿。
+ </div>
+ </div>
+
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 03B · COHORT LTV &amp; CHANNEL VELOCITY</span>
+ <h3 data-i18n-zh="三类客户 5 年毛利累积曲线与全球车企库存周转天数对比" data-i18n-en="5-Year Cumulative Gross Profit LTV &amp; Global OEM Inventory Days">三类客户 5 年毛利累积曲线与全球车企库存周转天数对比</h3>
+ </div>
+ <div class="mui-segmented" id="cChartTabs">
+ <button type="button" class="mui-seg-btn active" data-cview="ltv" data-i18n-zh="5年单客毛利累积" data-i18n-en="5Y Cohort LTV">5年单客毛利累积</button>
+ <button type="button" class="mui-seg-btn" data-cview="inv" data-i18n-zh="整车库存天数对比" data-i18n-en="Inventory Days">整车库存天数对比</button>
+ </div>
+ </div>
+
+ <div class="bm-canvas-box">
+ <canvas id="cohortCanvas"></canvas>
+ </div>
+
+ <p class="bm-chart-caption">
+ 渠道效率对比：特斯拉全球 1,553 家直营门店与服务中心实行官网统一定价，2025 全年整车库存仅 <strong>15 天供应量（Q3'25 低至 10 天）</strong>
+ <a class="cite-link" href="https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf" target="_blank" rel="noopener noreferrer">FY25 运营表 ↗</a>，而传统北美经销商院内压库普遍高达 65–85 天。
+ </p>
+ </div>
+ </section>
+
+ <!-- MODULE 4: 6:6 DUAL WORKBENCH — CASH FORTRESS / WORKING CAPITAL + 5Y AI COMPOUNDER -->
+ <section id="mod-capital" class="bm-split-66">
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 04A · CASH FORTRESS &amp; WORKING CAPITAL FLOAT</span>
+ <h3 data-i18n-zh="$454.5亿 现金堡垒跃迁史与 -44天应收应付账期剪刀差" data-i18n-en="$45.45B Cash Fortress &amp; -44d AR/AP Working Capital Spread">$454.5亿 现金堡垒跃迁史与 -44天应收应付账期剪刀差</h3>
+ </div>
+ <div class="mui-segmented" id="kChartTabs">
+ <button type="button" class="mui-seg-btn active" data-kview="cash" data-i18n-zh="现金及投资储备 ($B)" data-i18n-en="Cash &amp; Investments">现金及投资储备 ($B)</button>
+ <button type="button" class="mui-seg-btn" data-kview="wc" data-i18n-zh="账期与递延浮存金" data-i18n-en="AR/AP &amp; Deferred Float">账期与递延浮存金</button>
+ </div>
+ </div>
+
+ <div class="bm-canvas-box">
+ <canvas id="capitalCanvas"></canvas>
+ </div>
+
+ <p class="bm-chart-caption">
+ 资产负债表底牌：消费者提车现款结清使应收账款周转（DSO）仅 <strong>17 天</strong>，而对上游供应商应付账期（DPO）达 <strong>61 天</strong>，叠加 <strong>$70.55亿 递延收入余额</strong>（FSD/超充预收款）与 $454.5亿 现金池（利息年入超 $16.8亿），让特斯拉零股权稀释自筹 AI 超算基建
+ <a class="cite-link" href="https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf" target="_blank" rel="noopener noreferrer">资产负债表 P.29 ↗</a>。
+ </p>
+ </div>
+
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 04B · INTERACTIVE 5-YEAR PHYSICAL AI COMPOUNDER</span>
+ <h3 data-i18n-zh="2026–2031E 硬件×FSD×储能三引擎盈利弹性推演器" data-i18n-en="2026–2031E Hardware × FSD × Energy Earnings Simulator">2026–2031E 硬件×FSD×储能三引擎盈利弹性推演器</h3>
+ </div>
+ <div class="mui-segmented" id="simPresets">
+ <button type="button" class="mui-seg-btn" data-preset="bear" data-i18n-zh="硬件内卷" data-i18n-en="Bear">硬件内卷</button>
+ <button type="button" class="mui-seg-btn active" data-preset="base" data-i18n-zh="双轮兑现" data-i18n-en="Base">双轮兑现</button>
+ <button type="button" class="mui-seg-btn" data-preset="bull" data-i18n-zh="Robotaxi奇点" data-i18n-en="Bull">Robotaxi奇点</button>
+ </div>
+ </div>
+
+ <div class="bm-sim-sliders">
+ <div class="bm-slider-row">
+ <div class="bm-slider-lbl"><span data-i18n-zh="FSD订阅与Robotaxi软件营收年增速" data-i18n-en="FSD &amp; Robotaxi Software CAGR">FSD订阅与Robotaxi软件营收年增速</span><b class="mono" id="lblAiCagr">38.0%</b></div>
+ <input type="range" id="inpAiCagr" min="15" max="65" step="1" value="38" />
+ </div>
+ <div class="bm-slider-row">
+ <div class="bm-slider-lbl"><span data-i18n-zh="Megapack储能与服务年化增速" data-i18n-en="Energy &amp; Services Revenue CAGR">Megapack储能与服务年化增速</span><b class="mono" id="lblEngCagr">24.0%</b></div>
+ <input type="range" id="inpEngCagr" min="10" max="40" step="1" value="24" />
+ </div>
+ <div class="bm-slider-row">
+ <div class="bm-slider-lbl"><span data-i18n-zh="整车与硬件底座年化增速 (含Cybercab/Semi)" data-i18n-en="Core Vehicle &amp; Bot Hardware CAGR">整车与硬件底座年化增速 (含Cybercab/Semi)</span><b class="mono" id="lblAutoCagr">12.0%</b></div>
+ <input type="range" id="inpAutoCagr" min="0" max="25" step="1" value="12" />
+ </div>
+ </div>
+
+ <div class="bm-sim-outputs">
+ <div class="bm-sim-out"><b class="mono" id="simRevOut">$242B</b><span data-i18n-zh="2031E 总营收" data-i18n-en="2031E Revenue">2031E 总营收</span></div>
+ <div class="bm-sim-out"><b class="mono" id="simGmOut">28.4%</b><span data-i18n-zh="2031E 综合毛利率" data-i18n-en="2031E Gross Margin">2031E 综合毛利率</span></div>
+ <div class="bm-sim-out"><b class="mono" id="simEbitdaOut">$58.6B</b><span data-i18n-zh="2031E Adj. EBITDA" data-i18n-en="2031E Adj. EBITDA">2031E Adj. EBITDA</span></div>
+ <div class="bm-sim-out"><b class="mono" id="simEpsOut">$9.45</b><span data-i18n-zh="2031E Non-GAAP EPS" data-i18n-en="2031E Non-GAAP EPS">2031E Non-GAAP EPS</span></div>
+ </div>
+
+ <div class="bm-canvas-box" style="height:175px;">
+ <canvas id="simMiniCanvas"></canvas>
+ </div>
+ </div>
+ </section>
+
+ <!-- MODULE 5: GLOBAL AUTO & TECH MATRIX + 3 STRESS AUDITS -->
+ <section id="mod-matrix" class="bm-panel">
+ <div class="bm-panel-head">
+ <div>
+ <span class="bm-kicker mono">MODULE 05 · ARCHETYPE BENCHMARKING &amp; STRESS AUDIT</span>
+ <h2 class="bm-h2" data-i18n-zh="全球汽车与硬科技巨头商业模型对标及三大核心脆弱点压测" data-i18n-en="Global Auto &amp; Tech Business Model Matrix &amp; Stress Audit">全球汽车与硬科技巨头商业模型对标及三大核心脆弱点压测</h2>
+ <p class="bm-head-desc" data-i18n-zh="对比传统车企、中国垂直整合霸主与硅谷平台巨头的底层经济结构，并客观核验特斯拉面临的短期资本与监管逆风。" data-i18n-en="Benchmarking Tesla against BYD, Toyota, GM, NVIDIA, and Apple while stress-testing CapEx &amp; regulatory risks.">对比传统车企、中国垂直整合霸主与硅谷平台巨头的底层经济结构，并客观核验特斯拉面临的短期资本与监管逆风。</p>
+ </div>
+ <div class="mui-segmented" id="peerFilter">
+ <button type="button" class="mui-seg-btn active" data-pcat="all" data-i18n-zh="全部标杆 (6)" data-i18n-en="All Peers (6)">全部标杆 (6)</button>
+ <button type="button" class="mui-seg-btn" data-pcat="tech" data-i18n-zh="AI/全栈生态" data-i18n-en="AI/Full-Stack">AI/全栈生态</button>
+ <button type="button" class="mui-seg-btn" data-pcat="auto" data-i18n-zh="全球整车巨头" data-i18n-en="Global Auto OEMs">全球整车巨头</button>
+ </div>
+ </div>
+
+ <div class="bm-table-wrap">
+ <table class="bm-table" id="peerTable">
+ <thead>
+ <tr>
+ <th>公司与代码</th>
+ <th>核心商业模式原型</th>
+ <th>最新毛利率基准</th>
+ <th>渠道与库存结构</th>
+ <th>单名员工净利产出</th>
+ <th>模式核心护城河与脆弱点</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr class="is-tesla" data-row-cat="tech auto">
+ <td><strong>Tesla (TSLA)</strong> <span class="mui-chip mui-chip-primary mono">本研究标的</span></td>
+ <td>DTC智能电车底座 + 33%毛利储能 + FSD/Robotaxi</td>
+ <td class="mono">19.6% (储能 33.1%)</td>
+ <td class="mono" style="color:var(--mui-success-text);">100%直营 · 15天库存</td>
+ <td class="mono" style="color:var(--mui-success-text);">$28,149 / 人</td>
+ <td>1,020万车队真实视频与NACS垄断；短期受 &gt;$20B AI CapEx 压制利润</td>
+ </tr>
+ <tr data-row-cat="auto">
+ <td><strong>BYD 比亚迪 (1211.HK)</strong></td>
+ <td>刀片电池+半导体+整车 75%零部件极限自供矩阵</td>
+ <td class="mono">18.5% (2026前三季)</td>
+ <td class="mono">经销商+直营混合</td>
+ <td class="mono">$5,346 / 人 (102万员工)</td>
+ <td>制造成本比肩甚至低于上海特斯拉；海外高毛利扩张中但缺乏全球FSD级SaaS订阅</td>
+ </tr>
+ <tr data-row-cat="auto">
+ <td><strong>Toyota 丰田 (TM)</strong></td>
+ <td>TPS精益制造 + 全球混动(HEV)利润现金牛 + 金融租赁</td>
+ <td class="mono">~20% (营业利润率 10–12%)</td>
+ <td class="mono">全球独立经销商网络</td>
+ <td class="mono">~$80,000+ / 人</td>
+ <td>混动周期防守极强、供应链议价权无敌；纯电软件定义架构与端到端智驾转型偏慢</td>
+ </tr>
+ <tr data-row-cat="auto">
+ <td><strong>General Motors (GM)</strong></td>
+ <td>北美高毛利全尺寸皮卡/SUV燃油盘 + 收缩型电动车</td>
+ <td class="mono">~11%–13%</td>
+ <td class="mono" style="color:var(--mui-warning-text);">特许经销商压库 (70天+)</td>
+ <td class="mono">~$17,288 / 人 (FY25净利$2.7B)</td>
+ <td>皮卡现金流稳健并开展大额回购；2025Q4计提超$7.2B电动车产能重组减值</td>
+ </tr>
+ <tr data-row-cat="tech">
+ <td><strong>NVIDIA (NVDA)</strong></td>
+ <td>Fabless 台积电代工 + CUDA软件护城河 + 数据中心军火商</td>
+ <td class="mono">71.1% (FY26 GAAP)</td>
+ <td class="mono">云巨头直采预付</td>
+ <td class="mono" style="color:var(--mui-success-text);">~$2.86M / 人 (4.2万员工)</td>
+ <td>算力基础设施绝对霸主（特斯拉Cortex亦采购其GPU）；受云客户自研ASIC长期博弈</td>
+ </tr>
+ <tr data-row-cat="tech">
+ <td><strong>Apple (AAPL)</strong></td>
+ <td>果链代工轻资产硬件入口(39.3% GM) + 25亿设备服务税</td>
+ <td class="mono">48.8% (服务 76.2%)</td>
+ <td class="mono" style="color:var(--mui-success-text);">540直营店 · ~9天库存</td>
+ <td class="mono" style="color:var(--mui-success-text);">~$791,400 / 人</td>
+ <td>消费电子现金复利巅峰（CapEx仅1.9%）；主动放弃造车，聚焦数字屏幕与穿戴入口</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+
+ <div class="bm-stress-grid">
+ <div class="bm-stress-card">
+ <div>
+ <span class="mui-chip mui-chip-error mono">STRESS 01 · &gt;$20B CAPEX &amp; OPEX SURGE</span>
+ <h4>重资本物理 AI 投入期对短期自由现金流与营业利润率的挤压</h4>
+ <p>Q3 2026 特斯拉毛利虽增加 $4.4亿 至 $54.9亿，但研发费用激增 +69% 至 $27.6亿、叠加 2025 CEO 绩效期权 SBC 非现金摊销，令 GAAP 营业利润率短期压缩至 2.6%；同时全年 CapEx 指引突破 $200亿（Q3 单季 $47.3亿），管理层还签署了 $300亿 备用授信额度应对重投资峰值
+ <a class="cite-link" href="https://www.geminiq.com/blog/tesla-earnings-q3-2026" target="_blank" rel="noopener noreferrer">Q3'26 10-Q 审计 ↗</a>。</p>
+ </div>
+ <label class="bm-check-label"><input type="checkbox" data-stress-chk="s1" /> 纳入季度跟踪：AI 研发与 CapEx 洪峰期自由现金流正负拐点</label>
+ </div>
+
+ <div class="bm-stress-card">
+ <div>
+ <span class="mui-chip mui-chip-warning mono">STRESS 02 · HW3 UPGRADE &amp; L4 REGULATION</span>
+ <h4>HW3 车主硬件升级履约成本与无监督 FSD 法规放行节奏</h4>
+ <p>马斯克在 2026Q1 电话会坦承 2019–2023 年售出的 HW3 车型显存带宽仅为 HW4 的 1/8，无法支持无监督 FSD，未来需为已买断 FSD 的老车主提供物理算力板升级或置换折扣
+ <a class="cite-link" href="https://gloom.sh/stocks/tsla/transcripts/q1-2026" target="_blank" rel="noopener noreferrer">Q1'26 电话会纪要 ↗</a>；同时跨州与中欧无安全员商业化牌照仍受制于长尾拥堵路口处理能力与监管审批。</p>
+ </div>
+ <label class="bm-check-label"><input type="checkbox" data-stress-chk="s2" /> 纳入季度跟踪：FSD V15 无监督接管里程间隔与跨州牌照</label>
+ </div>
+
+ <div class="bm-stress-card">
+ <div>
+ <span class="mui-chip mui-chip-violet mono">STRESS 03 · EV COMPETITION &amp; TARIFF WALLS</span>
+ <h4>全球电动车红海竞争、关税扰动与碳积分退坡风险</h4>
+ <p>2025 年受欧洲销量下滑与中国市场激烈竞争影响，特斯拉整车交付量曾同比回落 8.6% 至 163.6 万辆（2026 年借 Model Y Juniper/YL 焕新强劲反弹），且美国排放政策调整令传统车企购买法规碳积分（FY25 $19.9亿）需求趋降
+ <a class="cite-link" href="https://tridenstechnology.com/tesla-sales-statistics/" target="_blank" rel="noopener noreferrer">全球销量统计 ↗</a>。</p>
+ </div>
+ <label class="bm-check-label"><input type="checkbox" data-stress-chk="s3" /> 纳入季度跟踪：剔除积分后汽车毛利率能否稳守 18%–20%</label>
+ </div>
+ </div>
+ </section>
+
+ <!-- PRIMARY SOURCES FOOTER -->
+ <section class="bm-panel" aria-label="权威财报与行业信源">
+ <div class="bm-panel-head" style="margin-bottom:14px;padding-bottom:10px;">
+ <div>
+ <span class="bm-kicker mono">VERIFIED PRIMARY SOURCES</span>
+ <h2 class="bm-h2" data-i18n-zh="权威 SEC 财报、官方股东信与行业对标信源" data-i18n-en="Verified SEC Filings, Shareholder Decks &amp; Industry Sources">权威 SEC 财报、官方股东信与行业对标信源</h2>
+ </div>
+ </div>
+ <div class="bm-sources-grid">
+ <a class="bm-source-item" href="https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm" target="_blank" rel="noopener noreferrer">
+ <b>Tesla FY2025 Form 10-K Annual Report (SEC EDGAR) ↗</b>
+ <span>官方审计披露 FY25 总营收 $94.83B、分部成本毛利、134,785 名全球员工及 $7.06B 递延收入构成</span>
+ </a>
+ <a class="bm-source-item" href="https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf" target="_blank" rel="noopener noreferrer">
+ <b>Tesla Q4 &amp; Full-Year 2025 Update Deck ↗</b>
+ <span>2021–2025 五年完整财务与运营序列：46.7 GWh 储能部署、17天 DSO / 61天 DPO 与 $44.06B 现金池</span>
+ </a>
+ <a class="bm-source-item" href="https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf" target="_blank" rel="noopener noreferrer">
+ <b>Tesla Q3 2026 Official Shareholder Update ↗</b>
+ <span>连续两季 TTM 营收破 $100B、北美新车 FSD 附着率超 75%、奥斯汀 Cybercab 商运与服务毛利 $734M 新高</span>
+ </a>
+ <a class="bm-source-item" href="https://www.geminiq.com/blog/tesla-earnings-q3-2026" target="_blank" rel="noopener noreferrer">
+ <b>Q3 2026 Form 10-Q XBRL Financial Breakdown ↗</b>
+ <span>Q3'26 营收 $28.05B、19.6% 综合毛利率、$6.26B 创纪录经营现金流、$45.45B 现金及 &gt;$20B CapEx 指引</span>
+ </a>
+ <a class="bm-source-item" href="https://www.assemblymag.com/articles/100196-toyota-tesla-and-byd-rank-among-worlds-best-for-revenue-and-profit-per-employee" target="_blank" rel="noopener noreferrer">
+ <b>Assembly Magazine: OEM Revenue &amp; Profit per Employee ↗</b>
+ <span>特斯拉单名员工创造净利润 $28,149，约为比亚迪 ($5,346) 的 5.3 倍，位居全球车企效率前列</span>
+ </a>
+ <a class="bm-source-item" href="https://www.marklines.com/en/news/353326" target="_blank" rel="noopener noreferrer">
+ <b>MarkLines &amp; SEC Peer Filings (BYD / GM / Toyota) ↗</b>
+ <span>比亚迪 2026 前三季度 18.5% 毛利率、通用汽车 FY25 财报与丰田 20-F 跨国车企横向基准</span>
+ </a>
+ </div>
+ </section>
+
+ </main>
+ </div>
+
+ <script>
+ (function () {
+ 'use strict';
+
+ var STORAGE_THEME_KEY = 'mui_portal_theme_v4';
+ var STORAGE_LANG_KEY = 'mui_portal_lang_v1';
+ var STORAGE_SIDEBAR_KEY = 'mui_portal_sidebar_collapsed_v1';
+ var STORAGE_STRESS_KEY = 'tsla_bm_stress_v1';
+
+ var state = { theme: 'light', lang: 'zh', pView: 'waterfall', cView: 'ltv', kView: 'cash' };
+ var hitRegions = { profitCanvas: [], cohortCanvas: [], capitalCanvas: [] };
+
+ function showToast(msg) {
+ var bar = document.getElementById('muiSnackbar');
+ if (!bar) return;
+ bar.textContent = msg;
+ bar.classList.add('show');
+ clearTimeout(bar._t);
+ bar._t = setTimeout(function () { bar.classList.remove('show'); }, 2200);
+ }
+
+ function getPalette() {
+ var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+ return {
+ dark: dark,
+ text: dark ? '#F3F6F9' : '#0F1924',
+ sub: dark ? '#B2BAC2' : '#334155',
+ tick: dark ? '#94A3B8' : '#475569',
+ grid: dark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(100, 116, 139, 0.15)',
+ blue: dark ? '#3399FF' : '#0073E6',
+ blueSoft: dark ? 'rgba(51, 153, 255, 0.24)' : 'rgba(0, 115, 230, 0.16)',
+ green: dark ? '#22C55E' : '#16A34A',
+ amber: dark ? '#FFB74D' : '#D97706',
+ violet: dark ? '#A78BFA' : '#7C3AED',
+ red: dark ? '#FF6B6B' : '#DC2626'
+ };
+ }
+
+ function applyTheme(t, silent) {
+ state.theme = (t === 'dark') ? 'dark' : 'light';
+ document.documentElement.setAttribute('data-theme', state.theme);
+ var ic = document.getElementById('appbarThemeIcon');
+ if (ic) {
+ ic.innerHTML = state.theme === 'dark'
+ ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+ : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>';
+ }
+ var sl = document.getElementById('sideLightBtn'), sd = document.getElementById('sideDarkBtn');
+ if (sl) sl.classList.toggle('active', state.theme === 'light');
+ if (sd) sd.classList.toggle('active', state.theme === 'dark');
+ drawAllCharts();
+ if (!silent) showToast(state.theme === 'dark' ? '已切换至深空暗色模式' : '已切换至 MUI 清晰浅色模式');
+ }
+
+ function applyLang(lang, silent) {
+ state.lang = (lang === 'en') ? 'en' : 'zh';
+ document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
+ var zhB = document.getElementById('langZhBtn'), enB = document.getElementById('langEnBtn');
+ if (zhB) { zhB.classList.toggle('active', state.lang === 'zh'); zhB.setAttribute('aria-pressed', String(state.lang === 'zh')); }
+ if (enB) { enB.classList.toggle('active', state.lang === 'en'); enB.setAttribute('aria-pressed', String(state.lang === 'en')); }
+ var nodes = document.querySelectorAll('[data-i18n-zh]');
+ for (var i = 0; i < nodes.length; i++) {
+ var val = nodes[i].getAttribute(state.lang === 'en' ? 'data-i18n-en' : 'data-i18n-zh');
+ if (val !== null) {
+ if (val.indexOf('<span') !== -1) nodes[i].innerHTML = val;
+ else nodes[i].textContent = val;
+ }
+ }
+ drawAllCharts();
+ if (!silent) showToast(state.lang === 'en' ? 'Switched to English' : '已切换为中文');
+ }
+
+ // Subfolder Hub Filter & Safe Suite Notice (No Auto-Scroll on Load!)
+ var hubEl = document.getElementById('companySubfolderHub');
+ if (hubEl) {
+ hubEl.addEventListener('click', function (e) {
+ var catBtn = e.target.closest('[data-co-cat]');
+ if (catBtn) {
+ var cat = catBtn.getAttribute('data-co-cat');
+ hubEl.querySelectorAll('[data-co-cat]').forEach(function (b) { b.classList.toggle('active', b === catBtn); });
+ hubEl.querySelectorAll('[data-co-item-cat]').forEach(function (it) {
+ it.classList.toggle('co-hub-hidden', !(cat === 'ALL' || it.getAttribute('data-co-item-cat') === cat));
+ });
+ return;
+ }
+ var jumpBtn = e.target.closest('[data-suite-jump]');
+ if (jumpBtn) {
+ var code = jumpBtn.getAttribute('data-suite-jump');
+ if (code === '01') {
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+ showToast('当前正在阅读 01/04：特斯拉商业模式解构');
+ } else {
+ showToast('请在对话附件卡片中点开第 ' + code + '/04 篇独立网页查看或下载');
+ }
+ }
+ });
+ }
+
+ // 1. Command Deck 3-Lens Switcher
+ var LENSES = [
+ {
+ formula: '单车全生命周期毛利 LTV = 首购整车毛利 (~$7,200) + FSD 月度订阅 ($99/月 × 85%+边际毛利) + NACS 超充/动态车险 + 免费贡献 500年/日影子训练视频',
+ body: '传统车企把车批发给 4S 经销商那一刻商业关系即告终结（还需让渡 8%–12% 渠道价差与每年数十亿美元传统广告费），而特斯拉每交付一辆 Model Y 都是<strong>“带硬件毛利的移动数据采集终端与软件宿主”</strong>——车主买单硬件折旧的同时，实时向 Cortex 超算反哺长尾路况数据。'
+ },
+ {
+ formula: '综合毛利上移驱动 = 汽车底座 (Q3\'26 18.1% 剔除积分毛利) + Megapack 储能爆发 (33.1% 毛利率) + 服务扭亏转盈 (15.9% 毛利率 / $7.34亿单季毛利)',
+ body: '过去空头认为降价会永久摧毁特斯拉毛利率，却忽视了非整车高毛利曲线的陡峭抬升：2025 年能源储能毛利已达 $38.0亿（29.8% GM），2026Q3 更冲上 <strong>33.1% 历史最高毛利率</strong>，叠加 174 万 FSD 月度订阅户持续摊薄固定研发，构建起强劲的第二利润支柱。'
+ },
+ {
+ formula: '自筹重基建公式 = TTM 经营现金流 ($18.71B) + 账上现金 ($45.45B) + 递延收入浮存金 ($7.06B) + 负向应收应付敞口 (DSO 17天 - DPO 61天 = -44天)',
+ body: '转型物理 AI 需要建设超 220MW 的得州 Cortex 超算中心及 Cybercab、Semi、Optimus、Megapack 3 六条全新产线（2026 CapEx &gt;$200亿）。得益于直营现款收车与供应链 61 天账期，特斯拉在<strong>追索权债务仅 $300万美元（近乎零有息负担）</strong>的状态下全额内生造血推进世纪豪赌。'
+ }
+ ];
+ var lensTabs = document.getElementById('lensTabs');
+ if (lensTabs) {
+ lensTabs.addEventListener('click', function (e) {
+ var b = e.target.closest('[data-lens]');
+ if (!b) return;
+ var idx = parseInt(b.getAttribute('data-lens'), 10) || 0;
+ lensTabs.querySelectorAll('.mui-seg-btn').forEach(function (el) { el.classList.toggle('active', el === b); });
+ document.getElementById('lensFormula').textContent = LENSES[idx].formula;
+ document.getElementById('lensBody').innerHTML = LENSES[idx].body;
+ });
+ }
+
+ // 2. 5-Node Value-Chain Pipeline Inspector
+ var NODES = [
+ {
+ badge: 'NODE 01 · FIRST-PRINCIPLES VERTICAL MANUFACTURING',
+ title: '“制造机器的机器”：把传统车企外包给 Tier-1 的黑盒利润全部内化重构',
+ desc: '传统车企将逾 70% 零部件与控制器外包给博世、大陆等一级供应商，导致每辆车背负超过 150 个孤立 ECU 与层层供应商加价。特斯拉自研区域控制器（48V 架构）、电驱逆变器、热泵八通阀、奥斯汀干法正负极 4680 电芯乃至北美首座锂辉石直炼氢氧化锂精炼厂（30 GWh），用超大型一体化压铸（Giga Press）将后底板 70 余个冲压焊接件合为一铸，奠定 Cybercab 单英里成本压降至 $0.30 以下的物理底座。',
+ formula: '商业传导：自研三电/电子架构 + 一体化压铸 + 本土锂精炼抗关税 → 支撑 Q3\'26 剔除积分汽车毛利率逆势回升至 18.1%',
+ kpis: [['18.1%', 'Q3\'26 汽车毛利率(不含积分)'], ['40 GWh', '德州 4680 干法电极电芯产能'], ['30 GWh', '北美自建氢氧化锂精炼产能'], ['>225万台', '全球四大整车超级工厂年产能']]
+ },
+ {
+ badge: 'NODE 02 · ZERO-DEALER DTC & HERO SKU CONCENTRATION',
+ title: '零经销商官网直营 + 极简爆款策略：单一 Model 3/Y 平台吃透全球供应链规模极限',
+ desc: '当传统车企同时维护 40–60 款冗余车型并在特许经销商渠道沉淀 70 天以上库存时，特斯拉以 Model 3 与 Model Y（含焕新版 Juniper 与 6 座版 Model Y L）贡献了 96.9% 的乘用车交付量（Q3\'26 48.65万辆中占 47.82万辆），单品采购量级直逼 iPhone；配合全球 1,553 家自营门店线上统一定价与零传统广告投放，将 SG&A 费率牢牢锁在 ~6% 低位。',
+ formula: '商业传导：极简大单品摊薄模具研发 + 官网直营砍掉 10% 经销商截留 → 全年库存周转仅 15 天，回款 DSO 仅 17 天',
+ kpis: [['96.9%', 'Model 3/Y 占总交付量绝对权重'], ['15 天', 'FY25 全球新车库存供应天数'], ['1,553 家', '全球自营体验与服务中心'], ['$0 返点', '100% 官网透明直营无经销商层']]
+ },
+ {
+ badge: 'NODE 03 · SAE J3400 (NACS) & TELEMATICS INSURANCE',
+ title: '基础设施反客为主：把超充与售后网络从“卖车配套”升级为“全行业过路费”',
+ desc: '早期市场诟病自建超充站与直营钣喷中心拖累重资产利润率；然而当特斯拉超充桩突破 84,465 根并以 99.9% 在线率一统北美充电标准（SAE J3400 NACS）后，几乎所有主流车企均排队接入并向特斯拉缴纳充电服务费。叠加覆盖多州的 Tesla Insurance 动态车险与移动上门维修，服务板块从昔日亏损跃升为单季贡献 $7.34亿毛利的利润引擎。',
+ formula: '商业传导：8,904 座超充站跨品牌收费 + 存量千万车队维保车险 → Q3\'26 服务及其他营收大涨 +33% 至 $46.1亿（毛利率 15.9%）',
+ kpis: [['84,465 根', '全球 Supercharger 超充连接器'], ['$4.61B', 'Q3\'26 服务及其他单季营收 (+33%)'], ['$734M', 'Q3\'26 服务业务创纪录毛利额'], ['15.9%', 'Q3\'26 服务及其他毛利率新高']]
+ },
+ {
+ badge: 'NODE 04 · FSD PURE SUBSCRIPTION & CYBERCAB ROBOTAXI',
+ title: '端到端神经网络变现：从 $99/月 SaaS 经常性订阅迈向无人驾驶出行抽成',
+ desc: '依托全球千万级车队回传的极端长尾视频与得州 Cortex 超算训练，FSD V14 端到端大模型实现“车位到车位”全场景辅助驾驶，并在北美实现逾 75% 的新车附着率及欧洲 9 国落地。2026 年特斯拉果断取消买断选项、全面切换至月度订阅制，激活 174 万付费订阅用户；同时无安全员 Robotaxi 与内置 Grok 语音智能体的 Cybercab 已在奥斯汀开启商业化运营。',
+ formula: '商业传导：174万订阅户 × $99/月高毛利 ARR + 奥斯汀/达拉斯 Robotaxi 无人车队（目标成本 <$0.30/英里）打开十倍估值空间',
+ kpis: [['174 万户', 'Q3\'26 活跃付费 FSD 订阅用户'], ['>75%', '北美成熟市场新车 FSD 附着率'], ['~200万英里', 'Robotaxi 累计无安全员运营里程'], ['$7.06B', '账面递延收入预收蓄水池']]
+ },
+ {
+ badge: 'NODE 05 · MEGAPACK UTILITY STORAGE & VIRTUAL POWER PLANT',
+ title: '被严重低估的隐形冠军：Megapack 与 Autobidder 构建全球高毛利 AI 电网底座',
+ desc: 'AI 超算中心耗电激增与风光新能源并网波动，使电网级巨型储能成为全球电力基建最紧缺环节。特斯拉加州拉斯拉普与上海两座 40 GWh 储能超级工厂全速运转，2025 年储能装机飙升 +49% 至 46.7 GWh，2026 年休斯顿 50 GWh 基地投产新一代 Megapack 3（~5MWh）与 20MWh Megablock；户用端超 100 万台 Powerwall 组成虚拟电厂（VPP），累计为家庭节省逾 $10亿电费。',
+ formula: '商业传导：规模化电芯集采 + 工厂预制降本 + Autobidder 算法竞价套利 → 驱动 Q3\'26 储能毛利率冲上惊人的 33.1%',
+ kpis: [['46.7 GWh', 'FY2025 储能部署规模 (+49% YoY)'], ['33.1%', 'Q3\'26 能源发电与储能毛利率'], ['$12.77B', 'FY2025 能源板块营收 (+27%)'], ['>100 万台', '全球 Powerwall 虚拟电厂终端底座']]
+ }
+ ];
+ var pTrack = document.getElementById('pipelineTrack');
+ if (pTrack) {
+ pTrack.addEventListener('click', function (e) {
+ var btn = e.target.closest('[data-node]');
+ if (!btn) return;
+ var idx = parseInt(btn.getAttribute('data-node'), 10) || 0;
+ pTrack.querySelectorAll('.bm-node-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+ var nd = NODES[idx];
+ document.getElementById('nodeBadge').textContent = nd.badge;
+ document.getElementById('nodeTitle').textContent = nd.title;
+ document.getElementById('nodeDesc').textContent = nd.desc;
+ document.getElementById('nodeFormula').textContent = nd.formula;
+ document.getElementById('nodeKpis').innerHTML = nd.kpis.map(function (k) {
+ return '<div class="bm-ins-card"><b class="mono">' + k[0] + '</b><span>' + k[1] + '</span></div>';
+ }).join('');
+ });
+ }
+
+ // 3. Tier Filter, Cohort Switcher & Peer Table Filter
+ var tierFilter = document.getElementById('tierFilter');
+ if (tierFilter) {
+ tierFilter.addEventListener('click', function (e) {
+ var b = e.target.closest('[data-tcat]');
+ if (!b) return;
+ var cat = b.getAttribute('data-tcat');
+ tierFilter.querySelectorAll('.mui-seg-btn').forEach(function (el) { el.classList.toggle('active', el === b); });
+ document.querySelectorAll('#tierList [data-tier]').forEach(function (c) {
+ c.style.display = (cat === 'all' || c.getAttribute('data-tier') === cat) ? '' : 'none';
+ });
+ });
+ }
+
+ var COHORTS = {
+ solo: {
+ stats: [
+ ['典型资产配置', '单台标准续航 Model 3 / Y', '零广告直营获客、贡献影子路况数据'],
+ ['FSD 开启保费对冲效应', '$0 (未订阅 FSD)', '随时可通过手机 App 一键按月订阅激活'],
+ ['年均经常性软件与服务收入', '$420 / 年', '节假日超充补能 + 基础滤芯轮胎维保'],
+ ['5年累计单客毛利 LTV', '$7,600', '主要来自首购整车毛利 (~$7,200) 与超充']
+ ],
+ note: '<strong>沉睡期权（Latent Software Option）：</strong>即便入门车主购车时未选购任何软件，每一辆出厂的特斯拉都已标配 AI4 推理算力与环视摄像头——硬件预埋让后续激活 $99/月 FSD 订阅的边际交付成本严格为零。'
+ },
+ fsd: {
+ stats: [
+ ['典型资产配置', 'Model Y + FSD 订阅 + 车险/超充', '北美超 75% 新车交付即激活 FSD'],
+ ['FSD 开启保费对冲效应', '-$35~-$90/月', '按 FSD 安全里程返还车险折扣'],
+ ['年均经常性软件与服务收入', '$2,180 / 年', '$99×12 FSD + 高级车载娱乐 + 超充/维保'],
+ ['5年累计单客毛利 LTV', '$14,850', '约为纯卖车一次性毛利的 2.05 倍']
+ ],
+ note: '<strong>保险×FSD 飞轮死锁（Telematics Flywheel）：</strong>特斯拉在得州、加州、佛州等地打通了“开启 FSD 里程越高 → 事故率越低 → 次月 Tesla Insurance 保费越便宜”的闭环，甚至可直接抵消 $99/月 FSD 订阅费，令传统车企根本无法模仿。'
+ },
+ home: {
+ stats: [
+ ['典型资产配置', '双车(Model Y+Cybertruck) + Powerwall 3 + 光伏 + FSD', '家庭发储充用与出行全闭环'],
+ ['虚拟电厂 (VPP) 年均售电收益', '+$600~$1,200/年', '电网尖峰时段自动放电返利'],
+ ['年均经常性软件与能源生态贡献', '$3,850+ / 年', '双车 FSD 订阅 + 车险 + VPP 电力调度分成'],
+ ['5年累计单客毛利 LTV', '$26,400+', '品牌换购忠诚度超 94%，脱离成本极高']
+ ],
+ note: '<strong>全屋能源操作系统的终极粘性：</strong>当家庭屋顶光伏、车库 Powerwall 3（支持 11.5kW 双向供电 Powershare）与特斯拉汽车共用同一个 Tesla App 智能错峰充放电时，换购其他品牌电车将破坏整套家庭微电网协同。'
+ }
+ };
+ var cohortTabs = document.getElementById('cohortTabs');
+ if (cohortTabs) {
+ cohortTabs.addEventListener('click', function (e) {
+ var b = e.target.closest('[data-cohort]');
+ if (!b) return;
+ var key = b.getAttribute('data-cohort');
+ cohortTabs.querySelectorAll('.mui-seg-btn').forEach(function (el) { el.classList.toggle('active', el === b); });
+ var c = COHORTS[key] || COHORTS.fsd;
+ document.getElementById('cohortMetrics').innerHTML = c.stats.map(function (s, idx) {
+ var isMono = idx > 0 ? ' mono' : '';
+ var fz = idx === 0 ? ' style="font-size:0.92rem;"' : '';
+ return '<div class="bm-cohort-stat"><div class="lbl">' + s[0] + '</div><div class="val' + isMono + '"' + fz + '>' + s[1] + '</div><div class="delta">' + s[2] + '</div></div>';
+ }).join('');
+ document.getElementById('cohortNote').innerHTML = c.note;
+ });
+ }
+
+ var peerFilter = document.getElementById('peerFilter');
+ if (peerFilter) {
+ peerFilter.addEventListener('click', function (e) {
+ var b = e.target.closest('[data-pcat]');
+ if (!b) return;
+ var cat = b.getAttribute('data-pcat');
+ peerFilter.querySelectorAll('.mui-seg-btn').forEach(function (el) { el.classList.toggle('active', el === b); });
+ document.querySelectorAll('#peerTable tbody tr').forEach(function (r) {
+ var rc = r.getAttribute('data-row-cat') || '';
+ r.style.display = (cat === 'all' || rc.indexOf(cat) !== -1) ? '' : 'none';
+ });
+ });
+ }
+
+ // 4. High-DPI Retina Canvas Engine
+ function prepCanvas(id) {
+ var c = document.getElementById(id);
+ if (!c) return null;
+ var rect = c.getBoundingClientRect();
+ var w = Math.max(260, rect.width || 500);
+ var h = Math.max(140, rect.height || 280);
+ var dpr = Math.min(window.devicePixelRatio || 1, 2);
+ c.width = Math.round(w * dpr);
+ c.height = Math.round(h * dpr);
+ var ctx = c.getContext('2d');
+ ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ ctx.clearRect(0, 0, w, h);
+ return { c: c, ctx: ctx, w: w, h: h };
+ }
+
+ function roundRect(ctx, x, y, w, h, r) {
+ var rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+ ctx.beginPath();
+ ctx.moveTo(x + rr, y);
+ ctx.arcTo(x + w, y, x + w, y + h, rr);
+ ctx.arcTo(x + w, y + h, x, y + h, rr);
+ ctx.arcTo(x, y + h, x, y, rr);
+ ctx.arcTo(x, y, x + w, y, rr);
+ ctx.closePath();
+ }
+
+ function drawProfitCanvas() {
+ var env = prepCanvas('profitCanvas');
+ if (!env) return;
+ var ctx = env.ctx, w = env.w, h = env.h, pal = getPalette();
+ hitRegions.profitCanvas = [];
+ var pad = { top: 28, right: 20, bottom: 42, left: 52 };
+ var pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+
+ if (state.pView === 'waterfall') {
+ var steps = [
+ { lbl: '汽车营收', val: 69.5, base: 0, col: pal.blue, tip: 'FY2025 汽车总营收: $69.53B (含 $1.99B 碳积分与 $1.71B 租赁)' },
+ { lbl: '+储能营收', val: 12.8, base: 69.5, col: pal.green, tip: 'FY2025 能源发电与储能: +$12.77B (+26.6% YoY，部署 46.7 GWh)' },
+ { lbl: '+服务营收', val: 12.5, base: 82.3, col: pal.violet, tip: 'FY2025 服务及其他: +$12.53B (+18.9% YoY)，推升总营收至 $94.83B' },
+ { lbl: '=总毛利', val: 17.1, base: 0, col: pal.blue, tip: 'FY2025 GAAP 总毛利: $17.09B (综合毛利率 18.0%；Q3\'26 升至 19.6%)' },
+ { lbl: '经营现金流', val: 14.7, base: 0, col: pal.amber, tip: 'FY2025 经营活动现金流 OCF: $14.75B (TTM Q3\'26 跃升至 $18.71B)' },
+ { lbl: '自由现金流', val: 6.2, base: 0, col: pal.green, tip: 'FY2025 自由现金流 FCF: $6.22B (+74% YoY，扣除 $8.53B CapEx 后净剩)' }
+ ];
+ var maxV = 105;
+ for (var g = 0; g <= 4; g++) {
+ var gv = (maxV / 4) * g;
+ var gy = pad.top + ph - (g / 4) * ph;
+ ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+ ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(pad.left + pw, gy); ctx.stroke();
+ ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+ ctx.fillText('$' + gv.toFixed(0) + 'B', pad.left - 8, gy + 4);
+ }
+ var slotW = pw / steps.length, barW = Math.min(48, slotW * 0.58);
+ steps.forEach(function (s, i) {
+ var x = pad.left + i * slotW + (slotW - barW) / 2;
+ var yTop = pad.top + ph - ((s.base + s.val) / maxV) * ph;
+ var yBot = pad.top + ph - (s.base / maxV) * ph;
+ var bh = Math.max(5, yBot - yTop);
+ ctx.fillStyle = s.col;
+ roundRect(ctx, x, yTop, barW, bh, 6); ctx.fill();
+ ctx.fillStyle = pal.text; ctx.font = 'bold 11px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+ ctx.fillText('$' + s.val.toFixed(1) + 'B', x + barW / 2, yTop - 7);
+ ctx.fillStyle = pal.sub; ctx.font = '600 11px sans-serif';
+ ctx.fillText(s.lbl, x + barW / 2, pad.top + ph + 20);
+ hitRegions.profitCanvas.push({ x: x, y: yTop, w: barW, h: bh, title: s.lbl, body: s.tip });
+ });
+ } else {
+ var yrs = ['FY22', 'FY23', 'FY24', 'FY25', 'Q4\'25', 'Q3\'26'];
+ var gmEng = [7.4, 18.9, 26.2, 29.8, 28.6, 33.1];
+ var gmTot = [25.6, 18.2, 17.9, 18.0, 20.1, 19.6];
+ var gmSvc = [3.8, 5.9, 5.8, 7.4, 8.8, 15.9];
+ var minM = 0, maxM = 38;
+ for (var m = 0; m <= 4; m++) {
+ var mv = minM + ((maxM - minM) / 4) * m;
+ var my = pad.top + ph - (m / 4) * ph;
+ ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.left, my); ctx.lineTo(pad.left + pw, my); ctx.stroke();
+ ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+ ctx.fillText(mv.toFixed(0) + '%', pad.left - 8, my + 4);
+ }
+ function plotLine(arr, col, name) {
+ ctx.strokeStyle = col; ctx.lineWidth = 2.6; ctx.beginPath();
+ arr.forEach(function (v, idx) {
+ var px = pad.left + (idx / (yrs.length - 1)) * pw;
+ var py = pad.top + ph - ((v - minM) / (maxM - minM)) * ph;
+ if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ });
+ ctx.stroke();
+ arr.forEach(function (v, idx) {
+ var px = pad.left + (idx / (yrs.length - 1)) * pw;
+ var py = pad.top + ph - ((v - minM) / (maxM - minM)) * ph;
+ ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill();
+ if (idx === yrs.length - 1 || idx === 0) {
+ ctx.fillStyle = pal.text; ctx.font = 'bold 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+ ctx.fillText(v.toFixed(1) + '%', px, py - 9);
+ }
+ hitRegions.profitCanvas.push({ x: px - 10, y: py - 10, w: 20, h: 20, title: yrs[idx] + ' · ' + name, body: name + ': ' + v.toFixed(1) + '%' });
+ });
+ }
+ yrs.forEach(function (y, idx) {
+ var px = pad.left + (idx / (yrs.length - 1)) * pw;
+ ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+ ctx.fillText(y, px, pad.top + ph + 20);
+ });
+ plotLine(gmEng, pal.green, '能源与储能毛利率 Energy GM');
+ plotLine(gmTot, pal.blue, '集团综合毛利率 Consolidated GM');
+ plotLine(gmSvc, pal.violet, '服务与超充毛利率 Services GM');
+ }
+ }
+
+ function drawCohortCanvas() {
+ var env = prepCanvas('cohortCanvas');
+ if (!env) return;
+ var ctx = env.ctx, w = env.w, h = env.h, pal = getPalette();
+ hitRegions.cohortCanvas = [];
+ var pad = { top: 28, right: 22, bottom: 42, left: 56 };
+ var pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+
+ if (state.cView === 'ltv') {
+ var xLbls = ['首年 Y1', '第2年 Y2', '第3年 Y3', '第4年 Y4', '第5年 Y5'];
+ var solo = [7200, 7300, 7400, 7500, 7600];
+ var fsd = [8650, 10200, 11750, 13300, 14850];
+ var home = [14200, 17250, 20300, 23350, 26400];
+ var maxL = 29000;
+ for (var g = 0; g <= 4; g++) {
+ var gv = (maxL / 4) * g;
+ var gy = pad.top + ph - (g / 4) * ph;
+ ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(pad.left + pw, gy); ctx.stroke();
+ ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+ ctx.fillText('$' + (gv / 1000).toFixed(1) + 'K', pad.left - 8, gy + 4);
+ }
+ function drawCurve(arr, col, label) {
+ ctx.strokeStyle = col; ctx.lineWidth = 2.6; ctx.beginPath();
+ arr.forEach(function (v, idx) {
+ var px = pad.left + (idx / (xLbls.length - 1)) * pw;
+ var py = pad.top + ph - (v / maxL) * ph;
+ if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ });
+ ctx.stroke();
+ arr.forEach(function (v, idx) {
+ var px = pad.left + (idx / (xLbls.length - 1)) * pw;
+ var py = pad.top + ph - (v / maxL) * ph;
+ ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill();
+ if (idx === 4) {
+ ctx.fillStyle = pal.text; ctx.font = 'bold 11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+ ctx.fillText('$' + v.toLocaleString(), px - 6, py - 8);
+ }
+ hitRegions.cohortCanvas.push({ x: px - 10, y: py - 10, w: 20, h: 20, title: xLbls[idx] + ' · ' + label, body: '累计单户毛利 LTV: $' + v.toLocaleString() });
+ });
+ }
+ xLbls.forEach(function (lb, idx) {
+ var px = pad.left + (idx / (xLbls.length - 1)) * pw;
+ ctx.fillStyle = pal.tick; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+ ctx.fillText(lb, px, pad.top + ph + 20);
+ });
+ drawCurve(home, pal.violet, '光储充+FSD全栈家庭');
+ drawCurve(fsd, pal.blue, 'FSD订阅+超充核心户');
+ drawCurve(solo, pal.amber, '纯硬件单车户');
+ } else {
+ var oems = [
+ { name: 'Tesla (官网直营)', days: 15, col: pal.green, tip: 'FY2025 全球新车库存仅 15 天供应量（Q3\'25 仅 10 天），无经销商积压' },
+ { name: 'Toyota (精益标杆)', days: 34, col: pal.blue, tip: 'TPS 精益周转领先传统车企，但仍需维持全球区域经销商库存缓冲' },
+ { name: 'BYD (直营+经销)', days: 46, col: pal.violet, tip: '多品牌矩阵下渠道库存约 1.5 个月，周转快于欧美传统车企' },
+ { name: '北美传统车企均值', days: 76, col: pal.amber, tip: '底特律三大车企特许经销商院内普遍压库 65–85 天，需高额贴息促销' }
+ ];
+ var maxD = 90;
+ for (var k = 0; k <= 3; k++) {
+ var kv = k * 30, ky = pad.top + ph - (kv / maxD) * ph;
+ ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.left, ky); ctx.lineTo(pad.left + pw, ky); ctx.stroke();
+ ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+ ctx.fillText(kv + '天', pad.left - 8, ky + 4);
+ }
+ var slot = pw / oems.length, bw = Math.min(48, slot * 0.54);
+ oems.forEach(function (o, idx) {
+ var x = pad.left + idx * slot + (slot - bw) / 2;
+ var bh = (o.days / maxD) * ph, yt = pad.top + ph - bh;
+ ctx.fillStyle = o.col;
+ roundRect(ctx, x, yt, bw, bh, 6); ctx.fill();
+ ctx.fillStyle = pal.text; ctx.font = 'bold 11px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+ ctx.fillText(o.days + ' 天', x + bw / 2, yt - 6);
+ ctx.fillStyle = pal.sub; ctx.font = '600 11px sans-serif';
+ ctx.fillText(o.name, x + bw / 2, pad.top + ph + 20);
+ hitRegions.cohortCanvas.push({ x: x, y: yt, w: bw, h: bh, title: o.name, body: o.tip });
+ });
+ }
+ }
+
+ function drawCapitalCanvas() {
+ var env = prepCanvas('capitalCanvas');
+ if (!env) return;
+ var ctx = env.ctx, w = env.w, h = env.h, pal = getPalette();
+ hitRegions.capitalCanvas = [];
+ var pad = { top: 28, right: 20, bottom: 42, left: 52 };
+ var pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+
+ if (state.kView === 'cash') {
+ var yrs = ['FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'Q3\'26'];
+ var cash = [17.71, 22.19, 29.09, 36.56, 44.06, 45.45];
+ var maxC = 52;
+ for (var g = 0; g <= 4; g++) {
+ var cv = (maxC / 4) * g, cy = pad.top + ph - (g / 4) * ph;
+ ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.left, cy); ctx.lineTo(pad.left + pw, cy); ctx.stroke();
+ ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+ ctx.fillText('$' + cv.toFixed(0) + 'B', pad.left - 8, cy + 4);
+ }
+ var slot = pw / yrs.length, bw = Math.min(40, slot * 0.56);
+ yrs.forEach(function (y, i) {
+ var x = pad.left + i * slot + (slot - bw) / 2;
+ var bh = (cash[i] / maxC) * ph, yt = pad.top + ph - bh;
+ ctx.fillStyle = (i === yrs.length - 1) ? pal.green : pal.blue;
+ roundRect(ctx, x, yt, bw, bh, 5); ctx.fill();
+ ctx.fillStyle = pal.text; ctx.font = 'bold 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+ ctx.fillText('$' + cash[i].toFixed(1) + 'B', x + bw / 2, yt - 6);
+ ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace';
+ ctx.fillText(y, x + bw / 2, pad.top + ph + 20);
+ hitRegions.capitalCanvas.push({ x: x, y: yt, w: bw, h: bh, title: y + ' 现金及短期投资储备', body: '$' + cash[i].toFixed(2) + 'B（较 FY21 净增 +$' + (cash[i] - 17.71).toFixed(2) + 'B）' });
+ });
+ } else {
+ var items = [
+ { name: 'AR/AP 应收应付净敞口', val: -44, col: pal.green, tip: 'FY2025 应收周转 DSO 17天 - 应付账期 DPO 61天 = -44天（先收车主全款，两个月后再结供应商货款）' },
+ { name: '新车终端库存天数', val: 15, col: pal.blue, tip: 'FY2025 全球新车库存仅 15 天，营运资金占用极低' },
+ { name: '应付供应商账期 (DPO)', val: 61, col: pal.violet, tip: '凭借庞大单品采购规模享有 61 天平均应付账期 ($13.37B 应付账款)' },
+ { name: '传统车企经销商库存周期', val: 76, col: pal.amber, tip: '传统车企渠道库存积压高企，需金融子公司巨额信贷支撑' }
+ ];
+ var zeroX = pad.left + pw * 0.38;
+ ctx.strokeStyle = pal.sub; ctx.lineWidth = 1.2;
+ ctx.beginPath(); ctx.moveTo(zeroX, pad.top); ctx.lineTo(zeroX, pad.top + ph); ctx.stroke();
+ var rowH = ph / items.length;
+ items.forEach(function (it, idx) {
+ var cy = pad.top + idx * rowH + rowH / 2;
+ var bh = 22, scale = (pw * 0.52) / 85;
+ var barLen = Math.abs(it.val) * scale;
+ var bx = it.val < 0 ? (zeroX - barLen) : zeroX;
+ ctx.fillStyle = it.col;
+ roundRect(ctx, bx, cy - bh / 2, barLen, bh, 5); ctx.fill();
+ ctx.fillStyle = pal.text; ctx.font = 'bold 11px "IBM Plex Mono", monospace';
+ ctx.textAlign = it.val < 0 ? 'right' : 'left';
+ ctx.fillText((it.val > 0 ? '+' : '') + it.val + ' 天', it.val < 0 ? bx - 6 : bx + barLen + 6, cy + 4);
+ ctx.fillStyle = pal.sub; ctx.font = '600 11px sans-serif'; ctx.textAlign = 'left';
+ ctx.fillText(it.name, pad.left, cy - 15);
+ hitRegions.capitalCanvas.push({ x: pad.left, y: cy - 20, w: pw, h: 40, title: it.name, body: it.tip });
+ });
+ }
+ }
+
+ // 5. Interactive 5-Year Physical AI & Energy Compounding Simulator
+ var simData = { eps: [1.66, 2.35, 3.45, 4.95, 6.90, 9.45] };
+ function drawSimMiniCanvas() {
+ var env = prepCanvas('simMiniCanvas');
+ if (!env) return;
+ var ctx = env.ctx, w = env.w, h = env.h, pal = getPalette();
+ var pad = { top: 22, right: 18, bottom: 26, left: 44 };
+ var pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+ var yrs = ['FY25', '27E', '28E', '29E', '30E', '31E'];
+ var arr = simData.eps;
+ var maxE = Math.max(8, Math.ceil(Math.max.apply(null, arr) * 1.18));
+ ctx.strokeStyle = pal.grid;
+ ctx.beginPath(); ctx.moveTo(pad.left, pad.top + ph); ctx.lineTo(pad.left + pw, pad.top + ph); ctx.stroke();
+ ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.6; ctx.beginPath();
+ arr.forEach(function (v, i) {
+ var px = pad.left + (i / 5) * pw, py = pad.top + ph - (v / maxE) * ph;
+ if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+ });
+ ctx.stroke();
+ arr.forEach(function (v, i) {
+ var px = pad.left + (i / 5) * pw, py = pad.top + ph - (v / maxE) * ph;
+ ctx.fillStyle = (i === 5) ? pal.green : pal.blue;
+ ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+ ctx.fillStyle = pal.text; ctx.font = 'bold 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+ ctx.fillText('$' + v.toFixed(2), px, py - 8);
+ ctx.fillStyle = pal.tick; ctx.font = '10px "IBM Plex Mono", monospace';
+ ctx.fillText(yrs[i], px, pad.top + ph + 16);
+ });
+ }
+
+ function runSimulator() {
+ var gAi = parseFloat(document.getElementById('inpAiCagr').value) / 100;
+ var gEng = parseFloat(document.getElementById('inpEngCagr').value) / 100;
+ var gAuto = parseFloat(document.getElementById('inpAutoCagr').value) / 100;
+ document.getElementById('lblAiCagr').textContent = (gAi * 100).toFixed(1) + '%';
+ document.getElementById('lblEngCagr').textContent = (gEng * 100).toFixed(1) + '%';
+ document.getElementById('lblAutoCagr').textContent = (gAuto * 100).toFixed(1) + '%';
+
+ var autoRev = 67.5, engSvcRev = 25.3, aiRev = 2.0, shares = 3.55;
+ var epsArr = [1.66];
+ var lastRev = 94.83, lastGp = 17.09, lastEbitda = 14.60;
+ for (var y = 1; y <= 5; y++) {
+ autoRev *= (1 + gAuto);
+ engSvcRev *= (1 + gEng);
+ aiRev *= (1 + gAi);
+ var gp = autoRev * 0.195 + engSvcRev * 0.275 + aiRev * 0.80;
+ var totRev = autoRev + engSvcRev + aiRev;
+ var opex = 11.5 * Math.pow(1.09, y);
+ var ebitda = Math.max(8, gp - opex + 7.5 + y * 1.1);
+ var nonGaapNet = Math.max(3.5, (gp - opex) * 0.82 + 1.2);
+ epsArr.push(nonGaapNet / shares);
+ lastRev = totRev; lastGp = gp; lastEbitda = ebitda;
+ }
+ var gmPct = (lastGp / lastRev) * 100;
+ document.getElementById('simRevOut').textContent = '$' + Math.round(lastRev) + 'B';
+ document.getElementById('simGmOut').textContent = gmPct.toFixed(1) + '%';
+ document.getElementById('simEbitdaOut').textContent = '$' + lastEbitda.toFixed(1) + 'B';
+ document.getElementById('simEpsOut').textContent = '$' + epsArr[5].toFixed(2);
+ simData.eps = epsArr;
+ drawSimMiniCanvas();
+ }
+
+ ['inpAiCagr', 'inpEngCagr', 'inpAutoCagr'].forEach(function (id) {
+ var el = document.getElementById(id);
+ if (el) el.addEventListener('input', runSimulator);
+ });
+
+ var PRESETS = {
+ bear: { ai: 18, eng: 15, auto: 4 },
+ base: { ai: 38, eng: 24, auto: 12 },
+ bull: { ai: 58, eng: 32, auto: 18 }
+ };
+ var simPresets = document.getElementById('simPresets');
+ if (simPresets) {
+ simPresets.addEventListener('click', function (e) {
+ var b = e.target.closest('[data-preset]');
+ if (!b) return;
+ var k = b.getAttribute('data-preset');
+ simPresets.querySelectorAll('.mui-seg-btn').forEach(function (el) { el.classList.toggle('active', el === b); });
+ var pr = PRESETS[k] || PRESETS.base;
+ document.getElementById('inpAiCagr').value = pr.ai;
+ document.getElementById('inpEngCagr').value = pr.eng;
+ document.getElementById('inpAutoCagr').value = pr.auto;
+ runSimulator();
+ });
+ }
+
+ function bindChartTab(groupId, attr, stateKey, drawFn) {
+ var g = document.getElementById(groupId);
+ if (!g) return;
+ g.addEventListener('click', function (e) {
+ var b = e.target.closest('[' + attr + ']');
+ if (!b) return;
+ state[stateKey] = b.getAttribute(attr);
+ g.querySelectorAll('.mui-seg-btn').forEach(function (el) { el.classList.toggle('active', el === b); });
+ drawFn();
+ });
+ }
+ bindChartTab('pChartTabs', 'data-pview', 'pView', drawProfitCanvas);
+ bindChartTab('cChartTabs', 'data-cview', 'cView', drawCohortCanvas);
+ bindChartTab('kChartTabs', 'data-kview', 'kView', drawCapitalCanvas);
+
+ function bindHoverTooltip(canvasId) {
+ var c = document.getElementById(canvasId), tip = document.getElementById('chartTooltip');
+ if (!c || !tip) return;
+ c.addEventListener('mousemove', function (ev) {
+ var r = c.getBoundingClientRect();
+ var mx = ev.clientX - r.left, my = ev.clientY - r.top;
+ var list = hitRegions[canvasId] || [], hit = null;
+ for (var i = 0; i < list.length; i++) {
+ var rg = list[i];
+ if (mx >= rg.x && mx <= rg.x + rg.w && my >= rg.y && my <= rg.y + rg.h) { hit = rg; break; }
+ }
+ if (hit) {
+ tip.innerHTML = '<div style="font-weight:800;color:var(--mui-primary-lighter);margin-bottom:2px;">' + hit.title + '</div><div>' + hit.body + '</div>';
+ tip.style.display = 'block';
+ tip.style.left = Math.min(window.innerWidth - 305, ev.clientX + 14) + 'px';
+ tip.style.top = Math.max(12, ev.clientY - 28) + 'px';
+ } else {
+ tip.style.display = 'none';
+ }
+ });
+ c.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+ }
+ ['profitCanvas', 'cohortCanvas', 'capitalCanvas'].forEach(bindHoverTooltip);
+
+ function drawAllCharts() {
+ drawProfitCanvas();
+ drawCohortCanvas();
+ drawCapitalCanvas();
+ drawSimMiniCanvas();
+ }
+
+ // Quick Jump (⌘K)
+ var QUICK_ITEMS = [
+ { id: 'mod-deck', t: 'M0 双栏指挥舱与三透镜公式', s: 'TTM >$103.6B 营收 · 19.6% Q3毛利率 · 影子数据飞轮' },
+ { id: 'mod-pipeline', t: 'M1 五阶商业价值传导沙盘', s: '一体化压铸 → 直营DTC → NACS超充 → FSD订阅 → Megapack' },
+ { id: 'mod-profit-pool', t: 'M2 现金流瀑布与高毛利引擎', s: '储能 33.1% 毛利率 · 服务毛利 $734M · 经营现金流 $18.7B' },
+ { id: 'mod-cohort', t: 'M3 光储充FSD棘轮与单客 LTV', s: '单车 vs FSD订阅户 vs 全屋能源户 · 15天极速库存周转' },
+ { id: 'mod-capital', t: 'M4 $454.5亿现金池与AI复利推演器', s: '-44天应收应付净敞口 · 2026–2031E 三引擎模拟器' },
+ { id: 'mod-matrix', t: 'M5 全球车企/科技矩阵与风险压测', s: 'TSLA vs BYD / Toyota / GM / NVDA / AAPL 及三大风险核查' }
+ ];
+ var qInput = document.getElementById('quickJumpInput'), qPop = document.getElementById('quickJumpPopover');
+ function renderQuick(q) {
+ if (!qPop) return;
+ var kw = (q || '').trim().toLowerCase();
+ var matched = QUICK_ITEMS.filter(function (it) {
+ return !kw || it.t.toLowerCase().indexOf(kw) !== -1 || it.s.toLowerCase().indexOf(kw) !== -1;
+ });
+ qPop.innerHTML = matched.map(function (it) {
+ return '<button type="button" class="quick-jump-item" data-jump="#' + it.id + '"><span class="quick-jump-item-title">' + it.t + '</span><span class="quick-jump-item-sub">' + it.s + '</span></button>';
+ }).join('');
+ qPop.classList.toggle('open', matched.length > 0);
+ }
+ if (qInput && qPop) {
+ qInput.addEventListener('focus', function () { renderQuick(qInput.value); });
+ qInput.addEventListener('input', function () { renderQuick(qInput.value); });
+ qPop.addEventListener('click', function (e) {
+ var jb = e.target.closest('[data-jump]');
+ if (!jb) return;
+ var el = document.querySelector(jb.getAttribute('data-jump'));
+ if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+ qPop.classList.remove('open');
+ });
+ document.addEventListener('click', function (e) {
+ if (!e.target.closest('.quick-search-wrap')) qPop.classList.remove('open');
+ });
+ }
+ document.addEventListener('keydown', function (e) {
+ if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (qInput) qInput.focus(); }
+ if (e.key === 'Escape') {
+ if (qPop) qPop.classList.remove('open');
+ document.getElementById('muiSidebar').classList.remove('open');
+ document.getElementById('drawerBackdrop').classList.remove('open');
+ }
+ });
+
+ // Sidebar Collapse & Mobile Drawer
+ var sbBtn = document.getElementById('sidebarToggleBtn'), sb = document.getElementById('muiSidebar'), bd = document.getElementById('drawerBackdrop');
+ if (sbBtn && sb && bd) {
+ sbBtn.addEventListener('click', function () {
+ if (window.innerWidth >= 1024) {
+ var col = document.documentElement.getAttribute('data-sidebar-collapsed') === '1';
+ if (col) document.documentElement.removeAttribute('data-sidebar-collapsed');
+ else document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+ try { localStorage.setItem(STORAGE_SIDEBAR_KEY, col ? '0' : '1'); } catch (err) {}
+ setTimeout(drawAllCharts, 60);
+ } else {
+ var open = sb.classList.toggle('open');
+ bd.classList.toggle('open', open);
+ }
+ });
+ bd.addEventListener('click', function () { sb.classList.remove('open'); bd.classList.remove('open'); });
+ sb.querySelectorAll('.mui-nav-link').forEach(function (l) {
+ l.addEventListener('click', function () { sb.classList.remove('open'); bd.classList.remove('open'); });
+ });
+ }
+
+ // Scroll Progress & Active Section Highlight
+ window.addEventListener('scroll', function () {
+ var bar = document.getElementById('readingProgressBar');
+ if (bar) {
+ var docH = document.documentElement.scrollHeight - window.innerHeight;
+ bar.style.width = (docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0) + '%';
+ }
+ }, { passive: true });
+
+ try {
+ var savedChk = JSON.parse(localStorage.getItem(STORAGE_STRESS_KEY) || '{}');
+ document.querySelectorAll('[data-stress-chk]').forEach(function (chk) {
+ var k = chk.getAttribute('data-stress-chk');
+ chk.checked = !!savedChk[k];
+ chk.addEventListener('change', function () {
+ savedChk[k] = chk.checked;
+ try { localStorage.setItem(STORAGE_STRESS_KEY, JSON.stringify(savedChk)); } catch (err) {}
+ showToast(chk.checked ? '已加入重点跟踪清单' : '已取消跟踪标记');
+ });
+ });
+ } catch (e) {}
+
+ // Theme, Lang, Export & Print Buttons
+ document.getElementById('appbarThemeBtn').addEventListener('click', function () {
+ var nxt = state.theme === 'dark' ? 'light' : 'dark';
+ applyTheme(nxt, false);
+ try { localStorage.setItem(STORAGE_THEME_KEY, nxt); } catch (e) {}
+ });
+ document.getElementById('portalReadingTools').addEventListener('click', function (e) {
+ var tb = e.target.closest('[data-portal-theme]');
+ if (tb) {
+ var mode = tb.getAttribute('data-portal-theme');
+ applyTheme(mode, false);
+ try { localStorage.setItem(STORAGE_THEME_KEY, mode); } catch (err) {}
+ }
+ });
+ document.getElementById('exportHtmlBtn').addEventListener('click', function () {
+ var blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+ var url = URL.createObjectURL(blob);
+ var a = document.createElement('a');
+ a.href = url; a.download = '特斯拉公司商业模式解构.html';
+ document.body.appendChild(a); a.click(); document.body.removeChild(a);
+ setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+ showToast('已导出独立网页文件');
+ });
+ document.getElementById('printPdfBtn').addEventListener('click', function () { window.print(); });
+
+ document.getElementById('langSwitchGroup').addEventListener('click', function (e) {
+ var lb = e.target.closest('[data-lang]');
+ if (!lb) return;
+ var nl = lb.getAttribute('data-lang');
+ applyLang(nl, false);
+ try { localStorage.setItem(STORAGE_LANG_KEY, nl); } catch (err) {}
+ });
+
+ try {
+ applyTheme((localStorage.getItem(STORAGE_THEME_KEY) || 'light').replace(/^"|"$/g, ''), true);
+ applyLang((localStorage.getItem(STORAGE_LANG_KEY) || 'zh').replace(/^"|"$/g, ''), true);
+ } catch (e) {}
+
+ var resizeTimer = null;
+ window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawAllCharts, 90); });
+ runSimulator();
+ drawAllCharts();
+ })();
+ </script>
+</body>
+</html>

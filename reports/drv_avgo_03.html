@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <meta name="description" content="博通公司 Broadcom Inc. (NASDAQ: AVGO) 商业模式全景架构拆解：定制 AI XPU 与 102.4T 以太网交换双引擎、VMware Cloud Foundation (VCF) 高毛利软件收费站、24个独立损益表事业部纪律与 46.2% 自由现金流率复利机器（基于 FY2025 10-K 及 Q3 FY2026 SEC 8-K）。" />
+ <title>博通公司 Broadcom Inc. (AVGO) 商业模式架构深度拆解 | 数据中心</title>
+ <style>
+ html[data-theme="dark"] {
+ color-scheme: dark;
+ --bg-canvas: #090D16;
+ --bg-canvas-elevated: #0C1320;
+ --bg-paper: rgba(15, 25, 36, 0.86);
+ --bg-paper-solid: #0F1924;
+ --bg-subtle: rgba(19, 35, 55, 0.65);
+ --bg-hover: rgba(51, 153, 255, 0.08);
+ --bg-active: rgba(0, 115, 230, 0.16);
+ --bg-appbar: rgba(9, 13, 22, 0.82);
+ --border-subtle: rgba(51, 153, 255, 0.14);
+ --border-default: rgba(148, 163, 184, 0.18);
+ --border-strong: rgba(51, 153, 255, 0.44);
+ --divider: rgba(148, 163, 184, 0.12);
+ --text-primary: #F3F6F9;
+ --text-secondary: #B2BAC2;
+ --text-muted: #7E8C9A;
+ --mui-primary-main: #0073E6;
+ --mui-primary-light: #3399FF;
+ --mui-primary-lighter: #66B2FF;
+ --mui-primary-bg: rgba(0, 115, 230, 0.16);
+ --mui-primary-border: rgba(51, 153, 255, 0.35);
+ --mui-success-text: #66BB6A;
+ --mui-success-bg: rgba(26, 162, 81, 0.14);
+ --mui-success-border: rgba(102, 187, 106, 0.34);
+ --mui-warning-text: #FFB74D;
+ --mui-warning-bg: rgba(255, 183, 77, 0.14);
+ --mui-warning-border: rgba(255, 183, 77, 0.34);
+ --mui-error-text: #FF6B6B;
+ --mui-error-bg: rgba(235, 0, 20, 0.14);
+ --mui-error-border: rgba(255, 107, 107, 0.34);
+ --mui-violet-text: #A78BFA;
+ --mui-violet-bg: rgba(139, 92, 246, 0.14);
+ --mui-violet-border: rgba(167, 139, 250, 0.32);
+ --hero-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.24), rgba(9, 13, 22, 0) 70%);
+ --blueprint-grid: linear-gradient(rgba(51, 153, 255, 0.065) 1px, transparent 1px), linear-gradient(90deg, rgba(51, 153, 255, 0.065) 1px, transparent 1px);
+ --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 26px rgba(0, 0, 0, 0.32);
+ --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(51, 153, 255, 0.22);
+ --chart-grid: rgba(148, 163, 184, 0.14);
+ --chart-tick: #94A3B8;
+ }
+ :root, html[data-theme="light"] {
+ color-scheme: light;
+ --bg-canvas: #F8FAFC;
+ --bg-canvas-elevated: #F1F5F9;
+ --bg-paper: rgba(255, 255, 255, 0.95);
+ --bg-paper-solid: #FFFFFF;
+ --bg-subtle: #F1F5F9;
+ --bg-hover: rgba(0, 115, 230, 0.06);
+ --bg-active: rgba(0, 115, 230, 0.11);
+ --bg-appbar: rgba(255, 255, 255, 0.86);
+ --border-subtle: #E2E8F0;
+ --border-default: #CBD5E1;
+ --border-strong: #0073E6;
+ --divider: #E2E8F0;
+ --text-primary: #0F1924;
+ --text-secondary: #334155;
+ --text-muted: #5B6B7C;
+ --mui-primary-main: #0073E6;
+ --mui-primary-light: #0059B2;
+ --mui-primary-lighter: #0059B2;
+ --mui-primary-bg: rgba(0, 115, 230, 0.09);
+ --mui-primary-border: rgba(0, 115, 230, 0.28);
+ --mui-success-text: #15803D;
+ --mui-success-bg: rgba(21, 128, 61, 0.09);
+ --mui-success-border: rgba(21, 128, 61, 0.26);
+ --mui-warning-text: #B45309;
+ --mui-warning-bg: rgba(180, 83, 9, 0.09);
+ --mui-warning-border: rgba(180, 83, 9, 0.26);
+ --mui-error-text: #C62828;
+ --mui-error-bg: rgba(198, 40, 40, 0.08);
+ --mui-error-border: rgba(198, 40, 40, 0.26);
+ --mui-violet-text: #6D28D9;
+ --mui-violet-bg: rgba(109, 40, 217, 0.08);
+ --mui-violet-border: rgba(109, 40, 217, 0.25);
+ --hero-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.10), rgba(248, 250, 252, 0) 70%);
+ --blueprint-grid: linear-gradient(rgba(0, 115, 230, 0.048) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 115, 230, 0.048) 1px, transparent 1px);
+ --shadow-card: 0 1px 3px rgba(15, 25, 36, 0.04), 0 6px 20px rgba(15, 25, 36, 0.04);
+ --shadow-popover: 0 14px 34px rgba(15, 25, 36, 0.14), 0 0 0 1px #CBD5E1;
+ --chart-grid: rgba(100, 116, 139, 0.16);
+ --chart-tick: #475569;
+ }
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ html { scroll-behavior: smooth; font-size: 16px; }
+ body {
+ font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+ background-color: var(--bg-canvas); background-image: var(--hero-glow); background-attachment: fixed;
+ color: var(--text-primary); line-height: 1.65; overflow-x: hidden; min-height: 100vh;
+ }
+ .mono { font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+ a { color: var(--mui-primary-lighter); text-decoration: none; }
+ a:hover { text-decoration: underline; }
+ .cite-link {
+ display: inline-flex; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 600; line-height: 1.3;
+ padding: 1px 7px; margin: 0 2px; border-radius: 6px; background: var(--mui-primary-bg);
+ border: 1px solid var(--mui-primary-border); color: var(--mui-primary-lighter); white-space: nowrap; text-decoration: none !important;
+ }
+ .cite-link:hover { background: var(--bg-active); border-color: var(--mui-primary-light); }
+ #readingProgressBar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, #0073E6, #3399FF, #22C55E); z-index: 1300; }
+ #chartTooltip {
+ position: fixed; pointer-events: none; z-index: 1400; display: none; min-width: 190px; max-width: 295px;
+ padding: 9px 12px; border-radius: 10px; background: var(--bg-paper-solid); border: 1px solid var(--border-strong);
+ box-shadow: var(--shadow-popover); font-size: 0.76rem; color: var(--text-primary); line-height: 1.45;
+ }
+ #muiSnackbar {
+ position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
+ z-index: 1400; padding: 9px 16px; border-radius: 10px; background: #0F1924; color: #FFFFFF;
+ border: 1px solid rgba(51, 153, 255, 0.4); box-shadow: var(--shadow-popover); font-size: 0.8rem; font-weight: 600; transition: all 0.2s ease;
+ }
+ #muiSnackbar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+ /* AppBar */
+ .mui-appbar { position: sticky; top: 0; z-index: 1100; height: 60px; background: var(--bg-appbar); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-subtle); }
+ .mui-appbar-inner { max-width: 1560px; height: 100%; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+ .appbar-left, .appbar-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+ .mui-icon-btn, .mui-theme-icon-btn {
+ display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 10px;
+ border: 1px solid var(--border-subtle); background: var(--bg-paper); color: var(--text-primary); cursor: pointer; flex-shrink: 0;
+ }
+ .mui-icon-btn:hover, .mui-theme-icon-btn:hover { border-color: var(--border-strong); color: var(--mui-primary-main); }
+ .brand-monogram {
+ width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #CC092F 0%, #0073E6 100%);
+ color: #FFFFFF; font-weight: 800; font-size: 0.78rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+ }
+ .breadcrumbs { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .breadcrumbs .crumb-current { color: var(--text-primary); font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+ .quick-search-wrap { position: relative; width: 215px; }
+ .quick-search-input { width: 100%; height: 34px; padding: 0 44px 0 32px; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-paper); color: var(--text-primary); font-size: 0.8rem; outline: none; }
+ .quick-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; display: flex; }
+ .quick-search-kbd { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); font-size: 0.68rem; font-weight: 700; padding: 1px 5px; border-radius: 5px; border: 1px solid var(--border-default); background: var(--bg-subtle); color: var(--text-muted); pointer-events: none; }
+ .quick-jump-popover { position: absolute; top: 40px; right: 0; width: 320px; max-height: 340px; overflow-y: auto; border-radius: 12px; background: var(--bg-paper-solid); box-shadow: var(--shadow-popover); padding: 6px; display: none; z-index: 1250; }
+ .quick-jump-popover.open { display: block; }
+ .quick-jump-item { display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; padding: 8px 10px; border: none; border-radius: 8px; background: transparent; color: var(--text-primary); cursor: pointer; font-family: inherit; }
+ .quick-jump-item:hover { background: var(--bg-hover); }
+ .quick-jump-item-title { font-size: 0.82rem; font-weight: 700; color: var(--mui-primary-lighter); }
+ .quick-jump-item-sub { font-size: 0.74rem; color: var(--text-secondary); }
+ .mui-lang-switch { display: inline-flex; align-items: center; padding: 2px; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-subtle); gap: 2px; height: 34px; }
+ .mui-lang-btn { border: none; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: 0.76rem; font-weight: 700; height: 28px; padding: 0 10px; border-radius: 7px; cursor: pointer; }
+ .mui-lang-btn.active { background: var(--bg-paper-solid); color: var(--mui-primary-main); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12); }
+
+ .mui-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 2px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; border: 1px solid var(--border-subtle); background: var(--bg-subtle); color: var(--text-secondary); }
+ .mui-chip-primary { background: var(--mui-primary-bg); border-color: var(--mui-primary-border); color: var(--mui-primary-lighter); }
+ .mui-chip-success { background: var(--mui-success-bg); border-color: var(--mui-success-border); color: var(--mui-success-text); }
+ .mui-chip-warning { background: var(--mui-warning-bg); border-color: var(--mui-warning-border); color: var(--mui-warning-text); }
+ .mui-chip-error { background: var(--mui-error-bg); border-color: var(--mui-error-border); color: var(--mui-error-text); }
+ .mui-chip-violet { background: var(--mui-violet-bg); border-color: var(--mui-violet-border); color: var(--mui-violet-text); }
+
+ .mui-segmented { display: inline-flex; flex-wrap: wrap; align-items: center; padding: 3px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); gap: 2px; }
+ .mui-seg-btn { border: none; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: 0.77rem; font-weight: 700; padding: 5px 11px; border-radius: 7px; cursor: pointer; }
+ .mui-seg-btn.active { background: var(--bg-paper-solid); color: var(--mui-primary-main); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12); }
+
+ /* Shell & Sidebar */
+ .layout-shell { max-width: 1560px; margin: 0 auto; display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 26px; padding: 22px 20px 72px; align-items: start; }
+ html[data-sidebar-collapsed="1"] .mui-sidebar { display: none !important; }
+ html[data-sidebar-collapsed="1"] .layout-shell { grid-template-columns: minmax(0, 1fr) !important; }
+ .mui-sidebar { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 12px; }
+ .sidebar-card { background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-card); }
+ .sidebar-title { font-size: 0.98rem; font-weight: 800; color: var(--text-primary); margin-top: 6px; }
+ .sidebar-subtitle { font-size: 0.77rem; color: var(--text-secondary); line-height: 1.45; margin-top: 4px; }
+ .sidebar-mini-kpis { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--divider); }
+ .sidebar-mini-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.75rem; }
+ .sidebar-mini-label { color: var(--text-muted); }
+ .sidebar-mini-val { font-weight: 700; color: var(--text-primary); }
+ .nav-section-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px; padding-left: 6px; }
+ .mui-nav-list { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+ .mui-nav-link { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 9px; font-size: 0.80rem; font-weight: 600; color: var(--text-secondary); text-decoration: none !important; }
+ .mui-nav-link:hover { background: var(--bg-hover); color: var(--text-primary); }
+ .mui-nav-link.active { background: var(--mui-primary-bg); color: var(--mui-primary-lighter); font-weight: 700; }
+ .nav-idx { font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: var(--bg-subtle); color: var(--text-muted); }
+ .portal-reading-tools { display: flex; flex-direction: column; gap: 8px; }
+ .side-theme-group, .side-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+ .portal-reading-tools button { font: inherit; font-size: 0.76rem; min-height: 30px; color: var(--text-secondary); border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-subtle); cursor: pointer; }
+ .portal-reading-tools button:hover { color: var(--mui-primary-lighter); border-color: var(--mui-primary-main); }
+
+ .drawer-backdrop { position: fixed; inset: 0; background: rgba(9, 13, 22, 0.48); backdrop-filter: blur(3px); z-index: 1150; display: none; }
+ .drawer-backdrop.open { display: block; }
+ @media (max-width: 1023px) {
+ .layout-shell { grid-template-columns: minmax(0, 1fr); padding: 14px 14px 56px; }
+ .mui-sidebar { position: fixed; top: 60px; left: 0; bottom: 0; z-index: 1200; width: min(320px, 88vw); background: var(--bg-canvas); padding: 12px; border-right: 1px solid var(--border-subtle); transform: translateX(-105%); transition: transform 0.24s ease; overflow-y: auto; }
+ .mui-sidebar.open { transform: translateX(0); }
+ .hide-sm { display: none !important; }
+ .quick-search-wrap { width: 140px; }
+ }
+
+ /* Business Model Workspace */
+ .bm-workspace { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+ .bm-command-deck { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: stretch; }
+ @media (max-width: 1080px) { .bm-command-deck { grid-template-columns: minmax(0, 1fr); } }
+ .bm-thesis-deck {
+ background-color: var(--bg-paper); background-image: var(--blueprint-grid); background-size: 28px 28px;
+ border: 1px solid var(--border-subtle); border-radius: 18px; padding: 26px 28px; box-shadow: var(--shadow-card);
+ display: flex; flex-direction: column; justify-content: space-between; gap: 18px; position: relative; overflow: hidden;
+ }
+ .bm-thesis-deck::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, #CC092F 0%, #0073E6 55%, #16A34A 100%); }
+ .bm-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+ .bm-display-h1 { font-size: clamp(1.48rem, 2.3vw, 2.08rem); font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; margin-bottom: 12px; }
+ .bm-gradient-txt { background: linear-gradient(92deg, #0073E6 0%, #0099FF 52%, #15803D 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+ html[data-theme="dark"] .bm-gradient-txt { background: linear-gradient(92deg, #66B2FF 0%, #3399FF 50%, #66BB6A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+ .bm-lead { font-size: 0.92rem; color: var(--text-secondary); line-height: 1.74; }
+ .bm-lead strong { color: var(--text-primary); }
+ .bm-lens-panel { background: var(--bg-paper-solid); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+ .bm-lens-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+ .bm-equation-bar { padding: 9px 12px; border-radius: 9px; background: var(--mui-primary-bg); border: 1px dashed var(--mui-primary-border); font-size: 0.80rem; font-weight: 700; color: var(--mui-primary-lighter); }
+ .bm-lens-body { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.62; }
+
+ .bm-telemetry-ledger { background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 20px 22px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+ .bm-ledger-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--divider); }
+ .bm-ledger-title { font-size: 0.86rem; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+ .bm-pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18); }
+ .bm-telemetry-rows { display: flex; flex-direction: column; gap: 10px; }
+ .bm-tel-item { padding: 10px 12px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); }
+ .bm-tel-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+ .bm-tel-lbl { font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); }
+ .bm-tel-val { font-size: 1.14rem; font-weight: 800; color: var(--text-primary); }
+ .bm-tel-bar-track { height: 5px; border-radius: 999px; background: var(--border-subtle); margin: 6px 0 5px; overflow: hidden; display: flex; }
+ .bm-tel-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0073E6, #3399FF); }
+ .bm-tel-sub { display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--text-muted); }
+
+ .bm-panel { background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 24px 26px; box-shadow: var(--shadow-card); }
+ .bm-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--divider); }
+ .bm-kicker { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mui-primary-main); display: block; margin-bottom: 3px; }
+ .bm-h2 { font-size: 1.22rem; font-weight: 800; color: var(--text-primary); }
+ .bm-head-desc { font-size: 0.82rem; color: var(--text-secondary); margin-top: 3px; }
+
+ .bm-pipeline-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+ @media (max-width: 1120px) { .bm-pipeline-track { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+ @media (max-width: 680px) { .bm-pipeline-track { grid-template-columns: minmax(0, 1fr); } }
+ .bm-node-btn { text-align: left; padding: 13px 14px; border-radius: 13px; border: 1px solid var(--border-subtle); background: var(--bg-subtle); color: var(--text-primary); cursor: pointer; font-family: inherit; display: flex; flex-direction: column; gap: 6px; transition: all 0.16s ease; }
+ .bm-node-btn.active { border-color: #0073E6; background: var(--bg-active); box-shadow: 0 0 0 1px #0073E6; }
+ .bm-node-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+ .bm-node-step { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; background: var(--mui-primary-bg); color: var(--mui-primary-lighter); }
+ .bm-node-btn.active .bm-node-step { background: linear-gradient(180deg, #0073E6, #0059B2); color: #FFFFFF; }
+ .bm-node-tag { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); }
+ .bm-node-title { font-size: 0.85rem; font-weight: 800; line-height: 1.3; }
+ .bm-node-kpi { font-size: 0.74rem; font-weight: 700; color: var(--mui-primary-lighter); }
+
+ .bm-node-inspector { border-radius: 15px; border: 1px solid var(--border-subtle); background-color: var(--bg-paper-solid); background-image: var(--blueprint-grid); background-size: 26px 26px; padding: 20px 22px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: center; }
+ @media (max-width: 900px) { .bm-node-inspector { grid-template-columns: minmax(0, 1fr); } }
+ .bm-ins-prose h3 { font-size: 1.05rem; font-weight: 800; margin: 8px 0; }
+ .bm-ins-prose p { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.72; }
+ .bm-ins-formula { margin-top: 12px; padding: 9px 12px; border-radius: 9px; background: var(--bg-subtle); border-left: 3px solid var(--mui-primary-main); font-size: 0.79rem; font-weight: 600; }
+ .bm-ins-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+ .bm-ins-card { padding: 12px 13px; border-radius: 11px; background: var(--bg-paper); border: 1px solid var(--border-subtle); }
+ .bm-ins-card b { display: block; font-size: 1.12rem; font-weight: 800; color: var(--mui-primary-lighter); }
+ .bm-ins-card span { font-size: 0.73rem; color: var(--text-muted); display: block; margin-top: 2px; }
+
+ .bm-split-75 { display: grid; grid-template-columns: 7fr 5fr; gap: 18px; align-items: stretch; }
+ .bm-split-57 { display: grid; grid-template-columns: 5fr 7fr; gap: 18px; align-items: stretch; }
+ .bm-split-66 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+ @media (max-width: 1040px) { .bm-split-75, .bm-split-57, .bm-split-66 { grid-template-columns: minmax(0, 1fr); } }
+ .bm-subpanel { background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+ .bm-subhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+ .bm-subhead h3 { font-size: 1.02rem; font-weight: 800; }
+ .bm-canvas-box { position: relative; width: 100%; height: 310px; border-radius: 12px; background: var(--bg-paper-solid); border: 1px solid var(--border-subtle); padding: 10px; }
+ .bm-canvas-box canvas { width: 100%; height: 100%; display: block; }
+ .bm-chart-caption { font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
+
+ .bm-tier-list { display: flex; flex-direction: column; gap: 9px; }
+ .bm-tier-card { padding: 11px 13px; border-radius: 11px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); }
+ .bm-tier-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+ .bm-tier-name { font-size: 0.83rem; font-weight: 800; }
+ .bm-tier-desc { font-size: 0.76rem; color: var(--text-secondary); line-height: 1.55; }
+
+ .bm-cohort-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+ .bm-cohort-stat { padding: 12px; border-radius: 11px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); }
+ .bm-cohort-stat .lbl { font-size: 0.72rem; color: var(--text-muted); }
+ .bm-cohort-stat .val { font-size: 1.15rem; font-weight: 800; margin: 2px 0; }
+ .bm-cohort-stat .delta { font-size: 0.71rem; font-weight: 700; color: var(--mui-success-text); }
+ .bm-ratchet-note { padding: 12px 14px; border-radius: 11px; background: var(--mui-primary-bg); border: 1px solid var(--mui-primary-border); font-size: 0.80rem; color: var(--text-secondary); line-height: 1.6; }
+
+ .bm-sim-sliders { display: flex; flex-direction: column; gap: 11px; }
+ .bm-slider-row { display: flex; flex-direction: column; gap: 4px; }
+ .bm-slider-lbl { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
+ .bm-slider-lbl b { color: var(--mui-primary-lighter); }
+ .bm-slider-row input[type="range"] { width: 100%; accent-color: #0073E6; height: 6px; cursor: pointer; }
+ .bm-sim-outputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+ @media (max-width: 640px) { .bm-sim-outputs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+ .bm-sim-out { padding: 10px 8px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); text-align: center; }
+ .bm-sim-out b { display: block; font-size: 1.02rem; font-weight: 800; color: var(--mui-primary-lighter); }
+ .bm-sim-out span { font-size: 0.69rem; color: var(--text-muted); }
+
+ .bm-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-subtle); margin-bottom: 18px; }
+ .bm-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; min-width: 780px; background: var(--bg-paper-solid); }
+ .bm-table th { text-align: left; padding: 11px 13px; background: var(--bg-subtle); color: var(--text-muted); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; border-bottom: 1px solid var(--border-subtle); }
+ .bm-table td { padding: 11px 13px; border-bottom: 1px solid var(--divider); color: var(--text-secondary); vertical-align: middle; }
+ .bm-table tr.is-avgo td { background: var(--mui-primary-bg); color: var(--text-primary); font-weight: 600; }
+ .bm-stress-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+ @media (max-width: 960px) { .bm-stress-grid { grid-template-columns: minmax(0, 1fr); } }
+ .bm-stress-card { padding: 16px; border-radius: 13px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+ .bm-stress-card h4 { font-size: 0.89rem; font-weight: 800; margin-top: 6px; }
+ .bm-stress-card p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; }
+ .bm-check-label { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; font-weight: 700; color: var(--mui-primary-lighter); cursor: pointer; padding-top: 8px; border-top: 1px dashed var(--border-default); }
+ .bm-check-label input { accent-color: #0073E6; width: 15px; height: 15px; }
+ .bm-sources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+ .bm-source-item { display: flex; flex-direction: column; gap: 3px; padding: 11px 13px; border-radius: 11px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); text-decoration: none !important; }
+ .bm-source-item b { font-size: 0.80rem; color: var(--mui-primary-lighter); }
+ .bm-source-item span { font-size: 0.72rem; color: var(--text-secondary); }
+ @media print { .mui-appbar, .mui-sidebar, #readingProgressBar { display: none !important; } .layout-shell { display: block !important; padding: 0 !important; } }
+ </style>
+<!-- PORTAL_MUI_OPT_CSS_START -->
+  <script id="portalDetailPreferences">
+    (function () {
+      try {
+        var theme = window.localStorage.getItem('mui_portal_theme_v4');
+        theme = (theme || '').replace(/^"|"$/g, '');
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+        if (window.localStorage.getItem('mui_portal_sidebar_collapsed_v1') === '1') {
+          document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style id="portalMuiOptStyle">@media (min-width:1024px){.mui-sidebar{top:72px !important;max-height:none !important;overflow-y:visible !important;padding-bottom:24px !important;gap:10px !important;}html[data-sidebar-collapsed="1"] .mui-sidebar{display:none !important;}html[data-sidebar-collapsed="1"] .layout-shell{grid-template-columns:minmax(0,1fr) !important;}}.sidebar-card{padding:12px 14px !important;flex-shrink:0 !important;}.sidebar-subtitle{margin:4px 0 8px !important;font-size:0.77rem !important;line-height:1.4 !important;}.sidebar-mini-kpis{gap:4px !important;padding-top:8px !important;}.mui-sidebar .mui-nav-list{gap:2px !important;}.mui-ext-nav-link{padding:4px 8px !important;font-size:0.77rem !important;line-height:1.32 !important;}.mui-ext-nav-left > span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}.mui-nav-link{padding:5px 10px !important;font-size:0.80rem !important;}.mui-chip{box-sizing:border-box !important;display:inline-flex !important;flex-wrap:wrap !important;align-items:center !important;max-width:100% !important;min-width:0 !important;white-space:normal !important;height:auto !important;min-height:24px;line-height:1.35 !important;padding:3px 10px !important;overflow-wrap:anywhere !important;word-break:break-word !important;text-align:left !important;}.appbar-left .mui-chip{white-space:nowrap !important;flex-wrap:nowrap !important;max-width:190px !important;overflow:hidden !important;text-overflow:ellipsis !important;display:inline-block !important;}.sidebar-brand-top,.hero-overline,.mui-hero-badges,.kpi-top,.matrix-card-head{flex-wrap:wrap !important;gap:6px !important;max-width:100% !important;min-width:0 !important;}@media (max-width:1023px){.mui-sidebar{width:min(320px,88vw) !important;max-width:88vw !important;box-sizing:border-box !important;overflow-x:hidden !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;}.mui-sidebar .sidebar-card{width:100% !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important;overflow:visible !important;}.co-side-home{padding:4px 10px;min-height:28px;font-size:0.72rem;}.co-hub-btn{min-height:36px;font-size:0.76rem;}.co-hub-pills{grid-template-columns:repeat(2,minmax(0,1fr)) !important;overflow:visible !important;gap:6px;padding:6px;}.co-hub-pill{min-height:38px;padding:7px 10px;font-size:0.78rem;}.co-side-list{max-height:none !important;overflow:visible !important;gap:7px !important;padding:4px 2px !important;margin:0 !important;}.co-hub-item{height:auto !important;min-height:0 !important;padding:9px 10px !important;}}.co-side-nav{margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-subtle,#e2e8f0);}.co-side-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;}.co-side-title{font-size:0.72rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-muted,#64748b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.co-side-home{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:6px;font-size:0.70rem;font-weight:700;text-decoration:none !important;flex-shrink:0;color:#0073E6 !important;background:rgba(0,115,230,0.08);border:1px solid rgba(0,115,230,0.22);transition:all 0.16s cubic-bezier(0.4,0,0.2,1);}.co-side-home:hover{background:rgba(0,115,230,0.15);border-color:#0073E6;}[data-theme="dark"] .co-side-home,html.dark .co-side-home{color:#66B2FF !important;background:rgba(51,153,255,0.14);border-color:rgba(51,153,255,0.3);}.co-side-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}.co-hub-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 8px;border-radius:8px;font-size:0.74rem;font-weight:700;border:1px solid var(--border-default,#cbd5e1);background:var(--bg-paper,#ffffff);color:var(--text-primary,#0f172a) !important;text-decoration:none !important;cursor:pointer;transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),border-color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1),color 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-btn:hover{border-color:#3399FF;color:#0073E6 !important;background:rgba(0,115,230,0.06);transform:translateY(-1px);}.co-hub-btn:active{transform:translateY(0) scale(0.98);}.co-hub-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:5px;border-radius:10px;background:var(--bg-subtle,#f1f5f9);border:1px solid var(--border-subtle,#e2e8f0);margin-bottom:10px;}.co-hub-pill{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:6px 10px;border-radius:8px;font-size:0.76rem;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--text-secondary,#475569);transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-pill[data-co-cat="ALL"]{grid-column:1 / -1;}.co-hub-pill:not(.active):hover{color:var(--text-primary,#0f172a);background:rgba(255,255,255,0.55);}[data-theme="dark"] .co-hub-pill:not(.active):hover,html.dark .co-hub-pill:not(.active):hover{color:#F8FAFC;background:rgba(255,255,255,0.06);}.co-hub-pill.active{background:var(--bg-paper,#ffffff);color:#0073E6;box-shadow:0 1px 3px rgba(15,25,36,0.12);}[data-theme="dark"] .co-hub-pill.active,html.dark .co-hub-pill.active{color:#66B2FF;}.co-side-list{display:flex;flex-direction:column;gap:6px;max-height:none !important;overflow:visible !important;padding:4px 2px;margin:0;}.co-hub-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;border:1px solid var(--border-subtle,#e2e8f0);background:var(--bg-paper,#ffffff);text-decoration:none !important;min-width:0;transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),border-color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-item.co-hub-hidden{display:none !important;}.co-hub-item:hover{border-color:#3399FF;background:rgba(0,115,230,0.05);transform:translateY(-1px);}.co-hub-item:active{transform:translateY(0) scale(0.99);}.co-hub-item.active{border-color:#0073E6;background:rgba(0,115,230,0.08);box-shadow:0 0 0 1px #0073E6,0 2px 8px rgba(0,115,230,0.14);}[data-theme="dark"] .co-hub-item.active,html.dark .co-hub-item.active{border-color:#3399FF;background:rgba(51,153,255,0.14);box-shadow:0 0 0 1px #3399FF,0 2px 8px rgba(0,115,230,0.24);}.co-hub-ticker{flex-shrink:0;width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:0.66rem;font-weight:800;background:rgba(0,115,230,0.09) !important;color:#0073E6 !important;border:1px solid rgba(0,115,230,0.22) !important;transition:all 0.16s cubic-bezier(0.4,0,0.2,1);}[data-theme="dark"] .co-hub-ticker,html.dark .co-hub-ticker{background:rgba(51,153,255,0.14) !important;color:#66B2FF !important;border-color:rgba(51,153,255,0.28) !important;}.co-hub-item.active .co-hub-ticker{background:linear-gradient(180deg,#0073E6 0%,#0059B2 100%) !important;color:#FFFFFF !important;border-color:#0059B2 !important;}.co-hub-info{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1;}.co-hub-title{font-size:0.73rem;font-weight:700;line-height:1.3;color:var(--text-primary,#0f172a) !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}.co-hub-meta{font-size:0.63rem;color:var(--text-muted,#64748b) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}main > section,.section-block,.mui-section{content-visibility:visible !important;contain-intrinsic-size:none !important;}@media (max-width:720px){html,body{overflow-x:hidden;max-width:100vw;}.mui-chip,.mui-segmented button,.cite-link{white-space:normal !important;max-width:100%;overflow-wrap:anywhere;}.mui-input-outlined{max-width:100%;min-width:0;}.mui-appbar{padding:0 12px !important;}.mui-sidebar .mui-nav-link,.mui-sidebar .mui-ext-nav-link{min-height:36px;}}@media (max-width:440px){.appbar-left .mui-chip{display:none !important;}}</style>
+  <style id="portalDetailChrome">html{--portal-detail-width:1560px;--portal-detail-gutter:20px}.mui-appbar{position:sticky!important;top:0!important;height:60px!important;z-index:1100!important;padding:0!important;background:var(--bg-appbar,rgba(255,255,255,.92))!important;border-bottom:1px solid var(--border-subtle,#dce5ef)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.mui-appbar .mui-appbar-inner{display:flex!important;justify-content:space-between;align-items:center;gap:12px;box-sizing:border-box;width:100%;max-width:var(--portal-detail-width);height:100%;padding:0 var(--portal-detail-gutter)!important;margin:0 auto}.mui-appbar .appbar-left,.mui-appbar .appbar-right{display:flex;align-items:center;gap:8px;min-width:0}.mui-appbar .appbar-left{flex:1}.mui-appbar .appbar-right{flex-shrink:0}.mui-appbar:is(.breadcrumbs,.appbar-breadcrumb){display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;font-size:.85rem}.mui-appbar:is(.crumb-current,.appbar-breadcrumb-cur){overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:700}.mui-appbar:is(#sidebarToggleBtn,#drawerToggleBtn,#appbarThemeBtn,#themeToggle){display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 34px;width:34px!important;height:34px!important;padding:0!important;border-radius:10px!important;border:1px solid var(--border-subtle,#dce5ef)!important;background:var(--bg-paper,#fff)!important;color:var(--text-secondary,#334155)!important;cursor:pointer}.mui-appbar:is(#sidebarToggleBtn,#drawerToggleBtn,#appbarThemeBtn,#themeToggle):hover{color:var(--mui-primary-lighter,#0073e6)!important;border-color:var(--mui-primary-lighter,#0073e6)!important}.mui-appbar #langSwitchGroup{display:inline-flex!important;align-items:center;gap:2px;height:34px;padding:2px!important;border-radius:10px;background:var(--bg-subtle,#f1f5f9);border:1px solid var(--border-subtle,#dce5ef);flex-shrink:0}.mui-appbar #langSwitchGroup button{height:28px;padding:0 10px!important;border:0;border-radius:7px;font:inherit;font-size:.76rem;font-weight:700;background:transparent;color:var(--text-secondary,#334155);cursor:pointer;white-space:nowrap}.mui-appbar #langSwitchGroup button.active{background:var(--bg-paper,#fff);color:var(--mui-primary-lighter,#0059b2);box-shadow:0 1px 3px rgba(15,25,36,.12)}.mui-appbar .quick-search-wrap{position:relative;width:220px;flex-shrink:0}.mui-appbar .quick-search-input{width:100%;height:34px;border-radius:10px;background:var(--bg-paper,#fff);border:1px solid var(--border-subtle,#dce5ef);color:var(--text-primary,#0f1924)}#appbarThemeLabel{display:none!important}main code:not(pre code){font:inherit;color:inherit;background:none;border:0;padding:0;box-shadow:none}#muiSidebar .sidebar-card{border-radius:14px;border:1px solid var(--border-subtle,#dce5ef);background:var(--bg-paper,#fff);box-shadow:var(--shadow-card,0 1px 3px rgba(15,25,36,.05))}#muiSidebar .portal-reading-tools{display:flex;flex-direction:column;gap:8px}#muiSidebar .portal-reading-tools .side-theme-group,#muiSidebar .portal-reading-tools .side-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#muiSidebar .portal-reading-tools button{font:inherit;font-size:.76rem;min-height:30px;color:var(--text-secondary,#334155);border:1px solid var(--border-subtle,#dce5ef);border-radius:8px;background:var(--bg-subtle,#f1f5f9);cursor:pointer}#muiSidebar .portal-reading-tools button[aria-pressed="true"],#muiSidebar .portal-reading-tools button:hover{color:var(--mui-primary-lighter,#0059b2);border-color:var(--mui-primary-lighter,#0073e6)}#muiSidebar .portal-reading-tools button svg{margin-right:4px;vertical-align:middle}.portal-detail-extras{display:flex;flex-wrap:wrap;gap:5px}.portal-detail-extras:empty{display:none}#portalDetailBackdrop{display:none;position:fixed;inset:0;z-index:1190;background:rgba(9,13,22,.5)}@media(min-width:1024px){html .layout-shell{grid-template-columns:280px minmax(0,1fr)!important}html[data-sidebar-collapsed="1"] .layout-shell{grid-template-columns:minmax(0,1fr)!important;box-sizing:border-box;width:100%!important;max-width:var(--portal-detail-width)!important;margin-inline:auto!important;padding-inline:var(--portal-detail-gutter)!important}#muiSidebar{position:static!important;align-self:start;width:auto!important;transform:none!important;height:auto!important;max-height:none!important;overflow:visible!important;z-index:auto!important}html[data-sidebar-collapsed="1"] #muiSidebar{display:none!important}}@media(max-width:1023px){html .layout-shell{grid-template-columns:minmax(0,1fr)!important}#muiSidebar{position:fixed!important;inset:0 auto 0 0!important;width:min(320px,88vw)!important;max-height:100dvh!important;z-index:1200!important;display:flex!important;padding:16px 12px!important;background:var(--bg-paper-solid,var(--bg-canvas,#fff));transform:translateX(-104%)!important;visibility:hidden;transition:transform .24s ease,visibility .24s;overflow:auto!important}body.portal-detail-drawer #muiSidebar{transform:translateX(0)!important;visibility:visible}body.portal-detail-drawer #portalDetailBackdrop{display:block}}@media(max-width:850px){.mui-appbar .mui-appbar-inner{padding:0 12px!important}.mui-appbar .appbar-left .mui-chip{display:none!important}}@media(max-width:760px){.mui-appbar .quick-search-wrap{display:none!important}}@media print{.mui-appbar,#muiSidebar,#portalDetailBackdrop{display:none!important}}</style>
+  <script id="portalDetailMenu">
+    (function () {
+      var root = document.documentElement;
+      var sidebarKey = 'mui_portal_sidebar_collapsed_v1';
+      var wide = matchMedia('(min-width:1024px)');
+      function setCollapsed(active) {
+        if (active) root.setAttribute('data-sidebar-collapsed', '1');
+        else root.removeAttribute('data-sidebar-collapsed');
+      }
+      function syncSidebar() {
+        try { setCollapsed(localStorage.getItem(sidebarKey) === '1'); } catch (error) {}
+      }
+      function closeDrawer() {
+        if (document.body) document.body.classList.remove('portal-detail-drawer');
+        updateSidebarButton();
+      }
+      function updateSidebarButton() {
+        var control = document.querySelector('.mui-appbar :is(#sidebarToggleBtn,#drawerToggleBtn)');
+        if (!control) return;
+        var expanded = wide.matches ? root.getAttribute('data-sidebar-collapsed') !== '1'
+          : document.body.classList.contains('portal-detail-drawer');
+        control.setAttribute('aria-expanded', String(expanded));
+        control.setAttribute('aria-controls', 'muiSidebar');
+      }
+      function syncMenu() {
+        var zh = document.getElementById('langZhBtn');
+        var en = document.getElementById('langEnBtn');
+        if (!zh || !en) return;
+        var english = en.classList.contains('active') || (!zh.classList.contains('active') && root.lang === 'en');
+        if (root.lang !== (english ? 'en' : 'zh-CN')) root.lang = english ? 'en' : 'zh-CN';
+        zh.setAttribute('aria-pressed', String(!english));
+        en.setAttribute('aria-pressed', String(english));
+        var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        document.querySelectorAll('#muiSidebar [data-portal-theme],#muiSidebar [data-side-theme]').forEach(function (button) {
+          var pressed = (button.dataset.portalTheme || button.dataset.sideTheme) === theme;
+          button.setAttribute('aria-pressed', String(pressed));
+        });
+        for (var id of ['sideThemeLightBtn','sideThemeDarkBtn']) {
+          var button = document.getElementById(id);
+          if (button) button.setAttribute('aria-pressed', String(id === (theme === 'dark' ? 'sideThemeDarkBtn' : 'sideThemeLightBtn')));
+        }
+        document.querySelectorAll('#companySubfolderHub [data-i18n-zh],.portal-reading-tools [data-portal-zh],.portal-menu-text').forEach(function (node) {
+          var label = node.getAttribute(english ? 'data-portal-en' : 'data-portal-zh')
+            || node.getAttribute(english ? 'data-i18n-en' : 'data-i18n-zh');
+          if (label && node.textContent !== label) node.textContent = label;
+        });
+        var themeButton = document.querySelector('.mui-appbar :is(#appbarThemeBtn,#themeToggle)');
+        if (themeButton) {
+          var themeLabel = english ? (theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')
+            : (theme === 'dark' ? '切换浅色模式' : '切换深色模式');
+          themeButton.setAttribute('aria-label', themeLabel);
+          themeButton.title = themeLabel;
+        }
+        updateSidebarButton();
+      }
+      function addTools() {
+        var sidebar = document.getElementById('muiSidebar');
+        if (!sidebar) return;
+        var tools = sidebar.querySelector('.sidebar-actions') || document.getElementById('portalReadingTools');
+        if (!tools) return;
+        tools.classList.add('portal-reading-tools');
+        var extras = document.createElement('div');
+        extras.className = 'portal-detail-extras';
+        var controls = document.querySelectorAll('.mui-appbar :is(#appbarDensityBtn,#densityComfortBtn,#densityCompactBtn,#densityComfBtn,#densityCompBtn)');
+        controls.forEach(function (button) { extras.appendChild(button); });
+        if (extras.childElementCount) tools.appendChild(extras);
+      }
+      syncSidebar();
+      document.addEventListener('click', function (event) {
+        var toggle = event.target.closest('.mui-appbar :is(#sidebarToggleBtn,#drawerToggleBtn)');
+        if (toggle) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          if (wide.matches) {
+            var collapsed = root.getAttribute('data-sidebar-collapsed') !== '1';
+            setCollapsed(collapsed);
+            try { localStorage.setItem(sidebarKey, collapsed ? '1' : '0'); } catch (error) {}
+            window.dispatchEvent(new Event('resize'));
+          } else document.body.classList.toggle('portal-detail-drawer');
+          updateSidebarButton();
+          return;
+        }
+        if (event.target.closest('#portalDetailBackdrop,#muiSidebar .mui-nav-link')) closeDrawer();
+        var mode = event.target.closest('[data-portal-theme]');
+        if (mode && (root.getAttribute('data-theme') || 'light') !== mode.dataset.portalTheme) {
+          document.querySelector('.mui-appbar :is(#appbarThemeBtn,#themeToggle)')?.click();
+        }
+        if (event.target.closest('[data-portal-print]')) window.print();
+        if (event.target.closest('[data-portal-export]')) {
+          var original = document.getElementById('exportHtmlBtn') || document.getElementById('sideExportBtn');
+          if (original) original.click();
+          else {
+            var url = URL.createObjectURL(new Blob(['<!doctype html>', root.outerHTML], {type:'text/html;charset=utf-8'}));
+            var link = document.createElement('a');
+            link.href = url;
+            link.download = location.pathname.split('/').pop() || 'report.html';
+            link.click();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          }
+        }
+        if (event.target.closest('#langZhBtn,#langEnBtn')) queueMicrotask(syncMenu);
+      }, true);
+      window.addEventListener('storage', function (event) {
+        if (event.key === sidebarKey) syncSidebar();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeDrawer();
+      });
+      wide.addEventListener('change', closeDrawer);
+      document.addEventListener('DOMContentLoaded', function () {
+        addTools();
+        var en = document.getElementById('langEnBtn');
+        var observer = new MutationObserver(syncMenu);
+        observer.observe(root, {attributes:true,attributeFilter:['lang','data-lang','data-theme','data-sidebar-collapsed']});
+        if (en) observer.observe(en, {attributes:true,attributeFilter:['class']});
+        syncMenu();
+      });
+    })();
+  </script>
+
+  <script id="portalReportProse">
+    (function () {
+      'use strict';
+      var markup = /<a\s+([^<>]*\bclass=["']cite-link["'][^<>]*)>([^<>]*)<\/a>|<(em|strong|code)>([^<>]*)<\/\3>|\*\*([^*\r\n]+)\*\*|`([^`\r\n]+)`|(?<![\w*])\*(\S(?:[^*\r\n]*?\S)?)\*(?![\w*])/gi;
+      var skip = 'a, code, pre, script, style, textarea, template, [contenteditable]';
+
+      function makeCitation(attributes, label) {
+        var href = /(?:^|\s)href=(?:"([^"]+)"|'([^']+)')/i.exec(attributes);
+        if (!href) return null;
+        var url;
+        try { url = new URL((href[1] || href[2]).replace(/&amp;/g, '&')); }
+        catch (error) { return null; }
+        if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+        var link = document.createElement('a');
+        link.className = 'cite-link';
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = label.replace(/&amp;/g, '&');
+        return link;
+      }
+
+      function formatText(node) {
+        var value = node.nodeValue;
+        markup.lastIndex = 0;
+        if (!markup.test(value) || !node.parentElement || node.parentElement.closest(skip)) return;
+        markup.lastIndex = 0;
+        var result = document.createDocumentFragment(), offset = 0, match;
+        while ((match = markup.exec(value))) {
+          var element = null;
+          if (match[1]) {
+            element = makeCitation(match[1], match[2]);
+          } else if (match[6]) {
+            element = document.createTextNode(match[6]);
+          } else {
+            element = document.createElement(match[3] ? match[3].toLowerCase() : match[7] ? 'em' : 'strong');
+            element.textContent = match[4] || match[5] || match[7] || '';
+          }
+          if (!element) continue;
+          result.append(value.slice(offset, match.index), element);
+          offset = markup.lastIndex;
+        }
+        if (!offset) return;
+        result.append(value.slice(offset));
+        node.replaceWith(result);
+      }
+
+      function formatVisibleReportProse(root) {
+        if (root.nodeType === Node.TEXT_NODE) { formatText(root); return; }
+        if (root.nodeType !== Node.ELEMENT_NODE || root.closest(skip)) return;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        var pending = [], node;
+        while ((node = walker.nextNode())) pending.push(node);
+        pending.forEach(formatText);
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var main = document.querySelector('main');
+        if (!main) return;
+        formatVisibleReportProse(main);
+        // Only inspect the nodes a report or language switch actually changes.
+        new MutationObserver(function (changes) {
+          changes.forEach(function (change) {
+            if (change.type === 'characterData') formatText(change.target);
+            else change.addedNodes.forEach(formatVisibleReportProse);
+          });
+        }).observe(main, {subtree:true, childList:true, characterData:true});
+      });
+    })();
+  </script>
+<!-- PORTAL_MUI_OPT_CSS_END -->
+  <link rel="stylesheet" href="../assets/site-header.css" />
+  <link rel="stylesheet" href="../assets/report-sidebar.css" />
+  <script src="../assets/reports-catalog.js"></script>
+</head>
+<body>
+<div id="portalDetailBackdrop" aria-hidden="true"></div>
+ <div id="readingProgressBar"></div>
+ <div id="drawerBackdrop" class="drawer-backdrop"></div>
+ <div id="chartTooltip"></div>
+ <div id="muiSnackbar" role="status" aria-live="polite"></div>
+
+ <header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
+  <script src="../assets/site-header.js"></script>
+
+ <div class="layout-shell">
+ <aside id="muiSidebar" class="mui-sidebar" aria-label="研究章节目录与站点导航">
+      <div class="sidebar-card">
+        <div class="sidebar-brand-top">
+          <span class="mui-chip mui-chip-primary mono">AVGO · BUSINESS MODEL</span>
+        </div>
+        <div class="sidebar-title">博通商业模式架构图谱</div>
+        <p class="sidebar-subtitle">定制 AI XPU 与 102.4T 交换硅片垄断 × VMware VCF 企业私云收费站 × 46.2% FCF 与并购去杠杆复利</p>
+        <div class="sidebar-mini-kpis">
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">商业原型</span><span class="sidebar-mini-val mono">特许芯片 + 基础设施软件</span></div>
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">Q3 FY26 Non-GAAP GM/OM</span><span class="sidebar-mini-val mono">75.0% / 67.9%</span></div>
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">Q3 CapEx / FCF 利润率</span><span class="sidebar-mini-val mono">1.8% · 46.2%</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-card" aria-label="站点导航与章节目录">
+        <div class="co-side-nav" id="companySubfolderHub" data-series-rendered="zh|__default__" data-default-cap="当前激活：博通公司 Broadcom Inc. (AVGO) 商业模式架构深度拆解（商业模式）。"><div class="co-series-head"><span class="co-series-title">博通 · 系列总览</span><span class="co-series-pill">5/5 ALL LIVE</span></div><div class="co-series-grid"><a class="co-series-num" href="./drv_avgo_01.html" title="Broadcom 博通全产品线 12 大板块深度研报中枢（FY26 Q3 $29.59B 全景拆解）" data-cap="当前激活：Broadcom 博通全产品线 12 大板块深度研报中枢（FY26 Q3 $29.59B 全景拆解）（财报分析 · 产品与服务）。">01</a><a class="co-series-num" href="./drv_avgo_02.html" title="博通公司 Broadcom Inc. (AVGO) 企业文化与组织架构深度研究报告" data-cap="当前激活：博通公司 Broadcom Inc. (AVGO) 企业文化与组织架构深度研究报告（企业文化）。">02</a><a class="co-series-num is-active" href="#" title="博通公司 Broadcom Inc. (AVGO) 商业模式架构深度拆解" data-cap="当前激活：博通公司 Broadcom Inc. (AVGO) 商业模式架构深度拆解（商业模式）。" aria-current="page">03</a><a class="co-series-num" href="./drv_avgo_04.html" title="博通企业文化与组织操作系统图谱：24事业部联邦、并购手术刀与三代演进" data-cap="当前激活：博通企业文化与组织操作系统图谱：24事业部联邦、并购手术刀与三代演进（企业文化）。">04</a><a class="co-series-num" href="./drv_avgo_05.html" title="博通公司 2026–2032 未来战略与新增长曲线观测站" data-cap="当前激活：博通公司 2026–2032 未来战略与新增长曲线观测站（商业模式）。">05</a></div><div class="co-series-caption" id="co-series-cap">当前激活：博通公司 Broadcom Inc. (AVGO) 商业模式架构深度拆解（商业模式）。</div><div class="co-series-foot"><a href="../index.html" class="co-series-link">← 首页</a><a href="../google-executives.html?company=avgo" class="co-series-link">全部 5 份目录 →</a></div></div>
+
+        <div class="nav-divider"></div>
+
+        <div class="nav-section-label">核心研究章节 (01 – 02)</div>
+        <ul class="mui-nav-list" id="tocNavList">
+          <li><a href="#mod-pipeline" class="mui-nav-link active" data-sec="mod-pipeline"><span class="nav-idx mono">00</span><span data-i18n-zh="五阶商业价值传导沙盘：从底层 SerDes IP 到并购复利飞轮" data-i18n-en="五阶商业价值传导沙盘：从底层 SerDes IP 到并购复利飞轮">五阶商业价值传导沙盘：从底层 SerDes IP 到并购复利飞轮</span></a></li>
+          <li><a href="#mod-matrix" class="mui-nav-link" data-sec="mod-matrix"><span class="nav-idx mono">01</span><span data-i18n-zh="全球半导体与软件巨头模型对标 &amp; 三大核心风险压测" data-i18n-en="全球半导体与软件巨头模型对标 &amp; 三大核心风险压测">全球半导体与软件巨头模型对标 &amp; 三大核心风险压测</span></a></li>
+        </ul>
+      </nav>
+      <div style="display:none;" aria-hidden="true"><button type="button" id="coHubNextBtn"></button><button type="button" id="coHubPrevBtn"></button><span id="portalReadingTools"></span><button type="button" id="sideDarkBtn"></button><button type="button" id="sideExportBtn"></button><button type="button" id="sideLightBtn"></button><button type="button" id="sidePrintBtn"></button></div>
+    </aside>
+
+ <main class="bm-workspace">
+ <!-- MODULE 0 -->
+ <section id="mod-deck" class="bm-command-deck">
+ <div class="bm-thesis-deck">
+ <div>
+ <div class="bm-badge-row">
+ <span class="mui-chip mui-chip-primary mono" data-i18n-zh="商业范式：特许专有硅片垄断 × 基础设施软件年金收费站" data-i18n-en="ARCHETYPE: Franchise Silicon Monopoly × Enterprise Software Tollbooth">商业范式：特许专有硅片垄断 × 基础设施软件年金收费站</span>
+ <span class="mui-chip mui-chip-success mono">Q3 FY26 SEC 8-K 口径</span>
+ <span class="mui-chip mui-chip-violet mono">Non-GAAP OM 67.9% · FCF 46.2%</span>
+ </div>
+ <h1 class="bm-display-h1" data-i18n-zh="博通商业模式解构：<span class='bm-gradient-txt'>用102.4T以太网与定制XPU做AI算力卖水人，靠VMware私云年金与并购去杠杆复利</span>" data-i18n-en="Deconstructing Broadcom: <span class='bm-gradient-txt'>Custom AI XPU &amp; 102.4T Ethernet Tollbooth + VMware Cash Engine</span>">
+ 博通商业模式解构：<span class="bm-gradient-txt">用102.4T以太网与定制XPU做AI算力卖水人，靠VMware私云年金与并购去杠杆复利</span>
+ </h1>
+ <p class="bm-lead">
+ 市场常误将博通（Broadcom Inc., NASDAQ: AVGO）视为周期性半导体器件商，但其底层经济模型实为一台<strong>“半导体特许垄断 + 基础设施软件收租 + 杠杆并购去债”三阶印钞机</strong>：第一阶通过台积电轻资产代工（Fabless）与行业第一的 SerDes/DSP/交换芯片壁垒，在 AI 定制加速器（XPU）与 <strong>Tomahawk 6（102.4 Tbps）</strong>网络市场实现暴发，推动 FY26 Q3 AI 半导体营收飙升 <strong>+221% YoY 至 $167亿</strong>、单季总营收达 <strong>$295.9亿（+86% YoY）</strong>
+ <a class="cite-link" href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm" target="_blank" rel="noopener noreferrer">Q3 FY26 SEC 8-K ↗</a>；
+ 第二阶依托 2023 年底并购的 <strong>VMware</strong> 全面转向订阅制（VCF），在 Q3 录得 <strong>$87.5亿</strong>基础设施软件收入（+29% YoY），将集团 Non-GAAP 毛利率稳定在 <strong>75.0%</strong>、营业利润率推高至 <strong>67.9%</strong>；第三阶凭借仅 <strong>1.8% 的 CapEx 强度</strong>，单季收割 <strong>$136.7亿 自由现金流（占营收 46.2%）</strong>，持续偿债、分红（$0.65/季）并回购股票。
+ </p>
+ </div>
+
+ <div class="bm-lens-panel">
+ <div class="bm-lens-head">
+ <span class="mono" style="font-size:0.74rem;font-weight:800;color:var(--text-muted);">切换商业本质透镜：</span>
+ <div class="mui-segmented" id="lensTabs">
+ <button type="button" class="mui-seg-btn active" data-lens="0">① #1/#2 特许垄断律</button>
+ <button type="button" class="mui-seg-btn" data-lens="1">② 芯片+软件毛利双擎</button>
+ <button type="button" class="mui-seg-btn" data-lens="2">③ 并购去杠杆飞轮</button>
+ </div>
+ </div>
+ <div class="bm-equation-bar mono" id="lensFormula">
+ 事业部准入铁律 = 细分市场份额 #1 或 #2 + 极高客户迁移成本 + 45%+ 营业利润率门槛（不达标即剥离）
+ </div>
+ <div class="bm-lens-body" id="lensBody">
+ CEO 陈福阳（Hock Tan）只保留具备绝对定价权的“特许经营权（Franchise）”业务：从 Google TPU/Meta MTIA 定制 XPU、超大规模数据中心以太网交换芯片，到 5G 射频 FBAR 滤波器与 VMware 企业虚拟化底座，一旦锁定系统架构便形成长达 5–10 年的替换壁垒。
+ </div>
+ </div>
+ </div>
+
+ <aside class="bm-telemetry-ledger">
+ <div class="bm-ledger-head">
+ <div class="bm-ledger-title"><span class="bm-pulse-dot"></span><span>Q3 FY26 &amp; FY26E 商业遥测账本</span></div>
+ <a class="cite-link mono" href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-inc-announces-third-quarter-fiscal-year-2026-financial" target="_blank" rel="noopener noreferrer">AVGO IR ↗</a>
+ </div>
+ <div class="bm-telemetry-rows">
+ <div class="bm-tel-item">
+ <div class="bm-tel-top"><span class="bm-tel-lbl">Q3 FY26 总营收 (半导体 70% / 软件 30%)</span><span class="bm-tel-val mono">$29.59B <small style="color:var(--mui-success-text);font-size:0.74rem;">+86%</small></span></div>
+ <div class="bm-tel-bar-track"><div class="bm-tel-bar-fill" style="width:70.4%;"></div><div style="width:29.6%;background:#16A34A;"></div></div>
+ <div class="bm-tel-sub mono"><span>Semi $20.84B (+127%)</span><span>Software $8.75B (+29%)</span></div>
+ </div>
+ <div class="bm-tel-item">
+ <div class="bm-tel-top"><span class="bm-tel-lbl">AI 半导体爆发 (Q3 $16.7B → Q4指引 $21.7B)</span><span class="bm-tel-val mono">$16.70B <small style="color:var(--mui-success-text);font-size:0.74rem;">+221%</small></span></div>
+ <div class="bm-tel-bar-track"><div class="bm-tel-bar-fill" style="width:73%;background:linear-gradient(90deg,#7C3AED,#3399FF);"></div><div style="width:27%;background:#22C55E;"></div></div>
+ <div class="bm-tel-sub mono"><span>定制 XPU 占比 73% (+3.5x)</span><span>AI 网络占比 27% (+2.5x)</span></div>
+ </div>
+ <div class="bm-tel-item">
+ <div class="bm-tel-top"><span class="bm-tel-lbl">Non-GAAP 毛利率 / 营业利润率</span><span class="bm-tel-val mono">75.0% / 67.9%</span></div>
+ <div class="bm-tel-bar-track"><div class="bm-tel-bar-fill" style="width:75%;background:linear-gradient(90deg,#16A34A,#22C55E);"></div></div>
+ <div class="bm-tel-sub mono"><span>GAAP 毛利率 69.1%</span><span>Non-GAAP 净利 $16.37B (+95%)</span></div>
+ </div>
+ <div class="bm-tel-item">
+ <div class="bm-tel-top"><span class="bm-tel-lbl">Q3 自由现金流 &amp; FY26E 全年营收指引</span><span class="bm-tel-val mono">$13.67B / ~$105.9B</span></div>
+ <div class="bm-tel-bar-track"><div class="bm-tel-bar-fill" style="width:46.2%;background:#D97706;"></div></div>
+ <div class="bm-tel-sub mono"><span>FCF 率 46.2% (CapEx 1.8%)</span><span>Q4 指引 $34.8B (+93% YoY)</span></div>
+ </div>
+ </div>
+ </aside>
+ </section>
+
+ <!-- MODULE 1 -->
+ <section id="mod-pipeline" class="bm-panel">
+ <div class="bm-panel-head">
+ <div>
+ <span class="bm-kicker mono">MODULE 01 · END-TO-END VALUE CAPTURE PIPELINE</span>
+ <h2 class="bm-h2">五阶商业价值传导沙盘：从底层 SerDes IP 到并购复利飞轮</h2>
+ <p class="bm-head-desc">点击下方任一价值链节点，拆解博通如何在无晶圆厂（Fabless）轻资产模式下实现近 68% 的恐怖营业利润率。</p>
+ </div>
+ <span class="mui-chip mui-chip-primary mono">点击节点交互拆解 (01 → 05)</span>
+ </div>
+
+ <div class="bm-pipeline-track" id="pipelineTrack">
+ <button type="button" class="bm-node-btn active" data-node="0">
+ <div class="bm-node-top"><span class="bm-node-step mono">01</span><span class="bm-node-tag mono">CORE IP MOAT</span></div>
+ <div class="bm-node-title">200G/400G SerDes 与 3.5D 封装 IP</div>
+ <div class="bm-node-kpi mono">云巨头定制 XPU 首选底座</div>
+ </button>
+ <button type="button" class="bm-node-btn" data-node="1">
+ <div class="bm-node-top"><span class="bm-node-step mono">02</span><span class="bm-node-tag mono">CO-DESIGN LOCK</span></div>
+ <div class="bm-node-title">定制 XPU + Tomahawk 6 网络绑定</div>
+ <div class="bm-node-kpi mono">Q3 AI 营收 $16.7B (+221%)</div>
+ </button>
+ <button type="button" class="bm-node-btn" data-node="2">
+ <div class="bm-node-top"><span class="bm-node-step mono">03</span><span class="bm-node-tag mono">24 BU P&amp;L</span></div>
+ <div class="bm-node-title">24个独立损益表事业部精益管控</div>
+ <div class="bm-node-kpi mono">Non-GAAP SG&amp;A 仅占营收 1.8%</div>
+ </button>
+ <button type="button" class="bm-node-btn" data-node="3">
+ <div class="bm-node-top"><span class="bm-node-step mono">04</span><span class="bm-node-tag mono">VCF TOLLBOOTH</span></div>
+ <div class="bm-node-title">VMware VCF 订阅制软件收租</div>
+ <div class="bm-node-kpi mono">软件 Q3 $8.75B · 营业利润率 ~70%+</div>
+ </button>
+ <button type="button" class="bm-node-btn" data-node="4">
+ <div class="bm-node-top"><span class="bm-node-step mono">05</span><span class="bm-node-tag mono">M&amp;A COMPOUNDER</span></div>
+ <div class="bm-node-title">46% FCF 偿债 + 股息与回购复利</div>
+ <div class="bm-node-kpi mono">Q3 FCF $13.67B · 季息 $0.65</div>
+ </button>
+ </div>
+
+ <div class="bm-node-inspector" id="nodeInspector">
+ <div class="bm-ins-prose">
+ <span class="mui-chip mui-chip-primary mono" id="nodeBadge">NODE 01 · SERDES, OPTICS &amp; 3.5D PACKAGING MOAT</span>
+ <h3 id="nodeTitle">底层互连技术霸权：掌控 AI 集群“算力血管”与前沿混合键合封装</h3>
+ <p id="nodeDesc">当超大规模云厂商（Hyperscalers）试图自研 AI 芯片以摆脱通用 GPU 税时，真正的工程瓶颈并非逻辑算子，而是高速 SerDes 接口、HBM 内存控制器、UCIe 芯粒互连与台积电 3.5D 先进封装协同。博通凭借 200G/400G-per-lane SerDes 与光学 DSP 绝对领先优势，成为 Google、Meta 等巨头唯一可信赖的协同设计（Co-Design）伙伴。</p>
+ <div class="bm-ins-formula mono" id="nodeFormula">商业传导：全栈基础 IP 复用 + 仅面向前 5 大云巨头大客户接单 → 研发 ROI 极高，避免消费电子碎片化低效投入</div>
+ </div>
+ <div class="bm-ins-kpis" id="nodeKpis">
+ <div class="bm-ins-card"><b class="mono">73%</b><span>Q3 AI 营收中 XPU 占比</span></div>
+ <div class="bm-ins-card"><b class="mono">102.4 Tbps</b><span>Tomahawk 6 全球首款量产带宽</span></div>
+ <div class="bm-ins-card"><b class="mono">1.8%</b><span>Q3 FY26 CapEx / 总营收比</span></div>
+ <div class="bm-ins-card"><b class="mono">57%</b><span>3.3万员工中研发工程占比</span></div>
+ </div>
+ </div>
+ </section>
+
+ <!-- MODULE 2 -->
+ <section id="mod-profit-pool" class="bm-split-75">
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 02A · P&amp;L WATERFALL &amp; MARGIN EVOLUTION</span>
+ <h3>Q3 FY26 $295.9亿 利润转化瀑布流与 6 年毛利剪刀差</h3>
+ </div>
+ <div class="mui-segmented" id="pChartTabs">
+ <button type="button" class="mui-seg-btn active" data-pview="waterfall">Q3 营收→FCF 瀑布流</button>
+ <button type="button" class="mui-seg-btn" data-pview="scissors">FY21–FY26 Q3 利润率跃迁</button>
+ </div>
+ </div>
+ <div class="bm-canvas-box"><canvas id="profitCanvas"></canvas></div>
+ <p class="bm-chart-caption">
+ 数据来源：<a class="cite-link" href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm" target="_blank" rel="noopener noreferrer">SEC Q3 FY2026 8-K ↗</a>。注意惊人的费用纪律：Q3 Non-GAAP 营收 $29.59B，Non-GAAP SG&amp;A 仅 <strong>$5.45亿（占营收 1.84%）</strong>，Non-GAAP 营业利润高达 <strong>$20.10B（67.9%）</strong>，自由现金流率达 46.2%。
+ </p>
+ </div>
+
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 02B · FOUR FRANCHISE PILLARS</span>
+ <h3>四大特许利润池拆解（#1/#2 绝对垄断矩阵）</h3>
+ </div>
+ <div class="mui-segmented" id="tierFilter">
+ <button type="button" class="mui-seg-btn active" data-tcat="all">全部</button>
+ <button type="button" class="mui-seg-btn" data-tcat="semi">AI 与芯片</button>
+ <button type="button" class="mui-seg-btn" data-tcat="soft">基础设施软件</button>
+ </div>
+ </div>
+ <div class="bm-tier-list" id="tierList">
+ <div class="bm-tier-card" data-tier="semi">
+ <div class="bm-tier-top"><span class="bm-tier-name">① 定制 AI 加速器 (Custom XPU / ASIC)</span><span class="mui-chip mui-chip-violet mono">AI-ASIC 份额 60%–80%</span></div>
+ <div class="bm-tier-desc">为 Google (TPU)、Meta (MTIA)、ByteDance 等超大规模云厂商联合设计 3nm/2nm 定制 AI 芯片，Q3 出货量同比暴增 3.5 倍以上，较通用 GPU 帮助客户降低高达 50% 推理/训练 TCO。</div>
+ </div>
+ <div class="bm-tier-card" data-tier="semi">
+ <div class="bm-tier-top"><span class="bm-tier-name">② AI 以太网交换与光互连 (Tomahawk / Jericho)</span><span class="mui-chip mui-chip-primary mono">102.4T 全球首发量产</span></div>
+ <div class="bm-tier-desc">Tomahawk 6 与 Jericho4 成为百万卡级开放以太网 AI 集群标准底座，搭配 200G/400G 光 DSP 与共封装光学 (CPO)，直接对标封闭的 InfiniBand 生态。</div>
+ </div>
+ <div class="bm-tier-card" data-tier="soft">
+ <div class="bm-tier-top"><span class="bm-tier-name">③ VMware Cloud Foundation (VCF) 私有云底座</span><span class="mui-chip mui-chip-success mono">营业利润率 ~70%+</span></div>
+ <div class="bm-tier-desc">收购 VMware 后 18 个月内将营业利润率从 &lt;30% 提升至 ~70%：砍掉永久授权、打包为全栈订阅制 VCF，深度锁定全球财富 500 强混合云核心工作负载。</div>
+ </div>
+ <div class="bm-tier-card" data-tier="soft">
+ <div class="bm-tier-top"><span class="bm-tier-name">④ CA / Symantec 主机安全与传统特许芯片</span><span class="mui-chip mui-chip-warning mono">现金奶牛零增量 CapEx</span></div>
+ <div class="bm-tier-desc">大型机运维软件 (CA)、企业端点安全 (Symantec) 及苹果/三星旗舰 FBAR 射频滤波器、存储 RAID/HBA 控制器，提供极高可预测性的永续现金流以偿还并购债务。</div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- MODULE 3 -->
+ <section id="mod-cohort" class="bm-split-57">
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 03A · CUSTOMER LOCK-IN &amp; UNIT ECONOMICS</span>
+ <h3>三类核心客户经济模型：为什么大客户一旦上车极难更换？</h3>
+ </div>
+ </div>
+ <div class="mui-segmented" id="cohortTabs">
+ <button type="button" class="mui-seg-btn" data-cohort="oem">无线/存储 OEM</button>
+ <button type="button" class="mui-seg-btn" data-cohort="ent">500强 VCF 企业</button>
+ <button type="button" class="mui-seg-btn active" data-cohort="hyper">超大规模 AI 巨头</button>
+ </div>
+ <div class="bm-cohort-metrics" id="cohortMetrics">
+ <div class="bm-cohort-stat"><div class="lbl">典型采购组合</div><div class="val" style="font-size:0.93rem;">3.5D XPU + Tomahawk 6 + DSP</div><div class="delta">计算与网络全栈耦合</div></div>
+ <div class="bm-cohort-stat"><div class="lbl">单代产品绑定周期</div><div class="val mono">5–8 年</div><div class="delta">跨 3–4 代硅片演进路线图</div></div>
+ <div class="bm-cohort-stat"><div class="lbl">单客户年化营收贡献</div><div class="val mono">$5B–$20B+</div><div class="delta">极度聚焦前 5–7 家头部买家</div></div>
+ <div class="bm-cohort-stat"><div class="lbl">半导体板块营业利润率</div><div class="val mono">61.0%</div><div class="delta">Q3 FY26 同比提升 +440bps</div></div>
+ </div>
+ <div class="bm-ratchet-note" id="cohortNote">
+ <strong>架构共研锁死效应：</strong>当超大规模云厂商将自家 AI 模型编译器（如 XLA/PyTorch）与博通定制 XPU 微架构及 Tomahawk 拥塞控制算法深度对齐后，切换至第二家 ASIC 设计商意味着重做底层软硬栈并损失 12–18 个月算力代差，因此客户宁愿签多年不可取消锁量协议。
+ </div>
+ </div>
+
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 03B · AI RAMP &amp; ASIC VS GPU ECONOMICS</span>
+ <h3>AI 半导体爆发轨迹 ($B) 与核心盈利指标行业对标</h3>
+ </div>
+ <div class="mui-segmented" id="cChartTabs">
+ <button type="button" class="mui-seg-btn active" data-cview="airamp">AI 半导体季/年跃迁</button>
+ <button type="button" class="mui-seg-btn" data-cview="mix">芯片 vs 软件毛利对比</button>
+ </div>
+ </div>
+ <div class="bm-canvas-box"><canvas id="cohortCanvas"></canvas></div>
+ <p class="bm-chart-caption">
+ 来源：Broadcom SEC 8-K 与 DEF 14A。AI 半导体营收从 FY23 $3.8B → FY24 $12.2B → FY25 $20.2B → FY26E ~$57.6B+（Q1 $8.4B / Q2 $10.8B / Q3 $16.7B / Q4 指引 $21.7B），增速冠绝万亿级芯片巨头。
+ </p>
+ </div>
+ </section>
+
+ <!-- MODULE 4 -->
+ <section id="mod-capital" class="bm-split-66">
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 04A · DELEVERAGING &amp; DIVIDEND COMPOUNDING</span>
+ <h3>“借债买垄断 → 46% FCF 极速还债 → 股息翻倍”资本闭环</h3>
+ </div>
+ <div class="mui-segmented" id="kChartTabs">
+ <button type="button" class="mui-seg-btn active" data-kview="div">年度股息连续 15 年跃升</button>
+ <button type="button" class="mui-seg-btn" data-kview="debt">VMware 并购后快速去杠杆</button>
+ </div>
+ </div>
+ <div class="bm-canvas-box"><canvas id="capitalCanvas"></canvas></div>
+ <p class="bm-chart-caption">
+ 资本配置铁律：博通在 2023 年底举债并购 VMware 后总债务一度逾 $73B，至 2026 年 8 月已降至 $59.4B（账面现金 $24.0B，净债务仅 $35.4B）；同时坚持将上年度 FCF 的约 50% 以季度现金分红（FY26 年化 $2.60/股）返还股东，其余用于还债与回购。
+ </p>
+ </div>
+
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 04B · FY2027–FY2031 EPS COMPOUNDER</span>
+ <h3>FY2027–FY2031 AI+软件双引擎复利与 EPS 推演器</h3>
+ </div>
+ <div class="mui-segmented" id="simPresets">
+ <button type="button" class="mui-seg-btn" data-preset="bear">云CapEx放缓</button>
+ <button type="button" class="mui-seg-btn active" data-preset="base">基准复利</button>
+ <button type="button" class="mui-seg-btn" data-preset="bull">$120B AI 满额</button>
+ </div>
+ </div>
+ <div class="bm-sim-sliders">
+ <div class="bm-slider-row">
+ <div class="bm-slider-lbl"><span>AI 半导体年化增速 (AI Semi CAGR)</span><b class="mono" id="lblAiCagr">26.0%</b></div>
+ <input type="range" id="inpAiCagr" min="8" max="42" step="1" value="26" />
+ </div>
+ <div class="bm-slider-row">
+ <div class="bm-slider-lbl"><span>基础设施软件年化增速 (Software CAGR)</span><b class="mono" id="lblSoftCagr">10.0%</b></div>
+ <input type="range" id="inpSoftCagr" min="2" max="18" step="0.5" value="10" />
+ </div>
+ <div class="bm-slider-row">
+ <div class="bm-slider-lbl"><span>年均净回购缩股率 (Net Share Reduction)</span><b class="mono" id="lblBuyRate">1.6%</b></div>
+ <input type="range" id="inpBuyRate" min="0" max="3.5" step="0.2" value="1.6" />
+ </div>
+ </div>
+ <div class="bm-sim-outputs">
+ <div class="bm-sim-out"><b class="mono" id="simRevOut">$244B</b><span>FY31E 总营收</span></div>
+ <div class="bm-sim-out"><b class="mono" id="simAiOut">$183B</b><span>FY31E AI 营收</span></div>
+ <div class="bm-sim-out"><b class="mono" id="simEpsOut">$25.95</b><span>FY31E Non-GAAP EPS</span></div>
+ <div class="bm-sim-out"><b class="mono" id="simCagrOut">+18.6%</b><span>5年 EPS CAGR</span></div>
+ </div>
+ <div class="bm-canvas-box" style="height:175px;"><canvas id="simMiniCanvas"></canvas></div>
+ </div>
+ </section>
+
+ <!-- MODULE 5 -->
+ <section id="mod-matrix" class="bm-panel">
+ <div class="bm-panel-head">
+ <div>
+ <span class="bm-kicker mono">MODULE 05 · ARCHETYPE BENCHMARKING &amp; RISK STRESS AUDIT</span>
+ <h2 class="bm-h2">全球半导体与软件巨头模型对标 &amp; 三大核心风险压测</h2>
+ <p class="bm-head-desc">横向对比六大科技巨头商业模式，并评估客户自研替代、台积电封装产能与 VMware 客户流失的真实影响。</p>
+ </div>
+ <div class="mui-segmented" id="peerFilter">
+ <button type="button" class="mui-seg-btn active" data-pcat="all">全部标杆 (6)</button>
+ <button type="button" class="mui-seg-btn" data-pcat="semi">芯片/AI算力</button>
+ <button type="button" class="mui-seg-btn" data-pcat="soft">软件/生态</button>
+ </div>
+ </div>
+
+ <div class="bm-table-wrap">
+ <table class="bm-table" id="peerTable">
+ <thead><tr><th>公司与代码</th><th>核心商业模式原型</th><th>Non-GAAP 毛利率</th><th>CapEx / 营收</th><th>FCF 利润率</th><th>模式护城河与核心脆弱点</th></tr></thead>
+ <tbody>
+ <tr class="is-avgo" data-row-cat="semi soft">
+ <td><strong>Broadcom (AVGO)</strong> <span class="mui-chip mui-chip-primary mono">本研究标的</span></td>
+ <td>定制 AI XPU + 以太网交换芯片 + VMware 订阅</td>
+ <td class="mono">75.0% (Semi ~76%)</td>
+ <td class="mono" style="color:var(--mui-success-text);">1.8% (Fabless)</td>
+ <td class="mono" style="color:var(--mui-success-text);">46.2% (Q3 FY26)</td>
+ <td>SerDes/VCF 双垄断；脆弱点在少数云巨头集中度</td>
+ </tr>
+ <tr data-row-cat="semi">
+ <td><strong>NVIDIA (NVDA)</strong></td>
+ <td>通用 GPU + CUDA 全栈软件 + NVLink/IB 闭环</td>
+ <td class="mono">~73%–75%</td>
+ <td class="mono">~2%–3%</td>
+ <td class="mono">~45%–50%</td>
+ <td>CUDA 开发者霸权；面临客户用定制 XPU 分流推理</td>
+ </tr>
+ <tr data-row-cat="semi soft">
+ <td><strong>Apple (AAPL)</strong></td>
+ <td>自研芯片硬件漏斗 + 25亿终端服务收费站</td>
+ <td class="mono">48.8% (服务 76.2%)</td>
+ <td class="mono">1.9%</td>
+ <td class="mono">28.4% (-58天CCC)</td>
+ <td>消费终端锁死；脆弱点在反垄断与射频基带自研替代外部</td>
+ </tr>
+ <tr data-row-cat="semi">
+ <td><strong>Marvell (MRVL)</strong></td>
+ <td>光互连 DSP + 定制云端 ASIC 挑战者</td>
+ <td class="mono">~60%–62%</td>
+ <td class="mono">~3%–4%</td>
+ <td class="mono">~22%–26%</td>
+ <td>1.6T 光模块弹性大；缺乏大型软件年金对冲芯片周期</td>
+ </tr>
+ <tr data-row-cat="soft">
+ <td><strong>Oracle (ORCL)</strong></td>
+ <td>企业数据库垄断 + OCI GPU 云基建重资本扩张</td>
+ <td class="mono">~71%</td>
+ <td class="mono" style="color:var(--mui-error-text);">~25%+ (重云基建)</td>
+ <td class="mono">承压波动</td>
+ <td>企业数据库高粘性；重资产数据中心折旧压制短期 FCF</td>
+ </tr>
+ <tr data-row-cat="soft">
+ <td><strong>Microsoft (MSFT)</strong></td>
+ <td>企业级 OS/M365 席位税 + Azure AI 云基建</td>
+ <td class="mono">~69%</td>
+ <td class="mono" style="color:var(--mui-warning-text);">~22%–28%</td>
+ <td class="mono">~28%–32%</td>
+ <td>企业工作流统治；同样背负千亿级云端折旧压力</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+
+ <div class="bm-stress-grid">
+ <div class="bm-stress-card">
+ <div>
+ <span class="mui-chip mui-chip-error mono">STRESS 01 · CUSTOMER CONCENTRATION</span>
+ <h4>前五大客户占营收约 40%+ 与苹果自研 N1/C1X 冲击</h4>
+ <p>博通高度依赖 Google、Meta、Apple 等头部大客户，且苹果已推出自研 N1 无线芯片逐步替代部分外部 Wi-Fi/蓝牙连接芯片。但博通凭借 200G/400G SerDes 与 3.5D AI XPU 增量订单，迅速将单一手机射频依赖转化为多元化 AI 算力爆发。</p>
+ </div>
+ <label class="bm-check-label"><input type="checkbox" data-stress-chk="s1" /> 纳入季度跟踪：AI XPU 客户数量从 3 家向 5–7 家扩容进度</label>
+ </div>
+ <div class="bm-stress-card">
+ <div>
+ <span class="mui-chip mui-chip-warning mono">STRESS 02 · TSMC 90%+ &amp; GEOPOLITICS</span>
+ <h4>台积电 CoWoS/3.5D 先进封装产能瓶颈与地缘风险</h4>
+ <p>博通超 90% 晶圆与先进封装依赖台积电（TSMC）台湾产线。若 CoWoS 或 3.5D 混合键合产能受限、或美中出口管制升级，将直接卡住高单价 XPU 与 Tomahawk 6 交付节奏。</p>
+ </div>
+ <label class="bm-check-label"><input type="checkbox" data-stress-chk="s2" /> 纳入季度跟踪：TSMC 先进封装配额与美国亚利桑那产能导入</label>
+ </div>
+ <div class="bm-stress-card">
+ <div>
+ <span class="mui-chip mui-chip-violet mono">STRESS 03 · VMWARE CHURN &amp; SUCCESSION</span>
+ <h4>VMware 涨价引发的非核心客户流失与 2030 接班问题</h4>
+ <p>VCF 订阅制转型在提振利润率至 ~70% 的同时引发部分中小客户向 Nutanix/Proxmox 迁移；此外 73 岁的 Hock Tan 虽已获 2030 留任 PSU 激励，长期接班人（如 Charlie Kawwas）梯队交接仍受华尔街紧盯。</p>
+ </div>
+ <label class="bm-check-label"><input type="checkbox" data-stress-chk="s3" /> 纳入季度跟踪：Infrastructure Software 季度增速能否维持 +15% 以上</label>
+ </div>
+ </div>
+ </section>
+
+ <section class="bm-panel">
+ <div class="bm-panel-head" style="margin-bottom:14px;padding-bottom:10px;">
+ <div><span class="bm-kicker mono">VERIFIED PRIMARY SOURCES</span><h2 class="bm-h2">权威财报、SEC 监管文件与官方产品信源</h2></div>
+ </div>
+ <div class="bm-sources-grid">
+ <a class="bm-source-item" href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000076/avgo-08022026x8kxex99.htm" target="_blank" rel="noopener noreferrer"><b>Broadcom Q3 FY2026 SEC Form 8-K (EX-99.1) ↗</b><span>$29.59B 营收、$16.7B AI 营收、$13.67B FCF 及 Q4 $34.8B 指引一手文件</span></a>
+ <a class="bm-source-item" href="https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm" target="_blank" rel="noopener noreferrer"><b>Broadcom FY2025 Form 10-K Annual Report ↗</b><span>$63.89B 全年营收、$20.2B AI 半导体、$27.0B 基础设施软件与 ~33,000 员工披露</span></a>
+ <a class="bm-source-item" href="https://www.sec.gov/Archives/edgar/data/1730168/000119312526085691/d49254ddef14a.htm" target="_blank" rel="noopener noreferrer"><b>Broadcom 2026 Proxy Statement (DEF 14A) ↗</b><span>Hock Tan 延任至 FY2030 的 $90B/$120B AI Revenue PSU 激励与事业部问责机制</span></a>
+ <a class="bm-source-item" href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-now-shipping-worlds-first-1024-tbps-switch-production" target="_blank" rel="noopener noreferrer"><b>Broadcom Tomahawk 6 (102.4 Tbps) Production Release ↗</b><span>全球首款 102.4 Tbps 以太网交换芯片规模量产与 Co-Packaged Optics 技术发布</span></a>
+ </div>
+ </section>
+ </main>
+ </div>
+
+ <script>
+ (function () {
+ 'use strict';
+ var state = { theme: 'light', lang: 'zh', pView: 'waterfall', cView: 'airamp', kView: 'div' };
+ var hits = { profitCanvas: [], cohortCanvas: [], capitalCanvas: [] };
+
+ function showToast(msg) {
+ var b = document.getElementById('muiSnackbar');
+ if (!b) return;
+ b.textContent = msg; b.classList.add('show');
+ clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove('show'); }, 1800);
+ }
+ function pal() {
+ var d = document.documentElement.getAttribute('data-theme') === 'dark';
+ return { d: d, text: d ? '#F3F6F9' : '#0F1924', sub: d ? '#B2BAC2' : '#334155', tick: d ? '#94A3B8' : '#475569', grid: d ? 'rgba(148,163,184,0.14)' : 'rgba(100,116,139,0.15)', blue: d ? '#3399FF' : '#0073E6', green: d ? '#22C55E' : '#16A34A', violet: d ? '#A78BFA' : '#7C3AED', amber: d ? '#FFB74D' : '#D97706', red: d ? '#FF6B6B' : '#DC2626' };
+ }
+ function applyTheme(t) {
+ state.theme = t === 'dark' ? 'dark' : 'light';
+ document.documentElement.setAttribute('data-theme', state.theme);
+ drawAll();
+ }
+ function applyLang(l) {
+ state.lang = l === 'en' ? 'en' : 'zh';
+ document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
+ document.getElementById('langZhBtn').classList.toggle('active', state.lang === 'zh');
+ document.getElementById('langEnBtn').classList.toggle('active', state.lang === 'en');
+ document.querySelectorAll('[data-i18n-zh]').forEach(function (el) {
+ var v = el.getAttribute(state.lang === 'en' ? 'data-i18n-en' : 'data-i18n-zh');
+ if (v) { if (v.indexOf('<span') !== -1) el.innerHTML = v; else el.textContent = v; }
+ });
+ }
+
+ // Lens switcher
+ var LENSES = [
+ { f: '事业部准入铁律 = 细分市场份额 #1 或 #2 + 极高客户迁移成本 + 45%+ 营业利润率门槛（不达标即剥离）', b: 'CEO 陈福阳（Hock Tan）只保留具备绝对定价权的“特许经营权（Franchise）”业务：从 Google TPU/Meta MTIA 定制 XPU、超大规模数据中心以太网交换芯片，到 5G 射频 FBAR 滤波器与 VMware 企业虚拟化底座，一旦锁定系统架构便形成长达 5–10 年的替换壁垒。' },
+ { f: '综合 Non-GAAP 毛利率 (75.0%) = 半导体 (~76% × 70%权重) + 基础设施软件 (~90%+ × 30%权重) → 营业利润率 67.9%', b: '与传统芯片厂毛利随周期剧烈波动不同，博通不仅通过定制 AI XPU 与 102.4T 交换芯片拿到 ~76% 硬件毛利，还叠加年化逾 $350亿 的 VMware/CA/Symantec 订阅软件底座，使集团营业利润率稳居 66%–68% 的罕见高位。' },
+ { f: '现金复利闭环 = 1.8% 极低 CapEx → 46.2% FCF 转化率 ($13.67B/季) → 极速偿还并购债 + 50% FCF 现金分红', b: '博通每次重大并购（Broadcom Corp / CA / Symantec / VMware）均采用适度杠杆融资，随后通过 18 个月外科手术式砍掉冗余 SG&A，释放出的巨额自由现金流在 2–3 年内迅速还清债务并推高季度股息（连续 15 年增长至 $0.65/股）。' }
+ ];
+ document.getElementById('lensTabs').addEventListener('click', function (e) {
+ var b = e.target.closest('[data-lens]'); if (!b) return;
+ var i = parseInt(b.getAttribute('data-lens'), 10);
+ this.querySelectorAll('.mui-seg-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+ document.getElementById('lensFormula').textContent = LENSES[i].f;
+ document.getElementById('lensBody').textContent = LENSES[i].b;
+ });
+
+ // Pipeline switcher
+ var NODES = [
+ { b: 'NODE 01 · SERDES, OPTICS & 3.5D PACKAGING MOAT', t: '底层互连技术霸权：掌控 AI 集群“算力血管”与前沿混合键合封装', d: '当超大规模云厂商（Hyperscalers）试图自研 AI 芯片以摆脱通用 GPU 税时，真正的工程瓶颈并非逻辑算子，而是高速 SerDes 接口、HBM 内存控制器、UCIe 芯粒互连与台积电 3.5D 先进封装协同。博通凭借 200G/400G-per-lane SerDes 与光学 DSP 绝对领先优势，成为 Google、Meta 等巨头唯一可信赖的协同设计（Co-Design）伙伴。', f: '商业传导：全栈基础 IP 复用 + 仅面向前 5 大云巨头大客户接单 → 研发 ROI 极高，避免消费电子碎片化低效投入', k: [['73%', 'Q3 AI 营收中 XPU 占比'], ['102.4 Tbps', 'Tomahawk 6 全球首款量产带宽'], ['1.8%', 'Q3 FY26 CapEx / 总营收比'], ['57%', '3.3万员工中研发工程占比']] },
+ { b: 'NODE 02 · HYPERSCALER CO-DESIGN & ETHERNET FABRIC', t: '算力与网络双轮锁死：用定制 XPU + 开放以太网瓦解封闭壁垒', d: '博通不与客户争夺云服务或大模型生意，而是帮客户以低于通用 GPU 约 40%–50% 的 TCO 打造专属算力，同时将 Tomahawk 6 与 Jericho4 交换芯片深度绑定进 AI 集群的 Scale-Up 与 Scale-Out 网络中，Q3 FY26 AI 半导体收入同比大涨 +221% 至 $167亿。', f: '商业传导：XPU 芯片出货同比 +3.5 倍 × AI 网络芯片同比 +2.5 倍 → Q4 指引 AI 营收再跃升至 $217亿', k: [['$16.7B', 'Q3 FY26 AI 半导体营收'], ['+221% YoY', 'Q3 AI 业务同比增速'], ['$21.7B', 'Q4 FY26 AI 营收官方指引'], ['60%–80%', '全球 AI-ASIC 市场主导份额']] },
+ { b: 'NODE 03 · 24 AUTONOMOUS DIVISIONS + ULTRA-LEAN SG&A', t: '24 个独立损益表事业部：用极端财务纪律压榨出 1.8% 超低 SG&A 费率', d: '博通全公司划分为 24 个在各自细分市场排名第一或第二的半导体与软件事业部，每位总经理独立背负直属费用与 P&L 指标；同时销售与行政费用（Non-GAAP SG&A）被压缩至仅占总营收 1.84%（Q3 仅 $5.45亿），拒绝任何不产生直接毛利的行政膨胀。', f: '商业传导：聚焦核心大客户直供 + 极简中后台 → Non-GAAP 营业利润率高达 67.9%（较多数软件巨头更高）', k: [['24个', '细分市场 #1/#2 事业部'], ['1.84%', 'Q3 Non-GAAP SG&A 占营收比'], ['67.9%', 'Q3 Non-GAAP 营业利润率'], ['$3.21M', 'FY26E 隐含人均年创收']] },
+ { b: 'NODE 04 · VMWARE CLOUD FOUNDATION (VCF) TOLLBOOTH', t: '软件收租飞轮：把 VMware 从低效永久授权改造为 70% 营业利润率年金', d: '2023 年底完成 VMware 并购后，博通砍掉数千个冗余 SKU、剥离非核心终端计算业务（EUC），将产品收敛为统一的订阅制 VMware Cloud Foundation (VCF) 私有云全栈平台，18 个月内将软件营业利润率拉升至 ~70% 区间，Q3 贡献 $87.5亿高确定性现金流。', f: '商业传导：企业核心虚拟化迁移成本极高 → 全面转向 3–5 年订阅合同 → 为高成长芯片业务提供稳健估值锚', k: [['$8.75B', 'Q3 基础设施软件营收 (+29%)'], ['~70%+', '软件分部营业利润率水平'], ['VCF', '全栈私有云 + AI ReadyNodes'], ['30%', '软件占 Q3 总营收稳定性底座']] },
+ { b: 'NODE 05 · 46% FCF MARGIN, DELEVERAGING & DIVIDEND', t: '金融工程级的资本复利：单季 $136.7亿 自由现金流极速还债并派息', d: '依托极轻的晶圆代工模式，博通 Q3 仅投入 $5.32亿 资本开支便收割 $136.65亿 自由现金流（占营收 46.2%）。管理层将庞大现金流用于偿还 VMware 并购债务（总债务 9 个月内压降逾 $57亿至 $594亿）与连续 15 年提升现金分红。', f: '商业传导：并购加杠杆买垄断 → 精益运营释放 46% FCF → 2–3 年还清债务 → 回购与分红（$2.60/年）', k: [['$13.67B', 'Q3 FY26 自由现金流 (+95%)'], ['46.2%', 'Q3 自由现金流利润率'], ['$59.4B', '总债务较 FY25 年底再降 $5.7B'], ['$0.65/季', '季度现金股息 (连续15年上调)']] }
+ ];
+ document.getElementById('pipelineTrack').addEventListener('click', function (e) {
+ var b = e.target.closest('[data-node]'); if (!b) return;
+ var i = parseInt(b.getAttribute('data-node'), 10);
+ this.querySelectorAll('.bm-node-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+ var nd = NODES[i];
+ document.getElementById('nodeBadge').textContent = nd.b;
+ document.getElementById('nodeTitle').textContent = nd.t;
+ document.getElementById('nodeDesc').textContent = nd.d;
+ document.getElementById('nodeFormula').textContent = nd.f;
+ document.getElementById('nodeKpis').innerHTML = nd.k.map(function (x) { return '<div class="bm-ins-card"><b class="mono">' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('');
+ });
+
+ // Tier & Peer filters
+ document.getElementById('tierFilter').addEventListener('click', function (e) {
+ var b = e.target.closest('[data-tcat]'); if (!b) return;
+ var c = b.getAttribute('data-tcat');
+ this.querySelectorAll('.mui-seg-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+ document.querySelectorAll('#tierList [data-tier]').forEach(function (el) { el.style.display = (c === 'all' || el.getAttribute('data-tier') === c) ? '' : 'none'; });
+ });
+ document.getElementById('peerFilter').addEventListener('click', function (e) {
+ var b = e.target.closest('[data-pcat]'); if (!b) return;
+ var c = b.getAttribute('data-pcat');
+ this.querySelectorAll('.mui-seg-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+ document.querySelectorAll('#peerTable tbody tr').forEach(function (r) { var rc = r.getAttribute('data-row-cat') || ''; r.style.display = (c === 'all' || rc.indexOf(c) !== -1) ? '' : 'none'; });
+ });
+
+ // Cohort switcher
+ var COHORTS = {
+ oem: { s: [['典型采购组合', 'FBAR 射频 + Wi-Fi/BT + 存储控制', '旗舰消费电子与服务器标配'], ['单代绑定周期', '3–5 年', '专利与供应链良率双认证'], ['毛利率特征', '~62%–68%', '稳健高现金流成熟板块'], ['战略定位', '成熟现金奶牛', '反哺 AI 前沿研发与并购偿债']], n: '<strong>特许射频与连接壁垒：</strong>即便面临苹果等大客户部分组件自研，博通的 FBAR 薄膜体声波滤波器与企业级 RAID/PCIe 交换芯片仍占据高端市场绝对主导份额，无需巨额增量 CapEx。' },
+ ent: { s: [['典型采购组合', 'VMware Cloud Foundation (VCF)', '全栈虚拟化 + 软件定义网络/存储'], ['合同绑定周期', '3–5 年订阅', '彻底告别永久授权买断'], ['分部营收体量', '$8.75B / 季 (+29%)', '年化逾 $350亿 经常性收入'], ['分部营业利润率', '~70%+', '堪比顶级纯 SaaS 巨头']], n: '<strong>企业私有云房产税：</strong>全球数万家金融、电信与制造巨头的生产级虚拟机深度运行在 ESXi/vSAN 之上，全面迁移架构的风险远高于订阅费涨价，形成极高续费确定性。' },
+ hyper: { s: [['典型采购组合', '3.5D XPU + Tomahawk 6 + DSP', '计算与网络全栈耦合'], ['单代绑定周期', '5–8 年', '跨 3–4 代硅片演进路线图'], ['单客户年化贡献', '$5B–$20B+', '极度聚焦前 5–7 家头部买家'], ['半导体营业利润率', '61.0%', 'Q3 FY26 同比提升 +440bps']], n: '<strong>架构共研锁死效应：</strong>当超大规模云厂商将自家 AI 模型编译器与博通定制 XPU 微架构及 Tomahawk 拥塞控制算法深度对齐后，切换至第二家 ASIC 设计商意味着重做底层软硬栈并损失 12–18 个月算力代差。' }
+ };
+ document.getElementById('cohortTabs').addEventListener('click', function (e) {
+ var b = e.target.closest('[data-cohort]'); if (!b) return;
+ this.querySelectorAll('.mui-seg-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+ var c = COHORTS[b.getAttribute('data-cohort')];
+ document.getElementById('cohortMetrics').innerHTML = c.s.map(function (x, idx) {
+ return '<div class="bm-cohort-stat"><div class="lbl">' + x[0] + '</div><div class="val' + (idx > 0 ? ' mono' : '') + '"' + (idx === 0 ? ' style="font-size:0.93rem;"' : '') + '>' + x[1] + '</div><div class="delta">' + x[2] + '</div></div>';
+ }).join('');
+ document.getElementById('cohortNote').innerHTML = c.n;
+ });
+
+ // Canvas helpers
+ function prep(id) {
+ var c = document.getElementById(id); if (!c) return null;
+ var r = c.getBoundingClientRect(), w = Math.max(260, r.width || 480), h = Math.max(140, r.height || 260), dpr = Math.min(window.devicePixelRatio || 1, 2);
+ c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+ var ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+ return { ctx: ctx, w: w, h: h };
+ }
+ function rr(ctx, x, y, w, h, r) {
+ var rad = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+ ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad); ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath();
+ }
+
+ function drawProfit() {
+ var e = prep('profitCanvas'); if (!e) return;
+ var ctx = e.ctx, w = e.w, h = e.h, p = pal(); hits.profitCanvas = [];
+ var pad = { top: 28, right: 20, bottom: 42, left: 50 }, pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+ if (state.pView === 'waterfall') {
+ var steps = [
+ { l: '半导体营收', v: 20.84, b: 0, c: p.blue, t: 'Q3 FY26 半导体营收 $20.84B (+127% YoY)，其中 AI 半导体 $16.7B' },
+ { l: '+软件营收', v: 8.75, b: 20.84, c: p.green, t: 'Q3 FY26 基础设施软件 $8.75B (+29% YoY)，合计总营收 $29.59B' },
+ { l: 'Non-GAAP毛利', v: 22.19, b: 0, c: p.violet, t: 'Q3 Non-GAAP 毛利 $22.19B（综合毛利率 75.0%）' },
+ { l: 'Non-GAAP营业利', v: 20.10, b: 0, c: p.blue, t: 'Non-GAAP 营业利润 $20.10B（营业利润率 67.9%，SG&A 仅 $0.55B）' },
+ { l: 'Non-GAAP净利', v: 16.37, b: 0, c: p.amber, t: 'Non-GAAP 净利润 $16.37B (+95% YoY)，稀释 EPS $3.32' },
+ { l: '自由现金流FCF', v: 13.67, b: 0, c: p.green, t: 'Q3 自由现金流 $13.67B（占营收 46.2%，CapEx 仅 $0.53B）' }
+ ];
+ var maxV = 33;
+ for (var g = 0; g <= 3; g++) { var gv = (maxV / 3) * g, gy = pad.top + ph - (g / 3) * ph; ctx.strokeStyle = p.grid; ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(pad.left + pw, gy); ctx.stroke(); ctx.fillStyle = p.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right'; ctx.fillText('$' + gv.toFixed(0) + 'B', pad.left - 8, gy + 4); }
+ var sw = pw / steps.length, bw = Math.min(46, sw * 0.56);
+ steps.forEach(function (s, i) {
+ var x = pad.left + i * sw + (sw - bw) / 2, yt = pad.top + ph - ((s.b + s.v) / maxV) * ph, yb = pad.top + ph - (s.b / maxV) * ph, bh = Math.max(4, yb - yt);
+ ctx.fillStyle = s.c; rr(ctx, x, yt, bw, bh, 6); ctx.fill();
+ ctx.fillStyle = p.text; ctx.font = 'bold 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText('$' + s.v.toFixed(1) + 'B', x + bw / 2, yt - 6);
+ ctx.fillStyle = p.sub; ctx.font = '600 10.5px sans-serif'; ctx.fillText(s.l, x + bw / 2, pad.top + ph + 20);
+ hits.profitCanvas.push({ x: x, y: yt, w: bw, h: bh, title: s.l, body: s.t });
+ });
+ } else {
+ var yrs = ['FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'Q3 FY26'];
+ var gm = [74.5, 75.6, 74.7, 76.5, 78.6, 75.0];
+ var om = [58.0, 61.1, 61.8, 59.6, 65.7, 67.9];
+ var minM = 45, maxM = 85;
+ for (var m = 0; m <= 4; m++) { var mv = minM + ((maxM - minM) / 4) * m, my = pad.top + ph - (m / 4) * ph; ctx.strokeStyle = p.grid; ctx.beginPath(); ctx.moveTo(pad.left, my); ctx.lineTo(pad.left + pw, my); ctx.stroke(); ctx.fillStyle = p.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right'; ctx.fillText(mv.toFixed(0) + '%', pad.left - 8, my + 4); }
+ function plot(arr, col, lbl) {
+ ctx.strokeStyle = col; ctx.lineWidth = 2.6; ctx.beginPath();
+ arr.forEach(function (v, idx) { var px = pad.left + (idx / 5) * pw, py = pad.top + ph - ((v - minM) / (maxM - minM)) * ph; if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+ ctx.stroke();
+ arr.forEach(function (v, idx) {
+ var px = pad.left + (idx / 5) * pw, py = pad.top + ph - ((v - minM) / (maxM - minM)) * ph;
+ ctx.fillStyle = col; ctx.beginPath(); ctx.arc(px, py, 4.2, 0, Math.PI * 2); ctx.fill();
+ ctx.fillStyle = p.text; ctx.font = 'bold 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(v.toFixed(1) + '%', px, py - 8);
+ hits.profitCanvas.push({ x: px - 10, y: py - 10, w: 20, h: 20, title: yrs[idx] + ' · ' + lbl, body: v.toFixed(1) + '%' });
+ });
+ }
+ yrs.forEach(function (y, idx) { var px = pad.left + (idx / 5) * pw; ctx.fillStyle = p.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(y, px, pad.top + ph + 20); });
+ plot(gm, p.green, 'Non-GAAP 毛利率');
+ plot(om, p.blue, 'Non-GAAP 营业利润率');
+ }
+ }
+
+ function drawCohort() {
+ var e = prep('cohortCanvas'); if (!e) return;
+ var ctx = e.ctx, w = e.w, h = e.h, p = pal(); hits.cohortCanvas = [];
+ var pad = { top: 28, right: 20, bottom: 42, left: 52 }, pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+ if (state.cView === 'airamp') {
+ var lbls = ['FY23', 'FY24', 'FY25', 'Q1 26', 'Q2 26', 'Q3 26', 'Q4 26E'];
+ var vals = [3.8, 12.2, 20.2, 8.4, 10.8, 16.7, 21.7];
+ var maxV = 25;
+ for (var g = 0; g <= 4; g++) { var gv = (maxV / 4) * g, gy = pad.top + ph - (g / 4) * ph; ctx.strokeStyle = p.grid; ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(pad.left + pw, gy); ctx.stroke(); ctx.fillStyle = p.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right'; ctx.fillText('$' + gv.toFixed(0) + 'B', pad.left - 8, gy + 4); }
+ var sw = pw / lbls.length, bw = Math.min(38, sw * 0.56);
+ lbls.forEach(function (lb, i) {
+ var x = pad.left + i * sw + (sw - bw) / 2, bh = (vals[i] / maxV) * ph, yt = pad.top + ph - bh;
+ ctx.fillStyle = i >= 3 ? p.violet : p.blue; if (i === 6) ctx.fillStyle = p.green;
+ rr(ctx, x, yt, bw, bh, 6); ctx.fill();
+ ctx.fillStyle = p.text; ctx.font = 'bold 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText('$' + vals[i].toFixed(1) + 'B', x + bw / 2, yt - 6);
+ ctx.fillStyle = p.tick; ctx.font = '10.5px "IBM Plex Mono", monospace'; ctx.fillText(lb, x + bw / 2, pad.top + ph + 20);
+ hits.cohortCanvas.push({ x: x, y: yt, w: bw, h: bh, title: lb + ' AI 半导体营收', body: '$' + vals[i].toFixed(1) + 'B（前三柱为财年全年，后四柱为 FY26 单季加速轨迹）' });
+ });
+ } else {
+ var segs = [{ n: 'Semiconductor (Q3)', gm: 76.0, om: 61.0, c: p.blue }, { n: 'Infra Software (VCF)', gm: 90.0, om: 70.0, c: p.green }, { n: 'Broadcom Consolidated', gm: 75.0, om: 67.9, c: p.violet }];
+ var slot = pw / 3;
+ for (var k = 0; k <= 4; k++) { var kv = k * 25, ky = pad.top + ph - (k / 4) * ph; ctx.strokeStyle = p.grid; ctx.beginPath(); ctx.moveTo(pad.left, ky); ctx.lineTo(pad.left + pw, ky); ctx.stroke(); ctx.fillStyle = p.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right'; ctx.fillText(kv + '%', pad.left - 8, ky + 4); }
+ segs.forEach(function (s, idx) {
+ var cx = pad.left + idx * slot + slot / 2, bw = 34, gh = (s.gm / 100) * ph, oh = (s.om / 100) * ph;
+ ctx.fillStyle = p.grid; rr(ctx, cx - bw - 4, pad.top + ph - gh, bw, gh, 5); ctx.fill();
+ ctx.fillStyle = s.c; rr(ctx, cx + 4, pad.top + ph - oh, bw, oh, 5); ctx.fill();
+ ctx.fillStyle = p.text; ctx.font = 'bold 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+ ctx.fillText(s.gm + '%', cx - bw / 2 - 4, pad.top + ph - gh - 6); ctx.fillText(s.om + '%', cx + bw / 2 + 4, pad.top + ph - oh - 6);
+ ctx.fillStyle = p.sub; ctx.font = '600 11px sans-serif'; ctx.fillText(s.n, cx, pad.top + ph + 20);
+ hits.cohortCanvas.push({ x: cx - bw - 6, y: pad.top, w: bw * 2 + 12, h: ph, title: s.n, body: '毛利率 ~' + s.gm + '% · 营业利润率 ~' + s.om + '%' });
+ });
+ }
+ }
+
+ function drawCapital() {
+ var e = prep('capitalCanvas'); if (!e) return;
+ var ctx = e.ctx, w = e.w, h = e.h, p = pal(); hits.capitalCanvas = [];
+ var pad = { top: 28, right: 20, bottom: 42, left: 52 }, pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+ if (state.kView === 'div') {
+ var yrs = ['FY18', 'FY20', 'FY22', 'FY24', 'FY25', 'FY26'];
+ var div = [0.70, 1.30, 1.64, 2.105, 2.36, 2.60];
+ var maxD = 3.0;
+ for (var g = 0; g <= 3; g++) { var gv = (maxD / 3) * g, gy = pad.top + ph - (g / 3) * ph; ctx.strokeStyle = p.grid; ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(pad.left + pw, gy); ctx.stroke(); ctx.fillStyle = p.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right'; ctx.fillText('$' + gv.toFixed(1), pad.left - 8, gy + 4); }
+ var sw = pw / yrs.length, bw = Math.min(38, sw * 0.56);
+ yrs.forEach(function (y, i) {
+ var x = pad.left + i * sw + (sw - bw) / 2, bh = (div[i] / maxD) * ph, yt = pad.top + ph - bh;
+ ctx.fillStyle = i === 5 ? p.green : p.blue; rr(ctx, x, yt, bw, bh, 5); ctx.fill();
+ ctx.fillStyle = p.text; ctx.font = 'bold 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText('$' + div[i].toFixed(2), x + bw / 2, yt - 6);
+ ctx.fillStyle = p.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.fillText(y, x + bw / 2, pad.top + ph + 20);
+ hits.capitalCanvas.push({ x: x, y: yt, w: bw, h: bh, title: y + ' 拆股调整后每股年股息', body: '$' + div[i].toFixed(2) + ' / 股（自 FY11 以来连续 15 年上调）' });
+ });
+ } else {
+ var dyrs = ['FY24初(并购后)', 'FY24末', 'FY25末', 'Q3 FY26'];
+ var debt = [73.5, 67.6, 65.1, 59.4];
+ var maxDt = 85;
+ for (var k = 0; k <= 4; k++) { var kv = (maxDt / 4) * k, ky = pad.top + ph - (k / 4) * ph; ctx.strokeStyle = p.grid; ctx.beginPath(); ctx.moveTo(pad.left, ky); ctx.lineTo(pad.left + pw, ky); ctx.stroke(); ctx.fillStyle = p.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right'; ctx.fillText('$' + kv.toFixed(0) + 'B', pad.left - 8, ky + 4); }
+ var sw2 = pw / dyrs.length, bw2 = Math.min(48, sw2 * 0.5);
+ dyrs.forEach(function (y, i) {
+ var x = pad.left + i * sw2 + (sw2 - bw2) / 2, bh = (debt[i] / maxDt) * ph, yt = pad.top + ph - bh;
+ ctx.fillStyle = i === 3 ? p.green : p.amber; rr(ctx, x, yt, bw2, bh, 6); ctx.fill();
+ ctx.fillStyle = p.text; ctx.font = 'bold 11px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText('$' + debt[i].toFixed(1) + 'B', x + bw2 / 2, yt - 6);
+ ctx.fillStyle = p.sub; ctx.font = '600 10.5px sans-serif'; ctx.fillText(y, x + bw2 / 2, pad.top + ph + 20);
+ hits.capitalCanvas.push({ x: x, y: yt, w: bw2, h: bh, title: y + ' 总有息债务', body: '$' + debt[i].toFixed(1) + 'B（依靠 46% 自由现金流率快速去杠杆）' });
+ });
+ }
+ }
+
+ var simEps = [11.05, 13.5, 16.2, 19.3, 22.6, 25.95];
+ function drawSim() {
+ var e = prep('simMiniCanvas'); if (!e) return;
+ var ctx = e.ctx, w = e.w, h = e.h, p = pal();
+ var pad = { top: 22, right: 18, bottom: 26, left: 44 }, pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+ var yrs = ['FY26E', 'FY27E', 'FY28E', 'FY29E', 'FY30E', 'FY31E'];
+ var maxE = Math.max(30, Math.ceil(Math.max.apply(null, simEps) * 1.15));
+ ctx.strokeStyle = p.grid; ctx.beginPath(); ctx.moveTo(pad.left, pad.top + ph); ctx.lineTo(pad.left + pw, pad.top + ph); ctx.stroke();
+ ctx.strokeStyle = p.blue; ctx.lineWidth = 2.6; ctx.beginPath();
+ simEps.forEach(function (v, i) { var px = pad.left + (i / 5) * pw, py = pad.top + ph - (v / maxE) * ph; if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); });
+ ctx.stroke();
+ simEps.forEach(function (v, i) {
+ var px = pad.left + (i / 5) * pw, py = pad.top + ph - (v / maxE) * ph;
+ ctx.fillStyle = i === 5 ? p.green : p.blue; ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+ ctx.fillStyle = p.text; ctx.font = 'bold 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText('$' + v.toFixed(2), px, py - 8);
+ ctx.fillStyle = p.tick; ctx.font = '10px "IBM Plex Mono", monospace'; ctx.fillText(yrs[i], px, pad.top + ph + 16);
+ });
+ }
+ function runSim() {
+ var gA = parseFloat(document.getElementById('inpAiCagr').value) / 100;
+ var gS = parseFloat(document.getElementById('inpSoftCagr').value) / 100;
+ var buy = parseFloat(document.getElementById('inpBuyRate').value) / 100;
+ document.getElementById('lblAiCagr').textContent = (gA * 100).toFixed(1) + '%';
+ document.getElementById('lblSoftCagr').textContent = (gS * 100).toFixed(1) + '%';
+ document.getElementById('lblBuyRate').textContent = (buy * 100).toFixed(1) + '%';
+ var ai = 57.6, nonAi = 15.0, soft = 33.3, sh = 4.94;
+ var baseOp = (ai + nonAi) * 0.61 + soft * 0.70; // ~67.6B
+ var arr = [11.05];
+ for (var y = 1; y <= 5; y++) {
+ ai *= (1 + gA); nonAi *= 1.03; soft *= (1 + gS); sh *= (1 - buy);
+ var op = (ai + nonAi) * 0.60 + soft * 0.72;
+ var net = 54.6 * (op / baseOp);
+ arr.push(net / sh);
+ }
+ var rev31 = ai + nonAi + soft, eps31 = arr[5], cagr = (Math.pow(eps31 / 11.05, 0.2) - 1) * 100;
+ document.getElementById('simRevOut').textContent = '$' + Math.round(rev31) + 'B';
+ document.getElementById('simAiOut').textContent = '$' + Math.round(ai) + 'B';
+ document.getElementById('simEpsOut').textContent = '$' + eps31.toFixed(2);
+ document.getElementById('simCagrOut').textContent = '+' + cagr.toFixed(1) + '%';
+ simEps = arr; drawSim();
+ }
+ ['inpAiCagr', 'inpSoftCagr', 'inpBuyRate'].forEach(function (id) { document.getElementById(id).addEventListener('input', runSim); });
+ var PRE = { bear: [14, 5, 1.0], base: [26, 10, 1.6], bull: [34, 13, 2.2] };
+ document.getElementById('simPresets').addEventListener('click', function (e) {
+ var b = e.target.closest('[data-preset]'); if (!b) return;
+ this.querySelectorAll('.mui-seg-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+ var p = PRE[b.getAttribute('data-preset')];
+ document.getElementById('inpAiCagr').value = p[0]; document.getElementById('inpSoftCagr').value = p[1]; document.getElementById('inpBuyRate').value = p[2];
+ runSim();
+ });
+
+ function bindTab(gid, attr, sk, fn) {
+ document.getElementById(gid).addEventListener('click', function (e) {
+ var b = e.target.closest('[' + attr + ']'); if (!b) return;
+ state[sk] = b.getAttribute(attr);
+ this.querySelectorAll('.mui-seg-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+ fn();
+ });
+ }
+ bindTab('pChartTabs', 'data-pview', 'pView', drawProfit);
+ bindTab('cChartTabs', 'data-cview', 'cView', drawCohort);
+ bindTab('kChartTabs', 'data-kview', 'kView', drawCapital);
+
+ ['profitCanvas', 'cohortCanvas', 'capitalCanvas'].forEach(function (cid) {
+ var c = document.getElementById(cid), tip = document.getElementById('chartTooltip');
+ c.addEventListener('mousemove', function (ev) {
+ var r = c.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top, arr = hits[cid] || [], hit = null;
+ for (var i = 0; i < arr.length; i++) if (mx >= arr[i].x && mx <= arr[i].x + arr[i].w && my >= arr[i].y && my <= arr[i].y + arr[i].h) { hit = arr[i]; break; }
+ if (hit) { tip.innerHTML = '<div style="font-weight:800;color:var(--mui-primary-lighter);">' + hit.title + '</div><div>' + hit.body + '</div>'; tip.style.display = 'block'; tip.style.left = Math.min(window.innerWidth - 295, ev.clientX + 14) + 'px'; tip.style.top = Math.max(12, ev.clientY - 28) + 'px'; }
+ else tip.style.display = 'none';
+ });
+ c.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+ });
+
+ function drawAll() { drawProfit(); drawCohort(); drawCapital(); drawSim(); }
+
+ // Quick Jump & Chrome
+ var Q = [{ id: 'mod-deck', t: 'M0 双栏指挥舱与核心公式', s: 'Q3 $29.59B 营收 · 75% 毛利 · 46.2% FCF' }, { id: 'mod-pipeline', t: 'M1 五阶价值链传导沙盘', s: 'SerDes IP → 定制 XPU → 24事业部 → VCF → 并购复利' }, { id: 'mod-profit-pool', t: 'M2 利润池瀑布流与特许拆解', s: 'Non-GAAP 营业利润率 67.9% · 四大垄断池' }, { id: 'mod-cohort', t: 'M3 客户经济模型与 AI 跃迁', s: 'AI 半导体 +221% YoY · XPU 占比 73%' }, { id: 'mod-capital', t: 'M4 去杠杆与 5 年 EPS 推演器', s: '债务压降至 $59.4B · 15年连续派息' }, { id: 'mod-matrix', t: 'M5 巨头范式对标与风险压测', s: 'AVGO vs NVDA / AAPL / MRVL / ORCL / MSFT' }];
+ var qIn = document.getElementById('quickJumpInput'), qPop = document.getElementById('quickJumpPopover');
+ function rQ(kw) {
+ var q = (kw || '').trim().toLowerCase(), m = Q.filter(function (x) { return !q || (x.t + x.s).toLowerCase().indexOf(q) !== -1; });
+ qPop.innerHTML = m.map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.id + '"><span class="quick-jump-item-title">' + x.t + '</span><span class="quick-jump-item-sub">' + x.s + '</span></button>'; }).join('');
+ qPop.classList.toggle('open', m.length > 0);
+ }
+ qIn.addEventListener('focus', function () { rQ(qIn.value); });
+ qIn.addEventListener('input', function () { rQ(qIn.value); });
+ qPop.addEventListener('click', function (e) { var b = e.target.closest('[data-jump]'); if (!b) return; document.querySelector(b.getAttribute('data-jump')).scrollIntoView({ behavior: 'smooth' }); qPop.classList.remove('open'); });
+ document.addEventListener('click', function (e) { if (!e.target.closest('.quick-search-wrap')) qPop.classList.remove('open'); });
+ document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); qIn.focus(); } });
+
+ document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+ if (window.innerWidth < 1024) { var o = document.getElementById('muiSidebar').classList.toggle('open'); document.getElementById('drawerBackdrop').classList.toggle('open', o); }
+ else { var c = document.documentElement.getAttribute('data-sidebar-collapsed') !== '1'; if (c) document.documentElement.setAttribute('data-sidebar-collapsed', '1'); else document.documentElement.removeAttribute('data-sidebar-collapsed'); setTimeout(drawAll, 60); }
+ });
+ document.getElementById('drawerBackdrop').addEventListener('click', function () { document.getElementById('muiSidebar').classList.remove('open'); this.classList.remove('open'); });
+ window.addEventListener('scroll', function () { var dh = document.documentElement.scrollHeight - window.innerHeight; document.getElementById('readingProgressBar').style.width = (dh > 0 ? Math.min(100, (window.scrollY / dh) * 100) : 0) + '%'; }, { passive: true });
+ document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark'); showToast(state.theme === 'dark' ? '已切换至深色蓝图模式' : '已切换至浅色模式'); });
+ document.getElementById('sideLightBtn').addEventListener('click', function () { applyTheme('light'); });
+ document.getElementById('sideDarkBtn').addEventListener('click', function () { applyTheme('dark'); });
+ document.getElementById('langSwitchGroup').addEventListener('click', function (e) { var b = e.target.closest('[data-lang]'); if (b) applyLang(b.getAttribute('data-lang')); });
+ document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
+ document.getElementById('sideExportBtn').addEventListener('click', function () {
+ var u = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));
+ var a = document.createElement('a'); a.href = u; a.download = 'Broadcom_Business_Model_Analysis.html'; a.click(); setTimeout(function () { URL.revokeObjectURL(u); }, 1500);
+ showToast('已导出 Broadcom_Business_Model_Analysis.html');
+ });
+ window.addEventListener('resize', function () { clearTimeout(window._rt); window._rt = setTimeout(drawAll, 90); });
+ runSim(); drawAll();
+ })();
+ </script>
+</body>
+</html>

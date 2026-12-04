@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="美团 Meituan (HKEX: 03690) 组织操作系统蓝图 (Organizational OS)：拓扑架构切换器、领导力时间分配罗盘、三代文化演进滑块、巨头基因竞技场与组织熵增模拟器。" />
+  <title>美团 Meituan (03690.HK) 组织操作系统蓝图 | 数据中心</title>
+  <style>
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #090D16;
+      --bg-canvas-elevated: #0C1320;
+      --bg-paper: rgba(15, 25, 36, 0.86);
+      --bg-paper-solid: #0F1924;
+      --bg-subtle: rgba(19, 35, 55, 0.65);
+      --bg-hover: rgba(51, 153, 255, 0.08);
+      --bg-active: rgba(0, 115, 230, 0.16);
+      --bg-appbar: rgba(9, 13, 22, 0.82);
+      --border-subtle: rgba(51, 153, 255, 0.14);
+      --border-default: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(51, 153, 255, 0.44);
+      --divider: rgba(148, 163, 184, 0.12);
+      --text-primary: #F3F6F9;
+      --text-secondary: #B2BAC2;
+      --text-muted: #7E8C9A;
+      --mui-primary-main: #0073E6;
+      --mui-primary-light: #3399FF;
+      --mui-primary-lighter: #66B2FF;
+      --mui-primary-bg: rgba(0, 115, 230, 0.16);
+      --mui-primary-border: rgba(51, 153, 255, 0.35);
+      --mui-success-main: #1AA251;
+      --mui-success-text: #66BB6A;
+      --mui-success-bg: rgba(26, 162, 81, 0.14);
+      --mui-success-border: rgba(102, 187, 106, 0.34);
+      --mui-warning-text: #FFB74D;
+      --mui-warning-bg: rgba(255, 183, 77, 0.14);
+      --mui-warning-border: rgba(255, 183, 77, 0.34);
+      --mui-error-text: #FF6B6B;
+      --mui-error-bg: rgba(235, 0, 20, 0.14);
+      --mui-error-border: rgba(255, 107, 107, 0.34);
+      --mui-violet-text: #A78BFA;
+      --mui-violet-bg: rgba(139, 92, 246, 0.14);
+      --mui-violet-border: rgba(167, 139, 250, 0.32);
+      --hero-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.24), rgba(9, 13, 22, 0) 70%);
+      --blueprint-grid: linear-gradient(rgba(51, 153, 255, 0.065) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(51, 153, 255, 0.065) 1px, transparent 1px);
+      --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 26px rgba(0, 0, 0, 0.32);
+      --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(51, 153, 255, 0.22);
+      --chart-grid: rgba(148, 163, 184, 0.14);
+      --chart-tick: #94A3B8;
+      --chart-c1: #3399FF;
+      --chart-c2: #22C55E;
+      --chart-c3: #FFB74D;
+      --chart-c4: #A78BFA;
+    }
+
+    :root, html[data-theme="light"] {
+      color-scheme: light;
+      --bg-canvas: #F8FAFC;
+      --bg-canvas-elevated: #F1F5F9;
+      --bg-paper: rgba(255, 255, 255, 0.95);
+      --bg-paper-solid: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-hover: rgba(0, 115, 230, 0.06);
+      --bg-active: rgba(0, 115, 230, 0.11);
+      --bg-appbar: rgba(255, 255, 255, 0.86);
+      --border-subtle: #E2E8F0;
+      --border-default: #CBD5E1;
+      --border-strong: #0073E6;
+      --divider: #E2E8F0;
+      --text-primary: #0F1924;
+      --text-secondary: #334155;
+      --text-muted: #5B6B7C;
+      --mui-primary-main: #0073E6;
+      --mui-primary-light: #0059B2;
+      --mui-primary-lighter: #0059B2;
+      --mui-primary-bg: rgba(0, 115, 230, 0.09);
+      --mui-primary-border: rgba(0, 115, 230, 0.28);
+      --mui-success-main: #15803D;
+      --mui-success-text: #15803D;
+      --mui-success-bg: rgba(21, 128, 61, 0.09);
+      --mui-success-border: rgba(21, 128, 61, 0.26);
+      --mui-warning-text: #B45309;
+      --mui-warning-bg: rgba(180, 83, 9, 0.09);
+      --mui-warning-border: rgba(180, 83, 9, 0.26);
+      --mui-error-text: #C62828;
+      --mui-error-bg: rgba(198, 40, 40, 0.08);
+      --mui-error-border: rgba(198, 40, 40, 0.26);
+      --mui-violet-text: #6D28D9;
+      --mui-violet-bg: rgba(109, 40, 217, 0.08);
+      --mui-violet-border: rgba(109, 40, 217, 0.25);
+      --hero-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.10), rgba(248, 250, 252, 0) 70%);
+      --blueprint-grid: linear-gradient(rgba(0, 115, 230, 0.048) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 115, 230, 0.048) 1px, transparent 1px);
+      --shadow-card: 0 1px 3px rgba(15, 25, 36, 0.04), 0 6px 20px rgba(15, 25, 36, 0.04);
+      --shadow-popover: 0 14px 34px rgba(15, 25, 36, 0.14), 0 0 0 1px #CBD5E1;
+      --chart-grid: rgba(100, 116, 139, 0.16);
+      --chart-tick: #475569;
+      --chart-c1: #0073E6;
+      --chart-c2: #16A34A;
+      --chart-c3: #D97706;
+      --chart-c4: #7C3AED;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image: var(--hero-glow);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .mono { font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    a { color: var(--mui-primary-lighter); text-decoration: none; transition: all 0.16s ease; }
+    a:hover { text-decoration: underline; }
+
+    .cite-link {
+      display: inline-flex; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 600; line-height: 1.3;
+      padding: 1px 7px; margin: 0 2px; border-radius: 6px; background: var(--mui-primary-bg);
+      border: 1px solid var(--mui-primary-border); color: var(--mui-primary-lighter);
+      white-space: nowrap; vertical-align: baseline; text-decoration: none !important;
+    }
+    .cite-link:hover { background: var(--bg-active); border-color: var(--mui-primary-light); transform: translateY(-0.5px); }
+
+    #readingProgressBar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #0073E6 0%, #3399FF 60%, #22C55E 100%); z-index: 1300; transition: width 0.08s linear;
+    }
+    #chartTooltip {
+      position: fixed; pointer-events: none; z-index: 1400; display: none; min-width: 195px; max-width: 300px;
+      padding: 9px 12px; border-radius: 10px; background: var(--bg-paper-solid); border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-popover); font-size: 0.76rem; color: var(--text-primary); line-height: 1.45;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    #muiSnackbar {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
+      z-index: 1400; padding: 9px 16px; border-radius: 10px; background: #0F1924; color: #FFFFFF;
+      border: 1px solid rgba(51, 153, 255, 0.4); box-shadow: var(--shadow-popover); font-size: 0.8rem; font-weight: 600;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #muiSnackbar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .mui-appbar {
+      position: sticky; top: 0; z-index: 1100; height: 60px; background: var(--bg-appbar);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-subtle);
+    }
+    .mui-appbar-inner {
+      max-width: 1560px; height: 100%; margin: 0 auto; padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .appbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .appbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .mui-icon-btn, .mui-theme-icon-btn {
+      display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+      border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-paper);
+      color: var(--text-primary); cursor: pointer; transition: all 0.16s ease; flex-shrink: 0;
+    }
+    .mui-icon-btn:hover, .mui-theme-icon-btn:hover { border-color: var(--border-strong); background: var(--bg-hover); color: var(--mui-primary-main); }
+    .brand-monogram {
+      width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #0073E6 0%, #004C99 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(0, 115, 230, 0.32);
+      color: #FFFFFF; font-weight: 800; font-size: 0.78rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .breadcrumbs { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .breadcrumbs .crumb-link { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 7px; color: var(--text-secondary); font-weight: 600; text-decoration: none; }
+    .breadcrumbs .crumb-link:hover { color: var(--mui-primary-lighter); background: var(--bg-hover); }
+    .breadcrumbs .crumb-current { color: var(--text-primary); font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+
+    .quick-search-wrap { position: relative; width: 215px; }
+    .quick-search-input {
+      width: 100%; height: 34px; padding: 0 44px 0 32px; border-radius: 10px;
+      border: 1px solid var(--border-subtle); background: var(--bg-paper); color: var(--text-primary); font-size: 0.8rem; outline: none; transition: all 0.16s ease;
+    }
+    .quick-search-input:focus { border-color: var(--mui-primary-light); box-shadow: 0 0 0 3px var(--mui-primary-bg); }
+    .quick-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; display: flex; }
+    .quick-search-kbd {
+      position: absolute; right: 7px; top: 50%; transform: translateY(-50%); font-size: 0.68rem; font-weight: 700;
+      padding: 1px 5px; border-radius: 5px; border: 1px solid var(--border-default); background: var(--bg-subtle); color: var(--text-muted); pointer-events: none;
+    }
+    .quick-jump-popover {
+      position: absolute; top: 40px; right: 0; width: 320px; max-height: 340px; overflow-y: auto;
+      border-radius: 12px; background: var(--bg-paper-solid); box-shadow: var(--shadow-popover); padding: 6px; display: none; z-index: 1250;
+    }
+    .quick-jump-popover.open { display: block; }
+    .quick-jump-item {
+      display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; padding: 8px 10px;
+      border: none; border-radius: 8px; background: transparent; color: var(--text-primary); cursor: pointer; font-family: inherit;
+    }
+    .quick-jump-item:hover { background: var(--bg-hover); }
+    .quick-jump-item-title { font-size: 0.82rem; font-weight: 700; color: var(--mui-primary-lighter); }
+    .quick-jump-item-sub { font-size: 0.74rem; color: var(--text-secondary); }
+
+    .mui-lang-switch {
+      display: inline-flex; align-items: center; padding: 2px; border-radius: 10px;
+      border: 1px solid var(--border-subtle); background: var(--bg-subtle); gap: 2px; height: 36px;
+    }
+    .mui-lang-btn {
+      border: none; background: transparent; color: var(--text-secondary); font-family: inherit;
+      font-size: 0.76rem; font-weight: 700; height: 30px; padding: 0 10px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .mui-lang-btn.active { background: var(--bg-paper-solid); color: var(--mui-primary-main); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12); }
+    html[data-theme="dark"] .mui-lang-btn.active { color: var(--mui-primary-lighter); }
+
+    .mui-chip {
+      display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 2px 10px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; border: 1px solid var(--border-subtle); background: var(--bg-subtle); color: var(--text-secondary);
+    }
+    .mui-chip-primary { background: var(--mui-primary-bg); border-color: var(--mui-primary-border); color: var(--mui-primary-lighter); }
+    .mui-chip-success { background: var(--mui-success-bg); border-color: var(--mui-success-border); color: var(--mui-success-text); }
+    .mui-chip-warning { background: var(--mui-warning-bg); border-color: var(--mui-warning-border); color: var(--mui-warning-text); }
+    .mui-chip-violet { background: var(--mui-violet-bg); border-color: var(--mui-violet-border); color: var(--mui-violet-text); }
+
+    .mui-segmented {
+      display: inline-flex; flex-wrap: wrap; align-items: center; padding: 3px; border-radius: 10px;
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle); gap: 2px;
+    }
+    .mui-seg-btn {
+      border: none; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: 0.77rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mui-seg-btn:hover { color: var(--text-primary); }
+    .mui-seg-btn.active { background: var(--bg-paper-solid); color: var(--mui-primary-main); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12); }
+    html[data-theme="dark"] .mui-seg-btn.active { color: var(--mui-primary-lighter); }
+
+    .bm-chart-legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+    .legend-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 600;
+      color: var(--text-secondary); padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border-subtle); background: var(--bg-paper);
+    }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+    .layout-shell {
+      max-width: 1560px; margin: 0 auto; display: grid; grid-template-columns: 280px minmax(0, 1fr);
+      gap: 26px; padding: 22px 20px 72px; align-items: start;
+    }
+    html[data-sidebar-collapsed="1"] .layout-shell { grid-template-columns: minmax(0, 1fr); }
+    html[data-sidebar-collapsed="1"] .mui-sidebar { display: none; }
+    .mui-sidebar { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 12px; }
+    .sidebar-card { background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-card); }
+    .sidebar-brand-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .sidebar-title { font-size: 0.98rem; font-weight: 800; color: var(--text-primary); }
+    .sidebar-subtitle { font-size: 0.77rem; color: var(--text-secondary); line-height: 1.45; margin-top: 4px; }
+    .sidebar-mini-kpis { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--divider); }
+    .sidebar-mini-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.75rem; }
+    .sidebar-mini-label { color: var(--text-muted); }
+    .sidebar-mini-val { font-weight: 700; color: var(--text-primary); }
+    .nav-section-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px; padding-left: 6px; }
+    .mui-nav-list { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+    .mui-nav-link {
+      display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 9px;
+      font-size: 0.80rem; font-weight: 600; color: var(--text-secondary); position: relative; text-decoration: none !important; transition: all 0.15s ease;
+    }
+    .mui-nav-link:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .mui-nav-link.active { background: var(--mui-primary-bg); color: var(--mui-primary-lighter); font-weight: 700; }
+    .nav-idx { font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: var(--bg-subtle); color: var(--text-muted); }
+    .mui-nav-link.active .nav-idx { background: rgba(0, 115, 230, 0.22); color: var(--mui-primary-lighter); }
+
+    .portal-reading-tools { display: flex; flex-direction: column; gap: 8px; }
+    .side-theme-group, .side-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .portal-reading-tools button {
+      font: inherit; font-size: 0.76rem; min-height: 30px; color: var(--text-secondary);
+      border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-subtle); cursor: pointer;
+    }
+    .portal-reading-tools button[aria-pressed="true"], .portal-reading-tools button:hover {
+      color: var(--mui-primary-lighter); border-color: var(--mui-primary-main);
+    }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(9, 13, 22, 0.48); backdrop-filter: blur(3px); z-index: 1150; display: none; }
+    .drawer-backdrop.open { display: block; }
+    @media (max-width: 1023px) {
+      .layout-shell { grid-template-columns: minmax(0, 1fr); padding: 14px 14px 56px; }
+      .mui-sidebar {
+        position: fixed; top: 60px; left: 0; bottom: 0; z-index: 1200; width: min(320px, 88vw);
+        background: var(--bg-canvas); padding: 12px; border-right: 1px solid var(--border-subtle);
+        transform: translateX(-105%); transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1); overflow-y: auto;
+      }
+      .mui-sidebar.open { transform: translateX(0); }
+      .hide-sm { display: none !important; }
+      .quick-search-wrap { width: 150px; }
+    }
+
+    .bm-workspace { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+    .bm-command-deck { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: stretch; }
+    @media (max-width: 1080px) { .bm-command-deck { grid-template-columns: minmax(0, 1fr); } }
+
+    .bm-thesis-deck {
+      background-color: var(--bg-paper); background-image: var(--blueprint-grid); background-size: 28px 28px;
+      border: 1px solid var(--border-subtle); border-radius: 18px; padding: 26px 28px; box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px; position: relative; overflow: hidden; min-width: 0;
+    }
+    .bm-thesis-deck::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #0073E6 0%, #3399FF 55%, #16A34A 100%);
+    }
+    .bm-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .bm-display-h1 { font-size: clamp(1.52rem, 2.35vw, 2.12rem); font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .bm-gradient-txt {
+      background: linear-gradient(92deg, #0073E6 0%, #0099FF 52%, #15803D 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    html[data-theme="dark"] .bm-gradient-txt {
+      background: linear-gradient(92deg, #66B2FF 0%, #3399FF 50%, #66BB6A 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .bm-lead { font-size: 0.93rem; color: var(--text-secondary); line-height: 1.74; }
+
+    .bm-telemetry-ledger {
+      background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 18px;
+      padding: 20px 22px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; min-width: 0;
+    }
+    .bm-ledger-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--divider); }
+    .bm-ledger-title { font-size: 0.86rem; font-weight: 800; letter-spacing: 0.02em; display: flex; align-items: center; gap: 7px; }
+    .bm-pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18); }
+    .bm-telemetry-rows { display: flex; flex-direction: column; gap: 10px; }
+    .bm-tel-item { padding: 10px 12px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); }
+    .bm-tel-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .bm-tel-lbl { font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); }
+    .bm-tel-val { font-size: 1.12rem; font-weight: 800; color: var(--text-primary); }
+    .bm-tel-bar-track { height: 5px; border-radius: 999px; background: var(--border-subtle); margin: 6px 0 5px; overflow: hidden; }
+    .bm-tel-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0073E6, #3399FF); }
+    .bm-tel-sub { display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--text-muted); gap: 8px; flex-wrap: wrap; }
+
+    .bm-panel { background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 24px 26px; box-shadow: var(--shadow-card); min-width: 0; scroll-margin-top: 76px; }
+    .bm-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--divider); }
+    .bm-kicker { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mui-primary-main); display: block; margin-bottom: 3px; }
+    html[data-theme="dark"] .bm-kicker { color: var(--mui-primary-light); }
+    .bm-h2 { font-size: 1.22rem; font-weight: 800; letter-spacing: -0.015em; color: var(--text-primary); }
+    .bm-head-desc { font-size: 0.84rem; color: var(--text-secondary); margin-top: 3px; max-width: 78ch; }
+
+    .bm-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .bm-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .bm-split-sim { display: grid; grid-template-columns: 1fr 1.15fr; gap: 18px; align-items: start; }
+    .bm-grid-2 > *, .bm-grid-3 > *, .bm-split-sim > *, .topo-branches > * { min-width: 0; }
+    @media (max-width: 1080px) { .bm-split-sim { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 680px) { .bm-grid-2, .bm-grid-3, .topo-branches { grid-template-columns: minmax(0, 1fr); } .bm-panel { padding: 18px 16px; } }
+
+    .bm-subcard { padding: 15px 16px; border-radius: 13px; border: 1px solid var(--border-subtle); background: var(--bg-paper-solid); transition: all 0.16s ease; }
+    .bm-subcard:hover { border-color: var(--border-strong); }
+    .bm-subcard h3 { font-size: 0.92rem; font-weight: 800; margin-bottom: 5px; }
+    .bm-subcard p { font-size: 0.80rem; color: var(--text-secondary); line-height: 1.55; }
+
+    .topo-board { padding: 18px; border-radius: 14px; background: var(--bg-paper-solid); border: 1px solid var(--border-subtle); }
+    .topo-root { max-width: 360px; margin: 0 auto 16px; padding: 12px 16px; border-radius: 10px; background: var(--mui-primary-bg); border: 2px solid var(--mui-primary-main); text-align: center; }
+    .topo-branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .topo-node { padding: 12px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); cursor: pointer; transition: all 0.15s ease; }
+    .topo-node:hover, .topo-node.active { border-color: var(--mui-primary-main); background: var(--bg-active); box-shadow: 0 0 0 1px var(--mui-primary-main); }
+    .topo-inspector { margin-top: 14px; padding: 12px 14px; border-radius: 10px; background: var(--bg-subtle); border-left: 4px solid var(--mui-primary-main); font-size: 0.82rem; color: var(--text-secondary); }
+
+    .bm-canvas-box { position: relative; border-radius: 13px; border: 1px solid var(--border-subtle); background: var(--bg-paper-solid); padding: 14px; min-width: 0; }
+    canvas { display: block; width: 100%; cursor: crosshair; }
+
+    .slider-row { margin-bottom: 14px; }
+    .slider-label { display: flex; justify-content: space-between; font-size: 0.80rem; font-weight: 700; margin-bottom: 5px; }
+    input[type="range"] { width: 100%; accent-color: var(--mui-primary-main); cursor: pointer; }
+    .kpi-mini { padding: 13px 14px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); }
+    .kpi-mini-lbl { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
+    .kpi-mini-val { font-size: 1.32rem; font-weight: 800; margin-top: 3px; }
+
+    .check-item { display: flex; align-items: flex-start; gap: 11px; padding: 13px 14px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--bg-paper-solid); cursor: pointer; transition: all 0.15s ease; }
+    .check-item:hover { border-color: var(--border-strong); }
+    .check-item.checked { background: var(--mui-success-bg); border-color: var(--mui-success-border); }
+    .check-box { width: 20px; height: 20px; border-radius: 6px; flex-shrink: 0; margin-top: 2px; border: 2px solid var(--border-strong); display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff; }
+    .check-item.checked .check-box { background: var(--mui-success-main); border-color: var(--mui-success-main); }
+
+    @media print {
+      .mui-appbar, .mui-sidebar, #readingProgressBar, #muiSnackbar { display: none !important; }
+      .layout-shell { grid-template-columns: 1fr; padding: 0; }
+      .bm-panel, .bm-thesis-deck, .bm-telemetry-ledger { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/site-header.css" />
+  <link rel="stylesheet" href="../assets/report-sidebar.css" />
+  <script src="../assets/reports-catalog.js"></script>
+</head>
+<body>
+  <div id="readingProgressBar"></div>
+  <div id="chartTooltip"></div>
+  <div id="muiSnackbar"></div>
+
+  <header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
+  <script src="../assets/site-header.js"></script>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <div class="layout-shell">
+    <aside id="muiSidebar" class="mui-sidebar" aria-label="研究章节目录与站点导航">
+      <div class="sidebar-card">
+        <div class="sidebar-brand-top">
+          <span class="mui-chip mui-chip-primary mono">3690.HK · ORG OS</span>
+        </div>
+        <div class="sidebar-title">美团组织操作系统蓝图</div>
+        <p class="sidebar-subtitle">扁平化 CLC 拓扑 × 高管时间分配罗盘 × 11.4万FTE人效曲线 × 组织熵增压测</p>
+        <div class="sidebar-mini-kpis">
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">汇报层级</span><span class="sidebar-mini-val mono">8级 → 4级 (去登味)</span></div>
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">人均年营收</span><span class="sidebar-mini-val mono">¥3.18M+ (FY25)</span></div>
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">AI 代码渗透</span><span class="sidebar-mini-val mono">&gt;95% (CatPaw)</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-card" aria-label="站点导航与章节目录">
+        <div class="co-side-nav" id="companySubfolderHub" data-series-rendered="zh|__default__" data-default-cap="当前激活：美团 Meituan (03690.HK) 组织操作系统蓝图（企业文化）。"><div class="co-series-head"><span class="co-series-title">美团 · 系列总览</span><span class="co-series-pill">17/17 ALL LIVE</span></div><div class="co-series-grid"><a class="co-series-num" href="./drv_meituan_01.html" title="美团 (03690.HK) 2026 Q3 财报深度解构与组织履约图谱" data-cap="当前激活：美团 (03690.HK) 2026 Q3 财报深度解构与组织履约图谱（财报分析）。">01</a><a class="co-series-num" href="./drv_meituan_02.html" title="美团 (03690.HK) 2026 Q3 财报与履约护城河深度研究报告" data-cap="当前激活：美团 (03690.HK) 2026 Q3 财报与履约护城河深度研究报告（财报分析 · 商业模式）。">02</a><a class="co-series-num" href="./drv_meituan_03.html" title="美团 2026 Q3 财报深度观测站 (03690.HK) | 2026.11.27" data-cap="当前激活：美团 2026 Q3 财报深度观测站 (03690.HK) | 2026.11.27（财报分析）。">03</a><a class="co-series-num" href="./drv_meituan_04.html" title="美团 (3690.HK) 2026 Q3 财报全景深度研报中枢（集团全景·核心本地商业·Keeta出海·AI与低空物理）" data-cap="当前激活：美团 (3690.HK) 2026 Q3 财报全景深度研报中枢（集团全景·核心本地商业·Keeta出海·AI与低空物理）（财报分析 · 商业模式）。">04</a><a class="co-series-num" href="./drv_meituan_05.html" title="美团 Meituan (03690.HK) 企业文化与组织架构深度专论" data-cap="当前激活：美团 Meituan (03690.HK) 企业文化与组织架构深度专论（企业文化）。">05</a><a class="co-series-num is-active" href="#" title="美团 Meituan (03690.HK) 组织操作系统蓝图" data-cap="当前激活：美团 Meituan (03690.HK) 组织操作系统蓝图（企业文化）。" aria-current="page">06</a><a class="co-series-num" href="./drv_meituan_07.html" title="美团 Meituan (03690.HK) 商业模式架构深度拆解" data-cap="当前激活：美团 Meituan (03690.HK) 商业模式架构深度拆解（商业模式）。">07</a><a class="co-series-num" href="./drv_meituan_08.html" title="美团 2026–2032 未来战略与新增长曲线观测站" data-cap="当前激活：美团 2026–2032 未来战略与新增长曲线观测站（商业模式）。">08</a><a class="co-series-num" href="./drv_meituan_09.html" title="美团 Meituan (03690.HK) 全产品线 12 大板块深度研报中枢（2026Q3 ¥1,155.6亿全景拆解）" data-cap="当前激活：美团 Meituan (03690.HK) 全产品线 12 大板块深度研报中枢（2026Q3 ¥1,155.6亿全景拆解）（财报分析 · 产品与服务）。">09</a><a class="co-series-num" href="./drv_meituan_10.html" title="美团 (Meituan · 03690.HK) 18 大核心高管与董事会治理全景深度研报中枢（王兴·穆荣均·王莆中·陈少晖·李树斌…" data-cap="当前激活：美团 (Meituan · 03690.HK) 18 大核心高管与董事会治理全景深度研报中枢（王兴·穆荣均·王莆中·陈少晖·李树斌…（高管与董事）。">10</a><a class="co-series-num" href="./drv_meituan_11.html" title="01 · 美团外卖餐饮 — 美团全产品与服务深度研报中枢" data-cap="当前激活：01 · 美团外卖餐饮 — 美团全产品与服务深度研报中枢（产品与服务）。">11</a><a class="co-series-num" href="./drv_meituan_12.html" title="美团 Meituan (3690.HK) 2026年Q3财报深度研究报告" data-cap="当前激活：美团 Meituan (3690.HK) 2026年Q3财报深度研究报告（财报分析）。">12</a><a class="co-series-num" href="./drv_meituan_13.html" title="美团 Meituan (3690.HK) 2026 Q3 财报深度拆解" data-cap="当前激活：美团 Meituan (3690.HK) 2026 Q3 财报深度拆解（财报分析）。">13</a><a class="co-series-num" href="./drv_meituan_14.html" title="美团 Meituan (03690.HK) 2026Q3 财报深度分析与商业观测站" data-cap="当前激活：美团 Meituan (03690.HK) 2026Q3 财报深度分析与商业观测站（财报分析 · 商业模式）。">14</a><a class="co-series-num" href="./drv_meituan_15.html" title="美团 Meituan (03690.HK) 企业文化与组织架构深度研究报告" data-cap="当前激活：美团 Meituan (03690.HK) 企业文化与组织架构深度研究报告（企业文化）。">15</a><a class="co-series-num" href="./drv_meituan_16.html" title="美团 2026–2032 未来战略与新增长曲线观测站" data-cap="当前激活：美团 2026–2032 未来战略与新增长曲线观测站（商业模式）。">16</a><a class="co-series-num" href="./drv_meituan_17.html" title="美团企业文化与组织操作系统图谱：核心本地商业大一统、苦练基本功与长期主义" data-cap="当前激活：美团企业文化与组织操作系统图谱：核心本地商业大一统、苦练基本功与长期主义（企业文化 · 商业模式）。">17</a></div><div class="co-series-caption" id="co-series-cap">当前激活：美团 Meituan (03690.HK) 组织操作系统蓝图（企业文化）。</div><div class="co-series-foot"><a href="../index.html" class="co-series-link">← 首页</a><a href="../google-executives.html?company=meituan" class="co-series-link">全部 17 份目录 →</a></div></div>
+
+        <div class="nav-divider"></div>
+
+        <div class="nav-section-label">核心研究章节 (01 – 05)</div>
+        <ul class="mui-nav-list" id="tocNavList">
+          <li><a href="#mod-c0" class="mui-nav-link active" data-sec="mod-c0"><span class="nav-idx mono">C0</span><span data-i18n-zh="拓扑架构与治理切换" data-i18n-en="Topology &amp; Governance">拓扑架构与治理切换</span></a></li>
+          <li><a href="#mod-c1" class="mui-nav-link" data-sec="mod-c1"><span class="nav-idx mono">C1</span><span data-i18n-zh="2x2 文化代码与时间罗盘" data-i18n-en="2x2 Code &amp; Time Dial">2x2 文化代码与时间罗盘</span></a></li>
+          <li><a href="#mod-c2" class="mui-nav-link" data-sec="mod-c2"><span class="nav-idx mono">C2</span><span data-i18n-zh="三代演进与人效杠杆" data-i18n-en="3-Era Scrubber &amp; FTE">三代演进与人效杠杆</span></a></li>
+          <li><a href="#mod-c3" class="mui-nav-link" data-sec="mod-c3"><span class="nav-idx mono">C3</span><span data-i18n-zh="巨头文化基因竞技场" data-i18n-en="Cultural Genome Arena">巨头文化基因竞技场</span></a></li>
+          <li><a href="#mod-c4" class="mui-nav-link" data-sec="mod-c4"><span class="nav-idx mono">C4</span><span data-i18n-zh="组织熵增模拟与 6 法则" data-i18n-en="Entropy Sim &amp; 6 Laws">组织熵增模拟与 6 法则</span></a></li>
+        </ul>
+      </nav>
+      <div style="display:none;" aria-hidden="true"><button type="button" id="langBtnEn"></button><button type="button" id="langBtnZh"></button><button type="button" id="menuToggleBtn"></button><button type="button" id="sideExportBtn"></button><button type="button" id="sidePrintBtn"></button><button type="button" id="sideThemeDarkBtn"></button><button type="button" id="sideThemeLightBtn"></button><span id="tocList"></span></div>
+    </aside>
+
+    <main class="bm-workspace">
+      <!-- C0 Command Deck + Interactive Topology -->
+      <section id="mod-c0" class="bm-command-deck">
+        <div class="bm-thesis-deck">
+          <div>
+            <div class="bm-badge-row">
+              <span class="mui-chip mui-chip-primary mono" data-i18n-zh="ORGANIZATIONAL OS · 物理世界执行系统" data-i18n-en="ORGANIZATIONAL OS · PHYSICAL EXECUTION">ORGANIZATIONAL OS · 物理世界执行系统</span>
+              <span class="mui-chip mui-chip-success mono" data-i18n-zh="2026 扁平化 CLC 架构" data-i18n-en="2026 Unified CLC">2026 扁平化 CLC 架构</span>
+            </div>
+            <h1 class="bm-display-h1" data-i18n-zh="无限游戏与物理世界执行：<span class='bm-gradient-txt'>美团 Organizational OS 蓝图</span>" data-i18n-en="Infinite Game &amp; Physical Execution: <span class='bm-gradient-txt'>Meituan Organizational OS</span>">
+              无限游戏与物理世界执行：<span class="bm-gradient-txt">美团 Organizational OS 蓝图</span>
+            </h1>
+            <p class="bm-lead" data-i18n-zh="美团的组织操作系统专为高频、低客单价、强时效的物理履约网络设计。2026 年 3 月“去登味”改革后，美团用统一核心本地商业（CLC）替代了早期割裂的事业群，并由王兴直管无人机与 Keeta 出海，切换下方拓扑对比决策链路。" data-i18n-en="Engineered for high-frequency, time-critical physical fulfillment. Following the Mar 2026 'Reducing Deng Flavor' reform, Meituan unified CLC while Wang Xing directly oversees Drones and Keeta Global.">
+              美团的组织操作系统专为高频、低客单价、强时效的物理履约网络设计。2026 年 3 月“去登味”改革后，美团用统一核心本地商业（CLC）替代了早期割裂的事业群，并由王兴直管无人机与 Keeta 出海，切换下方拓扑对比决策链路。
+            </p>
+          </div>
+          <div>
+            <div class="mui-segmented" style="margin-bottom:12px;">
+              <button type="button" class="mui-seg-btn active" data-topo="unified" data-i18n-zh="2026 扁平化 CLC + 直管科技/出海" data-i18n-en="2026 Unified CLC + Direct Tech/Global">2026 扁平化 CLC + 直管科技/出海</button>
+              <button type="button" class="mui-seg-btn" data-topo="legacy" data-i18n-zh="2018–2023 传统事业群/割裂 O2O" data-i18n-en="2018–2023 Legacy Siloed O2O">2018–2023 传统事业群/割裂 O2O</button>
+            </div>
+            <div class="topo-board" id="topoBoard"></div>
+          </div>
+        </div>
+
+        <aside class="bm-telemetry-ledger" aria-label="组织 OS 核心遥测">
+          <div class="bm-ledger-head">
+            <div class="bm-ledger-title">
+              <span class="bm-pulse-dot"></span>
+              <span data-i18n-zh="Org OS 运行遥测 (2026)" data-i18n-en="Org OS Telemetry (2026)">Org OS 运行遥测 (2026)</span>
+            </div>
+            <a class="cite-link mono" href="https://finance.biggo.com/news/3RfY6pwBrdTHlKtCQnUc" target="_blank" rel="noopener noreferrer">去登味备忘录 ↗</a>
+          </div>
+          <div class="bm-telemetry-rows">
+            <div class="bm-tel-item">
+              <div class="bm-tel-top"><span class="bm-tel-lbl" data-i18n-zh="组织扁平化层级压缩" data-i18n-en="Hierarchy Compression">组织扁平化层级压缩</span><span class="bm-tel-val mono">8级 → 4级</span></div>
+              <div class="bm-tel-bar-track"><div class="bm-tel-bar-fill" style="width:85%;"></div></div>
+              <div class="bm-tel-sub mono"><span>Mar 2026 Reform</span><span>Direct BU Escalation</span></div>
+            </div>
+            <div class="bm-tel-item">
+              <div class="bm-tel-top"><span class="bm-tel-lbl" data-i18n-zh="人均年营收贡献 (FTE)" data-i18n-en="Revenue per FTE">人均年营收贡献 (FTE)</span><span class="bm-tel-val mono">¥3.18M</span></div>
+              <div class="bm-tel-bar-track"><div class="bm-tel-bar-fill" style="width:80%;background:linear-gradient(90deg,#16A34A,#22C55E);"></div></div>
+              <div class="bm-tel-sub mono"><span>114.7K FTEs</span><span>FY26E Est: ¥3.45M</span></div>
+            </div>
+            <div class="bm-tel-item">
+              <div class="bm-tel-top"><span class="bm-tel-lbl" data-i18n-zh="AI 编程与大模型渗透" data-i18n-en="AI Coding & LLM Penetration">AI 编程与大模型渗透</span><span class="bm-tel-val mono">&gt;95%</span></div>
+              <div class="bm-tel-bar-track"><div class="bm-tel-bar-fill" style="width:95%;background:linear-gradient(90deg,#0073E6,#7C3AED);"></div></div>
+              <div class="bm-tel-sub mono"><span>CatPaw Coding</span><span>LongCat-2.5 (1.6T)</span></div>
+            </div>
+            <div class="bm-tel-item">
+              <div class="bm-tel-top"><span class="bm-tel-lbl" data-i18n-zh="自主无人履约累计单量" data-i18n-en="Autonomous Fulfillment Scale">自主无人履约累计单量</span><span class="bm-tel-val mono">6.4M+</span></div>
+              <div class="bm-tel-bar-track"><div class="bm-tel-bar-fill" style="width:88%;background:linear-gradient(90deg,#D97706,#F59E0B);"></div></div>
+              <div class="bm-tel-sub mono"><span>Drones &gt;900K</span><span>AVs &gt;5.5M Orders</span></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- C1 2x2 Bento + Leadership Dial -->
+      <section id="mod-c1" class="bm-panel">
+        <div class="bm-panel-head">
+          <div>
+            <span class="bm-kicker mono">MODULE C1 · 2X2 OPERATING CODE & TIME DIAL</span>
+            <h2 class="bm-h2" data-i18n-zh="四大运行内核与高管时间分配模型" data-i18n-en="Four Operating Kernels & Executive Time Allocation">四大运行内核与高管时间分配模型</h2>
+            <p class="bm-head-desc" data-i18n-zh="切换右侧角色预设，检视王兴、王莆中、穆遥及城市一线负责人在“一线督战 / 战略学习 / 组织赋能 / 授权下放”的精力配比。" data-i18n-en="Switch role presets to inspect executive time allocation across Owning, Learning, Teaching, and Delegating.">切换右侧角色预设，检视王兴、王莆中、穆遥及城市一线负责人在“一线督战 / 战略学习 / 组织赋能 / 授权下放”的精力配比。</p>
+          </div>
+        </div>
+
+        <div class="bm-split-sim">
+          <div class="bm-grid-2">
+            <div class="bm-subcard">
+              <span class="mui-chip mui-chip-primary mono" style="margin-bottom:6px;">KERNEL 01</span>
+              <h3 data-i18n-zh="苦练基本功 (Better Each Day)" data-i18n-en="Better Each Day">苦练基本功 (Better Each Day)</h3>
+              <p data-i18n-zh="把复杂履约拆解为分钟级调度、商家动销率与冷链损耗率，不靠一次性营销透支长期口碑。" data-i18n-en="Decomposing fulfillment into minute-level dispatch, merchant activation, and cold-chain spoilage.">把复杂履约拆解为分钟级调度、商家动销率与冷链损耗率，不靠一次性营销透支长期口碑。</p>
+            </div>
+            <div class="bm-subcard">
+              <span class="mui-chip mui-chip-success mono" style="margin-bottom:6px;">KERNEL 02</span>
+              <h3 data-i18n-zh="事实与数据说话" data-i18n-en="Facts & Unit Economics First">事实与数据说话</h3>
+              <p data-i18n-zh="小象超市 68 城扩张与优选收缩均以单仓 UE（单位经济模型）为核心判据，零感性决策。" data-i18n-en="Xiaoxiang’s 68-city expansion and Meituan Select exit were both governed strictly by per-warehouse UE.">小象超市 68 城扩张与优选收缩均以单仓 UE（单位经济模型）为核心判据，零感性决策。</p>
+            </div>
+            <div class="bm-subcard">
+              <span class="mui-chip mui-chip-warning mono" style="margin-bottom:6px;">KERNEL 03</span>
+              <h3 data-i18n-zh="去登味与反内卷" data-i18n-en="Reducing Deng Flavor">去登味与反内卷</h3>
+              <p data-i18n-zh="2026 年 3 月废除“兴哥”称谓、削平资深中层官僚壁垒，鼓励一线直言与跨部门协同。" data-i18n-en="Mar 2026 reform abolished 'Brother Xing', flattened middle management, and empowered frontline candor.">2026 年 3 月废除“兴哥”称谓、削平资深中层官僚壁垒，鼓励一线直言与跨部门协同。</p>
+            </div>
+            <div class="bm-subcard">
+              <span class="mui-chip mui-chip-violet mono" style="margin-bottom:6px;">KERNEL 04</span>
+              <h3 data-i18n-zh="Physical AI 原生渗透" data-i18n-en="Physical AI Native">Physical AI 原生渗透</h3>
+              <p data-i18n-zh="CatPaw 覆盖 >95% 核心研发代码，LongCat-2.5 (1.6T) 与 M-Drone 4L 重塑人机协同。" data-i18n-en="CatPaw writes >95% of core code; LongCat-2.5 (1.6T) & M-Drone 4L redefine human-machine dispatch.">CatPaw 覆盖 >95% 核心研发代码，LongCat-2.5 (1.6T) 与 M-Drone 4L 重塑人机协同。</p>
+            </div>
+          </div>
+
+          <div class="bm-canvas-box">
+            <div class="mui-segmented" style="margin-bottom:10px;">
+              <button type="button" class="mui-seg-btn active" data-role="wx" data-i18n-zh="王兴 (CEO)" data-i18n-en="Wang Xing (CEO)">王兴 (CEO)</button>
+              <button type="button" class="mui-seg-btn" data-role="wpz" data-i18n-zh="王莆中 (CLC)" data-i18n-en="Wang Puzhong (CLC)">王莆中 (CLC)</button>
+              <button type="button" class="mui-seg-btn" data-role="my" data-i18n-zh="穆遥 (AI 转型)" data-i18n-en="Mu Yao (AI Trans.)">穆遥 (AI 转型)</button>
+              <button type="button" class="mui-seg-btn" data-role="ops" data-i18n-zh="城市一线负责人" data-i18n-en="City Ops Lead">城市一线负责人</button>
+            </div>
+            <canvas id="dialCanvas" height="220"></canvas>
+            <div class="bm-chart-legend" id="dialLegend" style="justify-content:center;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- C2 3-Era Scrubber + Rev/FTE -->
+      <section id="mod-c2" class="bm-panel">
+        <div class="bm-panel-head">
+          <div>
+            <span class="bm-kicker mono">MODULE C2 · LEADERSHIP SCRUBBER & FTE LEVERAGE</span>
+            <h2 class="bm-h2" data-i18n-zh="组织规模与人均创收杠杆 (108.9K – 114.7K FTEs)" data-i18n-en="Workforce Discipline & Revenue/FTE Leverage (108.9K – 114.7K)">组织规模与人均创收杠杆 (108.9K – 114.7K FTEs)</h2>
+          </div>
+          <span class="mui-chip mui-chip-primary mono" id="eraBadge">2024–2026+ · 去登味与 Physical AI 时代</span>
+        </div>
+
+        <div class="bm-subcard" style="margin-bottom:16px;">
+          <div class="slider-label">
+            <span data-i18n-zh="拖动时代时间轴 / Scrub Era:" data-i18n-en="Scrub Era Timeline:">拖动时代时间轴 / Scrub Era:</span>
+            <span class="mono" style="color:var(--mui-primary-lighter);">1.0 → 2.0 → 3.0</span>
+          </div>
+          <input type="range" id="eraScrubber" min="0" max="2" step="1" value="2" />
+          <p id="eraScrubDesc" style="margin:8px 0 0;"></p>
+        </div>
+
+        <div class="bm-canvas-box">
+          <strong style="font-size:0.9rem;display:block;margin-bottom:6px;" data-i18n-zh="人均年营收 (RMB 百万/FTE, 左轴) 与研发占营收比 (%, 右轴)" data-i18n-en="Annual Revenue per FTE (RMB M, Left) & R&D Intensity (%, Right)">人均年营收 (RMB 百万/FTE, 左轴) 与研发占营收比 (%, 右轴)</strong>
+          <canvas id="fteCanvas" height="260"></canvas>
+          <div class="bm-chart-legend" id="fteLegend"></div>
+        </div>
+      </section>
+
+      <!-- C3 Cultural Genome Arena -->
+      <section id="mod-c3" class="bm-panel">
+        <div class="bm-panel-head">
+          <div>
+            <span class="bm-kicker mono">MODULE C3 · CULTURAL GENOME ARENA</span>
+            <h2 class="bm-h2" data-i18n-zh="物理履约密度 vs. AI 与技术自治象限" data-i18n-en="Physical Fulfillment Density vs. AI & Tech Autonomy">物理履约密度 vs. AI 与技术自治象限</h2>
+          </div>
+        </div>
+
+        <div class="bm-split-sim">
+          <div class="bm-canvas-box">
+            <strong style="font-size:0.9rem;display:block;margin-bottom:8px;" data-i18n-zh="组织基因四象限分布 (悬停气泡查看评分)" data-i18n-en="4-Quadrant Org Genome Map (Hover bubbles)">组织基因四象限分布 (悬停气泡查看评分)</strong>
+            <canvas id="arenaCanvas" height="285"></canvas>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="bm-subcard">
+              <span class="mui-chip mui-chip-primary mono" style="margin-bottom:6px;">阴阳张力 01</span>
+              <h3 data-i18n-zh="极度务实算账 vs. 无限游戏浪漫" data-i18n-en="Penny-Pinching UE vs. Infinite Game">极度务实算账 vs. 无限游戏浪漫</h3>
+              <p data-i18n-zh="一边精算外卖单均 0.08 元补贴波动，一边敢于重仓十年期无人机与 1.6T 大模型。" data-i18n-en="Tracking RMB 0.08/order subsidy shifts while funding 10-year drone fleets and 1.6T MoE models.">一边精算外卖单均 0.08 元补贴波动，一边敢于重仓十年期无人机与 1.6T 大模型。</p>
+            </div>
+            <div class="bm-subcard">
+              <span class="mui-chip mui-chip-success mono" style="margin-bottom:6px;">阴阳张力 02</span>
+              <h3 data-i18n-zh="铁军高压执行 vs. 去登味扁平授权" data-i18n-en="Iron Army Execution vs. Flat Candor">铁军高压执行 vs. 去登味扁平授权</h3>
+              <p data-i18n-zh="既要求区域网格零延迟落地，又通过废除江湖称谓让一线工程师直接挑战上级判断。" data-i18n-en="Zero-latency city grid execution paired with flattened hierarchy where junior engineers challenge VPs.">既要求区域网格零延迟落地，又通过废除江湖称谓让一线工程师直接挑战上级判断。</p>
+            </div>
+            <div class="bm-subcard">
+              <span class="mui-chip mui-chip-warning mono" style="margin-bottom:6px;">阴阳张力 03</span>
+              <h3 data-i18n-zh="本土防御战 vs. 全球化奇袭" data-i18n-en="Domestic Defense vs. Global Blitz">本土防御战 vs. 全球化奇袭</h3>
+              <p data-i18n-zh="国内守住 60%+ 高客单价护城河，海外用 Keeta 在沙特（22 个月盈利）与巴西（32 城）开疆。" data-i18n-en="Defending 60%+ high-ticket share at home while Keeta hits breakeven in Saudi Arabia in 22 months.">国内守住 60%+ 高客单价护城河，海外用 Keeta 在沙特（22 个月盈利）与巴西（32 城）开疆。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- C4 Entropy Simulator & 6-Law Audit -->
+      <section id="mod-c4" class="bm-panel">
+        <div class="bm-panel-head">
+          <div>
+            <span class="bm-kicker mono">MODULE C4 · ENTROPY SIMULATOR & 6-LAW AUDIT</span>
+            <h2 class="bm-h2" data-i18n-zh="补贴战与官僚层级对组织熵增的压力测试" data-i18n-en="Subsidy War & Hierarchy Stress-Test Simulator">补贴战与官僚层级对组织熵增的压力测试</h2>
+          </div>
+        </div>
+
+        <div class="bm-split-sim" style="margin-bottom:18px;">
+          <div class="bm-subcard">
+            <div class="slider-row">
+              <div class="slider-label"><span data-i18n-zh="汇报层级深度 (去登味前 8 级 -> 现 4 级)" data-i18n-en="Hierarchy Depth (8 pre-2026 -> 4 now)">汇报层级深度 (去登味前 8 级 -> 现 4 级)</span><span class="mono" id="eSl1V">4 级</span></div>
+              <input type="range" id="eLayers" min="3" max="9" step="1" value="4" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label"><span data-i18n-zh="外部补贴战烈度 (S&M 占营收比)" data-i18n-en="Subsidy War S&M Intensity (% Rev)">外部补贴战烈度 (S&M 占营收比)</span><span class="mono" id="eSl2V">21%</span></div>
+              <input type="range" id="eSub" min="15" max="32" step="1" value="21" />
+            </div>
+            <div class="slider-row">
+              <div class="slider-label"><span data-i18n-zh="AI 编程与自动调度渗透率" data-i18n-en="AI Coding & Dispatch Automation (%)">AI 编程与自动调度渗透率</span><span class="mono" id="eSl3V">95%</span></div>
+              <input type="range" id="eAi" min="30" max="98" step="2" value="95" />
+            </div>
+          </div>
+
+          <div class="bm-grid-3">
+            <div class="kpi-mini"><div class="kpi-mini-lbl" data-i18n-zh="决策响应速度指数" data-i18n-en="Decision Velocity">决策响应速度指数</div><div class="kpi-mini-val mono" id="eVelOut">92 / 100</div></div>
+            <div class="kpi-mini"><div class="kpi-mini-lbl" data-i18n-zh="组织抗压盈利韧性" data-i18n-en="Margin Resilience">组织抗压盈利韧性</div><div class="kpi-mini-val mono" id="eResOut">88 / 100</div></div>
+            <div class="kpi-mini"><div class="kpi-mini-lbl" data-i18n-zh="官僚熵增风险" data-i18n-en="Entropy Risk">官僚熵增风险</div><div class="kpi-mini-val mono" id="eRiskOut" style="color:var(--mui-success-text);">低 (Low)</div></div>
+          </div>
+        </div>
+
+        <h3 style="font-size:0.95rem;margin-bottom:10px;" data-i18n-zh="美团 Organizational OS 六大运行法则审计 (localStorage 持久化)" data-i18n-en="Meituan Org OS 6-Law Audit (localStorage persisted)">美团 Organizational OS 六大运行法则审计 (localStorage 持久化)</h3>
+        <div class="bm-grid-2" id="osChecklist"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const K_THEME = 'meituan_suite_theme';
+      const K_LANG = 'meituan_suite_lang';
+      const K_CHK = 'meituan_os_chk_v1';
+
+      function sGet(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? v : fb; } catch (e) { return fb; } }
+      function sSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+
+      let lang = sGet(K_LANG, 'zh');
+      let theme = sGet(K_THEME, 'light');
+      let topoMode = 'unified', activeTopoIdx = 0, activeRole = 'wx';
+      let chk = [true, true, true, true, false, false];
+      try { const p = JSON.parse(sGet(K_CHK, 'null')); if (Array.isArray(p) && p.length === 6) chk = p; } catch (e) {}
+
+      const sunSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.79 1.42-1.41zM4 10.5H1v2h3v-2zm9-9.95h-2V3.5h2V.55zm7.45 3.91l-1.41-1.41-1.79 1.79 1.41 1.41 1.79-1.79zm-3.21 13.7l1.79 1.8 1.41-1.41-1.8-1.79-1.4 1.4zM20 10.5v2h3v-2h-3zm-8-5c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm-1 16.95h2V19.5h-2v2.95zm-7.45-3.91l1.41 1.41 1.79-1.8-1.41-1.41-1.79 1.8z"/></svg>';
+      const moonSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>';
+
+      function showSnack(msg) {
+        const sb = document.getElementById('muiSnackbar');
+        sb.textContent = msg; sb.classList.add('show');
+        clearTimeout(sb._t); sb._t = setTimeout(() => sb.classList.remove('show'), 2200);
+      }
+
+      const roleData = { wx: [25, 35, 20, 20], wpz: [40, 15, 25, 20], my: [30, 40, 20, 10], ops: [55, 10, 20, 15] };
+      const eraInfo = [
+        { zh: ['2010–2015 · 1.0 游击铁军期', '百城地推网格化扩张，千团大战胜出，建立“苦练基本功”与精细化城市 ROI 核算体系。'], en: ['2010–2015 · 1.0 Guerilla Army', 'Won the Thousand Groupon War via Tier-2/3 city density and strict unit ROI discipline.'] },
+        { zh: ['2016–2023 · 2.0 平台扩张期', '“Food + Platform”确立，超脑调度支撑日峰值 >9000 万单，到店酒旅贡献 ~87% 高毛利现金流。'], en: ['2016–2023 · 2.0 Platform Scale', 'Food + Platform flywheel; Super-Brain dispatch scaled >90M peak daily orders alongside ~87% GM In-Store.'] },
+        { zh: ['2024–2026+ · 3.0 去登味与 Physical AI 期', '统一核心本地商业（王莆中），2026 年 3 月“去登味”扁平化；CatPaw >95% 编码，Keeta 沙特盈利，无人机 >90 万单。'], en: ['2024–2026+ · 3.0 Flat & Physical AI', 'Unified CLC + Mar 2026 "Reducing Deng Flavor" flattening; CatPaw >95% coding, Keeta Saudi breakeven, >900k drone orders.'] }
+      ];
+      const osLaws = [
+        { zh: '法则 1：单点统一指挥（CLC 整合外卖+到店，消除内部流量内耗）', en: 'Law 1: Unified CLC Command (Delivery + In-Store under one P&L)' },
+        { zh: '法则 2：去登味扁平化（废除敬称与冗余审批，一线直通核心决策层）', en: 'Law 2: Flat Candor (Drop honorifics, direct frontline escalation)' },
+        { zh: '法则 3：AI 原生研发杠杆（CatPaw 覆盖 >95% 代码，控编提效）', en: 'Law 3: AI-Native R&D Leverage (CatPaw >95% coding adoption)' },
+        { zh: '法则 4：非线性前沿直管（无人机与 Keeta 出海由 CEO 直接督战）', en: 'Law 4: CEO-Direct Frontier Bets (Drones & Keeta bypass legacy layers)' },
+        { zh: '法则 5：UE 铁律出清（非盈利业务如优选果断收缩，聚焦小象 68 城）', en: 'Law 5: Strict UE Discipline (Exit Select, focus Xiaoxiang 68 cities)' },
+        { zh: '法则 6：长期主义反内卷（2026.7 骑手职业伤害全覆盖 + 硬科技生态）', en: 'Law 6: Anti-Involution Sustainability (Jul 2026 rider insurance + Hard-Tech)' }
+      ];
+      const topoNodes = {
+        unified: [
+          { titleZh: '核心本地商业 (王莆中)', titleEn: 'Core Local Commerce (Wang Puzhong)', subZh: '统一外卖+到店+闪购+AI转型部(穆遥)', subEn: 'Unified Delivery+In-Store+Instashopping+AI Dept', detailZh: 'Q2 2026 营收 ¥715.3亿（+10.1% YoY），营业利润迅速修复至 ¥57亿（7.9% OPM）；打通 7.7亿用户与 1450万商户。', detailEn: 'Q2 2026 Rev ¥71.53B (+10.1% YoY), OP rebounded to ¥5.7B (7.9% OPM); unifies 770M users & 14.5M merchants.' },
+          { titleZh: 'Keeta 全球出海 (CEO 直管)', titleEn: 'Keeta Global (Direct to CEO)', subZh: '香港 #1 · 沙特 22 月盈利 · 巴西 32 城', subEn: 'HK #1 · Saudi 22-mo Breakeven · Brazil 32 Cities', detailZh: '由王兴直接督战绕过国内业务惯性：香港第一且盈利；沙特 2026.7 盈利；巴西 10 月扩至 32 城、下载破 1000 万。', detailEn: 'CEO-direct oversight: HK #1 & profitable; Saudi breakeven Jul 2026; Brazil 32 cities & 10M+ downloads.' },
+          { titleZh: 'Physical AI 与无人机 (毛一年)', titleEn: 'Physical AI & Drones (Mao Yining)', subZh: '无人机 >90万单 · 无人车 >550万单 · LongCat-2.5', subEn: 'Drones >900k · AV >5.5M · LongCat-2.5 (1.6T)', detailZh: '2026.11 发布 LongCat-2.5 (1.6T MoE) 赋能“小美” Agent；M-Drone 4L 覆盖 97% 城市场景，累计交付超 90 万单。', detailEn: 'Nov 2026 LongCat-2.5 (1.6T MoE) powers Xiao Mei; M-Drone 4L covers 97% urban scenarios with >900k orders.' }
+        ],
+        legacy: [
+          { titleZh: '到家事业群 (独立 P&L)', titleEn: 'In-Home BG (Siloed)', subZh: '2018–2023 外卖骑手与补贴防御', subEn: '2018–2023 Delivery & Rider Dispatch', detailZh: '早期独立核算外卖履约，虽建立了“超脑”调度壁垒，但与到店商户 BD 体系存在联动延迟。', detailEn: 'Built Super-Brain dispatch, but separate P&L created coordination lag with In-Store BD.' },
+          { titleZh: '到店事业群 (独立 P&L)', titleEn: 'In-Store BG (Siloed)', subZh: '高毛利 (~87% GM) 现金牛', subEn: 'High-Margin (~87% GM) Cash Cow', detailZh: '贡献丰厚利润，但在面对抖音本地生活冲击时跨 BG 协同较慢，促成了 2024 年 CLC 合并。', detailEn: 'Delivered ~87% GM, but cross-BG friction prompted the 2024 unification into CLC.' },
+          { titleZh: '美团优选 (重资产补贴)', titleEn: 'Meituan Select (Heavy Loss)', subZh: 'FY22 新业务亏 ¥284亿 -> 战略收缩', subEn: 'FY22 Loss ¥28.4B -> Strategic Exit', detailZh: '社区团购重履约模式下亏损高企，2025–2026 年果断收缩优选、聚焦小象超市（68城）与叮咚收购。', detailEn: 'Heavy loss led to decisive 2025–26 retrenchment in favor of Xiaoxiang (68 cities) + Dingdong.' }
+        ]
+      };
+
+      function renderTopo() {
+        const b = document.getElementById('topoBoard'), list = topoNodes[topoMode], sel = list[activeTopoIdx] || list[0], isUni = topoMode === 'unified';
+        b.innerHTML = `
+          <div class="topo-root" style="${isUni ? '' : 'border-color:var(--text-muted);background:var(--bg-subtle);'}">
+            <div style="font-weight:800;font-size:0.88rem;">${isUni ? (lang === 'zh' ? '王兴 (CEO) · WVR 长期主义治理' : 'Wang Xing (CEO) · WVR Long-Termism') : (lang === 'zh' ? 'S-team 委员会 · 多层级事业群架构' : 'S-team Committee · Multi-Layer BG')}</div>
+            <div style="font-size:0.75rem;color:var(--text-secondary);margin-top:3px;">${isUni ? (lang === 'zh' ? '2026.3“去登味”扁平化 · 直管科技与全球奇袭' : 'Mar 2026 Flattened · Direct Tech & Global') : (lang === 'zh' ? '2018–2023 到家与到店分治 · 存在协同摩擦' : '2018–2023 Split In-Home vs In-Store')}</div>
+          </div>
+          <div class="topo-branches">
+            ${list.map((n, i) => `<div class="topo-node ${i === activeTopoIdx ? 'active' : ''}" data-tidx="${i}"><div style="font-weight:700;font-size:0.84rem;">${lang === 'zh' ? n.titleZh : n.titleEn}</div><p style="font-size:0.74rem;color:var(--text-secondary);margin:4px 0 0;">${lang === 'zh' ? n.subZh : n.subEn}</p></div>`).join('')}
+          </div>
+          <div class="topo-inspector"><strong>${lang === 'zh' ? sel.titleZh : sel.titleEn}：</strong>${lang === 'zh' ? sel.detailZh : sel.detailEn}</div>`;
+        b.querySelectorAll('.topo-node').forEach(el => el.addEventListener('click', () => { activeTopoIdx = parseInt(el.getAttribute('data-tidx'), 10); renderTopo(); }));
+      }
+
+      function getCss(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+      function setupCanvas(c, h) {
+        const dpr = window.devicePixelRatio || 1;
+        const rectW = c.parentElement.getBoundingClientRect().width - 28;
+        const w = Math.max(240, Math.floor(rectW));
+        c.width = w * dpr; c.height = h * dpr;
+        c.style.width = w + 'px'; c.style.height = h + 'px';
+        const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { ctx, w, h };
+      }
+
+      let dialSlices = [];
+      function drawDial() {
+        const c = document.getElementById('dialCanvas');
+        const { ctx, w, h } = setupCanvas(c, 220);
+        ctx.clearRect(0, 0, w, h); dialSlices = [];
+        const vals = roleData[activeRole];
+        const labels = lang === 'zh' ? ['一线督战 (Owning)', '战略学习 (Learning)', '组织赋能 (Teaching)', '授权下放 (Delegating)'] : ['Owning', 'Learning', 'Teaching', 'Delegating'];
+        const cols = [getCss('--chart-c1'), getCss('--chart-c4'), getCss('--chart-c2'), getCss('--chart-c3')];
+        const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.42;
+        let ang = -Math.PI / 2;
+        vals.forEach((v, i) => {
+          const sweep = (v / 100) * Math.PI * 2;
+          ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, r, ang, ang + sweep); ctx.closePath();
+          ctx.fillStyle = cols[i]; ctx.fill();
+          dialSlices.push({ a0: ang, a1: ang + sweep, cx, cy, r, text: `${labels[i]}: ${v}%` });
+          ang += sweep;
+        });
+        ctx.beginPath(); ctx.arc(cx, cy, r * 0.54, 0, Math.PI * 2); ctx.fillStyle = getCss('--bg-paper-solid'); ctx.fill();
+        ctx.fillStyle = getCss('--text-primary'); ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(activeRole.toUpperCase(), cx, cy + 4);
+        document.getElementById('dialLegend').innerHTML = labels.map((lb, i) => `<span class="legend-pill"><i class="legend-dot" style="background:${cols[i]}"></i>${lb} (${vals[i]}%)</span>`).join('');
+      }
+
+      let fteBoxes = [];
+      function drawFte() {
+        const c = document.getElementById('fteCanvas');
+        const { ctx, w, h } = setupCanvas(c, 260);
+        ctx.clearRect(0, 0, w, h); fteBoxes = [];
+        const c1 = getCss('--chart-c1'), c2 = getCss('--chart-c2'), grid = getCss('--chart-grid'), tick = getCss('--chart-tick');
+        document.getElementById('fteLegend').innerHTML =
+          `<span class="legend-pill"><i class="legend-dot" style="background:${c1}"></i>${lang === 'zh' ? '人均年营收 (RMB 百万, 左轴)' : 'Rev/FTE (RMB M, Left)'}</span>
+           <span class="legend-pill"><i class="legend-dot" style="background:${c2}"></i>${lang === 'zh' ? '研发投入强度 (%, 右轴)' : 'R&D % of Rev (Right)'}</span>`;
+        const pts = [{ lbl: 'FY23', revFte: 2.41, rd: 7.7 }, { lbl: 'FY24', revFte: 3.10, rd: 6.3 }, { lbl: 'FY25', revFte: 3.18, rd: 7.1 }, { lbl: 'FY26E', revFte: 3.45, rd: 7.3 }];
+        const pad = { t: 26, r: 44, b: 34, l: 46 }, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+        ctx.strokeStyle = grid;
+        for (let i = 0; i <= 4; i++) {
+          const y = pad.t + ph - ph * i / 4;
+          ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillStyle = tick; ctx.font = '11px monospace'; ctx.textAlign = 'right'; ctx.fillText('¥' + i + 'M', pad.l - 6, y + 4);
+          ctx.textAlign = 'left'; ctx.fillText((i * 2.5).toFixed(1) + '%', w - pad.r + 6, y + 4);
+        }
+        const gw = pw / pts.length, bw = Math.min(38, gw * 0.42);
+        pts.forEach((p, i) => {
+          const cx = pad.l + gw * i + gw / 2, bh = (p.revFte / 4) * ph;
+          ctx.fillStyle = c1; ctx.fillRect(cx - bw / 2, pad.t + ph - bh, bw, bh);
+          ctx.fillStyle = tick; ctx.font = '10.5px monospace'; ctx.textAlign = 'center'; ctx.fillText('¥' + p.revFte + 'M', cx, pad.t + ph - bh - 5);
+          ctx.font = '12px sans-serif'; ctx.fillText(p.lbl, cx, h - 10);
+          fteBoxes.push({ x: cx - bw, y: pad.t, w: bw * 2, h: ph, text: `${p.lbl}: ¥${p.revFte}M/FTE | R&D ${p.rd}%` });
+        });
+        ctx.beginPath();
+        pts.forEach((p, i) => { const cx = pad.l + gw * i + gw / 2, y = pad.t + ph - (p.rd / 10) * ph; i === 0 ? ctx.moveTo(cx, y) : ctx.lineTo(cx, y); });
+        ctx.strokeStyle = c2; ctx.lineWidth = 2.5; ctx.stroke();
+        pts.forEach((p, i) => {
+          const cx = pad.l + gw * i + gw / 2, y = pad.t + ph - (p.rd / 10) * ph;
+          ctx.fillStyle = c2; ctx.beginPath(); ctx.arc(cx, y, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.font = 'bold 10.5px monospace'; ctx.textAlign = 'center'; ctx.fillText(p.rd + '%', cx, y - 9);
+        });
+      }
+
+      let arenaPts = [];
+      function drawArena() {
+        const c = document.getElementById('arenaCanvas');
+        const { ctx, w, h } = setupCanvas(c, 285);
+        ctx.clearRect(0, 0, w, h); arenaPts = [];
+        const padL = 42, padR = 24, padT = 28, padB = 34, pw = w - padL - padR, ph = h - padT - padB;
+        const grid = getCss('--chart-grid'), tick = getCss('--chart-tick');
+        ctx.strokeStyle = grid; ctx.strokeRect(padL, padT, pw, ph);
+        ctx.beginPath(); ctx.moveTo(padL, padT + ph / 2); ctx.lineTo(padL + pw, padT + ph / 2);
+        ctx.moveTo(padL + pw / 2, padT); ctx.lineTo(padL + pw / 2, padT + ph); ctx.stroke();
+        ctx.fillStyle = tick; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(lang === 'zh' ? '物理世界履约密度 →' : 'Physical Execution Density →', padL + pw / 2, h - 10);
+        ctx.textAlign = 'left'; ctx.fillText(lang === 'zh' ? '↑ AI 与技术自治' : '↑ AI & Tech Autonomy', padL, 16);
+        const peers = [
+          { name: 'Meituan', x: 9.6, y: 8.8, c: getCss('--chart-c1') },
+          { name: 'Amazon', x: 9.1, y: 9.4, c: getCss('--chart-c3') },
+          { name: 'ByteDance', x: 7.4, y: 9.2, c: getCss('--chart-c4') },
+          { name: 'Alibaba', x: 7.0, y: 8.0, c: getCss('--chart-c2') },
+          { name: 'PDD', x: 8.2, y: 6.4, c: getCss('--mui-error-text') }
+        ];
+        peers.forEach(p => {
+          const px = padL + ((p.x - 5.5) / 4.8) * pw, py = padT + ph - ((p.y - 5.5) / 4.5) * ph;
+          ctx.fillStyle = p.c; ctx.beginPath(); ctx.arc(px, py, p.name === 'Meituan' ? 11 : 8, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = getCss('--text-primary'); ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(p.name, px, py - 14);
+          arenaPts.push({ x: px, y: py, text: `${p.name}: Physical ${p.x}/10 | AI/Tech ${p.y}/10` });
+        });
+      }
+
+      function updateEntropy() {
+        const layers = parseInt(document.getElementById('eLayers').value, 10);
+        const sub = parseInt(document.getElementById('eSub').value, 10);
+        const ai = parseInt(document.getElementById('eAi').value, 10);
+        document.getElementById('eSl1V').textContent = layers + (lang === 'zh' ? ' 级' : ' layers');
+        document.getElementById('eSl2V').textContent = sub + '%';
+        document.getElementById('eSl3V').textContent = ai + '%';
+        const vel = Math.min(99, Math.max(35, Math.round(112 - layers * 7 + (ai - 50) * 0.2)));
+        const res = Math.min(98, Math.max(28, Math.round(108 - sub * 1.6 + (ai - 40) * 0.25)));
+        document.getElementById('eVelOut').textContent = vel + ' / 100';
+        document.getElementById('eResOut').textContent = res + ' / 100';
+        const riskEl = document.getElementById('eRiskOut');
+        if (layers <= 5 && ai >= 80) { riskEl.textContent = lang === 'zh' ? '低 (Low)' : 'Low'; riskEl.style.color = 'var(--mui-success-text)'; }
+        else if (layers <= 7) { riskEl.textContent = lang === 'zh' ? '中 (Medium)' : 'Medium'; riskEl.style.color = 'var(--mui-warning-text)'; }
+        else { riskEl.textContent = lang === 'zh' ? '高 (High)' : 'High'; riskEl.style.color = 'var(--mui-error-text)'; }
+      }
+
+      function renderChecklist() {
+        const cont = document.getElementById('osChecklist'); cont.innerHTML = '';
+        osLaws.forEach((it, idx) => {
+          const on = !!chk[idx], div = document.createElement('div');
+          div.className = 'check-item' + (on ? ' checked' : '');
+          div.innerHTML = `<div class="check-box">${on ? '✓' : ''}</div><div style="font-size:0.82rem;font-weight:600;">${it[lang]}</div>`;
+          div.addEventListener('click', () => { chk[idx] = !chk[idx]; sSet(K_CHK, JSON.stringify(chk)); renderChecklist(); });
+          cont.appendChild(div);
+        });
+      }
+
+      function applyTheme(t) {
+        theme = t; document.documentElement.setAttribute('data-theme', t); sSet(K_THEME, t);
+        document.getElementById('appbarThemeIcon').innerHTML = t === 'dark' ? sunSvg : moonSvg;
+        document.getElementById('sideThemeLightBtn').setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+        document.getElementById('sideThemeDarkBtn').setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+        drawAll();
+      }
+
+      function applyLang(l) {
+        lang = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en'; sSet(K_LANG, l);
+        document.getElementById('langBtnZh').classList.toggle('active', l === 'zh');
+        document.getElementById('langBtnEn').classList.toggle('active', l === 'en');
+        document.querySelectorAll('[data-i18n-zh]').forEach(el => {
+          const val = el.getAttribute(l === 'zh' ? 'data-i18n-zh' : 'data-i18n-en');
+          if (val !== null) el.innerHTML = val;
+        });
+        document.getElementById('quickJumpInput').placeholder = l === 'zh' ? '快速跳转模块...' : 'Quick jump...';
+        renderTopo(); updateScrub(); updateEntropy(); renderChecklist(); drawAll();
+      }
+
+      function updateScrub() {
+        const v = parseInt(document.getElementById('eraScrubber').value, 10);
+        document.getElementById('eraBadge').textContent = eraInfo[v][lang][0];
+        document.getElementById('eraScrubDesc').textContent = eraInfo[v][lang][1];
+      }
+      function drawAll() { drawDial(); drawFte(); drawArena(); }
+
+      document.getElementById('appbarThemeBtn').addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
+      document.getElementById('sideThemeLightBtn').addEventListener('click', () => applyTheme('light'));
+      document.getElementById('sideThemeDarkBtn').addEventListener('click', () => applyTheme('dark'));
+      document.getElementById('langBtnZh').addEventListener('click', () => applyLang('zh'));
+      document.getElementById('langBtnEn').addEventListener('click', () => applyLang('en'));
+      document.getElementById('sidePrintBtn').addEventListener('click', () => window.print());
+      document.getElementById('sideExportBtn').addEventListener('click', () => {
+        const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'Meituan_Corporate_Culture_Blueprint.html'; a.click();
+        showSnack(lang === 'zh' ? '已导出 HTML 文件' : 'Exported HTML');
+      });
+
+      const sb = document.getElementById('muiSidebar'), db = document.getElementById('drawerBackdrop');
+      document.getElementById('menuToggleBtn').addEventListener('click', () => {
+        if (window.innerWidth < 1024) { sb.classList.toggle('open'); db.classList.toggle('open'); }
+        else {
+          const cur = document.documentElement.getAttribute('data-sidebar-collapsed') === '1';
+          document.documentElement.setAttribute('data-sidebar-collapsed', cur ? '0' : '1');
+          setTimeout(drawAll, 60);
+        }
+      });
+      db.addEventListener('click', () => { sb.classList.remove('open'); db.classList.remove('open'); });
+      document.querySelectorAll('.mui-nav-link').forEach(a => a.addEventListener('click', () => { if (window.innerWidth < 1024) { sb.classList.remove('open'); db.classList.remove('open'); } }));
+
+      const qInput = document.getElementById('quickJumpInput'), qPop = document.getElementById('quickJumpPopover');
+      const jumpItems = Array.from(document.querySelectorAll('#tocList .mui-nav-link')).map(a => ({ href: a.getAttribute('href'), title: a.textContent.trim() }));
+      function renderPop(q) {
+        qPop.innerHTML = '';
+        jumpItems.filter(x => x.title.toLowerCase().includes(q.toLowerCase())).forEach(x => {
+          const b = document.createElement('button'); b.type = 'button'; b.className = 'quick-jump-item';
+          b.innerHTML = `<span class="quick-jump-item-title">${x.title}</span><span class="quick-jump-item-sub mono">${x.href}</span>`;
+          b.addEventListener('click', () => { qPop.classList.remove('open'); location.hash = x.href; });
+          qPop.appendChild(b);
+        });
+      }
+      qInput.addEventListener('focus', () => { renderPop(qInput.value); qPop.classList.add('open'); });
+      qInput.addEventListener('input', () => { renderPop(qInput.value); qPop.classList.add('open'); });
+      document.addEventListener('click', e => { if (!e.target.closest('.quick-search-wrap')) qPop.classList.remove('open'); });
+      document.addEventListener('keydown', e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); qInput.focus(); }
+        if (e.key === 'Escape') qPop.classList.remove('open');
+      });
+
+      const navLinks = document.querySelectorAll('#tocList .mui-nav-link');
+      window.addEventListener('scroll', () => {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        document.getElementById('readingProgressBar').style.width = (docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0) + '%';
+        let cur = 'mod-c0';
+        document.querySelectorAll('.bm-workspace > section').forEach(s => { if (s.getBoundingClientRect().top <= 140) cur = s.id; });
+        navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+      }, { passive: true });
+
+      document.querySelectorAll('[data-topo]').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-topo]').forEach(x => x.classList.remove('active')); b.classList.add('active');
+        topoMode = b.getAttribute('data-topo'); activeTopoIdx = 0; renderTopo();
+      }));
+      document.querySelectorAll('[data-role]').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-role]').forEach(x => x.classList.remove('active')); b.classList.add('active');
+        activeRole = b.getAttribute('data-role'); drawDial();
+      }));
+      document.getElementById('eraScrubber').addEventListener('input', updateScrub);
+      ['eLayers', 'eSub', 'eAi'].forEach(id => document.getElementById(id).addEventListener('input', updateEntropy));
+
+      const dialC = document.getElementById('dialCanvas'), tip = document.getElementById('chartTooltip');
+      dialC.addEventListener('mousemove', e => {
+        const r = dialC.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, s = dialSlices[0];
+        if (s && Math.hypot(mx - s.cx, my - s.cy) <= s.r && Math.hypot(mx - s.cx, my - s.cy) >= s.r * 0.5) {
+          let a = Math.atan2(my - s.cy, mx - s.cx); if (a < -Math.PI / 2) a += Math.PI * 2;
+          const hit = dialSlices.find(x => a >= x.a0 && a <= x.a1);
+          if (hit) { tip.textContent = hit.text; tip.style.left = Math.min(window.innerWidth - 220, e.clientX + 14) + 'px'; tip.style.top = Math.max(10, e.clientY - 34) + 'px'; tip.style.display = 'block'; return; }
+        }
+        tip.style.display = 'none';
+      });
+      dialC.addEventListener('mouseleave', () => tip.style.display = 'none');
+
+      function bindBoxHover(cid, getter, isPt) {
+        const c = document.getElementById(cid);
+        c.addEventListener('mousemove', e => {
+          const r = c.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+          const hit = isPt ? getter().find(b => Math.hypot(mx - b.x, my - b.y) < 18) : getter().find(b => mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h);
+          if (hit) { tip.textContent = hit.text; tip.style.left = Math.min(window.innerWidth - 260, e.clientX + 14) + 'px'; tip.style.top = Math.max(10, e.clientY - 34) + 'px'; tip.style.display = 'block'; }
+          else tip.style.display = 'none';
+        });
+        c.addEventListener('mouseleave', () => tip.style.display = 'none');
+      }
+      bindBoxHover('fteCanvas', () => fteBoxes, false);
+      bindBoxHover('arenaCanvas', () => arenaPts, true);
+      window.addEventListener('resize', drawAll);
+
+      applyTheme(theme);
+      applyLang(lang);
+    })();
+  </script>
+</body>
+</html>

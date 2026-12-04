@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-accent="blue" data-radius="medium">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>公司研报页面 · 王安安数据中心</title>
+<style>
+    :root {
+      --bg-white-0: #ffffff;
+      --bg-weak-25: #fafafa;
+      --bg-weak-50: #f7f7f7;
+      --bg-weak-100: #f0f0f0;
+      --stroke-soft-200: #ebebeb;
+      --stroke-sub-300: #d1d1d1;
+      --stroke-strong-950: #171717;
+      --text-strong-950: #171717;
+      --text-sub-600: #5c5c5c;
+      --text-soft-400: #8c8c8c;
+      --primary-base: #335cff;
+      --accent-orange: #f2552c;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html[data-theme="paper"] {
+      --bg-white-0: #fbf8f1;
+      --bg-weak-25: #f6f1e6;
+      --bg-weak-50: #efe9dc;
+      --bg-weak-100: #e5dccb;
+      --stroke-soft-200: #e5dccb;
+      --stroke-sub-300: #cfc3ae;
+      --stroke-strong-950: #1f1b16;
+      --text-strong-950: #1f1b16;
+      --text-sub-600: #574e42;
+      --text-soft-400: #827766;
+    }
+    html[data-theme="dark"] {
+      --bg-white-0: #121212;
+      --bg-weak-25: #171717;
+      --bg-weak-50: #1c1c1e;
+      --bg-weak-100: #262628;
+      --stroke-soft-200: #2a2a2d;
+      --stroke-sub-300: #3a3a3e;
+      --stroke-strong-950: #ffffff;
+      --text-strong-950: #ffffff;
+      --text-sub-600: #a3a3a3;
+      --text-soft-400: #7b7b7b;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg-white-0);
+      color: var(--text-strong-950);
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: inherit; text-decoration: none; }
+    main { flex: 1; }
+
+    .section-band { border-bottom: 1px solid var(--stroke-soft-200); }
+    .framed {
+      position: relative;
+      max-width: 1100px;
+      margin: 0 auto;
+      border-left: 1px solid var(--stroke-soft-200);
+      border-right: 1px solid var(--stroke-soft-200);
+    }
+    .hero-inner {
+      padding: 52px 32px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .crumb-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8125rem;
+      color: var(--text-soft-400);
+      margin-bottom: 18px;
+    }
+    .crumb-row a:hover { color: var(--text-strong-950); }
+    .hero-title {
+      font-size: clamp(2rem, 4.6vw, 3.2rem);
+      line-height: 1.14;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      color: var(--text-strong-950);
+      margin-bottom: 12px;
+    }
+    .hero-sub {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text-sub-600);
+      max-width: 560px;
+      margin-bottom: 0;
+    }
+
+    /* 1:1 AlignUI Figma Architectural Guide Rail + Inline Icon-Tab Filter Bar */
+    .cat-filter-band {
+      position: relative;
+      background: var(--bg-white-0);
+      overflow-x: clip;
+    }
+    .cat-filter-band .framed { position: relative; }
+    .cat-filter-band .group-inner {
+      position: relative;
+      padding: 34px 44px 32px;
+    }
+    .cat-guide-rail {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .cat-guide-rail::before {
+      content: '';
+      position: absolute;
+      left: -50vw;
+      right: -50vw;
+      top: 50%;
+      height: 1px;
+      background: var(--stroke-soft-200);
+      z-index: 0;
+      pointer-events: none;
+    }
+    .cat-guide-node {
+      position: absolute;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      margin-top: -3.5px;
+      background: var(--bg-white-0);
+      border: 1px solid var(--stroke-sub-300);
+      border-radius: 1.5px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .cat-guide-node.is-edge-left { left: -47.5px; }
+    .cat-guide-node.is-edge-right { right: -47.5px; }
+    .cat-pill-cluster {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--bg-white-0);
+      padding-left: 0;
+      padding-right: 4px;
+    }
+    .cat-pill-node {
+      width: 7px;
+      height: 7px;
+      background: var(--bg-white-0);
+      border: 1px solid var(--stroke-sub-300);
+      border-radius: 1.5px;
+      flex-shrink: 0;
+    }
+    .cat-pill-node.is-left {
+      position: absolute;
+      left: -24px;
+      top: 50%;
+      margin-top: -3.5px;
+    }
+    .cat-eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 13px;
+      border-radius: 10px;
+      background: var(--bg-white-0);
+      border: 1px solid var(--stroke-soft-200);
+      box-shadow: 0 2px 6px rgba(14, 18, 27, 0.045), 0 1px 2px rgba(14, 18, 27, 0.03);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-sub-600);
+      letter-spacing: -0.01em;
+    }
+    .cat-eyebrow-pill svg {
+      color: var(--text-soft-400);
+      flex-shrink: 0;
+      transform: rotate(35deg);
+    }
+    .align-cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .align-cat-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-sub-600);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: color 150ms ease, background-color 150ms ease, opacity 150ms ease;
+      white-space: nowrap;
+      outline: none;
+    }
+    .align-cat-tab.is-zero { opacity: 0.45; }
+    .align-cat-tab:hover {
+      opacity: 1;
+      color: var(--text-strong-950);
+      background: rgba(14, 18, 27, 0.032);
+    }
+    .align-cat-tab:focus-visible {
+      box-shadow: 0 0 0 2px var(--primary-base);
+    }
+    .align-cat-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      color: var(--text-soft-400);
+      transition: color 150ms ease;
+    }
+    .align-cat-tab:hover .align-cat-ico {
+      color: var(--tab-accent, var(--primary-base));
+    }
+    .align-cat-tab.is-active {
+      opacity: 1;
+      background: var(--bg-weak-50);
+      color: var(--text-strong-950);
+      font-weight: 500;
+    }
+    .align-cat-tab.is-active .align-cat-ico {
+      color: var(--tab-accent, #7d52f4);
+    }
+    [data-theme="dark"] .align-cat-tab:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    [data-theme="dark"] .align-cat-tab.is-active {
+      background: var(--bg-weak-100);
+      color: var(--text-strong-950);
+    }
+    @media (max-width: 720px) {
+      .cat-filter-band .group-inner { padding: 26px 18px 24px; }
+      .cat-guide-node.is-edge-left { left: -21.5px; }
+      .cat-guide-node.is-edge-right { right: -21.5px; }
+      .cat-pill-cluster { gap: 12px; }
+      .align-cat-tabs { gap: 6px; }
+      .align-cat-tab { height: 36px; padding: 0 11px; font-size: 0.8125rem; gap: 6px; border-radius: 9px; }
+      .align-cat-ico { width: 15px; height: 15px; }
+    }
+
+    .group-inner { padding: 48px 32px 60px; }
+    .group-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .group-title {
+      font-size: 1.3rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-strong-950);
+      margin-bottom: 4px;
+    }
+    .group-desc { font-size: 0.875rem; color: var(--text-sub-600); }
+    .group-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-soft-400);
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-weak-50);
+      border: 1px solid var(--stroke-soft-200);
+    }
+
+    /* AlignUI Pro Tile Cards (5 columns per row) */
+    .tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 24px 16px;
+    }
+    .tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+      text-align: center;
+    }
+    .tile-tray {
+      width: 100%;
+      aspect-ratio: 1.36 / 1;
+      border-radius: 18px;
+      background: var(--bg-weak-100);
+      padding: 10% 9%;
+      display: flex;
+      transition: transform 0.25s var(--ease), background-color 0.2s ease;
+    }
+    .tile-window {
+      flex: 1;
+      border-radius: 12px;
+      background: var(--bg-white-0);
+      box-shadow: 0 1px 3px rgba(14, 18, 27, 0.08);
+      padding: 24px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-width: 0;
+      position: relative;
+    }
+    .tile-bar {
+      position: absolute;
+      left: 11px;
+      right: 11px;
+      top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tile-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--bg-weak-100); }
+    .tile-lines { display: inline-flex; gap: 3px; }
+    .tile-lines b { width: 14px; height: 4px; border-radius: 3px; background: var(--bg-weak-100); }
+    .tile-name {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-strong-950);
+      opacity: 0.58;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      max-width: 100%;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: opacity 0.2s ease;
+    }
+    .tile:hover .tile-name { opacity: 0.88; }
+    .tile-sub { display: none !important; }
+    .tile-label {
+      margin-top: 10px;
+      padding: 0 4px;
+      width: 100%;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-strong-950);
+      line-height: 1.38;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .tile-count {
+      margin-top: 4px;
+      font-size: 0.74rem;
+      color: var(--text-soft-400);
+      display: inline-flex;
+      gap: 5px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .tile-new { color: var(--primary-base); font-weight: 500; }
+    .tile-feat-tag { color: var(--accent-orange); font-weight: 600; }
+    .featured-title-row { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .featured-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      height: 24px; padding: 0 10px; border-radius: 999px;
+      background: rgba(242, 85, 44, 0.10); color: var(--accent-orange);
+      border: 1px solid rgba(242, 85, 44, 0.24);
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.01em;
+    }
+    .tile-featured .tile-tray {
+      background: color-mix(in srgb, var(--accent-orange) 8%, var(--bg-weak-100));
+    }
+    .tile-featured:hover .tile-tray {
+      background: color-mix(in srgb, var(--accent-orange) 13%, var(--bg-weak-50));
+    }
+    .tile:hover .tile-tray {
+      transform: translateY(-3px);
+      background: var(--bg-weak-50);
+    }
+
+    footer .footer-inner {
+      padding: 28px 32px 36px;
+      text-align: center;
+      font-size: 0.8125rem;
+      color: var(--text-soft-400);
+    }
+
+    @media (max-width: 960px) {
+      .tiles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
+      .hero-inner { padding: 36px 16px 32px; }
+      .group-inner { padding: 32px 16px 44px; }
+    }
+    @media (max-width: 600px) {
+      .tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    }
+  
+    /* Footer (1:1 Homepage Outlined Giant Wordmark Footer) */
+    .crosshair-top::before, .crosshair-top::after {
+      content: ''; position: absolute; top: -4px; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--bg-white-0); border: 1.5px solid var(--stroke-sub-300); pointer-events: none; z-index: 2;
+    }
+    .crosshair-top::before { left: -4px; }
+    .crosshair-top::after { right: -4px; }
+    .footer-inner { padding: 28px 32px 0 !important; display: flex !important; flex-direction: column !important; gap: 20px !important; text-align: left !important; }
+    .disclaimer { padding: 12px 14px; border-radius: 10px; background: var(--bg-weak-50); border: 1px solid var(--stroke-soft-200); font-size: 0.75rem; line-height: 1.6; color: var(--text-sub-600); }
+    .footer-ruler-line { position: relative; width: 100%; height: 1px; background: var(--stroke-soft-200); margin: 8px 0 4px; }
+    .footer-ruler-line::before, .footer-ruler-line::after {
+      content: ''; position: absolute; top: 50%; transform: translateY(-50%);
+      width: 6px; height: 6px; background: var(--bg-white-0);
+      border: 1px solid var(--stroke-sub-300); border-radius: 1.5px;
+    }
+    .footer-ruler-line::before { left: 0; }
+    .footer-ruler-line::after { right: 0; }
+    .footer-copyright-center { text-align: center; font-size: 0.8125rem; color: var(--text-soft-400); letter-spacing: -0.006em; padding: 6px 0 4px; }
+    .footer-wordmark-stage { position: relative; width: 100%; overflow: hidden; padding-top: 8px; user-select: none; pointer-events: none; }
+    .footer-wordmark-svg { display: block; width: 100%; height: auto; max-height: 250px; margin: 0 auto -12px; }
+    .footer-wordmark-text {
+      font-family: var(--font-sans); font-weight: 700; fill: none;
+      stroke: color-mix(in srgb, var(--stroke-sub-300) 68%, transparent);
+      stroke-width: 1.45; letter-spacing: 0.16em;
+    }
+    html[lang="en"] .footer-wordmark-text { letter-spacing: 0.04em; }
+    html[data-theme="dark"] .footer-wordmark-text { stroke: rgba(255, 255, 255, 0.12); }
+    .footer-wordmark-fade {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 52%;
+      background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg-white-0) 78%, transparent) 72%, var(--bg-white-0) 100%);
+      pointer-events: none;
+    }
+    @media (max-width: 720px) {
+      .footer-inner { padding: 24px 16px 0 !important; gap: 14px !important; }
+      .footer-wordmark-svg { max-height: 120px; margin-bottom: -6px; }
+    }
+
+  </style>
+  <link rel="stylesheet" href="./assets/site-header.css" />
+  <script src="./assets/reports-catalog.js"></script>
+</head>
+<body>
+  <header id="anan-site-header" class="anan-sh" data-page-type="portal"></header>
+  <script src="./assets/site-header.js"></script>
+
+  <main>
+    <section class="section-band">
+      <div class="framed">
+        <div class="hero-inner">
+          <div class="crumb-row">
+            <a href="./blocks.html" id="crumb-blocks">研报库</a>
+            <span>/</span>
+            <span id="crumb-company">谷歌</span>
+          </div>
+          <h1 class="hero-title" id="co-title">谷歌</h1>
+          <p class="hero-sub" id="co-sub">收录该公司已上传的全部 HTML 深度研报页面，点击卡片直接打开原版报告。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band cat-filter-band">
+      <div class="framed">
+        <div class="group-inner">
+          <div class="cat-guide-rail">
+            <span class="cat-guide-node is-edge-left" aria-hidden="true"></span>
+            <span class="cat-pill-cluster">
+              <span class="cat-pill-node is-left" aria-hidden="true"></span>
+              <span class="cat-eyebrow-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                <span id="cat-eyebrow-label">研究维度分类</span>
+              </span>
+              <span class="cat-pill-node" aria-hidden="true"></span>
+            </span>
+            <span class="cat-guide-node is-edge-right" aria-hidden="true"></span>
+          </div>
+          <div class="align-cat-tabs" id="company-pills" role="tablist"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band" id="featured-section" style="display:none;">
+      <div class="framed">
+        <div class="group-inner">
+          <div class="group-head">
+            <div>
+              <div class="featured-title-row">
+                <h2 class="group-title" id="featured-heading" style="margin-bottom:0;">特别推荐</h2>
+                <span class="featured-badge" id="featured-badge">★ 全景交互中枢</span>
+              </div>
+              <p class="group-desc" id="featured-desc" style="margin-top:6px;">内置多产品 / 多高管全景切换中枢，可一键切换子专题并实时重绘全部图表。</p>
+            </div>
+            <span class="group-meta" id="featured-count">2 份特别推荐</span>
+          </div>
+          <div class="tiles-grid" id="featured-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="series-sections-mount"></div>
+
+    <section class="section-band" id="all-reports-section">
+      <div class="framed">
+        <div class="group-inner">
+          <div class="group-head">
+            <div>
+              <h2 class="group-title" id="list-heading">已上传 HTML 研报页面</h2>
+              <p class="group-desc" id="list-desc">点击任意卡片打开对应完整 HTML 文件。</p>
+            </div>
+            <span class="group-meta" id="list-count">1 份 HTML 页面</span>
+          </div>
+          <div class="tiles-grid" id="reports-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+    <footer>
+    <div class="framed crosshair-top">
+      <div class="footer-inner">
+        <div class="footer-ruler-line" aria-hidden="true"></div>
+        <div id="anan-ext-links-mount"></div>
+        <div class="footer-ruler-line" aria-hidden="true"></div>
+        <div class="disclaimer" id="footer-disclaimer">
+          <strong>研究免责声明：</strong>本站刊载的所有公司分析、高管档案、企业文化研究及估值讨论均为作者个人公开资料整理与独立思考笔记，仅用于学术交流与投资复盘，不构成任何形式的证券买卖建议。
+        </div>
+        <div class="footer-copyright-center" id="footer-copy">
+          © 2026 王安安数据中心 · Anan Research. All rights reserved.
+        </div>
+        <div class="footer-wordmark-stage" aria-hidden="true">
+          <svg class="footer-wordmark-svg" viewBox="0 0 1000 235" preserveAspectRatio="xMidYMax meet">
+            <text id="footer-wm-text" class="footer-wordmark-text" x="512" y="208" text-anchor="middle" font-size="224">王安安</text>
+          </svg>
+          <div class="footer-wordmark-fade"></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+<script>
+    (function () {
+      function safeGet(k, fb) { try { return window.localStorage.getItem(k) || fb; } catch (e) { return fb; } }
+      function safeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+      var darkMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+      function getSystemTheme() { return (darkMql && darkMql.matches) ? 'dark' : 'light'; }
+      try { window.localStorage.removeItem('anan_theme'); } catch (e) {}
+
+      var params = new URLSearchParams(window.location.search);
+      var state = {
+        company: (params.get('company') || 'google').toLowerCase(),
+        cat: (params.get('cat') || 'all').toLowerCase(),
+        lang: params.get('lang') || safeGet('anan_lang', 'zh'),
+        theme: getSystemTheme()
+      };
+
+      var CATS_LIST = [
+        { id: 'all',      zh: '全部',       en: 'All' },
+        { id: 'biz',      zh: '商业模式',   en: 'Business Model' },
+        { id: 'prod',     zh: '产品与服务', en: 'Products & Services' },
+        { id: 'exec',     zh: '高管与董事', en: 'Executives & Directors' },
+        { id: 'culture',  zh: '企业文化',   en: 'Corporate Culture' },
+        { id: 'fin',      zh: '财报分析',   en: 'Financial Analysis' },
+        { id: 'investor', zh: '知名投资人', en: 'Famous Investors' }
+      ];
+      var CAT_MAP = {};
+      ((window.ANAN_REPORTS_CATALOG && window.ANAN_REPORTS_CATALOG.cats) || []).forEach(function (c) { CAT_MAP[c.id] = c; });
+      var COMPANIES = ((window.ANAN_REPORTS_CATALOG && window.ANAN_REPORTS_CATALOG.entities) || []).map(function (e) {
+        return {
+          id: e.id, zh: e.zh, en: e.en,
+          subZh: e.sub + ' · 已上传 HTML 深度研报',
+          subEn: e.sub + ' · Uploaded HTML Reports'
+        };
+      });
+      var UPLOADED_HTML = ((window.ANAN_REPORTS_CATALOG && window.ANAN_REPORTS_CATALOG.reports) || []).map(function (r) {
+        return {
+          company: r.entity,
+          file: r.file,
+          href: './reports/' + r.file,
+          zhTitle: r.zhTitle,
+          enTitle: r.enTitle,
+          cats: r.cats || [],
+          zhCat: (r.cats || []).map(function (id) { return (CAT_MAP[id] && CAT_MAP[id].zh) || id; }).join(' · '),
+          enCat: (r.cats || []).map(function (id) { return (CAT_MAP[id] && CAT_MAP[id].en) || id; }).join(' · '),
+          isNew: Boolean(r.isNew),
+          featured: Boolean(r.featured),
+          seriesId: r.seriesId || '',
+          seriesZh: r.seriesZh || '',
+          seriesEn: r.seriesEn || ''
+        };
+      });
+
+      function parseCnNum(s) {
+        var map = { '零':0,'一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9 };
+        if (s === '十') return 10;
+        var idx = s.indexOf('十');
+        if (idx !== -1) {
+          var left = idx === 0 ? 1 : (map[s.slice(0, idx)] || 0);
+          var right = idx === s.length - 1 ? 0 : (map[s.slice(idx + 1)] || 0);
+          return left * 10 + right;
+        }
+        var n = 0;
+        for (var i = 0; i < s.length; i++) n = n * 10 + (map[s[i]] || 0);
+        return n;
+      }
+      function extractVolOrder(rep) {
+        var t = (rep.zhTitle || '') + ' ' + (rep.enTitle || '') + ' ' + (rep.file || '');
+        var m = t.match(/第\s*(\d+)\s*卷|Vol\.?\s*(\d+)/i);
+        if (m) return parseInt(m[1] || m[2], 10);
+        var cm = (rep.zhTitle || '').match(/第([一二三四五六七八九十零]+)卷/);
+        if (cm) return parseCnNum(cm[1]);
+        return 9999;
+      }
+
+      if (state.company === 'apple' && !COMPANIES.some(function (c) { return c.id === 'apple'; })) {
+        state.company = 'jobs';
+      }
+      if (!COMPANIES.some(function (c) { return c.id === state.company; })) {
+        state.company = 'google';
+      }
+
+      function applyThemeLang() {
+        document.documentElement.setAttribute('data-theme', state.theme);
+        document.documentElement.setAttribute('lang', state.lang === 'en' ? 'en' : 'zh-CN');
+        document.documentElement.setAttribute('data-lang', state.lang);
+        safeSet('anan_lang', state.lang);
+      }
+
+      function renderTile(r, isEn, isFeatured) {
+        var title = isEn ? r.enTitle : r.zhTitle;
+        var cat = isEn ? r.enCat : r.zhCat;
+        var tag = isFeatured
+          ? '<span class="tile-feat-tag">' + (isEn ? '★ Featured' : '★ 特别推荐') + '</span>'
+          : (r.isNew ? '<span class="tile-new">' + (isEn ? '+New' : '新增') + '</span>' : '');
+        return '<a class="tile' + (isFeatured ? ' tile-featured' : '') + '" href="' + r.href + '">' +
+          '<span class="tile-tray">' +
+            '<span class="tile-window">' +
+              '<span class="tile-bar"><i class="tile-dot"></i><span class="tile-lines"><b></b><b></b><b></b></span></span>' +
+              '<span class="tile-name">' + title + '</span>' +
+            '</span>' +
+          '</span>' +
+          '<span class="tile-label">' + title + '</span>' +
+          '<span class="tile-count"><span>' + cat + '</span>' + tag + '</span>' +
+        '</a>';
+      }
+
+      function render() {
+        var isEn = state.lang === 'en';
+        var co = COMPANIES.find(function (c) { return c.id === state.company; }) || COMPANIES[0];
+        var coAll = UPLOADED_HTML.filter(function (r) { return r.company === co.id; });
+        var activeCat = state.cat || 'all';
+        var list = activeCat === 'all'
+          ? coAll
+          : coAll.filter(function (r) { return r.cats.indexOf(activeCat) !== -1; });
+        var featList = list.filter(function (r) { return r.featured; });
+        var restList = list.filter(function (r) { return !r.featured; });
+
+        document.title = (isEn ? co.en + ' · Uploaded Reports' : co.zh + ' · 已上传研报') + ' | ' + (isEn ? 'Anan' : '王安安');
+        document.getElementById('crumb-blocks').textContent = isEn ? 'Blocks' : '研报库';
+        document.getElementById('crumb-company').textContent = isEn ? co.en : co.zh;
+        document.getElementById('co-title').textContent = isEn ? co.en : co.zh;
+        document.getElementById('co-sub').textContent = isEn ? co.subEn : co.subZh;
+        document.getElementById('footer-copy').textContent = isEn
+          ? '© 2026 Anan Research. All rights reserved.'
+          : '© 2026 王安安数据中心 · Anan Research. All rights reserved.';
+
+        var CAT_VISUALS = {
+          all: { accent: '#335cff', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg>' },
+          biz: { accent: '#335cff', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 2.5 7.5a.75.75 0 0 0 .35 1.42h18.3a.75.75 0 0 0 .35-1.42L12 2.5ZM5 11v7h2.5v-7H5Zm5.75 0v7h2.5v-7h-2.5ZM16.5 11v7H19v-7h-2.5ZM3 19.5a1 1 0 0 0 0 2h18a1 1 0 1 0 0-2H3Z"/></svg>' },
+          prod: { accent: '#f2552c', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 7V6a4.5 4.5 0 0 1 9 0v1h2.25A2.25 2.25 0 0 1 21 9.25v9.5A3.25 3.25 0 0 1 17.75 22H6.25A3.25 3.25 0 0 1 3 18.75v-9.5A2.25 2.25 0 0 1 5.25 7H7.5Zm2 0h5V6a2.5 2.5 0 0 0-5 0v1Zm-.25 4.25a1 1 0 1 0-1.5 1.32 5.7 5.7 0 0 0 8.5 0 1 1 0 1 0-1.5-1.32 3.7 3.7 0 0 1-5.5 0Z"/></svg>' },
+          exec: { accent: '#7d52f4', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.25"/><path d="M4.2 19.5c.6-3.7 3.7-6 7.8-6s7.2 2.3 7.8 6a1.5 1.5 0 0 1-1.48 1.75H5.68A1.5 1.5 0 0 1 4.2 19.5Z"/></svg>' },
+          culture: { accent: '#1fc16b', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 4.5 5.6v5.7c0 5.05 3.22 9.6 7.5 11.2 4.28-1.6 7.5-6.15 7.5-11.2V5.6L12 2.5Zm3.53 7.53-4.2 4.2a1 1 0 0 1-1.41 0l-1.95-1.95a1 1 0 1 1 1.41-1.41l1.25 1.24 3.49-3.49a1 1 0 0 1 1.41 1.41Z"/></svg>' },
+          fin: { accent: '#0ea5e9', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 3a1 1 0 0 1 1 1v2.25h.75A1.75 1.75 0 0 1 12 8v7a1.75 1.75 0 0 1-1.75 1.75H9.5V20a1 1 0 1 1-2 0v-3.25h-.75A1.75 1.75 0 0 1 5 15V8a1.75 1.75 0 0 1 1.75-1.75h.75V4a1 1 0 0 1 1-1Zm8 2a1 1 0 0 1 1 1v3.25h.75A1.75 1.75 0 0 1 20 11v5a1.75 1.75 0 0 1-1.75 1.75h-.75V20a1 1 0 1 1-2 0v-2.25h-.75A1.75 1.75 0 0 1 13 16v-5a1.75 1.75 0 0 1 1.75-1.75h.75V6a1 1 0 0 1 1-1Z"/></svg>' },
+          investor: { accent: '#f59e0b', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c.48 0 .9.31 1.05.77l1.82 5.45 5.45 1.82a1.1 1.1 0 0 1 0 2.09l-5.45 1.82-1.82 5.45a1.1 1.1 0 0 1-2.09 0l-1.82-5.45-5.45-1.82a1.1 1.1 0 0 1 0-2.09l5.45-1.82 1.82-5.45c.14-.46.56-.77 1.04-.77Z"/></svg>' }
+        };
+        var eyebrowLbl = document.getElementById('cat-eyebrow-label');
+        if (eyebrowLbl) eyebrowLbl.textContent = isEn ? 'Dimension-specific' : '研究维度分类';
+
+        document.getElementById('company-pills').innerHTML = CATS_LIST.map(function (c) {
+          var cnt = c.id === 'all'
+            ? coAll.length
+            : coAll.filter(function (r) { return r.cats.indexOf(c.id) !== -1; }).length;
+          var vis = CAT_VISUALS[c.id] || CAT_VISUALS.all;
+          var isAct = activeCat === c.id;
+          var cls = 'align-cat-tab' + (isAct ? ' is-active' : '') + (cnt === 0 && c.id !== 'all' ? ' is-zero' : '');
+          var label = isEn ? c.en : c.zh;
+          return '<button type="button" class="' + cls + '" data-cat="' + c.id + '" style="--tab-accent:' + vis.accent + ';" title="' + label + ' (' + cnt + ')" role="tab" aria-selected="' + (isAct ? 'true' : 'false') + '">' +
+            '<span class="align-cat-ico">' + vis.svg + '</span>' +
+            '<span>' + label + '</span>' +
+          '</button>';
+        }).join('');
+
+        var featSec = document.getElementById('featured-section');
+        if (featList.length > 0) {
+          featSec.style.display = '';
+          document.getElementById('featured-heading').textContent = isEn ? 'Featured Picks' : '特别推荐';
+          document.getElementById('featured-badge').textContent = isEn ? '★ Interactive Hub' : '★ 全景交互中枢';
+          document.getElementById('featured-desc').textContent = isEn
+            ? 'Interactive multi-product / multi-executive hub switchers with live chart re-rendering.'
+            : '内置多产品 / 多高管全景切换中枢，可一键切换子专题并实时重绘全部图表。';
+          document.getElementById('featured-count').textContent = isEn
+            ? featList.length + ' Featured'
+            : featList.length + ' 份特别推荐';
+          document.getElementById('featured-grid').innerHTML = featList.map(function (r) { return renderTile(r, isEn, true); }).join('');
+        } else {
+          featSec.style.display = 'none';
+        }
+
+        // Check if this company has multiple independent series themes (e.g. Duan Yongping: Xueqiu Shares vs Classic Quotes)
+        var seriesOrder = [];
+        var seriesGroups = {};
+        coAll.forEach(function (r) {
+          if (!r.seriesId) return;
+          if (!seriesGroups[r.seriesId]) {
+            seriesGroups[r.seriesId] = { id: r.seriesId, zh: r.seriesZh || r.seriesId, en: r.seriesEn || r.seriesId, items: [] };
+            seriesOrder.push(r.seriesId);
+          }
+        });
+        var hasMultiSeries = seriesOrder.length > 1;
+        var seriesMount = document.getElementById('series-sections-mount');
+        var allSec = document.getElementById('all-reports-section');
+
+        if (hasMultiSeries && restList.length > 0) {
+          allSec.style.display = 'none';
+          restList.forEach(function (r) {
+            var sid = r.seriesId || seriesOrder[0];
+            if (seriesGroups[sid]) seriesGroups[sid].items.push(r);
+          });
+          // Display themed topics cleanly (Xueqiu Shares first or natural order, volumes sorted 01..N)
+          var displayOrder = seriesOrder.slice().sort(function (a, b) {
+            if (a === 'duan-xueqiu') return -1;
+            if (b === 'duan-xueqiu') return 1;
+            return 0;
+          });
+          seriesMount.innerHTML = displayOrder.map(function (sid) {
+            var grp = seriesGroups[sid];
+            if (!grp || !grp.items.length) return '';
+            grp.items.sort(function (a, b) {
+              var oa = extractVolOrder(a), ob = extractVolOrder(b);
+              if (oa !== ob) return oa - ob;
+              return (a.file || '').localeCompare(b.file || '');
+            });
+            var desc = sid === 'duan-xueqiu'
+              ? (isEn ? 'Standalone Xueqiu dialogues, Q&A deep-dives, and portfolio breakdowns.' : '段永平雪球互动对话、案例深度拆解与持仓专题合集。')
+              : sid === 'jobs-monograph'
+                ? (isEn ? 'Standalone full-length business & strategic monograph on Steve Jobs (1955–2011).' : '史蒂夫·乔布斯（1955–2011）独立全景深度商业研究专论。')
+                : (isEn ? 'Chronological archive volumes sorted in series order.' : '按卷次整理收录的经典语录全集，点击卡片直达对应分卷。');
+            var cntTxt = isEn ? (grp.items.length + (grp.items.length === 1 ? ' Report' : ' Reports')) : (grp.items.length + ' 份研报');
+            return '<section class="section-band" data-series-section="' + sid + '">' +
+              '<div class="framed"><div class="group-inner">' +
+                '<div class="group-head">' +
+                  '<div><h2 class="group-title">' + (isEn ? grp.en : grp.zh) + '</h2><p class="group-desc">' + desc + '</p></div>' +
+                  '<span class="group-meta">' + cntTxt + '</span>' +
+                '</div>' +
+                '<div class="tiles-grid">' + grp.items.map(function (r) { return renderTile(r, isEn, false); }).join('') + '</div>' +
+              '</div></div></section>';
+          }).join('');
+        } else {
+          seriesMount.innerHTML = '';
+          if (restList.length > 0 || featList.length === 0) {
+            allSec.style.display = '';
+            document.getElementById('list-heading').textContent = featList.length > 0
+              ? (isEn ? 'More Uploaded Reports' : '更多已上传研报')
+              : (isEn ? 'Uploaded HTML Pages' : '已上传 HTML 研报页面');
+            document.getElementById('list-desc').textContent = isEn
+              ? 'Click any card to open the complete uploaded HTML report.'
+              : '点击任意卡片直接打开对应的完整 HTML 研报文件。';
+            document.getElementById('list-count').textContent = isEn
+              ? restList.length + (restList.length === 1 ? ' Report' : ' Reports')
+              : restList.length + ' 份研报';
+            document.getElementById('reports-grid').innerHTML = restList.length
+              ? restList.map(function (r) { return renderTile(r, isEn, false); }).join('')
+              : '<div style="grid-column:1/-1;padding:36px 12px;text-align:center;color:var(--text-soft-400);font-size:.9rem;">' +
+                (isEn ? 'No reports under this category for this company yet.' : '该分类下暂无此公司的已上传研报。') + '</div>';
+          } else {
+            allSec.style.display = 'none';
+          }
+        }
+      }
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        state.cat = btn.getAttribute('data-cat') || 'all';
+        render();
+      });
+
+      window.addEventListener('anan:langchange', function (e) {
+        state.lang = (e.detail && e.detail.lang) || 'zh';
+        applyThemeLang();
+        render();
+      });
+      window.addEventListener('anan:themechange', function (e) {
+        state.theme = (e.detail && e.detail.theme) || 'light';
+        applyThemeLang();
+      });
+
+      applyThemeLang();
+      render();
+    })();
+  </script>
+<script id="unifiedFooterI18n">
+(function(){
+  function sync(){
+    var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    var d = document.getElementById('footer-disclaimer');
+    if (d) d.innerHTML = en
+      ? '<strong>Disclaimer:</strong> All company analyses, executive dossiers, corporate culture studies, and valuation discussions on this site are independent personal research notes compiled from public disclosures for educational reflection only, and do not constitute investment advice.'
+      : '<strong>研究免责声明：</strong>本站刊载的所有公司分析、高管档案、企业文化研究及估值讨论均为作者个人公开资料整理与独立思考笔记，仅用于学术交流与投资复盘，不构成任何形式的证券买卖建议。';
+    var c = document.getElementById('footer-copy');
+    if (c) c.textContent = en
+      ? '© 2026 Anan Research. All rights reserved.'
+      : '© 2026 王安安数据中心 · Anan Research. All rights reserved.';
+    var w = document.getElementById('footer-wm-text');
+    if (w) {
+      w.textContent = en ? 'Anan' : '王安安';
+      w.setAttribute('x', en ? '504' : '512');
+    }
+  }
+  sync();
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+})();
+</script>
+</body>
+</html>

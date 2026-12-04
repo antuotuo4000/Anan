@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <meta name="description" content="美团 Meituan (HKEX: 03690) 商业模式全景架构拆解：高频外卖履约漏斗、7.7亿年度交易用户锁死、87%高毛利到店酒旅变现层、即时零售与小象超市、负营运资本浮存金与硬科技生态股权（基于 FY2025 年报及 Q2 2026 最新财报）。" />
+ <title>美团 Meituan (03690.HK) 商业模式架构深度拆解 | 数据中心</title>
+
+<style>
+ html[data-theme="dark"] {
+ color-scheme: dark;
+ --bg-canvas: #090D16;
+ --bg-canvas-elevated: #0C1320;
+ --bg-paper: rgba(15, 25, 36, 0.86);
+ --bg-paper-solid: #0F1924;
+ --bg-subtle: rgba(19, 35, 55, 0.65);
+ --bg-hover: rgba(51, 153, 255, 0.08);
+ --bg-active: rgba(0, 115, 230, 0.16);
+ --bg-appbar: rgba(9, 13, 22, 0.82);
+ --bg-code: rgba(12, 20, 32, 0.92);
+
+ --border-subtle: rgba(51, 153, 255, 0.14);
+ --border-default: rgba(148, 163, 184, 0.18);
+ --border-strong: rgba(51, 153, 255, 0.44);
+ --divider: rgba(148, 163, 184, 0.12);
+
+ --text-primary: #F3F6F9;
+ --text-secondary: #B2BAC2;
+ --text-muted: #7E8C9A;
+ --text-inverse: #090D16;
+
+ --mui-primary-main: #0073E6;
+ --mui-primary-light: #3399FF;
+ --mui-primary-lighter: #66B2FF;
+ --mui-primary-bg: rgba(0, 115, 230, 0.16);
+ --mui-primary-border: rgba(51, 153, 255, 0.35);
+
+ --mui-success-main: #1AA251;
+ --mui-success-text: #66BB6A;
+ --mui-success-bg: rgba(26, 162, 81, 0.14);
+ --mui-success-border: rgba(102, 187, 106, 0.34);
+
+ --mui-warning-main: #DEA500;
+ --mui-warning-text: #FFB74D;
+ --mui-warning-bg: rgba(255, 183, 77, 0.14);
+ --mui-warning-border: rgba(255, 183, 77, 0.34);
+
+ --mui-error-main: #EB0014;
+ --mui-error-text: #FF6B6B;
+ --mui-error-bg: rgba(235, 0, 20, 0.14);
+ --mui-error-border: rgba(255, 107, 107, 0.34);
+
+ --mui-violet-text: #A78BFA;
+ --mui-violet-bg: rgba(139, 92, 246, 0.14);
+ --mui-violet-border: rgba(167, 139, 250, 0.32);
+
+ --hero-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.24), rgba(9, 13, 22, 0) 70%);
+ --blueprint-grid: linear-gradient(rgba(51, 153, 255, 0.065) 1px, transparent 1px),
+ linear-gradient(90deg, rgba(51, 153, 255, 0.065) 1px, transparent 1px);
+ --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 26px rgba(0, 0, 0, 0.32);
+ --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(51, 153, 255, 0.22);
+
+ --chart-grid: rgba(148, 163, 184, 0.14);
+ --chart-tick: #94A3B8;
+ --chart-c1: #3399FF;
+ --chart-c2: #22C55E;
+ --chart-c3: #FFB74D;
+ --chart-c4: #A78BFA;
+ }
+
+ :root,
+ html[data-theme="light"] {
+ color-scheme: light;
+ --bg-canvas: #F8FAFC;
+ --bg-canvas-elevated: #F1F5F9;
+ --bg-paper: rgba(255, 255, 255, 0.95);
+ --bg-paper-solid: #FFFFFF;
+ --bg-subtle: #F1F5F9;
+ --bg-hover: rgba(0, 115, 230, 0.06);
+ --bg-active: rgba(0, 115, 230, 0.11);
+ --bg-appbar: rgba(255, 255, 255, 0.86);
+ --bg-code: #F1F5F9;
+
+ --border-subtle: #E2E8F0;
+ --border-default: #CBD5E1;
+ --border-strong: #0073E6;
+ --divider: #E2E8F0;
+
+ --text-primary: #0F1924;
+ --text-secondary: #334155;
+ --text-muted: #5B6B7C;
+ --text-inverse: #FFFFFF;
+
+ --mui-primary-main: #0073E6;
+ --mui-primary-light: #0059B2;
+ --mui-primary-lighter: #0059B2;
+ --mui-primary-bg: rgba(0, 115, 230, 0.09);
+ --mui-primary-border: rgba(0, 115, 230, 0.28);
+
+ --mui-success-main: #15803D;
+ --mui-success-text: #15803D;
+ --mui-success-bg: rgba(21, 128, 61, 0.09);
+ --mui-success-border: rgba(21, 128, 61, 0.26);
+
+ --mui-warning-main: #B45309;
+ --mui-warning-text: #B45309;
+ --mui-warning-bg: rgba(180, 83, 9, 0.09);
+ --mui-warning-border: rgba(180, 83, 9, 0.26);
+
+ --mui-error-main: #C62828;
+ --mui-error-text: #C62828;
+ --mui-error-bg: rgba(198, 40, 40, 0.08);
+ --mui-error-border: rgba(198, 40, 40, 0.26);
+
+ --mui-violet-text: #6D28D9;
+ --mui-violet-bg: rgba(109, 40, 217, 0.08);
+ --mui-violet-border: rgba(109, 40, 217, 0.25);
+
+ --hero-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.10), rgba(248, 250, 252, 0) 70%);
+ --blueprint-grid: linear-gradient(rgba(0, 115, 230, 0.048) 1px, transparent 1px),
+ linear-gradient(90deg, rgba(0, 115, 230, 0.048) 1px, transparent 1px);
+ --shadow-card: 0 1px 3px rgba(15, 25, 36, 0.04), 0 6px 20px rgba(15, 25, 36, 0.04);
+ --shadow-popover: 0 14px 34px rgba(15, 25, 36, 0.14), 0 0 0 1px #CBD5E1;
+
+ --chart-grid: rgba(100, 116, 139, 0.16);
+ --chart-tick: #475569;
+ --chart-c1: #0073E6;
+ --chart-c2: #16A34A;
+ --chart-c3: #D97706;
+ --chart-c4: #7C3AED;
+ }
+
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; }
+ body {
+ font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+ background-color: var(--bg-canvas);
+ background-image: var(--hero-glow);
+ background-attachment: fixed;
+ color: var(--text-primary);
+ line-height: 1.65;
+ overflow-x: hidden;
+ min-height: 100vh;
+ }
+ .mono { font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+ a { color: var(--mui-primary-lighter); text-decoration: none; transition: all 0.16s ease; }
+ a:hover { text-decoration: underline; }
+
+ .cite-link {
+ display: inline-flex; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 600; line-height: 1.3;
+ padding: 1px 7px; margin: 0 2px; border-radius: 6px; background: var(--mui-primary-bg);
+ border: 1px solid var(--mui-primary-border); color: var(--mui-primary-lighter);
+ white-space: nowrap; vertical-align: baseline; text-decoration: none !important;
+ }
+ .cite-link:hover { background: var(--bg-active); border-color: var(--mui-primary-light); transform: translateY(-0.5px); }
+
+ #readingProgressBar {
+ position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+ background: linear-gradient(90deg, #0073E6 0%, #3399FF 60%, #22C55E 100%); z-index: 1300; transition: width 0.08s linear;
+ }
+ #chartTooltip {
+ position: fixed; pointer-events: none; z-index: 1400; display: none; min-width: 195px; max-width: 300px;
+ padding: 9px 12px; border-radius: 10px; background: var(--bg-paper-solid); border: 1px solid var(--border-strong);
+ box-shadow: var(--shadow-popover); font-size: 0.76rem; color: var(--text-primary); line-height: 1.45;
+ backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+ }
+ #muiSnackbar {
+ position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
+ z-index: 1400; padding: 9px 16px; border-radius: 10px; background: #0F1924; color: #FFFFFF;
+ border: 1px solid rgba(51, 153, 255, 0.4); box-shadow: var(--shadow-popover); font-size: 0.8rem; font-weight: 600;
+ transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+ }
+ #muiSnackbar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+ .mui-appbar {
+ position: sticky; top: 0; z-index: 1100; height: 60px; background: var(--bg-appbar);
+ backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-subtle);
+ }
+ .mui-appbar-inner {
+ max-width: 1560px; height: 100%; margin: 0 auto; padding: 0 20px;
+ display: flex; align-items: center; justify-content: space-between; gap: 12px;
+ }
+ .appbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+ .appbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+ .mui-icon-btn, .mui-theme-icon-btn {
+ display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px;
+ border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-paper);
+ color: var(--text-primary); cursor: pointer; transition: all 0.16s ease; flex-shrink: 0;
+ }
+ .mui-icon-btn:hover, .mui-theme-icon-btn:hover { border-color: var(--border-strong); background: var(--bg-hover); color: var(--mui-primary-main); }
+ .brand-monogram {
+ width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #0073E6 0%, #004C99 100%);
+ box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(0, 115, 230, 0.32);
+ color: #FFFFFF; font-weight: 800; font-size: 0.78rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+ }
+ .breadcrumbs { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+ .breadcrumbs .crumb-link { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 7px; color: var(--text-secondary); font-weight: 600; text-decoration: none; }
+ .breadcrumbs .crumb-link:hover { color: var(--mui-primary-lighter); background: var(--bg-hover); }
+ .breadcrumbs .crumb-current { color: var(--text-primary); font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+
+ .quick-search-wrap { position: relative; width: 215px; }
+ .quick-search-input {
+ width: 100%; height: 34px; padding: 0 44px 0 32px; border-radius: 10px;
+ border: 1px solid var(--border-subtle); background: var(--bg-paper); color: var(--text-primary); font-size: 0.8rem; outline: none; transition: all 0.16s ease;
+ }
+ .quick-search-input:focus { border-color: var(--mui-primary-light); box-shadow: 0 0 0 3px var(--mui-primary-bg); }
+ .quick-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; display: flex; }
+ .quick-search-kbd {
+ position: absolute; right: 7px; top: 50%; transform: translateY(-50%); font-size: 0.68rem; font-weight: 700;
+ padding: 1px 5px; border-radius: 5px; border: 1px solid var(--border-default); background: var(--bg-subtle); color: var(--text-muted); pointer-events: none;
+ }
+ .quick-jump-popover {
+ position: absolute; top: 40px; right: 0; width: 320px; max-height: 340px; overflow-y: auto;
+ border-radius: 12px; background: var(--bg-paper-solid); box-shadow: var(--shadow-popover); padding: 6px; display: none; z-index: 1250;
+ }
+ .quick-jump-popover.open { display: block; }
+ .quick-jump-item {
+ display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; padding: 8px 10px;
+ border: none; border-radius: 8px; background: transparent; color: var(--text-primary); cursor: pointer; font-family: inherit;
+ }
+ .quick-jump-item:hover { background: var(--bg-hover); }
+ .quick-jump-item-title { font-size: 0.82rem; font-weight: 700; color: var(--mui-primary-lighter); }
+ .quick-jump-item-sub { font-size: 0.74rem; color: var(--text-secondary); }
+
+ .mui-lang-switch {
+ display: inline-flex; align-items: center; padding: 2px; border-radius: 10px;
+ border: 1px solid var(--border-subtle); background: var(--bg-subtle); gap: 2px; height: 36px;
+ }
+ .mui-lang-btn {
+ border: none; background: transparent; color: var(--text-secondary); font-family: inherit;
+ font-size: 0.76rem; font-weight: 700; height: 30px; padding: 0 10px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease;
+ }
+ .mui-lang-btn.active { background: var(--bg-paper-solid); color: var(--mui-primary-main); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12); }
+ html[data-theme="dark"] .mui-lang-btn.active { color: var(--mui-primary-lighter); }
+
+ .mui-chip {
+ display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 2px 10px; border-radius: 999px;
+ font-size: 0.74rem; font-weight: 700; border: 1px solid var(--border-subtle); background: var(--bg-subtle); color: var(--text-secondary);
+ }
+ .mui-chip-primary { background: var(--mui-primary-bg); border-color: var(--mui-primary-border); color: var(--mui-primary-lighter); }
+ .mui-chip-success { background: var(--mui-success-bg); border-color: var(--mui-success-border); color: var(--mui-success-text); }
+ .mui-chip-warning { background: var(--mui-warning-bg); border-color: var(--mui-warning-border); color: var(--mui-warning-text); }
+ .mui-chip-error { background: var(--mui-error-bg); border-color: var(--mui-error-border); color: var(--mui-error-text); }
+ .mui-chip-violet { background: var(--mui-violet-bg); border-color: var(--mui-violet-border); color: var(--mui-violet-text); }
+
+ .mui-segmented {
+ display: inline-flex; flex-wrap: wrap; align-items: center; padding: 3px; border-radius: 10px;
+ background: var(--bg-subtle); border: 1px solid var(--border-subtle); gap: 2px;
+ }
+ .mui-seg-btn {
+ border: none; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: 0.77rem; font-weight: 700;
+ padding: 5px 11px; border-radius: 7px; cursor: pointer; transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+ }
+ .mui-seg-btn:hover { color: var(--text-primary); }
+ .mui-seg-btn.active { background: var(--bg-paper-solid); color: var(--mui-primary-main); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12); }
+ html[data-theme="dark"] .mui-seg-btn.active { color: var(--mui-primary-lighter); }
+
+ .bm-chart-legend { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+ .legend-pill {
+ display: inline-flex; align-items: center; gap: 6px; font-size: 0.74rem; font-weight: 600;
+ color: var(--text-secondary); padding: 4px 10px; border-radius: 999px;
+ border: 1px solid var(--border-subtle); background: var(--bg-paper); cursor: pointer; font-family: inherit; transition: all 0.15s ease;
+ }
+ .legend-pill:hover { border-color: var(--border-strong); color: var(--text-primary); }
+ .legend-pill.muted { opacity: 0.42; }
+ .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+ .layout-shell {
+ max-width: 1560px; margin: 0 auto; display: grid; grid-template-columns: 280px minmax(0, 1fr);
+ gap: 26px; padding: 22px 20px 72px; align-items: start;
+ }
+ html[data-sidebar-collapsed="1"] .layout-shell { grid-template-columns: minmax(0, 1fr); }
+ html[data-sidebar-collapsed="1"] .mui-sidebar { display: none; }
+ .mui-sidebar { position: sticky; top: 72px; display: flex; flex-direction: column; gap: 12px; }
+ .sidebar-card { background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-card); }
+ .sidebar-brand-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+ .sidebar-title { font-size: 0.98rem; font-weight: 800; color: var(--text-primary); }
+ .sidebar-subtitle { font-size: 0.77rem; color: var(--text-secondary); line-height: 1.45; margin-top: 4px; }
+ .sidebar-mini-kpis { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--divider); }
+ .sidebar-mini-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.75rem; }
+ .sidebar-mini-label { color: var(--text-muted); }
+ .sidebar-mini-val { font-weight: 700; color: var(--text-primary); }
+ .nav-section-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px; padding-left: 6px; }
+ .mui-nav-list { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+ .mui-nav-link {
+ display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 9px;
+ font-size: 0.80rem; font-weight: 600; color: var(--text-secondary); position: relative; text-decoration: none !important; transition: all 0.15s ease;
+ }
+ .mui-nav-link:hover { background: var(--bg-hover); color: var(--text-primary); }
+ .mui-nav-link.active { background: var(--mui-primary-bg); color: var(--mui-primary-lighter); font-weight: 700; }
+ .nav-idx { font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: var(--bg-subtle); color: var(--text-muted); }
+ .mui-nav-link.active .nav-idx { background: rgba(0, 115, 230, 0.22); color: var(--mui-primary-lighter); }
+
+ .portal-reading-tools { display: flex; flex-direction: column; gap: 8px; }
+ .side-theme-group, .side-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+ .portal-reading-tools button {
+ font: inherit; font-size: 0.76rem; min-height: 30px; color: var(--text-secondary);
+ border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-subtle); cursor: pointer;
+ }
+ .portal-reading-tools button[aria-pressed="true"], .portal-reading-tools button:hover {
+ color: var(--mui-primary-lighter); border-color: var(--mui-primary-main);
+ }
+
+ .drawer-backdrop { position: fixed; inset: 0; background: rgba(9, 13, 22, 0.48); backdrop-filter: blur(3px); z-index: 1150; display: none; }
+ .drawer-backdrop.open { display: block; }
+ @media (max-width: 1023px) {
+ .layout-shell { grid-template-columns: minmax(0, 1fr); padding: 14px 14px 56px; }
+ .mui-sidebar {
+ position: fixed; top: 60px; left: 0; bottom: 0; z-index: 1200; width: min(320px, 88vw);
+ background: var(--bg-canvas); padding: 12px; border-right: 1px solid var(--border-subtle);
+ transform: translateX(-105%); transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1); overflow-y: auto;
+ }
+ .mui-sidebar.open { transform: translateX(0); }
+ .hide-sm { display: none !important; }
+ .quick-search-wrap { width: 150px; }
+ }
+
+ .bm-workspace { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+ .bm-command-deck { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: stretch; }
+ @media (max-width: 1080px) { .bm-command-deck { grid-template-columns: minmax(0, 1fr); } }
+
+ .bm-thesis-deck {
+ background-color: var(--bg-paper); background-image: var(--blueprint-grid); background-size: 28px 28px;
+ border: 1px solid var(--border-subtle); border-radius: 18px; padding: 26px 28px; box-shadow: var(--shadow-card);
+ display: flex; flex-direction: column; justify-content: space-between; gap: 18px; position: relative; overflow: hidden;
+ }
+ .bm-thesis-deck::after {
+ content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+ background: linear-gradient(90deg, #0073E6 0%, #3399FF 55%, #16A34A 100%);
+ }
+ .bm-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+ .bm-display-h1 { font-size: clamp(1.52rem, 2.35vw, 2.12rem); font-weight: 800; line-height: 1.24; letter-spacing: -0.02em; margin-bottom: 12px; }
+ .bm-gradient-txt {
+ background: linear-gradient(92deg, #0073E6 0%, #0099FF 52%, #15803D 100%);
+ -webkit-background-clip: text; background-clip: text; color: transparent;
+ }
+ html[data-theme="dark"] .bm-gradient-txt {
+ background: linear-gradient(92deg, #66B2FF 0%, #3399FF 50%, #66BB6A 100%);
+ -webkit-background-clip: text; background-clip: text; color: transparent;
+ }
+ .bm-lead { font-size: 0.93rem; color: var(--text-secondary); line-height: 1.74; }
+ .bm-lead strong { color: var(--text-primary); }
+
+ .bm-lens-panel {
+ background: var(--bg-paper-solid); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 14px 16px;
+ display: flex; flex-direction: column; gap: 10px;
+ }
+ .bm-lens-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+ .bm-equation-bar {
+ padding: 9px 12px; border-radius: 9px; background: var(--mui-primary-bg); border: 1px dashed var(--mui-primary-border);
+ font-size: 0.80rem; font-weight: 700; color: var(--mui-primary-lighter);
+ }
+ .bm-lens-body { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.62; }
+
+ .bm-telemetry-ledger {
+ background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 18px;
+ padding: 20px 22px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+ }
+ .bm-ledger-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--divider); }
+ .bm-ledger-title { font-size: 0.86rem; font-weight: 800; letter-spacing: 0.02em; display: flex; align-items: center; gap: 7px; }
+ .bm-pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18); }
+ .bm-telemetry-rows { display: flex; flex-direction: column; gap: 10px; }
+ .bm-tel-item { padding: 10px 12px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); transition: transform 0.15s ease, border-color 0.15s ease; }
+ .bm-tel-item:hover { border-color: var(--mui-primary-border); transform: translateX(2px); }
+ .bm-tel-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+ .bm-tel-lbl { font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); }
+ .bm-tel-val { font-size: 1.16rem; font-weight: 800; color: var(--text-primary); }
+ .bm-tel-bar-track { height: 5px; border-radius: 999px; background: var(--border-subtle); margin: 6px 0 5px; overflow: hidden; display: flex; }
+ .bm-tel-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0073E6, #3399FF); }
+ .bm-tel-sub { display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--text-muted); gap: 8px; flex-wrap: wrap; }
+
+ .bm-panel { background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 18px; padding: 24px 26px; box-shadow: var(--shadow-card); }
+ .bm-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--divider); }
+ .bm-kicker { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mui-primary-main); display: block; margin-bottom: 3px; }
+ html[data-theme="dark"] .bm-kicker { color: var(--mui-primary-light); }
+ .bm-h2 { font-size: 1.22rem; font-weight: 800; letter-spacing: -0.015em; color: var(--text-primary); }
+ .bm-head-desc { font-size: 0.82rem; color: var(--text-secondary); margin-top: 3px; }
+
+ .bm-pipeline-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+ @media (max-width: 1120px) { .bm-pipeline-track { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+ @media (max-width: 680px) { .bm-pipeline-track { grid-template-columns: minmax(0, 1fr); } }
+ .bm-node-btn {
+ position: relative; text-align: left; padding: 13px 14px; border-radius: 13px;
+ border: 1px solid var(--border-subtle); background: var(--bg-subtle); color: var(--text-primary);
+ cursor: pointer; font-family: inherit; transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1); display: flex; flex-direction: column; gap: 6px;
+ }
+ .bm-node-btn:hover { border-color: var(--border-strong); background: var(--bg-hover); transform: translateY(-2px); }
+ .bm-node-btn.active { border-color: #0073E6; background: var(--bg-active); box-shadow: 0 0 0 1px #0073E6, 0 6px 16px rgba(0, 115, 230, 0.14); }
+ html[data-theme="dark"] .bm-node-btn.active { border-color: #3399FF; box-shadow: 0 0 0 1px #3399FF, 0 6px 16px rgba(0, 115, 230, 0.26); }
+ .bm-node-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+ .bm-node-step { width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; background: var(--mui-primary-bg); color: var(--mui-primary-lighter); border: 1px solid var(--mui-primary-border); }
+ .bm-node-btn.active .bm-node-step { background: linear-gradient(180deg, #0073E6 0%, #0059B2 100%); color: #FFFFFF; border-color: #0059B2; }
+ .bm-node-tag { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); }
+ .bm-node-title { font-size: 0.85rem; font-weight: 800; line-height: 1.3; }
+ .bm-node-kpi { font-size: 0.74rem; font-weight: 700; color: var(--mui-primary-lighter); }
+
+ .bm-node-inspector {
+ border-radius: 15px; border: 1px solid var(--border-subtle);
+ background-color: var(--bg-paper-solid); background-image: var(--blueprint-grid); background-size: 26px 26px;
+ padding: 20px 22px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: center;
+ }
+ @media (max-width: 900px) { .bm-node-inspector { grid-template-columns: minmax(0, 1fr); } }
+ .bm-ins-prose h3 { font-size: 1.05rem; font-weight: 800; margin: 8px 0; color: var(--text-primary); }
+ .bm-ins-prose p { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.72; }
+ .bm-ins-formula { margin-top: 12px; padding: 9px 12px; border-radius: 9px; background: var(--bg-subtle); border-left: 3px solid var(--mui-primary-main); font-size: 0.79rem; color: var(--text-primary); font-weight: 600; }
+ .bm-ins-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+ .bm-ins-card { padding: 12px 13px; border-radius: 11px; background: var(--bg-paper); border: 1px solid var(--border-subtle); }
+ .bm-ins-card b { display: block; font-size: 1.12rem; font-weight: 800; color: var(--mui-primary-lighter); }
+ .bm-ins-card span { font-size: 0.73rem; color: var(--text-muted); display: block; margin-top: 2px; }
+
+ .bm-split-75 { display: grid; grid-template-columns: 7fr 5fr; gap: 18px; align-items: stretch; }
+ .bm-split-57 { display: grid; grid-template-columns: 5fr 7fr; gap: 18px; align-items: stretch; }
+ .bm-split-66 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+ @media (max-width: 1040px) { .bm-split-75, .bm-split-57, .bm-split-66 { grid-template-columns: minmax(0, 1fr); } }
+
+ .bm-subpanel { background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+ .bm-subhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+ .bm-subhead h3 { font-size: 1.02rem; font-weight: 800; color: var(--text-primary); }
+ .bm-canvas-box { position: relative; width: 100%; height: 310px; border-radius: 12px; background: var(--bg-paper-solid); border: 1px solid var(--border-subtle); padding: 10px; }
+ .bm-canvas-box canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+ .bm-chart-caption { font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
+
+ .bm-tier-list { display: flex; flex-direction: column; gap: 9px; }
+ .bm-tier-card { padding: 11px 13px; border-radius: 11px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); transition: all 0.15s ease; }
+ .bm-tier-card:hover { border-color: var(--mui-primary-border); background: var(--bg-hover); }
+ .bm-tier-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+ .bm-tier-name { font-size: 0.83rem; font-weight: 800; color: var(--text-primary); }
+ .bm-tier-desc { font-size: 0.76rem; color: var(--text-secondary); line-height: 1.55; }
+
+ .bm-cohort-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+ .bm-cohort-stat { padding: 12px; border-radius: 11px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); }
+ .bm-cohort-stat .lbl { font-size: 0.72rem; color: var(--text-muted); }
+ .bm-cohort-stat .val { font-size: 1.18rem; font-weight: 800; color: var(--text-primary); margin: 2px 0; }
+ .bm-cohort-stat .delta { font-size: 0.71rem; font-weight: 700; color: var(--mui-success-text); }
+ .bm-ratchet-note { padding: 12px 14px; border-radius: 11px; background: var(--mui-primary-bg); border: 1px solid var(--mui-primary-border); font-size: 0.80rem; color: var(--text-secondary); line-height: 1.6; }
+
+ .bm-sim-sliders { display: flex; flex-direction: column; gap: 11px; }
+ .bm-slider-row { display: flex; flex-direction: column; gap: 4px; }
+ .bm-slider-lbl { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
+ .bm-slider-lbl b { color: var(--mui-primary-lighter); }
+ .bm-slider-row input[type="range"] { width: 100%; accent-color: #0073E6; height: 6px; cursor: pointer; }
+ .bm-sim-outputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+ @media (max-width: 640px) { .bm-sim-outputs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+ .bm-sim-out { padding: 10px 8px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); text-align: center; }
+ .bm-sim-out b { display: block; font-size: 1.02rem; font-weight: 800; color: var(--mui-primary-lighter); }
+ .bm-sim-out span { font-size: 0.69rem; color: var(--text-muted); }
+
+ .bm-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-subtle); margin-bottom: 18px; }
+ .bm-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; min-width: 780px; background: var(--bg-paper-solid); }
+ .bm-table th { text-align: left; padding: 11px 13px; background: var(--bg-subtle); color: var(--text-muted); font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-subtle); }
+ .bm-table td { padding: 11px 13px; border-bottom: 1px solid var(--divider); color: var(--text-secondary); vertical-align: middle; }
+ .bm-table tr:last-child td { border-bottom: none; }
+ .bm-table tr.is-apple td { background: var(--mui-primary-bg); color: var(--text-primary); font-weight: 600; }
+ .bm-table tr:hover td { background: var(--bg-hover); }
+
+ .bm-stress-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+ @media (max-width: 960px) { .bm-stress-grid { grid-template-columns: minmax(0, 1fr); } }
+ .bm-stress-card { padding: 16px; border-radius: 13px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+ .bm-stress-card h4 { font-size: 0.89rem; font-weight: 800; color: var(--text-primary); margin-top: 6px; }
+ .bm-stress-card p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; }
+ .bm-check-label { display: flex; align-items: center; gap: 7px; font-size: 0.75rem; font-weight: 700; color: var(--mui-primary-lighter); cursor: pointer; padding-top: 8px; border-top: 1px dashed var(--border-default); }
+ .bm-check-label input { accent-color: #0073E6; width: 15px; height: 15px; cursor: pointer; }
+
+ .bm-sources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+ .bm-source-item { display: flex; flex-direction: column; gap: 3px; padding: 11px 13px; border-radius: 11px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); text-decoration: none !important; transition: all 0.15s ease; }
+ .bm-source-item:hover { border-color: var(--mui-primary-main); background: var(--bg-hover); transform: translateY(-1px); }
+ .bm-source-item b { font-size: 0.80rem; color: var(--mui-primary-lighter); }
+ .bm-source-item span { font-size: 0.72rem; color: var(--text-secondary); }
+
+ @media print { .mui-appbar, .mui-sidebar, #readingProgressBar { display: none !important; } .layout-shell { display: block !important; padding: 0 !important; } }
+ </style>
+  <link rel="stylesheet" href="../assets/site-header.css" />
+  <link rel="stylesheet" href="../assets/report-sidebar.css" />
+  <script src="../assets/reports-catalog.js"></script>
+</head>
+<body>
+ <div id="readingProgressBar"></div>
+ <div id="drawerBackdrop" class="drawer-backdrop"></div>
+ <div id="chartTooltip"></div>
+ <div id="muiSnackbar" role="status" aria-live="polite"></div>
+
+ <header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
+  <script src="../assets/site-header.js"></script>
+
+ <div class="layout-shell">
+ <aside id="muiSidebar" class="mui-sidebar" aria-label="研究章节目录与站点导航">
+      <div class="sidebar-card">
+        <div class="sidebar-brand-top">
+          <span class="mui-chip mui-chip-primary mono">3690.HK · BUSINESS MODEL</span>
+        </div>
+        <div class="sidebar-title">美团商业模式架构图谱</div>
+        <p class="sidebar-subtitle">高频外卖履约漏斗 × 7.7亿交易用户锁死 × 87%毛利到店酒旅 × 负营运资本与硬科技生态</p>
+        <div class="sidebar-mini-kpis">
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">商业原型</span><span class="sidebar-mini-val mono">高频履约 + 本地变现池</span></div>
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">FY25 营收 / Q2&#x27;26 扭亏</span><span class="sidebar-mini-val mono">¥364.9B / +¥2.2B</span></div>
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">现金储备 / 战投组合</span><span class="sidebar-mini-val mono">¥168.3B / ¥77.3B</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-card" aria-label="站点导航与章节目录">
+        <div class="co-side-nav" id="companySubfolderHub" data-series-rendered="zh|__default__" data-default-cap="当前激活：美团 Meituan (03690.HK) 商业模式架构深度拆解（商业模式）。"><div class="co-series-head"><span class="co-series-title">美团 · 系列总览</span><span class="co-series-pill">17/17 ALL LIVE</span></div><div class="co-series-grid"><a class="co-series-num" href="./drv_meituan_01.html" title="美团 (03690.HK) 2026 Q3 财报深度解构与组织履约图谱" data-cap="当前激活：美团 (03690.HK) 2026 Q3 财报深度解构与组织履约图谱（财报分析）。">01</a><a class="co-series-num" href="./drv_meituan_02.html" title="美团 (03690.HK) 2026 Q3 财报与履约护城河深度研究报告" data-cap="当前激活：美团 (03690.HK) 2026 Q3 财报与履约护城河深度研究报告（财报分析 · 商业模式）。">02</a><a class="co-series-num" href="./drv_meituan_03.html" title="美团 2026 Q3 财报深度观测站 (03690.HK) | 2026.11.27" data-cap="当前激活：美团 2026 Q3 财报深度观测站 (03690.HK) | 2026.11.27（财报分析）。">03</a><a class="co-series-num" href="./drv_meituan_04.html" title="美团 (3690.HK) 2026 Q3 财报全景深度研报中枢（集团全景·核心本地商业·Keeta出海·AI与低空物理）" data-cap="当前激活：美团 (3690.HK) 2026 Q3 财报全景深度研报中枢（集团全景·核心本地商业·Keeta出海·AI与低空物理）（财报分析 · 商业模式）。">04</a><a class="co-series-num" href="./drv_meituan_05.html" title="美团 Meituan (03690.HK) 企业文化与组织架构深度专论" data-cap="当前激活：美团 Meituan (03690.HK) 企业文化与组织架构深度专论（企业文化）。">05</a><a class="co-series-num" href="./drv_meituan_06.html" title="美团 Meituan (03690.HK) 组织操作系统蓝图" data-cap="当前激活：美团 Meituan (03690.HK) 组织操作系统蓝图（企业文化）。">06</a><a class="co-series-num is-active" href="#" title="美团 Meituan (03690.HK) 商业模式架构深度拆解" data-cap="当前激活：美团 Meituan (03690.HK) 商业模式架构深度拆解（商业模式）。" aria-current="page">07</a><a class="co-series-num" href="./drv_meituan_08.html" title="美团 2026–2032 未来战略与新增长曲线观测站" data-cap="当前激活：美团 2026–2032 未来战略与新增长曲线观测站（商业模式）。">08</a><a class="co-series-num" href="./drv_meituan_09.html" title="美团 Meituan (03690.HK) 全产品线 12 大板块深度研报中枢（2026Q3 ¥1,155.6亿全景拆解）" data-cap="当前激活：美团 Meituan (03690.HK) 全产品线 12 大板块深度研报中枢（2026Q3 ¥1,155.6亿全景拆解）（财报分析 · 产品与服务）。">09</a><a class="co-series-num" href="./drv_meituan_10.html" title="美团 (Meituan · 03690.HK) 18 大核心高管与董事会治理全景深度研报中枢（王兴·穆荣均·王莆中·陈少晖·李树斌…" data-cap="当前激活：美团 (Meituan · 03690.HK) 18 大核心高管与董事会治理全景深度研报中枢（王兴·穆荣均·王莆中·陈少晖·李树斌…（高管与董事）。">10</a><a class="co-series-num" href="./drv_meituan_11.html" title="01 · 美团外卖餐饮 — 美团全产品与服务深度研报中枢" data-cap="当前激活：01 · 美团外卖餐饮 — 美团全产品与服务深度研报中枢（产品与服务）。">11</a><a class="co-series-num" href="./drv_meituan_12.html" title="美团 Meituan (3690.HK) 2026年Q3财报深度研究报告" data-cap="当前激活：美团 Meituan (3690.HK) 2026年Q3财报深度研究报告（财报分析）。">12</a><a class="co-series-num" href="./drv_meituan_13.html" title="美团 Meituan (3690.HK) 2026 Q3 财报深度拆解" data-cap="当前激活：美团 Meituan (3690.HK) 2026 Q3 财报深度拆解（财报分析）。">13</a><a class="co-series-num" href="./drv_meituan_14.html" title="美团 Meituan (03690.HK) 2026Q3 财报深度分析与商业观测站" data-cap="当前激活：美团 Meituan (03690.HK) 2026Q3 财报深度分析与商业观测站（财报分析 · 商业模式）。">14</a><a class="co-series-num" href="./drv_meituan_15.html" title="美团 Meituan (03690.HK) 企业文化与组织架构深度研究报告" data-cap="当前激活：美团 Meituan (03690.HK) 企业文化与组织架构深度研究报告（企业文化）。">15</a><a class="co-series-num" href="./drv_meituan_16.html" title="美团 2026–2032 未来战略与新增长曲线观测站" data-cap="当前激活：美团 2026–2032 未来战略与新增长曲线观测站（商业模式）。">16</a><a class="co-series-num" href="./drv_meituan_17.html" title="美团企业文化与组织操作系统图谱：核心本地商业大一统、苦练基本功与长期主义" data-cap="当前激活：美团企业文化与组织操作系统图谱：核心本地商业大一统、苦练基本功与长期主义（企业文化 · 商业模式）。">17</a></div><div class="co-series-caption" id="co-series-cap">当前激活：美团 Meituan (03690.HK) 商业模式架构深度拆解（商业模式）。</div><div class="co-series-foot"><a href="../index.html" class="co-series-link">← 首页</a><a href="../google-executives.html?company=meituan" class="co-series-link">全部 17 份目录 →</a></div></div>
+
+        <div class="nav-divider"></div>
+
+        <div class="nav-section-label">核心研究章节 (01 – 06)</div>
+        <ul class="mui-nav-list" id="tocNavList">
+          <li><a href="#mod-deck" class="mui-nav-link active" data-sec="mod-deck"><span class="nav-idx mono">M0</span><span data-i18n-zh="双栏指挥舱与核心公式" data-i18n-en="Command Deck &amp; Formula">双栏指挥舱与核心公式</span></a></li>
+          <li><a href="#mod-pipeline" class="mui-nav-link" data-sec="mod-pipeline"><span class="nav-idx mono">M1</span><span data-i18n-zh="五阶价值链传导沙盘" data-i18n-en="5-Node Value Pipeline">五阶价值链传导沙盘</span></a></li>
+          <li><a href="#mod-profit-pool" class="mui-nav-link" data-sec="mod-profit-pool"><span class="nav-idx mono">M2</span><span data-i18n-zh="利润池瀑布流与四层变现" data-i18n-en="Profit Waterfall &amp; Tiers">利润池瀑布流与四层变现</span></a></li>
+          <li><a href="#mod-cohort" class="mui-nav-link" data-sec="mod-cohort"><span class="nav-idx mono">M3</span><span data-i18n-zh="交叉引流棘轮与单客 LTV" data-i18n-en="Cross-Sell Cohort LTV">交叉引流棘轮与单客 LTV</span></a></li>
+          <li><a href="#mod-capital" class="mui-nav-link" data-sec="mod-capital"><span class="nav-idx mono">M4</span><span data-i18n-zh="负营运资本与复利推演器" data-i18n-en="Negative CCC &amp; Compounder">负营运资本与复利推演器</span></a></li>
+          <li><a href="#mod-matrix" class="mui-nav-link" data-sec="mod-matrix"><span class="nav-idx mono">M5</span><span data-i18n-zh="巨头范式矩阵与补贴战压测" data-i18n-en="Peer Matrix &amp; Stress Audit">巨头范式矩阵与补贴战压测</span></a></li>
+        </ul>
+      </nav>
+      <div style="display:none;" aria-hidden="true"><button type="button" id="sideExportBtn"></button><button type="button" id="sidePrintBtn"></button><button type="button" id="sideThemeDarkBtn"></button><button type="button" id="sideThemeLightBtn"></button></div>
+    </aside>
+
+ <main class="bm-workspace">
+
+ <!-- MODULE 0: ASYMMETRIC COMMAND DECK -->
+ <section id="mod-deck" class="bm-command-deck">
+ <div class="bm-thesis-deck">
+ <div>
+ <div class="bm-badge-row">
+ <span class="mui-chip mui-chip-primary mono" data-i18n-zh="商业范式：高频履约交通网 × 高毛利本地生活变现池" data-i18n-en="ARCHETYPE: High-Freq Fulfillment Grid × High-Margin Local Monetization">商业范式：高频履约交通网 × 高毛利本地生活变现池</span>
+ <span class="mui-chip mui-chip-success mono" data-i18n-zh="FY2025–Q2 2026 财报口径" data-i18n-en="FY2025–Q2 2026 Audited">FY2025–Q2 2026 财报口径</span>
+ <span class="mui-chip mui-chip-violet mono">60%+ GTV Share · ¥168.3B Cash</span>
+ </div>
+
+ <h1 class="bm-display-h1" data-i18n-zh="美团商业模式解构：<span class='bm-gradient-txt'>用日均9000万单高频履约筑墙，靠87%毛利到店酒旅与即时零售复利</span>" data-i18n-en="Deconstructing Meituan's Business Model: <span class='bm-gradient-txt'>Moat via 90M Daily Deliveries, Monetize via 87% GM In-Store &amp; Instant Retail</span>">
+ 美团商业模式解构：<span class="bm-gradient-txt">用日均9000万单高频履约筑墙，靠87%毛利到店酒旅与即时零售复利</span>
+ </h1>
+
+ <p class="bm-lead" id="heroLeadText" data-i18n-rich="m0_lead">
+ 市场常在补贴战期间误将美团视作“赚辛苦钱的送餐苦力”，但其底层经济模型实为一套<strong>三层金字塔飞轮</strong>：第一层（高频流量底座）以峰值超 <strong>9,000 万单/日</strong>的餐饮外卖与超 <strong>1,000 万单/日</strong>的美团闪购织就覆盖全国 2,800+ 县区的即时配送网，锁定 <strong>7.7 亿年度交易用户</strong>与 <strong>1,450 万活跃商户</strong>
+ <a class="cite-link" href="https://nazymaltbridge.substack.com/p/meituan-the-company-that-wins-wars" target="_blank" rel="noopener noreferrer">Altbridge 深度拆解 ↗</a>；第二层（高毛利变现层）以接近零边际获客成本将外卖高频流量导流至<strong>到店、酒店及旅游业务（毛利率约 87%）</strong>与线上营销广告，在常态年份（FY2024）支撑核心本地商业斩获 <strong>¥524亿 营业利润</strong>；第三层（跨周期扩张与战投期权）依托 <strong>¥1,683亿 现金及短期理财储备</strong>顶住 2025 年行业百亿级补贴内卷后，于 <strong>2026 年 Q2 迅速扭亏实现 ¥22亿 净利润（营收 ¥1,046.4亿，+14.4% YoY）</strong>
+ <a class="cite-link" href="https://quartr.com/companies/meituan_14642" target="_blank" rel="noopener noreferrer">Q2 2026 业绩摘要 ↗</a>，同时旗下 <strong>Keeta</strong> 在香港与沙特实现盈利，并手握估值逾 <strong>¥773亿</strong> 的硬科技与大模型股权组合。
+ </p>
+ </div>
+
+ <div class="bm-lens-panel">
+ <div class="bm-lens-head">
+ <span class="mono" style="font-size:0.74rem;font-weight:800;color:var(--text-muted);" data-i18n-zh="切换商业本质透镜：" data-i18n-en="SWITCH ECONOMIC LENS:">切换商业本质透镜：</span>
+ <div class="mui-segmented" id="lensTabs">
+ <button type="button" class="mui-seg-btn active" data-lens="0" data-i18n-zh="① 高频带低频漏斗" data-i18n-en="① High-to-Low Funnel">① 高频带低频漏斗</button>
+ <button type="button" class="mui-seg-btn" data-lens="1" data-i18n-zh="② 运力密度复利效应" data-i18n-en="② Rider Density Economics">② 运力密度复利效应</button>
+ <button type="button" class="mui-seg-btn" data-lens="2" data-i18n-zh="③ 负账期浮存与战投" data-i18n-en="③ Float &amp; Hard-Tech Equity">③ 负账期浮存与战投</button>
+ </div>
+ </div>
+ <div class="bm-equation-bar mono" id="lensFormula"></div>
+ <div class="bm-lens-body" id="lensBody"></div>
+ </div>
+ </div>
+
+ <aside class="bm-telemetry-ledger" aria-label="FY2025–Q2 2026 核心经济遥测">
+ <div class="bm-ledger-head">
+ <div class="bm-ledger-title">
+ <span class="bm-pulse-dot"></span>
+ <span data-i18n-zh="美团 FY2025 → Q2 2026 核心遥测账本" data-i18n-en="Meituan FY25 → Q2 2026 Telemetry">美团 FY2025 → Q2 2026 核心遥测账本</span>
+ </div>
+ <a class="cite-link mono" href="https://www.meituan.com/en-US/investor-relations" target="_blank" rel="noopener noreferrer" data-i18n-zh="美团 IR ↗" data-i18n-en="Meituan IR ↗">美团 IR ↗</a>
+ </div>
+
+ <div class="bm-telemetry-rows">
+ <div class="bm-tel-item">
+ <div class="bm-tel-top">
+ <span class="bm-tel-lbl" data-i18n-zh="Q2 2026 单季总营收 (核心本地 68.4% / 新业务 31.6%)" data-i18n-en="Q2 2026 Revenue (68.4% CLC / 31.6% New)">Q2 2026 单季总营收 (核心本地 68.4% / 新业务 31.6%)</span>
+ <span class="bm-tel-val mono">¥104.64B</span>
+ </div>
+ <div class="bm-tel-bar-track">
+ <div class="bm-tel-bar-fill" style="width:68.4%;"></div>
+ <div style="width:31.6%;background:#16A34A;"></div>
+ </div>
+ <div class="bm-tel-sub mono"><span>CLC ¥71.53B (+10.1% YoY)</span><span>New Initiatives ¥33.11B (+25.0%)</span></div>
+ </div>
+
+ <div class="bm-tel-item">
+ <div class="bm-tel-top">
+ <span class="bm-tel-lbl" data-i18n-zh="盈利强修复 (Q1亏损 -¥6.83B → Q2净利 +¥2.16B)" data-i18n-en="Profit Turnaround (Q1 -¥6.8B → Q2 +¥2.2B)">盈利强修复 (Q1亏损 -¥6.83B → Q2净利 +¥2.16B)</span>
+ <span class="bm-tel-val mono">33.6% <small style="font-size:0.74rem;color:var(--mui-success-text);">GM</small></span>
+ </div>
+ <div class="bm-tel-bar-track">
+ <div class="bm-tel-bar-fill" style="width:79%;"></div>
+ <div style="width:21%;background:#16A34A;"></div>
+ </div>
+ <div class="bm-tel-sub mono"><span data-i18n-zh="CLC营业利润 ¥5.7B (7.9%)" data-i18n-en="CLC Op Profit ¥5.7B (7.9%)">CLC营业利润 ¥5.7B (7.9%)</span><span data-i18n-zh="经调整EBITDA ¥4.1B (+47.3%)" data-i18n-en="Adj EBITDA ¥4.1B (+47.3%)">经调整EBITDA ¥4.1B (+47.3%)</span></div>
+ </div>
+
+ <div class="bm-tel-item">
+ <div class="bm-tel-top">
+ <span class="bm-tel-lbl" data-i18n-zh="研发加码 &amp; 2025 全年营收底座" data-i18n-en="R&amp;D Intensity &amp; FY2025 Revenue">研发加码 &amp; 2025 全年营收底座</span>
+ <span class="bm-tel-val mono">¥364.9B <small style="font-size:0.74rem;color:var(--mui-primary-lighter);">FY25</small></span>
+ </div>
+ <div class="bm-tel-bar-track">
+ <div class="bm-tel-bar-fill" style="width:86%;background:linear-gradient(90deg,#0073E6,#7C3AED);"></div>
+ </div>
+ <div class="bm-tel-sub mono"><span data-i18n-zh="FY25 研发 ¥26.0B (+23%)" data-i18n-en="FY25 R&amp;D ¥26.0B (+23%)">FY25 研发 ¥26.0B (+23%)</span><span data-i18n-zh="Q2'26 研发 ¥7.7B (+22.5%)" data-i18n-en="Q2'26 R&amp;D ¥7.7B (+22.5%)">Q2'26 研发 ¥7.7B (+22.5%)</span></div>
+ </div>
+
+ <div class="bm-tel-item">
+ <div class="bm-tel-top">
+ <span class="bm-tel-lbl" data-i18n-zh="现金与类现金储备 × 投资组合公允价值" data-i18n-en="Total Cash Liquidity × Tech Portfolio">现金与类现金储备 × 投资组合公允价值</span>
+ <span class="bm-tel-val mono">¥168.3B / ¥77.3B</span>
+ </div>
+ <div class="bm-tel-bar-track">
+ <div class="bm-tel-bar-fill" style="width:91%;background:linear-gradient(90deg,#16A34A,#22C55E);"></div>
+ </div>
+ <div class="bm-tel-sub mono"><span data-i18n-zh="含短融理财 ¥63.6B" data-i18n-en="Incl. ¥63.6B Treasury Inv.">含短融理财 ¥63.6B</span><span data-i18n-zh="宇树/智谱/理想/月之暗面" data-i18n-en="Unitree/Zhipu/Li Auto/Kimi">宇树/智谱/理想/月之暗面</span></div>
+ </div>
+ </div>
+ </aside>
+ </section>
+
+ <!-- MODULE 1: HORIZONTAL 5-NODE VALUE-CHAIN PIPELINE & INTERACTIVE INSPECTOR -->
+ <section id="mod-pipeline" class="bm-panel">
+ <div class="bm-panel-head">
+ <div>
+ <span class="bm-kicker mono">MODULE 01 · END-TO-END VALUE CAPTURE PIPELINE</span>
+ <h2 class="bm-h2" data-i18n-zh="五阶商业价值传导沙盘：从即时履约底座到生态复利" data-i18n-en="5-Node Value-Chain Pipeline: From On-Demand Grid to Ecosystem Compounding">五阶商业价值传导沙盘：从即时履约底座到生态复利</h2>
+ <p class="bm-head-desc" data-i18n-zh="点击下方任一价值链节点，拆解该环节的壁垒来源、单位经济模型（UE）与核心量化指标。" data-i18n-en="Select any node in the horizontal value chain to inspect its moat, unit economics, and verified metrics.">点击下方任一价值链节点，拆解该环节的壁垒来源、单位经济模型（UE）与核心量化指标。</p>
+ </div>
+ <span class="mui-chip mui-chip-primary mono" data-i18n-zh="点击节点交互拆解 (01 → 05)" data-i18n-en="Interactive 5-Stage Flow">点击节点交互拆解 (01 → 05)</span>
+ </div>
+
+ <div class="bm-pipeline-track" id="pipelineTrack">
+ <button type="button" class="bm-node-btn active" data-node="0">
+ <div class="bm-node-top"><span class="bm-node-step mono">01</span><span class="bm-node-tag mono">DISPATCH GRID</span></div>
+ <div class="bm-node-title" data-i18n-zh="超脑即时配送履约网络" data-i18n-en="Super-Brain Dispatch Network">超脑即时配送履约网络</div>
+ <div class="bm-node-kpi mono" data-i18n-zh="峰值 &gt;9,000万单/日 · 60%+ GTV" data-i18n-en="&gt;90M Peak Orders/d · 60%+ GTV">峰值 &gt;9,000万单/日 · 60%+ GTV</div>
+ </button>
+
+ <button type="button" class="bm-node-btn" data-node="1">
+ <div class="bm-node-top"><span class="bm-node-step mono">02</span><span class="bm-node-tag mono">CROSS-SELL</span></div>
+ <div class="bm-node-title" data-i18n-zh="外卖高频向到店酒旅导流" data-i18n-en="Delivery-to-InStore Cross-Sell">外卖高频向到店酒旅导流</div>
+ <div class="bm-node-kpi mono" data-i18n-zh="7.7亿用户 · 1,450万商户" data-i18n-en="770M Users · 14.5M Merchants">7.7亿用户 · 1,450万商户</div>
+ </button>
+
+ <button type="button" class="bm-node-btn" data-node="2">
+ <div class="bm-node-top"><span class="bm-node-step mono">03</span><span class="bm-node-tag mono">PROFIT POOL</span></div>
+ <div class="bm-node-title" data-i18n-zh="到店酒旅与广告变现牛" data-i18n-en="In-Store, Hotel &amp; Ads Cash Cow">到店酒旅与广告变现牛</div>
+ <div class="bm-node-kpi mono" data-i18n-zh="到店毛利 ~87% · 广告近 ¥500亿" data-i18n-en="In-Store GM ~87% · Ads ~¥50B">到店毛利 ~87% · 广告近 ¥500亿</div>
+ </button>
+
+ <button type="button" class="bm-node-btn" data-node="3">
+ <div class="bm-node-top"><span class="bm-node-step mono">04</span><span class="bm-node-tag mono">INSTANT RETAIL</span></div>
+ <div class="bm-node-title" data-i18n-zh="美团闪购 × 小象超市 × 叮咚" data-i18n-en="Instashop × Xiaoxiang × Dingdong">美团闪购 × 小象超市 × 叮咚</div>
+ <div class="bm-node-kpi mono" data-i18n-zh="闪购 &gt;¥3,500亿 · 小象 68城" data-i18n-en="Instashop &gt;¥350B · 68 Cities">闪购 &gt;¥3,500亿 · 小象 68城</div>
+ </button>
+
+ <button type="button" class="bm-node-btn" data-node="4">
+ <div class="bm-node-top"><span class="bm-node-step mono">05</span><span class="bm-node-tag mono">CAPITAL &amp; AI</span></div>
+ <div class="bm-node-title" data-i18n-zh="负账期浮存 × 回购 × 硬科技股权" data-i18n-en="Float × Buybacks × Hard-Tech">负账期浮存 × 回购 × 硬科技股权</div>
+ <div class="bm-node-kpi mono" data-i18n-zh="¥1,683亿现金 · ¥773亿战投" data-i18n-en="¥168.3B Cash · ¥77.3B Portfolio">¥1,683亿现金 · ¥773亿战投</div>
+ </button>
+ </div>
+
+ <div class="bm-node-inspector" id="nodeInspector">
+ <div class="bm-ins-prose">
+ <span class="mui-chip mui-chip-primary mono" id="nodeBadge"></span>
+ <h3 id="nodeTitle"></h3>
+ <p id="nodeDesc"></p>
+ <div class="bm-ins-formula mono" id="nodeFormula"></div>
+ </div>
+ <div class="bm-ins-kpis" id="nodeKpis"></div>
+ </div>
+ </section>
+
+ <!-- MODULE 2: DUAL-ENGINE PROFIT POOL -->
+ <section id="mod-profit-pool" class="bm-split-75">
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 02A · P&amp;L CYCLE &amp; MARGIN REPAIR</span>
+ <h3 data-i18n-zh="FY2022–Q2 2026 营收结构与补贴战前后盈利周期" data-i18n-en="FY2022–Q2 2026 Revenue Mix &amp; Margin Repair Cycle">FY2022–Q2 2026 营收结构与补贴战前后盈利周期</h3>
+ </div>
+ <div class="mui-segmented" id="pChartTabs">
+ <button type="button" class="mui-seg-btn active" data-pview="waterfall" data-i18n-zh="年度营收与利润周期" data-i18n-en="Annual Rev &amp; Profit">年度营收与利润周期</button>
+ <button type="button" class="mui-seg-btn" data-pview="scissors" data-i18n-zh="2025–2026 季度V型修复" data-i18n-en="25–26 Quarterly V-Turn">2025–2026 季度V型修复</button>
+ </div>
+ </div>
+
+ <div class="bm-canvas-box">
+ <canvas id="profitCanvas"></canvas>
+ </div>
+ <div class="bm-chart-legend" id="profitLegend"></div>
+
+ <p class="bm-chart-caption" data-i18n-rich="m2_caption">
+ 数据来源：<a class="cite-link" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400179.pdf" target="_blank" rel="noopener noreferrer">美团 2025 年报 ↗</a> 与
+ <a class="cite-link" href="https://finance.biggo.com/news/9ebdaaa8-d39e-4e84-b4ce-c1853a837251" target="_blank" rel="noopener noreferrer">Q2 2026 财报解析 ↗</a>。
+ 2025 年外卖补贴战曾导致核心本地商业由 FY24 盈利 ¥524亿 骤降至亏损 -¥69亿；随着理性回归与履约提效，<strong>Q2 2026 核心本地商业单季迅速恢复 ¥57亿 营业利润（7.9% 利润率）</strong>，新业务亏损率收窄至 -5.3%。
+ </p>
+ </div>
+
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 02B · REVENUE DISAGGREGATION</span>
+ <h3 data-i18n-zh="美团四层收入结构拆解（以 FY24 ¥3,376亿 稳态结构为锚）" data-i18n-en="4-Tier Revenue Stack (Anchored on FY24 ¥337.6B Steady State)">美团四层收入结构拆解（以 FY24 ¥3,376亿 稳态结构为锚）</h3>
+ </div>
+ <div class="mui-segmented" id="tierFilter">
+ <button type="button" class="mui-seg-btn active" data-tcat="all" data-i18n-zh="全部" data-i18n-en="All">全部</button>
+ <button type="button" class="mui-seg-btn" data-tcat="tax" data-i18n-zh="平台抽成/广告" data-i18n-en="Comm &amp; Ads">平台抽成/广告</button>
+ <button type="button" class="mui-seg-btn" data-tcat="sub" data-i18n-zh="履约/自营" data-i18n-en="Delivery/1P">履约/自营</button>
+ </div>
+ </div>
+
+ <div class="bm-tier-list" id="tierList">
+ <div class="bm-tier-card" data-tier="tax">
+ <div class="bm-tier-top">
+ <span class="bm-tier-name" data-i18n-zh="① 线上营销服务（竞价广告 / 展位推广）" data-i18n-en="① Online Marketing Services (CPC / Brand Ads)">① 线上营销服务（竞价广告 / 展位推广）</span>
+ <span class="mui-chip mui-chip-success mono" data-i18n-zh="¥492.4亿 (14.6%) · 毛利 ~90%+" data-i18n-en="¥49.24B (14.6%) · ~90%+ GM">¥492.4亿 (14.6%) · 毛利 ~90%+</span>
+ </div>
+ <div class="bm-tier-desc" data-i18n-zh="1,450万商户争夺美团/大众点评黄金曝光位的竞价广告费，几乎零边际履约成本，是全集团纯度最高的现金利润来源。" data-i18n-en="14.5M merchants bid for prime placement across Meituan &amp; Dianping—near-zero fulfillment cost, yielding the highest-purity profit pool.">1,450万商户争夺美团/大众点评黄金曝光位的竞价广告费，几乎零边际履约成本，是全集团纯度最高的现金利润来源。</div>
+ </div>
+
+ <div class="bm-tier-card" data-tier="tax">
+ <div class="bm-tier-top">
+ <span class="bm-tier-name" data-i18n-zh="② 交易佣金抽成（外卖技术服务费 + 到店酒旅佣金）" data-i18n-en="② Commissions (Delivery Tech Fee + In-Store/Hotel)">② 交易佣金抽成（外卖技术服务费 + 到店酒旅佣金）</span>
+ <span class="mui-chip mui-chip-primary mono" data-i18n-zh="¥953.4亿 (28.2%) · 实际费率 6%–8%" data-i18n-en="¥95.34B (28.2%) · 6%–8% Eff. Rate">¥953.4亿 (28.2%) · 实际费率 6%–8%</span>
+ </div>
+ <div class="bm-tier-desc" data-i18n-zh="区别于海外 DoorDash 36%–51% 的高总费率，美团对餐饮外卖实际技术服务佣金维持在 6%–8% 低位，而到店餐饮/酒旅/医美贡献高达 ~87% 的综合毛利率。" data-i18n-en="Unlike DoorDash's 36%–51% total take-rate, Meituan holds restaurant tech commission at 6%–8%, while In-Store &amp; Hotel deliver ~87% gross margin.">区别于海外 DoorDash 36%–51% 的高总费率，美团对餐饮外卖实际技术服务佣金维持在 6%–8% 低位，而到店餐饮/酒旅/医美贡献高达 ~87% 的综合毛利率。</div>
+ </div>
+
+ <div class="bm-tier-card" data-tier="sub">
+ <div class="bm-tier-top">
+ <span class="bm-tier-name" data-i18n-zh="③ 实时配送服务费（专送骑手履约调度收入）" data-i18n-en="③ On-Demand Delivery Service Revenue">③ 实时配送服务费（专送骑手履约调度收入）</span>
+ <span class="mui-chip mui-chip-warning mono" data-i18n-zh="¥980.7亿 (29.1%) · 平抑骑手成本" data-i18n-en="¥98.07B (29.1%) · Offsets Rider Cost">¥980.7亿 (29.1%) · 平抑骑手成本</span>
+ </div>
+ <div class="bm-tier-desc" data-i18n-zh="覆盖数百万骑手薪酬、工伤保险与调度系统支出，规模效应使常态年份单均营业利润（UE）稳定在 ¥1.2–¥1.4/单，构筑对手难以逾越的履约护城河。" data-i18n-en="Covers rider compensation, occupational injury insurance, and dispatch infra—achieving ¥1.2–¥1.4/order normalized UE at scale.">覆盖数百万骑手薪酬、工伤保险与调度系统支出，规模效应使常态年份单均营业利润（UE）稳定在 ¥1.2–¥1.4/单，构筑对手难以逾越的履约护城河。</div>
+ </div>
+
+ <div class="bm-tier-card" data-tier="sub">
+ <div class="bm-tier-top">
+ <span class="bm-tier-name" data-i18n-zh="④ 自营零售、B2B快驴与海外 Keeta（新业务增长极）" data-i18n-en="④ 1P Grocery (Xiaoxiang), Kuailv B2B &amp; Keeta">④ 自营零售、B2B快驴与海外 Keeta（新业务增长极）</span>
+ <span class="mui-chip mui-chip-violet mono" data-i18n-zh="FY25 ¥1,040亿 (+19.1%) · Q2'26 +25%" data-i18n-en="FY25 ¥104B (+19.1%) · Q2'26 +25%">FY25 ¥1,040亿 (+19.1%) · Q2'26 +25%</span>
+ </div>
+ <div class="bm-tier-desc" data-i18n-zh="战略收缩优选后，资源全面聚焦小象超市（已扩至 68 城+并购叮咚买菜）、快驴餐饮供应链及出海 Keeta（香港与沙特已盈利），亏损率持续收窄。" data-i18n-en="Post-Meituan Select retrenchment, capital concentrates on Xiaoxiang (68 cities + Dingdong deal), Kuailv B2B, and Keeta (profitable in HK &amp; Saudi).">战略收缩优选后，资源全面聚焦小象超市（已扩至 68 城+并购叮咚买菜）、快驴餐饮供应链及出海 Keeta（香港与沙特已盈利），亏损率持续收窄。</div>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- MODULE 3: HOUSEHOLD COHORT LTV & MARKET SHARE -->
+ <section id="mod-cohort" class="bm-split-57">
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 03A · FREQUENCY-TO-MARGIN RATCHET</span>
+ <h3 data-i18n-zh="单客分层经济模型：如何把“15元外卖客”转化为“全场景终身用户”？" data-i18n-en="Cohort Unit Economics: Converting Delivery Buyers into Multi-Scene LTV">单客分层经济模型：如何把“15元外卖客”转化为“全场景终身用户”？</h3>
+ </div>
+ </div>
+
+ <div class="mui-segmented" id="cohortTabs">
+ <button type="button" class="mui-seg-btn" data-cohort="solo" data-i18n-zh="纯外卖低客单户" data-i18n-en="Delivery-Only User">纯外卖低客单户</button>
+ <button type="button" class="mui-seg-btn active" data-cohort="core" data-i18n-zh="外卖+到店双栖户" data-i18n-en="Delivery + In-Store Duo">外卖+到店双栖户</button>
+ <button type="button" class="mui-seg-btn" data-cohort="ultra" data-i18n-zh="神会员全家桶家庭" data-i18n-en="Full Ecosystem Household">神会员全家桶家庭</button>
+ </div>
+
+ <div class="bm-cohort-metrics" id="cohortMetrics"></div>
+ <div class="bm-ratchet-note" id="cohortNote"></div>
+ </div>
+
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 03B · COHORT LTV &amp; SUBSIDY WAR RESILIENCE</span>
+ <h3 data-i18n-zh="三类用户 5 年累计毛利曲线与高价值订单份额防守" data-i18n-en="5-Year Cumulative Gross Profit LTV &amp; High-Value Order Defense">三类用户 5 年累计毛利曲线与高价值订单份额防守</h3>
+ </div>
+ <div class="mui-segmented" id="cChartTabs">
+ <button type="button" class="mui-seg-btn active" data-cview="ltv" data-i18n-zh="5年单客毛利累积" data-i18n-en="5Y Cohort LTV">5年单客毛利累积</button>
+ <button type="button" class="mui-seg-btn" data-cview="share" data-i18n-zh="外卖GTV与高价值份额" data-i18n-en="GTV &amp; &gt;¥30 Share">外卖GTV与高价值份额</button>
+ </div>
+ </div>
+
+ <div class="bm-canvas-box">
+ <canvas id="cohortCanvas"></canvas>
+ </div>
+ <div class="bm-chart-legend" id="cohortLegend"></div>
+
+ <p class="bm-chart-caption" data-i18n-rich="m3_caption">
+ 竞争压力测试验证：<a class="cite-link" href="https://nazymaltbridge.substack.com/p/meituan-the-company-that-wins-wars" target="_blank" rel="noopener noreferrer">2025 补贴战复盘 ↗</a> 显示，即便竞争对手在“1元咖啡”等低客单补贴上烧掉数百亿元，美团依然死守 <strong>60%+ 整体 GTV 份额</strong>，并在 <strong>客单价 &gt;¥30 的真实盈利订单中保持 70%+ 统治力</strong>。
+ </p>
+ </div>
+ </section>
+
+ <!-- MODULE 4: NEGATIVE CCC & LIVE 5Y COMPOUNDER -->
+ <section id="mod-capital" class="bm-split-66">
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 04A · CASH WAR CHEST &amp; HARD-TECH EQUITY</span>
+ <h3 data-i18n-zh="¥1,683亿现金堡垒、战投硬科技重估与跨周期回购" data-i18n-en="¥168.3B Cash Fortress, Hard-Tech Equity &amp; Buybacks">¥1,683亿现金堡垒、战投硬科技重估与跨周期回购</h3>
+ </div>
+ <div class="mui-segmented" id="kChartTabs">
+ <button type="button" class="mui-seg-btn active" data-kview="shares" data-i18n-zh="现金与战投资产拆解" data-i18n-en="Cash &amp; Tech Portfolio">现金与战投资产拆解</button>
+ <button type="button" class="mui-seg-btn" data-kview="ccc" data-i18n-zh="负账期浮存优势 (天)" data-i18n-en="Negative Float Days">负账期浮存优势 (天)</button>
+ </div>
+ </div>
+
+ <div class="bm-canvas-box">
+ <canvas id="capitalCanvas"></canvas>
+ </div>
+
+ <p class="bm-chart-caption" data-i18n-rich="m4_caption">
+ 隐形资产重估：截至 2026 Q2，美团手握 <strong>¥1,047亿现金 + ¥636亿短期理财（合计 ¥1,683亿）</strong>，此外龙珠资本与战投部过去 8 年布局大模型、具身智能与智驾等 40+ 家硬科技企业（28 家独角兽），投资组合公允价值高达 <strong>¥773亿</strong>（含智谱 AI ~3.86%–4.27%、宇树科技 9.65%、理想汽车 12.73%、月之暗面及禾赛科技）
+ <a class="cite-link" href="https://www.moomoo.com/community/feed/a-guide-to-meituan-down-86-is-it-still-expensive-116876842238358" target="_blank" rel="noopener noreferrer">硬科技持仓盘点 ↗</a>。
+ </p>
+ </div>
+
+ <div class="bm-subpanel">
+ <div class="bm-subhead">
+ <div>
+ <span class="bm-kicker mono">MODULE 04B · INTERACTIVE 5-YEAR PROFIT &amp; VALUATION LAB</span>
+ <h3 data-i18n-zh="FY2027–FY2031 盈利修复与多曲线复利推演器" data-i18n-en="FY2027–FY2031 Profit Recovery &amp; Compounding Simulator">FY2027–FY2031 盈利修复与多曲线复利推演器</h3>
+ </div>
+ <div class="mui-segmented" id="simPresets">
+ <button type="button" class="mui-seg-btn" data-preset="bear" data-i18n-zh="内卷延续" data-i18n-en="Bear">内卷延续</button>
+ <button type="button" class="mui-seg-btn active" data-preset="base" data-i18n-zh="基准修复" data-i18n-en="Base">基准修复</button>
+ <button type="button" class="mui-seg-btn" data-preset="bull" data-i18n-zh="出海+AI爆发" data-i18n-en="Bull">出海+AI爆发</button>
+ </div>
+ </div>
+
+ <div class="bm-sim-sliders">
+ <div class="bm-slider-row">
+ <div class="bm-slider-lbl"><span data-i18n-zh="核心本地商业稳态营业利润率 (CLC OpM %)" data-i18n-en="Core Local Commerce Op Margin (%)">核心本地商业稳态营业利润率 (CLC OpM %)</span><b class="mono" id="lblSvcCagr">16.5%</b></div>
+ <input type="range" id="inpSvcCagr" min="8" max="22" step="0.5" value="16.5" />
+ </div>
+ <div class="bm-slider-row">
+ <div class="bm-slider-lbl"><span data-i18n-zh="集团未来 5 年总营收复合增速 (Rev CAGR)" data-i18n-en="5Y Total Revenue CAGR (%)">集团未来 5 年总营收复合增速 (Rev CAGR)</span><b class="mono" id="lblProdCagr">11.5%</b></div>
+ <input type="range" id="inpProdCagr" min="4" max="18" step="0.5" value="11.5" />
+ </div>
+ <div class="bm-slider-row">
+ <div class="bm-slider-lbl"><span data-i18n-zh="年均回购注销股本比例 (Annual Buyback %)" data-i18n-en="Annual Net Share Cancellation (%)">年均回购注销股本比例 (Annual Buyback %)</span><b class="mono" id="lblBuyRate">2.0%</b></div>
+ <input type="range" id="inpBuyRate" min="0" max="4.0" step="0.2" value="2.0" />
+ </div>
+ </div>
+
+ <div class="bm-sim-outputs">
+ <div class="bm-sim-out"><b class="mono" id="simRevOut">¥680B</b><span data-i18n-zh="FY31E 推演总营收" data-i18n-en="FY31E Revenue">FY31E 推演总营收</span></div>
+ <div class="bm-sim-out"><b class="mono" id="simGmOut">¥68.5B</b><span data-i18n-zh="FY31E 经调整净利" data-i18n-en="FY31E Adj Net Inc">FY31E 经调整净利</span></div>
+ <div class="bm-sim-out"><b class="mono" id="simEpsOut">¥12.30</b><span data-i18n-zh="FY31E 摊薄 EPS" data-i18n-en="FY31E Diluted EPS">FY31E 摊薄 EPS</span></div>
+ <div class="bm-sim-out"><b class="mono" id="simCagrOut">¥1.23T</b><span data-i18n-zh="18x P/E 隐含市值" data-i18n-en="Mkt Cap @ 18x P/E">18x P/E 隐含市值</span></div>
+ </div>
+
+ <div class="bm-canvas-box" style="height:175px;">
+ <canvas id="simMiniCanvas"></canvas>
+ </div>
+ </div>
+ </section>
+
+ <!-- MODULE 5: GLOBAL & CHINA PEER MATRIX & REGULATORY STRESS AUDIT -->
+ <section id="mod-matrix" class="bm-panel">
+ <div class="bm-panel-head">
+ <div>
+ <span class="bm-kicker mono">MODULE 05 · ARCHETYPE BENCHMARKING &amp; STRESS AUDIT</span>
+ <h2 class="bm-h2" data-i18n-zh="海内外本地生活与电商巨头对标矩阵及三大风险压测" data-i18n-en="Global &amp; China Local-Service Peer Matrix &amp; Stress Audit">海内外本地生活与电商巨头对标矩阵及三大风险压测</h2>
+ <p class="bm-head-desc" data-i18n-zh="对比美团与阿里巴巴、京东、抖音、Uber 及 DoorDash 的履约成本、抽成率与现金流护城河，并压测核心风险。" data-i18n-en="Benchmarking Meituan against Alibaba, JD, Douyin, Uber, and DoorDash on take-rates, rider cost, and capital resilience.">对比美团与阿里巴巴、京东、抖音、Uber 及 DoorDash 的履约成本、抽成率与现金流护城河，并压测核心风险。</p>
+ </div>
+ <div class="mui-segmented" id="peerFilter">
+ <button type="button" class="mui-seg-btn active" data-pcat="all" data-i18n-zh="全部标杆 (6)" data-i18n-en="All Peers (6)">全部标杆 (6)</button>
+ <button type="button" class="mui-seg-btn" data-pcat="cn" data-i18n-zh="国内本地战场" data-i18n-en="China Peers">国内本地战场</button>
+ <button type="button" class="mui-seg-btn" data-pcat="gl" data-i18n-zh="全球履约平台" data-i18n-en="Global Delivery">全球履约平台</button>
+ </div>
+ </div>
+
+ <div class="bm-table-wrap">
+ <table class="bm-table" id="peerTable">
+ <thead>
+ <tr>
+ <th data-i18n-zh="平台与代码" data-i18n-en="Company">平台与代码</th>
+ <th data-i18n-zh="核心商业模式原型" data-i18n-en="Business Archetype">核心商业模式原型</th>
+ <th data-i18n-zh="核心业务毛利率 / 抽成" data-i18n-en="GM / Take-Rate">核心业务毛利率 / 抽成</th>
+ <th data-i18n-zh="履约网络壁垒" data-i18n-en="Fulfillment Grid">履约网络壁垒</th>
+ <th data-i18n-zh="现金流与资本结构" data-i18n-en="Cash &amp; Capital">现金流与资本结构</th>
+ <th data-i18n-zh="模式终极壁垒与核心脆弱点" data-i18n-en="Core Moat &amp; Structural Risk">模式终极壁垒与核心脆弱点</th>
+ </tr>
+ </thead>
+ <tbody>
+ <tr class="is-apple" data-row-cat="cn gl">
+ <td><strong>Meituan (03690.HK)</strong> <span class="mui-chip mui-chip-primary mono" data-i18n-zh="本研究标的" data-i18n-en="Subject">本研究标的</span></td>
+ <td data-i18n-zh="高频外卖/闪购履约网 + 87%毛利到店酒旅" data-i18n-en="High-Freq Delivery Grid + 87% GM In-Store/Hotel">高频外卖/闪购履约网 + 87%毛利到店酒旅</td>
+ <td class="mono" data-i18n-zh="整体 ~34%–38% (到店 ~87%)" data-i18n-en="Group ~34%–38% (In-Store ~87%)">整体 ~34%–38% (到店 ~87%)</td>
+ <td class="mono" style="color:var(--mui-success-text);" data-i18n-zh="峰值 9,000万+单/日 · 60%+ GTV" data-i18n-en="90M+ Peak Orders/d · 60%+ GTV">峰值 9,000万+单/日 · 60%+ GTV</td>
+ <td class="mono" style="color:var(--mui-success-text);" data-i18n-zh="¥1,683亿现金 + ¥773亿战投" data-i18n-en="¥168.3B Cash + ¥77.3B Equity">¥1,683亿现金 + ¥773亿战投</td>
+ <td data-i18n-zh="运力密度与真实消费意图锁死；受补贴战与骑手社保成本扰动" data-i18n-en="Dispatch density &amp; intent lock-in; exposed to subsidy wars &amp; rider insurance">运力密度与真实消费意图锁死；受补贴战与骑手社保成本扰动</td>
+ </tr>
+ <tr data-row-cat="cn">
+ <td><strong>Alibaba (9988.HK)</strong></td>
+ <td data-i18n-zh="淘宝闪购/饿了么 + 远场电商 + 阿里云" data-i18n-en="Taobao Shangou/Ele.me + E-Commerce + Cloud">淘宝闪购/饿了么 + 远场电商 + 阿里云</td>
+ <td class="mono" data-i18n-zh="电商 CMR 高毛利；即时零售大额亏损" data-i18n-en="High CMR; Heavy Instant Retail Loss">电商 CMR 高毛利；即时零售大额亏损</td>
+ <td class="mono" data-i18n-zh="高德地图 + 蜂鸟骑手 + 淘宝流量补贴" data-i18n-en="Amap + Fengniao + Taobao Traffic">高德地图 + 蜂鸟骑手 + 淘宝流量补贴</td>
+ <td class="mono" data-i18n-zh="2025即时零售累计亏超 ¥460亿" data-i18n-en="2025 Instant Retail Loss &gt;¥46B">2025即时零售累计亏超 ¥460亿</td>
+ <td data-i18n-zh="流量入口庞大，但高频履约密度与商户直连粘性弱于美团" data-i18n-en="Massive traffic, but lower fulfillment density &amp; local merchant depth">流量入口庞大，但高频履约密度与商户直连粘性弱于美团</td>
+ </tr>
+ <tr data-row-cat="cn">
+ <td><strong>JD.com (9618.HK)</strong></td>
+ <td data-i18n-zh="自营仓配 3C 家电 + 切入外卖与即时零售" data-i18n-en="1P Warehousing + Food Delivery Push">自营仓配 3C 家电 + 切入外卖与即时零售</td>
+ <td class="mono" data-i18n-zh="集团综合毛利 ~15%–16%" data-i18n-en="Group GM ~15%–16%">集团综合毛利 ~15%–16%</td>
+ <td class="mono" data-i18n-zh="达达骑手网；外卖份额曾冲至13%后回落7–8%" data-i18n-en="Dada Riders; Share Peaked 13% → 7–8%">达达骑手网；外卖份额曾冲至13%后回落7–8%</td>
+ <td class="mono" data-i18n-zh="2025新业务外卖估算亏 ~¥340亿" data-i18n-en="2025 New Biz Est. Loss ~¥34B">2025新业务外卖估算亏 ~¥340亿</td>
+ <td data-i18n-zh="供应链履约极强，但缺乏“逛与吃”高频心智，补贴退坡后留存承压" data-i18n-en="Strong B2C logistics, lacks daily dining mindshare once subsidies taper">供应链履约极强，但缺乏“逛与吃”高频心智，补贴退坡后留存承压</td>
+ </tr>
+ <tr data-row-cat="cn">
+ <td><strong>Douyin (ByteDance)</strong></td>
+ <td data-i18n-zh="内容兴趣种草 + 到店团购核销截流" data-i18n-en="Content-Driven Discovery + In-Store Vouchers">内容兴趣种草 + 到店团购核销截流</td>
+ <td class="mono" data-i18n-zh="流量广告极高毛利；团购低抽成" data-i18n-en="High Ad Margin; Low Voucher Take-Rate">流量广告极高毛利；团购低抽成</td>
+ <td class="mono" data-i18n-zh="无自建重资产骑手履约网" data-i18n-en="No Proprietary Heavy Rider Fleet">无自建重资产骑手履约网</td>
+ <td class="mono" data-i18n-zh="现金流充沛，AI CapEx 投入激进" data-i18n-en="Cash Rich; Aggressive AI CapEx">现金流充沛，AI CapEx 投入激进</td>
+ <td data-i18n-zh="擅长“货找人”爆发种草，但“人找店”确定性搜索与履约护城河仍属美团" data-i18n-en="Excels at impulse discovery; Meituan owns intent search &amp; physical delivery">擅长“货找人”爆发种草，但“人找店”确定性搜索与履约护城河仍属美团</td>
+ </tr>
+ <tr data-row-cat="gl">
+ <td><strong>DoorDash (DASH)</strong></td>
+ <td data-i18n-zh="北美纯外卖与即时零售聚合平台" data-i18n-en="North America Delivery Marketplace">北美纯外卖与即时零售聚合平台</td>
+ <td class="mono" data-i18n-zh="商户+消费者综合抽成达 36%–51%" data-i18n-en="Total Take-Rate 36%–51%">商户+消费者综合抽成达 36%–51%</td>
+ <td class="mono" data-i18n-zh="高客单价支撑高人力配送费" data-i18n-en="High AOV Offsets Labor Cost">高客单价支撑高人力配送费</td>
+ <td class="mono" data-i18n-zh="Adj. EBITDA / GTV ~2.4%" data-i18n-en="Adj. EBITDA / GTV ~2.4%">Adj. EBITDA / GTV ~2.4%</td>
+ <td data-i18n-zh="客单价高但缺乏美团“到店酒旅 87%毛利”二次变现层" data-i18n-en="High AOV, lacks Meituan's 87%-GM In-Store/Hotel monetization layer">客单价高但缺乏美团“到店酒旅 87%毛利”二次变现层</td>
+ </tr>
+ <tr data-row-cat="gl">
+ <td><strong>Uber (UBER)</strong></td>
+ <td data-i18n-zh="全球网约车 + Uber Eats 双网络交叉调度" data-i18n-en="Global Mobility + Uber Eats Dual Grid">全球网约车 + Uber Eats 双网络交叉调度</td>
+ <td class="mono" data-i18n-zh="Eats Adj. EBITDA / GTV ~3.3%" data-i18n-en="Eats Adj. EBITDA / GTV ~3.3%">Eats Adj. EBITDA / GTV ~3.3%</td>
+ <td class="mono" data-i18n-zh="司机与外卖运力跨网络复用" data-i18n-en="Cross-Dispatched Drivers &amp; Couriers">司机与外卖运力跨网络复用</td>
+ <td class="mono" data-i18n-zh="全球化现金牛 + 持续回购" data-i18n-en="Global Cash Flow + Buybacks">全球化现金牛 + 持续回购</td>
+ <td data-i18n-zh="跨国合规与出行网络强，在沙特/拉美与美团 Keeta 形成正面交锋" data-i18n-en="Global mobility synergy; competes directly with Keeta in GCC &amp; LatAm">跨国合规与出行网络强，在沙特/拉美与美团 Keeta 形成正面交锋</td>
+ </tr>
+ </tbody>
+ </table>
+ </div>
+
+ <div class="bm-stress-grid">
+ <div class="bm-stress-card">
+ <div>
+ <span class="mui-chip mui-chip-error mono">STRESS 01 · SUBSIDY WAR</span>
+ <h4 data-i18n-zh="三强补贴内卷后遗症：单均盈利弹性何时全面恢复？" data-i18n-en="Post-Subsidy War UE Recovery: Speed &amp; Ceiling">三强补贴内卷后遗症：单均盈利弹性何时全面恢复？</h4>
+ <p data-i18n-rich="s1_body">2025 年阿里（淘宝闪购）与京东外卖发起百亿级补贴攻势，三方合计烧钱约 ¥800亿–¥1,000亿，导致美团 2025 全年净亏损 ¥234亿。但 2026 Q2 美团已迅速扭亏（净利 ¥22亿），花旗预计 Q3 2026 外卖营业利润率仍仅 ~1.1%（约 ¥0.08/单），恢复至历史 ¥1.2–¥1.4/单稳态仍需 3–4 个季度观察 <a class="cite-link" href="https://news.futunn.com/en/post/1005555783/one-chart-preview-meituan-s-q3-earnings-report-due-friday" target="_blank" rel="noopener noreferrer">Q3 2026 前瞻 ↗</a>。</p>
+ </div>
+ <label class="bm-check-label"><input type="checkbox" data-stress-chk="s1" /> <span data-i18n-zh="纳入季度跟踪：外卖单均 UE 修复至 ¥0.8+ 进度" data-i18n-en="Track Quarterly: Delivery UE Recovery">纳入季度跟踪：外卖单均 UE 修复至 ¥0.8+ 进度</span></label>
+ </div>
+
+ <div class="bm-stress-card">
+ <div>
+ <span class="mui-chip mui-chip-warning mono">STRESS 02 · RIDER INSURANCE</span>
+ <h4 data-i18n-zh="骑手职业伤害保障与社保扩围的刚性履约成本" data-i18n-en="Rider Occupational Injury &amp; Social Security Costs">骑手职业伤害保障与社保扩围的刚性履约成本</h4>
+ <p data-i18n-zh="美团新职伤保障已覆盖全国 17 省市约 1,600 万名骑手，且自 2026 年 7 月起全面推进骑手职业伤害保障扩围。短期内该政策推高每单固定履约成本，长期则考验美团通过“美团闪购高客单件数叠加”与无人机/无人车替代来对冲人工成本上涨的能力。" data-i18n-en="Meituan's occupational injury plan covers ~16M riders across 17 provinces, with a full rollout from July 2026 raising fixed per-order costs—requiring Instashop density and autonomous delivery to offset.">美团新职伤保障已覆盖全国 17 省市约 1,600 万名骑手，且自 2026 年 7 月起全面推进骑手职业伤害保障扩围。短期内该政策推高每单固定履约成本，长期则考验美团通过“美团闪购高客单件数叠加”与无人机/无人车替代来对冲人工成本上涨的能力。</p>
+ </div>
+ <label class="bm-check-label"><input type="checkbox" data-stress-chk="s2" /> <span data-i18n-zh="纳入季度跟踪：单均配送成本 vs 闪购客单价对冲" data-i18n-en="Track Quarterly: Rider Cost vs. Instashop AOV">纳入季度跟踪：单均配送成本 vs 闪购客单价对冲</span></label>
+ </div>
+
+ <div class="bm-stress-card">
+ <div>
+ <span class="mui-chip mui-chip-violet mono">STRESS 03 · ASSET-HEAVY RETAIL</span>
+ <h4 data-i18n-zh="自营前置仓重资产化（小象+叮咚）的资本纪律考验" data-i18n-en="Capital Discipline in 1P Grocery (Xiaoxiang + Dingdong)">自营前置仓重资产化（小象+叮咚）的资本纪律考验</h4>
+ <p data-i18n-rich="s3_body">为守住即时零售货盘，美团于 2026 年 2 月斥资 <strong>$7.17亿 收购叮咚买菜</strong> 并把小象超市扩至 68 城及尝试线下大店 <a class="cite-link" href="https://vino-joy.com/2026/02/23/chinas-instant-retail-giant-meituan-buys-dingdong-fresh-for-717-million/" target="_blank" rel="noopener noreferrer">叮咚收购公告 ↗</a>。相比轻资产抽成平台，生鲜自营仓折旧与损耗要求更严格的库存周转与自有品牌（Private Label）毛利爬坡。</p>
+ </div>
+ <label class="bm-check-label"><input type="checkbox" data-stress-chk="s3" /> <span data-i18n-zh="纳入季度跟踪：小象+叮咚整合后的生鲜毛利率" data-i18n-en="Track Quarterly: Xiaoxiang + Dingdong Gross Margin">纳入季度跟踪：小象+叮咚整合后的生鲜毛利率</span></label>
+ </div>
+ </div>
+ </section>
+
+ <section class="bm-panel" aria-label="权威财报与行业信源">
+ <div class="bm-panel-head" style="margin-bottom:14px;padding-bottom:10px;">
+ <div>
+ <span class="bm-kicker mono">VERIFIED PRIMARY SOURCES</span>
+ <h2 class="bm-h2" data-i18n-zh="权威财报、港交所监管文件与第三方研究信源" data-i18n-en="Verified Financial Filings &amp; Industry Research Sources">权威财报、港交所监管文件与第三方研究信源</h2>
+ </div>
+ </div>
+ <div class="bm-sources-grid">
+ <a class="bm-source-item" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400179.pdf" target="_blank" rel="noopener noreferrer">
+ <b>Meituan 2025 Annual Report (HKEXnews) ↗</b>
+ <span data-i18n-zh="港交所官方披露 FY2025 全年营收 ¥3,649亿、核心本地商业与新业务分部损益及股本结构" data-i18n-en="Official HKEX FY2025 Annual Report: ¥364.9B revenue, segment breakdown &amp; WVR governance">港交所官方披露 FY2025 全年营收 ¥3,649亿、核心本地商业与新业务分部损益及股本结构</span>
+ </a>
+ <a class="bm-source-item" href="https://quartr.com/companies/meituan_14642" target="_blank" rel="noopener noreferrer">
+ <b>Meituan Q2 2026 Earnings Summary &amp; Financials ↗</b>
+ <span data-i18n-zh="Q2 2026 营收 ¥1,046.4亿 (+14.4% YoY)、扭亏净利 ¥22亿、现金储备 ¥1,683亿及投资组合 ¥773亿" data-i18n-en="Q2 2026 revenue ¥104.64B (+14.4% YoY), ¥2.2B net profit turnaround, ¥168.3B cash &amp; ¥77.3B investments">Q2 2026 营收 ¥1,046.4亿 (+14.4% YoY)、扭亏净利 ¥22亿、现金储备 ¥1,683亿及投资组合 ¥773亿</span>
+ </a>
+ <a class="bm-source-item" href="https://uobkh.com.hk/strapi-uploads/9_Meituan_3690_HK_8104fc625e.pdf" target="_blank" rel="noopener noreferrer">
+ <b>UOB Kay Hian: Meituan (3690.HK) 2Q26 Review ↗</b>
+ <span data-i18n-zh="大华继显机构研报：小象超市扩至 68 城、Keeta 香港持续盈利且沙特于 2026 年 7 月实现盈利" data-i18n-en="Institutional review: Xiaoxiang at 68 cities, Keeta profitable in HK and turned profitable in Saudi (Jul 2026)">大华继显机构研报：小象超市扩至 68 城、Keeta 香港持续盈利且沙特于 2026 年 7 月实现盈利</span>
+ </a>
+ <a class="bm-source-item" href="https://nazymaltbridge.substack.com/p/meituan-the-company-that-wins-wars" target="_blank" rel="noopener noreferrer">
+ <b>Altbridge: Meituan — The Company That Wins Wars ↗</b>
+ <span data-i18n-zh="深度拆解 7.7亿用户、1,450万商户、9,000万峰值日单及 2025 补贴战高客单价份额防守" data-i18n-en="Deep dive on 770M users, 14.5M merchants, 90M peak daily orders &amp; 2025 subsidy war defense">深度拆解 7.7亿用户、1,450万商户、9,000万峰值日单及 2025 补贴战高客单价份额防守</span>
+ </a>
+ <a class="bm-source-item" href="https://vino-joy.com/2026/02/23/chinas-instant-retail-giant-meituan-buys-dingdong-fresh-for-717-million/" target="_blank" rel="noopener noreferrer">
+ <b>Meituan Acquires Dingdong Fresh for $717M (2026.02) ↗</b>
+ <span data-i18n-zh="2026 年 2 月美团 $7.17亿美元收购叮咚买菜，补强华东前置仓与生鲜直采供应链" data-i18n-en="Feb 2026 $717M acquisition of Dingdong Fresh to strengthen East China front-warehouses">2026 年 2 月美团 $7.17亿美元收购叮咚买菜，补强华东前置仓与生鲜直采供应链</span>
+ </a>
+ <a class="bm-source-item" href="https://news.futunn.com/en/post/1005555783/one-chart-preview-meituan-s-q3-earnings-report-due-friday" target="_blank" rel="noopener noreferrer">
+ <b>Meituan Q3 2026 Preview &amp; Citi UE Estimates (Nov 2026) ↗</b>
+ <span data-i18n-zh="2026 年 11 月 27 日 Q3 财报前瞻：市场一致预期营收 ¥1,130.8亿 (+18.4% YoY) 及骑手保险对 UE 影响" data-i18n-en="Nov 27, 2026 Q3 preview: consensus ¥113.08B revenue (+18.4% YoY) and rider insurance UE impact">2026 年 11 月 27 日 Q3 财报前瞻：市场一致预期营收 ¥1,130.8亿 (+18.4% YoY) 及骑手保险对 UE 影响</span>
+ </a>
+ </div>
+ </section>
+
+ </main>
+ </div>
+
+ <script>
+ (function () {
+ 'use strict';
+
+ var STORAGE_THEME_KEY = 'mui_portal_theme_v4';
+ var STORAGE_LANG_KEY = 'mui_portal_lang_v1';
+ var STORAGE_STRESS_KEY = 'meituan_bm_stress_v1';
+
+ var TITLE_ZH = '美团 Meituan (03690.HK) 商业模式架构深度拆解 | 数据中心';
+ var TITLE_EN = 'Meituan (03690.HK) Business Model Architecture Deep Dive | Research Hub';
+
+ var state = {
+ theme: 'light',
+ lang: 'zh',
+ activeLens: 0,
+ activeNode: 0,
+ activeCohort: 'core',
+ pView: 'waterfall',
+ cView: 'ltv',
+ kView: 'shares',
+ profitSeries: { rev: true, clc: true, net: true },
+ cohortSeries: { ultra: true, core: true, solo: true },
+ hover: { profitCanvas: -1, cohortCanvas: -1, capitalCanvas: -1, simMiniCanvas: -1 }
+ };
+
+ var hitRegions = { profitCanvas: [], cohortCanvas: [], capitalCanvas: [], simMiniCanvas: [] };
+
+ function isEn() { return state.lang === 'en'; }
+
+ function showToast(msg) {
+ var bar = document.getElementById('muiSnackbar');
+ if (!bar) return;
+ bar.textContent = msg;
+ bar.classList.add('show');
+ clearTimeout(bar._t);
+ bar._t = setTimeout(function () { bar.classList.remove('show'); }, 2000);
+ }
+
+ function getPalette() {
+ var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+ return {
+ dark: dark,
+ text: dark ? '#F3F6F9' : '#0F1924',
+ sub: dark ? '#B2BAC2' : '#334155',
+ tick: dark ? '#94A3B8' : '#475569',
+ grid: dark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(100, 116, 139, 0.15)',
+ hoverBand: dark ? 'rgba(51, 153, 255, 0.09)' : 'rgba(0, 115, 230, 0.06)',
+ pillBg: dark ? 'rgba(9, 13, 22, 0.90)' : 'rgba(255, 255, 255, 0.95)',
+ pillBorder: dark ? 'rgba(51, 153, 255, 0.34)' : 'rgba(0, 115, 230, 0.25)',
+ blue: dark ? '#3399FF' : '#0073E6',
+ blueSoft: dark ? 'rgba(51, 153, 255, 0.28)' : 'rgba(0, 115, 230, 0.18)',
+ green: dark ? '#22C55E' : '#16A34A',
+ amber: dark ? '#FFB74D' : '#D97706',
+ violet: dark ? '#A78BFA' : '#7C3AED',
+ red: dark ? '#FF6B6B' : '#DC2626'
+ };
+ }
+
+ var RICH_I18N = {
+ m0_lead: {
+ zh: '市场常在补贴战期间误将美团视作“赚辛苦钱的送餐苦力”，但其底层经济模型实为一套<strong>三层金字塔飞轮</strong>：第一层（高频流量底座）以峰值超 <strong>9,000 万单/日</strong>的餐饮外卖与超 <strong>1,000 万单/日</strong>的美团闪购织就覆盖全国 2,800+ 县区的即时配送网，锁定 <strong>7.7 亿年度交易用户</strong>与 <strong>1,450 万活跃商户</strong> <a class="cite-link" href="https://nazymaltbridge.substack.com/p/meituan-the-company-that-wins-wars" target="_blank" rel="noopener noreferrer">Altbridge 深度拆解 ↗</a>；第二层（高毛利变现层）以接近零边际获客成本将外卖高频流量导流至<strong>到店、酒店及旅游业务（毛利率约 87%）</strong>与线上营销广告，在常态年份（FY2024）支撑核心本地商业斩获 <strong>¥524亿 营业利润</strong>；第三层（跨周期扩张与战投期权）依托 <strong>¥1,683亿 现金及短期理财储备</strong>顶住 2025 年行业百亿级补贴内卷后，于 <strong>2026 年 Q2 迅速扭亏实现 ¥22亿 净利润（营收 ¥1,046.4亿，+14.4% YoY）</strong> <a class="cite-link" href="https://quartr.com/companies/meituan_14642" target="_blank" rel="noopener noreferrer">Q2 2026 业绩摘要 ↗</a>，同时旗下 <strong>Keeta</strong> 在香港与沙特实现盈利，并手握估值逾 <strong>¥773亿</strong> 的硬科技与大模型股权组合。',
+ en: 'During subsidy wars, markets often mislabel Meituan as a low-margin courier operator, yet its engine is a <strong>three-tier compounding pyramid</strong>: Tier 1 (Traffic Grid) processes <strong>90M+ peak daily food orders</strong> and <strong>10M+ Instashop orders/day</strong> across 2,800+ counties, locking in <strong>770M annual users</strong> and <strong>14.5M active merchants</strong> <a class="cite-link" href="https://nazymaltbridge.substack.com/p/meituan-the-company-that-wins-wars" target="_blank" rel="noopener noreferrer">Altbridge Analysis ↗</a>; Tier 2 (Monetization Layer) cross-sells traffic at near-zero CAC into <strong>In-Store, Hotel &amp; Travel (~87% GM)</strong> and merchant ads, yielding <strong>¥52.4B CLC operating profit in FY24</strong>; Tier 3 (Resilience &amp; Optionality) leverages <strong>¥168.3B in cash</strong> to outlast 2025\'s subsidy war, swinging back to <strong>¥2.2B Q2 2026 net profit (¥104.64B rev, +14.4% YoY)</strong> <a class="cite-link" href="https://quartr.com/companies/meituan_14642" target="_blank" rel="noopener noreferrer">Q2 2026 Summary ↗</a> while <strong>Keeta</strong> turns profitable in HK &amp; Saudi alongside a <strong>¥77.3B</strong> hard-tech equity portfolio.'
+ },
+ m2_caption: {
+ zh: '数据来源：<a class="cite-link" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400179.pdf" target="_blank" rel="noopener noreferrer">美团 2025 年报 ↗</a> 与 <a class="cite-link" href="https://finance.biggo.com/news/9ebdaaa8-d39e-4e84-b4ce-c1853a837251" target="_blank" rel="noopener noreferrer">Q2 2026 财报解析 ↗</a>。2025 年外卖补贴战曾导致核心本地商业由 FY24 盈利 ¥524亿 骤降至亏损 -¥69亿；随着理性回归与履约提效，<strong>Q2 2026 核心本地商业单季迅速恢复 ¥57亿 营业利润（7.9% 利润率）</strong>，新业务亏损率收窄至 -5.3%。',
+ en: 'Sources: <a class="cite-link" href="https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400179.pdf" target="_blank" rel="noopener noreferrer">2025 Annual Report ↗</a> &amp; <a class="cite-link" href="https://finance.biggo.com/news/9ebdaaa8-d39e-4e84-b4ce-c1853a837251" target="_blank" rel="noopener noreferrer">Q2 2026 Review ↗</a>. After 2025\'s subsidy war swung CLC from +¥52.4B (FY24) to -¥6.9B, <strong>Q2 2026 CLC rebounded to ¥5.7B operating profit (7.9% margin)</strong> while New Initiatives loss narrowed to -5.3%.'
+ },
+ m3_caption: {
+ zh: '竞争压力测试验证：<a class="cite-link" href="https://nazymaltbridge.substack.com/p/meituan-the-company-that-wins-wars" target="_blank" rel="noopener noreferrer">2025 补贴战复盘 ↗</a> 显示，即便竞争对手在“1元咖啡”等低客单补贴上烧掉数百亿元，美团依然死守 <strong>60%+ 整体 GTV 份额</strong>，并在 <strong>客单价 &gt;¥30 的真实盈利订单中保持 70%+ 统治力</strong>。',
+ en: 'Battle-Tested Moat: <a class="cite-link" href="https://nazymaltbridge.substack.com/p/meituan-the-company-that-wins-wars" target="_blank" rel="noopener noreferrer">2025 War Post-Mortem ↗</a> shows that even as rivals burned tens of billions on 1-yuan coffee subsidies, Meituan defended <strong>60%+ overall GTV share</strong> and <strong>70%+ share of orders above ¥30</strong>.'
+ },
+ m4_caption: {
+ zh: '隐形资产重估：截至 2026 Q2，美团手握 <strong>¥1,047亿现金 + ¥636亿短期理财（合计 ¥1,683亿）</strong>，此外龙珠资本与战投部过去 8 年布局大模型、具身智能与智驾等 40+ 家硬科技企业（28 家独角兽），投资组合公允价值高达 <strong>¥773亿</strong>（含智谱 AI ~3.86%–4.27%、宇树科技 9.65%、理想汽车 12.73%、月之暗面及禾赛科技） <a class="cite-link" href="https://www.moomoo.com/community/feed/a-guide-to-meituan-down-86-is-it-still-expensive-116876842238358" target="_blank" rel="noopener noreferrer">硬科技持仓盘点 ↗</a>。',
+ en: 'Hidden Balance Sheet Power: As of Q2 2026, Meituan holds <strong>¥104.7B cash + ¥63.6B short-term treasury investments (¥168.3B total)</strong>, plus a <strong>¥77.3B investment portfolio</strong> across 40+ hard-tech firms (28 unicorns, incl. Zhipu AI, Unitree 9.65%, Li Auto 12.73%, Moonshot AI &amp; Hesai) <a class="cite-link" href="https://www.moomoo.com/community/feed/a-guide-to-meituan-down-86-is-it-still-expensive-116876842238358" target="_blank" rel="noopener noreferrer">Portfolio Breakdown ↗</a>.'
+ },
+ s1_body: {
+ zh: '2025 年阿里（淘宝闪购）与京东外卖发起百亿级补贴攻势，三方合计烧钱约 ¥800亿–¥1,000亿，导致美团 2025 全年净亏损 ¥234亿。但 2026 Q2 美团已迅速扭亏（净利 ¥22亿），花旗预计 Q3 2026 外卖营业利润率仍仅 ~1.1%（约 ¥0.08/单），恢复至历史 ¥1.2–¥1.4/单稳态仍需 3–4 个季度观察 <a class="cite-link" href="https://news.futunn.com/en/post/1005555783/one-chart-preview-meituan-s-q3-earnings-report-due-friday" target="_blank" rel="noopener noreferrer">Q3 2026 前瞻 ↗</a>。',
+ en: 'In 2025, Alibaba and JD burned an estimated ¥80B–¥100B combined in delivery subsidies, pushing Meituan to a ¥23.4B net loss. While Q2 2026 returned to ¥2.2B profit, Citi estimates Q3 2026 delivery margin at just ~1.1% (¥0.08/order), needing 3–4 quarters to normalize toward ¥1.2–¥1.4/order <a class="cite-link" href="https://news.futunn.com/en/post/1005555783/one-chart-preview-meituan-s-q3-earnings-report-due-friday" target="_blank" rel="noopener noreferrer">Q3 Preview ↗</a>.'
+ },
+ s3_body: {
+ zh: '为守住即时零售货盘，美团于 2026 年 2 月斥资 <strong>$7.17亿 收购叮咚买菜</strong> 并把小象超市扩至 68 城及尝试线下大店 <a class="cite-link" href="https://vino-joy.com/2026/02/23/chinas-instant-retail-giant-meituan-buys-dingdong-fresh-for-717-million/" target="_blank" rel="noopener noreferrer">叮咚收购公告 ↗</a>。相比轻资产抽成平台，生鲜自营仓折旧与损耗要求更严格的库存周转与自有品牌（Private Label）毛利爬坡。',
+ en: 'To secure grocery supply chains, Meituan bought <strong>Dingdong Fresh for $717M in Feb 2026</strong> and expanded Xiaoxiang to 68 cities <a class="cite-link" href="https://vino-joy.com/2026/02/23/chinas-instant-retail-giant-meituan-buys-dingdong-fresh-for-717-million/" target="_blank" rel="noopener noreferrer">Dingdong Deal ↗</a>. Self-operated warehousing requires tight inventory turn and private-label margin expansion.'
+ }
+ };
+
+ var LENSES = [
+ {
+ formulaZh: '平台真实盈利 = 外卖高频低毛利获客 (UE ¥1.2/单) + 零CAC交叉导流 × [到店酒旅 (~87% GM) + 商户竞价广告 (~90% GM)]',
+ formulaEn: 'True Platform Profit = High-Freq Delivery Funnel (UE ¥1.2/order) + $0 CAC Cross-Sell × [In-Store/Hotel (~87% GM) + Ads (~90% GM)]',
+ bodyZh: '孤立看外卖配送，美团只赚微薄的“单均一块钱”履约调度费；但正是这日均数千万次的刚需打开动作，让美团以<strong>近乎为零的获客成本</strong>向 7.7 亿用户分发到店团购、酒店预订与医美门票，这才是美团常态年份利润率远超海外纯外卖平台（DoorDash）的根本秘密。',
+ bodyEn: 'Viewed in isolation, food delivery earns ~¥1/order; yet those tens of millions of daily app opens feed 770M users at <strong>near-zero CAC</strong> into In-Store dining, hotels, and leisure (~87% GM)—explaining why Meituan structurally out-earns pure-play peers like DoorDash.'
+ },
+ {
+ formulaZh: '单均配送成本 ↓ = 实时超脑调度算法 × (餐饮外卖午晚高峰 + 美团闪购全时段非餐订单 + 无人机/无人车夜间补位)',
+ formulaEn: 'Unit Delivery Cost ↓ = Super-Brain AI Dispatch × (Meal Peaks + Off-Peak Instashop Non-Food + Drones/AVs)',
+ bodyZh: '骑手履约网络的固定运力如果只送一日三餐，下午茶与夜间时段存在大量闲置。美团将<strong>美团闪购（日均超千万单非餐即时零售）</strong>叠加到同一批骑手背篓中，直接摊薄了全网单均履约成本，形成“单量越密→派单越顺→成本越低→价格越有竞争力”的不可逆规模飞轮。',
+ bodyEn: 'A courier grid serving only lunch and dinner sits idle off-peak. Layering <strong>Meituan Instashop (10M+ daily non-food orders)</strong> onto the exact same rider fleet boosts order density, lowers per-order delivery cost, and reinforces a self-compounding scale moat.'
+ },
+ {
+ formulaZh: '抗周期资本底盘 = 负营运资本上游浮存金 + ¥1,683亿现金储备 + ¥773亿硬科技股权池（大模型/具身智能/智驾）',
+ formulaEn: 'Anti-Cycle Capital = Negative Working Capital Float + ¥168.3B Cash War Chest + ¥77.3B Hard-Tech Equity Portfolio',
+ bodyZh: '消费者下单即刻支付现金，美团按周期结算给商户与骑手，天然形成负营运资本现金浮存；叠加 ¥1,683 亿巨额现金储备与早期重仓智谱 AI、宇树科技、理想汽车、月之暗面带来的逾 ¥650 亿未实现增值，美团拥有全行业最厚的“打持久战”资产负债表。',
+ bodyEn: 'Upfront consumer payments paired with periodic merchant settlement create negative working capital float. Combined with ¥168.3B cash and ¥65B+ unrealized gains across Zhipu AI, Unitree, Li Auto, and Moonshot, Meituan holds an unmatched balance sheet for attrition wars.'
+ }
+ ];
+
+ function renderLens(idx) {
+ state.activeLens = idx;
+ var l = LENSES[idx] || LENSES[0];
+ var en = isEn();
+ document.getElementById('lensFormula').textContent = en ? l.formulaEn : l.formulaZh;
+ document.getElementById('lensBody').innerHTML = en ? l.bodyEn : l.bodyZh;
+ }
+
+ var NODES = [
+ {
+ badge: 'NODE 01 · SUPER-BRAIN ON-DEMAND DISPATCH GRID',
+ titleZh: '超脑即时配送网络：覆盖 2,800+ 县区的物理世界实时调度中枢',
+ titleEn: 'Super-Brain Dispatch Grid: Real-Time Fulfillment Across 2,800+ Counties',
+ descZh: '美团自研“超脑”实时配送系统每天调度数百万骑手在城市毛细血管中完成千万级路径规划（平均 30 分钟送达）。即便在 2025 年外卖补贴大战中，美团依然维持 60%+ 整体 GTV 份额与 70%+ 高客单（&gt;¥30）订单占比，证明补贴可以买来短期“1元咖啡”流量，却买不走复杂高峰期履约确定性。',
+ descEn: 'Meituan\'s Super-Brain algorithm routes millions of riders across 2,800+ counties for ~30-minute delivery. Even during 2025\'s fierce subsidy war, Meituan held 60%+ overall GTV and 70%+ of orders &gt;¥30—proving subsidies cannot replicate peak-hour fulfillment reliability.',
+ formulaZh: '商业传导：高密度订单池 → 骑手单均配送成本行业最低 → 30分钟极速体验锁定高端用户留存',
+ formulaEn: 'Value Flow: Dense order pool → lowest per-order rider cost → 30-min reliability locks in high-AOV users',
+ kpisZh: [['9,000万+', '餐饮外卖峰值日单量'], ['60%+ / 70%+', '整体 GTV 份额 / &gt;¥30订单占比'], ['2,800+县区', '全国无缝履约覆盖密度'], ['~¥1.2–1.4', '常态年份单均外卖营业利润']],
+ kpisEn: [['90M+', 'Peak Daily Food Orders'], ['60%+ / 70%+', 'GTV Share / &gt;¥30 Order Share'], ['2,800+ Counties', 'Nationwide Dispatch Density'], ['~¥1.2–1.4', 'Normalized Delivery UE/Order']]
+ },
+ {
+ badge: 'NODE 02 · HIGH-TO-LOW FREQUENCY CROSS-SELL FUNNEL',
+ titleZh: '高频带低频：用每天都要点的外卖，免费养活低频高利润的到店与酒旅',
+ titleEn: 'High-to-Low Funnel: Daily Delivery Feeds Low-Freq High-Margin In-Store &amp; Travel',
+ descZh: '传统 OTA（携程）或垂类团购平台必须不断在外部渠道购买昂贵流量以唤醒低频消费，而美团凭借高频外卖带来的天然日活（7.7亿年交易用户），直接在 App 首页、神会员通兑体系及“小团”AI 助手中完成向餐厅堂食、KTV/医美与酒店预订的低成本交叉转化。',
+ descEn: 'Pure-play OTAs must repeatedly buy expensive external traffic for infrequent trips; Meituan leverages daily delivery opens from 770M annual users to cross-sell dine-in vouchers, leisure, and hotels inside one app at near-zero marginal CAC.',
+ formulaZh: '商业传导：外卖高频唤醒 App → “神会员”跨场景通兑券 → 零外部买量费转化高毛利到店/酒旅交易',
+ formulaEn: 'Value Flow: Daily delivery opens → Shenhuiyuan cross-category vouchers → $0 external CAC conversion into In-Store/Hotel',
+ kpisZh: [['7.7亿', '年度活跃交易用户规模'], ['1,450万', '平台活跃本地生活商户'], ['近 ¥0', '到店业务边际流量获取成本'], ['双栖协同', '跨品类消费频次倍增']],
+ kpisEn: [['770M', 'Annual Transacting Users'], ['14.5M', 'Active Local Merchants'], ['~$0', 'Marginal CAC for In-Store Cross-Sell'], ['2x+ Freq', 'Multi-Category User Engagement']]
+ },
+ {
+ badge: 'NODE 03 · 87% GROSS MARGIN MONETIZATION ENGINE',
+ titleZh: '到店酒旅与竞价广告：撑起集团核心利润池的“印钞层”',
+ titleEn: 'In-Store, Hotel &amp; Ads: The ~87% Gross Margin Monetization Engine',
+ descZh: '到店餐饮、休闲娱乐、医美及酒店间夜预订几乎不产生重资产物流与骑手履约成本，毛利率高达约 87%；叠加面向 1,450 万商户的线上营销竞价广告（FY24 年入 ¥492.4亿），共同构成美团在 FY2024 斩获 ¥524亿 核心本地商业营业利润的压舱石。',
+ descEn: 'Dine-in vouchers, local services, and hotel bookings incur virtually no courier cost, generating ~87% gross margin. Paired with ¥49.24B in high-margin merchant ads (FY24), this layer anchored ¥52.4B in FY24 CLC operating profit.',
+ formulaZh: '商业传导：商户线上曝光竞争 → 竞价广告费 (~90% GM) + 到店佣金 (~87% GM) → 对冲外卖微利并补贴新业务',
+ formulaEn: 'Value Flow: Merchant competition → CPC Ads (~90% GM) + In-Store Commissions (~87% GM) → funds New Initiatives',
+ kpisZh: [['~87%', '到店及酒旅业务综合毛利率'], ['¥492.4亿', 'FY24 线上营销广告净收入'], ['¥524亿', 'FY24 核心本地商业营业利润'], ['¥57亿', 'Q2 2026 核心商业单季利润修复']],
+ kpisEn: [['~87%', 'In-Store &amp; Hotel Gross Margin'], ['¥49.24B', 'FY24 Online Marketing Revenue'], ['¥52.4B', 'FY24 CLC Operating Profit'], ['¥5.7B', 'Q2 2026 CLC Profit Rebound']]
+ },
+ {
+ badge: 'NODE 04 · EVERYTHING NOW: INSTASHOPPING + XIAOXIANG + DINGDONG',
+ titleZh: '万物到家：美团闪购（平台）+ 小象超市（自营）+ 叮咚买菜整合',
+ titleEn: 'Everything Now: Instashopping (3P) + Xiaoxiang (1P) + Dingdong Fresh',
+ descZh: '美团把外卖“30分钟送达”心智从餐饮复制到 3C 数码、医药、酒水与生鲜日百：平台模式“美团闪购”日单突破千万、年 GMV 迈向 ¥3,500亿+；自营模式“小象超市”2026 Q2 扩至 68 城，并于 2026 年 2 月以 $7.17亿 收购叮咚买菜补强华东前置仓与生鲜直采供应链。',
+ descEn: 'Extending 30-min delivery beyond meals to electronics, pharmacy, and groceries: 3P Instashopping exceeds 10M daily orders (¥350B+ GMV), while 1P Xiaoxiang reached 68 cities in Q2 2026 alongside the $717M Dingdong Fresh acquisition.',
+ formulaZh: '商业传导：平台闪电仓轻资产扩张 + 小象/叮咚产地直采自有品牌 → 抢占传统商超与远场电商份额',
+ formulaEn: 'Value Flow: 3P Lightning Warehouses + 1P Xiaoxiang/Dingdong direct sourcing → captures offline &amp; legacy e-commerce share',
+ kpisZh: [['1,000万+', '美团闪购日均非餐订单'], ['68城', 'Q2 2026 小象超市覆盖城市数'], ['$7.17亿', '2026.02 收购叮咚买菜对价'], ['25.0% YoY', 'Q2 2026 新业务营收增速 (¥331亿)']],
+ kpisEn: [['10M+', 'Instashopping Daily Non-Food Orders'], ['68 Cities', 'Q2 2026 Xiaoxiang Coverage'], ['$717M', 'Feb 2026 Dingdong Acquisition'], ['25.0% YoY', 'Q2 2026 New Initiatives Growth']]
+ },
+ {
+ badge: 'NODE 05 · FLOAT, BUYBACKS & HARD-TECH OPTIONALITY',
+ titleZh: '负营运资本浮存、灵活回购与 ¥773亿 硬科技战略股权池',
+ titleEn: 'Negative Float, Disciplined Buybacks &amp; ¥77.3B Hard-Tech Equity',
+ descZh: '借助海量交易沉淀的应付商户款与预付资金，美团常年享有负营运资本红利；2026 Q2 账面现金及短融储备达 ¥1,683亿，支持其在 2026 年重启大规模股份回购注销（单季多次斥资数亿至数十亿港元注销 B 类股）。更独特的是，美团过去 8 年通过战投与龙珠资本重仓智谱 AI、宇树科技、理想汽车与月之暗面，形成 ¥773亿 隐形科技期权。',
+ descEn: 'Merchant payables and user prepayments create structural negative working capital. With ¥168.3B cash in Q2 2026, Meituan resumed Class B share cancellations while holding a ¥77.3B hard-tech portfolio across Zhipu AI, Unitree, Li Auto, and Moonshot.',
+ formulaZh: '商业传导：负账期现金沉淀 → 对冲周期性价格战 + 低位回购注销缩股 + 产业场景换硬科技一级股权增值',
+ formulaEn: 'Value Flow: Negative CCC cash → outlasts price wars + accretive buybacks + real-world scenarios for hard-tech equity gains',
+ kpisZh: [['¥1,683亿', 'Q2 2026 现金及短期理财储备'], ['¥773亿', 'Q2 2026 投资组合公允价值'], ['40+家', '硬科技/大模型被投企业 (28独角兽)'], ['HK$5.2B+', '2026 上半年重启股份回购力度']],
+ kpisEn: [['¥168.3B', 'Q2 2026 Cash &amp; Treasury Inv.'], ['¥77.3B', 'Q2 2026 Investment Portfolio'], ['40+ Firms', 'Hard-Tech &amp; AI Stakes (28 Unicorns)'], ['HK$5.2B+', '2026 Resumed Share Repurchases']]
+ }
+ ];
+
+ function renderNode(idx) {
+ state.activeNode = idx;
+ var nd = NODES[idx] || NODES[0];
+ var en = isEn();
+ document.getElementById('nodeBadge').textContent = nd.badge;
+ document.getElementById('nodeTitle').textContent = en ? nd.titleEn : nd.titleZh;
+ document.getElementById('nodeDesc').textContent = en ? nd.descEn : nd.descZh;
+ document.getElementById('nodeFormula').textContent = en ? nd.formulaEn : nd.formulaZh;
+ var kpis = en ? nd.kpisEn : nd.kpisZh;
+ document.getElementById('nodeKpis').innerHTML = kpis.map(function (k) {
+ return '<div class="bm-ins-card"><b class="mono">' + k[0] + '</b><span>' + k[1] + '</span></div>';
+ }).join('');
+ }
+
+ var COHORTS = {
+ solo: {
+ statsZh: [
+ ['典型消费行为', '仅点工作餐外卖 (低客单)', '对满减红包高度敏感'],
+ ['年度留存与防流失力', '~76% (易受补贴分流)', '1元补贴战中波动较大'],
+ ['平台年均毛利贡献', '~¥180 / 年', '仅依赖外卖单均微薄利润'],
+ ['5年累计单客毛利 LTV', '¥760', '缺乏高毛利到店/酒旅二次变现']
+ ],
+ statsEn: [
+ ['Typical Behavior', 'Meal-Only Delivery (Low AOV)', 'Highly sensitive to subsidies'],
+ ['Annual Retention', '~76% (Subsidy-elastic)', 'Vulnerable to 1-yuan promo wars'],
+ ['Annual Gross Profit', '~¥180 / yr', 'Thin delivery UE only'],
+ ['5-Year Gross Profit LTV', '¥760', 'No In-Store/Hotel cross-sell']
+ ],
+ noteZh: '<strong>纯外卖单层客群局限：</strong>如果用户仅在美团点 15–20 元快餐外卖，在遭遇对手百亿补贴袭击时留存防御成本高；美团的核心运营动作就是通过“神会员”将其引导至高客单餐饮、医药闪购与周末堂食。',
+ noteEn: '<strong>Solo Delivery Limit:</strong> Users who only order ¥15–20 meals are costly to defend during promo wars. Meituan uses Shenhuiyuan memberships to migrate them into high-AOV Instashop and weekend dine-in.'
+ },
+ core: {
+ statsZh: [
+ ['典型消费行为', '外卖 + 到店堂食 + 休闲娱乐', '跨场景高频联动'],
+ ['年度留存与防流失力', '~93% (高真实意图粘性)', '点评榜单+即时履约双重绑定'],
+ ['平台年均毛利贡献', '~¥540 / 年', '到店 ~87% 高毛利大幅拉升利润'],
+ ['5年累计单客毛利 LTV', '¥2,480', '约为纯外卖客群的 3.3 倍']
+ ],
+ statsEn: [
+ ['Typical Behavior', 'Delivery + Dine-In + Leisure', 'Cross-scene habit loop'],
+ ['Annual Retention', '~93% (High Intent Lock)', 'Dianping reviews + 30-min grid'],
+ ['Annual Gross Profit', '~¥540 / yr', '~87% GM In-Store boosts margin'],
+ ['5-Year Gross Profit LTV', '¥2,480', '~3.3x Solo Delivery cohort LTV']
+ ],
+ noteZh: '<strong>交叉引流质变点：</strong>当用户把大众点评“必吃榜”找店决策与美团外卖履约结合后，即便竞争对手在咖啡奶茶上撒币，用户依然回到美团完成 &gt;¥30 真实正餐与周末聚餐消费——这正是 2025 补贴战中美团守住 <strong>70%+ 高客单份额</strong>的根源。',
+ noteEn: '<strong>Cross-Sell Inflection:</strong> Combining Dianping discovery with Meituan delivery means users return for &gt;¥30 meals and weekend dining even when rivals subsidize cheap drinks—driving Meituan\'s <strong>70%+ high-AOV share</strong>.'
+ },
+ ultra: {
+ statsZh: [
+ ['典型消费行为', '外卖 + 闪购医药/3C + 小象超市 + 酒旅', '全生活半径一站式托付'],
+ ['年度留存与防流失力', '&gt;97% (家庭刚需锁死)', '习惯“30分钟万物到家”不可逆'],
+ ['平台年均毛利贡献', '~¥1,180+ / 年', '生鲜复购 + 高星酒店 + 闪购'],
+ ['5年累计单客毛利 LTV', '¥5,650+', '约为纯外卖客群的 7.4 倍']
+ ],
+ statsEn: [
+ ['Typical Behavior', 'Delivery + Instashop + Xiaoxiang + Travel', 'Full urban lifestyle OS'],
+ ['Annual Retention', '&gt;97% (Household Habit)', 'Irreversible 30-min convenience'],
+ ['Annual Gross Profit', '~¥1,180+ / yr', 'Grocery repeat + Travel + 3C'],
+ ['5-Year Gross Profit LTV', '¥5,650+', '~7.4x Solo Delivery cohort LTV']
+ ],
+ noteZh: '<strong>全场景家庭年金层：</strong>从深夜急用买药、3C 应急充电线到小象超市一日三餐生鲜买菜与假日酒店预订，美团成为家庭城市生活的“水电煤操作系统”，单客全生命周期毛利跃升至 ¥5,650+ 级别。',
+ noteEn: '<strong>Household Annuity Tier:</strong> From late-night medicine and urgent electronics to daily Xiaoxiang groceries and hotel stays, Meituan becomes an indispensable urban utility with ¥5,650+ 5-year LTV.'
+ }
+ };
+
+ function renderCohort(key) {
+ state.activeCohort = key || 'core';
+ var c = COHORTS[state.activeCohort] || COHORTS.core;
+ var en = isEn();
+ var stats = en ? c.statsEn : c.statsZh;
+ document.getElementById('cohortMetrics').innerHTML = stats.map(function (s, idx) {
+ var isMono = idx > 0 ? ' mono' : '';
+ var fz = idx === 0 ? ' style="font-size:0.90rem;"' : '';
+ return '<div class="bm-cohort-stat"><div class="lbl">' + s[0] + '</div><div class="val' + isMono + '"' + fz + '>' + s[1] + '</div><div class="delta">' + s[2] + '</div></div>';
+ }).join('');
+ document.getElementById('cohortNote').innerHTML = en ? c.noteEn : c.noteZh;
+ }
+
+ function applyTheme(t, silent) {
+ state.theme = (t === 'dark') ? 'dark' : 'light';
+ document.documentElement.setAttribute('data-theme', state.theme);
+ var ic = document.getElementById('appbarThemeIcon');
+ if (ic) {
+ ic.innerHTML = state.theme === 'dark'
+ ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+ : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>';
+ }
+ var sl = document.getElementById('sideThemeLightBtn'), sd = document.getElementById('sideThemeDarkBtn');
+ if (sl) sl.setAttribute('aria-pressed', String(state.theme === 'light'));
+ if (sd) sd.setAttribute('aria-pressed', String(state.theme === 'dark'));
+ drawAllCharts();
+ if (!silent) showToast(isEn() ? (state.theme === 'dark' ? 'Switched to Dark Blueprint' : 'Switched to Light Mode') : (state.theme === 'dark' ? '已切换至深色蓝图模式' : '已切换至 MUI 浅色模式'));
+ }
+
+ function applyLang(lang, silent) {
+ state.lang = (lang === 'en') ? 'en' : 'zh';
+ var en = isEn();
+ document.documentElement.lang = en ? 'en' : 'zh-CN';
+ document.title = en ? TITLE_EN : TITLE_ZH;
+ var zhB = document.getElementById('langZhBtn'), enB = document.getElementById('langEnBtn');
+ if (zhB) { zhB.classList.toggle('active', !en); zhB.setAttribute('aria-pressed', String(!en)); }
+ if (enB) { enB.classList.toggle('active', en); enB.setAttribute('aria-pressed', String(en)); }
+
+ var nodes = document.querySelectorAll('[data-i18n-zh]');
+ for (var i = 0; i < nodes.length; i++) {
+ var val = nodes[i].getAttribute(en ? 'data-i18n-en' : 'data-i18n-zh');
+ if (val !== null) {
+ if (val.indexOf('<span') !== -1) nodes[i].innerHTML = val;
+ else nodes[i].textContent = val;
+ }
+ }
+ var richNodes = document.querySelectorAll('[data-i18n-rich]');
+ for (var r = 0; r < richNodes.length; r++) {
+ var rk = richNodes[r].getAttribute('data-i18n-rich');
+ if (RICH_I18N[rk]) richNodes[r].innerHTML = en ? RICH_I18N[rk].en : RICH_I18N[rk].zh;
+ }
+ var phNodes = document.querySelectorAll('[data-i18n-ph-zh]');
+ for (var p = 0; p < phNodes.length; p++) {
+ phNodes[p].setAttribute('placeholder', phNodes[p].getAttribute(en ? 'data-i18n-ph-en' : 'data-i18n-ph-zh'));
+ }
+ var ariaNodes = document.querySelectorAll('[data-i18n-aria-zh]');
+ for (var a = 0; a < ariaNodes.length; a++) {
+ ariaNodes[a].setAttribute('aria-label', ariaNodes[a].getAttribute(en ? 'data-i18n-aria-en' : 'data-i18n-aria-zh'));
+ }
+ var titleNodes = document.querySelectorAll('[data-i18n-title-zh]');
+ for (var t = 0; t < titleNodes.length; t++) {
+ titleNodes[t].setAttribute('title', titleNodes[t].getAttribute(en ? 'data-i18n-title-en' : 'data-i18n-title-zh'));
+ }
+
+ renderLens(state.activeLens);
+ renderNode(state.activeNode);
+ renderCohort(state.activeCohort);
+ renderProfitLegend();
+ renderCohortLegend();
+ drawAllCharts();
+ if (!silent) showToast(en ? 'Switched to English' : '已切换为中文');
+ }
+
+ var lensTabs = document.getElementById('lensTabs');
+ if (lensTabs) {
+ lensTabs.addEventListener('click', function (e) {
+ var b = e.target.closest('[data-lens]');
+ if (!b) return;
+ var all = lensTabs.querySelectorAll('.mui-seg-btn');
+ for (var i = 0; i < all.length; i++) all[i].classList.toggle('active', all[i] === b);
+ renderLens(parseInt(b.getAttribute('data-lens'), 10) || 0);
+ });
+ }
+
+ var pTrack = document.getElementById('pipelineTrack');
+ if (pTrack) {
+ pTrack.addEventListener('click', function (e) {
+ var btn = e.target.closest('[data-node]');
+ if (!btn) return;
+ var bs = pTrack.querySelectorAll('.bm-node-btn');
+ for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i] === btn);
+ renderNode(parseInt(btn.getAttribute('data-node'), 10) || 0);
+ });
+ }
+
+ var tierFilter = document.getElementById('tierFilter');
+ if (tierFilter) {
+ tierFilter.addEventListener('click', function (e) {
+ var b = e.target.closest('[data-tcat]');
+ if (!b) return;
+ var cat = b.getAttribute('data-tcat');
+ var bs = tierFilter.querySelectorAll('.mui-seg-btn');
+ for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i] === b);
+ var cards = document.querySelectorAll('#tierList [data-tier]');
+ for (var j = 0; j < cards.length; j++) {
+ cards[j].style.display = (cat === 'all' || cards[j].getAttribute('data-tier') === cat) ? '' : 'none';
+ }
+ });
+ }
+
+ var cohortTabs = document.getElementById('cohortTabs');
+ if (cohortTabs) {
+ cohortTabs.addEventListener('click', function (e) {
+ var b = e.target.closest('[data-cohort]');
+ if (!b) return;
+ var bs = cohortTabs.querySelectorAll('.mui-seg-btn');
+ for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i] === b);
+ renderCohort(b.getAttribute('data-cohort'));
+ });
+ }
+
+ var peerFilter = document.getElementById('peerFilter');
+ if (peerFilter) {
+ peerFilter.addEventListener('click', function (e) {
+ var b = e.target.closest('[data-pcat]');
+ if (!b) return;
+ var cat = b.getAttribute('data-pcat');
+ var bs = peerFilter.querySelectorAll('.mui-seg-btn');
+ for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i] === b);
+ var rows = document.querySelectorAll('#peerTable tbody tr');
+ for (var j = 0; j < rows.length; j++) {
+ var rc = rows[j].getAttribute('data-row-cat') || '';
+ rows[j].style.display = (cat === 'all' || rc.indexOf(cat) !== -1) ? '' : 'none';
+ }
+ });
+ }
+
+ function prepCanvas(id) {
+ var c = document.getElementById(id);
+ if (!c) return null;
+ var rect = c.getBoundingClientRect();
+ var w = Math.max(260, rect.width || 500), h = Math.max(140, rect.height || 280);
+ var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+ c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+ var ctx = c.getContext('2d');
+ ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+ ctx.clearRect(0, 0, w, h);
+ return { c: c, ctx: ctx, w: w, h: h };
+ }
+
+ function roundRect(ctx, x, y, w, h, r) {
+ if (w <= 0 || h <= 0) return;
+ var rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+ ctx.beginPath();
+ ctx.moveTo(x + rr, y);
+ ctx.arcTo(x + w, y, x + w, y + h, rr);
+ ctx.arcTo(x + w, y + h, x, y + h, rr);
+ ctx.arcTo(x, y + h, x, y, rr);
+ ctx.arcTo(x, y, x + w, y, rr);
+ ctx.closePath();
+ }
+
+ function drawSmoothLine(ctx, pts) {
+ if (!pts.length) return;
+ ctx.beginPath();
+ ctx.moveTo(pts[0].x, pts[0].y);
+ for (var i = 0; i < pts.length - 1; i++) {
+ var xc = (pts[i].x + pts[i + 1].x) / 2;
+ ctx.bezierCurveTo(xc, pts[i].y, xc, pts[i + 1].y, pts[i + 1].x, pts[i + 1].y);
+ }
+ }
+
+ function drawValueBadge(ctx, text, cx, cy, fgColor, pal) {
+ ctx.save();
+ ctx.font = '700 10.5px "IBM Plex Mono", sans-serif';
+ var tw = ctx.measureText(text).width + 10;
+ var th = 17;
+ ctx.fillStyle = pal.pillBg;
+ roundRect(ctx, cx - tw / 2, cy - th / 2, tw, th, 5);
+ ctx.fill();
+ ctx.strokeStyle = pal.pillBorder; ctx.lineWidth = 1; ctx.stroke();
+ ctx.fillStyle = fgColor; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+ ctx.fillText(text, cx, cy + 0.5);
+ ctx.restore();
+ }
+
+ function renderProfitLegend() {
+ var leg = document.getElementById('profitLegend');
+ if (!leg) return;
+ var en = isEn();
+ if (state.pView === 'waterfall') {
+ leg.innerHTML =
+ '<button type="button" class="legend-pill' + (state.profitSeries.rev ? '' : ' muted') + '" data-p-series="rev"><span class="legend-dot" style="background:var(--mui-primary-main);"></span><span>' + (en ? 'Total Revenue (¥B)' : '集团总营收 (¥B)') + '</span></button>' +
+ '<button type="button" class="legend-pill' + (state.profitSeries.clc ? '' : ' muted') + '" data-p-series="clc"><span class="legend-dot" style="background:var(--mui-success-main);"></span><span>' + (en ? 'CLC Op Profit (¥B)' : '核心本地营业利润 (¥B)') + '</span></button>' +
+ '<button type="button" class="legend-pill' + (state.profitSeries.net ? '' : ' muted') + '" data-p-series="net"><span class="legend-dot" style="background:var(--mui-violet-text);"></span><span>' + (en ? 'GAAP Net Profit (¥B)' : 'GAAP 净利润 (¥B)') + '</span></button>';
+ } else {
+ leg.innerHTML = '<span class="mui-chip mui-chip-success mono">' + (en ? 'Quarterly Turnaround (¥B): Q3 25 (-18.6B) → Q1 26 (-6.8B) → Q2 26 (+2.2B) → Q3 26E' : '季度 V 型扭亏轨迹 (¥B)：25Q3 (-18.6B) → 26Q1 (-6.8B) → 26Q2 (+2.2B)') + '</span>';
+ }
+ }
+
+ var pLegEl = document.getElementById('profitLegend');
+ if (pLegEl) {
+ pLegEl.addEventListener('click', function (e) {
+ var b = e.target.closest('[data-p-series]');
+ if (!b) return;
+ var k = b.getAttribute('data-p-series');
+ state.profitSeries[k] = !state.profitSeries[k];
+ if (!state.profitSeries.rev && !state.profitSeries.clc && !state.profitSeries.net) state.profitSeries[k] = true;
+ renderProfitLegend();
+ drawProfitCanvas();
+ });
+ }
+
+ function renderCohortLegend() {
+ var leg = document.getElementById('cohortLegend');
+ if (!leg) return;
+ var en = isEn();
+ if (state.cView === 'ltv') {
+ leg.innerHTML =
+ '<button type="button" class="legend-pill' + (state.cohortSeries.ultra ? '' : ' muted') + '" data-c-series="ultra"><span class="legend-dot" style="background:var(--mui-violet-text);"></span><span>' + (en ? 'Full Household' : '神会员全家桶家庭') + '</span></button>' +
+ '<button type="button" class="legend-pill' + (state.cohortSeries.core ? '' : ' muted') + '" data-c-series="core"><span class="legend-dot" style="background:var(--mui-primary-main);"></span><span>' + (en ? 'Delivery + In-Store Duo' : '外卖+到店双栖户') + '</span></button>' +
+ '<button type="button" class="legend-pill' + (state.cohortSeries.solo ? '' : ' muted') + '" data-c-series="solo"><span class="legend-dot" style="background:var(--mui-warning-main);"></span><span>' + (en ? 'Delivery-Only' : '纯外卖低客单户') + '</span></button>';
+ } else {
+ leg.innerHTML =
+ '<span class="mui-chip mui-chip-primary mono">' + (en ? 'Light Bar: Overall GTV Share (%)' : '浅色柱：整体外卖 GTV 份额 (%)') + '</span>' +
+ '<span class="mui-chip mui-chip-success mono">' + (en ? 'Solid Bar: >¥30 High-Value Order Share (%)' : '深色柱：客单价 >¥30 真实盈利单份额 (%)') + '</span>';
+ }
+ }
+
+ var cLegEl = document.getElementById('cohortLegend');
+ if (cLegEl) {
+ cLegEl.addEventListener('click', function (e) {
+ var b = e.target.closest('[data-c-series]');
+ if (!b) return;
+ var k = b.getAttribute('data-c-series');
+ state.cohortSeries[k] = !state.cohortSeries[k];
+ if (!state.cohortSeries.ultra && !state.cohortSeries.core && !state.cohortSeries.solo) state.cohortSeries[k] = true;
+ renderCohortLegend();
+ drawCohortCanvas();
+ });
+ }
+
+ function drawProfitCanvas() {
+ var env = prepCanvas('profitCanvas');
+ if (!env) return;
+ var ctx = env.ctx, w = env.w, h = env.h, pal = getPalette(), en = isEn();
+ hitRegions.profitCanvas = [];
+ var pad = { top: 28, right: 20, bottom: 42, left: 52 };
+ var pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+
+ if (state.pView === 'waterfall') {
+ var yrs = ['FY2022', 'FY2023', 'FY2024', 'FY2025'];
+ var rev = [220.0, 276.7, 337.6, 364.9];
+ var clc = [29.5, 38.7, 52.4, -6.9];
+ var net = [-6.7, 13.9, 35.8, -23.4];
+ var minV = -40, maxV = 400;
+ for (var g = 0; g <= 4; g++) {
+ var gv = minV + ((maxV - minV) / 4) * g, gy = pad.top + ph - (g / 4) * ph;
+ ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+ ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(pad.left + pw, gy); ctx.stroke();
+ ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+ ctx.fillText('¥' + gv.toFixed(0) + 'B', pad.left - 6, gy + 4);
+ }
+ var zeroY = pad.top + ph - ((0 - minV) / (maxV - minV)) * ph;
+ ctx.strokeStyle = pal.sub; ctx.lineWidth = 1.2;
+ ctx.beginPath(); ctx.moveTo(pad.left, zeroY); ctx.lineTo(pad.left + pw, zeroY); ctx.stroke();
+
+ var slot = pw / yrs.length, bw = Math.min(26, slot * 0.22);
+ yrs.forEach(function (y, i) {
+ var cx = pad.left + i * slot + slot / 2;
+ if (state.hover.profitCanvas === i) {
+ ctx.fillStyle = pal.hoverBand;
+ roundRect(ctx, pad.left + i * slot + 3, pad.top, slot - 6, ph, 7); ctx.fill();
+ }
+ function drawBar(val, offset, col) {
+ var yVal = pad.top + ph - ((val - minV) / (maxV - minV)) * ph;
+ var yt = Math.min(yVal, zeroY), bh = Math.max(4, Math.abs(zeroY - yVal));
+ ctx.fillStyle = val < 0 ? pal.red : col;
+ roundRect(ctx, cx + offset - bw / 2, yt, bw, bh, 4); ctx.fill();
+ drawValueBadge(ctx, (val >= 0 ? '' : '-') + '¥' + Math.abs(val).toFixed(0) + 'B', cx + offset, val >= 0 ? yt - 11 : yt + bh + 11, val < 0 ? pal.red : col, pal);
+ }
+ if (state.profitSeries.rev) drawBar(rev[i], -bw - 4, pal.blue);
+ if (state.profitSeries.clc) drawBar(clc[i], 0, pal.green);
+ if (state.profitSeries.net) drawBar(net[i], bw + 4, pal.violet);
+
+ ctx.fillStyle = pal.sub; ctx.font = '700 11px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+ ctx.fillText(y, cx, pad.top + ph + 20);
+ hitRegions.profitCanvas.push({
+ idx: i, x: pad.left + i * slot, y: pad.top, w: slot, h: ph + 26,
+ title: y + (en ? ' Financial Cycle' : ' 财务周期表现'),
+ body: (en ? 'Rev: ¥' : '总营收: ¥') + rev[i] + 'B · ' + (en ? 'CLC Op: ¥' : '核心本地利润: ¥') + clc[i] + 'B · ' + (en ? 'GAAP Net: ¥' : 'GAAP净利: ¥') + net[i] + 'B'
+ });
+ });
+ } else {
+ var qs = ['25Q3', '25Q4', '26Q1', '26Q2', '26Q3E'];
+ var qRev = [95.5, 97.6, 91.0, 104.6, 113.1];
+ var qNet = [-18.6, -5.2, -6.8, 2.2, 0.7];
+ var minQ = -25, maxQ = 130;
+ for (var k = 0; k <= 4; k++) {
+ var kv = minQ + ((maxQ - minQ) / 4) * k, ky = pad.top + ph - (k / 4) * ph;
+ ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.left, ky); ctx.lineTo(pad.left + pw, ky); ctx.stroke();
+ ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+ ctx.fillText('¥' + kv.toFixed(0) + 'B', pad.left - 6, ky + 4);
+ }
+ var zY = pad.top + ph - ((0 - minQ) / (maxQ - minQ)) * ph;
+ ctx.strokeStyle = pal.sub; ctx.lineWidth = 1.2;
+ ctx.beginPath(); ctx.moveTo(pad.left, zY); ctx.lineTo(pad.left + pw, zY); ctx.stroke();
+
+ var qSlot = pw / qs.length, qBw = Math.min(34, qSlot * 0.36);
+ qs.forEach(function (q, i) {
+ var cx = pad.left + i * qSlot + qSlot / 2;
+ if (state.hover.profitCanvas === i) {
+ ctx.fillStyle = pal.hoverBand;
+ roundRect(ctx, pad.left + i * qSlot + 3, pad.top, qSlot - 6, ph, 7); ctx.fill();
+ }
+ var ry = pad.top + ph - ((qRev[i] - minQ) / (maxQ - minQ)) * ph;
+ ctx.fillStyle = pal.blueSoft;
+ roundRect(ctx, cx - qBw - 2, ry, qBw, zY - ry, 5); ctx.fill();
+ drawValueBadge(ctx, '¥' + qRev[i].toFixed(1) + 'B', cx - qBw / 2 - 2, ry - 11, pal.blue, pal);
+
+ var ny = pad.top + ph - ((qNet[i] - minQ) / (maxQ - minQ)) * ph;
+ var nyt = Math.min(ny, zY), nbh = Math.max(4, Math.abs(zY - ny));
+ ctx.fillStyle = qNet[i] >= 0 ? pal.green : pal.red;
+ roundRect(ctx, cx + 2, nyt, qBw, nbh, 5); ctx.fill();
+ drawValueBadge(ctx, (qNet[i] >= 0 ? '+' : '-') + '¥' + Math.abs(qNet[i]).toFixed(1) + 'B', cx + qBw / 2 + 2, qNet[i] >= 0 ? nyt - 11 : nyt + nbh + 11, qNet[i] >= 0 ? pal.green : pal.red, pal);
+
+ ctx.fillStyle = pal.sub; ctx.font = '700 11px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+ ctx.fillText(q, cx, pad.top + ph + 20);
+ hitRegions.profitCanvas.push({
+ idx: i, x: pad.left + i * qSlot, y: pad.top, w: qSlot, h: ph + 26,
+ title: q + (en ? ' Turnaround' : ' 季度业绩轨迹'),
+ body: (en ? 'Revenue: ¥' : '单季营收: ¥') + qRev[i].toFixed(1) + 'B · ' + (en ? 'Net Profit/Loss: ¥' : '净利润/亏损: ¥') + qNet[i].toFixed(1) + 'B'
+ });
+ });
+ }
+ }
+
+ function drawCohortCanvas() {
+ var env = prepCanvas('cohortCanvas');
+ if (!env) return;
+ var ctx = env.ctx, w = env.w, h = env.h, pal = getPalette(), en = isEn();
+ hitRegions.cohortCanvas = [];
+ var pad = { top: 28, right: 24, bottom: 42, left: 54 };
+ var pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+
+ if (state.cView === 'ltv') {
+ var xLbls = en ? ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'] : ['首年 Y1', '第2年 Y2', '第3年 Y3', '第4年 Y4', '第5年 Y5'];
+ var solo = [180, 340, 490, 630, 760];
+ var core = [540, 1040, 1530, 2010, 2480];
+ var ultra = [1180, 2310, 3440, 4560, 5650];
+ var maxL = 6200;
+ for (var g = 0; g <= 4; g++) {
+ var gv = (maxL / 4) * g, gy = pad.top + ph - (g / 4) * ph;
+ ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(pad.left + pw, gy); ctx.stroke();
+ ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+ ctx.fillText('¥' + gv.toFixed(0), pad.left - 8, gy + 4);
+ }
+ var stepX = pw / (xLbls.length - 1);
+ xLbls.forEach(function (lb, idx) {
+ var px = pad.left + idx * stepX;
+ if (state.hover.cohortCanvas === idx) {
+ ctx.save(); ctx.strokeStyle = pal.blue; ctx.setLineDash([3, 3]);
+ ctx.beginPath(); ctx.moveTo(px, pad.top); ctx.lineTo(px, pad.top + ph); ctx.stroke(); ctx.restore();
+ }
+ ctx.fillStyle = pal.tick; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
+ ctx.fillText(lb, px, pad.top + ph + 20);
+ hitRegions.cohortCanvas.push({
+ idx: idx, x: px - stepX / 2, y: pad.top, w: stepX, h: ph + 26,
+ title: lb + (en ? ' Cumulative Gross Profit LTV' : ' 累计单客毛利 LTV'),
+ body: (en ? 'Household: ¥' : '全家桶: ¥') + ultra[idx] + ' · ' + (en ? 'Duo: ¥' : '双栖户: ¥') + core[idx] + ' · ' + (en ? 'Solo: ¥' : '纯外卖: ¥') + solo[idx]
+ });
+ });
+ function drawCurve(arr, col, fillTop) {
+ var pts = arr.map(function (v, idx) { return { x: pad.left + idx * stepX, y: pad.top + ph - (v / maxL) * ph, v: v }; });
+ ctx.save(); drawSmoothLine(ctx, pts);
+ ctx.lineTo(pts[pts.length - 1].x, pad.top + ph); ctx.lineTo(pts[0].x, pad.top + ph); ctx.closePath();
+ var ag = ctx.createLinearGradient(0, pad.top, 0, pad.top + ph);
+ ag.addColorStop(0, fillTop); ag.addColorStop(1, 'rgba(0,0,0,0)');
+ ctx.fillStyle = ag; ctx.fill(); ctx.restore();
+ ctx.strokeStyle = col; ctx.lineWidth = 2.6; drawSmoothLine(ctx, pts); ctx.stroke();
+ pts.forEach(function (pt, idx) {
+ var isHov = state.hover.cohortCanvas === idx;
+ if (isHov) { ctx.fillStyle = fillTop; ctx.beginPath(); ctx.arc(pt.x, pt.y, 9, 0, Math.PI * 2); ctx.fill(); }
+ ctx.fillStyle = pal.pillBg; ctx.beginPath(); ctx.arc(pt.x, pt.y, 5, 0, Math.PI * 2); ctx.fill();
+ ctx.fillStyle = col; ctx.beginPath(); ctx.arc(pt.x, pt.y, isHov ? 4.6 : 3.6, 0, Math.PI * 2); ctx.fill();
+ if (idx === 4 || isHov) drawValueBadge(ctx, '¥' + pt.v, idx === 4 ? pt.x - 18 : pt.x, pt.y - 13, col, pal);
+ });
+ }
+ if (state.cohortSeries.ultra) drawCurve(ultra, pal.violet, 'rgba(124, 58, 237, 0.18)');
+ if (state.cohortSeries.core) drawCurve(core, pal.blue, 'rgba(0, 115, 230, 0.16)');
+ if (state.cohortSeries.solo) drawCurve(solo, pal.amber, 'rgba(217, 119, 6, 0.14)');
+ } else {
+ var vendors = [
+ { name: en ? 'Meituan' : '美团外卖', gtv: 63.0, high: 72.0, col: pal.blue },
+ { name: en ? 'Taobao/Ele.me' : '淘宝闪购/饿了么', gtv: 29.0, high: 22.0, col: pal.amber },
+ { name: en ? 'JD Delivery' : '京东外卖', gtv: 8.0, high: 6.0, col: pal.red }
+ ];
+ var slot = pw / vendors.length;
+ for (var k = 0; k <= 4; k++) {
+ var kv = k * 25, ky = pad.top + ph - (k / 4) * ph;
+ ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.left, ky); ctx.lineTo(pad.left + pw, ky); ctx.stroke();
+ ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+ ctx.fillText(kv + '%', pad.left - 8, ky + 4);
+ }
+ vendors.forEach(function (v, idx) {
+ var cx = pad.left + idx * slot + slot / 2, bw = Math.min(36, slot * 0.28);
+ var uh = (v.gtv / 100) * ph, prh = (v.high / 100) * ph;
+ if (state.hover.cohortCanvas === idx) {
+ ctx.fillStyle = pal.hoverBand;
+ roundRect(ctx, pad.left + idx * slot + 4, pad.top, slot - 8, ph, 7); ctx.fill();
+ }
+ ctx.fillStyle = pal.blueSoft;
+ roundRect(ctx, cx - bw - 4, pad.top + ph - uh, bw, uh, 5); ctx.fill();
+ ctx.fillStyle = v.col;
+ roundRect(ctx, cx + 4, pad.top + ph - prh, bw, prh, 5); ctx.fill();
+ drawValueBadge(ctx, v.gtv + '%', cx - bw / 2 - 4, pad.top + ph - uh - 12, pal.sub, pal);
+ drawValueBadge(ctx, v.high + '%', cx + bw / 2 + 4, pad.top + ph - prh - 12, v.col, pal);
+ ctx.fillStyle = pal.sub; ctx.font = '600 11px sans-serif'; ctx.textAlign = 'center';
+ ctx.fillText(v.name, cx, pad.top + ph + 20);
+ hitRegions.cohortCanvas.push({
+ idx: idx, x: pad.left + idx * slot, y: pad.top, w: slot, h: ph + 26,
+ title: v.name,
+ body: en ? ('Overall GTV Share ~' + v.gtv + '% vs. >¥30 Order Share ~' + v.high + '%') : ('整体 GTV 份额 ~' + v.gtv + '% vs 客单价>¥30订单份额 ~' + v.high + '%')
+ });
+ });
+ }
+ }
+
+ function drawCapitalCanvas() {
+ var env = prepCanvas('capitalCanvas');
+ if (!env) return;
+ var ctx = env.ctx, w = env.w, h = env.h, pal = getPalette(), en = isEn();
+ hitRegions.capitalCanvas = [];
+ var pad = { top: 28, right: 20, bottom: 42, left: 54 };
+ var pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+
+ if (state.kView === 'shares') {
+ var items = [
+ { lbl: en ? 'Cash & Equiv' : '现金及等价物', val: 104.7, col: pal.blue, tip: en ? 'Q2 2026 Cash & cash equivalents: ¥104.7B' : 'Q2 2026 账面现金及等价物: ¥104.7B' },
+ { lbl: en ? 'Treasury Inv.' : '短期理财存款', val: 63.6, col: pal.green, tip: en ? 'Q2 2026 Short-term treasury investments: ¥63.6B (Total Cash ¥168.3B)' : 'Q2 2026 短期理财及存款: ¥63.6B（现金储备合计 ¥168.3B）' },
+ { lbl: en ? 'Tech Equity' : '硬科技战投池', val: 77.3, col: pal.violet, tip: en ? 'Fair value of 40+ tech investments (Zhipu AI, Unitree, Li Auto, Moonshot): ¥77.3B' : '40+ 硬科技与大模型股权组合公允价值: ¥77.3B（含智谱/宇树/理想/月之暗面）' },
+ { lbl: en ? 'FY25 R&D' : 'FY25 研发投入', val: 26.0, col: pal.amber, tip: en ? 'FY2025 R&D hit record ¥26.0B (+23% YoY), betting on Physical AI &amp; drones' : 'FY2025 全年研发投入创纪录达 ¥26.0B (+23% YoY)，重点投向 AI 与无人机' }
+ ];
+ var maxS = 125;
+ for (var g = 0; g <= 4; g++) {
+ var sv = (maxS / 4) * g, sy = pad.top + ph - (g / 4) * ph;
+ ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.left, sy); ctx.lineTo(pad.left + pw, sy); ctx.stroke();
+ ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+ ctx.fillText('¥' + sv.toFixed(0) + 'B', pad.left - 6, sy + 4);
+ }
+ var slot = pw / items.length, bw = Math.min(48, slot * 0.54);
+ items.forEach(function (it, i) {
+ var cx = pad.left + i * slot + slot / 2, x = cx - bw / 2;
+ var bh = (it.val / maxS) * ph, yTop = pad.top + ph - bh;
+ if (state.hover.capitalCanvas === i) {
+ ctx.fillStyle = pal.hoverBand;
+ roundRect(ctx, pad.left + i * slot + 2, pad.top, slot - 4, ph, 7); ctx.fill();
+ }
+ ctx.fillStyle = it.col;
+ roundRect(ctx, x, yTop, bw, bh, 6); ctx.fill();
+ if (state.hover.capitalCanvas === i) { ctx.strokeStyle = pal.text; ctx.lineWidth = 1.5; ctx.stroke(); }
+ drawValueBadge(ctx, '¥' + it.val.toFixed(1) + 'B', cx, yTop - 12, it.col, pal);
+ ctx.fillStyle = pal.tick; ctx.font = '600 11px sans-serif'; ctx.textAlign = 'center';
+ ctx.fillText(it.lbl, cx, pad.top + ph + 20);
+ hitRegions.capitalCanvas.push({ idx: i, x: pad.left + i * slot, y: pad.top, w: slot, h: ph + 26, title: it.lbl, body: it.tip });
+ });
+ } else {
+ var peers = [
+ { name: 'Meituan (3690.HK)', ccc: -28, col: pal.green, tip: en ? 'Upfront user payment + periodic merchant settlement = ~-28d negative float' : '用户下单即刻收款 + 商户定期结算 = 约 -28天负现金转换周期浮存金' },
+ { name: 'Alibaba (9988.HK)', ccc: -18, col: pal.blue, tip: en ? 'Marketplace escrow &amp; merchant payables yield negative CCC' : '平台担保交易及商家账期形成负营运资本' },
+ { name: 'DoorDash (DASH)', ccc: -12, col: pal.violet, tip: en ? 'Pure delivery marketplace float' : '北美纯外卖平台周转账期' },
+ { name: 'JD.com (9618.HK)', ccc: 14, col: pal.amber, tip: en ? '1P self-operated warehousing carries physical inventory days' : '自营仓储重资产模式需承担存货周转天数' }
+ ];
+ var zeroX = pad.left + pw * 0.45;
+ ctx.strokeStyle = pal.sub; ctx.lineWidth = 1.2;
+ ctx.beginPath(); ctx.moveTo(zeroX, pad.top); ctx.lineTo(zeroX, pad.top + ph); ctx.stroke();
+ var rowH = ph / peers.length;
+ peers.forEach(function (it, idx) {
+ var cy = pad.top + idx * rowH + rowH / 2, bh = 22, scale = (pw * 0.42) / 35;
+ var barLen = Math.abs(it.ccc) * scale, bx = it.ccc < 0 ? (zeroX - barLen) : zeroX;
+ if (state.hover.capitalCanvas === idx) {
+ ctx.fillStyle = pal.hoverBand;
+ roundRect(ctx, 4, cy - rowH / 2 + 2, w - 8, rowH - 4, 8); ctx.fill();
+ }
+ ctx.fillStyle = it.col;
+ roundRect(ctx, bx, cy - bh / 2, barLen, bh, 5); ctx.fill();
+ ctx.fillStyle = pal.text; ctx.font = 'bold 11px "IBM Plex Mono", monospace';
+ ctx.textAlign = it.ccc < 0 ? 'right' : 'left';
+ ctx.fillText((it.ccc > 0 ? '+' : '') + it.ccc + (en ? ' d' : ' 天'), it.ccc < 0 ? bx - 6 : bx + barLen + 6, cy + 4);
+ ctx.fillStyle = pal.sub; ctx.font = '600 11px sans-serif'; ctx.textAlign = 'left';
+ ctx.fillText(it.name, pad.left, cy - 15);
+ hitRegions.capitalCanvas.push({ idx: idx, x: 0, y: cy - rowH / 2, w: w, h: rowH, title: it.name + ' CCC', body: it.tip });
+ });
+ }
+ }
+
+ var simData = { eps: [3.2, 5.8, 7.9, 10.1, 12.3], rev: [418, 466, 520, 580, 680] };
+ function drawSimMiniCanvas() {
+ var env = prepCanvas('simMiniCanvas');
+ if (!env) return;
+ var ctx = env.ctx, w = env.w, h = env.h, pal = getPalette(), en = isEn();
+ hitRegions.simMiniCanvas = [];
+ var pad = { top: 24, right: 22, bottom: 26, left: 46 };
+ var pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+ var yrs = ['2027E', '2028E', '2029E', '2030E', '2031E'];
+ var arr = simData.eps;
+ var maxE = Math.max(15, Math.ceil(Math.max.apply(null, arr) * 1.15));
+ ctx.strokeStyle = pal.grid;
+ ctx.beginPath(); ctx.moveTo(pad.left, pad.top + ph); ctx.lineTo(pad.left + pw, pad.top + ph); ctx.stroke();
+
+ var pts = arr.map(function (v, i) {
+ return { x: pad.left + (i / 4) * pw, y: pad.top + ph - (v / maxE) * ph, v: v };
+ });
+
+ ctx.save(); drawSmoothLine(ctx, pts);
+ ctx.lineTo(pts[pts.length - 1].x, pad.top + ph); ctx.lineTo(pts[0].x, pad.top + ph); ctx.closePath();
+ var ag = ctx.createLinearGradient(0, pad.top, 0, pad.top + ph);
+ ag.addColorStop(0, 'rgba(0, 115, 230, 0.24)'); ag.addColorStop(1, 'rgba(0, 115, 230, 0.01)');
+ ctx.fillStyle = ag; ctx.fill(); ctx.restore();
+
+ ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.6;
+ drawSmoothLine(ctx, pts); ctx.stroke();
+
+ var slot = pw / 4;
+ pts.forEach(function (pt, i) {
+ var isHov = state.hover.simMiniCanvas === i;
+ if (isHov) {
+ ctx.save(); ctx.strokeStyle = pal.blue; ctx.setLineDash([3, 3]);
+ ctx.beginPath(); ctx.moveTo(pt.x, pad.top); ctx.lineTo(pt.x, pad.top + ph); ctx.stroke(); ctx.restore();
+ ctx.fillStyle = 'rgba(0, 115, 230, 0.20)'; ctx.beginPath(); ctx.arc(pt.x, pt.y, 9, 0, Math.PI * 2); ctx.fill();
+ }
+ ctx.fillStyle = (i === 4) ? pal.green : pal.blue;
+ ctx.beginPath(); ctx.arc(pt.x, pt.y, isHov ? 5.2 : 4, 0, Math.PI * 2); ctx.fill();
+ drawValueBadge(ctx, '¥' + pt.v.toFixed(2), pt.x, pt.y - 13, (i === 4) ? pal.green : pal.blue, pal);
+ ctx.fillStyle = pal.tick; ctx.font = '10px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+ ctx.fillText(yrs[i], pt.x, pad.top + ph + 16);
+ hitRegions.simMiniCanvas.push({
+ idx: i, x: pt.x - slot / 2, y: pad.top, w: slot, h: ph + 24,
+ title: yrs[i] + (en ? ' Projected EPS' : ' 推演 EPS'),
+ body: (en ? 'Adj. EPS: ¥' : '经调整 EPS: ¥') + pt.v.toFixed(2) + (en ? ' · Est. Revenue: ¥' : ' · 推演营收: ¥') + Math.round(simData.rev[i]) + 'B'
+ });
+ });
+ }
+
+ function runSimulator() {
+ var clcOpm = parseFloat(document.getElementById('inpSvcCagr').value) / 100;
+ var gRev = parseFloat(document.getElementById('inpProdCagr').value) / 100;
+ var buy = parseFloat(document.getElementById('inpBuyRate').value) / 100;
+ document.getElementById('lblSvcCagr').textContent = (clcOpm * 100).toFixed(1) + '%';
+ document.getElementById('lblProdCagr').textContent = (gRev * 100).toFixed(1) + '%';
+ document.getElementById('lblBuyRate').textContent = (buy * 100).toFixed(1) + '%';
+
+ var rev = 395.0, shares = 6.17;
+ var epsArr = [], revArr = [];
+ for (var y = 1; y <= 5; y++) {
+ rev *= (1 + gRev);
+ shares *= (1 - buy);
+ var clcShare = 0.68;
+ var newBizMargin = -0.04 + y * 0.012;
+ var blendedMargin = clcShare * (clcOpm * (0.55 + y * 0.09)) + (1 - clcShare) * newBizMargin - 0.02;
+ var netInc = Math.max(8.0, rev * blendedMargin);
+ epsArr.push(netInc / shares);
+ revArr.push(rev);
+ }
+ var fy31Rev = revArr[4];
+ var fy31Net = epsArr[4] * shares;
+ var fy31Eps = epsArr[4];
+ var mcapT = (fy31Net * 18) / 1000;
+
+ document.getElementById('simRevOut').textContent = '¥' + Math.round(fy31Rev) + 'B';
+ document.getElementById('simGmOut').textContent = '¥' + fy31Net.toFixed(1) + 'B';
+ document.getElementById('simEpsOut').textContent = '¥' + fy31Eps.toFixed(2);
+ document.getElementById('simCagrOut').textContent = '¥' + mcapT.toFixed(2) + 'T';
+ simData.eps = epsArr;
+ simData.rev = revArr;
+ drawSimMiniCanvas();
+ }
+
+ ['inpSvcCagr', 'inpProdCagr', 'inpBuyRate'].forEach(function (id) {
+ var el = document.getElementById(id);
+ if (el) el.addEventListener('input', runSimulator);
+ });
+
+ var PRESETS = { bear: { s: 11.5, p: 6.5, b: 1.0 }, base: { s: 16.5, p: 11.5, b: 2.0 }, bull: { s: 20.0, p: 15.0, b: 3.0 } };
+ var simPresets = document.getElementById('simPresets');
+ if (simPresets) {
+ simPresets.addEventListener('click', function (e) {
+ var b = e.target.closest('[data-preset]');
+ if (!b) return;
+ var k = b.getAttribute('data-preset');
+ var bs = simPresets.querySelectorAll('.mui-seg-btn');
+ for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i] === b);
+ var pr = PRESETS[k] || PRESETS.base;
+ document.getElementById('inpSvcCagr').value = pr.s;
+ document.getElementById('inpProdCagr').value = pr.p;
+ document.getElementById('inpBuyRate').value = pr.b;
+ runSimulator();
+ });
+ }
+
+ function bindChartTab(groupId, attr, stateKey, drawFn) {
+ var g = document.getElementById(groupId);
+ if (!g) return;
+ g.addEventListener('click', function (e) {
+ var b = e.target.closest('[' + attr + ']');
+ if (!b) return;
+ state[stateKey] = b.getAttribute(attr);
+ var bs = g.querySelectorAll('.mui-seg-btn');
+ for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i] === b);
+ if (groupId === 'pChartTabs') renderProfitLegend();
+ if (groupId === 'cChartTabs') renderCohortLegend();
+ drawFn();
+ });
+ }
+ bindChartTab('pChartTabs', 'data-pview', 'pView', drawProfitCanvas);
+ bindChartTab('cChartTabs', 'data-cview', 'cView', drawCohortCanvas);
+ bindChartTab('kChartTabs', 'data-kview', 'kView', drawCapitalCanvas);
+
+ function bindHoverTooltip(canvasId, redrawFn) {
+ var c = document.getElementById(canvasId), tip = document.getElementById('chartTooltip');
+ if (!c || !tip) return;
+ function handlePtr(clientX, clientY) {
+ var r = c.getBoundingClientRect();
+ var mx = clientX - r.left, my = clientY - r.top;
+ var list = hitRegions[canvasId] || [], hit = null;
+ for (var i = 0; i < list.length; i++) {
+ var rg = list[i];
+ if (mx >= rg.x && mx <= rg.x + rg.w && my >= rg.y && my <= rg.y + rg.h) { hit = rg; break; }
+ }
+ var nextIdx = hit ? hit.idx : -1;
+ if (state.hover[canvasId] !== nextIdx) { state.hover[canvasId] = nextIdx; redrawFn(); }
+ if (hit) {
+ tip.innerHTML = '<div style="font-weight:800;color:var(--mui-primary-lighter);margin-bottom:2px;">' + hit.title + '</div><div>' + hit.body + '</div>';
+ tip.style.display = 'block';
+ tip.style.left = Math.min(window.innerWidth - 305, Math.max(12, clientX + 14)) + 'px';
+ tip.style.top = Math.min(window.innerHeight - tip.offsetHeight - 12, Math.max(12, clientY - 28)) + 'px';
+ } else { tip.style.display = 'none'; }
+ }
+ c.addEventListener('mousemove', function (ev) { handlePtr(ev.clientX, ev.clientY); });
+ c.addEventListener('touchstart', function (ev) { if (ev.touches[0]) handlePtr(ev.touches[0].clientX, ev.touches[0].clientY); }, { passive: true });
+ c.addEventListener('touchmove', function (ev) { if (ev.touches[0]) handlePtr(ev.touches[0].clientX, ev.touches[0].clientY); }, { passive: true });
+ c.addEventListener('mouseleave', function () {
+ if (state.hover[canvasId] !== -1) { state.hover[canvasId] = -1; redrawFn(); }
+ tip.style.display = 'none';
+ });
+ }
+ bindHoverTooltip('profitCanvas', drawProfitCanvas);
+ bindHoverTooltip('cohortCanvas', drawCohortCanvas);
+ bindHoverTooltip('capitalCanvas', drawCapitalCanvas);
+ bindHoverTooltip('simMiniCanvas', drawSimMiniCanvas);
+
+ function drawAllCharts() {
+ drawProfitCanvas();
+ drawCohortCanvas();
+ drawCapitalCanvas();
+ drawSimMiniCanvas();
+ }
+
+ var QUICK_ZH = [
+ { id: 'mod-deck', t: 'M0 双栏指挥舱与核心公式', s: 'Q2 2026 ¥104.6B 营收 · ¥1,683亿现金 · 高频带低频漏斗' },
+ { id: 'mod-pipeline', t: 'M1 五阶商业价值传导沙盘', s: '超脑调度 → 跨品类导流 → 87%毛利到店 → 闪购/小象 → 战投' },
+ { id: 'mod-profit-pool', t: 'M2 利润池周期与四层收入拆解', s: 'FY22–Q2 2026 盈利V型修复 · 广告/佣金/配送/自营' },
+ { id: 'mod-cohort', t: 'M3 交叉引流棘轮与单客 LTV', s: '纯外卖 vs 双栖户 vs 全家桶 · 70%+ 高客单份额防守' },
+ { id: 'mod-capital', t: 'M4 现金堡垒、战投股权与复利推演', s: '¥1,683亿现金 · ¥773亿硬科技股权 · FY31 盈利模拟' },
+ { id: 'mod-matrix', t: 'M5 海内外巨头对标矩阵与风险压测', s: '美团 vs 阿里/京东/抖音/DoorDash/Uber' }
+ ];
+ var QUICK_EN = [
+ { id: 'mod-deck', t: 'M0 Command Deck & Economic Formula', s: 'Q2 2026 ¥104.6B Rev · ¥168.3B Cash · High-to-Low Funnel' },
+ { id: 'mod-pipeline', t: 'M1 5-Node Value-Chain Pipeline', s: 'Dispatch → Cross-Sell → 87% GM In-Store → Instashop → Equity' },
+ { id: 'mod-profit-pool', t: 'M2 Profit Cycle & 4-Tier Revenue Stack', s: 'FY22–Q2 2026 V-Turnaround · Ads/Commissions/Delivery/1P' },
+ { id: 'mod-cohort', t: 'M3 Cross-Sell Ratchet & Cohort LTV', s: 'Solo vs. Duo vs. Household · 70%+ High-AOV Defense' },
+ { id: 'mod-capital', t: 'M4 Cash Fortress, Hard-Tech &amp; Simulator', s: '¥168.3B Cash · ¥77.3B Portfolio · FY31 Compounder' },
+ { id: 'mod-matrix', t: 'M5 Peer Matrix & Stress Audit', s: 'Meituan vs. Alibaba/JD/Douyin/DoorDash/Uber' }
+ ];
+ var qInput = document.getElementById('quickJumpInput'), qPop = document.getElementById('quickJumpPopover');
+ function renderQuick(q) {
+ if (!qPop) return;
+ var kw = (q || '').trim().toLowerCase();
+ var src = isEn() ? QUICK_EN : QUICK_ZH;
+ var matched = src.filter(function (it, idx) {
+ var z = QUICK_ZH[idx], e = QUICK_EN[idx];
+ return !kw || (z.t + ' ' + z.s + ' ' + e.t + ' ' + e.s).toLowerCase().indexOf(kw) !== -1;
+ });
+ qPop.innerHTML = matched.map(function (it) {
+ return '<button type="button" class="quick-jump-item" data-jump="#' + it.id + '"><span class="quick-jump-item-title">' + it.t + '</span><span class="quick-jump-item-sub">' + it.s + '</span></button>';
+ }).join('');
+ qPop.classList.toggle('open', matched.length > 0);
+ }
+ if (qInput && qPop) {
+ qInput.addEventListener('focus', function () { renderQuick(qInput.value); });
+ qInput.addEventListener('input', function () { renderQuick(qInput.value); });
+ qPop.addEventListener('click', function (e) {
+ var jb = e.target.closest('[data-jump]');
+ if (!jb) return;
+ var el = document.querySelector(jb.getAttribute('data-jump'));
+ if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+ qPop.classList.remove('open');
+ });
+ document.addEventListener('click', function (e) {
+ if (!e.target.closest('.quick-search-wrap')) qPop.classList.remove('open');
+ });
+ }
+ document.addEventListener('keydown', function (e) {
+ if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (qInput) qInput.focus(); }
+ });
+
+ var sbBtn = document.getElementById('sidebarToggleBtn'), sb = document.getElementById('muiSidebar'), bd = document.getElementById('drawerBackdrop');
+ if (sbBtn && sb && bd) {
+ sbBtn.addEventListener('click', function () {
+ if (window.innerWidth >= 1024) {
+ var col = document.documentElement.getAttribute('data-sidebar-collapsed') !== '1';
+ if (col) document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+ else document.documentElement.removeAttribute('data-sidebar-collapsed');
+ setTimeout(drawAllCharts, 60);
+ } else {
+ var open = sb.classList.toggle('open'); bd.classList.toggle('open', open);
+ }
+ });
+ bd.addEventListener('click', function () { sb.classList.remove('open'); bd.classList.remove('open'); });
+ }
+
+ document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); try { localStorage.setItem(STORAGE_THEME_KEY, 'light'); } catch (e) {} });
+ document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); try { localStorage.setItem(STORAGE_THEME_KEY, 'dark'); } catch (e) {} });
+ document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
+ document.getElementById('sideExportBtn').addEventListener('click', function () {
+ var url = URL.createObjectURL(new Blob(['<!doctype html>\n', document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));
+ var link = document.createElement('a');
+ link.href = url; link.download = 'Meituan_Business_Model_Analysis.html';
+ document.body.appendChild(link); link.click(); document.body.removeChild(link);
+ setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+ showToast(isEn() ? 'Exported Meituan_Business_Model_Analysis.html' : '已导出独立网页 Meituan_Business_Model_Analysis.html');
+ });
+
+ window.addEventListener('scroll', function () {
+ var bar = document.getElementById('readingProgressBar');
+ if (bar) {
+ var docH = document.documentElement.scrollHeight - window.innerHeight;
+ bar.style.width = (docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0) + '%';
+ }
+ }, { passive: true });
+
+ try {
+ var savedChk = JSON.parse(localStorage.getItem(STORAGE_STRESS_KEY) || '{}');
+ document.querySelectorAll('[data-stress-chk]').forEach(function (chk) {
+ var k = chk.getAttribute('data-stress-chk');
+ chk.checked = !!savedChk[k];
+ chk.addEventListener('change', function () {
+ savedChk[k] = chk.checked;
+ try { localStorage.setItem(STORAGE_STRESS_KEY, JSON.stringify(savedChk)); } catch (err) {}
+ showToast(isEn() ? (chk.checked ? 'Added to quarterly watchlist' : 'Removed from watchlist') : (chk.checked ? '已加入重点跟踪清单' : '已取消跟踪标记'));
+ });
+ });
+ } catch (e) {}
+
+ try {
+ applyTheme((localStorage.getItem(STORAGE_THEME_KEY) || 'light').replace(/^"|"$/g, ''), true);
+ applyLang((localStorage.getItem(STORAGE_LANG_KEY) || 'zh').replace(/^"|"$/g, ''), true);
+ } catch (e) {
+ applyLang('zh', true);
+ }
+
+ var themeBtn = document.getElementById('appbarThemeBtn');
+ if (themeBtn) {
+ themeBtn.addEventListener('click', function () {
+ var nxt = state.theme === 'dark' ? 'light' : 'dark';
+ applyTheme(nxt, false);
+ try { localStorage.setItem(STORAGE_THEME_KEY, nxt); } catch (e) {}
+ });
+ }
+ document.getElementById('langSwitchGroup').addEventListener('click', function (e) {
+ var lb = e.target.closest('[data-lang]');
+ if (!lb) return;
+ var nl = lb.getAttribute('data-lang');
+ applyLang(nl, false);
+ try { localStorage.setItem(STORAGE_LANG_KEY, nl); } catch (err) {}
+ });
+
+ var resizeTimer = null;
+ window.addEventListener('resize', function () { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawAllCharts, 90); });
+ runSimulator();
+ drawAllCharts();
+ })();
+ </script>
+</body>
+</html>

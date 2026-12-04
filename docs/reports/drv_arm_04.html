@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="安谋控股 Arm Holdings plc (NASDAQ: ARM) 商业模式全景架构拆解：97.5% 毛利率指令集授权底座、3,500亿+累计芯片长尾版税印钞机、Armv9 与 CSS 计算子系统费率翻倍阶梯、3,000万开发者生态锁死与 Arm AGI CPU 整芯突破（基于 FY2026 20-F 与 H1 FY2027 股东信）。" />
+  <title>安谋控股 Arm Holdings (ARM) 商业模式架构深度拆解 | 数据中心</title>
+  
+  <style>
+    /* ==========================================================================
+       MUI Official Branding Design System (https://mui.com/) — High-Clarity Edition
+       Light Mode First (#F8FAFC / #FFFFFF) + Dark Obsidian (#090D16) + Sapphire (#0073E6)
+       Distinct Architectural Layout: Command Deck · 5-Node Pipeline · Dual Workbenches
+       ========================================================================== */
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #090D16;
+      --bg-canvas-elevated: #0C1320;
+      --bg-paper: rgba(15, 25, 36, 0.90);
+      --bg-paper-solid: #0F1924;
+      --bg-subtle: rgba(19, 35, 55, 0.68);
+      --bg-hover: rgba(51, 153, 255, 0.08);
+      --bg-active: rgba(0, 115, 230, 0.16);
+      --bg-appbar: rgba(9, 13, 22, 0.86);
+
+      --border-subtle: rgba(51, 153, 255, 0.14);
+      --border-default: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(51, 153, 255, 0.44);
+      --divider: rgba(148, 163, 184, 0.12);
+
+      --text-primary: #F3F6F9;
+      --text-secondary: #B2BAC2;
+      --text-muted: #7E8C9A;
+
+      --mui-primary-main: #0073E6;
+      --mui-primary-light: #3399FF;
+      --mui-primary-lighter: #66B2FF;
+      --mui-primary-bg: rgba(0, 115, 230, 0.16);
+      --mui-primary-border: rgba(51, 153, 255, 0.35);
+
+      --mui-success-main: #1AA251;
+      --mui-success-text: #66BB6A;
+      --mui-success-bg: rgba(26, 162, 81, 0.14);
+      --mui-success-border: rgba(102, 187, 106, 0.34);
+
+      --mui-warning-main: #DEA500;
+      --mui-warning-text: #FFB74D;
+      --mui-warning-bg: rgba(255, 183, 77, 0.14);
+      --mui-warning-border: rgba(255, 183, 77, 0.34);
+
+      --mui-error-main: #EB0014;
+      --mui-error-text: #FF6B6B;
+      --mui-error-bg: rgba(235, 0, 20, 0.14);
+      --mui-error-border: rgba(255, 107, 107, 0.34);
+
+      --mui-violet-text: #A78BFA;
+      --mui-violet-bg: rgba(139, 92, 246, 0.14);
+      --mui-violet-border: rgba(167, 139, 250, 0.32);
+
+      --hero-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.22), rgba(9, 13, 22, 0) 70%);
+      --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 26px rgba(0, 0, 0, 0.32);
+      --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(51, 153, 255, 0.22);
+    }
+
+    :root,
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg-canvas: #F8FAFC;
+      --bg-canvas-elevated: #F1F5F9;
+      --bg-paper: #FFFFFF;
+      --bg-paper-solid: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-hover: rgba(0, 115, 230, 0.06);
+      --bg-active: rgba(0, 115, 230, 0.11);
+      --bg-appbar: rgba(255, 255, 255, 0.90);
+
+      --border-subtle: #E2E8F0;
+      --border-default: #CBD5E1;
+      --border-strong: #0073E6;
+      --divider: #E2E8F0;
+
+      --text-primary: #0F1924;
+      --text-secondary: #334155;
+      --text-muted: #5B6B7C;
+
+      --mui-primary-main: #0073E6;
+      --mui-primary-light: #0059B2;
+      --mui-primary-lighter: #0059B2;
+      --mui-primary-bg: rgba(0, 115, 230, 0.09);
+      --mui-primary-border: rgba(0, 115, 230, 0.28);
+
+      --mui-success-main: #15803D;
+      --mui-success-text: #15803D;
+      --mui-success-bg: rgba(21, 128, 61, 0.09);
+      --mui-success-border: rgba(21, 128, 61, 0.26);
+
+      --mui-warning-main: #B45309;
+      --mui-warning-text: #B45309;
+      --mui-warning-bg: rgba(180, 83, 9, 0.09);
+      --mui-warning-border: rgba(180, 83, 9, 0.26);
+
+      --mui-error-main: #C62828;
+      --mui-error-text: #C62828;
+      --mui-error-bg: rgba(198, 40, 40, 0.08);
+      --mui-error-border: rgba(198, 40, 40, 0.26);
+
+      --mui-violet-text: #6D28D9;
+      --mui-violet-bg: rgba(109, 40, 217, 0.08);
+      --mui-violet-border: rgba(109, 40, 217, 0.25);
+
+      --hero-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.09), rgba(248, 250, 252, 0) 70%);
+      --shadow-card: 0 1px 3px rgba(15, 25, 36, 0.04), 0 6px 20px rgba(15, 25, 36, 0.04);
+      --shadow-popover: 0 14px 34px rgba(15, 25, 36, 0.14), 0 0 0 1px #CBD5E1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image: var(--hero-glow);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .mono { font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    a { color: var(--mui-primary-lighter); text-decoration: none; transition: all 0.16s ease; }
+    a:hover { text-decoration: underline; }
+
+    .cite-link {
+      display: inline-flex; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 600; line-height: 1.3;
+      padding: 1px 7px; margin: 0 2px; border-radius: 6px; background: var(--mui-primary-bg);
+      border: 1px solid var(--mui-primary-border); color: var(--mui-primary-lighter);
+      white-space: nowrap; vertical-align: baseline; text-decoration: none !important;
+    }
+    .cite-link:hover { background: var(--bg-active); border-color: var(--mui-primary-light); transform: translateY(-0.5px); }
+
+    #readingProgressBar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #0073E6 0%, #3399FF 60%, #22C55E 100%); z-index: 1300; transition: width 0.08s linear;
+    }
+    #chartTooltip {
+      position: fixed; pointer-events: none; z-index: 1400; display: none; min-width: 195px; max-width: 300px;
+      padding: 9px 12px; border-radius: 10px; background: var(--bg-paper-solid); border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-popover); font-size: 0.76rem; color: var(--text-primary); line-height: 1.45;
+    }
+    #muiSnackbar {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px); opacity: 0; pointer-events: none;
+      z-index: 1400; padding: 9px 16px; border-radius: 10px; background: #0F1924; color: #FFFFFF;
+      border: 1px solid rgba(51, 153, 255, 0.4); box-shadow: var(--shadow-popover); font-size: 0.8rem; font-weight: 600;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    #muiSnackbar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Sticky Frosted Glass MUI AppBar */
+    .mui-appbar {
+      position: sticky; top: 0; z-index: 1100; height: 60px; background: var(--bg-appbar);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-subtle);
+    }
+    .mui-appbar-inner {
+      max-width: 1560px; height: 100%; margin: 0 auto; padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .appbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .appbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .mui-icon-btn, .mui-theme-icon-btn {
+      display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+      border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-paper);
+      color: var(--text-primary); cursor: pointer; transition: all 0.16s ease; flex-shrink: 0;
+    }
+    .mui-icon-btn:hover, .mui-theme-icon-btn:hover { border-color: var(--border-strong); background: var(--bg-hover); color: var(--mui-primary-main); }
+    .brand-monogram {
+      width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #0091BD 0%, #0073E6 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(0, 115, 230, 0.32);
+      color: #FFFFFF; font-weight: 800; font-size: 0.80rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .breadcrumbs { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .breadcrumbs .crumb-link { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 7px; color: var(--text-secondary); font-weight: 600; text-decoration: none; }
+    .breadcrumbs .crumb-link:hover { color: var(--mui-primary-lighter); background: var(--bg-hover); }
+    .breadcrumbs .crumb-current { color: var(--text-primary); font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+
+    .quick-search-wrap { position: relative; width: 220px; flex-shrink: 0; }
+    .quick-search-input {
+      width: 100%; height: 34px; padding: 0 44px 0 32px; border-radius: 10px;
+      border: 1px solid var(--border-subtle); background: var(--bg-paper); color: var(--text-primary); font-size: 0.8rem; outline: none; transition: all 0.16s ease;
+    }
+    .quick-search-input:focus { border-color: var(--mui-primary-light); box-shadow: 0 0 0 3px var(--mui-primary-bg); }
+    .quick-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; display: flex; }
+    .quick-search-kbd {
+      position: absolute; right: 7px; top: 50%; transform: translateY(-50%); font-size: 0.68rem; font-weight: 700;
+      padding: 1px 5px; border-radius: 5px; border: 1px solid var(--border-default); background: var(--bg-subtle); color: var(--text-muted); pointer-events: none;
+    }
+    .quick-jump-popover {
+      position: absolute; top: 40px; right: 0; width: 320px; max-height: 340px; overflow-y: auto;
+      border-radius: 12px; background: var(--bg-paper-solid); box-shadow: var(--shadow-popover); padding: 6px; display: none; z-index: 1250;
+    }
+    .quick-jump-popover.open { display: block; }
+    .quick-jump-item {
+      display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; padding: 8px 10px;
+      border: none; border-radius: 8px; background: transparent; color: var(--text-primary); cursor: pointer; font-family: inherit;
+    }
+    .quick-jump-item:hover { background: var(--bg-hover); }
+    .quick-jump-item-title { font-size: 0.82rem; font-weight: 700; color: var(--mui-primary-lighter); }
+    .quick-jump-item-sub { font-size: 0.74rem; color: var(--text-secondary); }
+
+    .mui-lang-switch {
+      display: inline-flex; align-items: center; padding: 2px; border-radius: 10px;
+      border: 1px solid var(--border-subtle); background: var(--bg-subtle); gap: 2px; height: 34px;
+    }
+    .mui-lang-btn {
+      border: none; background: transparent; color: var(--text-secondary); font-family: inherit;
+      font-size: 0.76rem; font-weight: 700; height: 28px; padding: 0 10px; border-radius: 7px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .mui-lang-btn.active { background: var(--bg-paper-solid); color: var(--mui-primary-main); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12); }
+    html[data-theme="dark"] .mui-lang-btn.active { color: var(--mui-primary-lighter); }
+
+    .mui-chip {
+      display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 2px 10px; border-radius: 999px;
+      font-size: 0.74rem; font-weight: 700; border: 1px solid var(--border-subtle); background: var(--bg-subtle); color: var(--text-secondary);
+    }
+    .mui-chip-primary { background: var(--mui-primary-bg); border-color: var(--mui-primary-border); color: var(--mui-primary-lighter); }
+    .mui-chip-success { background: var(--mui-success-bg); border-color: var(--mui-success-border); color: var(--mui-success-text); }
+    .mui-chip-warning { background: var(--mui-warning-bg); border-color: var(--mui-warning-border); color: var(--mui-warning-text); }
+    .mui-chip-error { background: var(--mui-error-bg); border-color: var(--mui-error-border); color: var(--mui-error-text); }
+    .mui-chip-violet { background: var(--mui-violet-bg); border-color: var(--mui-violet-border); color: var(--mui-violet-text); }
+
+    .mui-segmented {
+      display: inline-flex; flex-wrap: wrap; align-items: center; padding: 3px; border-radius: 10px;
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle); gap: 2px;
+    }
+    .mui-seg-btn {
+      border: none; background: transparent; color: var(--text-secondary); font-family: inherit; font-size: 0.77rem; font-weight: 700;
+      padding: 5px 11px; border-radius: 7px; cursor: pointer; transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mui-seg-btn:hover { color: var(--text-primary); }
+    .mui-seg-btn.active { background: var(--bg-paper-solid); color: var(--mui-primary-main); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12); }
+    html[data-theme="dark"] .mui-seg-btn.active { color: var(--mui-primary-lighter); }
+
+    /* Layout Shell & Persistent Sidebar */
+    .layout-shell {
+      max-width: 1560px; margin: 0 auto; display: grid; grid-template-columns: 280px minmax(0, 1fr);
+      gap: 26px; padding: 22px 20px 72px; align-items: start;
+    }
+    html[data-sidebar-collapsed="1"] .layout-shell { grid-template-columns: minmax(0, 1fr); }
+    html[data-sidebar-collapsed="1"] .mui-sidebar { display: none; }
+    .mui-sidebar { display: flex; flex-direction: column; gap: 12px; }
+    .sidebar-card { background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 14px; box-shadow: var(--shadow-card); }
+    .sidebar-brand-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .sidebar-title { font-size: 0.98rem; font-weight: 800; color: var(--text-primary); }
+    .sidebar-subtitle { font-size: 0.77rem; color: var(--text-secondary); line-height: 1.45; margin-top: 4px; }
+    .sidebar-mini-kpis { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--divider); }
+    .sidebar-mini-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.75rem; }
+    .sidebar-mini-label { color: var(--text-muted); }
+    .sidebar-mini-val { font-weight: 700; color: var(--text-primary); }
+    .nav-section-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px; padding-left: 6px; }
+    .mui-nav-list { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+    .mui-nav-link {
+      display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 9px;
+      font-size: 0.80rem; font-weight: 600; color: var(--text-secondary); text-decoration: none !important; transition: all 0.15s ease;
+    }
+    .mui-nav-link:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .mui-nav-link.active { background: var(--mui-primary-bg); color: var(--mui-primary-lighter); font-weight: 700; }
+    .nav-idx { font-size: 0.7rem; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: var(--bg-subtle); color: var(--text-muted); }
+    .mui-nav-link.active .nav-idx { background: rgba(0, 115, 230, 0.22); color: var(--mui-primary-lighter); }
+
+    /* Suite Hub inside Sidebar */
+    .co-side-nav { margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px dashed var(--border-subtle); }
+    .co-side-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; }
+    .co-side-title { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+    .co-side-home {
+      display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 6px; font-size: 0.70rem; font-weight: 700;
+      color: var(--mui-primary-lighter) !important; background: var(--mui-primary-bg); border: 1px solid var(--mui-primary-border); text-decoration: none !important;
+    }
+    .co-side-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+    .co-hub-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 30px; padding: 0 8px;
+      border-radius: 8px; font-size: 0.74rem; font-weight: 700; border: 1px solid var(--border-default);
+      background: var(--bg-paper); color: var(--text-primary); cursor: pointer; font-family: inherit; transition: all 0.16s ease;
+    }
+    .co-hub-btn:hover { border-color: var(--border-strong); color: var(--mui-primary-lighter); background: var(--bg-hover); }
+    .co-hub-pills {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 5px; border-radius: 10px;
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle); margin-bottom: 10px;
+    }
+    .co-hub-pill {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 32px; padding: 5px 8px;
+      border-radius: 8px; font-size: 0.74rem; font-weight: 700; cursor: pointer; border: none; background: transparent; color: var(--text-secondary); font-family: inherit;
+    }
+    .co-hub-pill[data-co-cat="ALL"] { grid-column: 1 / -1; }
+    .co-hub-pill.active { background: var(--bg-paper-solid); color: var(--mui-primary-lighter); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12); }
+    .co-side-list { display: flex; flex-direction: column; gap: 6px; }
+    .co-hub-item {
+      display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; font-family: inherit; cursor: pointer;
+      padding: 7px 8px; border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-paper); text-decoration: none !important; transition: all 0.16s ease;
+    }
+    .co-hub-item.co-hub-hidden { display: none !important; }
+    .co-hub-item:hover { border-color: var(--border-strong); background: var(--bg-hover); transform: translateY(-1px); }
+    .co-hub-item.active { border-color: #0073E6; background: var(--bg-active); box-shadow: 0 0 0 1px #0073E6; }
+    .co-hub-ticker {
+      flex-shrink: 0; width: 26px; height: 26px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.66rem; font-weight: 800; background: var(--mui-primary-bg); color: var(--mui-primary-lighter); border: 1px solid var(--mui-primary-border);
+    }
+    .co-hub-item.active .co-hub-ticker { background: linear-gradient(180deg, #0073E6 0%, #0059B2 100%); color: #FFFFFF; border-color: #0059B2; }
+    .co-hub-info { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+    .co-hub-title { font-size: 0.73rem; font-weight: 700; line-height: 1.3; color: var(--text-primary); }
+    .co-hub-meta { font-size: 0.63rem; color: var(--text-muted); }
+
+    .portal-reading-tools { display: flex; flex-direction: column; gap: 8px; }
+    .portal-reading-tools .side-theme-group, .portal-reading-tools .side-tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .portal-reading-tools button {
+      font: inherit; font-size: 0.76rem; font-weight: 600; min-height: 30px; color: var(--text-secondary);
+      border: 1px solid var(--border-subtle); border-radius: 8px; background: var(--bg-subtle); cursor: pointer; transition: all 0.15s ease;
+    }
+    .portal-reading-tools button[aria-pressed="true"], .portal-reading-tools button:hover {
+      color: var(--mui-primary-lighter); border-color: var(--border-strong); background: var(--bg-paper-solid);
+    }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(9, 13, 22, 0.48); backdrop-filter: blur(3px); z-index: 1150; display: none; }
+    .drawer-backdrop.open { display: block; }
+    @media (max-width: 1023px) {
+      .layout-shell { grid-template-columns: minmax(0, 1fr) !important; padding: 14px 14px 56px; }
+      .mui-sidebar {
+        position: fixed; top: 60px; left: 0; bottom: 0; z-index: 1200; width: min(320px, 88vw);
+        background: var(--bg-canvas); padding: 12px; border-right: 1px solid var(--border-subtle);
+        transform: translateX(-105%); transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1); overflow-y: auto; display: flex !important;
+      }
+      .mui-sidebar.open { transform: translateX(0); }
+      .hide-sm { display: none !important; }
+      .quick-search-wrap { width: 150px; }
+    }
+    @media (max-width: 760px) { .quick-search-wrap { display: none; } }
+
+    /* ==========================================================================
+       DISTINCT BUSINESS MODEL ARCHITECTURE LAYOUT (Non-Linear Workbench M0–M5)
+       ========================================================================== */
+    .bm-workspace { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+
+    .bm-command-deck { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: stretch; }
+    @media (max-width: 1080px) { .bm-command-deck { grid-template-columns: minmax(0, 1fr); } }
+
+    .bm-thesis-deck {
+      background-color: var(--bg-paper);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+      position: relative; overflow: hidden;
+    }
+    .bm-thesis-deck::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #0091BD 0%, #0073E6 55%, #16A34A 100%);
+    }
+    .bm-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .bm-display-h1 { font-size: clamp(1.50rem, 2.3vw, 2.08rem); font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 12px; }
+    .bm-gradient-txt {
+      background: linear-gradient(92deg, #0073E6 0%, #0091BD 52%, #15803D 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    html[data-theme="dark"] .bm-gradient-txt {
+      background: linear-gradient(92deg, #66B2FF 0%, #38BDF8 50%, #66BB6A 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .bm-lead { font-size: 0.93rem; color: var(--text-secondary); line-height: 1.75; }
+    .bm-lead strong { color: var(--text-primary); }
+
+    .bm-lens-panel {
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .bm-lens-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .bm-equation-bar {
+      padding: 9px 12px; border-radius: 9px; background: var(--mui-primary-bg); border: 1px dashed var(--mui-primary-border);
+      font-size: 0.80rem; font-weight: 700; color: var(--mui-primary-lighter);
+    }
+    .bm-lens-body { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.64; }
+
+    .bm-telemetry-ledger {
+      background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 18px;
+      padding: 20px 22px; box-shadow: var(--shadow-card);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .bm-ledger-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding-bottom: 10px; border-bottom: 1px solid var(--divider);
+    }
+    .bm-ledger-title { font-size: 0.86rem; font-weight: 800; letter-spacing: 0.02em; display: flex; align-items: center; gap: 7px; }
+    .bm-pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #16A34A; box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18); }
+    .bm-telemetry-rows { display: flex; flex-direction: column; gap: 10px; }
+    .bm-tel-item {
+      padding: 10px 12px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border-subtle);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .bm-tel-item:hover { border-color: var(--mui-primary-border); transform: translateX(2px); }
+    .bm-tel-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .bm-tel-lbl { font-size: 0.76rem; font-weight: 700; color: var(--text-secondary); }
+    .bm-tel-val { font-size: 1.14rem; font-weight: 800; color: var(--text-primary); }
+    .bm-tel-bar-track { height: 5px; border-radius: 999px; background: var(--border-subtle); margin: 6px 0 5px; overflow: hidden; display: flex; }
+    .bm-tel-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0073E6, #3399FF); }
+    .bm-tel-sub { display: flex; justify-content: space-between; font-size: 0.71rem; color: var(--text-muted); }
+
+    .bm-panel {
+      background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 18px;
+      padding: 24px 26px; box-shadow: var(--shadow-card);
+    }
+    .bm-panel-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--divider);
+    }
+    .bm-kicker { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mui-primary-main); display: block; margin-bottom: 3px; }
+    html[data-theme="dark"] .bm-kicker { color: var(--mui-primary-light); }
+    .bm-h2 { font-size: 1.22rem; font-weight: 800; letter-spacing: -0.015em; color: var(--text-primary); }
+    .bm-head-desc { font-size: 0.82rem; color: var(--text-secondary); margin-top: 3px; }
+
+    /* M1: 5-Node Value-Chain Pipeline */
+    .bm-pipeline-track { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    @media (max-width: 1120px) { .bm-pipeline-track { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 680px) { .bm-pipeline-track { grid-template-columns: minmax(0, 1fr); } }
+    .bm-node-btn {
+      position: relative; text-align: left; padding: 13px 14px; border-radius: 13px;
+      border: 1px solid var(--border-subtle); background: var(--bg-subtle); color: var(--text-primary);
+      cursor: pointer; font-family: inherit; transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .bm-node-btn:hover { border-color: var(--border-strong); background: var(--bg-hover); transform: translateY(-2px); }
+    .bm-node-btn.active {
+      border-color: #0073E6; background: var(--bg-active);
+      box-shadow: 0 0 0 1px #0073E6, 0 6px 16px rgba(0, 115, 230, 0.14);
+    }
+    .bm-node-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .bm-node-step {
+      width: 28px; height: 28px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 800; background: var(--mui-primary-bg); color: var(--mui-primary-lighter); border: 1px solid var(--mui-primary-border);
+    }
+    .bm-node-btn.active .bm-node-step { background: linear-gradient(180deg, #0073E6 0%, #0059B2 100%); color: #FFFFFF; border-color: #0059B2; }
+    .bm-node-tag { font-size: 0.68rem; font-weight: 700; color: var(--text-muted); }
+    .bm-node-title { font-size: 0.85rem; font-weight: 800; line-height: 1.3; }
+    .bm-node-kpi { font-size: 0.74rem; font-weight: 700; color: var(--mui-primary-lighter); }
+
+    .bm-node-inspector {
+      border-radius: 15px; border: 1px solid var(--border-subtle); background-color: var(--bg-subtle);
+      padding: 20px 22px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; align-items: center;
+    }
+    @media (max-width: 900px) { .bm-node-inspector { grid-template-columns: minmax(0, 1fr); } }
+    .bm-ins-prose h3 { font-size: 1.05rem; font-weight: 800; margin: 8px 0; color: var(--text-primary); }
+    .bm-ins-prose p { font-size: 0.86rem; color: var(--text-secondary); line-height: 1.72; }
+    .bm-ins-formula {
+      margin-top: 12px; padding: 9px 12px; border-radius: 9px; background: var(--bg-paper-solid);
+      border-left: 3px solid var(--mui-primary-main); font-size: 0.79rem; color: var(--text-primary); font-weight: 600;
+    }
+    .bm-ins-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .bm-ins-card { padding: 12px 13px; border-radius: 11px; background: var(--bg-paper-solid); border: 1px solid var(--border-subtle); }
+    .bm-ins-card b { display: block; font-size: 1.12rem; font-weight: 800; color: var(--mui-primary-lighter); }
+    .bm-ins-card span { font-size: 0.73rem; color: var(--text-muted); display: block; margin-top: 2px; }
+
+    /* Asymmetric Split Grids */
+    .bm-split-75 { display: grid; grid-template-columns: 7fr 5fr; gap: 18px; align-items: stretch; }
+    .bm-split-57 { display: grid; grid-template-columns: 5fr 7fr; gap: 18px; align-items: stretch; }
+    .bm-split-66 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+    @media (max-width: 1040px) {
+      .bm-split-75, .bm-split-57, .bm-split-66 { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .bm-subpanel {
+      background: var(--bg-paper); border: 1px solid var(--border-subtle); border-radius: 16px;
+      padding: 20px 22px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .bm-subhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .bm-subhead h3 { font-size: 1.02rem; font-weight: 800; color: var(--text-primary); }
+    .bm-canvas-box {
+      position: relative; width: 100%; height: 310px; border-radius: 12px;
+      background: var(--bg-paper-solid); border: 1px solid var(--border-subtle); padding: 10px;
+    }
+    .bm-canvas-box canvas { width: 100%; height: 100%; display: block; }
+    .bm-chart-caption { font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
+
+    .bm-tier-list { display: flex; flex-direction: column; gap: 9px; }
+    .bm-tier-card {
+      padding: 11px 13px; border-radius: 11px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); transition: all 0.15s ease;
+    }
+    .bm-tier-card:hover { border-color: var(--mui-primary-border); background: var(--bg-hover); }
+    .bm-tier-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+    .bm-tier-name { font-size: 0.83rem; font-weight: 800; color: var(--text-primary); }
+    .bm-tier-desc { font-size: 0.76rem; color: var(--text-secondary); line-height: 1.55; }
+
+    .bm-cohort-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .bm-cohort-stat { padding: 12px; border-radius: 11px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); }
+    .bm-cohort-stat .lbl { font-size: 0.72rem; color: var(--text-muted); }
+    .bm-cohort-stat .val { font-size: 1.14rem; font-weight: 800; color: var(--text-primary); margin: 2px 0; }
+    .bm-cohort-stat .delta { font-size: 0.71rem; font-weight: 700; color: var(--mui-success-text); }
+    .bm-ratchet-note {
+      padding: 12px 14px; border-radius: 11px; background: var(--mui-primary-bg); border: 1px solid var(--mui-primary-border);
+      font-size: 0.80rem; color: var(--text-secondary); line-height: 1.6;
+    }
+
+    .bm-sim-sliders { display: flex; flex-direction: column; gap: 11px; }
+    .bm-slider-row { display: flex; flex-direction: column; gap: 4px; }
+    .bm-slider-lbl { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); }
+    .bm-slider-lbl b { color: var(--mui-primary-lighter); }
+    .bm-slider-row input[type="range"] { width: 100%; accent-color: #0073E6; height: 6px; cursor: pointer; }
+    .bm-sim-outputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 640px) { .bm-sim-outputs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .bm-sim-out { padding: 10px 8px; border-radius: 10px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); text-align: center; }
+    .bm-sim-out b { display: block; font-size: 1.02rem; font-weight: 800; color: var(--mui-primary-lighter); }
+    .bm-sim-out span { font-size: 0.69rem; color: var(--text-muted); }
+
+    .bm-table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-subtle); margin-bottom: 18px; }
+    .bm-table { width: 100%; border-collapse: collapse; font-size: 0.81rem; min-width: 780px; background: var(--bg-paper-solid); }
+    .bm-table th {
+      text-align: left; padding: 11px 13px; background: var(--bg-subtle); color: var(--text-muted);
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border-subtle);
+    }
+    .bm-table td { padding: 11px 13px; border-bottom: 1px solid var(--divider); color: var(--text-secondary); vertical-align: middle; }
+    .bm-table tr:last-child td { border-bottom: none; }
+    .bm-table tr.is-arm td { background: var(--mui-primary-bg); color: var(--text-primary); font-weight: 600; }
+    .bm-table tr:hover td { background: var(--bg-hover); }
+
+    .bm-stress-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 960px) { .bm-stress-grid { grid-template-columns: minmax(0, 1fr); } }
+    .bm-stress-card {
+      padding: 16px; border-radius: 13px; background: var(--bg-subtle); border: 1px solid var(--border-subtle);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .bm-stress-card h4 { font-size: 0.89rem; font-weight: 800; color: var(--text-primary); margin-top: 6px; }
+    .bm-stress-card p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.6; }
+    .bm-check-label {
+      display: flex; align-items: center; gap: 7px; font-size: 0.75rem; font-weight: 700; color: var(--mui-primary-lighter);
+      cursor: pointer; padding-top: 8px; border-top: 1px dashed var(--border-default);
+    }
+    .bm-check-label input { accent-color: #0073E6; width: 15px; height: 15px; cursor: pointer; }
+
+    .bm-sources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+    .bm-source-item {
+      display: flex; flex-direction: column; gap: 3px; padding: 11px 13px; border-radius: 11px;
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle); text-decoration: none !important; transition: all 0.15s ease;
+    }
+    .bm-source-item:hover { border-color: var(--mui-primary-main); background: var(--bg-hover); transform: translateY(-1px); }
+    .bm-source-item b { font-size: 0.80rem; color: var(--mui-primary-lighter); }
+    .bm-source-item span { font-size: 0.72rem; color: var(--text-secondary); }
+
+    @media print {
+      .mui-appbar, .mui-sidebar, #readingProgressBar { display: none !important; }
+      .layout-shell { display: block !important; padding: 0 !important; }
+    }
+  </style>
+<!-- PORTAL_MUI_OPT_CSS_START -->
+  <script id="portalDetailPreferences">
+    (function () {
+      try {
+        var theme = window.localStorage.getItem('mui_portal_theme_v4');
+        theme = (theme || '').replace(/^"|"$/g, '');
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+        if (window.localStorage.getItem('mui_portal_sidebar_collapsed_v1') === '1') {
+          document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style id="portalMuiOptStyle">@media (min-width:1024px){.mui-sidebar{top:72px !important;max-height:none !important;overflow-y:visible !important;padding-bottom:24px !important;gap:10px !important;}html[data-sidebar-collapsed="1"] .mui-sidebar{display:none !important;}html[data-sidebar-collapsed="1"] .layout-shell{grid-template-columns:minmax(0,1fr) !important;}}.sidebar-card{padding:12px 14px !important;flex-shrink:0 !important;}.sidebar-subtitle{margin:4px 0 8px !important;font-size:0.77rem !important;line-height:1.4 !important;}.sidebar-mini-kpis{gap:4px !important;padding-top:8px !important;}.mui-sidebar .mui-nav-list{gap:2px !important;}.mui-ext-nav-link{padding:4px 8px !important;font-size:0.77rem !important;line-height:1.32 !important;}.mui-ext-nav-left > span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}.mui-nav-link{padding:5px 10px !important;font-size:0.80rem !important;}.mui-chip{box-sizing:border-box !important;display:inline-flex !important;flex-wrap:wrap !important;align-items:center !important;max-width:100% !important;min-width:0 !important;white-space:normal !important;height:auto !important;min-height:24px;line-height:1.35 !important;padding:3px 10px !important;overflow-wrap:anywhere !important;word-break:break-word !important;text-align:left !important;}.appbar-left .mui-chip{white-space:nowrap !important;flex-wrap:nowrap !important;max-width:190px !important;overflow:hidden !important;text-overflow:ellipsis !important;display:inline-block !important;}.sidebar-brand-top,.hero-overline,.mui-hero-badges,.kpi-top,.matrix-card-head{flex-wrap:wrap !important;gap:6px !important;max-width:100% !important;min-width:0 !important;}@media (max-width:1023px){.mui-sidebar{width:min(320px,88vw) !important;max-width:88vw !important;box-sizing:border-box !important;overflow-x:hidden !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;}.mui-sidebar .sidebar-card{width:100% !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important;overflow:visible !important;}.co-side-home{padding:4px 10px;min-height:28px;font-size:0.72rem;}.co-hub-btn{min-height:36px;font-size:0.76rem;}.co-hub-pills{grid-template-columns:repeat(2,minmax(0,1fr)) !important;overflow:visible !important;gap:6px;padding:6px;}.co-hub-pill{min-height:38px;padding:7px 10px;font-size:0.78rem;}.co-side-list{max-height:none !important;overflow:visible !important;gap:7px !important;padding:4px 2px !important;margin:0 !important;}.co-hub-item{height:auto !important;min-height:0 !important;padding:9px 10px !important;}}.co-side-nav{margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-subtle,#e2e8f0);}.co-side-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;}.co-side-title{font-size:0.72rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-muted,#64748b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.co-side-home{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:6px;font-size:0.70rem;font-weight:700;text-decoration:none !important;flex-shrink:0;color:#0073E6 !important;background:rgba(0,115,230,0.08);border:1px solid rgba(0,115,230,0.22);transition:all 0.16s cubic-bezier(0.4,0,0.2,1);}.co-side-home:hover{background:rgba(0,115,230,0.15);border-color:#0073E6;}[data-theme="dark"] .co-side-home,html.dark .co-side-home{color:#66B2FF !important;background:rgba(51,153,255,0.14);border-color:rgba(51,153,255,0.3);}.co-side-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}.co-hub-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 8px;border-radius:8px;font-size:0.74rem;font-weight:700;border:1px solid var(--border-default,#cbd5e1);background:var(--bg-paper,#ffffff);color:var(--text-primary,#0f172a) !important;text-decoration:none !important;cursor:pointer;transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),border-color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1),color 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-btn:hover{border-color:#3399FF;color:#0073E6 !important;background:rgba(0,115,230,0.06);transform:translateY(-1px);}.co-hub-btn:active{transform:translateY(0) scale(0.98);}.co-hub-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:5px;border-radius:10px;background:var(--bg-subtle,#f1f5f9);border:1px solid var(--border-subtle,#e2e8f0);margin-bottom:10px;}.co-hub-pill{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:6px 10px;border-radius:8px;font-size:0.76rem;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--text-secondary,#475569);transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-pill[data-co-cat="ALL"]{grid-column:1 / -1;}.co-hub-pill:not(.active):hover{color:var(--text-primary,#0f172a);background:rgba(255,255,255,0.55);}[data-theme="dark"] .co-hub-pill:not(.active):hover,html.dark .co-hub-pill:not(.active):hover{color:#F8FAFC;background:rgba(255,255,255,0.06);}.co-hub-pill.active{background:var(--bg-paper,#ffffff);color:#0073E6;box-shadow:0 1px 3px rgba(15,25,36,0.12);}[data-theme="dark"] .co-hub-pill.active,html.dark .co-hub-pill.active{color:#66B2FF;}.co-side-list{display:flex;flex-direction:column;gap:6px;max-height:none !important;overflow:visible !important;padding:4px 2px;margin:0;}.co-hub-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;border:1px solid var(--border-subtle,#e2e8f0);background:var(--bg-paper,#ffffff);text-decoration:none !important;min-width:0;transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),border-color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-item.co-hub-hidden{display:none !important;}.co-hub-item:hover{border-color:#3399FF;background:rgba(0,115,230,0.05);transform:translateY(-1px);}.co-hub-item:active{transform:translateY(0) scale(0.99);}.co-hub-item.active{border-color:#0073E6;background:rgba(0,115,230,0.08);box-shadow:0 0 0 1px #0073E6,0 2px 8px rgba(0,115,230,0.14);}[data-theme="dark"] .co-hub-item.active,html.dark .co-hub-item.active{border-color:#3399FF;background:rgba(51,153,255,0.14);box-shadow:0 0 0 1px #3399FF,0 2px 8px rgba(0,115,230,0.24);}.co-hub-ticker{flex-shrink:0;width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:0.66rem;font-weight:800;background:rgba(0,115,230,0.09) !important;color:#0073E6 !important;border:1px solid rgba(0,115,230,0.22) !important;transition:all 0.16s cubic-bezier(0.4,0,0.2,1);}[data-theme="dark"] .co-hub-ticker,html.dark .co-hub-ticker{background:rgba(51,153,255,0.14) !important;color:#66B2FF !important;border-color:rgba(51,153,255,0.28) !important;}.co-hub-item.active .co-hub-ticker{background:linear-gradient(180deg,#0073E6 0%,#0059B2 100%) !important;color:#FFFFFF !important;border-color:#0059B2 !important;}.co-hub-info{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1;}.co-hub-title{font-size:0.73rem;font-weight:700;line-height:1.3;color:var(--text-primary,#0f172a) !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}.co-hub-meta{font-size:0.63rem;color:var(--text-muted,#64748b) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}main > section,.section-block,.mui-section{content-visibility:visible !important;contain-intrinsic-size:none !important;}@media (max-width:720px){html,body{overflow-x:hidden;max-width:100vw;}.mui-chip,.mui-segmented button,.cite-link{white-space:normal !important;max-width:100%;overflow-wrap:anywhere;}.mui-input-outlined{max-width:100%;min-width:0;}.mui-appbar{padding:0 12px !important;}.mui-sidebar .mui-nav-link,.mui-sidebar .mui-ext-nav-link{min-height:36px;}}@media (max-width:440px){.appbar-left .mui-chip{display:none !important;}}</style>
+  <style id="portalDetailChrome">html{--portal-detail-width:1560px;--portal-detail-gutter:20px}.mui-appbar{position:sticky!important;top:0!important;height:60px!important;z-index:1100!important;padding:0!important;background:var(--bg-appbar,rgba(255,255,255,.92))!important;border-bottom:1px solid var(--border-subtle,#dce5ef)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.mui-appbar .mui-appbar-inner{display:flex!important;justify-content:space-between;align-items:center;gap:12px;box-sizing:border-box;width:100%;max-width:var(--portal-detail-width);height:100%;padding:0 var(--portal-detail-gutter)!important;margin:0 auto}.mui-appbar .appbar-left,.mui-appbar .appbar-right{display:flex;align-items:center;gap:8px;min-width:0}.mui-appbar .appbar-left{flex:1}.mui-appbar .appbar-right{flex-shrink:0}.mui-appbar:is(.breadcrumbs,.appbar-breadcrumb){display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;font-size:.85rem}.mui-appbar:is(.crumb-current,.appbar-breadcrumb-cur){overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:700}.mui-appbar:is(#sidebarToggleBtn,#drawerToggleBtn,#appbarThemeBtn,#themeToggle){display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 34px;width:34px!important;height:34px!important;padding:0!important;border-radius:10px!important;border:1px solid var(--border-subtle,#dce5ef)!important;background:var(--bg-paper,#fff)!important;color:var(--text-secondary,#334155)!important;cursor:pointer}.mui-appbar:is(#sidebarToggleBtn,#drawerToggleBtn,#appbarThemeBtn,#themeToggle):hover{color:var(--mui-primary-lighter,#0073e6)!important;border-color:var(--mui-primary-lighter,#0073e6)!important}.mui-appbar #langSwitchGroup{display:inline-flex!important;align-items:center;gap:2px;height:34px;padding:2px!important;border-radius:10px;background:var(--bg-subtle,#f1f5f9);border:1px solid var(--border-subtle,#dce5ef);flex-shrink:0}.mui-appbar #langSwitchGroup button{height:28px;padding:0 10px!important;border:0;border-radius:7px;font:inherit;font-size:.76rem;font-weight:700;background:transparent;color:var(--text-secondary,#334155);cursor:pointer;white-space:nowrap}.mui-appbar #langSwitchGroup button.active{background:var(--bg-paper,#fff);color:var(--mui-primary-lighter,#0059b2);box-shadow:0 1px 3px rgba(15,25,36,.12)}.mui-appbar .quick-search-wrap{position:relative;width:220px;flex-shrink:0}.mui-appbar .quick-search-input{width:100%;height:34px;border-radius:10px;background:var(--bg-paper,#fff);border:1px solid var(--border-subtle,#dce5ef);color:var(--text-primary,#0f1924)}#appbarThemeLabel{display:none!important}main code:not(pre code){font:inherit;color:inherit;background:none;border:0;padding:0;box-shadow:none}#muiSidebar .sidebar-card{border-radius:14px;border:1px solid var(--border-subtle,#dce5ef);background:var(--bg-paper,#fff);box-shadow:var(--shadow-card,0 1px 3px rgba(15,25,36,.05))}#muiSidebar .portal-reading-tools{display:flex;flex-direction:column;gap:8px}#muiSidebar .portal-reading-tools .side-theme-group,#muiSidebar .portal-reading-tools .side-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#muiSidebar .portal-reading-tools button{font:inherit;font-size:.76rem;min-height:30px;color:var(--text-secondary,#334155);border:1px solid var(--border-subtle,#dce5ef);border-radius:8px;background:var(--bg-subtle,#f1f5f9);cursor:pointer}#muiSidebar .portal-reading-tools button[aria-pressed="true"],#muiSidebar .portal-reading-tools button:hover{color:var(--mui-primary-lighter,#0059b2);border-color:var(--mui-primary-lighter,#0073e6)}#muiSidebar .portal-reading-tools button svg{margin-right:4px;vertical-align:middle}.portal-detail-extras{display:flex;flex-wrap:wrap;gap:5px}.portal-detail-extras:empty{display:none}#portalDetailBackdrop{display:none;position:fixed;inset:0;z-index:1190;background:rgba(9,13,22,.5)}@media(min-width:1024px){html .layout-shell{grid-template-columns:280px minmax(0,1fr)!important}html[data-sidebar-collapsed="1"] .layout-shell{grid-template-columns:minmax(0,1fr)!important;box-sizing:border-box;width:100%!important;max-width:var(--portal-detail-width)!important;margin-inline:auto!important;padding-inline:var(--portal-detail-gutter)!important}#muiSidebar{position:static!important;align-self:start;width:auto!important;transform:none!important;height:auto!important;max-height:none!important;overflow:visible!important;z-index:auto!important}html[data-sidebar-collapsed="1"] #muiSidebar{display:none!important}}@media(max-width:1023px){html .layout-shell{grid-template-columns:minmax(0,1fr)!important}#muiSidebar{position:fixed!important;inset:0 auto 0 0!important;width:min(320px,88vw)!important;max-height:100dvh!important;z-index:1200!important;display:flex!important;padding:16px 12px!important;background:var(--bg-paper-solid,var(--bg-canvas,#fff));transform:translateX(-104%)!important;visibility:hidden;transition:transform .24s ease,visibility .24s;overflow:auto!important}body.portal-detail-drawer #muiSidebar{transform:translateX(0)!important;visibility:visible}body.portal-detail-drawer #portalDetailBackdrop{display:block}}@media(max-width:850px){.mui-appbar .mui-appbar-inner{padding:0 12px!important}.mui-appbar .appbar-left .mui-chip{display:none!important}}@media(max-width:760px){.mui-appbar .quick-search-wrap{display:none!important}}@media print{.mui-appbar,#muiSidebar,#portalDetailBackdrop{display:none!important}}</style>
+  <script id="portalDetailMenu">
+    (function () {
+      var root = document.documentElement;
+      var sidebarKey = 'mui_portal_sidebar_collapsed_v1';
+      var wide = matchMedia('(min-width:1024px)');
+      function setCollapsed(active) {
+        if (active) root.setAttribute('data-sidebar-collapsed', '1');
+        else root.removeAttribute('data-sidebar-collapsed');
+      }
+      function syncSidebar() {
+        try { setCollapsed(localStorage.getItem(sidebarKey) === '1'); } catch (error) {}
+      }
+      function closeDrawer() {
+        if (document.body) document.body.classList.remove('portal-detail-drawer');
+        updateSidebarButton();
+      }
+      function updateSidebarButton() {
+        var control = document.querySelector('.mui-appbar :is(#sidebarToggleBtn,#drawerToggleBtn)');
+        if (!control) return;
+        var expanded = wide.matches ? root.getAttribute('data-sidebar-collapsed') !== '1'
+          : document.body.classList.contains('portal-detail-drawer');
+        control.setAttribute('aria-expanded', String(expanded));
+        control.setAttribute('aria-controls', 'muiSidebar');
+      }
+      function syncMenu() {
+        var zh = document.getElementById('langZhBtn');
+        var en = document.getElementById('langEnBtn');
+        if (!zh || !en) return;
+        var english = en.classList.contains('active') || (!zh.classList.contains('active') && root.lang === 'en');
+        if (root.lang !== (english ? 'en' : 'zh-CN')) root.lang = english ? 'en' : 'zh-CN';
+        zh.setAttribute('aria-pressed', String(!english));
+        en.setAttribute('aria-pressed', String(english));
+        var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        document.querySelectorAll('#muiSidebar [data-portal-theme],#muiSidebar [data-side-theme]').forEach(function (button) {
+          var pressed = (button.dataset.portalTheme || button.dataset.sideTheme) === theme;
+          button.setAttribute('aria-pressed', String(pressed));
+        });
+        for (var id of ['sideThemeLightBtn','sideThemeDarkBtn']) {
+          var button = document.getElementById(id);
+          if (button) button.setAttribute('aria-pressed', String(id === (theme === 'dark' ? 'sideThemeDarkBtn' : 'sideThemeLightBtn')));
+        }
+        document.querySelectorAll('#companySubfolderHub [data-i18n-zh],.portal-reading-tools [data-portal-zh],.portal-menu-text').forEach(function (node) {
+          var label = node.getAttribute(english ? 'data-portal-en' : 'data-portal-zh')
+            || node.getAttribute(english ? 'data-i18n-en' : 'data-i18n-zh');
+          if (label && node.textContent !== label) node.textContent = label;
+        });
+        var themeButton = document.querySelector('.mui-appbar :is(#appbarThemeBtn,#themeToggle)');
+        if (themeButton) {
+          var themeLabel = english ? (theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')
+            : (theme === 'dark' ? '切换浅色模式' : '切换深色模式');
+          themeButton.setAttribute('aria-label', themeLabel);
+          themeButton.title = themeLabel;
+        }
+        updateSidebarButton();
+      }
+      function addTools() {
+        var sidebar = document.getElementById('muiSidebar');
+        if (!sidebar) return;
+        var tools = sidebar.querySelector('.sidebar-actions') || document.getElementById('portalReadingTools');
+        if (!tools) return;
+        tools.classList.add('portal-reading-tools');
+        var extras = document.createElement('div');
+        extras.className = 'portal-detail-extras';
+        var controls = document.querySelectorAll('.mui-appbar :is(#appbarDensityBtn,#densityComfortBtn,#densityCompactBtn,#densityComfBtn,#densityCompBtn)');
+        controls.forEach(function (button) { extras.appendChild(button); });
+        if (extras.childElementCount) tools.appendChild(extras);
+      }
+      syncSidebar();
+      document.addEventListener('click', function (event) {
+        var toggle = event.target.closest('.mui-appbar :is(#sidebarToggleBtn,#drawerToggleBtn)');
+        if (toggle) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          if (wide.matches) {
+            var collapsed = root.getAttribute('data-sidebar-collapsed') !== '1';
+            setCollapsed(collapsed);
+            try { localStorage.setItem(sidebarKey, collapsed ? '1' : '0'); } catch (error) {}
+            window.dispatchEvent(new Event('resize'));
+          } else document.body.classList.toggle('portal-detail-drawer');
+          updateSidebarButton();
+          return;
+        }
+        if (event.target.closest('#portalDetailBackdrop,#muiSidebar .mui-nav-link')) closeDrawer();
+        var mode = event.target.closest('[data-portal-theme]');
+        if (mode && (root.getAttribute('data-theme') || 'light') !== mode.dataset.portalTheme) {
+          document.querySelector('.mui-appbar :is(#appbarThemeBtn,#themeToggle)')?.click();
+        }
+        if (event.target.closest('[data-portal-print]')) window.print();
+        if (event.target.closest('[data-portal-export]')) {
+          var original = document.getElementById('exportHtmlBtn') || document.getElementById('sideExportBtn');
+          if (original) original.click();
+          else {
+            var url = URL.createObjectURL(new Blob(['<!doctype html>', root.outerHTML], {type:'text/html;charset=utf-8'}));
+            var link = document.createElement('a');
+            link.href = url;
+            link.download = location.pathname.split('/').pop() || 'report.html';
+            link.click();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          }
+        }
+        if (event.target.closest('#langZhBtn,#langEnBtn')) queueMicrotask(syncMenu);
+      }, true);
+      window.addEventListener('storage', function (event) {
+        if (event.key === sidebarKey) syncSidebar();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeDrawer();
+      });
+      wide.addEventListener('change', closeDrawer);
+      document.addEventListener('DOMContentLoaded', function () {
+        addTools();
+        var en = document.getElementById('langEnBtn');
+        var observer = new MutationObserver(syncMenu);
+        observer.observe(root, {attributes:true,attributeFilter:['lang','data-lang','data-theme','data-sidebar-collapsed']});
+        if (en) observer.observe(en, {attributes:true,attributeFilter:['class']});
+        syncMenu();
+      });
+    })();
+  </script>
+
+  <script id="portalReportProse">
+    (function () {
+      'use strict';
+      var markup = /<a\s+([^<>]*\bclass=["']cite-link["'][^<>]*)>([^<>]*)<\/a>|<(em|strong|code)>([^<>]*)<\/\3>|\*\*([^*\r\n]+)\*\*|`([^`\r\n]+)`|(?<![\w*])\*(\S(?:[^*\r\n]*?\S)?)\*(?![\w*])/gi;
+      var skip = 'a, code, pre, script, style, textarea, template, [contenteditable]';
+
+      function makeCitation(attributes, label) {
+        var href = /(?:^|\s)href=(?:"([^"]+)"|'([^']+)')/i.exec(attributes);
+        if (!href) return null;
+        var url;
+        try { url = new URL((href[1] || href[2]).replace(/&amp;/g, '&')); }
+        catch (error) { return null; }
+        if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+        var link = document.createElement('a');
+        link.className = 'cite-link';
+        link.href = url.href;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = label.replace(/&amp;/g, '&');
+        return link;
+      }
+
+      function formatText(node) {
+        var value = node.nodeValue;
+        markup.lastIndex = 0;
+        if (!markup.test(value) || !node.parentElement || node.parentElement.closest(skip)) return;
+        markup.lastIndex = 0;
+        var result = document.createDocumentFragment(), offset = 0, match;
+        while ((match = markup.exec(value))) {
+          var element = null;
+          if (match[1]) {
+            element = makeCitation(match[1], match[2]);
+          } else if (match[6]) {
+            element = document.createTextNode(match[6]);
+          } else {
+            element = document.createElement(match[3] ? match[3].toLowerCase() : match[7] ? 'em' : 'strong');
+            element.textContent = match[4] || match[5] || match[7] || '';
+          }
+          if (!element) continue;
+          result.append(value.slice(offset, match.index), element);
+          offset = markup.lastIndex;
+        }
+        if (!offset) return;
+        result.append(value.slice(offset));
+        node.replaceWith(result);
+      }
+
+      function formatVisibleReportProse(root) {
+        if (root.nodeType === Node.TEXT_NODE) { formatText(root); return; }
+        if (root.nodeType !== Node.ELEMENT_NODE || root.closest(skip)) return;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        var pending = [], node;
+        while ((node = walker.nextNode())) pending.push(node);
+        pending.forEach(formatText);
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var main = document.querySelector('main');
+        if (!main) return;
+        formatVisibleReportProse(main);
+        // Only inspect the nodes a report or language switch actually changes.
+        new MutationObserver(function (changes) {
+          changes.forEach(function (change) {
+            if (change.type === 'characterData') formatText(change.target);
+            else change.addedNodes.forEach(formatVisibleReportProse);
+          });
+        }).observe(main, {subtree:true, childList:true, characterData:true});
+      });
+    })();
+  </script>
+<!-- PORTAL_MUI_OPT_CSS_END -->
+  <link rel="stylesheet" href="../assets/site-header.css" />
+  <link rel="stylesheet" href="../assets/report-sidebar.css" />
+  <script src="../assets/reports-catalog.js"></script>
+</head>
+<body>
+<div id="portalDetailBackdrop" aria-hidden="true"></div>
+  <div id="readingProgressBar"></div>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <div id="chartTooltip"></div>
+  <div id="muiSnackbar" role="status" aria-live="polite"></div>
+
+  <!-- Sticky Frosted Glass MUI AppBar -->
+  <header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
+  <script src="../assets/site-header.js"></script>
+
+  <div class="layout-shell">
+    <!-- Left MUI Documentation Sidebar -->
+    <aside id="muiSidebar" class="mui-sidebar" aria-label="研究章节目录与站点导航">
+      <div class="sidebar-card">
+        <div class="sidebar-brand-top">
+          <span class="mui-chip mui-chip-primary mono">ARM · BUSINESS MODEL</span>
+        </div>
+        <div class="sidebar-title">Arm 商业模式架构图谱</div>
+        <p class="sidebar-subtitle">97.5%毛利指令集契约 × 3,500亿芯片长尾版税 × Armv9/CSS翻倍费率 × AGI CPU整芯三级跃迁</p>
+        <div class="sidebar-mini-kpis">
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">商业原型</span><span class="sidebar-mini-val mono">前置授权 + 永续版税税基</span></div>
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">GAAP / Non-GAAP 毛利率</span><span class="sidebar-mini-val mono">97.5% · 98.2%</span></div>
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label">研发强度 / 工程师占比</span><span class="sidebar-mini-val mono">56.4% · 84.1%</span></div>
+        </div>
+      </div>
+
+      <nav class="sidebar-card" aria-label="站点导航与章节目录">
+        <div class="co-side-nav" id="companySubfolderHub" data-series-rendered="zh|__default__" data-default-cap="当前激活：安谋控股 Arm Holdings (ARM) 商业模式架构深度拆解（商业模式）。"><div class="co-series-head"><span class="co-series-title">Arm · 系列总览</span><span class="co-series-pill">6/6 ALL LIVE</span></div><div class="co-series-grid"><a class="co-series-num" href="./drv_arm_01.html" title="安谋控股 Arm 2026–2032 未来战略与新增长曲线观测站" data-cap="当前激活：安谋控股 Arm 2026–2032 未来战略与新增长曲线观测站（商业模式）。">01</a><a class="co-series-num" href="./drv_arm_02.html" title="安谋控股 Arm Holdings (ARM) 企业文化与组织架构深度研究报告" data-cap="当前激活：安谋控股 Arm Holdings (ARM) 企业文化与组织架构深度研究报告（企业文化）。">02</a><a class="co-series-num" href="./drv_arm_03.html" title="安谋控股 Arm Holdings (ARM) 企业文化与组织操作系统图谱" data-cap="当前激活：安谋控股 Arm Holdings (ARM) 企业文化与组织操作系统图谱（企业文化）。">03</a><a class="co-series-num is-active" href="#" title="安谋控股 Arm Holdings (ARM) 商业模式架构深度拆解" data-cap="当前激活：安谋控股 Arm Holdings (ARM) 商业模式架构深度拆解（商业模式）。" aria-current="page">04</a><a class="co-series-num" href="./drv_arm_05.html" title="Arm Holdings (NASDAQ: ARM) 全产品与服务 12 大支柱深度研报中枢（FY2026 $4.92B 全景拆解）" data-cap="当前激活：Arm Holdings (NASDAQ: ARM) 全产品与服务 12 大支柱深度研报中枢（FY2026 $4.92B 全景拆解）（财报分析 · 产品与服务）。">05</a><a class="co-series-num" href="./drv_arm_06.html" title="Arm Holdings plc (NASDAQ: ARM) 20 大核心高管与董事会全景深度研报中枢（Rene Haas·Jas…" data-cap="当前激活：Arm Holdings plc (NASDAQ: ARM) 20 大核心高管与董事会全景深度研报中枢（Rene Haas·Jas…（高管与董事）。">06</a></div><div class="co-series-caption" id="co-series-cap">当前激活：安谋控股 Arm Holdings (ARM) 商业模式架构深度拆解（商业模式）。</div><div class="co-series-foot"><a href="../index.html" class="co-series-link">← 首页</a><a href="../google-executives.html?company=arm" class="co-series-link">全部 6 份目录 →</a></div></div>
+
+        <div class="nav-divider"></div>
+
+        <div class="nav-section-label">核心研究章节 (01 – 06)</div>
+        <ul class="mui-nav-list" id="tocNavList">
+          <li><a href="#mod-deck" class="mui-nav-link active" data-sec="mod-deck"><span class="nav-idx mono">M0</span><span data-i18n-zh="双栏指挥舱与核心公式" data-i18n-en="Command Deck &amp; Formula">双栏指挥舱与核心公式</span></a></li>
+          <li><a href="#mod-pipeline" class="mui-nav-link" data-sec="mod-pipeline"><span class="nav-idx mono">M1</span><span data-i18n-zh="五阶价值链传导沙盘" data-i18n-en="5-Node Value Pipeline">五阶价值链传导沙盘</span></a></li>
+          <li><a href="#mod-profit-pool" class="mui-nav-link" data-sec="mod-profit-pool"><span class="nav-idx mono">M2</span><span data-i18n-zh="利润池瀑布流与授权金字塔" data-i18n-en="Profit Waterfall &amp; Tiers">利润池瀑布流与授权金字塔</span></a></li>
+          <li><a href="#mod-cohort" class="mui-nav-link" data-sec="mod-cohort"><span class="nav-idx mono">M3</span><span data-i18n-zh="指令集锁死与单芯价值阶梯" data-i18n-en="ISA Ratchet &amp; Value Ladder">指令集锁死与单芯价值阶梯</span></a></li>
+          <li><a href="#mod-capital" class="mui-nav-link" data-sec="mod-capital"><span class="nav-idx mono">M4</span><span data-i18n-zh="合同蓄水池与5年复利推演" data-i18n-en="ACV/RPO &amp; 5Y Compounder">合同蓄水池与5年复利推演</span></a></li>
+          <li><a href="#mod-matrix" class="mui-nav-link" data-sec="mod-matrix"><span class="nav-idx mono">M5</span><span data-i18n-zh="半导体范式矩阵与压测审计" data-i18n-en="Semi Matrix &amp; Stress Audit">半导体范式矩阵与压测审计</span></a></li>
+        </ul>
+      </nav>
+      <div style="display:none;" aria-hidden="true"><button type="button" id="coHubNextBtn"></button><button type="button" id="coHubPrevBtn"></button><button type="button" id="exportHtmlBtn"></button><span id="portalReadingTools"></span><button type="button" id="printPdfBtn"></button><button type="button" id="sideDarkBtn"></button><button type="button" id="sideLightBtn"></button></div>
+    </aside>
+
+    <!-- Main Distinct Non-Linear Workspace -->
+    <main class="bm-workspace">
+
+      <!-- MODULE 0: ASYMMETRIC COMMAND DECK -->
+      <section id="mod-deck" class="bm-command-deck">
+        <div class="bm-thesis-deck">
+          <div>
+            <div class="bm-badge-row">
+              <span class="mui-chip mui-chip-primary mono" data-i18n-zh="商业范式：零晶圆研发共摊 × 全球硅片永续过路费" data-i18n-en="ARCHETYPE: R&amp;D Amortization Syndicate × Global Silicon Royalty Tax">商业范式：零晶圆研发共摊 × 全球硅片永续过路费</span>
+              <span class="mui-chip mui-chip-success mono">FY2026 20-F &amp; Q2 FY27</span>
+              <span class="mui-chip mui-chip-violet mono">GAAP GM 97.5% · 350B+ Chips</span>
+            </div>
+
+            <h1 class="bm-display-h1" data-i18n-zh="安谋控股 (Arm) 商业模式解构：<span class='bm-gradient-txt'>用97.5%毛利的指令集授权分摊研发，靠3,500亿芯片版税复利与CSS/整芯三级跳</span>" data-i18n-en="Deconstructing Arm's Business Model: <span class='bm-gradient-txt'>Fund R&amp;D via 97.5% GM IP Licensing, Compound via 350B+ Chip Royalties &amp; CSS/Silicon Escalation</span>">
+              安谋控股 (Arm) 商业模式解构：<span class="bm-gradient-txt">用97.5%毛利的指令集授权分摊研发，靠3,500亿芯片版税复利与CSS/整芯三级跳</span>
+            </h1>
+
+            <p class="bm-lead" id="heroLeadText">
+              华尔街常将 Arm 简单归类为“手机芯片专利收租人”，但其底层经济模型实为全球半导体产业唯一的<strong>三阶递进式算力税基机器</strong>：第一阶通过 <strong>Arm Total Access（56家头部订阅）</strong>与 <strong>Arm Flexible Access（329家创业/中型孵化）</strong>向苹果、英伟达、亚马逊、高通与联发科收取 <strong>$23.07亿 前置授权费（+25% YoY）</strong>，让全行业共同分摊高达 <strong>$27.76亿（占营收 56.4%）</strong>的底层架构研发投入
+              <a class="cite-link" href="https://www.sec.gov/Archives/edgar/data/1973239/000197323926000062/exhibit992fye26q431-marx26.htm" target="_blank" rel="noopener noreferrer">FY26 Q4 股东信 ↗</a>；
+              第二阶在合作伙伴每流片出货一颗芯片时，以近乎零边际成本（GAAP 毛利率高达 <strong>97.5%</strong>）按芯片售价比例征收 <strong>$26.13亿 后置版税（+21% YoY，Q2 FY27 单季出货首破 100亿颗）</strong>
+              <a class="cite-link" href="https://investors.arm.com/static-files/0b5baa2e-fc47-4d05-b724-e49de7bd4356" target="_blank" rel="noopener noreferrer">Q2 FY27 股东信 ↗</a>；
+              第三阶借 <strong>Armv9 → CSS 计算子系统（版税率翻倍）→ 首款自研 136 核 Arm AGI CPU 整芯</strong>的垂直上探，在芯片出货量温和增长的周期里，硬生生撬动单颗硅片价值捕获数倍跃升
+              <a class="cite-link" href="https://newsroom.arm.com/news/arm-agi-cpu-launch" target="_blank" rel="noopener noreferrer">AGI CPU 公报 ↗</a>。
+            </p>
+          </div>
+
+          <!-- Interactive 3-Lens Business Formula Switcher -->
+          <div class="bm-lens-panel">
+            <div class="bm-lens-head">
+              <span class="mono" style="font-size:0.74rem;font-weight:800;color:var(--text-muted);" data-i18n-zh="切换商业本质透镜：" data-i18n-en="SWITCH ECONOMIC LENS:">切换商业本质透镜：</span>
+              <div class="mui-segmented" id="lensTabs">
+                <button type="button" class="mui-seg-btn active" data-lens="0" data-i18n-zh="① 研发共摊与版税年金" data-i18n-en="① R&amp;D Syndicate &amp; Annuity">① 研发共摊与版税年金</button>
+                <button type="button" class="mui-seg-btn" data-lens="1" data-i18n-zh="② 三级费率跃升阶梯" data-i18n-en="② 3-Rung Take-Rate Ladder">② 三级费率跃升阶梯</button>
+                <button type="button" class="mui-seg-btn" data-lens="2" data-i18n-zh="③ 3,000万开发者锁死" data-i18n-en="③ 30M Developer Lock-In">③ 3,000万开发者锁死</button>
+              </div>
+            </div>
+            <div class="bm-equation-bar mono" id="lensFormula">
+              单代架构全周期价值 = ∑(N家伙伴前置授权费 ≥ 研发总成本 $2.78B) + ∑[未来10–20年 × 年出货400亿颗 × ASP × 版税率(98%毛利)]
+            </div>
+            <div class="bm-lens-body" id="lensBody">
+              单家芯片厂商自研一套先进 CPU 微架构需耗资数亿美元且仅能自用；Arm 将同一套研发成果同时授权给数十家芯片厂，<strong>仅靠前置授权费（FY26 $23.1亿）即覆盖绝大部分 Non-GAAP 研发支出（$19.1亿）</strong>，随后长达十余年流淌的版税收入（约 50% 当前版税来自 10 年前发布的产品）几乎纯属高毛利复利年金。
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Financial Telemetry Ledger -->
+        <aside class="bm-telemetry-ledger" aria-label="FY2026 & H1 FY27 核心经济遥测">
+          <div class="bm-ledger-head">
+            <div class="bm-ledger-title">
+              <span class="bm-pulse-dot"></span>
+              <span data-i18n-zh="FY2026 &amp; Q2 FY27 核心遥测账本" data-i18n-en="FY2026 &amp; Q2 FY27 Telemetry Ledger">FY2026 &amp; Q2 FY27 核心遥测账本</span>
+            </div>
+            <a class="cite-link mono" href="https://businesstats.com/arm/" target="_blank" rel="noopener noreferrer">20-F 审计口径 ↗</a>
+          </div>
+
+          <div class="bm-telemetry-rows">
+            <div class="bm-tel-item">
+              <div class="bm-tel-top">
+                <span class="bm-tel-lbl" data-i18n-zh="FY26 总营收 (版税 53.1% / 授权 46.9%)" data-i18n-en="FY26 Revenue (53.1% Royalty / 46.9% License)">FY26 总营收 (版税 53.1% / 授权 46.9%)</span>
+                <span class="bm-tel-val mono">$4.92B <small style="font-size:0.74rem;color:var(--mui-success-text);">+23%</small></span>
+              </div>
+              <div class="bm-tel-bar-track">
+                <div class="bm-tel-bar-fill" style="width:53.1%;"></div>
+                <div style="width:46.9%;background:#16A34A;"></div>
+              </div>
+              <div class="bm-tel-sub mono"><span>Royalty $2,613M (+21%)</span><span>License $2,307M (+25%)</span></div>
+            </div>
+
+            <div class="bm-tel-item">
+              <div class="bm-tel-top">
+                <span class="bm-tel-lbl" data-i18n-zh="最新季度动能 (Q2 FY27 · 截至2026.09)" data-i18n-en="Latest Quarter (Q2 FY27 · Ended Sep 2026)">最新季度动能 (Q2 FY27 · 截至2026.09)</span>
+                <span class="bm-tel-val mono">$1.44B <small style="font-size:0.74rem;color:var(--mui-success-text);">+27%</small></span>
+              </div>
+              <div class="bm-tel-bar-track">
+                <div class="bm-tel-bar-fill" style="width:53.6%;background:#16A34A;"></div>
+                <div style="width:46.4%;background:#0073E6;"></div>
+              </div>
+              <div class="bm-tel-sub mono"><span>License $773M (+50%)</span><span>Royalty $670M · TTM $5.47B</span></div>
+            </div>
+
+            <div class="bm-tel-item">
+              <div class="bm-tel-top">
+                <span class="bm-tel-lbl" data-i18n-zh="软件级毛利率 &amp; Non-GAAP 营业利润率" data-i18n-en="Software-Like GM &amp; Non-GAAP EBIT Margin">软件级毛利率 &amp; Non-GAAP 营业利润率</span>
+                <span class="bm-tel-val mono">97.5% / 43.0%</span>
+              </div>
+              <div class="bm-tel-bar-track">
+                <div class="bm-tel-bar-fill" style="width:97.5%;background:linear-gradient(90deg,#0073E6,#22C55E);"></div>
+              </div>
+              <div class="bm-tel-sub mono"><span>GAAP 毛利 $4,799M</span><span>Non-GAAP 营业利润 $2,115M</span></div>
+            </div>
+
+            <div class="bm-tel-item">
+              <div class="bm-tel-top">
+                <span class="bm-tel-lbl" data-i18n-zh="生态统治底座 × 订阅合同池 (ACV)" data-i18n-en="Ecosystem Footprint × Licensing ACV">生态统治底座 × 订阅合同池 (ACV)</span>
+                <span class="bm-tel-val mono">350B+ / $1.73B</span>
+              </div>
+              <div class="bm-tel-bar-track">
+                <div class="bm-tel-bar-fill" style="width:91%;"></div>
+              </div>
+              <div class="bm-tel-sub mono"><span>3,000万+ 软件开发者</span><span>56家 ATA · 329家 AFA 客户</span></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- MODULE 1: HORIZONTAL 5-NODE VALUE-CHAIN PIPELINE -->
+      <section id="mod-pipeline" class="bm-panel">
+        <div class="bm-panel-head">
+          <div>
+            <span class="bm-kicker mono">MODULE 01 · END-TO-END SILICON IP-TO-CHIP VALUE PIPELINE</span>
+            <h2 class="bm-h2" data-i18n-zh="五阶商业价值传导沙盘：从剑桥一行指令集到全球算力税基" data-i18n-en="5-Node Value-Chain Pipeline: From Cambridge ISA Specs to Global Silicon Tax">五阶商业价值传导沙盘：从剑桥一行指令集到全球算力税基</h2>
+            <p class="bm-head-desc" data-i18n-zh="点击下方任一价值链节点，拆解该环节的商业合约设计、费率放大倍率与核心量化指标。" data-i18n-en="Click any node in the horizontal pipeline to inspect contract mechanics, royalty multipliers, and KPIs.">点击下方任一价值链节点，拆解该环节的商业合约设计、费率放大倍率与核心量化指标。</p>
+          </div>
+          <span class="mui-chip mui-chip-primary mono" data-i18n-zh="点击节点交互拆解 (01 → 05)" data-i18n-en="Interactive 5-Stage Flow">点击节点交互拆解 (01 → 05)</span>
+        </div>
+
+        <div class="bm-pipeline-track" id="pipelineTrack">
+          <button type="button" class="bm-node-btn active" data-node="0">
+            <div class="bm-node-top"><span class="bm-node-step mono">01</span><span class="bm-node-tag mono">ISA STANDARD</span></div>
+            <div class="bm-node-title" data-i18n-zh="Armv9 指令集与 20年兼容契约" data-i18n-en="Armv9 ISA &amp; Compatibility Moat">Armv9 指令集与 20年兼容契约</div>
+            <div class="bm-node-kpi mono">研发投入 $2.78B (56.4%营收)</div>
+          </button>
+
+          <button type="button" class="bm-node-btn" data-node="1">
+            <div class="bm-node-top"><span class="bm-node-step mono">02</span><span class="bm-node-tag mono">ATA / AFA FUNNEL</span></div>
+            <div class="bm-node-title" data-i18n-zh="双层订阅漏斗前置锁定设计" data-i18n-en="ATA &amp; AFA Subscription Funnel">双层订阅漏斗前置锁定设计</div>
+            <div class="bm-node-kpi mono">ACV $1.73B · RPO $2.07B</div>
+          </button>
+
+          <button type="button" class="bm-node-btn" data-node="2">
+            <div class="bm-node-top"><span class="bm-node-step mono">03</span><span class="bm-node-tag mono">CSS MULTIPLIER</span></div>
+            <div class="bm-node-title" data-i18n-zh="CSS 计算子系统缩短流片周期" data-i18n-en="Compute Subsystems (CSS) Escalator">CSS 计算子系统缩短流片周期</div>
+            <div class="bm-node-kpi mono">23项签约 · 单芯版税 ~2x Armv9</div>
+          </button>
+
+          <button type="button" class="bm-node-btn" data-node="3">
+            <div class="bm-node-top"><span class="bm-node-step mono">04</span><span class="bm-node-tag mono">ROYALTY ANNUITY</span></div>
+            <div class="bm-node-title" data-i18n-zh="3,500亿颗芯片长尾版税印钞" data-i18n-en="350B+ Chip Long-Tail Royalty">3,500亿颗芯片长尾版税印钞</div>
+            <div class="bm-node-kpi mono">Q2单季破 100亿颗 · 50%逾10年</div>
+          </button>
+
+          <button type="button" class="bm-node-btn" data-node="4">
+            <div class="bm-node-top"><span class="bm-node-step mono">05</span><span class="bm-node-tag mono">FULL SILICON</span></div>
+            <div class="bm-node-title" data-i18n-zh="Arm AGI CPU 整芯全价值捕获" data-i18n-en="Arm AGI CPU Production Silicon">Arm AGI CPU 整芯全价值捕获</div>
+            <div class="bm-node-kpi mono">FY27–28 需求 &gt;$2B · 剑指$15B</div>
+          </button>
+        </div>
+
+        <div class="bm-node-inspector" id="nodeInspector">
+          <div class="bm-ins-prose">
+            <span class="mui-chip mui-chip-primary mono" id="nodeBadge">NODE 01 · ARMV9 ARCHITECTURE &amp; R&amp;D ENGINE</span>
+            <h3 id="nodeTitle">Armv9 指令集（ISA）：用占营收 56.4% 的超高强度研发构筑全行业计算母语</h3>
+            <p id="nodeDesc">
+              首席架构师 Richard Grisenthwaite 团队统筹 Armv9 演进，原生植入机密计算领域（Confidential Compute Architecture）与可扩展矩阵扩展（SME2）。由于全球逾 3,000 万软件开发者的操作系统内核、编译器与 AI 推理库（KleidiAI）均直接针对 Arm 指令集深度优化，任何芯片厂商一旦脱离该标准即面临软件生态归零风险。
+            </p>
+            <div class="bm-ins-formula mono" id="nodeFormula">
+              商业传导：8,058 名工程师（占全员 84.1%）持续迭代 ISA → Armv9 单芯片版税率较前代 Armv8 跃升约 2 倍
+            </div>
+          </div>
+          <div class="bm-ins-kpis" id="nodeKpis">
+            <div class="bm-ins-card"><b class="mono">$2,776M</b><span>FY2026 GAAP 研发总投入 (+34%)</span></div>
+            <div class="bm-ins-card"><b class="mono">84.1%</b><span>工程师占总员工 (9,584人) 比例</span></div>
+            <div class="bm-ins-card"><b class="mono">~2.0x</b><span>Armv9 相对 Armv8 版税率倍数</span></div>
+            <div class="bm-ins-card"><b class="mono">30M+</b><span>全球原生 Arm 软件开发者规模</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 2: DUAL-ENGINE PROFIT POOL (7:5 SPLIT) -->
+      <section id="mod-profit-pool" class="bm-split-75">
+        <div class="bm-subpanel">
+          <div class="bm-subhead">
+            <div>
+              <span class="bm-kicker mono">MODULE 02A · P&amp;L WATERFALL &amp; REVENUE TRAJECTORY</span>
+              <h3 data-i18n-zh="FY2026 $49.2亿 价值转化瀑布流与六年双擎跃升" data-i18n-en="FY2026 $4.92B P&amp;L Waterfall &amp; 6-Year Dual-Engine Growth">FY2026 $49.2亿 价值转化瀑布流与六年双擎跃升</h3>
+            </div>
+            <div class="mui-segmented" id="pChartTabs">
+              <button type="button" class="mui-seg-btn active" data-pview="waterfall" data-i18n-zh="营收→利润瀑布流" data-i18n-en="Rev → Profit Waterfall">营收→利润瀑布流</button>
+              <button type="button" class="mui-seg-btn" data-pview="history" data-i18n-zh="FY21–FY26 双轮增长" data-i18n-en="FY21–FY26 Dual Stream">FY21–FY26 双轮增长</button>
+            </div>
+          </div>
+
+          <div class="bm-canvas-box">
+            <canvas id="profitCanvas"></canvas>
+          </div>
+
+          <p class="bm-chart-caption">
+            数据来源：<a class="cite-link" href="https://www.sec.gov/Archives/edgar/data/1973239/000197323926000062/exhibit992fye26q431-marx26.htm" target="_blank" rel="noopener noreferrer">SEC Q4 FYE26 Exhibit 99.2 ↗</a> 与
+            <a class="cite-link" href="https://businesstats.com/arm/" target="_blank" rel="noopener noreferrer">FY21–FY26 20-F 审计序列 ↗</a>。
+            注意 Arm 财报核心特征：销售成本仅 <strong>$1.21亿（GAAP 毛利率 97.5%）</strong>；GAAP 与 Non-GAAP 营业利润（$9.00亿 vs $21.15亿）的差额主要来自吸引顶级芯片架构师的 $10.52亿 股权激励（SBC）。
+          </p>
+        </div>
+
+        <div class="bm-subpanel">
+          <div class="bm-subhead">
+            <div>
+              <span class="bm-kicker mono">MODULE 02B · FOUR-TIER MONETIZATION ARCHITECTURE</span>
+              <h3 data-i18n-zh="商业变现四级阶梯：从零门槛试用到量产整芯" data-i18n-en="4-Tier Monetization Escalator: From AFA to Production Silicon">商业变现四级阶梯：从零门槛试用到量产整芯</h3>
+            </div>
+            <div class="mui-segmented" id="tierFilter">
+              <button type="button" class="mui-seg-btn active" data-tcat="all" data-i18n-zh="全部" data-i18n-en="All">全部</button>
+              <button type="button" class="mui-seg-btn" data-tcat="lic" data-i18n-zh="授权订阅" data-i18n-en="Licensing">授权订阅</button>
+              <button type="button" class="mui-seg-btn" data-tcat="roy" data-i18n-zh="版税与整芯" data-i18n-en="Royalty/Chip">版税与整芯</button>
+            </div>
+          </div>
+
+          <div class="bm-tier-list" id="tierList">
+            <div class="bm-tier-card" data-tier="lic">
+              <div class="bm-tier-top">
+                <span class="bm-tier-name" data-i18n-zh="① Arm Flexible Access (AFA) 零门槛先试后付漏斗" data-i18n-en="① Arm Flexible Access (AFA) Design-First Funnel">① Arm Flexible Access (AFA) 零门槛先试后付漏斗</span>
+                <span class="mui-chip mui-chip-success mono">329 家活跃客户</span>
+              </div>
+              <div class="bm-tier-desc">允许初创公司与中小芯片团队以极低年费无限调用约 75%+ IP 库进行流片前验证，仅在决定量产流片（Tape-out）时才结算正式授权费，从源头封堵 RISC-V 对长尾创业者的渗透。</div>
+            </div>
+
+            <div class="bm-tier-card" data-tier="lic">
+              <div class="bm-tier-top">
+                <span class="bm-tier-name" data-i18n-zh="② Arm Total Access (ATA) 旗舰全家桶年费订阅" data-i18n-en="② Arm Total Access (ATA) Enterprise Subscription">② Arm Total Access (ATA) 旗舰全家桶年费订阅</span>
+                <span class="mui-chip mui-chip-primary mono">56 家 · 含超半数Top30客户</span>
+              </div>
+              <div class="bm-tier-desc">面向头部芯片厂与云巨头提供全套最新 Cortex/Neoverse/Mali IP 包年订阅制，将过去脉冲式单次谈判升级为高可预期的年化合同价值（ACV 达 $17.32亿）。</div>
+            </div>
+
+            <div class="bm-tier-card" data-tier="roy">
+              <div class="bm-tier-top">
+                <span class="bm-tier-name" data-i18n-zh="③ Compute Subsystems (CSS) 预集成子系统双倍版税" data-i18n-en="③ Compute Subsystems (CSS) ~2x Royalty Rate">③ Compute Subsystems (CSS) 预集成子系统双倍版税</span>
+                <span class="mui-chip mui-chip-violet mono">~8%–10% ASP 版税潜力</span>
+              </div>
+              <div class="bm-tier-desc">不再只卖零散 CPU 核，而是交付验证完毕的 Neoverse / Lumex / Zena 完整计算子系统（甚至 GDSII 物理版图），帮客户缩短最高 12 个月上市时间，换取较标准 Armv9 翻倍的单芯版税率。</div>
+            </div>
+
+            <div class="bm-tier-card" data-tier="roy">
+              <div class="bm-tier-top">
+                <span class="bm-tier-name" data-i18n-zh="④ Arm AGI CPU 自研量产数据中心芯片（2026历史性破局）" data-i18n-en="④ Arm AGI CPU Production Server Silicon">④ Arm AGI CPU 自研量产数据中心芯片（2026历史性破局）</span>
+                <span class="mui-chip mui-chip-warning mono">整颗售价数千美元级</span>
+              </div>
+              <div class="bm-tier-desc">与 Meta 联合定义、台积电 3nm N3P 代工的 136 核服务器处理器，直接从收取单芯片几美元版税跃迁至捕获整颗高端服务器 CPU 的完整芯片收入（FY27–28 订单需求超 $20亿）。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 3: REVERSED 5:7 SPLIT — CUSTOMER RATCHET & MARKET SHARE -->
+      <section id="mod-cohort" class="bm-split-57">
+        <div class="bm-subpanel">
+          <div class="bm-subhead">
+            <div>
+              <span class="bm-kicker mono">MODULE 03A · THREE-RUNG CUSTOMER INTEGRATION RATCHET</span>
+              <h3 data-i18n-zh="客户深度绑定模型：从买单核 IP 到采购整芯的价值放大" data-i18n-en="Customer Integration Ratchet: From Core IP to Full Silicon">客户深度绑定模型：从买单核 IP 到采购整芯的价值放大</h3>
+            </div>
+          </div>
+
+          <div class="mui-segmented" id="cohortTabs">
+            <button type="button" class="mui-seg-btn" data-cohort="rtl" data-i18n-zh="传统 RTL 核客户" data-i18n-en="Standard RTL Licensee">传统 RTL 核客户</button>
+            <button type="button" class="mui-seg-btn active" data-cohort="css" data-i18n-zh="CSS 子系统客户" data-i18n-en="CSS Platform Partner">CSS 子系统客户</button>
+            <button type="button" class="mui-seg-btn" data-cohort="hyp" data-i18n-zh="云巨头/整芯伙伴" data-i18n-en="Hyperscaler &amp; Silicon">云巨头/整芯伙伴</button>
+          </div>
+
+          <div class="bm-cohort-metrics" id="cohortMetrics">
+            <div class="bm-cohort-stat">
+              <div class="lbl">代表客群与平台</div>
+              <div class="val" style="font-size:0.94rem;">前四大安卓旗舰厂 / AWS / 车企</div>
+              <div class="delta">Neoverse / Lumex / Zena CSS</div>
+            </div>
+            <div class="bm-cohort-stat">
+              <div class="lbl">帮客户节省流片周期</div>
+              <div class="val mono">缩短 9–12 个月</div>
+              <div class="delta">大幅省去客户稀缺后端工程人力</div>
+            </div>
+            <div class="bm-cohort-stat">
+              <div class="lbl">隐含单芯片版税率区间</div>
+              <div class="val mono">~8% – 10% ASP</div>
+              <div class="delta">约为 Armv8 (~2.5%) 的 3–4 倍</div>
+            </div>
+            <div class="bm-cohort-stat">
+              <div class="lbl">跨代架构留存率</div>
+              <div class="val mono">&gt; 98%</div>
+              <div class="delta">总线/安全岛与编译工具链深度焊死</div>
+            </div>
+          </div>
+
+          <div class="bm-ratchet-note" id="cohortNote">
+            <strong>双向锁定棘轮（Two-Sided Lock-In）：</strong>随着 3nm/2nm 芯片单次流片研发成本飙升至 $5亿 以上，手机大厂、车企与云厂商越来越不愿把工程师耗费在通用 CPU 集群互联与验证上，主动采购 Arm 预验证的 <strong>CSS 计算子系统</strong>——客户省下了 1 年研发时间，而 Arm 则永久锁住了翻倍的芯片全周期版税率
+            <a class="cite-link" href="https://newsroom.arm.com/blog/arm-compute-subsystems-css-explainer" target="_blank" rel="noopener noreferrer">Arm CSS 官方解析 ↗</a>。
+          </div>
+        </div>
+
+        <div class="bm-subpanel">
+          <div class="bm-subhead">
+            <div>
+              <span class="bm-kicker mono">MODULE 03B · VALUE CAPTURE &amp; END-MARKET DOMINANCE</span>
+              <h3 data-i18n-zh="单芯片价值捕获阶梯与四大终端市场份额演变" data-i18n-en="Per-Chip Royalty Escalation &amp; End-Market Share Gains">单芯片价值捕获阶梯与四大终端市场份额演变</h3>
+            </div>
+            <div class="mui-segmented" id="cChartTabs">
+              <button type="button" class="mui-seg-btn active" data-cview="ladder" data-i18n-zh="单芯片版税率跃升" data-i18n-en="Royalty Rate Ladder">单芯片版税率跃升</button>
+              <button type="button" class="mui-seg-btn" data-cview="share" data-i18n-zh="四大市场渗透率 (%)" data-i18n-en="End-Market Share (%)">四大市场渗透率 (%)</button>
+            </div>
+          </div>
+
+          <div class="bm-canvas-box">
+            <canvas id="cohortCanvas"></canvas>
+          </div>
+
+          <p class="bm-chart-caption">
+            关键验证：FY2025 全球智能手机出货量增幅不足 2%，但同期 Arm 智能手机版税收入逆势大涨约 <strong>+30%</strong>，印证“无需硬件放量，单靠架构向 Armv9 与 CSS 升级即可驱动版税高增长”
+            <a class="cite-link" href="https://businesstats.com/arm/" target="_blank" rel="noopener noreferrer">20-F 份额与费率披露 ↗</a>。
+          </p>
+        </div>
+      </section>
+
+      <!-- MODULE 4: 6:6 DUAL WORKBENCH — ACV/LONG-TAIL ANNUITY + 5Y COMPOUNDER -->
+      <section id="mod-capital" class="bm-split-66">
+        <div class="bm-subpanel">
+          <div class="bm-subhead">
+            <div>
+              <span class="bm-kicker mono">MODULE 04A · ACV BACKLOG &amp; DECADE-LONG ROYALTY TAIL</span>
+              <h3 data-i18n-zh="ACV 年化合同池连创新高与“半数版税源自十年前老架构”奇迹" data-i18n-en="ACV Trajectory &amp; 10-Year+ Vintage Royalty Tail">ACV 年化合同池连创新高与“半数版税源自十年前老架构”奇迹</h3>
+            </div>
+            <div class="mui-segmented" id="kChartTabs">
+              <button type="button" class="mui-seg-btn active" data-kview="acv" data-i18n-zh="ACV 年化合同额 ($M)" data-i18n-en="ACV Trajectory ($M)">ACV 年化合同额 ($M)</button>
+              <button type="button" class="mui-seg-btn" data-kview="tail" data-i18n-zh="版税代际长尾构成" data-i18n-en="Vintage Royalty Tail">版税代际长尾构成</button>
+            </div>
+          </div>
+
+          <div class="bm-canvas-box">
+            <canvas id="capitalCanvas"></canvas>
+          </div>
+
+          <p class="bm-chart-caption">
+            商业复利底座：工业控制、车载 MCU、智能电表与物联网传感器一旦采用某代 Arm Cortex-M/R 核心，生命周期往往长达 15–25 年——因此 Arm 披露<strong>当前约 50% 的版税收入来自发布已满 10 年以上的经典产品</strong>，构筑起抗周期的永续现金垫
+            <a class="cite-link" href="https://investors.arm.com/static-files/adf3bac7-1e91-442e-92e0-5f2d8f1b6a14" target="_blank" rel="noopener noreferrer">FY26 运营指标 ↗</a>。
+          </p>
+        </div>
+
+        <div class="bm-subpanel">
+          <div class="bm-subhead">
+            <div>
+              <span class="bm-kicker mono">MODULE 04B · INTERACTIVE FY2027–FY2031 EPS COMPOUNDER</span>
+              <h3 data-i18n-zh="FY2027–FY2031 “IP版税 + 自研整芯”双轨盈利推演器" data-i18n-en="FY2027–FY2031 IP + Silicon Dual-Engine EPS Simulator">FY2027–FY2031 “IP版税 + 自研整芯”双轨盈利推演器</h3>
+            </div>
+            <div class="mui-segmented" id="simPresets">
+              <button type="button" class="mui-seg-btn" data-preset="bear" data-i18n-zh="仅纯IP保守" data-i18n-en="IP-Only Bear">仅纯IP保守</button>
+              <button type="button" class="mui-seg-btn active" data-preset="base" data-i18n-zh="稳健双轨基准" data-i18n-en="Balanced Base">稳健双轨基准</button>
+              <button type="button" class="mui-seg-btn" data-preset="bull" data-i18n-zh="官方$25B蓝图" data-i18n-en="Mgmt $25B Target">官方$25B蓝图</button>
+            </div>
+          </div>
+
+          <div class="bm-sim-sliders">
+            <div class="bm-slider-row">
+              <div class="bm-slider-lbl"><span data-i18n-zh="版税业务年复合增速 (Royalty CAGR)" data-i18n-en="Royalty Revenue CAGR">版税业务年复合增速 (Royalty CAGR)</span><b class="mono" id="lblRoyCagr">18.0%</b></div>
+              <input type="range" id="inpRoyCagr" min="8" max="25" step="0.5" value="18.0" />
+            </div>
+            <div class="bm-slider-row">
+              <div class="bm-slider-lbl"><span data-i18n-zh="授权业务年复合增速 (License CAGR)" data-i18n-en="License Revenue CAGR">授权业务年复合增速 (License CAGR)</span><b class="mono" id="lblLicCagr">10.0%</b></div>
+              <input type="range" id="inpLicCagr" min="3" max="18" step="0.5" value="10.0" />
+            </div>
+            <div class="bm-slider-row">
+              <div class="bm-slider-lbl"><span data-i18n-zh="FY31E AGI CPU 自研整芯年营收 ($B)" data-i18n-en="FY31E AGI Silicon Revenue ($B)">FY31E AGI CPU 自研整芯年营收 ($B)</span><b class="mono" id="lblChipRev">$8.5B</b></div>
+              <input type="range" id="inpChipRev" min="0" max="16" step="0.5" value="8.5" />
+            </div>
+          </div>
+
+          <div class="bm-sim-outputs">
+            <div class="bm-sim-out"><b class="mono" id="simRevOut">$18.2B</b><span data-i18n-zh="FY31E 总营收" data-i18n-en="FY31E Revenue">FY31E 总营收</span></div>
+            <div class="bm-sim-out"><b class="mono" id="simEbitOut">46.8%</b><span data-i18n-zh="Non-GAAP 营业利润率" data-i18n-en="Non-GAAP EBIT %">Non-GAAP 营业利润率</span></div>
+            <div class="bm-sim-out"><b class="mono" id="simEpsOut">$6.58</b><span data-i18n-zh="FY31E Non-GAAP EPS" data-i18n-en="FY31E Non-GAAP EPS">FY31E Non-GAAP EPS</span></div>
+            <div class="bm-sim-out"><b class="mono" id="simCagrOut">+30.0%</b><span data-i18n-zh="5年 EPS 复合增速" data-i18n-en="5Y EPS CAGR">5年 EPS 复合增速</span></div>
+          </div>
+
+          <div class="bm-canvas-box" style="height:175px;">
+            <canvas id="simMiniCanvas"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 5: SEMICONDUCTOR VALUE-CHAIN ARCHETYPE MATRIX & STRESS AUDIT -->
+      <section id="mod-matrix" class="bm-panel">
+        <div class="bm-panel-head">
+          <div>
+            <span class="bm-kicker mono">MODULE 05 · SEMICONDUCTOR VALUE-CHAIN BENCHMARKING &amp; STRESS AUDIT</span>
+            <h2 class="bm-h2" data-i18n-zh="全球半导体产业链六大商业范式横向对标与三大结构性暗礁压测" data-i18n-en="Global Semiconductor Business Model Matrix &amp; 3 Structural Stress Audits">全球半导体产业链六大商业范式横向对标与三大结构性暗礁压测</h2>
+            <p class="bm-head-desc" data-i18n-zh="对比芯片产业链各咽喉环节的毛利率、研发强度与资本开支负担，并客观审视 Arm 面临的竞合诉讼与地缘集中度挑战。" data-i18n-en="Benchmarking Arm against semiconductor choke-point peers and stress-testing litigation, RISC-V, and China exposure.">对比芯片产业链各咽喉环节的毛利率、研发强度与资本开支负担，并客观审视 Arm 面临的竞合诉讼与地缘集中度挑战。</p>
+          </div>
+          <div class="mui-segmented" id="peerFilter">
+            <button type="button" class="mui-seg-btn active" data-pcat="all" data-i18n-zh="全部咽喉龙头 (6)" data-i18n-en="All Choke Points (6)">全部咽喉龙头 (6)</button>
+            <button type="button" class="mui-seg-btn" data-pcat="ip" data-i18n-zh="IP/EDA 软件层" data-i18n-en="IP &amp; EDA Layer">IP/EDA 软件层</button>
+            <button type="button" class="mui-seg-btn" data-pcat="chip" data-i18n-zh="芯片设计/制造设备" data-i18n-en="Silicon &amp; Fab/Equip">芯片设计/制造设备</button>
+          </div>
+        </div>
+
+        <div class="bm-table-wrap">
+          <table class="bm-table" id="peerTable">
+            <thead>
+              <tr>
+                <th>公司与代码</th>
+                <th>半导体价值链卡位</th>
+                <th>GAAP 毛利率</th>
+                <th>研发 / 营收强度</th>
+                <th>CapEx / 营收强度</th>
+                <th>终极护城河与核心脆弱点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-arm" data-row-cat="ip chip">
+                <td><strong>Arm Holdings (ARM)</strong> <span class="mui-chip mui-chip-primary mono">本研究标的</span></td>
+                <td>全球通用 ISA 指令集税基 + CSS + AGI 整芯</td>
+                <td class="mono" style="color:var(--mui-success-text);">97.5% (冠绝全行业)</td>
+                <td class="mono" style="color:var(--mui-warning-text);">56.4% (极高工程投入)</td>
+                <td class="mono">11.1% (算力集群扩建)</td>
+                <td>3,000万开发者与3,500亿存量芯片锁死；暗礁在自研芯与客户竞合及安谋中国集中度</td>
+              </tr>
+              <tr data-row-cat="ip">
+                <td><strong>Synopsys (SNPS)</strong></td>
+                <td>芯片设计自动化 (EDA) 工业软件与接口 IP 双寡头</td>
+                <td class="mono">~79%–81%</td>
+                <td class="mono">~33%–35%</td>
+                <td class="mono" style="color:var(--mui-success-text);">~2%–3%</td>
+                <td>按工程师席位收 3 年期订阅费（无出货版税弹性），流片复杂度越高越刚需</td>
+              </tr>
+              <tr data-row-cat="chip">
+                <td><strong>NVIDIA (NVDA)</strong></td>
+                <td>CUDA 软件生态锁死 + AI 训练/推理全栈系统霸主</td>
+                <td class="mono">~71%–75%</td>
+                <td class="mono">~9%–12% (营收分母巨大)</td>
+                <td class="mono" style="color:var(--mui-success-text);">~2%–3% (Fabless)</td>
+                <td>捕获整张 AI 加速卡与机柜级超额毛利（Grace/Vera 亦基于 Arm 架构）；受云厂 CapEx 周期影响</td>
+              </tr>
+              <tr data-row-cat="chip">
+                <td><strong>TSMC 台积电 (TSM)</strong></td>
+                <td>全球先进制程 (3nm/2nm) 与 CoWoS 封装唯一中立代工</td>
+                <td class="mono">~56%–59%</td>
+                <td class="mono">~7%–8%</td>
+                <td class="mono" style="color:var(--mui-error-text);">~32%–38% (极重晶圆厂)</td>
+                <td>与 Arm 并称“中立双子星”，制造良率不可替代；承担巨额光刻机资本开支与地缘风险</td>
+              </tr>
+              <tr data-row-cat="chip">
+                <td><strong>Qualcomm (QCOM)</strong></td>
+                <td>移动 SoC/基带专利池 (QTL) + Oryon PC/智驾芯片</td>
+                <td class="mono">~55%–56%</td>
+                <td class="mono">~22%–24%</td>
+                <td class="mono">~3%–4%</td>
+                <td>无线通信专利收费站稳健；既是 Arm 最大 ALA 架构客户之一，又在 PC/数据中心与 Arm 正面竞合</td>
+              </tr>
+              <tr data-row-cat="chip">
+                <td><strong>ASML 阿斯麦 (ASML)</strong></td>
+                <td>EUV / High-NA 极紫外光刻机全球 100% 独家垄断</td>
+                <td class="mono">~51%–53%</td>
+                <td class="mono">~14%–15%</td>
+                <td class="mono">~6%–8%</td>
+                <td>物理极限供应链壁垒无敌，售后装机保养贡献持续收入；受晶圆厂扩产节奏与出口管制影响</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bm-stress-grid">
+          <div class="bm-stress-card">
+            <div>
+              <span class="mui-chip mui-chip-error mono">STRESS 01 · QUALCOMM &amp; CHANNEL CONFLICT</span>
+              <h4>下场做 Arm AGI CPU 整芯与高通 ALA 诉讼的竞合边界</h4>
+              <p>2024 年 12 月与 2026 年 10 月特拉华州陪审团先后裁定高通收购 Nuvia 开发的 Oryon 核未违反架构授权协议（ALA），并就 Arm 断供工具争议判予高通 $2 名义赔偿（Arm 赢得另外 5 项 TLA 定价抗辩，法官仍待裁定五年版税豁免条款可执行性）
+              <a class="cite-link" href="https://www.thestar.com.my/tech/tech-news/2026/10/14/qualcomm-says-jury-found-arm-breached-license-agreement" target="_blank" rel="noopener noreferrer">特拉华庭审裁决 ↗</a>。
+              同时，当 Arm 向 Meta/OpenAI 直销 AGI CPU 时，如何避免引发博通、Marvell、AMD 等伙伴戒心，是对管理层平衡术的最大考验。</p>
+            </div>
+            <label class="bm-check-label"><input type="checkbox" data-stress-chk="s1" /> 纳入季度跟踪：Noreika 法官后续裁决与大客户续约条款</label>
+          </div>
+
+          <div class="bm-stress-card">
+            <div>
+              <span class="mui-chip mui-chip-warning mono">STRESS 02 · OPEN-SOURCE RISC-V</span>
+              <h4>免版税开源指令集 RISC-V 在微控制器与协处理器的侵蚀</h4>
+              <p>RISC-V 凭借开源免授权费及地缘自主可控诉求，已在存储控制器、蓝牙/Wi-Fi 嵌入式 MCU 及部分定制 AI 协处理器实现百亿颗级出货。但在智能手机主芯片、PC 与云端服务器等重度依赖操作系统、编译器与 3,000 万开发者应用兼容性的高性能计算层，RISC-V 软件碎片化使其短期极难撼动 Armv9 护城河。</p>
+            </div>
+            <label class="bm-check-label"><input type="checkbox" data-stress-chk="s2" /> 纳入季度跟踪：AFA 创业孵化签约数与高阶车规/云端防线</label>
+          </div>
+
+          <div class="bm-stress-card">
+            <div>
+              <span class="mui-chip mui-chip-violet mono">STRESS 03 · ARM CHINA &amp; RELATED PARTIES</span>
+              <h4>前五大客户占 57% 营收、关联方软银与安谋中国治理结构</h4>
+              <p>据 FY2026 Form 20-F 披露，前五大客户合计贡献约 <strong>57% 营收</strong>；其中关联方（软银集团及独立运营的安谋科技 Arm China）贡献 <strong>$14.99亿（占总营收 30.5%）</strong>，安谋中国单一渠道约占 <strong>16%</strong>（已从 FY23 峰值 24% 稳步回落）
+              <a class="cite-link" href="https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm" target="_blank" rel="noopener noreferrer">FY26 20-F 风险披露 ↗</a>。出口管制升级或软银持股（~87%）质押波动均会放大估值弹性。</p>
+            </div>
+            <label class="bm-check-label"><input type="checkbox" data-stress-chk="s3" /> 纳入季度跟踪：关联方应收/合同资产周转与非华云收入占比</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRIMARY SOURCES FOOTER -->
+      <section class="bm-panel" aria-label="权威财报与行业信源">
+        <div class="bm-panel-head" style="margin-bottom:14px;padding-bottom:10px;">
+          <div>
+            <span class="bm-kicker mono">VERIFIED PRIMARY SOURCES</span>
+            <h2 class="bm-h2" data-i18n-zh="权威 SEC 监管文件、股东信与产品技术公报" data-i18n-en="Verified SEC Filings, Shareholder Letters &amp; Technical Releases">权威 SEC 监管文件、股东信与产品技术公报</h2>
+          </div>
+        </div>
+        <div class="bm-sources-grid">
+          <a class="bm-source-item" href="https://www.sec.gov/Archives/edgar/data/1973239/000197323926000062/exhibit992fye26q431-marx26.htm" target="_blank" rel="noopener noreferrer">
+            <b>SEC Exhibit 99.2: Q4 &amp; Full-Year FYE26 Shareholder Letter ↗</b>
+            <span>官方披露 FY2026 创纪录营收 $4,920M、版税 $2,613M、授权 $2,307M、97.5% 毛利率与 9,584 名员工（8,058 名工程师）</span>
+          </a>
+          <a class="bm-source-item" href="https://www.sec.gov/Archives/edgar/data/1973239/000197323926000097/arm-20260331.htm" target="_blank" rel="noopener noreferrer">
+            <b>Arm Holdings plc FY2026 Form 20-F Annual Report ↗</b>
+            <span>1,064,055,252 股普通股、软银 ~87% 控股结构、前五大客户（57%）与安谋科技（~16%）会计及风险披露</span>
+          </a>
+          <a class="bm-source-item" href="https://investors.arm.com/static-files/0b5baa2e-fc47-4d05-b724-e49de7bd4356" target="_blank" rel="noopener noreferrer">
+            <b>Arm Q2 FYE27 Shareholder Letter (Ended Sep 30, 2026) ↗</b>
+            <span>单季营收 +27% 至 $1,443M、单季伙伴芯片出货首破 100 亿颗、3,000万+ 开发者与 Arm PC 约 20% 全球份额</span>
+          </a>
+          <a class="bm-source-item" href="https://newsroom.arm.com/news/arm-q1-fye27-results" target="_blank" rel="noopener noreferrer">
+            <b>Arm Q1 FYE27 Official Results Release ↗</b>
+            <span>Q1 营收 $1,289M (+22%)、数据中心版税同比翻倍、Neoverse 服务器核心累计出货突破 15 亿颗</span>
+          </a>
+          <a class="bm-source-item" href="https://newsroom.arm.com/news/arm-agi-cpu-launch" target="_blank" rel="noopener noreferrer">
+            <b>Arm Expands Compute Platform to Silicon: Arm AGI CPU ↗</b>
+            <span>2026年3月24日首发台积电 3nm 最高 136 核 Neoverse V3 数据中心处理器，Meta 任首席联合开发伙伴</span>
+          </a>
+          <a class="bm-source-item" href="https://newsroom.arm.com/blog/arm-compute-subsystems-css-explainer" target="_blank" rel="noopener noreferrer">
+            <b>Arm Compute Subsystems (CSS): Neoverse, Lumex &amp; Zena ↗</b>
+            <span>官方详解 CSS 预集成子系统如何缩短最高 12 个月芯片设计周期并驱动单芯片版税率成倍跃升</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_THEME_KEY = 'mui_portal_theme_v4';
+      var STORAGE_LANG_KEY = 'mui_portal_lang_v1';
+      var STORAGE_SIDEBAR_KEY = 'mui_portal_sidebar_collapsed_v1';
+      var STORAGE_STRESS_KEY = 'arm_bm_stress_v1';
+
+      var state = {
+        theme: 'light',
+        lang: 'zh',
+        pView: 'waterfall',
+        cView: 'ladder',
+        kView: 'acv'
+      };
+
+      var hitRegions = { profitCanvas: [], cohortCanvas: [], capitalCanvas: [] };
+
+      function showToast(msg) {
+        var bar = document.getElementById('muiSnackbar');
+        if (!bar) return;
+        bar.textContent = msg;
+        bar.classList.add('show');
+        clearTimeout(bar._t);
+        bar._t = setTimeout(function () { bar.classList.remove('show'); }, 2400);
+      }
+
+      function getPalette() {
+        var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+        return {
+          dark: dark,
+          text: dark ? '#F3F6F9' : '#0F1924',
+          sub: dark ? '#B2BAC2' : '#334155',
+          tick: dark ? '#94A3B8' : '#475569',
+          grid: dark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(100, 116, 139, 0.15)',
+          blue: dark ? '#3399FF' : '#0073E6',
+          blueSoft: dark ? 'rgba(51, 153, 255, 0.24)' : 'rgba(0, 115, 230, 0.16)',
+          green: dark ? '#22C55E' : '#16A34A',
+          amber: dark ? '#FFB74D' : '#D97706',
+          violet: dark ? '#A78BFA' : '#7C3AED',
+          red: dark ? '#FF6B6B' : '#DC2626'
+        };
+      }
+
+      function applyTheme(t, silent) {
+        state.theme = (t === 'dark') ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', state.theme);
+        var ic = document.getElementById('appbarThemeIcon');
+        if (ic) {
+          ic.innerHTML = state.theme === 'dark'
+            ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+            : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>';
+        }
+        var sl = document.getElementById('sideLightBtn'), sd = document.getElementById('sideDarkBtn');
+        if (sl) sl.setAttribute('aria-pressed', String(state.theme === 'light'));
+        if (sd) sd.setAttribute('aria-pressed', String(state.theme === 'dark'));
+        drawAllCharts();
+        if (!silent) showToast(state.theme === 'dark' ? '已切换至深空暗色模式' : '已切换至清晰浅色模式');
+      }
+
+      function applyLang(lang, silent) {
+        state.lang = (lang === 'en') ? 'en' : 'zh';
+        document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
+        var zhB = document.getElementById('langZhBtn'), enB = document.getElementById('langEnBtn');
+        if (zhB) { zhB.classList.toggle('active', state.lang === 'zh'); zhB.setAttribute('aria-pressed', String(state.lang === 'zh')); }
+        if (enB) { enB.classList.toggle('active', state.lang === 'en'); enB.setAttribute('aria-pressed', String(state.lang === 'en')); }
+        var nodes = document.querySelectorAll('[data-i18n-zh]');
+        for (var i = 0; i < nodes.length; i++) {
+          var val = nodes[i].getAttribute(state.lang === 'en' ? 'data-i18n-en' : 'data-i18n-zh');
+          if (val !== null) {
+            if (val.indexOf('<span') !== -1) nodes[i].innerHTML = val;
+            else nodes[i].textContent = val;
+          }
+        }
+        drawAllCharts();
+        if (!silent) showToast(state.lang === 'en' ? 'Switched to English' : '已切换为中文');
+      }
+
+      // Suite Hub Category Filter & Sibling Toast
+      var hub = document.getElementById('companySubfolderHub');
+      if (hub) {
+        hub.addEventListener('click', function (e) {
+          var pill = e.target.closest('[data-co-cat]');
+          if (pill) {
+            var cat = pill.getAttribute('data-co-cat');
+            var ps = hub.querySelectorAll('[data-co-cat]');
+            for (var i = 0; i < ps.length; i++) ps[i].classList.toggle('active', ps[i] === pill);
+            var its = hub.querySelectorAll('[data-co-item-cat]');
+            for (var j = 0; j < its.length; j++) {
+              var ic = its[j].getAttribute('data-co-item-cat');
+              its[j].classList.toggle('co-hub-hidden', !(cat === 'ALL' || ic === cat));
+            }
+            return;
+          }
+          var jumpBtn = e.target.closest('[data-suite-jump]');
+          if (jumpBtn) {
+            var fn = jumpBtn.getAttribute('data-suite-jump');
+            showToast('套件姊妹篇「' + fn + '」已同步生成，可在聊天附件卡片中直接打开或下载');
+          }
+        });
+      }
+
+      // M0: 3-Lens Formula Switcher
+      var LENSES = [
+        {
+          formula: '单代架构全周期价值 = ∑(N家伙伴前置授权费 ≥ 研发总成本 $2.78B) + ∑[未来10–20年 × 年出货400亿颗 × ASP × 版税率(98%毛利)]',
+          body: '单家芯片厂商自研一套先进 CPU 微架构需耗资数亿美元且仅能自用；Arm 将同一套研发成果同时授权给数十家芯片厂，<strong>仅靠前置授权费（FY26 $23.1亿）即覆盖绝大部分 Non-GAAP 研发支出（$19.1亿）</strong>，随后长达十余年流淌的版税收入（约 50% 当前版税来自 10 年前发布的产品）几乎纯属高毛利复利年金。'
+        },
+        {
+          formula: '单颗芯片收入阶梯：Armv8 (~2%–2.5% ASP) → Armv9 (~4%–5% ASP) → CSS 子系统 (~8%–10% ASP) → AGI CPU 整芯 ($数千/颗)',
+          body: '过去市场担忧全球智能手机年出货量见顶（~12亿部）会锁死 Arm 增长；实际上 FY25 手机出货增幅不足 2%，Arm 手机版税却大涨 <strong>~30%</strong>——因为大客户正从买单核 RTL 升级至预验证的 <strong>Lumex / Neoverse CSS 子系统</strong>，并向首款自研 136 核 AGI CPU 整芯跃迁。'
+        },
+        {
+          formula: '迁移壁垒成本 = 重写全球 3,000万+ 开发者底层编译工具链 + 放弃 >3,500亿颗存量设备二进制兼容性 → 生态替换率 ≈ 0%',
+          body: '硬件指令集（ISA）真正的护城河不在硅片而在软件栈：从 iOS、Android、Linux 内核到 AWS 云原生容器与 KleidiAI 端侧大模型算子库，人类过去 35 年积累的移动与边缘软件资产全部构建在 Arm 指令集之上，形成了比芯片电路深厚百倍的双边网络效应。'
+        }
+      ];
+      var lensTabs = document.getElementById('lensTabs');
+      if (lensTabs) {
+        lensTabs.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-lens]');
+          if (!b) return;
+          var idx = parseInt(b.getAttribute('data-lens'), 10) || 0;
+          var all = lensTabs.querySelectorAll('.mui-seg-btn');
+          for (var i = 0; i < all.length; i++) all[i].classList.toggle('active', all[i] === b);
+          document.getElementById('lensFormula').textContent = LENSES[idx].formula;
+          document.getElementById('lensBody').innerHTML = LENSES[idx].body;
+        });
+      }
+
+      // M1: 5-Node Value-Chain Pipeline Inspector
+      var NODES = [
+        {
+          badge: 'NODE 01 · ARMV9 ARCHITECTURE & R&D ENGINE',
+          title: 'Armv9 指令集（ISA）：用占营收 56.4% 的超高强度研发构筑全行业计算母语',
+          desc: '首席架构师 Richard Grisenthwaite 团队统筹 Armv9 演进，原生植入机密计算领域（Confidential Compute Architecture）与可扩展矩阵扩展（SME2）。由于全球逾 3,000 万软件开发者的操作系统内核、编译器与 AI 推理库（KleidiAI）均针对 Arm 指令集深度优化，任何芯片厂脱离该标准即面临软件生态归零风险。',
+          formula: '商业传导：8,058 名工程师（占全员 84.1%）持续迭代 ISA → Armv9 单芯片版税率较前代 Armv8 跃升约 2 倍',
+          kpis: [['$2,776M', 'FY2026 GAAP 研发总投入 (+34%)'], ['84.1%', '工程师占总员工 (9,584人) 比例'], ['~2.0x', 'Armv9 相对 Armv8 版税率倍数'], ['30M+', '全球原生 Arm 软件开发者规模']]
+        },
+        {
+          badge: 'NODE 02 · ATA & AFA SUBSCRIPTION LICENSING FUNNEL',
+          title: '双轨订阅漏斗（ATA + AFA）：把脉冲式专利谈判变成可预测的 SaaS 合同池',
+          desc: '过去芯片公司每立项一颗芯片才签一次单项授权（TLA），导致季度收入剧烈波动。Rene Haas 推行订阅制改革：底层用 Arm Flexible Access（329 家客户）让初创公司先免费探索设计、流片才付费；顶层用 Arm Total Access（56 家大客户，覆盖超半数 Top 30 伙伴）按年打包解锁全系前沿 IP。',
+          formula: '商业传导：329 家 AFA 孵化漏斗 + 56 家 ATA 旗舰订阅 → 推升年化合同价值 ACV 达 $17.32亿（FY26 授权营收 $23.07亿）',
+          kpis: [['$2,307M', 'FY2026 授权及其他收入 (+25%)'], ['$1,732M', 'Q1 FY27 年化合同价值 (ACV)'], ['56 家', 'Arm Total Access 旗舰订阅客户'], ['329 家', 'Arm Flexible Access 创新客户']]
+        },
+        {
+          badge: 'NODE 03 · COMPUTE SUBSYSTEMS (CSS) VALUE MULTIPLIER',
+          title: 'CSS 计算子系统：替客户省去一年后端验证苦活，换取双倍单芯版税率',
+          desc: '面对 3nm/2nm 动辄上百核互联与缓存一致性验证难题，Arm 推出预集成、预验证的 Neoverse CSS（数据中心）、Lumex / Mobile CSS 2（旗舰手机，前四大安卓品牌均已量产）与 Zena CSS（L4 智驾汽车，缩短 12 个月流片时间），并在 2025 年 8 月剥离低毛利 Artisan 基础物理 IP 聚焦高附加值计算平台。',
+          formula: '商业传导：交付完整计算子系统（乃至 GDSII 物理实现）→ 累计签约 23 项 CSS 授权 → 单芯片版税率较标准 Armv9 再翻一倍',
+          kpis: [['23 项', '截至 FY26 末累计签约 CSS 授权'], ['~2.0x', 'CSS 相对标准 Armv9 版税倍数'], ['-12 个月', 'Zena CSS 缩短车规芯片研发周期'], ['+70%', 'Mobile CSS 2 提升端侧代理 AI 性能']]
+        },
+        {
+          badge: 'NODE 04 · 350B+ CUMULATIVE CHIP ROYALTY ANNUITY',
+          title: '3,500亿+ 存量硅片税基：每季度超 100 亿颗芯片出厂自动汇入版税现金流',
+          desc: '从一颗售价 $0.50 的智能水表 Cortex-M 微控制器，到一颗价值数千美元的 NVIDIA Grace Blackwell / AWS Graviton4 云端超算处理器，合作伙伴晶圆厂每出货一颗芯片，Arm 即按约定费率计提版税。Q2 FY27 单季伙伴报告出货芯片首次突破 100 亿颗大关。',
+          formula: '商业传导：Q2 FY27 单季 >100亿颗出货 × 架构升级溢价 → FY26 版税收入 $26.13亿（97.5% 毛利率，半数源自 10 年前长尾老品）',
+          kpis: [['350B+', '1990 至今累计出货 Arm 芯片总数'], ['>10B / 季', 'Q2 FY27 单季芯片出货首破百亿颗'], ['50%', '源自发布 ≥10 年老产品的稳态版税'], ['>2.0x YoY', 'FY26Q4 & FY27Q1 数据中心版税增速']]
+        },
+        {
+          badge: 'NODE 05 · ARM AGI CPU FULL-SILICON CAPTURE',
+          title: '首款自研量产芯片 Arm AGI CPU：从抽几个点版税跃升至捕获 100% 芯片售价',
+          desc: '2026 年 3 月 Arm 宣布公司 36 年历史上最大战略跨越——携手首席联合开发伙伴 Meta 推出自研量产服务器处理器 Arm AGI CPU（台积电 3nm N3P 双芯粒、最高 136 颗 Neoverse V3 核心、300W TDP），单机架性能达 x86 两倍以上，每吉瓦（GW）AI 数据中心可节省最高 $100亿 CapEx。',
+          formula: '商业传导：IP → CSS → 量产硅片三级跳 → FY27–FY28 客户订单需求已超 $20亿，官方锚定 FY2031 贡献 ~$150亿 芯片营收',
+          kpis: [['136 核', 'TSMC N3P 双芯粒 Neoverse V3 架构'], ['>$2.0B', 'FY27–FY28 已锁定客户需求规模'], ['~$15.0B', 'FY2031 官方自研硅片年营收目标'], ['-$10B / GW', '单吉瓦 AI 数据中心机架级 CapEx 节省']]
+        }
+      ];
+      var pTrack = document.getElementById('pipelineTrack');
+      if (pTrack) {
+        pTrack.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-node]');
+          if (!btn) return;
+          var idx = parseInt(btn.getAttribute('data-node'), 10) || 0;
+          var bs = pTrack.querySelectorAll('.bm-node-btn');
+          for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i] === btn);
+          var nd = NODES[idx];
+          document.getElementById('nodeBadge').textContent = nd.badge;
+          document.getElementById('nodeTitle').textContent = nd.title;
+          document.getElementById('nodeDesc').textContent = nd.desc;
+          document.getElementById('nodeFormula').textContent = nd.formula;
+          document.getElementById('nodeKpis').innerHTML = nd.kpis.map(function (k) {
+            return '<div class="bm-ins-card"><b class="mono">' + k[0] + '</b><span>' + k[1] + '</span></div>';
+          }).join('');
+        });
+      }
+
+      // M2B: Tier Filter
+      var tierFilter = document.getElementById('tierFilter');
+      if (tierFilter) {
+        tierFilter.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-tcat]');
+          if (!b) return;
+          var cat = b.getAttribute('data-tcat');
+          var bs = tierFilter.querySelectorAll('.mui-seg-btn');
+          for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i] === b);
+          var cards = document.querySelectorAll('#tierList [data-tier]');
+          for (var j = 0; j < cards.length; j++) {
+            cards[j].style.display = (cat === 'all' || cards[j].getAttribute('data-tier') === cat) ? '' : 'none';
+          }
+        });
+      }
+
+      // M3A: Customer Cohort Ratchet Switcher
+      var COHORTS = {
+        rtl: {
+          stats: [
+            ['代表客群与场景', '通用 IoT / 消费电子 / 传统 MCU 厂商', '采购单颗 Cortex-M / Cortex-A RTL 核'],
+            ['客户自主集成工作量', '18–24 个月完整流片', '客户需自建总线、存储控制与物理后端'],
+            ['隐含单芯片版税率区间', '~1.5% – 4.5% ASP', 'Armv8 约 2%–2.5%，标准 Armv9 约 4%–5%'],
+            ['长尾生命周期', '10 – 20+ 年持续出货', '一旦嵌入工业/家电固件几乎永不更换']
+          ],
+          note: '<strong>经典 RTL 核授权层：</strong>这是 Arm 过去三十年的立身之本——客户自由组合单核 IP 并自行完成 SoC 集成，虽然单颗芯片版税绝对值较低，但造就了逾 3,500 亿颗无处不在的生态底座。'
+        },
+        css: {
+          stats: [
+            ['代表客群与平台', '前四大安卓旗舰厂 / AWS / 车企', 'Neoverse / Lumex / Zena CSS'],
+            ['帮客户节省流片周期', '缩短 9–12 个月', '大幅省去客户稀缺后端工程人力'],
+            ['隐含单芯片版税率区间', '~8% – 10% ASP', '约为 Armv8 (~2.5%) 的 3–4 倍'],
+            ['跨代架构留存率', '> 98%', '总线/安全岛与编译工具链深度焊死']
+          ],
+          note: '<strong>双向锁定棘轮（Two-Sided Lock-In）：</strong>随着 3nm/2nm 芯片单次流片研发成本飙升至 $5亿 以上，手机大厂、车企与云厂商越来越不愿把工程师耗费在通用 CPU 集群互联与验证上，主动采购 Arm 预验证的 <strong>CSS 计算子系统</strong>——客户省下了 1 年研发时间，而 Arm 则永久锁住了翻倍的芯片全周期版税率。'
+        },
+        hyp: {
+          stats: [
+            ['代表客群与平台', 'Meta / OpenAI / 云厂商 / Supermicro', 'Arm AGI CPU 整芯 & 定制芯粒 (Chiplets)'],
+            ['交付产品形态', 'TSMC 3nm N3P 量产芯片', '最高 136 核双芯粒，开箱即插即用上机架'],
+            ['单颗硅片价值捕获量级', '数千美元 / 颗整芯收入', '较传统单颗服务器芯片几十美元版税放大数十倍'],
+            ['目标 Non-GAAP 营业利润率', '30%+ (官方指引)', '毛利率虽低于纯 IP，但绝对利润池与 EPS 爆发式扩容']
+          ],
+          note: '<strong>云端超算整芯跃迁层：</strong>在 Agentic AI 时代，每个智能体后台持续调度使每吉瓦数据中心 CPU 需求激增 4 倍以上；对于希望绕过漫长自研周期直接大规模部署高能效机柜的 AI 巨头（如 Meta、OpenAI、Cloudflare），Arm 直接交付成品 AGI CPU 成为最快路径。'
+        }
+      };
+      var cohortTabs = document.getElementById('cohortTabs');
+      if (cohortTabs) {
+        cohortTabs.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-cohort]');
+          if (!b) return;
+          var key = b.getAttribute('data-cohort');
+          var bs = cohortTabs.querySelectorAll('.mui-seg-btn');
+          for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i] === b);
+          var c = COHORTS[key] || COHORTS.css;
+          document.getElementById('cohortMetrics').innerHTML = c.stats.map(function (s, idx) {
+            var isMono = idx > 0 ? ' mono' : '';
+            var fz = idx === 0 ? ' style="font-size:0.92rem;"' : '';
+            return '<div class="bm-cohort-stat"><div class="lbl">' + s[0] + '</div><div class="val' + isMono + '"' + fz + '>' + s[1] + '</div><div class="delta">' + s[2] + '</div></div>';
+          }).join('');
+          document.getElementById('cohortNote').innerHTML = c.note;
+        });
+      }
+
+      // M5: Peer Table Filter
+      var peerFilter = document.getElementById('peerFilter');
+      if (peerFilter) {
+        peerFilter.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-pcat]');
+          if (!b) return;
+          var cat = b.getAttribute('data-pcat');
+          var bs = peerFilter.querySelectorAll('.mui-seg-btn');
+          for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i] === b);
+          var rows = document.querySelectorAll('#peerTable tbody tr');
+          for (var j = 0; j < rows.length; j++) {
+            var rc = rows[j].getAttribute('data-row-cat') || '';
+            rows[j].style.display = (cat === 'all' || rc.indexOf(cat) !== -1) ? '' : 'none';
+          }
+        });
+      }
+
+      // High-DPI Retina Canvas Engine
+      function prepCanvas(id) {
+        var c = document.getElementById(id);
+        if (!c) return null;
+        var rect = c.getBoundingClientRect();
+        var w = Math.max(260, rect.width || 500);
+        var h = Math.max(140, rect.height || 280);
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        c.width = Math.round(w * dpr);
+        c.height = Math.round(h * dpr);
+        var ctx = c.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+        return { c: c, ctx: ctx, w: w, h: h };
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        var rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rr, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rr);
+        ctx.arcTo(x + w, y + h, x, y + h, rr);
+        ctx.arcTo(x, y + h, x, y, rr);
+        ctx.arcTo(x, y, x + w, y, rr);
+        ctx.closePath();
+      }
+
+      function drawProfitCanvas() {
+        var env = prepCanvas('profitCanvas');
+        if (!env) return;
+        var ctx = env.ctx, w = env.w, h = env.h, pal = getPalette();
+        hitRegions.profitCanvas = [];
+        var pad = { top: 28, right: 20, bottom: 42, left: 54 };
+        var pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+
+        if (state.pView === 'waterfall') {
+          var steps = [
+            { lbl: '版税收入', val: 2.61, base: 0, col: pal.blue, tip: 'FY2026 版税收入: $2,613M (+21% YoY)，占总营收 53.1%' },
+            { lbl: '+授权收入', val: 2.31, base: 2.61, col: pal.green, tip: 'FY2026 授权及其他收入: +$2,307M (+25% YoY)，推升总营收至创纪录 $4,920M' },
+            { lbl: '=GAAP毛利', val: 4.80, base: 0, col: pal.violet, tip: 'FY2026 GAAP 毛利: $4,799M（销售成本仅 $121M，毛利率高达 97.5%！）' },
+            { lbl: 'Non-GAAP研发', val: 1.91, base: 0, col: pal.amber, tip: 'Non-GAAP 研发投入 $1,911M（GAAP 含股权激励为 $2,776M，占营收 56.4%）' },
+            { lbl: 'Non-GAAP营业利', val: 2.12, base: 0, col: pal.blue, tip: 'FY2026 Non-GAAP 营业利润: $2,115M（营业利润率 43.0%；GAAP 营业利润 $900M）' },
+            { lbl: 'Non-GAAP净利', val: 1.89, base: 0, col: pal.green, tip: 'FY2026 Non-GAAP 净利润: $1,889M（摊薄 EPS $1.77；经营现金流 $1,524M）' }
+          ];
+          var maxV = 5.5;
+          for (var g = 0; g <= 4; g++) {
+            var gv = (maxV / 4) * g;
+            var gy = pad.top + ph - (g / 4) * ph;
+            ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(pad.left + pw, gy); ctx.stroke();
+            ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+            ctx.fillText('$' + gv.toFixed(1) + 'B', pad.left - 8, gy + 4);
+          }
+          var slotW = pw / steps.length;
+          var barW = Math.min(46, slotW * 0.58);
+          steps.forEach(function (s, i) {
+            var x = pad.left + i * slotW + (slotW - barW) / 2;
+            var yTop = pad.top + ph - ((s.base + s.val) / maxV) * ph;
+            var yBot = pad.top + ph - (s.base / maxV) * ph;
+            var bh = Math.max(5, yBot - yTop);
+            ctx.fillStyle = s.col;
+            roundRect(ctx, x, yTop, barW, bh, 6);
+            ctx.fill();
+            ctx.fillStyle = pal.text; ctx.font = 'bold 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+            ctx.fillText('$' + s.val.toFixed(2) + 'B', x + barW / 2, yTop - 6);
+            ctx.fillStyle = pal.sub; ctx.font = '600 10.5px sans-serif';
+            ctx.fillText(s.lbl, x + barW / 2, pad.top + ph + 20);
+            hitRegions.profitCanvas.push({ x: x, y: yTop, w: barW, h: bh, title: s.lbl, body: s.tip });
+          });
+        } else {
+          var yrs = ['FY21', 'FY22', 'FY23', 'FY24', 'FY25', 'FY26', 'TTM(Q2FY27)'];
+          var tot = [2.03, 2.70, 2.68, 3.23, 4.01, 4.92, 5.47];
+          var roy = [1.36, 1.56, 1.68, 1.80, 2.17, 2.61, 2.79];
+          var lic = [0.67, 1.14, 1.00, 1.43, 1.84, 2.31, 2.68];
+          var maxR = 6.0;
+          for (var m = 0; m <= 4; m++) {
+            var mv = (maxR / 4) * m;
+            var my = pad.top + ph - (m / 4) * ph;
+            ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.left, my); ctx.lineTo(pad.left + pw, my); ctx.stroke();
+            ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+            ctx.fillText('$' + mv.toFixed(1) + 'B', pad.left - 8, my + 4);
+          }
+          var sW = pw / yrs.length, bW = Math.min(38, sW * 0.56);
+          yrs.forEach(function (y, idx) {
+            var x = pad.left + idx * sW + (sW - bW) / 2;
+            var rH = (roy[idx] / maxR) * ph;
+            var lH = (lic[idx] / maxR) * ph;
+            var yRoy = pad.top + ph - rH;
+            var yLic = yRoy - lH;
+            ctx.fillStyle = pal.blue;
+            roundRect(ctx, x, yRoy, bW, rH, 4); ctx.fill();
+            ctx.fillStyle = pal.green;
+            roundRect(ctx, x, yLic, bW, lH, 4); ctx.fill();
+            ctx.fillStyle = pal.text; ctx.font = 'bold 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+            ctx.fillText('$' + tot[idx].toFixed(2) + 'B', x + bW / 2, yLic - 6);
+            ctx.fillStyle = pal.tick; ctx.font = '10px "IBM Plex Mono", monospace';
+            ctx.fillText(y, x + bW / 2, pad.top + ph + 20);
+            hitRegions.profitCanvas.push({
+              x: x, y: yLic, w: bW, h: rH + lH,
+              title: y + ' 营收拆解 ($' + tot[idx].toFixed(2) + 'B)',
+              body: '版税收入 $' + roy[idx].toFixed(2) + 'B + 授权收入 $' + lic[idx].toFixed(2) + 'B'
+            });
+          });
+        }
+      }
+
+      function drawCohortCanvas() {
+        var env = prepCanvas('cohortCanvas');
+        if (!env) return;
+        var ctx = env.ctx, w = env.w, h = env.h, pal = getPalette();
+        hitRegions.cohortCanvas = [];
+        var pad = { top: 28, right: 22, bottom: 42, left: 54 };
+        var pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+
+        if (state.cView === 'ladder') {
+          var rungs = [
+            { name: '经典 Armv7/M', rate: 1.5, col: pal.amber, tip: '传统 32 位与基础嵌入式芯片：典型版税率约 1%–2% ASP' },
+            { name: '主流 Armv8', rate: 2.5, col: pal.blue, tip: '64 位普及代际：智能手机与早期云芯片典型版税率约 ~2.5% ASP' },
+            { name: '前沿 Armv9', rate: 5.0, col: pal.violet, tip: '集成机密计算与矩阵 AI 指令：单芯片版税率约为 Armv8 的 2 倍 (~5% ASP)' },
+            { name: 'CSS 计算子系统', rate: 10.0, col: pal.green, tip: 'Neoverse / Lumex / Zena CSS 预验证子系统：版税率较标准 Armv9 再翻倍 (~10% ASP)' }
+          ];
+          var maxRt = 12.0;
+          for (var g = 0; g <= 4; g++) {
+            var gv = (maxRt / 4) * g;
+            var gy = pad.top + ph - (g / 4) * ph;
+            ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(pad.left + pw, gy); ctx.stroke();
+            ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+            ctx.fillText(gv.toFixed(0) + '%', pad.left - 8, gy + 4);
+          }
+          var slot = pw / rungs.length, bw = Math.min(54, slot * 0.54);
+          rungs.forEach(function (r, idx) {
+            var x = pad.left + idx * slot + (slot - bw) / 2;
+            var bh = (r.rate / maxRt) * ph, yt = pad.top + ph - bh;
+            ctx.fillStyle = r.col;
+            roundRect(ctx, x, yt, bw, bh, 6); ctx.fill();
+            ctx.fillStyle = pal.text; ctx.font = 'bold 11px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+            ctx.fillText('~' + r.rate.toFixed(1) + '%', x + bw / 2, yt - 6);
+            ctx.fillStyle = pal.sub; ctx.font = '600 11px sans-serif';
+            ctx.fillText(r.name, x + bw / 2, pad.top + ph + 20);
+            hitRegions.cohortCanvas.push({ x: x, y: yt, w: bw, h: bh, title: r.name, body: r.tip });
+          });
+        } else {
+          var segs = [
+            { name: '智能手机 AP', oldS: 99.0, newS: 99.5, tip: '移动应用处理器常年维持 >99% 绝对垄断份额（iOS + Android 全覆盖）' },
+            { name: '头部云厂 CPU', oldS: 15.0, newS: 50.0, tip: 'AWS Graviton / Google Axion / Azure Cobalt / NVIDIA Grace 推动头部超算云份额从 CY24 ~15% 跃升至 FY26Q4 ~50%' },
+            { name: '车载与机器人', oldS: 36.0, newS: 44.0, tip: 'FY22 (36%) → FY25 (44%)，ADAS 与智能座舱推动 Physical AI 版税同比高增 +50%' },
+            { name: '全球 PC 出货', oldS: 9.0, newS: 20.0, tip: 'Apple M 系列 + Snapdragon X + Googlebook + NVIDIA RTX Spark 推动 Arm PC 达全球出货约 ~20%' }
+          ];
+          var slotS = pw / segs.length;
+          for (var k = 0; k <= 4; k++) {
+            var kv = k * 25, ky = pad.top + ph - (k / 4) * ph;
+            ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.left, ky); ctx.lineTo(pad.left + pw, ky); ctx.stroke();
+            ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+            ctx.fillText(kv + '%', pad.left - 8, ky + 4);
+          }
+          segs.forEach(function (v, idx) {
+            var cx = pad.left + idx * slotS + slotS / 2;
+            var bw2 = 28;
+            var h1 = (v.oldS / 100) * ph, h2 = (v.newS / 100) * ph;
+            ctx.fillStyle = pal.blueSoft;
+            roundRect(ctx, cx - bw2 - 3, pad.top + ph - h1, bw2, h1, 5); ctx.fill();
+            ctx.fillStyle = idx === 1 ? pal.green : pal.blue;
+            roundRect(ctx, cx + 3, pad.top + ph - h2, bw2, h2, 5); ctx.fill();
+            ctx.fillStyle = pal.text; ctx.font = 'bold 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+            ctx.fillText(v.oldS.toFixed(0) + '%', cx - bw2 / 2 - 3, pad.top + ph - h1 - 5);
+            ctx.fillText(v.newS.toFixed(0) + '%', cx + bw2 / 2 + 3, pad.top + ph - h2 - 5);
+            ctx.fillStyle = pal.sub; ctx.font = '600 10.5px sans-serif';
+            ctx.fillText(v.name, cx, pad.top + ph + 20);
+            hitRegions.cohortCanvas.push({ x: cx - bw2 - 5, y: pad.top, w: bw2 * 2 + 10, h: ph, title: v.name + ' 市场份额跃升', body: v.tip });
+          });
+        }
+      }
+
+      function drawCapitalCanvas() {
+        var env = prepCanvas('capitalCanvas');
+        if (!env) return;
+        var ctx = env.ctx, w = env.w, h = env.h, pal = getPalette();
+        hitRegions.capitalCanvas = [];
+        var pad = { top: 28, right: 20, bottom: 42, left: 56 };
+        var pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+
+        if (state.kView === 'acv') {
+          var qtrs = ['Q4 FY24', 'Q2 FY25', 'Q4 FY25', 'Q2 FY26', 'Q4 FY26', 'Q1 FY27'];
+          var acv = [1182, 1253, 1365, 1528, 1660, 1732];
+          var maxA = 2000;
+          for (var g = 0; g <= 4; g++) {
+            var av = (maxA / 4) * g, ay = pad.top + ph - (g / 4) * ph;
+            ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(pad.left, ay); ctx.lineTo(pad.left + pw, ay); ctx.stroke();
+            ctx.fillStyle = pal.tick; ctx.font = '11px "IBM Plex Mono", monospace'; ctx.textAlign = 'right';
+            ctx.fillText('$' + av.toFixed(0) + 'M', pad.left - 8, ay + 4);
+          }
+          var slot = pw / qtrs.length, bw = Math.min(40, slot * 0.56);
+          qtrs.forEach(function (q, i) {
+            var x = pad.left + i * slot + (slot - bw) / 2;
+            var bh = (acv[i] / maxA) * ph, yTop = pad.top + ph - bh;
+            ctx.fillStyle = i >= 4 ? pal.green : pal.blue;
+            roundRect(ctx, x, yTop, bw, bh, 5); ctx.fill();
+            ctx.fillStyle = pal.text; ctx.font = 'bold 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+            ctx.fillText('$' + acv[i] + 'M', x + bw / 2, yTop - 6);
+            ctx.fillStyle = pal.tick; ctx.font = '10.5px "IBM Plex Mono", monospace';
+            ctx.fillText(q, x + bw / 2, pad.top + ph + 20);
+            hitRegions.capitalCanvas.push({ x: x, y: yTop, w: bw, h: bh, title: q + ' 年化合同价值 (ACV)', body: '活跃授权合同年化承诺费达 $' + acv[i] + 'M（不含未来芯片出货版税弹性）' });
+          });
+        } else {
+          var vintages = [
+            { name: '发布 ≥10 年经典架构长尾版税', pct: 50, col: pal.green, tip: '工业/车载/IoT/家电长生命周期芯片贡献约 50% 当期版税现金流，零新增研发维护成本' },
+            { name: '发布 5–10 年成熟期 Armv8 芯片', pct: 24, col: pal.blue, tip: '主流中端手机、消费电子与网络设备稳定出货贡献约 24% 版税' },
+            { name: '近 5 年新一代 Armv9 与 CSS 平台', pct: 26, col: pal.violet, tip: '旗舰手机、云端 Neoverse CSS 与智驾芯片贡献最快边际增速，单颗费率高出 2–4 倍' }
+          ];
+          var rowH = ph / vintages.length;
+          vintages.forEach(function (it, idx) {
+            var cy = pad.top + idx * rowH + rowH / 2;
+            var bh = 26, barLen = (it.pct / 65) * (pw - 55);
+            ctx.fillStyle = it.col;
+            roundRect(ctx, pad.left, cy - bh / 2 + 6, barLen, bh, 6); ctx.fill();
+            ctx.fillStyle = pal.sub; ctx.font = 'bold 11.5px sans-serif'; ctx.textAlign = 'left';
+            ctx.fillText(it.name, pad.left, cy - 12);
+            ctx.fillStyle = pal.text; ctx.font = 'bold 11.5px "IBM Plex Mono", monospace';
+            ctx.fillText('~' + it.pct + '% 占比', pad.left + barLen + 8, cy + 11);
+            hitRegions.capitalCanvas.push({ x: pad.left, y: cy - 22, w: pw, h: 44, title: it.name, body: it.tip });
+          });
+        }
+      }
+
+      // M4B: Interactive 5-Year EPS & Revenue Compounder (FY26 -> FY31E)
+      var simData = { eps: [1.77, 2.30, 3.25, 4.35, 5.45, 6.58] };
+      function drawSimMiniCanvas() {
+        var env = prepCanvas('simMiniCanvas');
+        if (!env) return;
+        var ctx = env.ctx, w = env.w, h = env.h, pal = getPalette();
+        var pad = { top: 22, right: 18, bottom: 26, left: 44 };
+        var pw = w - pad.left - pad.right, ph = h - pad.top - pad.bottom;
+        var yrs = ['FY26', 'FY27E', 'FY28E', 'FY29E', 'FY30E', 'FY31E'];
+        var arr = simData.eps;
+        var maxE = Math.max(4, Math.ceil(Math.max.apply(null, arr) * 1.18));
+        ctx.strokeStyle = pal.grid;
+        ctx.beginPath(); ctx.moveTo(pad.left, pad.top + ph); ctx.lineTo(pad.left + pw, pad.top + ph); ctx.stroke();
+        ctx.strokeStyle = pal.blue; ctx.lineWidth = 2.6; ctx.beginPath();
+        arr.forEach(function (v, i) {
+          var px = pad.left + (i / 5) * pw;
+          var py = pad.top + ph - (v / maxE) * ph;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        arr.forEach(function (v, i) {
+          var px = pad.left + (i / 5) * pw;
+          var py = pad.top + ph - (v / maxE) * ph;
+          ctx.fillStyle = (i === 5) ? pal.green : pal.blue;
+          ctx.beginPath(); ctx.arc(px, py, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = pal.text; ctx.font = 'bold 10.5px "IBM Plex Mono", monospace'; ctx.textAlign = 'center';
+          ctx.fillText('$' + v.toFixed(2), px, py - 8);
+          ctx.fillStyle = pal.tick; ctx.font = '10px "IBM Plex Mono", monospace';
+          ctx.fillText(yrs[i], px, pad.top + ph + 16);
+        });
+      }
+
+      function runSimulator() {
+        var gRoy = parseFloat(document.getElementById('inpRoyCagr').value) / 100;
+        var gLic = parseFloat(document.getElementById('inpLicCagr').value) / 100;
+        var chip31 = parseFloat(document.getElementById('inpChipRev').value);
+        document.getElementById('lblRoyCagr').textContent = (gRoy * 100).toFixed(1) + '%';
+        document.getElementById('lblLicCagr').textContent = (gLic * 100).toFixed(1) + '%';
+        document.getElementById('lblChipRev').textContent = '$' + chip31.toFixed(1) + 'B';
+
+        // FY26 base: Royalty $2.613B, License $2.307B, Shares ~1.08B diluted by FY31
+        var roy = 2.613, lic = 2.307;
+        var chipRamp = [0, 0.35, 1.4, 3.4, 5.8, 1.0]; // normalized ramp weights if chip31 > 0
+        var epsArr = [1.77];
+        var fy31Rev = 0, fy31Ebit = 0;
+        for (var y = 1; y <= 5; y++) {
+          roy *= (1 + gRoy);
+          lic *= (1 + gLic);
+          var cRev = (y === 5) ? chip31 : chip31 * (chipRamp[y] / 8.5) * 0.9;
+          var ipRev = roy + lic;
+          // IP/CSS scales toward 64% Non-GAAP EBIT margin as OpEx decelerates to mid-teens; AGI CPU at 31% Non-GAAP EBIT margin
+          var ipEbitMargin = 0.43 + (y / 5) * 0.21;
+          var ebit = ipRev * ipEbitMargin + cRev * 0.31;
+          var netAfterTax = ebit * 0.85;
+          var sh = 1.068 + y * 0.006;
+          epsArr.push(netAfterTax / sh);
+          if (y === 5) {
+            fy31Rev = ipRev + cRev;
+            fy31Ebit = ebit;
+          }
+        }
+        var fy31EbitPct = fy31Rev > 0 ? (fy31Ebit / fy31Rev) * 100 : 0;
+        var fy31Eps = epsArr[5];
+        var epsCagr = (Math.pow(fy31Eps / 1.77, 0.2) - 1) * 100;
+
+        document.getElementById('simRevOut').textContent = '$' + fy31Rev.toFixed(1) + 'B';
+        document.getElementById('simEbitOut').textContent = fy31EbitPct.toFixed(1) + '%';
+        document.getElementById('simEpsOut').textContent = '$' + fy31Eps.toFixed(2);
+        document.getElementById('simCagrOut').textContent = (epsCagr >= 0 ? '+' : '') + epsCagr.toFixed(1) + '%';
+        simData.eps = epsArr;
+        drawSimMiniCanvas();
+      }
+
+      ['inpRoyCagr', 'inpLicCagr', 'inpChipRev'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('input', runSimulator);
+      });
+
+      var PRESETS = {
+        bear: { r: 12.0, l: 6.5, c: 2.0 },
+        base: { r: 18.0, l: 10.0, c: 8.5 },
+        bull: { r: 20.5, l: 11.5, c: 15.0 }
+      };
+      var simPresets = document.getElementById('simPresets');
+      if (simPresets) {
+        simPresets.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-preset]');
+          if (!b) return;
+          var k = b.getAttribute('data-preset');
+          var bs = simPresets.querySelectorAll('.mui-seg-btn');
+          for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i] === b);
+          var pr = PRESETS[k] || PRESETS.base;
+          document.getElementById('inpRoyCagr').value = pr.r;
+          document.getElementById('inpLicCagr').value = pr.l;
+          document.getElementById('inpChipRev').value = pr.c;
+          runSimulator();
+        });
+      }
+
+      function bindChartTab(groupId, attr, stateKey, drawFn) {
+        var g = document.getElementById(groupId);
+        if (!g) return;
+        g.addEventListener('click', function (e) {
+          var b = e.target.closest('[' + attr + ']');
+          if (!b) return;
+          state[stateKey] = b.getAttribute(attr);
+          var bs = g.querySelectorAll('.mui-seg-btn');
+          for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('active', bs[i] === b);
+          drawFn();
+        });
+      }
+      bindChartTab('pChartTabs', 'data-pview', 'pView', drawProfitCanvas);
+      bindChartTab('cChartTabs', 'data-cview', 'cView', drawCohortCanvas);
+      bindChartTab('kChartTabs', 'data-kview', 'kView', drawCapitalCanvas);
+
+      function bindHoverTooltip(canvasId) {
+        var c = document.getElementById(canvasId);
+        var tip = document.getElementById('chartTooltip');
+        if (!c || !tip) return;
+        c.addEventListener('mousemove', function (ev) {
+          var r = c.getBoundingClientRect();
+          var mx = ev.clientX - r.left, my = ev.clientY - r.top;
+          var list = hitRegions[canvasId] || [];
+          var hit = null;
+          for (var i = 0; i < list.length; i++) {
+            var rg = list[i];
+            if (mx >= rg.x && mx <= rg.x + rg.w && my >= rg.y && my <= rg.y + rg.h) { hit = rg; break; }
+          }
+          if (hit) {
+            tip.innerHTML = '<div style="font-weight:800;color:var(--mui-primary-lighter);margin-bottom:2px;">' + hit.title + '</div><div>' + hit.body + '</div>';
+            tip.style.display = 'block';
+            tip.style.left = Math.min(window.innerWidth - 305, ev.clientX + 14) + 'px';
+            tip.style.top = Math.max(12, ev.clientY - 28) + 'px';
+          } else {
+            tip.style.display = 'none';
+          }
+        });
+        c.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+      }
+      ['profitCanvas', 'cohortCanvas', 'capitalCanvas'].forEach(bindHoverTooltip);
+
+      function drawAllCharts() {
+        drawProfitCanvas();
+        drawCohortCanvas();
+        drawCapitalCanvas();
+        drawSimMiniCanvas();
+      }
+
+      // Quick Jump Search (⌘K)
+      var QUICK_ITEMS = [
+        { id: 'mod-deck', t: 'M0 双栏指挥舱与核心公式', s: '$4.92B FY26 营收 · 97.5% 毛利率 · 研发共摊与版税年金' },
+        { id: 'mod-pipeline', t: 'M1 五阶商业价值传导沙盘', s: 'Armv9 ISA → ATA/AFA → CSS子系统 → 350B版税 → AGI整芯' },
+        { id: 'mod-profit-pool', t: 'M2 利润池瀑布流与四级授权阶梯', s: '$2.61B 版税 + $2.31B 授权 · Non-GAAP 营业利润 $2.12B' },
+        { id: 'mod-cohort', t: 'M3 客户深度绑定与市场份额统治', s: '手机 >99% · 头部超算云 ~50% · 车规 44% · PC ~20%' },
+        { id: 'mod-capital', t: 'M4 ACV 合同池与5年双轨复利推演器', s: '$1.73B ACV · 半数版税源自10年前老品 · FY31 $25B 蓝图模拟' },
+        { id: 'mod-matrix', t: 'M5 半导体六大范式对标与暗礁压测', s: 'ARM vs NVDA / TSMC / SNPS / QCOM / ASML · 高通诉讼与安谋中国' }
+      ];
+      var qInput = document.getElementById('quickJumpInput');
+      var qPop = document.getElementById('quickJumpPopover');
+      function renderQuick(q) {
+        if (!qPop) return;
+        var kw = (q || '').trim().toLowerCase();
+        var matched = QUICK_ITEMS.filter(function (it) {
+          return !kw || it.t.toLowerCase().indexOf(kw) !== -1 || it.s.toLowerCase().indexOf(kw) !== -1;
+        });
+        qPop.innerHTML = matched.map(function (it) {
+          return '<button type="button" class="quick-jump-item" data-jump="#' + it.id + '"><span class="quick-jump-item-title">' + it.t + '</span><span class="quick-jump-item-sub">' + it.s + '</span></button>';
+        }).join('');
+        qPop.classList.toggle('open', matched.length > 0);
+      }
+      if (qInput && qPop) {
+        qInput.addEventListener('focus', function () { renderQuick(qInput.value); });
+        qInput.addEventListener('input', function () { renderQuick(qInput.value); });
+        qPop.addEventListener('click', function (e) {
+          var jb = e.target.closest('[data-jump]');
+          if (!jb) return;
+          var el = document.querySelector(jb.getAttribute('data-jump'));
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          qPop.classList.remove('open');
+        });
+        document.addEventListener('click', function (e) {
+          if (!e.target.closest('.quick-search-wrap')) qPop.classList.remove('open');
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (qInput) qInput.focus();
+        }
+      });
+
+      // Sidebar Collapse / Mobile Drawer / Export / Print
+      var sbBtn = document.getElementById('sidebarToggleBtn');
+      var sb = document.getElementById('muiSidebar');
+      var bd = document.getElementById('drawerBackdrop');
+      if (sbBtn && sb && bd) {
+        sbBtn.addEventListener('click', function () {
+          if (window.innerWidth < 1024) {
+            var open = sb.classList.toggle('open');
+            bd.classList.toggle('open', open);
+          } else {
+            var col = document.documentElement.getAttribute('data-sidebar-collapsed') === '1';
+            if (col) document.documentElement.removeAttribute('data-sidebar-collapsed');
+            else document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+            try { localStorage.setItem(STORAGE_SIDEBAR_KEY, col ? '0' : '1'); } catch (err) {}
+            setTimeout(drawAllCharts, 60);
+          }
+        });
+        bd.addEventListener('click', function () {
+          sb.classList.remove('open');
+          bd.classList.remove('open');
+        });
+      }
+
+      document.querySelectorAll('[data-portal-theme]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = btn.getAttribute('data-portal-theme');
+          applyTheme(target, false);
+          try { localStorage.setItem(STORAGE_THEME_KEY, target); } catch (e) {}
+        });
+      });
+
+      var expBtn = document.getElementById('exportHtmlBtn');
+      if (expBtn) {
+        expBtn.addEventListener('click', function () {
+          var url = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'Arm_商业模式解构.html';
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1800);
+          showToast('已开始下载独立网页：Arm_商业模式解构.html');
+        });
+      }
+      var prtBtn = document.getElementById('printPdfBtn');
+      if (prtBtn) prtBtn.addEventListener('click', function () { window.print(); });
+
+      window.addEventListener('scroll', function () {
+        var bar = document.getElementById('readingProgressBar');
+        if (bar) {
+          var docH = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (docH > 0 ? Math.min(100, (window.scrollY / docH) * 100) : 0) + '%';
+        }
+      }, { passive: true });
+
+      try {
+        var savedChk = JSON.parse(localStorage.getItem(STORAGE_STRESS_KEY) || '{}');
+        document.querySelectorAll('[data-stress-chk]').forEach(function (chk) {
+          var k = chk.getAttribute('data-stress-chk');
+          chk.checked = !!savedChk[k];
+          chk.addEventListener('change', function () {
+            savedChk[k] = chk.checked;
+            try { localStorage.setItem(STORAGE_STRESS_KEY, JSON.stringify(savedChk)); } catch (err) {}
+            showToast(chk.checked ? '已加入重点跟踪清单' : '已取消跟踪标记');
+          });
+        });
+      } catch (e) {}
+
+      try {
+        var initT = (localStorage.getItem(STORAGE_THEME_KEY) || 'light').replace(/^"|"$/g, '');
+        applyTheme(initT, true);
+        var initL = (localStorage.getItem(STORAGE_LANG_KEY) || 'zh').replace(/^"|"$/g, '');
+        applyLang(initL, true);
+      } catch (e) {}
+
+      var themeBtn = document.getElementById('appbarThemeBtn');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var nxt = state.theme === 'dark' ? 'light' : 'dark';
+          applyTheme(nxt, false);
+          try { localStorage.setItem(STORAGE_THEME_KEY, nxt); } catch (e) {}
+        });
+      }
+      document.getElementById('langSwitchGroup').addEventListener('click', function (e) {
+        var lb = e.target.closest('[data-lang]');
+        if (!lb) return;
+        var nl = lb.getAttribute('data-lang');
+        applyLang(nl, false);
+        try { localStorage.setItem(STORAGE_LANG_KEY, nl); } catch (err) {}
+      });
+      window.addEventListener('storage', function (ev) {
+        if (ev.key === STORAGE_THEME_KEY && ev.newValue) applyTheme(ev.newValue.replace(/^"|"$/g, ''), true);
+        if (ev.key === STORAGE_LANG_KEY && ev.newValue) applyLang(ev.newValue.replace(/^"|"$/g, ''), true);
+      });
+
+      var resizeTimer = null;
+      window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(drawAllCharts, 90);
+      });
+
+      runSimulator();
+      drawAllCharts();
+    })();
+  </script>
+</body>
+</html>

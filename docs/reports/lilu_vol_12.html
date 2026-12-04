@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>李录经典思想档案 · 第十二卷｜韩国优先股套利、图书馆式研究与全球重仓实战</title>
+<style>
+  :root {
+    --primary: #1E40AF;
+    --primary-hover: #1E3A8A;
+    --primary-soft: rgba(30, 64, 175, 0.08);
+    --primary-border: rgba(30, 64, 175, 0.24);
+    --secondary: #E11D48;
+    --secondary-soft: rgba(225, 29, 72, 0.08);
+    --secondary-border: rgba(225, 29, 72, 0.24);
+    --success: #047857;
+    --success-soft: rgba(4, 120, 87, 0.09);
+    --warning: #B45309;
+    --warning-soft: rgba(180, 83, 9, 0.1);
+    --danger: #BE123C;
+    --danger-soft: rgba(190, 18, 60, 0.08);
+
+    --bg: #F8FAFC;
+    --bg-elevated: #FFFFFF;
+    --bg-subtle: #F1F5F9;
+    --bg-tint: #EFF6FF;
+    --bg-glass: rgba(255, 255, 255, 0.88);
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+    --text: #0F172A;
+    --text-secondary: #475569;
+    --text-muted: #64748B;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 20px -4px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+    --shadow-lg: 0 18px 40px -12px rgba(15, 23, 42, 0.14);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sidebar-w: 278px;
+    --appbar-h: 62px;
+  }
+
+  [data-theme="dark"] {
+    --primary: #60A5FA;
+    --primary-hover: #93C5FD;
+    --primary-soft: rgba(96, 165, 250, 0.14);
+    --primary-border: rgba(96, 165, 250, 0.34);
+    --secondary: #FB7185;
+    --secondary-soft: rgba(251, 113, 133, 0.14);
+    --secondary-border: rgba(251, 113, 133, 0.32);
+    --success: #34D399;
+    --success-soft: rgba(52, 211, 153, 0.14);
+    --warning: #FBBF24;
+    --warning-soft: rgba(251, 191, 36, 0.14);
+    --danger: #FB7185;
+    --danger-soft: rgba(251, 113, 133, 0.14);
+
+    --bg: #0B1120;
+    --bg-elevated: #111827;
+    --bg-subtle: #1E293B;
+    --bg-tint: rgba(30, 64, 175, 0.18);
+    --bg-glass: rgba(11, 17, 32, 0.88);
+    --border: #1E293B;
+    --border-strong: #334155;
+    --text: #F8FAFC;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.38);
+    --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.48);
+    --shadow-lg: 0 24px 50px -14px rgba(0, 0, 0, 0.68);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text);
+    line-height: 1.62; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; cursor: pointer; }
+
+  .appbar {
+    position: sticky; top: 0; z-index: 60; height: var(--appbar-h);
+    background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 18px; gap: 12px;
+  }
+  .appbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg-elevated); color: var(--text-secondary);
+    display: inline-flex; align-items: center; justify-content: center; transition: all 0.16s ease; flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary-border); color: var(--primary); background: var(--primary-soft); }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #1E40AF, #E11D48);
+    color: #fff; font-weight: 800; font-size: 13px; letter-spacing: 0.04em;
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(30, 64, 175, 0.28); flex-shrink: 0;
+  }
+  .crumbs {
+    display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .crumbs strong { color: var(--text); font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px;
+    border-radius: var(--radius-pill); font-size: 11.5px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-secondary); white-space: nowrap;
+  }
+  .chip.primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+  .chip.secondary { background: var(--secondary-soft); border-color: var(--secondary-border); color: var(--secondary); }
+  .chip.success { background: var(--success-soft); border-color: rgba(4,120,87,0.28); color: var(--success); }
+
+  .appbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .cmdk-trigger {
+    display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px;
+    border-radius: 10px; border: 1px solid var(--border); background: var(--bg-elevated);
+    color: var(--text-muted); font-size: 12.5px; transition: all 0.16s ease;
+  }
+  .cmdk-trigger:hover { border-color: var(--primary-border); color: var(--text); }
+  .kbd {
+    font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border-radius: 5px;
+    border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--text-secondary);
+  }
+  .seg-btn {
+    display: inline-flex; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elevated); padding: 2px;
+  }
+  .seg-btn button {
+    border: none; background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 600;
+    padding: 4px 9px; border-radius: 7px; transition: all 0.15s ease;
+  }
+  .seg-btn button.active { background: var(--primary-soft); color: var(--primary); }
+
+  .shell {
+    max-width: 1460px; margin: 0 auto; display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    gap: 22px; padding: 20px 20px 64px; align-items: start;
+  }
+  .shell.sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
+  .shell.sidebar-collapsed .sidebar { display: none; }
+
+  .sidebar {
+    position: sticky; top: calc(var(--appbar-h) + 16px); max-height: calc(100vh - var(--appbar-h) - 28px);
+    overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding-right: 4px;
+  }
+  .sidebar::-webkit-scrollbar { width: 5px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+  .side-card {
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 15px; box-shadow: var(--shadow-sm);
+  }
+  .side-title { font-size: 14.5px; font-weight: 800; line-height: 1.38; margin: 8px 0 6px; }
+  .side-desc { font-size: 12px; color: var(--text-secondary); margin: 0 0 12px; }
+  .kv-list { display: flex; flex-direction: column; gap: 6px; font-size: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .kv-row { display: flex; justify-content: space-between; gap: 8px; }
+  .kv-row span { color: var(--text-muted); }
+  .kv-row strong { color: var(--text); font-weight: 700; text-align: right; }
+
+  .side-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .series-list { display: flex; flex-direction: column; gap: 6px; }
+  .series-item {
+    display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg); font-size: 12px; color: var(--text-secondary); transition: all 0.15s ease;
+  }
+  .series-item.current {
+    border-color: var(--primary); background: var(--primary-soft); color: var(--text);
+    box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.14);
+  }
+  .series-num {
+    width: 22px; height: 22px; border-radius: 6px; background: var(--bg-subtle); color: var(--text-muted);
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+  }
+  .series-item.current .series-num { background: var(--primary); color: #fff; }
+  [data-theme="dark"] .series-item.current .series-num { color: #0F172A; }
+  .series-meta { display: flex; flex-direction: column; min-width: 0; }
+  .series-meta b { font-size: 12px; line-height: 1.3; font-weight: 700; color: var(--text); }
+  .series-meta small { font-size: 10.5px; color: var(--text-muted); margin-top: 2px; }
+
+  .toc-list { display: flex; flex-direction: column; gap: 4px; }
+  .toc-link {
+    display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 9px;
+    font-size: 12.5px; font-weight: 600; color: var(--text-secondary); border: 1px solid transparent; transition: all 0.15s ease;
+  }
+  .toc-link:hover { background: var(--bg-subtle); color: var(--text); text-decoration: none; }
+  .toc-link.active { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+  .toc-badge { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; opacity: 0.85; }
+
+  .side-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .btn-outline {
+    padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-elevated);
+    color: var(--text-secondary); font-size: 12px; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: all 0.15s ease;
+  }
+  .btn-outline:hover { border-color: var(--primary-border); color: var(--primary); background: var(--primary-soft); }
+  .btn-primary {
+    padding: 8px 14px; border-radius: 10px; border: 1px solid var(--primary); background: var(--primary);
+    color: #fff; font-size: 12.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s ease;
+  }
+  [data-theme="dark"] .btn-primary { color: #0F172A; }
+  .btn-primary:hover { background: var(--primary-hover); }
+
+  .main { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+  .section-card {
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm);
+    scroll-margin-top: calc(var(--appbar-h) + 16px);
+  }
+  .module-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 14px; flex-wrap: wrap; margin-bottom: 16px;
+  }
+  .module-eyebrow {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.08em; color: var(--primary); text-transform: uppercase;
+  }
+  .module-title { margin: 4px 0 4px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+  .module-sub { margin: 0; font-size: 13.5px; color: var(--text-secondary); }
+
+  .l0-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: 18px; align-items: stretch; }
+  .hero-panel {
+    background: var(--bg-elevated); border: 1px solid var(--border); border-top: 3px solid var(--primary);
+    border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-md);
+    display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .hero-h1 { margin: 6px 0 10px; font-size: 27px; font-weight: 850; line-height: 1.28; letter-spacing: -0.025em; }
+  .grad-text {
+    background: linear-gradient(95deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-lead { margin: 0; font-size: 14.2px; color: var(--text-secondary); line-height: 1.72; }
+  .inline-ref {
+    display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 6px;
+    font-size: 11.5px; font-weight: 600; background: var(--secondary-soft);
+    border: 1px solid var(--secondary-border); color: var(--secondary); vertical-align: baseline;
+  }
+  .inline-ref:hover { text-decoration: none; background: var(--secondary); color: #fff; }
+
+  .lens-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; }
+  .lens-label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 9px; }
+  .lens-tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 11px; }
+  .lens-btn {
+    padding: 6px 12px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg-elevated); color: var(--text-secondary); font-size: 12.5px; font-weight: 700; transition: all 0.15s ease;
+  }
+  .lens-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  [data-theme="dark"] .lens-btn.active { color: #0F172A; }
+  .lens-formula {
+    padding: 11px 13px; border-radius: 10px; background: var(--bg-tint);
+    border: 1px dashed var(--primary-border); font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 8px;
+  }
+  .lens-note { font-size: 12.8px; color: var(--text-secondary); margin: 0; }
+
+  .ledger-panel {
+    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 18px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 11px;
+  }
+  .ledger-head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 800; }
+  .dot-live {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--primary);
+    display: inline-block; margin-right: 6px; box-shadow: 0 0 0 4px var(--primary-soft);
+  }
+  .stat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; }
+  .stat-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .stat-name { font-size: 12px; font-weight: 700; color: var(--text-secondary); }
+  .stat-val { font-family: var(--font-mono); font-size: 17px; font-weight: 800; color: var(--text); }
+  .stat-bar { height: 6px; border-radius: 99px; background: var(--bg-subtle); overflow: hidden; margin: 7px 0 5px; display: flex; }
+  .stat-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.25s ease; }
+  .stat-sub { font-size: 11.2px; color: var(--text-muted); }
+
+  .pipe-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+  .pipe-node {
+    text-align: left; padding: 13px 12px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--bg); transition: all 0.16s ease; display: flex; flex-direction: column; gap: 5px;
+  }
+  .pipe-node:hover { border-color: var(--primary-border); transform: translateY(-1px); }
+  .pipe-node.active { background: var(--primary-soft); border-color: var(--primary); box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.13); }
+  .pipe-step { font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--primary); }
+  .pipe-title { font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.3; }
+  .pipe-tag { font-size: 11.2px; color: var(--text-muted); }
+
+  .inspector {
+    background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--primary);
+    border-radius: 12px; padding: 16px 18px;
+    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; align-items: start;
+  }
+  .inspector h4 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; }
+  .inspector p { margin: 0 0 10px; font-size: 13.5px; color: var(--text-secondary); }
+  .inspector-box { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-size: 12.5px; }
+  .inspector-box b { display: block; margin-bottom: 6px; color: var(--primary); font-size: 12px; }
+  .inspector-box ul { margin: 0; padding-left: 17px; color: var(--text-secondary); display: flex; flex-direction: column; gap: 4px; }
+
+  .l2-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 18px; align-items: start; }
+  .canvas-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; position: relative; }
+  .chart-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .chart-wrap { position: relative; width: 100%; height: 310px; }
+  canvas#l2Canvas { width: 100%; height: 100%; display: block; border-radius: 10px; }
+  .chart-tooltip {
+    position: absolute; pointer-events: none; background: var(--bg-elevated);
+    border: 1px solid var(--border-strong); border-radius: 9px; padding: 8px 11px;
+    font-size: 12px; color: var(--text); box-shadow: var(--shadow-md);
+    opacity: 0; transition: opacity 0.12s ease; z-index: 10; max-width: 240px;
+  }
+  .chart-caption { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+
+  .stack-list { display: flex; flex-direction: column; gap: 10px; }
+  .stack-card {
+    text-align: left; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 13px 14px; transition: all 0.15s ease;
+  }
+  .stack-card:hover { border-color: var(--secondary-border); background: var(--secondary-soft); }
+  .stack-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .stack-name { font-size: 14px; font-weight: 800; color: var(--text); }
+  .stack-desc { font-size: 12.5px; color: var(--text-secondary); margin: 0; }
+
+  .l3-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; align-items: start; }
+  .contrast-list { display: flex; flex-direction: column; gap: 11px; }
+  .contrast-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px 14px; }
+  .contrast-title { font-size: 13.5px; font-weight: 800; margin-bottom: 8px; }
+  .contrast-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; }
+  .c-bad { background: var(--danger-soft); border: 1px solid rgba(190,18,60,0.22); border-radius: 8px; padding: 8px 9px; color: var(--text-secondary); }
+  .c-good { background: var(--success-soft); border: 1px solid rgba(4,120,87,0.24); border-radius: 8px; padding: 8px 9px; color: var(--text-secondary); }
+  .c-bad b { display: block; color: var(--danger); margin-bottom: 3px; font-size: 11.5px; }
+  .c-good b { display: block; color: var(--success); margin-bottom: 3px; font-size: 11.5px; }
+
+  .audit-card { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+  .audit-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .audit-score-pill {
+    font-family: var(--font-mono); font-size: 13px; font-weight: 800;
+    padding: 4px 11px; border-radius: var(--radius-pill);
+    background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border);
+  }
+  .audit-list { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .audit-item {
+    display: flex; align-items: flex-start; gap: 9px; padding: 10px 11px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg-elevated); cursor: pointer; user-select: none; transition: all 0.15s ease;
+  }
+  .audit-item:hover { border-color: var(--primary-border); }
+  .audit-item.checked { border-color: var(--success); background: var(--success-soft); }
+  .audit-item input { margin-top: 3px; accent-color: var(--primary); flex-shrink: 0; }
+  .audit-item b { display: block; font-size: 12.5px; color: var(--text); line-height: 1.35; }
+  .audit-item small { display: block; font-size: 11.2px; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
+
+  .l4-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn {
+    padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--border);
+    background: var(--bg); color: var(--text-secondary); font-size: 12.5px; font-weight: 700; transition: all 0.15s ease;
+  }
+  .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  [data-theme="dark"] .tab-btn.active { color: #0F172A; }
+  .search-row { display: flex; align-items: center; gap: 8px; }
+  .search-input {
+    height: 36px; padding: 0 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 13px; width: 220px;
+  }
+  .search-input:focus { outline: none; border-color: var(--primary); }
+
+  .quotes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .quote-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 11px; transition: all 0.16s ease;
+  }
+  .quote-card:hover { border-color: var(--primary-border); box-shadow: var(--shadow-md); }
+  .q-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .q-id { font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--primary); }
+  .q-actions { display: flex; gap: 5px; }
+  .q-btn {
+    padding: 4px 8px; border-radius: 7px; border: 1px solid var(--border);
+    background: var(--bg-elevated); color: var(--text-muted); font-size: 11.5px; font-weight: 600;
+  }
+  .q-btn:hover { border-color: var(--primary-border); color: var(--primary); }
+  .q-btn.saved { background: var(--warning-soft); border-color: rgba(180,83,9,0.35); color: var(--warning); }
+  .q-title { font-size: 15px; font-weight: 800; color: var(--text); margin: 0; line-height: 1.38; }
+  .q-zh { margin: 0; font-size: 13.8px; color: var(--text); line-height: 1.68; padding-left: 11px; border-left: 3px solid var(--primary); }
+  .q-en { margin: 0; font-size: 12.2px; color: var(--text-muted); font-style: italic; line-height: 1.55; }
+  .q-note {
+    margin: 0; font-size: 12.2px; color: var(--text-secondary);
+    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
+  }
+  .q-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-size: 11.5px; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 9px;
+  }
+
+  .quotes-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+  table.q-table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+  table.q-table th, table.q-table td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  table.q-table th { background: var(--bg-subtle); font-weight: 800; color: var(--text-secondary); white-space: nowrap; }
+  table.q-table tr:last-child td { border-bottom: none; }
+
+  .traps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+  .trap-card {
+    background: var(--bg); border: 1px solid var(--border); border-top: 3px solid var(--danger);
+    border-radius: 13px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .trap-card.cleared { border-top-color: var(--success); background: var(--success-soft); }
+  .trap-card h4 { margin: 0; font-size: 14.5px; font-weight: 800; }
+  .trap-card p { margin: 0; font-size: 12.8px; color: var(--text-secondary); }
+  .trap-check {
+    display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+    color: var(--text); cursor: pointer; padding-top: 8px; border-top: 1px solid var(--border);
+  }
+  .trap-check input { accent-color: var(--success); }
+
+  .sources-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .source-card {
+    background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px; display: flex; flex-direction: column; gap: 5px;
+  }
+  .source-card:hover { border-color: var(--secondary-border); }
+  .source-card b { font-size: 13.5px; color: var(--text); }
+  .source-card small { font-size: 12px; color: var(--text-secondary); }
+  .source-card a { font-size: 12px; font-weight: 700; margin-top: 4px; word-break: break-all; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 120; background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(4px); display: none; align-items: flex-start; justify-content: center; padding-top: 90px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: min(620px, 92vw); background: var(--bg-elevated);
+    border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--shadow-lg); overflow: hidden;
+  }
+  .modal-input {
+    width: 100%; border: none; border-bottom: 1px solid var(--border);
+    padding: 15px 18px; font-size: 15px; background: transparent; color: var(--text); outline: none;
+  }
+  .modal-results { max-height: 360px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .modal-item {
+    text-align: left; border: none; background: transparent; padding: 10px 12px;
+    border-radius: 10px; color: var(--text); display: flex; flex-direction: column; gap: 2px;
+  }
+  .modal-item:hover { background: var(--primary-soft); }
+  .modal-item b { font-size: 13.2px; }
+  .modal-item small { font-size: 11.8px; color: var(--text-muted); }
+
+  .toast {
+    position: fixed; right: 20px; bottom: 20px; z-index: 140;
+    background: var(--text); color: var(--bg-elevated);
+    padding: 10px 16px; border-radius: 11px; font-size: 13px; font-weight: 600;
+    box-shadow: var(--shadow-lg); opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1120px) {
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { position: static; max-height: none; }
+    .l0-grid, .l2-grid, .l3-grid, .inspector { grid-template-columns: minmax(0, 1fr); }
+    .pipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 760px) {
+    .quotes-grid, .traps-grid, .sources-grid, .audit-list { grid-template-columns: minmax(0, 1fr); }
+    .crumbs span.hide-sm, .cmdk-trigger span.hide-sm { display: none; }
+  }
+  @media print {
+    .appbar, .sidebar, .q-actions, .l4-controls, .modal-backdrop, .toast { display: none !important; }
+    .shell { display: block; padding: 0; }
+    .section-card, .hero-panel, .ledger-panel { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+  <link rel="stylesheet" href="../assets/site-header.css" />
+  <link rel="stylesheet" href="../assets/report-sidebar.css" />
+  <script src="../assets/reports-catalog.js"></script>
+</head>
+<body>
+
+<header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
+  <script src="../assets/site-header.js"></script>
+
+<div class="shell" id="appShell">
+  <aside id="muiSidebar" class="mui-sidebar" aria-label="研究章节目录与站点导航">
+      <div class="sidebar-card">
+        <div class="sidebar-brand-top">
+          <span class="mui-chip mui-chip-primary mono">LL · VOL. 12 / 12 · 机构与实战篇</span>
+        </div>
+        <div class="sidebar-title">韩国优先股套利、图书馆式研究与全球重仓实战</div>
+        <p class="sidebar-subtitle">Ira Sohn 韩国优先股 × 无屏幕图书馆文化 × 13F 极度集中与银行特许 × 供应链绕道与 TAAF</p>
+      </div>
+
+      <nav class="sidebar-card" aria-label="站点导航与章节目录">
+        <div class="co-side-nav" id="companySubfolderHub" data-series-rendered="zh|__default__" data-default-cap="当前激活：第 12 卷 · 韩国优先股套利、图书馆式研究与全球重仓实战（知名投资人 · 企业文化）。"><div class="co-series-head"><span class="co-series-title">李录 · 系列总览</span><span class="co-series-pill">16/16 ALL LIVE</span></div><div class="co-series-grid"><a class="co-series-num" href="./drv_lilu_01.html" title="李录经典语录 · 第一卷（价值投资底层哲学与四大基石）" data-cap="当前激活：李录经典语录 · 第一卷（价值投资底层哲学与四大基石）（知名投资人）。">01</a><a class="co-series-num" href="./drv_lilu_02.html" title="李录经典语录 · 第二卷（深度研究、商业护城河与反做空纪律）" data-cap="当前激活：李录经典语录 · 第二卷（深度研究、商业护城河与反做空纪律）（知名投资人 · 商业模式）。">02</a><a class="co-series-num" href="./drv_lilu_03.html" title="李录经典语录 · 第三卷（文明 3.0、现代化铁律与中国机遇）" data-cap="当前激活：李录经典语录 · 第三卷（文明 3.0、现代化铁律与中国机遇）（知名投资人）。">03</a><a class="co-series-num" href="./drv_lilu_04.html" title="李录经典语录 · 第四卷收官篇（知行合一、普世智慧与人生复利）" data-cap="当前激活：李录经典语录 · 第四卷收官篇（知行合一、普世智慧与人生复利）（知名投资人）。">04</a><a class="co-series-num" href="./drv_lilu_05.html" title="李录经典语录 · 第五卷番外篇（独立研究、经典实战与全球视野）" data-cap="当前激活：李录经典语录 · 第五卷番外篇（独立研究、经典实战与全球视野）（知名投资人）。">05</a><a class="co-series-num" href="./drv_lilu_06.html" title="李录经典语录 · 第六卷（内在价值引擎、比亚迪案例与分析师修炼）" data-cap="当前激活：李录经典语录 · 第六卷（内在价值引擎、比亚迪案例与分析师修炼）（知名投资人）。">06</a><a class="co-series-num" href="./drv_lilu_07.html" title="李录经典语录 · 第七卷｜四项基本功、波动真相与定价权集中组合" data-cap="当前激活：李录经典语录 · 第七卷｜四项基本功、波动真相与定价权集中组合（知名投资人）。">07</a><a class="co-series-num" href="./drv_lilu_08.html" title="李录经典语录 · 第八卷｜卖出三原则、机会成本纪律与跨学科书单" data-cap="当前激活：李录经典语录 · 第八卷｜卖出三原则、机会成本纪律与跨学科书单（知名投资人）。">08</a><a class="co-series-num" href="./drv_lilu_09.html" title="李录经典语录 · 第九卷｜一生五到十次大洞见、牌桌生存与青年修炼" data-cap="当前激活：李录经典语录 · 第九卷｜一生五到十次大洞见、牌桌生存与青年修炼（知名投资人）。">09</a><a class="co-series-num" href="./drv_lilu_10.html" title="李录经典语录 · 第十卷（大满贯典藏篇）｜AI 时代经济学、圣杯折价与表外长期资产" data-cap="当前激活：李录经典语录 · 第十卷（大满贯典藏篇）｜AI 时代经济学、圣杯折价与表外长期资产（知名投资人）。">10</a><a class="co-series-num" href="./lilu_vol_11.html" title="第 11 卷 · 悼念芒格、赌场人性与文明拐点" data-cap="当前激活：第 11 卷 · 悼念芒格、赌场人性与文明拐点（知名投资人 · 企业文化）。">11</a><a class="co-series-num is-active" href="#" title="第 12 卷 · 韩国优先股套利、图书馆式研究与全球重仓实战" data-cap="当前激活：第 12 卷 · 韩国优先股套利、图书馆式研究与全球重仓实战（知名投资人 · 企业文化）。" aria-current="page">12</a><a class="co-series-num" href="./lilu_vol_13.html" title="第 13 卷 · 逆境淬炼、资本市场改革与学术回馈" data-cap="当前激活：第 13 卷 · 逆境淬炼、资本市场改革与学术回馈（知名投资人 · 企业文化）。">13</a><a class="co-series-num" href="./lilu_vol_14.html" title="第 14 卷 · 2026 格雷厄姆与多德午宴、价值投资六原则与大西洋文明史" data-cap="当前激活：第 14 卷 · 2026 格雷厄姆与多德午宴、价值投资六原则与大西洋文明史（知名投资人 · 企业文化）。">14</a><a class="co-series-num" href="./lilu_vol_15.html" title="第十五卷：制度跃迁、耐心资本与独立分歧" data-cap="当前激活：第十五卷：制度跃迁、耐心资本与独立分歧（知名投资人 · 企业文化）。">15</a><a class="co-series-num" href="./drv_lilu_11.html" title="李录与喜马拉雅资本全历史 26 家被投公司深度研报中枢（Alphabet·拼多多·伯克希尔·华美·比亚迪·邮储·茅台·添柏岚等）" data-cap="当前激活：李录与喜马拉雅资本全历史 26 家被投公司深度研报中枢（Alphabet·拼多多·伯克希尔·华美·比亚迪·邮储·茅台·添柏岚等）（知名投资人）。">16</a></div><div class="co-series-caption" id="co-series-cap">当前激活：第 12 卷 · 韩国优先股套利、图书馆式研究与全球重仓实战（知名投资人 · 企业文化）。</div><div class="co-series-foot"><a href="../index.html" class="co-series-link">← 首页</a><a href="../google-executives.html?company=lilu" class="co-series-link">全部 16 份目录 →</a></div></div>
+
+        <div class="nav-divider"></div>
+
+        <div class="nav-section-label">核心研究章节 (01 – 06)</div>
+        <ul class="mui-nav-list" id="tocNavList">
+          <li><a href="#L0" class="mui-nav-link active" data-sec="L0"><span class="nav-idx mono">L0</span><span data-i18n-zh="机构实战指挥台" data-i18n-en="机构实战指挥台">机构实战指挥台</span></a></li>
+          <li><a href="#L1" class="mui-nav-link" data-sec="L1"><span class="nav-idx mono">L1</span><span data-i18n-zh="图书馆研究至全球重仓五步" data-i18n-en="图书馆研究至全球重仓五步">图书馆研究至全球重仓五步</span></a></li>
+          <li><a href="#L2" class="mui-nav-link" data-sec="L2"><span class="nav-idx mono">L2</span><span data-i18n-zh="韩国优先股折价与集中度画布" data-i18n-en="韩国优先股折价与集中度画布">韩国优先股折价与集中度画布</span></a></li>
+          <li><a href="#L3" class="mui-nav-link" data-sec="L3"><span class="nav-idx mono">L3</span><span data-i18n-zh="实战对照与 8 项机构研究体检" data-i18n-en="实战对照与 8 项机构研究体检">实战对照与 8 项机构研究体检</span></a></li>
+          <li><a href="#L4" class="mui-nav-link" data-sec="L4"><span class="nav-idx mono">L4</span><span data-i18n-zh="16 条全新思想精粹 (#177–192)" data-i18n-en="16 条全新思想精粹 (#177–192)">16 条全新思想精粹 (#177–192)</span></a></li>
+          <li><a href="#L5" class="mui-nav-link" data-sec="L5"><span class="nav-idx mono">L5</span><span data-i18n-zh="机构陷阱压测与权威文献" data-i18n-en="机构陷阱压测与权威文献">机构陷阱压测与权威文献</span></a></li>
+        </ul>
+      </nav>
+      <div style="display:none;" aria-hidden="true"><button type="button" id="btnCmdK"></button><button type="button" id="btnCopySaved"></button><button type="button" id="btnExportHtml"></button><button type="button" id="btnPrint"></button><button type="button" id="btnSideTheme"></button><button type="button" id="btnTheme"></button><button type="button" id="btnToggleSidebar"></button><button type="button" id="langEn"></button><button type="button" id="langZh"></button><span id="tocNav"></span></div>
+    </aside>
+
+  <main class="main">
+    <!-- L0 -->
+    <section id="L0" class="l0-grid">
+      <div class="hero-panel">
+        <div>
+          <div class="hero-chips">
+            <span class="chip primary" data-i18n="heroChip1">第十二卷 · 韩国优先股 × 图书馆文化 × 全球 13F 重仓</span>
+            <span class="chip secondary" data-i18n="heroChip2">16 条全新精粹 · 十二卷累计 192 条零重复</span>
+            <span class="chip success">INSTITUTIONAL CRAFT</span>
+          </div>
+          <h1 class="hero-h1" data-i18n="heroH1">
+            韩国优先股套利、图书馆式研究与全球重仓：<span class="grad-text">把对冲基金建成图书馆，在制度盲区下重注</span>
+          </h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            第十二卷深入喜马拉雅资本的机构运作与经典跨国实战：复盘 2013 年 Ira Sohn 大会上李录全程脱稿剖析韩国优先股 25%–88% 结构性折价的教科书级案例
+            <a class="inline-ref" href="https://blogs.cfainstitute.org/insideinvesting/2013/05/14/light-and-heat-at-the-ira-sohn-conference/" target="_blank" rel="noopener">CFA 纪要 ↗</a>；
+            拆解喜马拉雅“无闪烁行情屏、无财经电视”的图书馆式组织文化与七维心智模型
+            <a class="inline-ref" href="https://jimmysjournal.substack.com/p/5-lessons-i-learned-from-li-lu-the" target="_blank" rel="noopener">研究文化 ↗</a>；
+            并结合 13F 极度集中持仓（Alphabet、美银、华美银行与邮储银行）、全球供应链绕道及 TAAF 公共服务实践，完成十二卷 192 条零重复体系拼图
+            <a class="inline-ref" href="https://www.tikr.com/blog/himalaya-capital-portfolio" target="_blank" rel="noopener">13F 持仓 ↗</a>。
+          </p>
+        </div>
+
+        <div class="lens-box">
+          <div class="lens-label" data-i18n="lensPrompt">切换李录卷十二实战透镜：</div>
+          <div class="lens-tabs" id="lensTabs">
+            <button type="button" class="lens-btn active" data-lens="0" data-i18n="lens0">① 韩国优先股结构折价</button>
+            <button type="button" class="lens-btn" data-lens="1" data-i18n="lens1">② 图书馆式无噪研究</button>
+            <button type="button" class="lens-btn" data-lens="2" data-i18n="lens2">③ 供应链绕道与 13F 集中</button>
+          </div>
+          <div class="lens-formula" id="lensFormula">制度套利 = 韩国优先股 25%–88% 折价 × 更高股息与清算优先权 × 会计准则重估催化</div>
+          <p class="lens-note" id="lensNote">卖方忽略与旧会计准则把优先股排除在 EPS 之外，造成财阀缺乏回购动力——看透制度根源，便能以极低价格买到更优现金流。</p>
+        </div>
+      </div>
+
+      <div class="ledger-panel">
+        <div class="ledger-head">
+          <span><span class="dot-live"></span><span data-i18n="ledgerTitle">卷十二实战与 192 条遥测账本</span></span>
+          <a class="inline-ref" href="https://blogs.cfainstitute.org/insideinvesting/2013/05/14/light-and-heat-at-the-ira-sohn-conference/" target="_blank" rel="noopener">Ira Sohn ↗</a>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-name" data-i18n="stat1Name">本卷精粹分布（4 维度 × 4 条）</span>
+            <span class="stat-val">16 条</span>
+          </div>
+          <div class="stat-bar">
+            <div style="width:25%;background:var(--primary)"></div>
+            <div style="width:25%;background:var(--secondary)"></div>
+            <div style="width:25%;background:var(--success)"></div>
+            <div style="width:25%;background:var(--warning)"></div>
+          </div>
+          <div class="stat-sub" data-i18n="stat1Sub">韩国优先股 4 · 图书馆文化 4 · 全球 13F 实战 4 · 供应链与公共担当 4</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-name" data-i18n="stat2Name">机构研究与重仓 8 项体检</span>
+            <span class="stat-val" id="ledgerAuditText">6 / 8</span>
+          </div>
+          <div class="stat-bar"><div class="stat-fill" id="ledgerAuditBar" style="width:75%"></div></div>
+          <div class="stat-sub" id="ledgerAuditSub">文化与制度 4 项 · 重仓与全球视野 4 项（实时联动 L3 与 L2）</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-name" data-i18n="stat3Name">李录全十二卷累计（零重复档案）</span>
+            <span class="stat-val">192 条</span>
+          </div>
+          <div class="stat-bar"><div class="stat-fill" style="width:100%"></div></div>
+          <div class="stat-sub" data-i18n="stat3Sub">卷一至卷十二各 16 条，共 192 条全核实零重复达成 ✓</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-top">
+            <span class="stat-name" data-i18n="stat4Name">本卷收藏与压测进度</span>
+            <span class="stat-val" id="ledgerSavedText">0 收藏 · 0/3 压测</span>
+          </div>
+          <div class="stat-sub" data-i18n="stat4Sub">收藏与体检状态自动保存在本地，支持一键复制导出</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- L1 -->
+    <section id="L1" class="section-card">
+      <div class="module-header">
+        <div>
+          <div class="module-eyebrow">MODULE L1 · FIVE-STAGE INSTITUTIONAL LIBRARY-TO-CONVICTION PIPELINE</div>
+          <h2 class="module-title" data-i18n="l1Title">从无噪图书馆到全球极度重仓：喜马拉雅资本五阶运作管道</h2>
+          <p class="module-sub" data-i18n="l1Sub">点击任一节点展开机构运作设计、调研实操与信源溯源，支持一键复制蓝图。</p>
+        </div>
+        <span class="chip primary" data-i18n="l1Chip">机构实战五步 (01 → 05)</span>
+      </div>
+
+      <div class="pipe-grid" id="pipeGrid"></div>
+
+      <div class="inspector" id="pipeInspector">
+        <div>
+          <h4 id="inspTitle"></h4>
+          <p id="inspDesc"></p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn-primary" id="btnCopyNode">📋 <span data-i18n="copyNode">复制本节点蓝图</span></button>
+            <a id="inspSource" class="inline-ref" href="https://blogs.cfainstitute.org/insideinvesting/2013/05/14/light-and-heat-at-the-ira-sohn-conference/" target="_blank" rel="noopener">查看原始出处 ↗</a>
+          </div>
+        </div>
+        <div class="inspector-box">
+          <b data-i18n="inspChecklistTitle">核心执行与核查动作</b>
+          <ul id="inspBullets"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- L2 -->
+    <section id="L2" class="section-card">
+      <div class="module-header">
+        <div>
+          <div class="module-eyebrow">MODULE L2 · KOREAN PREFERRED ARBITRAGE &amp; 13F CONCENTRATION CANVAS</div>
+          <h2 class="module-title" data-i18n="l2Title">韩国优先股折价套利结构 × 喜马拉雅 13F 极度集中持仓画布</h2>
+          <p class="module-sub" data-i18n="l2Sub">左侧画布支持双视图切换与鼠标悬停读数，并联动 L3 体检得分；右侧四层栈可一键筛选 L4 对应精粹。</p>
+        </div>
+        <div class="seg-btn" id="chartModeTabs">
+          <button type="button" class="active" data-chart="korea" data-i18n="chartTab1">韩国优先股 25%–88% 折价</button>
+          <button type="button" data-chart="portfolio13f" data-i18n="chartTab2">13F 极度集中 vs 传统分散</button>
+        </div>
+      </div>
+
+      <div class="l2-grid">
+        <div class="canvas-card">
+          <div class="chart-toolbar">
+            <span class="chip primary" id="chartBadge">联动 L3 体检得分：6/8</span>
+            <span style="font-size:12px;color:var(--text-muted);" data-i18n="chartHint">移动鼠标至画布柱形或节点查看详细对比</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="l2Canvas"></canvas>
+            <div class="chart-tooltip" id="chartTooltip"></div>
+          </div>
+          <div class="chart-caption" id="chartCaption"></div>
+        </div>
+
+        <div class="stack-list" id="stackList"></div>
+      </div>
+    </section>
+
+    <!-- L3 -->
+    <section id="L3" class="section-card">
+      <div class="module-header">
+        <div>
+          <div class="module-eyebrow">MODULE L3 · INSTITUTIONAL CONTRASTS + 8-POINT RESEARCH CRAFT AUDIT</div>
+          <h2 class="module-title" data-i18n="l3Title">交易大厅模式 vs 图书馆模式对照，以及 8 项机构研究自检台</h2>
+          <p class="module-sub" data-i18n="l3Sub">勾选你在日常研究与组合构建中落地的纪律，L0 遥测账本与 L2 画布将实时重算。</p>
+        </div>
+        <button type="button" class="btn-outline" id="btnResetAudit">↺ <span data-i18n="resetAudit">重置默认 6/8</span></button>
+      </div>
+
+      <div class="l3-grid">
+        <div class="contrast-list" id="contrastList"></div>
+
+        <div class="audit-card">
+          <div class="audit-head">
+            <div>
+              <strong style="font-size:14.5px;" data-i18n="auditTitle">机构级研究文化与重仓 8 项自检清单</strong>
+              <div style="font-size:12px;color:var(--text-muted);" data-i18n="auditSub">覆盖无噪环境、七维模型、制度会计套利与供应链实证</div>
+            </div>
+            <span class="audit-score-pill" id="auditScorePill">6 / 8 · 75%</span>
+          </div>
+          <div class="audit-list" id="auditList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- L4 -->
+    <section id="L4" class="section-card">
+      <div class="module-header">
+        <div>
+          <div class="module-eyebrow">MODULE L4 · VERIFIED ZERO-OVERLAP INSIGHTS ARCHIVE (VOL. 12 · #177–#192)</div>
+          <h2 class="module-title" data-i18n="l4Title">第十二卷 16 条全新思想精粹与实战案例（全套第 177–192 条）</h2>
+          <p class="module-sub" data-i18n="l4Sub">每条均采用中英原创精炼解读与实战批注，并附真实可点击信源链接，支持分类筛选、全文检索与收藏。</p>
+        </div>
+        <span class="chip success" id="quoteCountChip">显示 16 / 16 条</span>
+      </div>
+
+      <div class="l4-controls">
+        <div class="tab-bar" id="quoteTabs"></div>
+        <div class="search-row">
+          <input type="text" class="search-input" id="quoteSearch" placeholder="检索关键词 / 案例名称…" />
+          <div class="seg-btn" id="viewModeTabs">
+            <button type="button" class="active" data-view="cards" data-i18n="viewCards">卡片</button>
+            <button type="button" data-view="table" data-i18n="viewTable">表格</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="quotesContainer"></div>
+    </section>
+
+    <!-- L5 -->
+    <section id="L5" class="section-card">
+      <div class="module-header">
+        <div>
+          <div class="module-eyebrow">MODULE L5 · INSTITUTIONAL TRAP STRESS-TEST &amp; PRIMARY SOURCES</div>
+          <h2 class="module-title" data-i18n="l5Title">三项机构研究陷阱压测，以及权威原始文献库</h2>
+          <p class="module-sub" data-i18n="l5Sub">在做出跨市场重仓决定前完成三项压测，并可直接溯源本卷所有 16 条目的一手文献。</p>
+        </div>
+        <span class="chip primary" id="trapCountChip">已通过 0 / 3 项压测</span>
+      </div>
+
+      <div class="traps-grid" id="trapsGrid"></div>
+
+      <div class="side-label" style="margin-top:6px;"><span data-i18n="srcLabel">本卷 4 份权威核实信源（点击直达）</span></div>
+      <div class="sources-grid" id="sourcesGrid"></div>
+    </section>
+  </main>
+</div>
+
+<!-- Command Palette Modal -->
+<div class="modal-backdrop" id="cmdkModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-label="Quick Jump">
+    <input type="text" class="modal-input" id="cmdkInput" placeholder="输入关键词快速跳转条目（Esc 关闭）…" />
+    <div class="modal-results" id="cmdkResults"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'lilu_vol12_state_v1';
+  const defaultState = {
+    theme: 'light',
+    lang: 'zh',
+    lens: 0,
+    pipe: 0,
+    chartMode: 'korea',
+    cat: 'all',
+    view: 'cards',
+    search: '',
+    audit: [true, true, true, true, true, true, false, false],
+    saved: [],
+    traps: [false, false, false]
+  };
+
+  function loadState() {
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return Object.assign({}, defaultState);
+      return Object.assign({}, defaultState, JSON.parse(raw));
+    } catch (e) { return Object.assign({}, defaultState); }
+  }
+  function saveState() {
+    try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  const state = loadState();
+
+  const I18N = {
+    zh: {
+      brand: '李录思想档案馆',
+      volCrumb: '第十二卷 · 韩国优先股套利、图书馆式研究与全球重仓实战',
+      volBadge: '机构与实战',
+      cumBadge: '十二卷累计 192 条零重复',
+      cmdkHint: '检索韩国优先股、图书馆文化、13F…',
+      sideTitle: '韩国优先股套利、图书馆式研究与全球重仓实战',
+      sideDesc: 'Ira Sohn 韩国优先股 × 无屏幕图书馆文化 × 13F 极度集中与银行特许 × 供应链绕道与 TAAF',
+      kv1k: '经典套利案', kv1v: '韩国优先股 25%–88% 折价',
+      kv2k: '组织文化', kv2v: '无闪烁屏研究图书馆',
+      kv3k: '13F 集中度', kv3v: '6–9 只重仓 · 前二约 70%',
+      kv4k: '十二卷累计', kv4v: '192 条零重复档案',
+      tocLabel: '第十二卷工作台 (L0–L5)',
+      tocL0: '机构实战指挥台',
+      tocL1: '图书馆研究至全球重仓五步',
+      tocL2: '韩国优先股折价与集中度画布',
+      tocL3: '实战对照与 8 项机构研究体检',
+      tocL4: '16 条全新思想精粹 (#177–192)',
+      tocL5: '机构陷阱压测与权威文献',
+      toolsLabel: '档案工具',
+      actTheme: '明暗切换', actExport: '导出 HTML', actPrint: '打印 PDF', actSaved: '复制收藏',
+      heroChip1: '第十二卷 · 韩国优先股 × 图书馆文化 × 全球 13F 重仓',
+      heroChip2: '16 条全新精粹 · 十二卷累计 192 条零重复',
+      lensPrompt: '切换李录卷十二实战透镜：',
+      lens0: '① 韩国优先股结构折价',
+      lens1: '② 图书馆式无噪研究',
+      lens2: '③ 供应链绕道与 13F 集中',
+      ledgerTitle: '卷十二实战与 192 条遥测账本',
+      stat1Name: '本卷精粹分布（4 维度 × 4 条）',
+      stat1Sub: '韩国优先股 4 · 图书馆文化 4 · 全球 13F 实战 4 · 供应链与公共担当 4',
+      stat2Name: '机构研究与重仓 8 项体检',
+      stat3Name: '李录全十二卷累计（零重复档案）',
+      stat3Sub: '卷一至卷十二各 16 条，共 192 条全核实零重复达成 ✓',
+      stat4Name: '本卷收藏与压测进度',
+      stat4Sub: '收藏与体检状态自动保存在本地，支持一键复制导出',
+      l1Title: '从无噪图书馆到全球极度重仓：喜马拉雅资本五阶运作管道',
+      l1Sub: '点击任一节点展开机构运作设计、调研实操与信源溯源，支持一键复制蓝图。',
+      l1Chip: '机构实战五步 (01 → 05)',
+      copyNode: '复制本节点蓝图',
+      inspChecklistTitle: '核心执行与核查动作',
+      l2Title: '韩国优先股折价套利结构 × 喜马拉雅 13F 极度集中持仓画布',
+      l2Sub: '左侧画布支持双视图切换与鼠标悬停读数，并联动 L3 体检得分；右侧四层栈可一键筛选 L4 对应精粹。',
+      chartTab1: '韩国优先股 25%–88% 折价',
+      chartTab2: '13F 极度集中 vs 传统分散',
+      chartHint: '移动鼠标至画布柱形或节点查看详细对比',
+      l3Title: '交易大厅模式 vs 图书馆模式对照，以及 8 项机构研究自检台',
+      l3Sub: '勾选你在日常研究与组合构建中落地的纪律，L0 遥测账本与 L2 画布将实时重算。',
+      resetAudit: '重置默认 6/8',
+      auditTitle: '机构级研究文化与重仓 8 项自检清单',
+      auditSub: '覆盖无噪环境、七维模型、制度会计套利与供应链实证',
+      l4Title: '第十二卷 16 条全新思想精粹与实战案例（全套第 177–192 条）',
+      l4Sub: '每条均采用中英原创精炼解读与实战批注，并附真实可点击信源链接，支持分类筛选、全文检索与收藏。',
+      viewCards: '卡片', viewTable: '表格',
+      l5Title: '三项机构研究陷阱压测，以及权威原始文献库',
+      l5Sub: '在做出跨市场重仓决定前完成三项压测，并可直接溯源本卷所有 16 条目的一手文献。',
+      srcLabel: '本卷 4 份权威核实信源（点击直达）'
+    },
+    en: {
+      brand: 'Li Lu Ideas Archive',
+      volCrumb: 'Vol. 12 · Korean Preferreds, Research Library Culture & Global 13F Bets',
+      volBadge: 'Institutional Craft',
+      cumBadge: '192 Zero-Overlap Entries Across 12 Vols',
+      cmdkHint: 'Search Korean preferreds, library culture, 13F…',
+      sideTitle: 'Korean Preferreds, Research Library Culture & Global 13F Bets',
+      sideDesc: 'Ira Sohn Korean Preferreds × Quiet Library Culture × Concentrated 13F & Banks × Supply Chains & TAAF',
+      kv1k: 'Classic Arbitrage', kv1v: 'Korean Prefs 25%–88% Off',
+      kv2k: 'Office Culture', kv2v: 'Quiet Research Library',
+      kv3k: '13F Concentration', kv3v: '6–9 Stocks · Top 2 ~70%',
+      kv4k: 'Series Total', kv4v: '192 Zero-Overlap Entries',
+      tocLabel: 'Vol. 12 Workbench (L0–L5)',
+      tocL0: 'Institutional Command Deck',
+      tocL1: '5-Stage Library-to-Bet Pipeline',
+      tocL2: 'Korean Pref & 13F Concentration',
+      tocL3: 'Contrasts & 8-Pt Research Audit',
+      tocL4: '16 New Syntheses (#177–192)',
+      tocL5: 'Institutional Traps & Sources',
+      toolsLabel: 'Archive Tools',
+      actTheme: 'Theme', actExport: 'Export HTML', actPrint: 'Print PDF', actSaved: 'Copy Saved',
+      heroChip1: 'Vol. 12 · Korean Preferreds × Library Culture × Global 13F Bets',
+      heroChip2: '16 New Entries · 192 Cumulative Zero-Overlap',
+      lensPrompt: 'Switch Li Lu Vol. 12 Institutional Lens:',
+      lens0: '① Korean Preferred Arbitrage',
+      lens1: '② Research Library Culture',
+      lens2: '③ Rerouted Trade & 13F Sizing',
+      ledgerTitle: 'Vol. 12 Practice & 192-Entry Ledger',
+      stat1Name: 'Vol. 12 Mix (4 × 4)',
+      stat1Sub: 'Korean Prefs 4 · Library Culture 4 · Global 13F 4 · Trade & Civic 4',
+      stat2Name: '8-Point Institutional Audit',
+      stat3Name: '12-Volume Cumulative Archive',
+      stat3Sub: '16 unique entries per volume · 192 verified zero-overlap ✓',
+      stat4Name: 'Saved Entries & Trap Checks',
+      stat4Sub: 'Persisted locally with one-click export & clipboard copy',
+      l1Title: 'From Quiet Research Library to Concentrated Global Bets: 5-Stage Pipeline',
+      l1Sub: 'Inspect each stage of Himalaya Capital’s institutional workflow with copyable blueprints.',
+      l1Chip: '5-Stage Workflow (01 → 05)',
+      copyNode: 'Copy Stage Blueprint',
+      inspChecklistTitle: 'Key Execution & Audit Actions',
+      l2Title: 'Korean Preferred Discount Structure × Himalaya 13F Concentration Canvas',
+      l2Sub: 'Interactive canvas synced live with L3 score; click any layer on the right to filter L4 entries.',
+      chartTab1: 'Korean Prefs 25%–88% Discount',
+      chartTab2: '13F Concentration vs 80-Stock Fund',
+      chartHint: 'Hover over bars or points for exact readings',
+      l3Title: 'Trading Floor vs Research Library & 8-Point Institutional Audit Lab',
+      l3Sub: 'Toggle your active research habits to dynamically update L0 Ledger and L2 visuals.',
+      resetAudit: 'Reset Default 6/8',
+      auditTitle: '8-Point Institutional Craft & Concentration Checklist',
+      auditSub: 'Covers noise-free culture, 7-lens model, accounting mispricings & supply chains',
+      l4Title: 'Vol. 12 Original Analytical Syntheses & Cases (Series #177–#192)',
+      l4Sub: 'Concise bilingual syntheses with tactical commentary and verified primary URLs.',
+      viewCards: 'Cards', viewTable: 'Table',
+      l5Title: 'Three Institutional Traps & Primary Sources',
+      l5Sub: 'Clear these three traps before sizing up cross-border bets, with direct source links.',
+      srcLabel: '4 Verified Primary Sources in Vol. 12'
+    }
+  };
+
+  const LENSES = [
+    {
+      formulaZh: '制度套利 = 韩国优先股 25%–88% 折价 × 更高股息与清算优先权 × 会计准则重估催化',
+      noteZh: '卖方忽略与旧会计准则把优先股排除在 EPS 之外，造成财阀缺乏回购动力——看透制度根源，便能以极低价格买到更优现金流。',
+      formulaEn: 'Structural Arbitrage = 25%–88% Korean Pref Discount × Higher Dividend + Liquidation Priority × IFRS Catalyst',
+      noteEn: 'Sell-side neglect and legacy EPS accounting kept discounts wide until rule changes aligned buyback incentives.'
+    },
+    {
+      formulaZh: '研究生产力 = 无闪烁行情屏的图书馆环境 × 七维跨学科心智模型 × 走访员工/邻居/仓库',
+      noteZh: '把投资机构打造成安静的图书馆而非喧嚣交易大厅，分析师聚焦极少数标的，研究它们 10–20 年后的终局而非下季 EPS。',
+      formulaEn: 'Research Edge = Quiet Library (No Flashing Screens) × 7-Lens Reality Model × Field Diligence',
+      noteEn: 'Operating like a library rather than a trading floor keeps analysts focused on 10–20 year business evolution.'
+    },
+    {
+      formulaZh: '全球重仓纪律 = 穿透政治口径追踪真实供应链（如墨西哥中转） × 6–9 只高确信核心持仓',
+      noteZh: '政治格局几年一变，但客户、工厂与供应商网络需数十年沉淀；认准护城河后敢在诉讼或周期噪音中重仓坚守。',
+      formulaEn: 'Global Conviction = Track Real Supply Chains (e.g., Mexico Routing) × 6–9 Concentrated Core Holdings',
+      noteEn: 'Headlines shift fast while industrial networks endure for decades; deep conviction sustains holding through legal noise.'
+    }
+  ];
+
+  const PIPELINE = [
+    {
+      step: '01',
+      titleZh: '打造无噪“研究图书馆”环境',
+      titleEn: 'Build a Quiet Research Library',
+      tagZh: '无闪烁行情屏 · 无财经电视',
+      tagEn: 'No screens · No TV noise',
+      descZh: '喜马拉雅资本刻意保持“枯燥安静”的办公氛围：没有闪烁报价大屏、没有财经新闻电视、没有交易大厅式的喧嚣。分析师专注追踪极少数公司，直接向李录汇报，目标不是猜下季业绩，而是看清 10–20 年后的商业终局。',
+      descEn: 'Himalaya Capital intentionally runs like a quiet research library—free of flashing screens or market TVs—so analysts study a handful of firms across 10–20 year horizons.',
+      sourceUrl: 'https://jimmysjournal.substack.com/p/5-lessons-i-learned-from-li-lu-the',
+      sourceName: 'Jimmy’s Journal 研究文化分析',
+      bulletsZh: ['从物理环境中移除实时分时图与财经滚动新闻噪音', '大幅缩减单名分析师覆盖标的数，换取十年维度的深度穿透', '把工作核心定义为“构建现实世界的心理模型”，而非雕琢 Excel 表格'],
+      bulletsEn: ['Strip real-time price tickers and financial TV from the workspace', 'Assign each analyst only a few companies for multi-year depth', 'Build mental models of reality rather than overfitting spreadsheets']
+    },
+    {
+      step: '02',
+      titleZh: '七维心智模型与田野草根调研',
+      titleEn: '7-Lens Model & Field Diligence',
+      tagZh: '招聘制度 · 工厂仓库 · 邻居访谈',
+      tagEn: 'HR policies · Plants · Neighbors',
+      descZh: '超越财报数字，从商业模式、竞争护城河、基础科技、法律监管、历史地缘、激励机制与资本配置七大维度立体拆解；并深入工厂仓库、访谈员工供应商甚至邻居，考察企业招聘与 HR 政策。',
+      descEn: 'Combine seven analytical lenses—from moats and science to regulation and incentives—with field checks interviewing employees, suppliers, and neighbors and auditing HR policies.',
+      sourceUrl: 'https://www.scribd.com/document/966239238/Li-Lu-2019-The-Practice-Of-Value-Investing',
+      sourceName: '北大光华 2019 演讲笔记',
+      bulletsZh: ['调研企业招聘标准与 HR 激励，从组织基因判断长期执行力', '坚持智力诚实以对抗自利偏误——警惕只寻找支持自己观点的证据', '用工厂、门店与客户一线反馈交叉验证财报数字'],
+      bulletsEn: ['Audit hiring standards and HR policies to gauge organizational DNA', 'Fight self-interest bias through strict intellectual honesty', 'Cross-check financial statements with factory and store visits']
+    },
+    {
+      step: '03',
+      titleZh: '捕捉制度与会计盲区（韩国优先股）',
+      titleEn: 'Harvest Accounting & Structural Blind Spots',
+      tagZh: '25%–88% 折价 · 更高股息优先权',
+      tagEn: '25%–88% off · Superior cash flow',
+      descZh: '2013 年 Ira Sohn 会议上，李录不用一张 PPT 便讲透韩国优先股的罕见错杀：相对普通股折价 25%–88%，却支付同等甚至更高股息并享有清算优先权。折价源于卖方忽视与旧会计准则将其排除在 EPS 之外，随着准则改革催化价值回归。',
+      descEn: 'At the 2013 Ira Sohn Conference, Li Lu presented without slides on South Korean preferred shares trading 25%–88% below common stock despite equal-or-higher dividends and liquidation preference.',
+      sourceUrl: 'https://blogs.cfainstitute.org/insideinvesting/2013/05/14/light-and-heat-at-the-ira-sohn-conference/',
+      sourceName: 'CFA Institute 会议纪要',
+      bulletsZh: ['专门寻找因会计准则、指数剔除或卖方零覆盖造成的制度性折价', '对比同类证券的现金流分配权与清算顺位，识别无风险套利垫', '跟踪会计或治理规则变更带来的回购与估值修复催化剂'],
+      bulletsEn: ['Hunt structural discounts caused by accounting quirks or zero sell-side coverage', 'Compare exact dividend and liquidation rights across share classes', 'Track accounting or governance reforms that unlock buybacks']
+    },
+    {
+      step: '04',
+      titleZh: '穿越噪音的全球 13F 极度集中',
+      titleEn: 'Concentrated Global 13F Conviction',
+      tagZh: '6–9 只核心股 · 跨越诉讼与周期',
+      tagEn: '6–9 core names · Hold through storms',
+      descZh: '喜马拉雅美股 13F 长期仅持有 6–9 只核心标的，前两大持仓占比可达约 70%（如 2020 年二季度建仓 Alphabet 并穿越反垄断诉讼持续重仓至约 48%），同时跨美亚布局美银、华美银行、伯克希尔与邮储银行等高壁垒特许经营资产。',
+      descEn: 'Himalaya’s US 13F routinely holds just 6–9 positions—with top two names reaching ~70% (such as holding Alphabet through DOJ antitrust scrutiny alongside Bank of America, Berkshire, East West Bancorp, and PSBC).',
+      sourceUrl: 'https://www.tikr.com/blog/himalaya-capital-portfolio',
+      sourceName: 'TIKR & Fool 13F 解析',
+      bulletsZh: ['把同日买入同一股票的三类人分开：折价套利者、十年股东与明日博弈者', '在反垄断诉讼或宏观担忧制造折价时，只核查商业护城河是否真正受损', '机会成本变化时果断换仓（如清仓拼多多、增持高确定性金融与科技龙头）'],
+      bulletsEn: ['Distinguish discount buyers, 10-year owners, and short-term traders', 'Ignore legal headline panic unless core economic moats actually erode', 'Rotate decisively when risk-adjusted opportunity cost shifts']
+    },
+    {
+      step: '05',
+      titleZh: '穿透供应链真相与公共服务担当',
+      titleEn: 'Supply-Chain Realism & Civic Duty',
+      tagZh: '墨西哥中转实证 · 联合创立 TAAF',
+      tagEn: 'Mexico trade routing · Co-founded TAAF',
+      descZh: '政治口号几年一变，但全球贸易依赖数十年沉淀的技能与工厂网络——直连数据下降往往只是经由墨西哥等枢纽绕道。在投资之外，李录于 2020 年联合多位亚裔商业领袖发起 TAAF，把商业成就转化为公共服务。',
+      descEn: 'Political headlines shift in years while industrial networks take decades—direct trade dips often reflect rerouting through hubs like Mexico. Beyond markets, Li Lu co-founded TAAF to advance public service.',
+      sourceUrl: 'https://www.taaf.org/about-us/home',
+      sourceName: 'TAAF 官网 & 2026 哥大实录',
+      bulletsZh: ['绕开宏观口水战，直接追踪企业真实客户、海外建厂与中转供应链', '用可强制执行的清算制度检验货币与加密资产的长期储值能力', '以公共服务与慈善回馈社会，践行芒格“商业成功服务公共利益”的理想'],
+      bulletsEn: ['Follow actual plants, customers, and trade rerouting instead of political slogans', 'Test any store of wealth against enforceable settlement institutions', 'Channel long-term capital success into constructive civic philanthropy']
+    }
+  ];
+
+  const STACK_LAYERS = [
+    { cat: 'korea', nameZh: '01 · 韩国优先股与制度会计套利', nameEn: '01 · Korean Preferreds & Accounting Edge', descZh: '2013 Ira Sohn 脱稿经典：25%–88% 折价、更高股息与清算顺位，以及会计准则催化。', descEn: '2013 Ira Sohn classic: 25%–88% discount, superior dividends & IFRS catalyst.' },
+    { cat: 'library', nameZh: '02 · 图书馆式研究文化与七维模型', nameEn: '02 · Research Library & 7-Lens Craft', descZh: '零屏幕噪音办公、七维跨学科框架、HR 与田野草根调研，以及对抗自利偏误。', descEn: 'Quiet library office, 7 analytical lenses, HR/field checks & fighting bias.' },
+    { cat: 'global13f', nameZh: '03 · 13F 极度集中与美亚金融科技实战', nameEn: '03 · Concentrated 13F & Bank/Tech Bets', descZh: '6–9 只重仓结构、穿越 Alphabet 诉讼噪音、跨太平洋银行特许经营与果断换仓。', descEn: '6–9 core holdings, holding Alphabet through DOJ litigation & US-China banks.' },
+    { cat: 'macro', nameZh: '04 · 供应链绕道、清算制度与 TAAF 担当', nameEn: '04 · Supply Chains, Settlement & TAAF', descZh: '墨西哥贸易中转实证、同股三类买家的本质差异、储值制度检验与 TAAF 公益。', descEn: 'Mexico trade routing, three buyer types, settlement trust & civic leadership.' }
+  ];
+
+  const CONTRASTS = [
+    {
+      titleZh: '对照 01 · 投研办公室应该像交易大厅还是图书馆？',
+      titleEn: 'Contrast 01 · Trading Floor vs Research Library?',
+      badLabelZh: '高频交易大厅模式', badLabelEn: 'Noisy Trading Floor',
+      badZh: '满墙闪烁 K 线与滚动财经新闻，催生焦虑情绪与短线追涨杀跌。',
+      badEn: 'Flashing tickers and market TV breed anxiety and reactive trading.',
+      goodLabelZh: '喜马拉雅图书馆模式', goodLabelEn: 'Himalaya Library Model',
+      goodZh: '刻意保持安静“枯燥”，专注深度阅读与 10–20 年商业终局推演。',
+      goodEn: 'Intentionally quiet library focused on 10–20 year business reality.'
+    },
+    {
+      titleZh: '对照 02 · 遭遇卖方零覆盖或会计盲区怎么办？',
+      titleEn: 'Contrast 02 · Zero Sell-Side Coverage or Accounting Quirks?',
+      badLabelZh: '随大流回避派', badLabelEn: 'Crowd Avoidance',
+      badZh: '因无研报覆盖或无投票权便弃之不顾，只敢买热门指数成分股。',
+      badEn: 'Avoids uncovered or non-voting securities in favor of crowded consensus.',
+      goodLabelZh: '李录制度套利派（韩国优先股）', goodLabelEn: 'Structural Arbitrage (Korean Prefs)',
+      goodZh: '主动深挖卖方盲区，以 25%–88% 折价锁定更高股息与清算优先权。',
+      goodEn: 'Hunts neglected classes offering superior cash flow at 25%–88% off.'
+    },
+    {
+      titleZh: '对照 03 · 双边贸易数据下降 = 全球化终结吗？',
+      titleEn: 'Contrast 03 · Direct Trade Dip = End of Globalization?',
+      badLabelZh: '宏观标题党', badLabelEn: 'Headline Extrapolation',
+      badZh: '仅凭直连贸易统计或政治口号便断言产业链彻底脱钩断链。',
+      badEn: 'Assumes instant decoupling from headline bilateral trade drops.',
+      goodLabelZh: '企业供应链实证派', goodLabelEn: 'Supply-Chain Field Reality',
+      goodZh: '追踪经墨西哥等枢纽绕道的真实客户、工厂与供应商网络变化。',
+      goodEn: 'Follows actual factories, customers, and rerouted trade hubs.'
+    }
+  ];
+
+  const AUDIT_ITEMS = [
+    { zh: '1. 营造无行情闪烁、无财经电视干扰的静心研究环境', en: '1. Built a quiet, ticker-free study environment', subZh: '像研究图书馆而非喧嚣交易大厅', subEn: 'Operate like a research library, not a floor' },
+    { zh: '2. 运用七维心智模型而非单一 Excel 表格理解企业', en: '2. Applied 7-lens reality model beyond Excel', subZh: '商业·护城河·科技·监管·历史·激励·治理', subEn: 'Moats, science, law, history, incentives & governance' },
+    { zh: '3. 开展一线草根核查（员工、供应商、门店与 HR 政策）', en: '3. Conducted field checks on staff, plants & HR', subZh: '从招聘与用人制度透视真实组织文化', subEn: 'Audit hiring & HR policies for true culture' },
+    { zh: '4. 主动排查自利偏误，以智力诚实积累真知识', en: '4. Audited self-interest bias with intellectual honesty', subZh: '警惕只挑有利于己方预期的信息', subEn: 'Counter emotional bias so knowledge compounds' },
+    { zh: '5. 扫描会计盲区与卖方忽略的跨市场结构性折价', en: '5. Scanned accounting quirks & uncovered classes', subZh: '如韩国优先股 25%–88% 折价套利逻辑', subEn: 'Hunt structural discounts like Korean preferreds' },
+    { zh: '6. 保持极度集中（聚焦 6–9 只深度理解的核心标的）', en: '6. Stayed concentrated in 6–9 deeply known firms', subZh: '敢在诉讼或周期噪音中坚守核心特许经营', subEn: 'Hold high-conviction franchises through storms' },
+    { zh: '7. 追踪真实客户与绕道供应链，而非轻信宏观标题', en: '7. Tracked real plants & rerouted supply chains', subZh: '政治变于数年，产业链沉淀于数十年', subEn: 'Separate political cycles from industrial roots' },
+    { zh: '8. 明确自己属于“十年企业所有者”，而非明日博弈者', en: '8. Acted as a 10-yr owner, not a tomorrow trader', subZh: '同一股票，赚钱底层引擎截然不同', subEn: 'Same ticker, fundamentally different return engine' }
+  ];
+
+  const QUOTES = [
+    {
+      id: 'Q177',
+      cat: 'korea',
+      catZh: '韩国优先股与套利',
+      catEn: 'Korean Preferreds',
+      titleZh: 'Ira Sohn 2013 脱稿经典：韩国优先股 25%–88% 折价却享更优现金流',
+      titleEn: 'Ira Sohn 2013 Without Slides: Korean Preferreds at 25%–88% Discounts',
+      zh: '2013 年 Ira Sohn 投资大会上，李录在全场喧嚣的 PPT 秀中独自全程脱稿，点出一类被严重低估的资产：韩国优先股相对对应普通股普遍折价 25% 至 88%，尽管没有投票权，却能获得等同甚至高于普通股的股息（普通股息加固定溢价）以及破产清算优先权——无论持续经营还是清算情景，现金流权利均优于普通股。',
+      en: 'At the 2013 Ira Sohn Conference, Li Lu presented without slides on South Korean preferred shares trading 25%–88% below their common shares despite paying equal-or-higher dividends plus a spread and holding liquidation preference.',
+      noteZh: '实战批注：CFA 协会评价这是当天“声音最轻、媒体报道最少，却最具含金量”的演讲——真正的洞见不需要花哨幻灯片包装。',
+      noteEn: 'Tactical note: Praised by CFA Institute as the quietest yet most valuable pitch of the day—substance always beats stagecraft.',
+      sourceName: 'CFA Institute · Ira Sohn 2013 Conference Review',
+      sourceUrl: 'https://blogs.cfainstitute.org/insideinvesting/2013/05/14/light-and-heat-at-the-ira-sohn-conference/'
+    },
+    {
+      id: 'Q178',
+      cat: 'korea',
+      catZh: '韩国优先股与套利',
+      catEn: 'Korean Preferreds',
+      titleZh: '透视财阀历史成因：既要融资降杠杆、又要保控股权催生非投票优先股',
+      titleEn: 'Historical Root of the Mispricing: Chaebol Deleveraging Without Losing Control',
+      zh: '李录溯源了韩国优先股的制度由来：数十年前韩国政府推动财阀扩充股本、降低杠杆率；财阀一方面需要外部股权融资，另一方面又不愿稀释家族控制权，于是大量发行无投票权优先股。读懂证券背后的历史与制度动机，才能判断折价究竟是价值陷阱还是时代遗留红利。',
+      en: 'Li Lu traced Korean preferreds to government pressure decades earlier for chaebols to raise equity and delever—leading families to issue non-voting shares to raise capital while preserving control.',
+      noteZh: '实战批注：任何持续多年的巨额折价背后必有制度成因；研究制度史往往比纯做财务比率更有穿透力。',
+      noteEn: 'Tactical note: Understanding the historical origin of a security class reveals whether its discount is structural opportunity or a trap.',
+      sourceName: 'CFA Institute · Ira Sohn 2013 Conference Review',
+      sourceUrl: 'https://blogs.cfainstitute.org/insideinvesting/2013/05/14/light-and-heat-at-the-ira-sohn-conference/'
+    },
+    {
+      id: 'Q179',
+      cat: 'korea',
+      catZh: '韩国优先股与套利',
+      catEn: 'Korean Preferreds',
+      titleZh: '会计盲区造就套利垫：旧 EPS 口径排除优先股，如同美股早期期权不计费用',
+      titleEn: 'Accounting Blind Spots: EPS Exclusion Mirrors Pre-Expensing US Stock Options',
+      zh: '为何管理层长期不愿低价回购如此便宜的优先股？李录一针见血指出会计扭曲：韩国旧披露口径常将优先股排除在每股收益（EPS）计算之外，导致回购优先股无法增厚账面 EPS，管理层毫无动力——这酷似美国科技股早期未强制将期权计入费用时的治理盲区；一旦会计新规落地，回购与重估催化便会启动。',
+      en: 'Li Lu noted that excluding preferreds from legacy EPS calculations stripped managements of buyback incentives—paralleling US tech before option expensing—until Korea’s new accounting standards shifted the math.',
+      noteZh: '实战批注：精通财报与会计规则演进的价值在此显现——规则改变往往是折价资产价值释放的精准扳机。',
+      noteEn: 'Tactical note: Tracking accounting rule reforms can pinpoint the exact catalyst that closes a multi-decade valuation gap.',
+      sourceName: 'CFA Institute · Ira Sohn 2013 Conference Review',
+      sourceUrl: 'https://blogs.cfainstitute.org/insideinvesting/2013/05/14/light-and-heat-at-the-ira-sohn-conference/'
+    },
+    {
+      id: 'Q180',
+      cat: 'korea',
+      catZh: '韩国优先股与套利',
+      catEn: 'Korean Preferreds',
+      titleZh: '聚焦“光”而非“热”：远离喧嚣共识秀场，在卖方零覆盖处淘金',
+      titleEn: 'Focus on the Light, Ignore the Heat: Hunt Where Sell-Side Coverage Is Absent',
+      zh: '面对充斥宏大表演的机构峰会，李录的韩国优先股案例示范了价值投资的逆向本色：避开人人热议的喧嚣焦点，专门深耕卖方分析师忽视、公众理解不足却现金流扎实的冷门证券池，用认知差换取高安全边际。',
+      en: 'While crowded conferences chase spectacle, Li Lu’s pitch exemplified focusing on neglected, poorly understood securities ignored by the sell side where fundamental clarity creates wide discounts.',
+      noteZh: '实战批注：机构越少覆盖、研究门槛越冷僻的角落，定价效率越低，深度研究者的单位时间回报越高。',
+      noteEn: 'Tactical note: Lower analyst coverage correlates directly with wider pricing inefficiencies for patient fundamental researchers.',
+      sourceName: 'CFA Institute · Ira Sohn 2013 Conference Review',
+      sourceUrl: 'https://blogs.cfainstitute.org/insideinvesting/2013/05/14/light-and-heat-at-the-ira-sohn-conference/'
+    },
+    {
+      id: 'Q181',
+      cat: 'library',
+      catZh: '图书馆式研究文化',
+      catEn: 'Research Library Culture',
+      titleZh: '喜马拉雅办公室哲学：没有闪烁行情屏与财经电视，更像安静的研究图书馆',
+      titleEn: 'An Intentionally Boring Office: Closer to a Research Library Than a Trading Floor',
+      zh: '与传统对冲基金截然不同，喜马拉雅资本刻意维持“枯燥”而安静的办公文化——墙上没有闪烁报价大屏，没有播放财经新闻的电视，也没有交易大厅的躁动气息。团队结构极简扁平，分析师聚焦极少数标的并直接向李录汇报，把时间全部投入 10–20 年的深度研究。',
+      en: 'Himalaya Capital intentionally avoids flashing screens, financial TVs, and trading-floor energy—operating like a quiet research library where analysts study a few businesses deeply over 10–20 year horizons.',
+      noteZh: '实战批注：环境塑造行为——减少每日报价刺激，是从物理层面保护长期复利定力的最有效设计。',
+      noteEn: 'Tactical note: Environment shapes discipline; removing intraday ticker noise structurally protects multi-decade thinking.',
+      sourceName: 'Jimmy’s Journal · 5 Lessons From Li Lu',
+      sourceUrl: 'https://jimmysjournal.substack.com/p/5-lessons-i-learned-from-li-lu-the'
+    },
+    {
+      id: 'Q182',
+      cat: 'library',
+      catZh: '图书馆式研究文化',
+      catEn: 'Research Library Culture',
+      titleZh: '七维现实心智模型：核心任务是理解真实世界，而非优化 Excel 模型',
+      titleEn: 'Seven Analytical Lenses: Build a Mental Model of Reality, Not an Excel Sheet',
+      zh: '在李录的投研框架中，严肃投资者必须跨越七大维度思考：商业模式、竞争动态与护城河、技术与基础科学、法律与监管结构、文化历史与地缘政治、人类行为与激励机制，以及资本配置与公司治理——目标是用多元模型逼近现实全貌，而非沉迷精细的电子表格预测。',
+      en: 'Li Lu’s research framework integrates seven lenses—business models, moats, science/tech, regulation, history/geopolitics, human incentives, and capital allocation—to model reality rather than optimize Excel.',
+      noteZh: '实战批注：当多个学科的思维模型交叉印证同一商业结论时，误判率会呈指数级下降。',
+      noteEn: 'Tactical note: Cross-pollinating seven distinct mental models dramatically cuts blind spots compared to pure spreadsheet modeling.',
+      sourceName: 'Jimmy’s Journal · 5 Lessons From Li Lu',
+      sourceUrl: 'https://jimmysjournal.substack.com/p/5-lessons-i-learned-from-li-lu-the'
+    },
+    {
+      id: 'Q183',
+      cat: 'library',
+      catZh: '图书馆式研究文化',
+      catEn: 'Research Library Culture',
+      titleZh: '超越财报的草根田野调研：走访工厂仓库门店，深究企业招聘与 HR 政策',
+      titleEn: 'Beyond Filings: Visiting Factories & Auditing Hiring and HR Policies',
+      zh: '喜马拉雅的尽调远不止于阅读年报：团队会实地走访工厂、仓库与零售门店，访谈一线员工、供应商甚至周边邻居；正如李录在 2019 年北大光华演讲中强调，企业的招聘流程与 HR 政策同样是必查核心——因为组织如何选人育人，决定了它十年后的真实战斗力。',
+      en: 'Himalaya’s diligence extends from visiting factories, warehouses, and stores to interviewing employees, suppliers, and neighbors—and, as Li Lu noted at Peking University in 2019, scrutinizing hiring processes and HR policies.',
+      noteZh: '实战批注：财务报表记录的是过去的战果，而一线门店状态与 HR 选才机制则预示着未来的护城河走向。',
+      noteEn: 'Tactical note: Financial statements show past results; hiring standards and shop-floor reality forecast future moat durability.',
+      sourceName: 'Peking University 2019 Lecture Notes (Scribd)',
+      sourceUrl: 'https://www.scribd.com/document/966239238/Li-Lu-2019-The-Practice-Of-Value-Investing'
+    },
+    {
+      id: 'Q184',
+      cat: 'library',
+      catZh: '图书馆式研究文化',
+      catEn: 'Research Library Culture',
+      titleZh: '对抗自利偏误：唯有坚守智力诚实，知识才能真正逐年复利积累',
+      titleEn: 'Fighting Self-Interest Bias: Knowledge Compounds Only With Intellectual Honesty',
+      zh: '在 2019 年《价值投资的实践》演讲中，李录提醒学生：人类天生受情绪与自身利益驱动，总倾向于预测事情朝有利于自己的方向发展；正因如此，知识的逐步累积并非自动发生，必须以极其克制的智力诚实作为前提，持续剥离一厢情愿的偏见。',
+      en: 'Speaking at Peking University in 2019, Li Lu warned that emotional and self-interested humans naturally forecast outcomes in their own favor—so true knowledge accumulates only when anchored in strict intellectual honesty.',
+      noteZh: '实战批注：如果调研时总在为已持仓股票找利好理由，那不是知识复利，而是偏见复利。',
+      noteEn: 'Tactical note: Seeking confirmation for existing holdings compounds bias rather than wisdom; honesty is the prerequisite for learning.',
+      sourceName: 'Peking University 2019 Lecture Notes (Scribd)',
+      sourceUrl: 'https://www.scribd.com/document/966239238/Li-Lu-2019-The-Practice-Of-Value-Investing'
+    },
+    {
+      id: 'Q185',
+      cat: 'global13f',
+      catZh: '全球 13F 重仓实战',
+      catEn: 'Global 13F Practice',
+      titleZh: '美股 13F 极度集中典范：长期仅持 6–9 只标的，前两大仓位占比可达约 70%',
+      titleEn: 'Ultra-Concentrated 13F Blueprint: 6–9 Core Holdings With Top Two Near 70%',
+      zh: '从喜马拉雅资本历年 13F 披露可见，其美股组合高度克制，通常仅持有 6 至 9 家深度理解的卓越企业；截至 2026 年二季度，其将约 70% 的美股披露资金高度集中于前两大持仓（其中 Alphabet 合计占比约 48%），知行合一践行重仓集中纪律。',
+      en: 'Himalaya Capital’s 13F filings consistently reveal just 6–9 core US holdings, with roughly 70% concentrated in its top two positions by Q2 2026 (including ~48% across Alphabet share classes).',
+      noteZh: '实战批注：真正读懂的企业本就寥寥无几；把绝大多数资金押注在确信度最高的少数核心特许经营权上，才是超额收益之源。',
+      noteEn: 'Tactical note: High-conviction concentration transforms rare deep understanding into meaningful long-term portfolio compounding.',
+      sourceName: 'The Motley Fool (Aug 2026) & TIKR',
+      sourceUrl: 'https://www.fool.com/investing/2026/08/24/li-lu-the-chinese-warren-buffett-has-invested-70-o/'
+    },
+    {
+      id: 'Q186',
+      cat: 'global13f',
+      catZh: '全球 13F 重仓实战',
+      catEn: 'Global 13F Practice',
+      titleZh: '穿越反垄断诉讼风暴：2020 年建仓 Alphabet 并坚定持有至监管尘埃落定',
+      titleEn: 'Holding Through Legal Storms: Staying With Alphabet Through DOJ Antitrust Litigation',
+      zh: '喜马拉雅资本早在 2020 年二季度便建仓 Alphabet 并持续加码。面对美国司法部反垄断诉讼及市场对强制分拆浏览器的恐慌，团队并未被头条情绪吓出，而是紧盯搜索与生态护城河基本面；最终法院未施加最严厉分拆惩罚，长期坚守收获丰厚回报。',
+      en: 'After initiating Alphabet in Q2 2020 and adding over time, Himalaya held firm through DOJ antitrust litigation fears—focusing on durable business economics rather than worst-case headline panic.',
+      noteZh: '实战批注：法律与监管头条往往制造难得的“恐慌折价”，核心在于冷静评估极端裁决概率与底层用户需求的不可替代性。',
+      noteEn: 'Tactical note: Regulatory headlines often spark temporary mispricing; anchor decisions on core customer value and realistic legal outcomes.',
+      sourceName: 'The Motley Fool · Himalaya Capital 13F Analysis (Aug 2026)',
+      sourceUrl: 'https://www.fool.com/investing/2026/08/24/li-lu-the-chinese-warren-buffett-has-invested-70-o/'
+    },
+    {
+      id: 'Q187',
+      cat: 'global13f',
+      catZh: '全球 13F 重仓实战',
+      catEn: 'Global 13F Practice',
+      titleZh: '跨太平洋金融特许经营：美银、华美银行、伯克希尔与邮储银行的底层共性',
+      titleEn: 'Trans-Pacific Financial Franchises: BAC, East West Bancorp, Berkshire & PSBC',
+      zh: '从 2025 年 13F 及港股披露观察，喜马拉雅资本横跨中美长期重仓优质金融特许经营资产——包括美国银行（BAC）、专注亚裔与跨太平洋商贸的华美银行（EWBC）、伯克希尔·哈撒韦，以及 2025 年 5 月披露的邮储银行（PSBC）重要股权，看重低成本存款护城河与稳健风控。',
+      en: 'Across 2025 disclosures, Himalaya paired US franchises—Bank of America, East West Bancorp, and Berkshire Hathaway—with a major stake in Postal Savings Bank of China, prioritizing durable deposit moats.',
+      noteZh: '实战批注：好银行的本质不是博弈宏观利率，而是极低成本的稳定零售存款网络叠加数十年如一日的审慎核保与风控文化。',
+      noteEn: 'Tactical note: Great banks compound via low-cost deposit franchises and conservative underwriting rather than macro rate bets.',
+      sourceName: 'TIKR · Himalaya Capital Portfolio Analysis',
+      sourceUrl: 'https://www.tikr.com/blog/himalaya-capital-portfolio'
+    },
+    {
+      id: 'Q188',
+      cat: 'global13f',
+      catZh: '全球 13F 重仓实战',
+      catEn: 'Global 13F Practice',
+      titleZh: '低换手不等于僵化死守：依据竞争格局与机会成本果断调仓（如退出拼多多）',
+      titleEn: 'Low Turnover Without Dogma: Decisive Exits When Opportunity Cost Shifts',
+      zh: '尽管喜马拉雅以极低换手率著称，但公开持仓记录显示其从不教条僵化：当行业竞争格局演变或相对赔率变化时（如 2021 年底果断清仓拼多多、同时加码美银与 Meta，并动态评估美光科技等周期科技标的），会毫不犹豫执行机会成本升级。',
+      en: 'Low turnover never means rigidity: historical filings show Himalaya decisively exiting names like Pinduoduo while adding to Bank of America and Meta when relative risk-reward shifted.',
+      noteZh: '实战批注：长期主义不是“永不卖出”，而是只在基本面、竞争格局或机会成本发生实质变化时才果断行动。',
+      noteEn: 'Tactical note: Long-term investing means patience with winners and decisive rotation when thesis or opportunity cost changes.',
+      sourceName: 'Forbes · Himalaya Capital Portfolio Moves',
+      sourceUrl: 'https://www.forbes.com/sites/gurufocus/2022/02/25/li-lu-bulks-up-meta-and-bank-of-america-positions-sheds-pinduoduo/'
+    },
+    {
+      id: 'Q189',
+      cat: 'macro',
+      catZh: '供应链与公共担当',
+      catEn: 'Supply Chains & Civic Duty',
+      titleZh: '政治变于数年，产业链积于数十年：墨西哥中转揭示全球贸易真实韧性',
+      titleEn: 'Politics Shifts in Years, Supply Chains Take Decades: The Mexico Routing Reality',
+      zh: '在 2026 年 10 月哥大演讲中，李录以经由墨西哥中转的贸易路线为例指出：地缘政治风向可能在几年内转向，但支撑全球贸易的技能、客户与供应商网络需要数十年沉淀。两国直连贸易额下滑往往掩盖了路线重构，投资者应紧盯企业的真实工厂与客户流向。',
+      en: 'In his Oct 2026 Columbia talk, Li Lu cited trade routed through Mexico to contrast fast-shifting politics with decades-old supplier networks—urging investors to track actual customers and plants.',
+      noteZh: '实战批注：面对地缘脱钩焦虑，用一线企业供应链与海关中转实证替代情绪化宏观预言，往往能发现被错杀的全球化赢家。',
+      noteEn: 'Tactical note: Tracking real factory footprints and trade rerouting cuts through geopolitical noise to spot resilient compounders.',
+      sourceName: 'Whale Analyzer · Oct 2026 Columbia Transcript Analysis',
+      sourceUrl: 'https://whaleanalyzer.com/academy/li-lu-long-term-investing-ai-and-trust'
+    },
+    {
+      id: 'Q190',
+      cat: 'macro',
+      catZh: '供应链与公共担当',
+      catEn: 'Supply Chains & Civic Duty',
+      titleZh: '同一天买入同一只股票的三类人：券商账单相同，底层赚钱引擎截然不同',
+      titleEn: 'Three Buyers of the Same Stock on the Same Day: Identical Ticket, Different Engines',
+      zh: '李录用极简寓言区分三类市场参与者：同日买入同一只股票，第一类靠极度悲观折价修复获利，第二类着眼未来十年客户复购与盈利再投资，第三类只赌明天接盘者的情绪报价。券商交割单上三笔交易毫无差别，背后的商业逻辑与胜率却天壤之别。',
+      en: 'Li Lu contrasts three people buying the exact same stock on the same day—a deep-discount buyer, a decade-long business owner, and a tomorrow-quote trader—whose broker slips look identical yet rely on wholly different return engines.',
+      noteZh: '实战批注：每次下单前先问清自己是三类人中的哪一类——最危险的莫过于用“明日博弈者”的逻辑买入，套牢后却假装成“十年股东”。',
+      noteEn: 'Tactical note: Know which engine funds your return before buying—never disguise a failed short-term trade as long-term ownership.',
+      sourceName: 'Whale Analyzer · Oct 2026 Columbia Transcript Analysis',
+      sourceUrl: 'https://whaleanalyzer.com/academy/li-lu-long-term-investing-ai-and-trust'
+    },
+    {
+      id: 'Q191',
+      cat: 'macro',
+      catZh: '供应链与公共担当',
+      catEn: 'Supply Chains & Civic Duty',
+      titleZh: '储值资产的终极制度检验：缺乏可强制执行的清算体系便难成可靠财富锚',
+      titleEn: 'The Store-of-Wealth Test: Why Enforceable Settlement Institutions Matter',
+      zh: '将购买力检验延伸至加密货币时，李录在 2026 年哥大演讲中指出：他可以理解收藏品逻辑，但若要让陌生人交付真实商品并接受某资产作为最终清偿，必须依赖可强制执行的制度来保障契约兑现；缺乏此类制度支撑的资产，难以充当可靠的全球长期储值工具。',
+      en: 'Applying his purchasing-power test to crypto in Oct 2026, Li Lu noted that while collectibles make sense, reliable final settlement between strangers requires an enforceable institution backing the bargain.',
+      noteZh: '实战批注：从制度经济学角度看透货币与资产本质——真正持久的财富载体，是能持续生产人类所需商品与服务的优质企业股权。',
+      noteEn: 'Tactical note: Productive equity in enterprises making wanted goods remains far more durable than assets lacking enforceable settlement.',
+      sourceName: 'Whale Analyzer · Oct 2026 Columbia Transcript Analysis',
+      sourceUrl: 'https://whaleanalyzer.com/academy/li-lu-long-term-investing-ai-and-trust'
+    },
+    {
+      id: 'Q192',
+      cat: 'macro',
+      catZh: '供应链与公共担当',
+      catEn: 'Supply Chains & Civic Duty',
+      titleZh: '商业成就回馈公共服务：2020 年联合创立 TAAF，践行芒格社会担当',
+      titleEn: 'Channeling Capital Into Public Service: Co-Founding The Asian American Foundation (TAAF)',
+      zh: '2020 年疫情期间，李录与蔡崇信、杨致远、赵鹏、Joe Bae 等多位亚裔商业领袖共同发起成立美国亚裔基金会（TAAF），致力于反歧视、教育赋能与跨文化桥梁建设——将价值投资累积的财富与影响力，切实转化为推动社会共赢的公共服务力量。',
+      en: 'In 2020, Li Lu joined fellow business leaders—including Joe Tsai, Jerry Yang, Peng Zhao, and Joe Bae—to co-found The Asian American Foundation (TAAF), translating investment success into lasting civic service.',
+      noteZh: '实战批注：与第十一卷芒格悼文遥相呼应——真正的价值投资者不仅擅长复利资本，更懂得在人生下半场以公共服务回馈文明。',
+      noteEn: 'Tactical note: Echoes Munger’s lifelong ideal—true stewardship culminates in dedicating capital and leadership to public good.',
+      sourceName: 'TAAF & Goldman Sachs Exchanges Transcript',
+      sourceUrl: 'https://www.taaf.org/about-us/home'
+    }
+  ];
+
+  const TRAPS = [
+    {
+      titleZh: '陷阱 01 · 把“Excel 精细度”当成“现实理解深度”',
+      titleEn: 'Trap 01 · Mistaking Excel Precision for Reality',
+      descZh: '是否花 80% 时间微调财务模型的折现率，却从未走访过一家门店、访谈过一位员工或核查过企业的招聘文化？走出表格，用七维模型和草根调研验证真实世界。',
+      descEn: 'Don’t spend 80% of your time polishing spreadsheets while skipping store visits, employee talks, and HR policy checks.',
+      checkZh: '我已完成财报之外的一线草根与组织文化交叉验证',
+      checkEn: 'Completed real-world field and organizational checks beyond Excel'
+    },
+    {
+      titleZh: '陷阱 02 · 被交易大厅噪音驱动，混淆三类买家的逻辑',
+      titleEn: 'Trap 02 · Letting Ticker Noise Blur Your Return Engine',
+      descZh: '是否边看实时分时图边做决策，本想博弈短期波动却在亏损后自我安慰成“长期价值投资”？清理行情噪音，买入前明确自己是哪一类买家。',
+      descEn: 'Remove intraday screen noise and define upfront whether your thesis relies on deep discount, 10-year compounding, or speculation.',
+      checkZh: '我已屏蔽实时报价干扰，并明确本笔交易的长期商业引擎',
+      checkEn: 'Filtered out screen noise and defined my exact long-term return engine'
+    },
+    {
+      titleZh: '陷阱 03 · 盲从宏观标题，忽略制度盲区与真实供应链',
+      titleEn: 'Trap 03 · Trading Headlines Instead of Accounting & Supply Chains',
+      descZh: '是否因媒体渲染脱钩或诉讼头条就恐慌抛售，却忽略了企业经由墨西哥等枢纽重构供应链的韧性，或错过了类似韩国优先股的制度折价？',
+      descEn: 'Look past dramatic geopolitical or legal headlines—inspect real supplier networks, legal remedies, and accounting blind spots.',
+      checkZh: '我已基于真实供应链与制度细则而非情绪标题做出判断',
+      checkEn: 'Grounded decisions in supply-chain and accounting facts, not headlines'
+    }
+  ];
+
+  const SOURCES = [
+    {
+      title: 'CFA Institute (2013) · Light and Heat at the Ira Sohn Conference',
+      descZh: '详细记录李录 2013 年 Ira Sohn 大会脱稿演讲：韩国优先股 25%–88% 折价、股息与清算优先权、财阀成因及旧 EPS 会计盲区。',
+      descEn: 'Detailed CFA Institute report on Li Lu’s 2013 Ira Sohn pitch covering South Korean preferred shares, dividends, and accounting reforms.',
+      url: 'https://blogs.cfainstitute.org/insideinvesting/2013/05/14/light-and-heat-at-the-ira-sohn-conference/'
+    },
+    {
+      title: 'Jimmy’s Journal & Peking University 2019 Lecture Notes',
+      descZh: '深度拆解喜马拉雅资本“无屏幕研究图书馆”文化、七维心智模型、田野尽调、HR 政策考察及智力诚实对抗自利偏误。',
+      descEn: 'Breakdown of Himalaya’s quiet research library culture, 7-lens model, field diligence, and PKU 2019 remarks on HR & self-interest bias.',
+      url: 'https://jimmysjournal.substack.com/p/5-lessons-i-learned-from-li-lu-the'
+    },
+    {
+      title: 'TIKR, The Motley Fool (Aug 2026) & Forbes · Himalaya Capital 13F Analyses',
+      descZh: '追踪喜马拉雅资本 6–9 只极度集中美股持仓、Alphabet 穿越反垄断诉讼重仓、美银/华美/邮储银行特许经营及果断调仓记录。',
+      descEn: '13F portfolio analyses tracking Himalaya’s 6–9 core US stocks, Alphabet litigation hold, US-China bank franchises, and disciplined exits.',
+      url: 'https://www.tikr.com/blog/himalaya-capital-portfolio'
+    },
+    {
+      title: 'Whale Analyzer (Nov 2026) & TAAF · Supply Chains, Settlement & Civic Leadership',
+      descZh: '收录 2026 哥大演讲关于墨西哥贸易绕道、同日同股三类买家、储值清算制度检验，以及李录联合创立 TAAF 的公共服务历程。',
+      descEn: 'Oct 2026 Columbia insights on Mexico trade routing, three buyer engines, settlement trust, and Li Lu’s civic role co-founding TAAF.',
+      url: 'https://www.taaf.org/about-us/home'
+    }
+  ];
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+  }
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+    } else { fallbackCopy(text, successMsg); }
+  }
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast(successMsg); } catch (e) { showToast('复制失败，请手动复制'); }
+    document.body.removeChild(ta);
+  }
+
+  function applyTheme() { document.documentElement.setAttribute('data-theme', state.theme); drawCanvas(); }
+
+  function applyLang() {
+    document.documentElement.setAttribute('data-lang', state.lang);
+    document.getElementById('langZh').classList.toggle('active', state.lang === 'zh');
+    document.getElementById('langEn').classList.toggle('active', state.lang === 'en');
+    const dict = I18N[state.lang];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const k = el.getAttribute('data-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    const h1 = document.querySelector('[data-i18n="heroH1"]');
+    if (h1) {
+      h1.innerHTML = state.lang === 'zh'
+        ? '韩国优先股套利、图书馆式研究与全球重仓：<span class="grad-text">把对冲基金建成图书馆，在制度盲区下重注</span>'
+        : 'Korean Preferreds, Library Culture & 13F Bets: <span class="grad-text">Run Your Fund Like a Quiet Library and Size Structural Blind Spots</span>';
+    }
+    const lead = document.querySelector('[data-i18n="heroLead"]');
+    if (lead) {
+      lead.innerHTML = state.lang === 'zh'
+        ? '第十二卷深入喜马拉雅资本的机构运作与经典跨国实战：复盘 2013 年 Ira Sohn 大会上李录全程脱稿剖析韩国优先股 25%–88% 结构性折价的教科书级案例 <a class="inline-ref" href="https://blogs.cfainstitute.org/insideinvesting/2013/05/14/light-and-heat-at-the-ira-sohn-conference/" target="_blank" rel="noopener">CFA 纪要 ↗</a>；拆解喜马拉雅“无闪烁行情屏、无财经电视”的图书馆式组织文化与七维心智模型 <a class="inline-ref" href="https://jimmysjournal.substack.com/p/5-lessons-i-learned-from-li-lu-the" target="_blank" rel="noopener">研究文化 ↗</a>；并结合 13F 极度集中持仓（Alphabet、美银、华美银行与邮储银行）、全球供应链绕道及 TAAF 公共服务实践，完成十二卷 192 条零重复体系拼图 <a class="inline-ref" href="https://www.tikr.com/blog/himalaya-capital-portfolio" target="_blank" rel="noopener">13F 持仓 ↗</a>。'
+        : 'Volume 12 examines Himalaya Capital’s institutional craft and global cases: Li Lu’s slide-free 2013 Ira Sohn pitch on South Korean preferred shares at 25%–88% discounts <a class="inline-ref" href="https://blogs.cfainstitute.org/insideinvesting/2013/05/14/light-and-heat-at-the-ira-sohn-conference/" target="_blank" rel="noopener">CFA Notes ↗</a>; his quiet research library culture and seven-lens model <a class="inline-ref" href="https://jimmysjournal.substack.com/p/5-lessons-i-learned-from-li-lu-the" target="_blank" rel="noopener">Library Culture ↗</a>; and concentrated 13F holdings, supply-chain rerouting, and civic leadership through TAAF <a class="inline-ref" href="https://www.tikr.com/blog/himalaya-capital-portfolio" target="_blank" rel="noopener">13F Portfolio ↗</a>.';
+    }
+    document.getElementById('quoteSearch').placeholder = state.lang === 'zh' ? '检索关键词 / 案例名称…' : 'Filter entries by keyword…';
+    renderLens(); renderPipeline(); renderStack(); renderContrasts(); renderAudit();
+    renderQuoteTabs(); renderQuotes(); renderTraps(); renderSources(); updateTelemetry(); drawCanvas();
+  }
+
+  function renderLens() {
+    const l = LENSES[state.lens] || LENSES[0];
+    document.querySelectorAll('#lensTabs .lens-btn').forEach((b, i) => b.classList.toggle('active', i === state.lens));
+    document.getElementById('lensFormula').textContent = state.lang === 'zh' ? l.formulaZh : l.formulaEn;
+    document.getElementById('lensNote').textContent = state.lang === 'zh' ? l.noteZh : l.noteEn;
+  }
+
+  function renderPipeline() {
+    const grid = document.getElementById('pipeGrid');
+    grid.innerHTML = PIPELINE.map((p, i) => `
+      <button type="button" class="pipe-node ${i === state.pipe ? 'active' : ''}" data-pipe="${i}">
+        <span class="pipe-step">STEP ${p.step}</span>
+        <span class="pipe-title">${state.lang === 'zh' ? p.titleZh : p.titleEn}</span>
+        <span class="pipe-tag">${state.lang === 'zh' ? p.tagZh : p.tagEn}</span>
+      </button>`).join('');
+    grid.querySelectorAll('.pipe-node').forEach(btn => {
+      btn.addEventListener('click', () => { state.pipe = Number(btn.getAttribute('data-pipe')); saveState(); renderPipeline(); });
+    });
+    const cur = PIPELINE[state.pipe] || PIPELINE[0];
+    document.getElementById('inspTitle').textContent = `STEP ${cur.step} · ${state.lang === 'zh' ? cur.titleZh : cur.titleEn}`;
+    document.getElementById('inspDesc').textContent = state.lang === 'zh' ? cur.descZh : cur.descEn;
+    const srcEl = document.getElementById('inspSource');
+    srcEl.href = cur.sourceUrl; srcEl.textContent = `${cur.sourceName} ↗`;
+    document.getElementById('inspBullets').innerHTML = (state.lang === 'zh' ? cur.bulletsZh : cur.bulletsEn).map(b => `<li>${b}</li>`).join('');
+  }
+
+  function renderStack() {
+    const el = document.getElementById('stackList');
+    el.innerHTML = STACK_LAYERS.map(layer => `
+      <button type="button" class="stack-card" data-cat="${layer.cat}">
+        <div class="stack-top">
+          <span class="stack-name">${state.lang === 'zh' ? layer.nameZh : layer.nameEn}</span>
+          <span class="chip secondary">${state.lang === 'zh' ? '筛选精粹 →' : 'Filter →'}</span>
+        </div>
+        <p class="stack-desc">${state.lang === 'zh' ? layer.descZh : layer.descEn}</p>
+      </button>`).join('');
+    el.querySelectorAll('.stack-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.cat = btn.getAttribute('data-cat'); saveState();
+        renderQuoteTabs(); renderQuotes();
+        document.getElementById('L4').scrollIntoView({ behavior: 'smooth' });
+        showToast(state.lang === 'zh' ? '已定位至对应分类条目' : 'Filtered entries by selected layer');
+      });
+    });
+  }
+
+  function renderContrasts() {
+    document.getElementById('contrastList').innerHTML = CONTRASTS.map(c => `
+      <div class="contrast-card">
+        <div class="contrast-title">${state.lang === 'zh' ? c.titleZh : c.titleEn}</div>
+        <div class="contrast-cols">
+          <div class="c-bad"><b>✕ ${state.lang === 'zh' ? c.badLabelZh : c.badLabelEn}</b>${state.lang === 'zh' ? c.badZh : c.badEn}</div>
+          <div class="c-good"><b>✓ ${state.lang === 'zh' ? c.goodLabelZh : c.goodLabelEn}</b>${state.lang === 'zh' ? c.goodZh : c.goodEn}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  function renderAudit() {
+    const el = document.getElementById('auditList');
+    el.innerHTML = AUDIT_ITEMS.map((item, idx) => {
+      const checked = !!state.audit[idx];
+      return `
+        <label class="audit-item ${checked ? 'checked' : ''}">
+          <input type="checkbox" data-audit="${idx}" ${checked ? 'checked' : ''} />
+          <div>
+            <b>${state.lang === 'zh' ? item.zh : item.en}</b>
+            <small>${state.lang === 'zh' ? item.subZh : item.subEn}</small>
+          </div>
+        </label>`;
+    }).join('');
+    el.querySelectorAll('input[data-audit]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        state.audit[Number(inp.getAttribute('data-audit'))] = inp.checked;
+        saveState(); renderAudit(); updateTelemetry(); drawCanvas();
+      });
+    });
+  }
+
+  function renderQuoteTabs() {
+    const tabs = [
+      { id: 'all', zh: '全部 (16)', en: 'All (16)' },
+      { id: 'korea', zh: '韩国优先股套利 (4)', en: 'Korean Prefs (4)' },
+      { id: 'library', zh: '图书馆式研究 (4)', en: 'Library Culture (4)' },
+      { id: 'global13f', zh: '全球 13F 重仓 (4)', en: 'Global 13F (4)' },
+      { id: 'macro', zh: '供应链与 TAAF (4)', en: 'Trade & Civic (4)' },
+      { id: 'saved', zh: `我的收藏 (${state.saved.length})`, en: `Saved (${state.saved.length})` }
+    ];
+    const bar = document.getElementById('quoteTabs');
+    bar.innerHTML = tabs.map(t => `<button type="button" class="tab-btn ${state.cat === t.id ? 'active' : ''}" data-cat="${t.id}">${state.lang === 'zh' ? t.zh : t.en}</button>`).join('');
+    bar.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => { state.cat = btn.getAttribute('data-cat'); saveState(); renderQuoteTabs(); renderQuotes(); });
+    });
+  }
+
+  function getFilteredQuotes() {
+    const kw = (state.search || '').trim().toLowerCase();
+    return QUOTES.filter(q => {
+      if (state.cat === 'saved' && !state.saved.includes(q.id)) return false;
+      if (state.cat !== 'all' && state.cat !== 'saved' && q.cat !== state.cat) return false;
+      if (!kw) return true;
+      return (q.id + q.titleZh + q.titleEn + q.zh + q.en + q.noteZh + q.sourceName).toLowerCase().includes(kw);
+    });
+  }
+
+  function renderQuotes() {
+    const list = getFilteredQuotes();
+    document.getElementById('quoteCountChip').textContent = state.lang === 'zh' ? `显示 ${list.length} / ${QUOTES.length} 条` : `Showing ${list.length} / ${QUOTES.length}`;
+    const container = document.getElementById('quotesContainer');
+    if (!list.length) {
+      container.innerHTML = `<div style="padding:36px;text-align:center;color:var(--text-muted);border:1px dashed var(--border);border-radius:12px;">${state.lang === 'zh' ? '当前筛选条件下暂无条目，请切换分类或清空检索词。' : 'No entries match your current filter.'}</div>`;
+      return;
+    }
+    if (state.view === 'table') {
+      container.innerHTML = `
+        <div class="quotes-table-wrap">
+          <table class="q-table">
+            <thead><tr><th>ID</th><th>${state.lang === 'zh' ? '维度' : 'Category'}</th><th>${state.lang === 'zh' ? '核心精粹' : 'Synthesis'}</th><th>${state.lang === 'zh' ? '实战批注' : 'Note'}</th><th>${state.lang === 'zh' ? '信源' : 'Source'}</th></tr></thead>
+            <tbody>${list.map(q => `
+              <tr>
+                <td><strong style="font-family:var(--font-mono);color:var(--primary);">${q.id}</strong></td>
+                <td><span class="chip">${state.lang === 'zh' ? q.catZh : q.catEn}</span></td>
+                <td><strong>${state.lang === 'zh' ? q.titleZh : q.titleEn}</strong><div style="margin-top:4px;color:var(--text-secondary);">${state.lang === 'zh' ? q.zh : q.en}</div></td>
+                <td style="color:var(--text-secondary);">${state.lang === 'zh' ? q.noteZh : q.noteEn}</td>
+                <td><a href="${q.sourceUrl}" target="_blank" rel="noopener">${q.sourceName} ↗</a></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>`;
+      return;
+    }
+    container.innerHTML = `<div class="quotes-grid">${list.map(q => {
+      const isSaved = state.saved.includes(q.id);
+      return `
+        <article class="quote-card" id="quote-${q.id}">
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <div class="q-top">
+              <div style="display:flex;align-items:center;gap:7px;">
+                <span class="q-id">${q.id}</span>
+                <span class="chip">${state.lang === 'zh' ? q.catZh : q.catEn}</span>
+              </div>
+              <div class="q-actions">
+                <button type="button" class="q-btn ${isSaved ? 'saved' : ''}" data-save="${q.id}">${isSaved ? '★ 已藏' : '☆ 收藏'}</button>
+                <button type="button" class="q-btn" data-copy="${q.id}">📋 复制</button>
+              </div>
+            </div>
+            <h3 class="q-title">${state.lang === 'zh' ? q.titleZh : q.titleEn}</h3>
+            <p class="q-zh">${q.zh}</p>
+            <p class="q-en">${q.en}</p>
+            <p class="q-note">${state.lang === 'zh' ? q.noteZh : q.noteEn}</p>
+          </div>
+          <div class="q-foot">
+            <span>${state.lang === 'zh' ? '核实出处：' : 'Source: '}</span>
+            <a href="${q.sourceUrl}" target="_blank" rel="noopener">${q.sourceName} ↗</a>
+          </div>
+        </article>`;
+    }).join('')}</div>`;
+
+    container.querySelectorAll('[data-save]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-save');
+        const idx = state.saved.indexOf(id);
+        if (idx >= 0) state.saved.splice(idx, 1); else state.saved.push(id);
+        saveState(); renderQuoteTabs(); renderQuotes(); updateTelemetry();
+        showToast(idx >= 0 ? '已取消收藏' : `已收藏 ${id}`);
+      });
+    });
+    container.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = QUOTES.find(item => item.id === btn.getAttribute('data-copy'));
+        if (!q) return;
+        copyText(`[${q.id}] ${q.titleZh}\n${q.zh}\n${q.en}\n出处：${q.sourceName} (${q.sourceUrl})`, `已复制条目 ${q.id}`);
+      });
+    });
+  }
+
+  function renderTraps() {
+    const grid = document.getElementById('trapsGrid');
+    grid.innerHTML = TRAPS.map((t, idx) => {
+      const done = !!state.traps[idx];
+      return `
+        <div class="trap-card ${done ? 'cleared' : ''}">
+          <div>
+            <h4>${state.lang === 'zh' ? t.titleZh : t.titleEn}</h4>
+            <p style="margin-top:7px;">${state.lang === 'zh' ? t.descZh : t.descEn}</p>
+          </div>
+          <label class="trap-check">
+            <input type="checkbox" data-trap="${idx}" ${done ? 'checked' : ''} />
+            <span>${state.lang === 'zh' ? t.checkZh : t.checkEn}</span>
+          </label>
+        </div>`;
+    }).join('');
+    grid.querySelectorAll('input[data-trap]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        state.traps[Number(inp.getAttribute('data-trap'))] = inp.checked;
+        saveState(); renderTraps(); updateTelemetry();
+      });
+    });
+  }
+
+  function renderSources() {
+    document.getElementById('sourcesGrid').innerHTML = SOURCES.map(s => `
+      <div class="source-card">
+        <b>${s.title}</b>
+        <small>${state.lang === 'zh' ? s.descZh : s.descEn}</small>
+        <a href="${s.url}" target="_blank" rel="noopener">${s.url} ↗</a>
+      </div>`).join('');
+  }
+
+  function updateTelemetry() {
+    const auditCount = state.audit.filter(Boolean).length;
+    const pct = Math.round((auditCount / AUDIT_ITEMS.length) * 100);
+    document.getElementById('ledgerAuditText').textContent = `${auditCount} / 8 (${pct}%)`;
+    document.getElementById('ledgerAuditBar').style.width = `${pct}%`;
+    document.getElementById('auditScorePill').textContent = `${auditCount} / 8 · ${pct}%`;
+    document.getElementById('chartBadge').textContent = state.lang === 'zh'
+      ? `联动 L3 体检得分：${auditCount}/8 (${pct}%)`
+      : `Synced L3 Score: ${auditCount}/8 (${pct}%)`;
+
+    const trapDone = state.traps.filter(Boolean).length;
+    document.getElementById('trapCountChip').textContent = state.lang === 'zh' ? `已通过 ${trapDone} / 3 项压测` : `Cleared ${trapDone} / 3 Traps`;
+    document.getElementById('ledgerSavedText').textContent = state.lang === 'zh' ? `${state.saved.length} 收藏 · ${trapDone}/3 压测` : `${state.saved.length} Saved · ${trapDone}/3 Traps`;
+  }
+
+  // L2 Canvas
+  let hoverPoints = [];
+  function drawCanvas() {
+    const canvas = document.getElementById('l2Canvas');
+    if (!canvas) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(300, Math.floor(rect.width));
+    const h = 310;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    const isDark = state.theme === 'dark';
+    const cBg = isDark ? '#0F172A' : '#FFFFFF';
+    const cGrid = isDark ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.08)';
+    const cText = isDark ? '#94A3B8' : '#64748B';
+    const cPrimary = isDark ? '#60A5FA' : '#1E40AF';
+    const cSecondary = isDark ? '#FB7185' : '#E11D48';
+    const cSuccess = isDark ? '#34D399' : '#047857';
+
+    ctx.fillStyle = cBg; ctx.fillRect(0, 0, w, h);
+    const pad = { l: 54, r: 24, t: 28, b: 44 };
+    const pw = w - pad.l - pad.r;
+    const ph = h - pad.t - pad.b;
+    const auditCount = state.audit.filter(Boolean).length;
+    hoverPoints = [];
+
+    if (state.chartMode === 'korea') {
+      // Bar comparison: Common Share (100) vs Preferred Share (Low Discount 75, Median 50, Extreme 12) + Dividend Yield Advantage
+      const bars = [
+        { lbZh: '普通股价格', lbEn: 'Common Share', val: 100, col: cText, dZh: '基准价格 100（含投票权，常规股息）', dEn: 'Base price 100 (voting rights, standard dividend)' },
+        { lbZh: '优先股·浅折价', lbEn: 'Pref · 25% Off', val: 75, col: cPrimary, dZh: '折价 25% · 同等以上股息 + 清算优先', dEn: '25% discount · Equal+ dividend & liquidation priority' },
+        { lbZh: '优先股·典型中位', lbEn: 'Pref · 50% Off', val: 50, col: cSuccess, dZh: '折价 50% · 股息率翻倍且现金流更优', dEn: '50% discount · ~2x dividend yield with superior cash flow' },
+        { lbZh: '优先股·极端错杀', lbEn: 'Pref · 88% Off', val: 12, col: cSecondary, dZh: '折价 88% · 2013 Ira Sohn 提及极值区间', dEn: '88% discount · Extreme end noted at Ira Sohn 2013' }
+      ];
+
+      ctx.strokeStyle = cGrid; ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + (ph * i) / 4;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+        ctx.fillStyle = cText; ctx.font = '11px ui-monospace, monospace'; ctx.textAlign = 'right';
+        ctx.fillText(100 - i * 25, pad.l - 8, y + 4);
+      }
+
+      const slotW = pw / bars.length;
+      const barW = Math.min(68, slotW * 0.54);
+      bars.forEach((b, i) => {
+        const cx = pad.l + slotW * i + slotW / 2;
+        const bh = (b.val / 100) * ph;
+        const x = cx - barW / 2;
+        const y = pad.t + ph - bh;
+        ctx.fillStyle = b.col;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(x, y, barW, bh, [7, 7, 0, 0]) : ctx.rect(x, y, barW, bh);
+        ctx.fill();
+
+        ctx.fillStyle = isDark ? '#F8FAFC' : '#0F172A';
+        ctx.font = '700 12px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(b.val + '', cx, y - 7);
+
+        ctx.fillStyle = cText; ctx.font = '11px sans-serif';
+        ctx.fillText(state.lang === 'zh' ? b.lbZh : b.lbEn, cx, h - 16);
+
+        hoverPoints.push({ x: cx, y: y + bh / 2, r: Math.max(26, barW / 2), color: b.col, title: state.lang === 'zh' ? b.lbZh : b.lbEn, detail: state.lang === 'zh' ? b.dZh : b.dEn });
+      });
+
+      document.getElementById('chartCaption').textContent = state.lang === 'zh'
+        ? `当前 L3 体检 ${auditCount}/8：韩国优先股以 25%–88% 折价交易却享有更高股息与清算优先权，是典型的会计与卖方盲区套利。`
+        : `At L3 score ${auditCount}/8, South Korean preferreds trading 25%–88% off common with superior cash flow exemplify structural mispricing.`;
+    } else {
+      // Concentration Comparison: Himalaya 13F (Top 2 ~70%, Next 5 ~30%) vs Typical 80-Stock Fund (Top 2 ~8%)
+      const items = [
+        { lbZh: '喜马拉雅 Top 1\n(Alphabet ~48%)', lbEn: 'Himalaya #1 (~48%)', val: 48, col: cPrimary, dZh: '2026 Q2 披露：单一高确信龙头约占 48%', dEn: 'Q2 2026 13F: ~48% in top conviction franchise' },
+        { lbZh: '喜马拉雅 Top 2\n(前二合计 ~70%)', lbEn: 'Himalaya Top 2 (~70%)', val: 70, col: cSecondary, dZh: '前两大核心持仓合计约占 70% 披露仓位', dEn: 'Top two holdings represent ~70% of 13F capital' },
+        { lbZh: '喜马拉雅全组合\n(仅 6–9 只标的)', lbEn: 'Himalaya All (6–9)', val: 100, col: cSuccess, dZh: '其余核心含美银、伯克希尔、华美银行等', dEn: 'Focused basket including BAC, BRK, EWBC' },
+        { lbZh: '传统 80 股基金\n(前二合计 ~8%)', lbEn: '80-Stock Fund Top 2', val: 8, col: cText, dZh: '过度分散稀释深度研究的阿尔法贡献', dEn: 'Over-diversification dilutes hard-won research edge' }
+      ];
+
+      ctx.strokeStyle = cGrid; ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + (ph * i) / 4;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+        ctx.fillStyle = cText; ctx.font = '11px ui-monospace, monospace'; ctx.textAlign = 'right';
+        ctx.fillText((100 - i * 25) + '%', pad.l - 8, y + 4);
+      }
+
+      const slotW = pw / items.length;
+      const barW = Math.min(68, slotW * 0.54);
+      items.forEach((b, i) => {
+        const cx = pad.l + slotW * i + slotW / 2;
+        const bh = (b.val / 100) * ph;
+        const x = cx - barW / 2;
+        const y = pad.t + ph - bh;
+        ctx.fillStyle = b.col;
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(x, y, barW, bh, [7, 7, 0, 0]) : ctx.rect(x, y, barW, bh);
+        ctx.fill();
+
+        ctx.fillStyle = isDark ? '#F8FAFC' : '#0F172A';
+        ctx.font = '700 12px ui-monospace, monospace'; ctx.textAlign = 'center';
+        ctx.fillText(b.val + '%', cx, y - 7);
+
+        ctx.fillStyle = cText; ctx.font = '10.5px sans-serif';
+        const shortLb = (state.lang === 'zh' ? b.lbZh.split('\n')[0] : b.lbEn);
+        ctx.fillText(shortLb, cx, h - 16);
+
+        hoverPoints.push({ x: cx, y: y + bh / 2, r: Math.max(26, barW / 2), color: b.col, title: shortLb, detail: state.lang === 'zh' ? b.dZh : b.dEn });
+      });
+
+      document.getElementById('chartCaption').textContent = state.lang === 'zh'
+        ? '喜马拉雅 13F 实证：以 6–9 只深度研究标的替代 80 只平庸分散组合，把重仓留给最高确信度机会。'
+        : 'Himalaya 13F evidence: concentrating into 6–9 deeply understood franchises replaces diluted 80-stock benchmark hugging.';
+    }
+  }
+
+  const canvasEl = document.getElementById('l2Canvas');
+  const tooltipEl = document.getElementById('chartTooltip');
+  canvasEl.addEventListener('mousemove', e => {
+    const rect = canvasEl.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    let found = null;
+    for (let i = 0; i < hoverPoints.length; i++) {
+      if (Math.hypot(mx - hoverPoints[i].x, my - hoverPoints[i].y) <= hoverPoints[i].r) { found = hoverPoints[i]; break; }
+    }
+    if (found) {
+      tooltipEl.innerHTML = `<strong style="color:${found.color};display:block;margin-bottom:2px;">${found.title}</strong><span>${found.detail}</span>`;
+      tooltipEl.style.left = Math.min(rect.width - 210, Math.max(8, found.x + 12)) + 'px';
+      tooltipEl.style.top = Math.max(8, found.y - 44) + 'px';
+      tooltipEl.style.opacity = '1';
+    } else { tooltipEl.style.opacity = '0'; }
+  });
+  canvasEl.addEventListener('mouseleave', () => { tooltipEl.style.opacity = '0'; });
+
+  const cmdkModal = document.getElementById('cmdkModal');
+  const cmdkInput = document.getElementById('cmdkInput');
+  const cmdkResults = document.getElementById('cmdkResults');
+  function openCmdK() {
+    cmdkModal.classList.add('open'); cmdkModal.setAttribute('aria-hidden', 'false');
+    cmdkInput.value = ''; renderCmdK(''); setTimeout(() => cmdkInput.focus(), 20);
+  }
+  function closeCmdK() { cmdkModal.classList.remove('open'); cmdkModal.setAttribute('aria-hidden', 'true'); }
+  function renderCmdK(q) {
+    const kw = q.trim().toLowerCase();
+    const items = QUOTES.filter(item => !kw || (item.id + item.titleZh + item.titleEn + item.zh + item.en).toLowerCase().includes(kw)).slice(0, 8);
+    cmdkResults.innerHTML = items.map(item => `
+      <button type="button" class="modal-item" data-jump="${item.id}">
+        <b>${item.id} · ${state.lang === 'zh' ? item.titleZh : item.titleEn}</b>
+        <small>${(state.lang === 'zh' ? item.zh : item.en).slice(0, 72)}…</small>
+      </button>`).join('') || `<div style="padding:16px;text-align:center;color:var(--text-muted);font-size:13px;">无匹配条目</div>`;
+    cmdkResults.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-jump'); closeCmdK();
+        state.cat = 'all'; state.search = ''; state.view = 'cards';
+        document.getElementById('quoteSearch').value = '';
+        renderQuoteTabs(); renderQuotes();
+        const t = document.getElementById('quote-' + id);
+        if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+  }
+
+  document.getElementById('btnToggleSidebar').addEventListener('click', () => {
+    document.getElementById('appShell').classList.toggle('sidebar-collapsed'); setTimeout(drawCanvas, 80);
+  });
+  document.getElementById('btnTheme').addEventListener('click', () => { state.theme = state.theme === 'light' ? 'dark' : 'light'; saveState(); applyTheme(); });
+  document.getElementById('btnSideTheme').addEventListener('click', () => { state.theme = state.theme === 'light' ? 'dark' : 'light'; saveState(); applyTheme(); });
+  document.getElementById('langZh').addEventListener('click', () => { state.lang = 'zh'; saveState(); applyLang(); });
+  document.getElementById('langEn').addEventListener('click', () => { state.lang = 'en'; saveState(); applyLang(); });
+  document.querySelectorAll('#lensTabs .lens-btn').forEach(btn => {
+    btn.addEventListener('click', () => { state.lens = Number(btn.getAttribute('data-lens')); saveState(); renderLens(); });
+  });
+  document.getElementById('btnCopyNode').addEventListener('click', () => {
+    const cur = PIPELINE[state.pipe] || PIPELINE[0];
+    copyText(`STEP ${cur.step} · ${cur.titleZh}\n${cur.descZh}\n执行清单：\n- ${cur.bulletsZh.join('\n- ')}\n信源：${cur.sourceUrl}`, `已复制 STEP ${cur.step} 节点蓝图`);
+  });
+  document.querySelectorAll('#chartModeTabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.chartMode = btn.getAttribute('data-chart');
+      document.querySelectorAll('#chartModeTabs button').forEach(b => b.classList.toggle('active', b === btn));
+      saveState(); drawCanvas();
+    });
+  });
+  document.getElementById('btnResetAudit').addEventListener('click', () => {
+    state.audit = [true, true, true, true, true, true, false, false];
+    saveState(); renderAudit(); updateTelemetry(); drawCanvas();
+    showToast('已重置为默认 6/8 体检状态');
+  });
+  document.getElementById('quoteSearch').addEventListener('input', e => { state.search = e.target.value; renderQuotes(); });
+  document.querySelectorAll('#viewModeTabs button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.view = btn.getAttribute('data-view');
+      document.querySelectorAll('#viewModeTabs button').forEach(b => b.classList.toggle('active', b === btn));
+      saveState(); renderQuotes();
+    });
+  });
+  document.getElementById('btnExportHtml').addEventListener('click', () => {
+    const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'li_lu_quotes_vol12.html';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    showToast('已导出第十二卷独立 HTML 文件');
+  });
+  document.getElementById('btnPrint').addEventListener('click', () => window.print());
+  document.getElementById('btnCopySaved').addEventListener('click', () => {
+    const picked = QUOTES.filter(q => state.saved.includes(q.id));
+    if (!picked.length) { showToast('当前尚无收藏条目，可在 L4 点击“收藏”'); return; }
+    copyText(picked.map(q => `[${q.id}] ${q.titleZh}\n${q.zh}\n${q.en}\n信源：${q.sourceUrl}`).join('\n\n'), `已复制 ${picked.length} 条收藏内容`);
+  });
+  document.getElementById('btnCmdK').addEventListener('click', openCmdK);
+  cmdkModal.addEventListener('click', e => { if (e.target === cmdkModal) closeCmdK(); });
+  cmdkInput.addEventListener('input', e => renderCmdK(e.target.value));
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdK(); }
+    if (e.key === 'Escape' && cmdkModal.classList.contains('open')) closeCmdK();
+  });
+
+  const sections = ['L0', 'L1', 'L2', 'L3', 'L4', 'L5'].map(id => document.getElementById(id));
+  const tocLinks = Array.from(document.querySelectorAll('#tocNav .toc-link'));
+  window.addEventListener('scroll', () => {
+    let activeId = 'L0';
+    for (let i = 0; i < sections.length; i++) {
+      if (sections[i] && sections[i].getBoundingClientRect().top <= 130) activeId = sections[i].id;
+    }
+    tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + activeId));
+  }, { passive: true });
+  window.addEventListener('resize', drawCanvas);
+
+  document.querySelectorAll('#chartModeTabs button').forEach(b => b.classList.toggle('active', b.getAttribute('data-chart') === state.chartMode));
+  document.querySelectorAll('#viewModeTabs button').forEach(b => b.classList.toggle('active', b.getAttribute('data-view') === state.view));
+  applyTheme();
+  applyLang();
+})();
+</script>
+</body>
+</html>

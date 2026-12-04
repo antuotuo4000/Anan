@@ -1,0 +1,561 @@
+/* ==========================================================================
+   王安安数据中心 · 研报详情页统一左侧菜单 (1:1 复刻 steve_jobs_1955_2011_15.html)
+   所有上传研报共用同一套左侧导航、卡片样式、章节列表与折叠抽屉逻辑
+   ========================================================================== */
+:root {
+  --rs-bg: #ffffff;
+  --rs-bg-subtle: #f1f5f9;
+  --rs-bg-hover: #f8fafc;
+  --rs-border: #dce5ef;
+  --rs-divider: #e2e8f0;
+  --rs-text: #0f1924;
+  --rs-text-sub: #334155;
+  --rs-text-muted: #64748b;
+  --rs-blue: #0073E6;
+  --rs-blue-dark: #0059B2;
+  --rs-blue-bg: rgba(0, 115, 230, 0.10);
+  --rs-blue-border: rgba(0, 115, 230, 0.28);
+  --rs-shadow: 0 1px 3px rgba(15, 25, 36, 0.05), 0 4px 14px -4px rgba(15, 25, 36, 0.06);
+}
+
+html[data-theme="dark"] {
+  --rs-bg: #0f1623;
+  --rs-bg-subtle: #182234;
+  --rs-bg-hover: #1e293b;
+  --rs-border: #233044;
+  --rs-divider: #233044;
+  --rs-text: #f1f5f9;
+  --rs-text-sub: #cbd5e1;
+  --rs-text-muted: #94a3b8;
+  --rs-blue: #3399FF;
+  --rs-blue-dark: #66B2FF;
+  --rs-blue-bg: rgba(51, 153, 255, 0.16);
+  --rs-blue-border: rgba(51, 153, 255, 0.36);
+  --rs-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* Unified Layout Shell (works for both Template A .layout-shell & Template B .shell) */
+.layout-shell,
+.shell {
+  max-width: 1560px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 20px 72px !important;
+  display: grid !important;
+  grid-template-columns: 280px minmax(0, 1fr) !important;
+  gap: 28px !important;
+  align-items: start !important;
+  box-sizing: border-box !important;
+}
+
+html[data-sidebar-collapsed="1"] .layout-shell,
+html[data-sidebar-collapsed="1"] .shell,
+body.sidebar-collapsed .layout-shell,
+body.sidebar-collapsed .shell {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+html[data-sidebar-collapsed="1"] #muiSidebar,
+body.sidebar-collapsed #muiSidebar {
+  display: none !important;
+}
+
+/* Unified Left Sidebar (1:1 steve_jobs_1955_2011_15.html) */
+#muiSidebar.mui-sidebar {
+  position: static !important;
+  align-self: start !important;
+  width: auto !important;
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 14px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+#muiSidebar .sidebar-card {
+  background: var(--rs-bg) !important;
+  border: 1px solid var(--rs-border) !important;
+  border-radius: 14px !important;
+  padding: 16px !important;
+  box-shadow: var(--rs-shadow) !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+#muiSidebar .sidebar-actions {
+  display: none !important;
+}
+
+#muiSidebar .sidebar-brand-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#muiSidebar .mui-chip-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--rs-blue-dark);
+  background: var(--rs-blue-bg);
+  border: 1px solid var(--rs-blue-border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+#muiSidebar .sidebar-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--rs-text);
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+#muiSidebar .sidebar-subtitle {
+  font-size: 0.78rem;
+  color: var(--rs-text-sub);
+  line-height: 1.55;
+  margin: 6px 0 0;
+}
+
+#muiSidebar .sidebar-mini-kpis {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rs-divider);
+}
+
+#muiSidebar .sidebar-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.76rem;
+}
+
+#muiSidebar .sidebar-mini-label {
+  color: var(--rs-text-muted);
+}
+
+#muiSidebar .sidebar-mini-val {
+  font-weight: 700;
+  color: var(--rs-text);
+  white-space: nowrap;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Company / Investor Report Switcher Hub (1:1 steve_jobs_1955_2011_15.html) */
+#muiSidebar .co-side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+#muiSidebar .co-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#muiSidebar .co-side-title {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--rs-text-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+#muiSidebar .co-side-home {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--rs-blue-dark);
+  background: var(--rs-blue-bg);
+  border: 1px solid var(--rs-blue-border);
+  text-decoration: none !important;
+  transition: background-color 0.15s ease;
+}
+
+#muiSidebar .co-side-home:hover {
+  background: color-mix(in srgb, var(--rs-blue) 18%, transparent);
+}
+
+#muiSidebar #companySubfolderHub .co-side-head,
+#muiSidebar #companySubfolderHub .co-side-list,
+#muiSidebar .co-hub-pills,
+#muiSidebar .co-side-actions {
+  display: none !important;
+}
+
+#muiSidebar .co-side-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+  padding: 2px 0;
+  margin: 0;
+}
+
+#muiSidebar .co-hub-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--rs-border);
+  background: var(--rs-bg);
+  color: var(--rs-text);
+  text-decoration: none !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+#muiSidebar .co-hub-item:hover {
+  border-color: var(--rs-blue-border);
+  background: var(--rs-bg-hover);
+}
+
+#muiSidebar .co-hub-item.active {
+  border: 1.5px solid var(--rs-blue);
+  background: var(--rs-blue-bg);
+}
+
+#muiSidebar .co-hub-ticker {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  background: var(--rs-bg-subtle);
+  color: var(--rs-blue-dark);
+  border: 1px solid var(--rs-border);
+}
+
+#muiSidebar .co-hub-item.active .co-hub-ticker {
+  background: var(--rs-blue);
+  color: #ffffff;
+  border-color: var(--rs-blue);
+}
+
+#muiSidebar .co-hub-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+#muiSidebar .co-hub-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--rs-text);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+#muiSidebar .co-hub-meta {
+  font-size: 0.69rem;
+  color: var(--rs-text-muted);
+  margin-top: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 5-Column Numbered Series Collection Grid (1:1 Series Overview Widget) */
+#muiSidebar .co-series-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+#muiSidebar .co-series-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+#muiSidebar .co-series-tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 27px;
+  padding: 0 8px;
+  border-radius: 8px;
+  border: 1px solid var(--rs-border);
+  background: var(--rs-bg);
+  color: var(--rs-text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+#muiSidebar .co-series-tab:hover {
+  border-color: var(--rs-accent, #2563eb);
+  color: var(--rs-text);
+}
+#muiSidebar .co-series-tab.is-active {
+  background: var(--rs-accent, #2563eb);
+  border-color: var(--rs-accent, #2563eb);
+  color: #ffffff;
+}
+#muiSidebar .co-series-tab .co-tab-cnt {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.66rem;
+  opacity: 0.78;
+}
+#muiSidebar .co-series-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--rs-text);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#muiSidebar .co-series-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--rs-blue-dark);
+  background: var(--rs-blue-bg);
+  border: 1px solid var(--rs-blue-border);
+}
+#muiSidebar .co-series-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+#muiSidebar .co-series-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--rs-border);
+  background: var(--rs-bg-subtle);
+  color: var(--rs-text-sub);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+#muiSidebar .co-series-num:hover {
+  border-color: var(--rs-blue);
+  color: var(--rs-blue-dark);
+  background: var(--rs-bg-hover);
+  transform: translateY(-1px);
+}
+#muiSidebar .co-series-num.is-active {
+  background: var(--rs-blue);
+  border-color: var(--rs-blue);
+  color: #ffffff;
+  box-shadow: 0 3px 10px -2px color-mix(in srgb, var(--rs-blue) 48%, transparent);
+}
+#muiSidebar .co-series-caption {
+  margin-top: 11px;
+  font-size: 0.76rem;
+  line-height: 1.55;
+  color: var(--rs-text-sub);
+  height: calc(1.55em * 3);
+  min-height: calc(1.55em * 3);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+#muiSidebar .co-series-foot {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#muiSidebar .co-series-link {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--rs-text-muted);
+  text-decoration: none !important;
+  transition: color 0.14s ease;
+}
+#muiSidebar .co-series-link:hover {
+  color: var(--rs-blue-dark);
+}
+
+/* Divider & Chapters TOC (Auto-height, no inner scrollbar) */
+#muiSidebar .nav-divider {
+  height: 1px;
+  background: var(--rs-divider);
+  margin: 14px 0 12px;
+}
+
+#muiSidebar .nav-section-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--rs-text-muted);
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+
+#muiSidebar .mui-nav-list,
+#tocNavList {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+#muiSidebar .mui-nav-link {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  padding: 8px 10px 8px 12px !important;
+  border-radius: 9px !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  color: var(--rs-text-sub) !important;
+  position: relative !important;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#muiSidebar .mui-nav-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  border-radius: 999px;
+  background: transparent;
+}
+
+#muiSidebar .mui-nav-link:hover {
+  background: var(--rs-bg-hover) !important;
+  color: var(--rs-text) !important;
+}
+
+#muiSidebar .mui-nav-link.active {
+  background: var(--rs-blue-bg) !important;
+  color: var(--rs-blue-dark) !important;
+  font-weight: 700 !important;
+}
+
+#muiSidebar .mui-nav-link.active::before {
+  background: var(--rs-blue) !important;
+}
+
+#muiSidebar .nav-idx {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--rs-bg-subtle);
+  color: var(--rs-text-muted);
+  flex-shrink: 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+#muiSidebar .mui-nav-link.active .nav-idx {
+  background: rgba(0, 115, 230, 0.22);
+  color: var(--rs-blue-dark);
+}
+
+/* Mobile Slide-In Drawer */
+#portalDetailBackdrop,
+#drawerBackdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1190;
+  background: rgba(9, 13, 22, 0.5);
+}
+
+body.portal-detail-drawer #portalDetailBackdrop,
+body.portal-detail-drawer #drawerBackdrop {
+  display: block !important;
+}
+
+@media (max-width: 1023px) {
+  .layout-shell,
+  .shell {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 12px 14px 56px !important;
+  }
+  #muiSidebar.mui-sidebar {
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    width: min(320px, 88vw) !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    z-index: 1200 !important;
+    padding: 16px 12px !important;
+    background: var(--rs-bg) !important;
+    transform: translateX(-105%) !important;
+    visibility: hidden !important;
+    transition: transform 0.24s ease, visibility 0.24s ease !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  body.portal-detail-drawer #muiSidebar.mui-sidebar,
+  #muiSidebar.mui-sidebar.open {
+    transform: translateX(0) !important;
+    visibility: visible !important;
+  }
+}
+
+@media print {
+  header#anan-site-header,
+  #muiSidebar,
+  #portalDetailBackdrop,
+  #drawerBackdrop {
+    display: none !important;
+  }
+}
