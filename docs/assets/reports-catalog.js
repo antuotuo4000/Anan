@@ -40,6 +40,13 @@ window.ANAN_REPORTS_CATALOG = {
       "sub": "Alphabet Inc."
     },
     {
+      "id": "apple",
+      "ticker": "AAPL",
+      "zh": "苹果",
+      "en": "Apple",
+      "sub": "Apple Inc."
+    },
+    {
       "id": "on",
       "ticker": "ONON",
       "zh": "昂跑",
@@ -5995,6 +6002,58 @@ window.ANAN_REPORTS_CATALOG = {
         "prod"
       ],
       "isNew": true
+    },
+    {
+      "entity": "apple",
+      "file": "drv_aapl_01.html",
+      "zhTitle": "苹果公司 Apple Inc. (AAPL) 企业文化与组织架构深度研究报告",
+      "enTitle": "Apple Culture Monograph",
+      "cats": [
+        "culture"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "apple",
+      "file": "drv_aapl_02.html",
+      "zhTitle": "苹果公司 Apple Inc. (AAPL) 商业模式架构深度拆解",
+      "enTitle": "Apple Business Model Blueprint",
+      "cats": [
+        "biz"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "apple",
+      "file": "drv_aapl_03.html",
+      "zhTitle": "苹果公司 2026–2032 未来战略与新增长曲线观测站",
+      "enTitle": "Apple 2032 Strategic Observatory",
+      "cats": [
+        "biz"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "apple",
+      "file": "drv_aapl_04.html",
+      "zhTitle": "苹果企业文化与组织操作系统图谱：单一损益表、专家治企与三代传承",
+      "enTitle": "Apple Organizational OS",
+      "cats": [
+        "culture"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "apple",
+      "file": "drv_aapl_05.html",
+      "zhTitle": "Apple 苹果全产品线 12 大板块深度研报中枢（FY2026 $478.83B 全景拆解）",
+      "enTitle": "Apple 12 Products Hub (FY2026 $478.83B)",
+      "cats": [
+        "fin",
+        "prod"
+      ],
+      "isNew": true,
+      "featured": true
     }
   ]
 };
