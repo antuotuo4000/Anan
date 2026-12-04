@@ -6275,6 +6275,39 @@ window.ANAN_REPORTS_CATALOG = {
         "biz"
       ],
       "isNew": true
+    },
+    {
+      "entity": "orcl",
+      "file": "drv_orcl_03.html",
+      "zhTitle": "甲骨文 Oracle (ORCL) Q3 FY2026 财报深度研究报告：十五年增速破壁、$5,530 亿 RPO 井喷与多云数据库核爆",
+      "enTitle": "Oracle (ORCL) Q3 FY2026 Earnings Deep Dive · $553B RPO & MultiCloud Surge",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "orcl",
+      "file": "drv_orcl_04.html",
+      "zhTitle": "甲骨文 Oracle (ORCL) Q4 及 FY2026 全年财报深度研报：$674 亿创纪录收官、$6,380 亿订单壁垒与 -$237 亿扩产阵痛",
+      "enTitle": "Oracle (ORCL) Q4 & FY2026 Annual Earnings Deep Dive · $67.4B Revenue & $638B RPO",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "orcl",
+      "file": "drv_orcl_05.html",
+      "zhTitle": "甲骨文 Oracle (ORCL) Q1 FY2027 财报深度研究报告：121% 三位数云基建核爆、850MW 极速交付与 $6,640 亿订单帝国",
+      "enTitle": "Oracle (ORCL) Q1 FY2027 Earnings Deep Dive · 121% IaaS Growth & $664B RPO",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "isNew": true
     }
   ]
 };
