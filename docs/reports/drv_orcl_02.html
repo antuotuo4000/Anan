@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORCL · 甲骨文股价跌破百元深度复盘</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    /*
+     * Apple Design Skill (HIG + Liquid Glass + Studio Craft)
+     * Single-sentence thesis: Show why Oracle broke below $100 despite 121% AI cloud growth—
+     * making the collision between explosive backlog and unsustainable financing unmistakable.
+     */
+    :root {
+      /* Semantic Light Tokens (Apple HIG System Colors, AAA/AA tuned) */
+      --bg-canvas: #F5F5F7;
+      --bg-surface: #FFFFFF;
+      --bg-secondary: #EFEFF4;
+      --bg-tertiary: #E5E5EA;
+      --label-primary: #1D1D1F;
+      --label-secondary: #515154;
+      --label-tertiary: #6E6E73;
+      --separator: rgba(60, 60, 67, 0.14);
+      --separator-strong: rgba(60, 60, 67, 0.24);
+
+      /* Semantic Accents */
+      --sys-red: #C92A2A;
+      --sys-red-soft: rgba(201, 42, 42, 0.10);
+      --sys-blue: #0066CC;
+      --sys-blue-soft: rgba(0, 102, 204, 0.10);
+      --sys-green: #1E7E34;
+      --sys-green-soft: rgba(30, 126, 52, 0.10);
+      --sys-orange: #B85D00;
+      --sys-orange-soft: rgba(184, 93, 0, 0.11);
+
+      /* Liquid Glass Material (reserved for floating navigation & controls) */
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.85);
+      --glass-ring: rgba(0, 0, 0, 0.08);
+      --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+
+      /* Elevation & Radius */
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --radius-pill: 999px;
+      --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.035), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+      --ease-apple: cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #000000;
+      --bg-surface: #1C1C1E;
+      --bg-secondary: #2C2C2E;
+      --bg-tertiary: #3A3A3C;
+      --label-primary: #F5F5F7;
+      --label-secondary: #AEAEB2;
+      --label-tertiary: #8E8E93;
+      --separator: rgba(255, 255, 255, 0.12);
+      --separator-strong: rgba(255, 255, 255, 0.22);
+
+      --sys-red: #FF453A;
+      --sys-red-soft: rgba(255, 69, 58, 0.16);
+      --sys-blue: #0A84FF;
+      --sys-blue-soft: rgba(10, 132, 255, 0.16);
+      --sys-green: #30D158;
+      --sys-green-soft: rgba(48, 209, 88, 0.16);
+      --sys-orange: #FF9F0A;
+      --sys-orange-soft: rgba(255, 159, 10, 0.16);
+
+      --glass-bg: rgba(28, 28, 30, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-ring: rgba(0, 0, 0, 0.45);
+      --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      --card-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg-canvas);
+      color: var(--label-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+      line-height: 1.6;
+      transition: background-color 0.28s var(--ease-apple), color 0.28s var(--ease-apple);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* Floating Liquid Glass Navigation Bar */
+    .glass-nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+
+    .glass-nav {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      width: 100%;
+      max-width: 1040px;
+      padding: 8px 12px 8px 18px;
+      border-radius: var(--radius-pill);
+      background: var(--glass-bg);
+      backdrop-filter: saturate(180%) blur(22px);
+      -webkit-backdrop-filter: saturate(180%) blur(22px);
+      box-shadow: inset 0 0.5px 0 var(--glass-border), 0 0 0 0.5px var(--glass-ring), var(--glass-shadow);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .ticker-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--sys-red);
+      flex-shrink: 0;
+    }
+
+    .nav-title {
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-quote {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--sys-red);
+      background: var(--sys-red-soft);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--label-secondary);
+      font: inherit;
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease-apple), color 0.2s var(--ease-apple);
+    }
+
+    .nav-btn:hover,
+    .nav-btn:focus-visible {
+      background: var(--bg-secondary);
+      color: var(--label-primary);
+      outline: none;
+    }
+
+    .theme-toggle {
+      appearance: none;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-secondary);
+      color: var(--label-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-apple), background-color 0.2s var(--ease-apple);
+    }
+
+    .theme-toggle:hover {
+      background: var(--bg-tertiary);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.94);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 36px 20px 88px;
+    }
+
+    /* Apple Large Title Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--sys-red);
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.85rem, 3.1vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.028em;
+      color: var(--label-primary);
+      text-wrap: balance;
+    }
+
+    .hero-sub {
+      margin: 14px 0 0;
+      font-size: 1.04rem;
+      line-height: 1.65;
+      color: var(--label-secondary);
+      max-width: 58ch;
+    }
+
+    /* Signature Apple Stocks Price Module */
+    .stock-pill-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stock-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--label-tertiary);
+      font-weight: 500;
+    }
+
+    .stock-price {
+      font-size: clamp(2.4rem, 4.2vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--label-primary);
+    }
+
+    .stock-delta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-red { background: var(--sys-red-soft); color: var(--sys-red); }
+    .badge-blue { background: var(--sys-blue-soft); color: var(--sys-blue); }
+    .badge-orange { background: var(--sys-orange-soft); color: var(--sys-orange); }
+    .badge-green { background: var(--sys-green-soft); color: var(--sys-green); }
+
+    .stock-foot {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 0.5px solid var(--separator);
+      font-size: 0.82rem;
+      color: var(--label-secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Section Headings */
+    .sec {
+      margin-top: 44px;
+      scroll-margin-top: 84px;
+    }
+
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--label-primary);
+    }
+
+    .sec-desc {
+      margin: 6px 0 0;
+      font-size: 0.94rem;
+      color: var(--label-secondary);
+    }
+
+    /* Apple Surface Card */
+    .surface {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--card-shadow);
+    }
+
+    /* Apple Segmented Control */
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-secondary);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--label-secondary);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      min-height: 34px;
+      transition: background-color 0.2s var(--ease-apple), color 0.2s var(--ease-apple), box-shadow 0.2s var(--ease-apple);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--bg-surface);
+      color: var(--label-primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .chart-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+
+    .chart-sub {
+      font-size: 0.82rem;
+      color: var(--label-tertiary);
+      margin: 3px 0 0;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 280px;
+      width: 100%;
+    }
+
+    .chart-note {
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--label-tertiary);
+    }
+
+    /* KPI Strip (4 compact tiles) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-tile {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--label-tertiary);
+      margin-bottom: 6px;
+    }
+
+    .kpi-val {
+      font-size: 1.42rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--label-secondary);
+      line-height: 1.45;
+    }
+
+    /* 3 Catalysts Cards */
+    .catalysts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cat-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .cat-card h3 {
+      margin: 12px 0 8px;
+      font-size: 1.06rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .cat-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--label-secondary);
+      line-height: 1.62;
+    }
+
+    .cat-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--sys-blue);
+      text-decoration: none;
+      padding-top: 12px;
+      border-top: 0.5px solid var(--separator);
+    }
+
+    .cat-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Interactive Risk Chain (Apple Inspector Pattern) */
+    .chain-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .step-pill {
+      appearance: none;
+      border: 1px solid var(--separator);
+      background: var(--bg-secondary);
+      color: var(--label-primary);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+      transition: all 0.2s var(--ease-apple);
+    }
+
+    .step-pill:hover {
+      background: var(--bg-tertiary);
+    }
+
+    .step-pill[aria-selected="true"] {
+      background: var(--sys-red-soft);
+      border-color: var(--sys-red);
+    }
+
+    .step-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--sys-red);
+      margin-bottom: 4px;
+    }
+
+    .step-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .inspector-box {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .inspector-copy {
+      flex: 1 1 460px;
+    }
+
+    .inspector-copy h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      font-weight: 600;
+    }
+
+    .inspector-copy p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--label-secondary);
+      line-height: 1.68;
+    }
+
+    .inspector-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .apple-btn {
+      appearance: none;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      min-height: 36px;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s var(--ease-apple), transform 0.15s var(--ease-apple);
+    }
+
+    .apple-btn-primary {
+      background: var(--sys-blue);
+      color: #FFFFFF;
+    }
+
+    .apple-btn-secondary {
+      background: var(--bg-surface);
+      color: var(--label-primary);
+      box-shadow: 0 0 0 0.5px var(--separator-strong);
+    }
+
+    .apple-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    /* Apple Inset Grouped List (Financing & Debt Redlines) */
+    .grouped-list {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+    }
+
+    .grouped-row {
+      display: grid;
+      grid-template-columns: 185px 190px minmax(0, 1fr);
+      gap: 16px;
+      padding: 18px 22px;
+      align-items: start;
+      border-bottom: 0.5px solid var(--separator);
+    }
+
+    .grouped-row:last-child {
+      border-bottom: none;
+    }
+
+    .row-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--label-primary);
+    }
+
+    .row-metric {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--sys-red);
+      white-space: nowrap;
+    }
+
+    .row-desc {
+      font-size: 0.9rem;
+      color: var(--label-secondary);
+      line-height: 1.6;
+    }
+
+    /* Pull Quote */
+    .quote-band {
+      margin: 36px 0 0;
+      padding: 24px 28px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      box-shadow: var(--card-shadow);
+      border-left: 4px solid var(--sys-red);
+    }
+
+    .quote-band blockquote {
+      margin: 0;
+      font-size: clamp(1.1rem, 2vw, 1.32rem);
+      font-weight: 600;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      color: var(--label-primary);
+    }
+
+    .quote-band cite {
+      display: block;
+      margin-top: 8px;
+      font-style: normal;
+      font-size: 0.84rem;
+      color: var(--label-tertiary);
+    }
+
+    /* Bull vs Bear Split */
+    .stance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .stance-grid.single {
+      grid-template-columns: 1fr;
+    }
+
+    .stance-card {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .stance-card h3 {
+      margin: 10px 0 8px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .stance-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--label-secondary);
+      line-height: 1.66;
+    }
+
+    /* Disclosure Rows (Dec 14 Earnings Watchlist) */
+    .disclosure-item {
+      border-bottom: 0.5px solid var(--separator);
+    }
+
+    .disclosure-item:last-child {
+      border-bottom: none;
+    }
+
+    .disclosure-btn {
+      appearance: none;
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--label-primary);
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      font: inherit;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .disclosure-btn:hover {
+      background: var(--bg-secondary);
+    }
+
+    .chevron {
+      display: inline-block;
+      transition: transform 0.22s var(--ease-apple);
+      color: var(--label-tertiary);
+      font-size: 0.85rem;
+    }
+
+    .disclosure-btn[aria-expanded="true"] .chevron {
+      transform: rotate(180deg);
+    }
+
+    .disclosure-panel {
+      padding: 0 22px 18px;
+      font-size: 0.92rem;
+      color: var(--label-secondary);
+      line-height: 1.68;
+      display: none;
+    }
+
+    .disclosure-panel.open {
+      display: block;
+    }
+
+    /* Sources List */
+    .sources-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .sources-list li {
+      padding: 12px 22px;
+      border-bottom: 0.5px solid var(--separator);
+      font-size: 0.86rem;
+    }
+
+    .sources-list li:last-child {
+      border-bottom: none;
+    }
+
+    .sources-list a {
+      color: var(--sys-blue);
+      text-decoration: none;
+    }
+
+    .sources-list a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 880px) {
+      .hero,
+      .charts-grid,
+      .catalysts-grid,
+      .stance-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-grid,
+      .chain-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .grouped-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid,
+      .chain-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
+<!-- PORTAL_MUI_OPT_CSS_START -->
+ <script id="portalDetailPreferences">
+ (function () {
+ try {
+ var theme = window.localStorage.getItem('mui_portal_theme_v4');
+ theme = (theme || '').replace(/^"|"$/g, '');
+ if (theme === 'dark' || theme === 'light') {
+ document.documentElement.setAttribute('data-theme', theme);
+ }
+ if (window.localStorage.getItem('mui_portal_sidebar_collapsed_v1') === '1') {
+ document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+ }
+ } catch (e) {}
+ })();
+ </script>
+ <style id="portalMuiOptStyle">@media (min-width:1024px){.mui-sidebar{top:72px !important;max-height:none !important;overflow-y:visible !important;padding-bottom:24px !important;gap:10px !important;}html[data-sidebar-collapsed="1"] .mui-sidebar{display:none !important;}html[data-sidebar-collapsed="1"] .layout-shell{grid-template-columns:minmax(0,1fr) !important;}}.sidebar-card{padding:12px 14px !important;flex-shrink:0 !important;}.sidebar-subtitle{margin:4px 0 8px !important;font-size:0.77rem !important;line-height:1.4 !important;}.sidebar-mini-kpis{gap:4px !important;padding-top:8px !important;}.mui-sidebar .mui-nav-list{gap:2px !important;}.mui-ext-nav-link{padding:4px 8px !important;font-size:0.77rem !important;line-height:1.32 !important;}.mui-ext-nav-left > span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}.mui-nav-link{padding:5px 10px !important;font-size:0.80rem !important;}.mui-chip{box-sizing:border-box !important;display:inline-flex !important;flex-wrap:wrap !important;align-items:center !important;max-width:100% !important;min-width:0 !important;white-space:normal !important;height:auto !important;min-height:24px;line-height:1.35 !important;padding:3px 10px !important;overflow-wrap:anywhere !important;word-break:break-word !important;text-align:left !important;}.appbar-left .mui-chip{white-space:nowrap !important;flex-wrap:nowrap !important;max-width:190px !important;overflow:hidden !important;text-overflow:ellipsis !important;display:inline-block !important;}.sidebar-brand-top,.hero-overline,.mui-hero-badges,.kpi-top,.matrix-card-head{flex-wrap:wrap !important;gap:6px !important;max-width:100% !important;min-width:0 !important;}@media (max-width:1023px){.mui-sidebar{width:min(320px,88vw) !important;max-width:88vw !important;box-sizing:border-box !important;overflow-x:hidden !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;}.mui-sidebar .sidebar-card{width:100% !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important;overflow:visible !important;}.co-side-home{padding:4px 10px;min-height:28px;font-size:0.72rem;}.co-hub-btn{min-height:36px;font-size:0.76rem;}.co-hub-pills{grid-template-columns:repeat(2,minmax(0,1fr)) !important;overflow:visible !important;gap:6px;padding:6px;}.co-hub-pill{min-height:38px;padding:7px 10px;font-size:0.78rem;}.co-side-list{max-height:none !important;overflow:visible !important;gap:7px !important;padding:4px 2px !important;margin:0 !important;}.co-hub-item{height:auto !important;min-height:0 !important;padding:9px 10px !important;}}.co-side-nav{margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-subtle,#e2e8f0);}.co-side-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;}.co-side-title{font-size:0.72rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-muted,#64748b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.co-side-home{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:6px;font-size:0.70rem;font-weight:700;text-decoration:none !important;flex-shrink:0;color:#0073E6 !important;background:rgba(0,115,230,0.08);border:1px solid rgba(0,115,230,0.22);transition:all 0.16s cubic-bezier(0.4,0,0.2,1);}.co-side-home:hover{background:rgba(0,115,230,0.15);border-color:#0073E6;}[data-theme="dark"] .co-side-home,html.dark .co-side-home{color:#66B2FF !important;background:rgba(51,153,255,0.14);border-color:rgba(51,153,255,0.3);}.co-side-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}.co-hub-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 8px;border-radius:8px;font-size:0.74rem;font-weight:700;border:1px solid var(--border-default,#cbd5e1);background:var(--bg-paper,#ffffff);color:var(--text-primary,#0f172a) !important;text-decoration:none !important;cursor:pointer;transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),border-color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1),color 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-btn:hover{border-color:#3399FF;color:#0073E6 !important;background:rgba(0,115,230,0.06);transform:translateY(-1px);}.co-hub-btn:active{transform:translateY(0) scale(0.98);}.co-hub-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:5px;border-radius:10px;background:var(--bg-subtle,#f1f5f9);border:1px solid var(--border-subtle,#e2e8f0);margin-bottom:10px;}.co-hub-pill{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:6px 10px;border-radius:8px;font-size:0.76rem;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--text-secondary,#475569);transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-pill[data-co-cat="ALL"]{grid-column:1 / -1;}.co-hub-pill:not(.active):hover{color:var(--text-primary,#0f172a);background:rgba(255,255,255,0.55);}[data-theme="dark"] .co-hub-pill:not(.active):hover,html.dark .co-hub-pill:not(.active):hover{color:#F8FAFC;background:rgba(255,255,255,0.06);}.co-hub-pill.active{background:var(--bg-paper,#ffffff);color:#0073E6;box-shadow:0 1px 3px rgba(15,25,36,0.12);}[data-theme="dark"] .co-hub-pill.active,html.dark .co-hub-pill.active{color:#66B2FF;}.co-side-list{display:flex;flex-direction:column;gap:6px;max-height:none !important;overflow:visible !important;padding:4px 2px;margin:0;}.co-hub-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;border:1px solid var(--border-subtle,#e2e8f0);background:var(--bg-paper,#ffffff);text-decoration:none !important;min-width:0;transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),border-color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-item.co-hub-hidden{display:none !important;}.co-hub-item:hover{border-color:#3399FF;background:rgba(0,115,230,0.05);transform:translateY(-1px);}.co-hub-item:active{transform:translateY(0) scale(0.99);}.co-hub-item.active{border-color:#0073E6;background:rgba(0,115,230,0.08);box-shadow:0 0 0 1px #0073E6,0 2px 8px rgba(0,115,230,0.14);}[data-theme="dark"] .co-hub-item.active,html.dark .co-hub-item.active{border-color:#3399FF;background:rgba(51,153,255,0.14);box-shadow:0 0 0 1px #3399FF,0 2px 8px rgba(0,115,230,0.24);}.co-hub-ticker{flex-shrink:0;width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:0.66rem;font-weight:800;background:rgba(0,115,230,0.09) !important;color:#0073E6 !important;border:1px solid rgba(0,115,230,0.22) !important;transition:all 0.16s cubic-bezier(0.4,0,0.2,1);}[data-theme="dark"] .co-hub-ticker,html.dark .co-hub-ticker{background:rgba(51,153,255,0.14) !important;color:#66B2FF !important;border-color:rgba(51,153,255,0.28) !important;}.co-hub-item.active .co-hub-ticker{background:linear-gradient(180deg,#0073E6 0%,#0059B2 100%) !important;color:#FFFFFF !important;border-color:#0059B2 !important;}.co-hub-info{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1;}.co-hub-title{font-size:0.73rem;font-weight:700;line-height:1.3;color:var(--text-primary,#0f172a) !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}.co-hub-meta{font-size:0.63rem;color:var(--text-muted,#64748b) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}main > section,.section-block,.mui-section{content-visibility:visible !important;contain-intrinsic-size:none !important;}@media (max-width:720px){html,body{overflow-x:hidden;max-width:100vw;}.mui-chip,.mui-segmented button,.cite-link{white-space:normal !important;max-width:100%;overflow-wrap:anywhere;}.mui-input-outlined{max-width:100%;min-width:0;}.mui-appbar{padding:0 12px !important;}.mui-sidebar .mui-nav-link,.mui-sidebar .mui-ext-nav-link{min-height:36px;}}@media (max-width:440px){.appbar-left .mui-chip{display:none !important;}}</style>
+ <style id="portalDetailChrome">html{--portal-detail-width:1560px;--portal-detail-gutter:20px}.mui-appbar{position:sticky!important;top:0!important;height:60px!important;z-index:1100!important;padding:0!important;background:var(--bg-appbar,rgba(255,255,255,.92))!important;border-bottom:1px solid var(--border-subtle,#dce5ef)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.mui-appbar .mui-appbar-inner{display:flex!important;justify-content:space-between;align-items:center;gap:12px;box-sizing:border-box;width:100%;max-width:var(--portal-detail-width);height:100%;padding:0 var(--portal-detail-gutter)!important;margin:0 auto}.mui-appbar .appbar-left,.mui-appbar .appbar-right{display:flex;align-items:center;gap:8px;min-width:0}.mui-appbar .appbar-left{flex:1}.mui-appbar .appbar-right{flex-shrink:0}.mui-appbar:is(.breadcrumbs,.appbar-breadcrumb){display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;font-size:.85rem}.mui-appbar:is(.crumb-current,.appbar-breadcrumb-cur){overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:700}.mui-appbar:is(#sidebarToggleBtn,#drawerToggleBtn,#appbarThemeBtn,#themeToggle){display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 34px;width:34px!important;height:34px!important;padding:0!important;border-radius:10px!important;border:1px solid var(--border-subtle,#dce5ef)!important;background:var(--bg-paper,#fff)!important;color:var(--text-secondary,#334155)!important;cursor:pointer}.mui-appbar:is(#sidebarToggleBtn,#drawerToggleBtn,#appbarThemeBtn,#themeToggle):hover{color:var(--mui-primary-lighter,#0073e6)!important;border-color:var(--mui-primary-lighter,#0073e6)!important}.mui-appbar #langSwitchGroup{display:inline-flex!important;align-items:center;gap:2px;height:34px;padding:2px!important;border-radius:10px;background:var(--bg-subtle,#f1f5f9);border:1px solid var(--border-subtle,#dce5ef);flex-shrink:0}.mui-appbar #langSwitchGroup button{height:28px;padding:0 10px!important;border:0;border-radius:7px;font:inherit;font-size:.76rem;font-weight:700;background:transparent;color:var(--text-secondary,#334155);cursor:pointer;white-space:nowrap}.mui-appbar #langSwitchGroup button.active{background:var(--bg-paper,#fff);color:var(--mui-primary-lighter,#0059b2);box-shadow:0 1px 3px rgba(15,25,36,.12)}.mui-appbar .quick-search-wrap{position:relative;width:220px;flex-shrink:0}.mui-appbar .quick-search-input{width:100%;height:34px;border-radius:10px;background:var(--bg-paper,#fff);border:1px solid var(--border-subtle,#dce5ef);color:var(--text-primary,#0f1924)}#appbarThemeLabel{display:none!important}main code:not(pre code){font:inherit;color:inherit;background:none;border:0;padding:0;box-shadow:none}#muiSidebar .sidebar-card{border-radius:14px;border:1px solid var(--border-subtle,#dce5ef);background:var(--bg-paper,#fff);box-shadow:var(--shadow-card,0 1px 3px rgba(15,25,36,.05))}#muiSidebar .portal-reading-tools{display:flex;flex-direction:column;gap:8px}#muiSidebar .portal-reading-tools .side-theme-group,#muiSidebar .portal-reading-tools .side-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#muiSidebar .portal-reading-tools button{font:inherit;font-size:.76rem;min-height:30px;color:var(--text-secondary,#334155);border:1px solid var(--border-subtle,#dce5ef);border-radius:8px;background:var(--bg-subtle,#f1f5f9);cursor:pointer}#muiSidebar .portal-reading-tools button[aria-pressed="true"],#muiSidebar .portal-reading-tools button:hover{color:var(--mui-primary-lighter,#0059b2);border-color:var(--mui-primary-lighter,#0073e6)}#muiSidebar .portal-reading-tools button svg{margin-right:4px;vertical-align:middle}.portal-detail-extras{display:flex;flex-wrap:wrap;gap:5px}.portal-detail-extras:empty{display:none}#portalDetailBackdrop{display:none;position:fixed;inset:0;z-index:1190;background:rgba(9,13,22,.5)}@media(min-width:1024px){html .layout-shell{grid-template-columns:280px minmax(0,1fr)!important}html[data-sidebar-collapsed="1"] .layout-shell{grid-template-columns:minmax(0,1fr)!important;box-sizing:border-box;width:100%!important;max-width:var(--portal-detail-width)!important;margin-inline:auto!important;padding-inline:var(--portal-detail-gutter)!important}#muiSidebar{position:static!important;align-self:start;width:auto!important;transform:none!important;height:auto!important;max-height:none!important;overflow:visible!important;z-index:auto!important}html[data-sidebar-collapsed="1"] #muiSidebar{display:none!important}}@media(max-width:1023px){html .layout-shell{grid-template-columns:minmax(0,1fr)!important}#muiSidebar{position:fixed!important;inset:0 auto 0 0!important;width:min(320px,88vw)!important;max-height:100dvh!important;z-index:1200!important;display:flex!important;padding:16px 12px!important;background:var(--bg-paper-solid,var(--bg-canvas,#fff));transform:translateX(-104%)!important;visibility:hidden;transition:transform .24s ease,visibility .24s;overflow:auto!important}body.portal-detail-drawer #muiSidebar{transform:translateX(0)!important;visibility:visible}body.portal-detail-drawer #portalDetailBackdrop{display:block}}@media(max-width:850px){.mui-appbar .mui-appbar-inner{padding:0 12px!important}.mui-appbar .appbar-left .mui-chip{display:none!important}}@media(max-width:760px){.mui-appbar .quick-search-wrap{display:none!important}}@media print{.mui-appbar,#muiSidebar,#portalDetailBackdrop{display:none!important}}</style>
+ <script id="portalDetailMenu">
+ (function () {
+ var root = document.documentElement;
+ var sidebarKey = 'mui_portal_sidebar_collapsed_v1';
+ var wide = matchMedia('(min-width:1024px)');
+ function setCollapsed(active) {
+ if (active) root.setAttribute('data-sidebar-collapsed', '1');
+ else root.removeAttribute('data-sidebar-collapsed');
+ }
+ function syncSidebar() {
+ try { setCollapsed(localStorage.getItem(sidebarKey) === '1'); } catch (error) {}
+ }
+ function closeDrawer() {
+ if (document.body) document.body.classList.remove('portal-detail-drawer');
+ updateSidebarButton();
+ }
+ function updateSidebarButton() {
+ var control = document.querySelector('.mui-appbar :is(#sidebarToggleBtn,#drawerToggleBtn)');
+ if (!control) return;
+ var expanded = wide.matches ? root.getAttribute('data-sidebar-collapsed') !== '1'
+ : document.body.classList.contains('portal-detail-drawer');
+ control.setAttribute('aria-expanded', String(expanded));
+ control.setAttribute('aria-controls', 'muiSidebar');
+ }
+ function syncMenu() {
+ var zh = document.getElementById('langZhBtn');
+ var en = document.getElementById('langEnBtn');
+ if (!zh || !en) return;
+ var english = en.classList.contains('active') || (!zh.classList.contains('active') && root.lang === 'en');
+ if (root.lang !== (english ? 'en' : 'zh-CN')) root.lang = english ? 'en' : 'zh-CN';
+ zh.setAttribute('aria-pressed', String(!english));
+ en.setAttribute('aria-pressed', String(english));
+ var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+ document.querySelectorAll('#muiSidebar [data-portal-theme],#muiSidebar [data-side-theme]').forEach(function (button) {
+ var pressed = (button.dataset.portalTheme || button.dataset.sideTheme) === theme;
+ button.setAttribute('aria-pressed', String(pressed));
+ });
+ for (var id of ['sideThemeLightBtn','sideThemeDarkBtn']) {
+ var button = document.getElementById(id);
+ if (button) button.setAttribute('aria-pressed', String(id === (theme === 'dark' ? 'sideThemeDarkBtn' : 'sideThemeLightBtn')));
+ }
+ document.querySelectorAll('#companySubfolderHub [data-i18n-zh],.portal-reading-tools [data-portal-zh],.portal-menu-text').forEach(function (node) {
+ var label = node.getAttribute(english ? 'data-portal-en' : 'data-portal-zh')
+ || node.getAttribute(english ? 'data-i18n-en' : 'data-i18n-zh');
+ if (label && node.textContent !== label) node.textContent = label;
+ });
+ var themeButton = document.querySelector('.mui-appbar :is(#appbarThemeBtn,#themeToggle)');
+ if (themeButton) {
+ var themeLabel = english ? (theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')
+ : (theme === 'dark' ? '切换浅色模式' : '切换深色模式');
+ themeButton.setAttribute('aria-label', themeLabel);
+ themeButton.title = themeLabel;
+ }
+ updateSidebarButton();
+ }
+ function addTools() {
+ var sidebar = document.getElementById('muiSidebar');
+ if (!sidebar) return;
+ var tools = sidebar.querySelector('.sidebar-actions') || document.getElementById('portalReadingTools');
+ if (!tools) return;
+ tools.classList.add('portal-reading-tools');
+ var extras = document.createElement('div');
+ extras.className = 'portal-detail-extras';
+ var controls = document.querySelectorAll('.mui-appbar :is(#appbarDensityBtn,#densityComfortBtn,#densityCompactBtn,#densityComfBtn,#densityCompBtn)');
+ controls.forEach(function (button) { extras.appendChild(button); });
+ if (extras.childElementCount) tools.appendChild(extras);
+ }
+ syncSidebar();
+ document.addEventListener('click', function (event) {
+ var toggle = event.target.closest('.mui-appbar :is(#sidebarToggleBtn,#drawerToggleBtn)');
+ if (toggle) {
+ event.preventDefault();
+ event.stopImmediatePropagation();
+ if (wide.matches) {
+ var collapsed = root.getAttribute('data-sidebar-collapsed') !== '1';
+ setCollapsed(collapsed);
+ try { localStorage.setItem(sidebarKey, collapsed ? '1' : '0'); } catch (error) {}
+ window.dispatchEvent(new Event('resize'));
+ } else document.body.classList.toggle('portal-detail-drawer');
+ updateSidebarButton();
+ return;
+ }
+ if (event.target.closest('#portalDetailBackdrop,#muiSidebar .mui-nav-link')) closeDrawer();
+ var mode = event.target.closest('[data-portal-theme]');
+ if (mode && (root.getAttribute('data-theme') || 'light') !== mode.dataset.portalTheme) {
+ document.querySelector('.mui-appbar :is(#appbarThemeBtn,#themeToggle)')?.click();
+ }
+ if (event.target.closest('[data-portal-print]')) window.print();
+ if (event.target.closest('[data-portal-export]')) {
+ var original = document.getElementById('exportHtmlBtn') || document.getElementById('sideExportBtn');
+ if (original) original.click();
+ else {
+ var url = URL.createObjectURL(new Blob(['<!doctype html>', root.outerHTML], {type:'text/html;charset=utf-8'}));
+ var link = document.createElement('a');
+ link.href = url;
+ link.download = location.pathname.split('/').pop() || 'report.html';
+ link.click();
+ setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+ }
+ }
+ if (event.target.closest('#langZhBtn,#langEnBtn')) queueMicrotask(syncMenu);
+ }, true);
+ window.addEventListener('storage', function (event) {
+ if (event.key === sidebarKey) syncSidebar();
+ });
+ document.addEventListener('keydown', function (event) {
+ if (event.key === 'Escape') closeDrawer();
+ });
+ wide.addEventListener('change', closeDrawer);
+ document.addEventListener('DOMContentLoaded', function () {
+ addTools();
+ var en = document.getElementById('langEnBtn');
+ var observer = new MutationObserver(syncMenu);
+ observer.observe(root, {attributes:true,attributeFilter:['lang','data-lang','data-theme','data-sidebar-collapsed']});
+ if (en) observer.observe(en, {attributes:true,attributeFilter:['class']});
+ syncMenu();
+ });
+ })();
+ </script>
+
+ <script id="portalReportProse">
+ (function () {
+ 'use strict';
+ var markup = /<a\s+([^<>]*\bclass=["']cite-link["'][^<>]*)>([^<>]*)<\/a>|<(em|strong|code)>([^<>]*)<\/\3>|\*\*([^*\r\n]+)\*\*|`([^`\r\n]+)`|(?<![\w*])\*(\S(?:[^*\r\n]*?\S)?)\*(?![\w*])/gi;
+ var skip = 'a, code, pre, script, style, textarea, template, [contenteditable]';
+
+ function makeCitation(attributes, label) {
+ var href = /(?:^|\s)href=(?:"([^"]+)"|'([^']+)')/i.exec(attributes);
+ if (!href) return null;
+ var url;
+ try { url = new URL((href[1] || href[2]).replace(/&amp;/g, '&')); }
+ catch (error) { return null; }
+ if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+ var link = document.createElement('a');
+ link.className = 'cite-link';
+ link.href = url.href;
+ link.target = '_blank';
+ link.rel = 'noopener noreferrer';
+ link.textContent = label.replace(/&amp;/g, '&');
+ return link;
+ }
+
+ function formatText(node) {
+ var value = node.nodeValue;
+ markup.lastIndex = 0;
+ if (!markup.test(value) || !node.parentElement || node.parentElement.closest(skip)) return;
+ markup.lastIndex = 0;
+ var result = document.createDocumentFragment(), offset = 0, match;
+ while ((match = markup.exec(value))) {
+ var element = null;
+ if (match[1]) {
+ element = makeCitation(match[1], match[2]);
+ } else if (match[6]) {
+ element = document.createTextNode(match[6]);
+ } else {
+ element = document.createElement(match[3] ? match[3].toLowerCase() : match[7] ? 'em' : 'strong');
+ element.textContent = match[4] || match[5] || match[7] || '';
+ }
+ if (!element) continue;
+ result.append(value.slice(offset, match.index), element);
+ offset = markup.lastIndex;
+ }
+ if (!offset) return;
+ result.append(value.slice(offset));
+ node.replaceWith(result);
+ }
+
+ function formatVisibleReportProse(root) {
+ if (root.nodeType === Node.TEXT_NODE) { formatText(root); return; }
+ if (root.nodeType !== Node.ELEMENT_NODE || root.closest(skip)) return;
+ var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+ var pending = [], node;
+ while ((node = walker.nextNode())) pending.push(node);
+ pending.forEach(formatText);
+ }
+
+ document.addEventListener('DOMContentLoaded', function () {
+ var main = document.querySelector('main');
+ if (!main) return;
+ formatVisibleReportProse(main);
+ new MutationObserver(function (changes) {
+ changes.forEach(function (change) {
+ if (change.type === 'characterData') formatText(change.target);
+ else change.addedNodes.forEach(formatVisibleReportProse);
+ });
+ }).observe(main, {subtree:true, childList:true, characterData:true});
+ });
+ })();
+ </script>
+<!-- PORTAL_MUI_OPT_CSS_END -->
+  <link rel="stylesheet" href="../assets/site-header.css" />
+  <link rel="stylesheet" href="../assets/report-sidebar.css" />
+  <script src="../assets/reports-catalog.js"></script>
+
+<style id="ananOrclGlassCompat">
+  .layout-shell > main.container {
+    max-width: 100% !important;
+    width: 100%;
+    margin: 0 !important;
+    padding: 12px 0 64px !important;
+    min-width: 0;
+  }
+  .layout-shell { padding-top: 18px !important; }
+</style>
+</head>
+<body>
+<div id="portalDetailBackdrop" aria-hidden="true"></div>
+
+  <header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
+  <script src="../assets/site-header.js"></script>
+  <div style="display:none;" aria-hidden="true"><button id="themeToggle" type="button"><span id="themeIcon"></span></button></div>
+
+  <div class="layout-shell">
+    <aside id="muiSidebar" class="mui-sidebar" aria-label="研究章节目录与站点导航">
+      <div class="sidebar-card">
+        <div class="sidebar-brand-top">
+          <span class="mui-chip mui-chip-primary mono">ORCL · VISUAL BRIEFING</span>
+        </div>
+        <div class="sidebar-title">甲骨文百元复盘速读</div>
+        <p class="sidebar-subtitle">十五个月从 $308 跌破 $100 · 四步负反馈链条、$4,133 亿表内外债务压力与 12 月 14 日财报红线</p>
+        <div class="sidebar-mini-kpis">
+          <div class="sidebar-mini-row">
+            <span class="sidebar-mini-label">最新盘中价 (12/04)</span>
+            <span class="sidebar-mini-val mono">$99.24 (-7.8%)</span>
+          </div>
+          <div class="sidebar-mini-row">
+            <span class="sidebar-mini-label">在手订单 / OpenAI</span>
+            <span class="sidebar-mini-val mono">$6,640 亿 · ~50%</span>
+          </div>
+          <div class="sidebar-mini-row">
+            <span class="sidebar-mini-label">表内债 + 未起租租约</span>
+            <span class="sidebar-mini-val mono">$4,133 亿</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-card" aria-label="站点导航与章节目录">
+        <div class="co-side-nav" id="companySubfolderHub" data-series-rendered="zh|__default__" data-default-cap="当前激活：ORCL · 甲骨文股价跌破百元深度复盘（专题速读版：四步负反馈链条与 12 月 14 日财报风控）（财报分析 · 商业模式）。"><div class="co-series-head"><span class="co-series-title">甲骨文 · 系列总览</span><span class="co-series-pill">2/2 ALL LIVE</span></div><div class="co-series-grid"><a class="co-series-num" href="./drv_orcl_01.html" title="甲骨文 Oracle (NYSE: ORCL) 股价跌破百元深度复盘：121% 云增速背后的 OpenAI 依赖与天量举债信任危机" data-cap="当前激活：甲骨文 Oracle (NYSE: ORCL) 股价跌破百元深度复盘：121% 云增速背后的 OpenAI 依赖与天量举债信任危机（商业模式 · 财报分析）。">01</a><a class="co-series-num is-active" href="#" title="ORCL · 甲骨文股价跌破百元深度复盘（专题速读版：四步负反馈链条与 12 月 14 日财报风控）" data-cap="当前激活：ORCL · 甲骨文股价跌破百元深度复盘（专题速读版：四步负反馈链条与 12 月 14 日财报风控）（财报分析 · 商业模式）。" aria-current="page">02</a></div><div class="co-series-caption" id="co-series-cap">当前激活：ORCL · 甲骨文股价跌破百元深度复盘（专题速读版：四步负反馈链条与 12 月 14 日财报风控）（财报分析 · 商业模式）。</div><div class="co-series-foot"><a href="../index.html" class="co-series-link">← 首页</a><a href="../google-executives.html?company=orcl" class="co-series-link">全部 2 份目录 →</a></div></div>
+        <div class="nav-divider"></div>
+        <div class="nav-section-label">核心复盘章节 (01 – 05)</div>
+        <ul class="mui-nav-list" id="tocNavList">
+          <li><a href="#sec-charts" class="mui-nav-link active" data-sec="sec-charts"><span class="nav-idx mono">01</span><span>走势回撤与现金流</span></a></li>
+          <li><a href="#sec-catalysts" class="mui-nav-link" data-sec="sec-catalysts"><span class="nav-idx mono">02</span><span>72 小时三大导火索</span></a></li>
+          <li><a href="#sec-chain" class="mui-nav-link" data-sec="sec-chain"><span class="nav-idx mono">03</span><span>四步负反馈链条</span></a></li>
+          <li><a href="#sec-debt" class="mui-nav-link" data-sec="sec-debt"><span class="nav-idx mono">04</span><span>融资警报与债务红线</span></a></li>
+          <li><a href="#sec-earnings" class="mui-nav-link" data-sec="sec-earnings"><span class="nav-idx mono">05</span><span>12/14 财报多空分水岭</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+<main class="container">
+
+    <!-- HERO: Apple Large Title + Stocks Price Module -->
+    <header class="hero">
+      <div>
+        <div class="hero-eyebrow">2026 年 12 月 4 日盘中 · 52 周新低</div>
+        <h1>甲骨文跌破百元：OpenAI 依赖与天量举债引发的信任危机</h1>
+        <p class="hero-sub">
+          业务狂飙与股价腰斩的罕见背离——Q1 FY27 云基础设施（IaaS）收入同比暴增 121%，但市场拒绝继续为“单一大客户集中 + 每年近千亿烧钱 + 8.65% 高息举债”的扩张模式买单。
+        </p>
+      </div>
+
+      <aside class="stock-pill-card" aria-label="甲骨文实时行情摘要">
+        <div class="stock-meta">
+          <span>NYSE: ORCL</span>
+          <span class="tabular">市值 $3,100 亿</span>
+        </div>
+        <div class="stock-price tabular" id="heroPrice">$99.24</div>
+        <div class="stock-delta-row">
+          <span class="badge badge-red tabular" id="heroChange">盘中 -7.8%</span>
+          <span class="badge badge-orange tabular">较峰值 $345 回撤 71%</span>
+        </div>
+        <div class="stock-foot tabular">
+          <span>远期 PE ~13x（五年均值 21x）</span>
+          <span>52周高 $250.25</span>
+        </div>
+      </aside>
+    </header>
+
+    <!-- 4 Compact KPI Tiles -->
+    <section class="kpi-grid" aria-label="核心财务与风险指标">
+      <div class="kpi-tile">
+        <div class="kpi-label">在手订单（RPO）</div>
+        <div class="kpi-val tabular" style="color: var(--sys-blue);">$6,640 亿</div>
+        <div class="kpi-sub">标普估算 OpenAI 占约 50%</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">FY27 资本开支指引</div>
+        <div class="kpi-val tabular" style="color: var(--sys-red);">$900–950 亿</div>
+        <div class="kpi-sub">近四季自由现金流 -$287 亿</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">11 月发债利率</div>
+        <div class="kpi-val tabular" style="color: var(--sys-orange);">7.00%–8.65%</div>
+        <div class="kpi-sub">新股 @ $116（折价 11.2%）</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">表内债 + 未起租租约</div>
+        <div class="kpi-val tabular" style="color: var(--label-primary);">$4,133 亿</div>
+        <div class="kpi-sub">债务 $1,253 亿 + 租约 $2,880 亿</div>
+      </div>
+    </section>
+
+    <!-- CHARTS: Price Trajectory + Capex vs FCF -->
+    <section id="sec-charts" class="sec">
+      <div class="charts-grid">
+        <div class="surface">
+          <div class="chart-header">
+            <div>
+              <h2 class="chart-title">十五个月内从 $308 周线高点跌破 $100</h2>
+              <p class="chart-sub">悬停节点可查看对应财报与融资事件</p>
+            </div>
+            <div class="segmented" role="group" aria-label="选择股价时间区间">
+              <button class="seg-btn" type="button" data-range="all" aria-pressed="true">15 个月</button>
+              <button class="seg-btn" type="button" data-range="ytd" aria-pressed="false">今年以来</button>
+              <button class="seg-btn" type="button" data-range="3m" aria-pressed="false">近 3 个月</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="priceChart"></canvas>
+          </div>
+          <div class="chart-note">数据来源：Google Finance 周线收盘价及 2026-12-04 盘中实时报价；历史盘中峰值 $345 援引自 TradingKey。</div>
+        </div>
+
+        <div class="surface">
+          <div class="chart-header">
+            <div>
+              <h2 class="chart-title">资本开支飙升拖累 FCF 连六季为负</h2>
+              <p class="chart-sub">单位：十亿美元（FY2024 – FY2027 指引）</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="capexChart"></canvas>
+          </div>
+          <div class="chart-note">数据来源：SEC-API、TIKR 及甲骨文 Q1 FY27 法说会；管理层预计自由现金流 2028 财年下半年才有望转正。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: 3 Immediate Catalysts -->
+    <section id="sec-catalysts" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2>72 小时内三大利空叠加，直接击穿百元关口</h2>
+          <p class="sec-desc">2026 年 12 月第一周，市场原本聚焦 12 月 14 日财报，但三则突发消息连续落地。</p>
+        </div>
+      </div>
+
+      <div class="catalysts-grid">
+        <article class="cat-card">
+          <div>
+            <span class="badge badge-red tabular">-20% 目标缺口</span>
+            <h3>OpenAI 营收停滞引发回款忧虑</h3>
+            <p>
+              《华尔街日报》披露 OpenAI 截至 11 月底年化营收停滞在约 500 亿美元（与 9 月持平），较 Q4 目标低近 20%。标普估算 OpenAI 占甲骨文 6,640 亿美元 RPO 约一半，其 5 年 3,000 亿美元合同年均 600 亿美元采购额甚至超过自身总营收。
+            </p>
+          </div>
+          <a class="cat-link" href="https://www.tikr.com/zh/blog/oracle-sinks-7-as-openais-revenue-stalls-at-50-billion-nearly-20-below-target?" target="_blank" rel="noopener noreferrer">查看 TIKR 报道 ↗</a>
+        </article>
+
+        <article class="cat-card">
+          <div>
+            <span class="badge badge-red tabular">$180 亿集体诉讼</span>
+            <h3>纽约法院放行债券持有人诉讼</h3>
+            <p>
+              12 月 2 日，纽约州最高法院驳回甲骨文撤诉动议，允许俄亥俄州木匠养老金计划等债券持有人推进集体诉讼。原告指控公司在 2025 年 9 月发行 180 亿美元票据时，隐瞒七周后追加 380 亿美元借款计划及对 OpenAI 的高度依赖。
+            </p>
+          </div>
+          <a class="cat-link" href="https://www.tradingview.com/news/gurufocus:fd1c8f09e094b:0-oracle-stocks-fall-1-69-after-court-lets-18-billion-bondholder-suit-proceed/" target="_blank" rel="noopener noreferrer">查看 GuruFocus 报道 ↗</a>
+        </article>
+
+        <article class="cat-card">
+          <div>
+            <span class="badge badge-orange tabular">3.8% PCE 通胀</span>
+            <h3>鹰派利率预期精准打击高杠杆</h3>
+            <p>
+              美国 10 月 PCE 通胀达 3.8%（远超 2% 目标），市场预期美联储 12 月维持鹰派甚至加息。在纳斯达克整体回调与 AI 信用担忧升温的环境下，重度举债扩建数据中心的甲骨文对利率最为敏感，跌幅显著跑输科技大盘。
+            </p>
+          </div>
+          <a class="cat-link" href="https://www.fool.com/investing/2026/12/03/prediction-this-is-what-will-happen-to-oracle-stock-in-december/" target="_blank" rel="noopener noreferrer">查看 The Motley Fool 分析 ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Interactive 4-Step Risk Chain -->
+    <section id="sec-chain" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2>为什么营收增 30%、股价却腰斩？四步负反馈链条</h2>
+          <p class="sec-desc">点击下方任意节点，查看单一客户波动如何传导为信用溢价与估值杀跌。</p>
+        </div>
+      </div>
+
+      <div class="surface">
+        <div class="chain-steps" role="tablist" aria-label="风险传导步骤">
+          <button class="step-pill" type="button" role="tab" data-step="0" aria-selected="true">
+            <div class="step-num tabular">01</div>
+            <div class="step-name">单一客户集中</div>
+          </button>
+          <button class="step-pill" type="button" role="tab" data-step="1" aria-selected="false">
+            <div class="step-num tabular">02</div>
+            <div class="step-name">现金流前置错配</div>
+          </button>
+          <button class="step-pill" type="button" role="tab" data-step="2" aria-selected="false">
+            <div class="step-num tabular">03</div>
+            <div class="step-name">信用与诉讼承压</div>
+          </button>
+          <button class="step-pill" type="button" role="tab" data-step="3" aria-selected="false">
+            <div class="step-num tabular">04</div>
+            <div class="step-name">估值折价负反馈</div>
+          </button>
+        </div>
+
+        <div class="inspector-box" role="tabpanel">
+          <div class="inspector-copy">
+            <h3 id="stepTitle">OpenAI 占在手订单约 50%，Q4 营收落后目标近 20%</h3>
+            <p id="stepDesc">甲骨文 6,640 亿美元 RPO 中约半数系于 OpenAI 一家，5 年 3,000 亿美元合同意味着年均 600 亿美元采购需求，已超过 OpenAI 当前约 500 亿美元的年化总营收。客户自身的变现节奏直接决定了甲骨文订单的兑现速度。</p>
+          </div>
+          <div class="inspector-actions">
+            <button id="prevStep" class="apple-btn apple-btn-secondary" type="button" disabled>上一步</button>
+            <button id="nextStep" class="apple-btn apple-btn-primary" type="button">下一步</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Apple Inset Grouped List for Financing & Debt -->
+    <section id="sec-debt" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2>融资警报：11 月 200 亿美元股债发行与信用评级红线</h2>
+          <p class="sec-desc">资本大门依然敞开，但“过路费”已大幅抬升——发债利率远超微软 5.55% 的水平。</p>
+        </div>
+      </div>
+
+      <div class="grouped-list">
+        <div class="grouped-row">
+          <div class="row-title">11 月普通股增发</div>
+          <div class="row-metric tabular">8,621 万股 @ $116</div>
+          <div class="row-desc">较前一日收盘价（$130.67）折价 11.2%，净募资约 99 亿美元；稀释老股东权益，并将 $116 转化为短期强阻力位。</div>
+        </div>
+        <div class="grouped-row">
+          <div class="row-title">11 月优先票据发行</div>
+          <div class="row-metric tabular">$100 亿 · 7.00%–8.65%</div>
+          <div class="row-desc">分五笔发行（2029–2046 年到期），2046 年到期利率高达 8.65%；Q1 利息支出已同比大增 54.7% 至 14.3 亿美元。</div>
+        </div>
+        <div class="grouped-row">
+          <div class="row-title">表内债务 + 表外租约</div>
+          <div class="row-metric tabular">$1,253 亿 + $2,880 亿</div>
+          <div class="row-desc">截至 Q1 FY27 账面总债务 1,253 亿美元，另有 438 亿已确认租赁负债及 2,880 亿美元“已签约未起租”的 15–20 年长期数据中心租约。</div>
+        </div>
+        <div class="grouped-row">
+          <div class="row-title">投资级评级边缘</div>
+          <div class="row-metric tabular">S&amp;P BBB- / 穆迪负面</div>
+          <div class="row-desc">标普评级已处于投资级最低一档（BBB-），穆迪为 Baa2（负面展望），信用违约互换（CDS）利差攀升至历史高位。</div>
+        </div>
+      </div>
+
+      <div class="quote-band">
+        <blockquote>“铁路没有崩塌，乘客也没有消失；但列车驶到了收费站前——出借人索要 7%–8.65% 的利息，新股东要求 11% 的折价。”</blockquote>
+        <cite>—— 资本市场对甲骨文 2026 年 11 月 200 亿美元股债融资的评价</cite>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Bull vs Bear + Dec 14 Earnings Watchlist -->
+    <section id="sec-earnings" class="sec">
+      <div class="sec-head">
+        <div>
+          <h2>是错杀还是价值陷阱？12 月 14 日财报见分晓</h2>
+          <p class="sec-desc">市场一致预期 Q2 FY27 营收同比增约 33% 至 212–213 亿美元，但税前利润或同比下滑约 15%。</p>
+        </div>
+        <div class="segmented" role="group" aria-label="筛选多空观点">
+          <button class="seg-btn" type="button" data-stance="both" aria-pressed="true">多空对比</button>
+          <button class="seg-btn" type="button" data-stance="bull" aria-pressed="false">仅看多头</button>
+          <button class="seg-btn" type="button" data-stance="bear" aria-pressed="false">仅看空头</button>
+        </div>
+      </div>
+
+      <div class="stance-grid" id="stanceGrid">
+        <article class="stance-card" id="bullCard">
+          <span class="badge badge-green">多头逻辑 · 估值错杀</span>
+          <h3>核心算力需求极强，13 倍远期 PE 已计入悲观预期</h3>
+          <p>
+            IaaS 连续七季加速至 121% 增长；全球 GPU 利用率高达 97.9%，四年机龄旧卡续约仍能溢价 20%；新签合同大量采用客户预付款（Pre-Pay）与自备硬件（BYOH）。前提是 OpenAI 顺利融资回款，且 FY28 下半年 FCF 如期转正。
+          </p>
+        </article>
+
+        <article class="stance-card" id="bearCard">
+          <span class="badge badge-red">空头逻辑 · 高杠杆陷阱</span>
+          <h3>单一客户集中度叠加刚性负债，容错空间极薄</h3>
+          <p>
+            OpenAI 占 RPO 约半数且营收停滞；表内 1,253 亿债务叠加 2,880 亿未起租长期数据中心租约，刚性支出难以削减；8% 以上融资利率与折价增发持续侵蚀股东回报；180 亿债券诉讼与投资级评级保卫战尚未出清。
+          </p>
+        </article>
+      </div>
+
+      <div class="grouped-list" aria-label="12月14日财报三大观察信号">
+        <div class="disclosure-item">
+          <button class="disclosure-btn" type="button" aria-expanded="true" data-disc="d1">
+            <span>01 · OpenAI 订单占比与履约透明度</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="disclosure-panel open" id="d1">
+            管理层是否正式披露 OpenAI 在 6,640 亿美元 RPO 中的确切占比，以及客户预付款（Pre-Pay）和自备硬件（BYOH）条款能在多大程度上隔离违约与延期风险。
+          </div>
+        </div>
+        <div class="disclosure-item">
+          <button class="disclosure-btn" type="button" aria-expanded="false" data-disc="d2">
+            <span>02 · 资本开支纪律与自由现金流拐点</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="disclosure-panel" id="d2">
+            检查 FY2027 全年 900–950 亿美元总资本开支（净现金支出不超过 700 亿美元）上限是否松动，以及在完成 11 月 200 亿美元股债融资后，管理层能否重申“FY2028 下半年 FCF 转正、FY2029 实现自筹资金增长”的路线图。
+          </div>
+        </div>
+        <div class="disclosure-item">
+          <button class="disclosure-btn" type="button" aria-expanded="false" data-disc="d3">
+            <span>03 · 毛利率止跌与投资级信用防线</span>
+            <span class="chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="disclosure-panel" id="d3">
+            重点关注高毛利的多云数据库（Multicloud Database，Q1 暴增 353%）能否对冲 GPU 租赁 30%–40% 的低毛利结构，稳住利息覆盖倍数与标普 BBB- 投资级底线。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOURCES -->
+    <section class="sec">
+      <div class="sec-head">
+        <h2>信息来源</h2>
+      </div>
+      <div class="grouped-list">
+        <ul class="sources-list">
+          <li><a href="https://www.tikr.com/zh/blog/oracle-sinks-7-as-openais-revenue-stalls-at-50-billion-nearly-20-below-target?" target="_blank" rel="noopener noreferrer">TIKR — 甲骨文股价大跌 7%，因 OpenAI 营收停滞在 500 亿美元（2026-12-04）</a></li>
+          <li><a href="https://hk.investing.com/news/stock-market-news/article-93CH-1791100" target="_blank" rel="noopener noreferrer">Investing.com — 甲骨文公司股价今日为何下跌？（2026-12-04）</a></li>
+          <li><a href="https://www.tradingview.com/news/gurufocus:fd1c8f09e094b:0-oracle-stocks-fall-1-69-after-court-lets-18-billion-bondholder-suit-proceed/" target="_blank" rel="noopener noreferrer">GuruFocus — Court Lets $18 Billion Bondholder Suit Proceed（2026-12-04）</a></li>
+          <li><a href="https://www.timothysykes.com/news/oracle-corporation-orcl-news-2026-12-04/" target="_blank" rel="noopener noreferrer">Timothy Sykes — Oracle Falls 8% As AI Spending Concerns Hit Tech（2026-12-04）</a></li>
+          <li><a href="https://www.fool.com/investing/2026/12/03/prediction-this-is-what-will-happen-to-oracle-stock-in-december/" target="_blank" rel="noopener noreferrer">The Motley Fool — What Will Happen to Oracle Stock in December（2026-12-03）</a></li>
+          <li><a href="https://www.ig.com/uk/news-and-trade-ideas/oracle-results-preview--can-explosive-ai-cloud-growth-justify-the-huge-investment-bill-261202" target="_blank" rel="noopener noreferrer">IG — Oracle Q2 FY27 Results Preview（2026-12-02）</a></li>
+          <li><a href="https://investor.oracle.com/investor-news/news-details/2026/Oracle-Announces-Pricing-of-20-Billion-of-Common-Stock-and-Senior-Notes/default.aspx" target="_blank" rel="noopener noreferrer">Oracle IR — Pricing of $20 Billion Common Stock and Senior Notes（2026-11-02）</a></li>
+          <li><a href="https://sec-api.io/insights/oracle-corporation-orcl-financial-and-ratio-analysis-q1-fy2027-filings-cloud-backlog-debt-and-capital-spending-scenarios-to-fy2030" target="_blank" rel="noopener noreferrer">SEC-API.io — Oracle Q1 FY2027 Financial &amp; Ratio Analysis（2026-10-08）</a></li>
+          <li><a href="https://www.oracle.com/apac/news/announcement/q1fy27-earnings-release-2026-09-10/" target="_blank" rel="noopener noreferrer">Oracle — Q1 FY27 Earnings Release（2026-09-10）</a></li>
+          <li><a href="https://www.tradingkey.com/analysis/stocks/us-stocks/262323762-stock-oracle-orcl-price-2027-ai-tradingkey" target="_blank" rel="noopener noreferrer">TradingKey — Oracle Stock Plunges Over 40% This Year（2026-11-26）</a></li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+  </div>
+
+  <script>
+    (function () {
+      const PRICE_SERIES = [
+        { date: "2025-09-05", price: 232.80, note: "2025年9月初基准" },
+        { date: "2025-09-19", price: 308.66, note: "周线收盘高点（盘中历史峰值 $345）" },
+        { date: "2025-10-10", price: 292.96, note: "" },
+        { date: "2025-11-07", price: 239.26, note: "" },
+        { date: "2025-11-21", price: 198.76, note: "" },
+        { date: "2025-12-12", price: 189.97, note: "FY26 Q2 财报：FCF -$100 亿，Capex 指引上调" },
+        { date: "2026-01-02", price: 195.71, note: "2026 年初开盘" },
+        { date: "2026-02-06", price: 142.82, note: "宣布 2026 年 450–500 亿美元股债融资计划" },
+        { date: "2026-03-13", price: 155.11, note: "FY26 Q3 财报超预期短暂反弹" },
+        { date: "2026-04-10", price: 138.09, note: "" },
+        { date: "2026-05-29", price: 225.78, note: "2026 年阶段反弹高点" },
+        { date: "2026-06-26", price: 148.53, note: "债务与数据中心租赁担忧升温" },
+        { date: "2026-07-24", price: 114.99, note: "" },
+        { date: "2026-08-28", price: 150.85, note: "CDS 违约互换利差创历史新高" },
+        { date: "2026-09-11", price: 150.28, note: "FY27 Q1：IaaS 增 121%，但 FCF 连六季为负" },
+        { date: "2026-10-16", price: 128.23, note: "" },
+        { date: "2026-10-30", price: 130.67, note: "增发前收盘价" },
+        { date: "2026-11-06", price: 116.10, note: "11月2日：$200 亿折价增发 ($116) 与高息发债" },
+        { date: "2026-11-20", price: 101.19, note: "AI 信用担忧与高通胀压制" },
+        { date: "2026-12-04", price: 99.24, note: "12月4日盘中：OpenAI 营收停滞 + 债券诉讼推进" }
+      ];
+
+      const CAPEX_FCF = [
+        { period: "FY2024", capex: null, fcf: 11.8 },
+        { period: "FY2025", capex: 21.22, fcf: -0.39 },
+        { period: "FY2026", capex: 55.66, fcf: -23.69 },
+        { period: "近四季", capex: 75.7, fcf: -28.7 },
+        { period: "FY27指引", capex: 92.5, fcf: null }
+      ];
+
+      const RISK_STEPS = [
+        {
+          title: "OpenAI 占在手订单约 50%，Q4 营收落后目标近 20%",
+          desc: "甲骨文 6,640 亿美元 RPO 中约半数系于 OpenAI 一家，5 年 3,000 亿美元合同意味着年均 600 亿美元采购需求，已超过 OpenAI 当前约 500 亿美元的年化总营收。客户自身的变现节奏直接决定了甲骨文订单的兑现速度。"
+        },
+        {
+          title: "资本开支年化逼近 950 亿美元，FCF 连续六季告负",
+          desc: "AI 算力租赁要求先期重资产建厂与购置电力基础设施。FY2026 资本开支达 556.6 亿美元，FY2027 指引高达 900–950 亿美元，导致近四个季度自由现金流累计流出 287 亿美元，管理层预计要到 FY2028 下半年才能转正。"
+        },
+        {
+          title: "发债利率飙至 8.65%，180 亿债券诉讼获准推进",
+          desc: "11 月 2 日 200 亿美元股债融资暴露了高昂的边际资本成本：债券票息高达 7.00%–8.65%，新股折价 11.2%。叠加纽约法院驳回撤诉动议，信用违约互换（CDS）利差创下历史新高。"
+        },
+        {
+          title: "远期 PE 压缩至 13 倍，跌破 $100 心理关口",
+          desc: "尽管 Q1 FY27 营收大增 30%、IaaS 暴增 121%，但远期市盈率已从五年均值 21 倍杀至约 13 倍。股价持续下挫又会反过来提高后续股权融资的稀释成本，形成负反馈循环。"
+        }
+      ];
+
+      let currentRange = "all";
+      let currentStep = 0;
+      let priceChartInst = null;
+      let capexChartInst = null;
+
+      function getThemeColors() {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        return {
+          grid: isDark ? "rgba(255,255,255,0.09)" : "rgba(60,60,67,0.09)",
+          tick: isDark ? "#AEAEB2" : "#6E6E73",
+          red: isDark ? "#FF453A" : "#C92A2A",
+          redFill: isDark ? "rgba(255, 69, 58, 0.18)" : "rgba(201, 42, 42, 0.09)",
+          blue: isDark ? "#0A84FF" : "#0066CC",
+          green: isDark ? "#30D158" : "#1E7E34"
+        };
+      }
+
+      function renderPriceChart() {
+        if (typeof Chart === "undefined") return;
+        const canvas = document.getElementById("priceChart");
+        if (!canvas) return;
+        if (priceChartInst) priceChartInst.destroy();
+
+        const data = currentRange === "ytd"
+          ? PRICE_SERIES.filter((d) => d.date >= "2026-01-01")
+          : currentRange === "3m"
+          ? PRICE_SERIES.filter((d) => d.date >= "2026-09-01")
+          : PRICE_SERIES;
+
+        const c = getThemeColors();
+        priceChartInst = new Chart(canvas, {
+          type: "line",
+          data: {
+            labels: data.map((d) => d.date.slice(2)),
+            datasets: [{
+              label: "ORCL 股价",
+              data: data.map((d) => d.price),
+              borderColor: c.red,
+              backgroundColor: c.redFill,
+              borderWidth: 2.5,
+              fill: true,
+              tension: 0.25,
+              pointRadius: data.map((d) => (d.note ? 4.5 : 2)),
+              pointHoverRadius: 6.5,
+              pointBackgroundColor: c.red
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => " $" + ctx.parsed.y.toFixed(2),
+                  afterLabel: (ctx) => {
+                    const item = data[ctx.dataIndex];
+                    return item && item.note ? " " + item.note : "";
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: c.tick, maxRotation: 0, autoSkipPadding: 18 } },
+              y: { grid: { color: c.grid }, ticks: { color: c.tick, callback: (v) => "$" + v } }
+            }
+          }
+        });
+      }
+
+      function renderCapexChart() {
+        if (typeof Chart === "undefined") return;
+        const canvas = document.getElementById("capexChart");
+        if (!canvas) return;
+        if (capexChartInst) capexChartInst.destroy();
+
+        const c = getThemeColors();
+        capexChartInst = new Chart(canvas, {
+          type: "bar",
+          data: {
+            labels: CAPEX_FCF.map((d) => d.period),
+            datasets: [
+              {
+                label: "资本开支 ($B)",
+                data: CAPEX_FCF.map((d) => d.capex),
+                backgroundColor: c.blue,
+                borderRadius: 6
+              },
+              {
+                label: "自由现金流 ($B)",
+                data: CAPEX_FCF.map((d) => d.fcf),
+                backgroundColor: CAPEX_FCF.map((d) => (d.fcf >= 0 ? c.green : c.red)),
+                borderRadius: 6
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "top", labels: { color: c.tick, boxWidth: 12, usePointStyle: true } },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => {
+                    if (ctx.parsed.y === null || ctx.parsed.y === undefined) return "";
+                    const sign = ctx.parsed.y > 0 && ctx.datasetIndex === 1 ? "+" : "";
+                    return " " + ctx.dataset.label + ": " + sign + "$" + ctx.parsed.y + "B";
+                  }
+                }
+              }
+            },
+            scales: {
+              x: { grid: { display: false }, ticks: { color: c.tick } },
+              y: {
+                grid: { color: c.grid },
+                ticks: { color: c.tick, callback: (v) => (v > 0 ? "+$" + v + "B" : v < 0 ? "-$" + Math.abs(v) + "B" : "$0") }
+              }
+            }
+          }
+        });
+      }
+
+      // Navigation smooth scroll
+      document.querySelectorAll("[data-scroll]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const el = document.getElementById(btn.getAttribute("data-scroll"));
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      // Theme toggle (Light / Dark HIG tokens)
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      themeToggle.addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        themeIcon.textContent = next === "dark" ? "☀" : "☾";
+        renderPriceChart();
+        renderCapexChart();
+      });
+
+      // Price range segmented control
+      document.querySelectorAll("[data-range]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentRange = btn.getAttribute("data-range");
+          document.querySelectorAll("[data-range]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          renderPriceChart();
+        });
+      });
+
+      // Risk step inspector
+      function setStep(idx) {
+        currentStep = Math.max(0, Math.min(RISK_STEPS.length - 1, idx));
+        document.querySelectorAll("[data-step]").forEach((b) => {
+          b.setAttribute("aria-selected", String(Number(b.getAttribute("data-step")) === currentStep));
+        });
+        document.getElementById("stepTitle").textContent = RISK_STEPS[currentStep].title;
+        document.getElementById("stepDesc").textContent = RISK_STEPS[currentStep].desc;
+        document.getElementById("prevStep").disabled = currentStep === 0;
+        document.getElementById("nextStep").disabled = currentStep === RISK_STEPS.length - 1;
+      }
+
+      document.querySelectorAll("[data-step]").forEach((btn) => {
+        btn.addEventListener("click", () => setStep(Number(btn.getAttribute("data-step"))));
+      });
+      document.getElementById("prevStep").addEventListener("click", () => setStep(currentStep - 1));
+      document.getElementById("nextStep").addEventListener("click", () => setStep(currentStep + 1));
+
+      // Bull vs Bear segmented control
+      document.querySelectorAll("[data-stance]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const mode = btn.getAttribute("data-stance");
+          document.querySelectorAll("[data-stance]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          const grid = document.getElementById("stanceGrid");
+          const bull = document.getElementById("bullCard");
+          const bear = document.getElementById("bearCard");
+          if (mode === "both") {
+            grid.classList.remove("single");
+            bull.style.display = "";
+            bear.style.display = "";
+          } else if (mode === "bull") {
+            grid.classList.add("single");
+            bull.style.display = "";
+            bear.style.display = "none";
+          } else {
+            grid.classList.add("single");
+            bull.style.display = "none";
+            bear.style.display = "";
+          }
+        });
+      });
+
+      // Disclosure rows (Dec 14 watchlist)
+      document.querySelectorAll("[data-disc]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-disc");
+          const panel = document.getElementById(id);
+          const isOpen = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!isOpen));
+          panel.classList.toggle("open", !isOpen);
+        });
+      });
+
+      renderPriceChart();
+      renderCapexChart();
+    })();
+  </script>
+
+  <script>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('#tocNavList .mui-nav-link'));
+    if (!links.length) return;
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute('data-sec')); }).filter(Boolean);
+    function onScroll() {
+      var cur = secs[0] ? secs[0].id : '';
+      var y = window.scrollY + 140;
+      for (var i = 0; i < secs.length; i++) {
+        if (secs[i].offsetTop <= y) cur = secs[i].id;
+      }
+      links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-sec') === cur); });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+  </script>
+</body>
+</html>

@@ -662,6 +662,20 @@ window.ANAN_REPORTS_CATALOG = {
       "zh": "标普500ETF-SPDR",
       "en": "SPDR S&P 500 ETF",
       "sub": "SPDR S&P 500 ETF Trust (NYSE Arca: SPY)"
+    },
+    {
+      "id": "openai",
+      "ticker": "OPENAI",
+      "zh": "OpenAI",
+      "en": "OpenAI",
+      "sub": "OpenAI, Inc. / PBC"
+    },
+    {
+      "id": "orcl",
+      "ticker": "ORCL",
+      "zh": "甲骨文",
+      "en": "Oracle",
+      "sub": "Oracle Corporation (NYSE: ORCL)"
     }
   ],
   "reports": [
@@ -6224,6 +6238,41 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "prod",
         "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "openai",
+      "file": "drv_openai_01.html",
+      "zhTitle": "OpenAI 2026 Q3 及全年财务业绩深度研究报告：百亿单季营收、450 亿烧钱黑洞与万亿估值重估",
+      "enTitle": "OpenAI 2026 Q3 & FY Financial Performance Deep Dive",
+      "cats": [
+        "biz",
+        "fin"
+      ],
+      "isNew": true,
+      "featured": true
+    },
+    {
+      "entity": "orcl",
+      "file": "drv_orcl_01.html",
+      "zhTitle": "甲骨文 Oracle (NYSE: ORCL) 股价跌破百元深度复盘：121% 云增速背后的 OpenAI 依赖与天量举债信任危机",
+      "enTitle": "Oracle (ORCL) Sub-$100 Selloff Deep Dive · AI CapEx, OpenAI Reliance & Debt Crisis",
+      "cats": [
+        "biz",
+        "fin"
+      ],
+      "isNew": true,
+      "featured": true
+    },
+    {
+      "entity": "orcl",
+      "file": "drv_orcl_02.html",
+      "zhTitle": "ORCL · 甲骨文股价跌破百元深度复盘（专题速读版：四步负反馈链条与 12 月 14 日财报风控）",
+      "enTitle": "Oracle (ORCL) Sub-$100 Crash Visual Briefing · 4-Step Feedback Loop & Q2 Watchlist",
+      "cats": [
+        "fin",
+        "biz"
       ],
       "isNew": true
     }
