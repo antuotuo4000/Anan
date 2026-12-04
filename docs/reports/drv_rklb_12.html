@@ -1,0 +1,2088 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-density="comfortable" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rocket Lab (NASDAQ: RKLB) 深度投研中枢 | MUI Precision Research</title>
+  <style>
+    :root {
+      --bg-canvas: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-hover: #E2E8F0;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --border-default: #E2E8F0;
+      --border-strong: #CBD5E1;
+      --brand-50: #EFF6FF;
+      --brand-100: #DBEAFE;
+      --brand-500: #0073E6;
+      --brand-600: #0059B2;
+      --brand-700: #00448A;
+      --emerald-50: #ECFDF5;
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --amber-50: #FFFBEB;
+      --amber-600: #D97706;
+      --violet-50: #F5F3FF;
+      --violet-600: #7C3AED;
+      --rose-50: #FFF1F2;
+      --rose-600: #E11D48;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --pad-card: 24px;
+      --gap-grid: 20px;
+      --sidebar-w: 280px;
+      --appbar-h: 64px;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0B111E;
+      --bg-surface: #111827;
+      --bg-subtle: #1E293B;
+      --bg-hover: #334155;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --border-default: #1F2937;
+      --border-strong: #334155;
+      --brand-50: rgba(0, 115, 230, 0.16);
+      --brand-100: rgba(51, 153, 255, 0.24);
+      --brand-500: #3399FF;
+      --brand-600: #66B2FF;
+      --brand-700: #99CCFF;
+      --emerald-50: rgba(16, 185, 129, 0.14);
+      --emerald-600: #34D399;
+      --emerald-700: #6EE7B7;
+      --amber-50: rgba(245, 158, 11, 0.15);
+      --amber-600: #FBBF24;
+      --violet-50: rgba(139, 92, 246, 0.15);
+      --violet-600: #A78BFA;
+      --rose-50: rgba(244, 63, 94, 0.15);
+      --rose-600: #FB7185;
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-density="compact"] {
+      --pad-card: 16px;
+      --gap-grid: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: var(--font-sans); background: var(--bg-canvas); color: var(--text-primary); }
+    body { min-height: 100vh; line-height: 1.65; font-size: 14.5px; -webkit-font-smoothing: antialiased; }
+    a { color: var(--brand-500); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+    /* Top AppBar */
+    .appbar {
+      position: sticky; top: 0; z-index: 40;
+      height: var(--appbar-h);
+      background: color-mix(in srgb, var(--bg-surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-default);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; gap: 12px;
+    }
+    .appbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .menu-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      border: 1px solid var(--border-default); background: var(--bg-surface);
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-secondary); transition: all 0.15s ease;
+    }
+    .menu-btn:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .brand-mark {
+      height: 36px; padding: 0 11px; border-radius: 10px;
+      background: linear-gradient(135deg, #0073E6, #0059B2);
+      color: #FFF; font-weight: 800; font-size: 13px; letter-spacing: 0.04em;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 115, 230, 0.28); flex-shrink: 0;
+    }
+    .appbar-crumb { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .appbar-crumb .sep { color: var(--text-muted); font-weight: 400; }
+    .appbar-pills { display: flex; align-items: center; gap: 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      font-family: var(--font-mono); white-space: nowrap; border: 1px solid transparent;
+    }
+    .pill-blue { background: var(--brand-50); color: var(--brand-600); border-color: var(--brand-100); }
+    .pill-green { background: var(--emerald-50); color: var(--emerald-600); border-color: color-mix(in srgb, var(--emerald-600) 24%, transparent); }
+    .pill-amber { background: var(--amber-50); color: var(--amber-600); border-color: color-mix(in srgb, var(--amber-600) 24%, transparent); }
+    .pill-violet { background: var(--violet-50); color: var(--violet-600); border-color: color-mix(in srgb, var(--violet-600) 24%, transparent); }
+    .pill-rose { background: var(--rose-50); color: var(--rose-600); border-color: color-mix(in srgb, var(--rose-600) 24%, transparent); }
+
+    .appbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .search-trigger {
+      display: inline-flex; align-items: center; gap: 8px;
+      height: 36px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--border-default); background: var(--bg-subtle);
+      color: var(--text-muted); font-size: 13px; min-width: 190px; justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+    .search-trigger:hover { border-color: var(--brand-500); color: var(--text-primary); }
+    .kbd {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      padding: 2px 6px; border-radius: 6px; background: var(--bg-surface);
+      border: 1px solid var(--border-strong); color: var(--text-secondary);
+    }
+    .ctrl-btn {
+      height: 36px; padding: 0 11px; border-radius: 10px;
+      border: 1px solid var(--border-default); background: var(--bg-surface);
+      color: var(--text-secondary); font-size: 12.5px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease;
+    }
+    .ctrl-btn:hover { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-strong); }
+    .lang-toggle {
+      display: inline-flex; border: 1px solid var(--border-default); border-radius: 10px;
+      overflow: hidden; background: var(--bg-subtle); height: 36px; padding: 3px;
+    }
+    .lang-opt {
+      padding: 0 9px; border-radius: 7px; font-size: 12px; font-weight: 700;
+      color: var(--text-muted); transition: all 0.15s ease;
+    }
+    .lang-opt.active { background: var(--bg-surface); color: var(--brand-600); box-shadow: var(--shadow-xs); }
+
+    /* Shell Layout */
+    .shell {
+      max-width: 1440px; margin: 0 auto;
+      display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      gap: 24px; padding: 24px 20px 64px;
+      align-items: start;
+    }
+    .shell.sidebar-collapsed { grid-template-columns: 1fr; }
+    .shell.sidebar-collapsed .sidebar { display: none; }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky; top: calc(var(--appbar-h) + 20px);
+      display: flex; flex-direction: column; gap: 16px;
+      max-height: calc(100vh - var(--appbar-h) - 36px);
+      overflow-y: auto; padding-right: 4px;
+    }
+    .side-card {
+      background: var(--bg-surface); border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-xs);
+    }
+    .side-title { font-size: 15px; font-weight: 800; margin: 10px 0 6px; letter-spacing: -0.01em; }
+    .side-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 14px; }
+    .side-kv {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+      padding: 7px 0; border-top: 1px dashed var(--border-default); font-size: 12px;
+    }
+    .side-kv span:first-child { color: var(--text-muted); }
+    .side-kv strong { font-family: var(--font-mono); font-size: 12px; color: var(--text-primary); white-space: nowrap; flex-shrink: 0; }
+    .side-kv strong.pos { color: var(--emerald-600); }
+
+    .toc-heading { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 10px; }
+    .toc-list { display: flex; flex-direction: column; gap: 4px; }
+    .toc-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: 10px; font-size: 13px; font-weight: 500;
+      color: var(--text-secondary); transition: all 0.15s ease;
+    }
+    .toc-link:hover { background: var(--bg-subtle); color: var(--text-primary); text-decoration: none; }
+    .toc-link.active { background: var(--brand-50); color: var(--brand-600); font-weight: 700; }
+    .toc-num {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      padding: 2px 6px; border-radius: 6px; background: var(--bg-subtle); color: var(--text-muted);
+    }
+    .toc-link.active .toc-num { background: var(--brand-500); color: #FFF; }
+
+    .tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tool-btn {
+      padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border-default);
+      background: var(--bg-subtle); font-size: 12px; font-weight: 600; color: var(--text-secondary);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s ease;
+    }
+    .tool-btn:hover { background: var(--bg-hover); color: var(--text-primary); }
+
+    /* Main Content */
+    .main { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+    .card {
+      background: var(--bg-surface); border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg); padding: var(--pad-card);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* Top KPI Strip */
+    .kpi-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .kpi-box {
+      background: var(--bg-subtle); border: 1px solid var(--border-default);
+      border-radius: var(--radius-md); padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .kpi-label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .kpi-val { font-family: var(--font-mono); font-size: 16px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .cta-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
+      background: var(--brand-500); color: #FFF; box-shadow: 0 2px 10px rgba(0, 115, 230, 0.25);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .cta-btn:hover { background: var(--brand-600); text-decoration: none; transform: translateY(-1px); }
+
+    /* Hero Section */
+    .eyebrow {
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; color: var(--brand-500);
+      margin: 12px 0 8px;
+    }
+    .hero-title {
+      font-size: clamp(24px, 3vw, 32px); font-weight: 900; line-height: 1.28;
+      letter-spacing: -0.025em; margin-bottom: 14px;
+    }
+    .grad-text {
+      background: linear-gradient(95deg, #0073E6 0%, #059669 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .lead-p { font-size: 15px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 20px; }
+    .cite-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      padding: 2px 7px; border-radius: 6px;
+      background: var(--brand-50); color: var(--brand-600);
+      border: 1px solid var(--brand-100); vertical-align: middle;
+    }
+    .cite-chip:hover { background: var(--brand-100); text-decoration: none; }
+
+    /* Feature 3-Col Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-grid); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-grid); }
+    .mini-card {
+      background: var(--bg-subtle); border: 1px solid var(--border-default);
+      border-radius: var(--radius-md); padding: 18px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .icon-badge {
+      width: 36px; height: 36px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 17px; font-weight: 800;
+    }
+    .ib-blue { background: var(--brand-50); color: var(--brand-600); border: 1px solid var(--brand-100); }
+    .ib-green { background: var(--emerald-50); color: var(--emerald-600); border: 1px solid color-mix(in srgb, var(--emerald-600) 25%, transparent); }
+    .ib-amber { background: var(--amber-50); color: var(--amber-600); border: 1px solid color-mix(in srgb, var(--amber-600) 25%, transparent); }
+    .ib-violet { background: var(--violet-50); color: var(--violet-600); border: 1px solid color-mix(in srgb, var(--violet-600) 25%, transparent); }
+    .mini-card h3 { font-size: 15px; font-weight: 800; line-height: 1.35; }
+    .mini-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.65; }
+
+    /* Section Header */
+    .sec-head {
+      display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-default);
+    }
+    .sec-num {
+      font-family: var(--font-mono); font-size: 12px; font-weight: 800;
+      color: var(--brand-500); letter-spacing: 0.06em; margin-bottom: 4px;
+    }
+    .sec-title { font-size: 21px; font-weight: 850; letter-spacing: -0.02em; }
+    .sec-sub { font-size: 13.5px; color: var(--text-secondary); margin-top: 4px; }
+
+    /* Charts */
+    .chart-box {
+      background: var(--bg-subtle); border: 1px solid var(--border-default);
+      border-radius: var(--radius-md); padding: 16px; position: relative;
+    }
+    .chart-title { font-size: 14px; font-weight: 800; margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .chart-sub { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
+    .canvas-wrap { position: relative; width: 100%; height: 270px; }
+    .canvas-wrap.tall { height: 310px; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .chart-tooltip {
+      position: absolute; pointer-events: none; z-index: 20;
+      background: var(--text-primary); color: var(--bg-surface);
+      padding: 8px 11px; border-radius: 8px; font-size: 12px; line-height: 1.45;
+      box-shadow: var(--shadow-md); opacity: 0; transition: opacity 0.12s ease;
+      max-width: 240px; font-family: var(--font-mono);
+    }
+
+    /* Table */
+    .table-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .filter-input {
+      height: 36px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--bg-surface);
+      color: var(--text-primary); font-size: 13px; min-width: 220px;
+    }
+    .filter-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip-btn {
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border-default); background: var(--bg-subtle); color: var(--text-secondary);
+    }
+    .chip-btn.active { background: var(--brand-500); color: #FFF; border-color: var(--brand-500); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border-default); border-radius: var(--radius-md); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      text-align: left; padding: 11px 14px; background: var(--bg-subtle);
+      color: var(--text-muted); font-size: 11.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; border-bottom: 1px solid var(--border-default); white-space: nowrap;
+    }
+    td { padding: 12px 14px; border-bottom: 1px solid var(--border-default); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr.highlight-row { background: color-mix(in srgb, var(--brand-50) 65%, var(--bg-surface)); font-weight: 600; }
+    .mono { font-family: var(--font-mono); font-weight: 600; }
+
+    /* Simulator */
+    .sim-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; align-items: start; }
+    .slider-group { display: flex; flex-direction: column; gap: 14px; }
+    .slider-item {
+      background: var(--bg-subtle); border: 1px solid var(--border-default);
+      border-radius: var(--radius-md); padding: 12px 14px;
+    }
+    .slider-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
+    .slider-val { font-family: var(--font-mono); color: var(--brand-600); font-size: 13.5px; }
+    input[type="range"] { width: 100%; accent-color: var(--brand-500); cursor: pointer; }
+    .preset-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .preset-btn {
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      border: 1px solid var(--border-strong); background: var(--bg-surface); color: var(--text-secondary);
+    }
+    .preset-btn:hover { border-color: var(--brand-500); color: var(--brand-600); }
+    .sim-out-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .sim-kpi {
+      background: var(--bg-subtle); border: 1px solid var(--border-default);
+      border-radius: var(--radius-md); padding: 14px;
+    }
+    .sim-kpi .label { font-size: 12px; color: var(--text-muted); font-weight: 600; }
+    .sim-kpi .big { font-family: var(--font-mono); font-size: 22px; font-weight: 900; margin-top: 4px; }
+    .sim-kpi .big.pos { color: var(--emerald-600); }
+    .sim-kpi .big.neg { color: var(--rose-600); }
+
+    /* Timeline */
+    .timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .tl-item {
+      background: var(--bg-subtle); border: 1px solid var(--border-default);
+      border-top: 3px solid var(--brand-500); border-radius: var(--radius-md); padding: 16px;
+    }
+    .tl-year { font-family: var(--font-mono); font-size: 12px; font-weight: 800; color: var(--brand-600); margin-bottom: 6px; }
+    .tl-item h4 { font-size: 14.5px; font-weight: 800; margin-bottom: 8px; }
+    .tl-item p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+    /* Checklist */
+    .dd-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .dd-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px; border-radius: var(--radius-md);
+      background: var(--bg-subtle); border: 1px solid var(--border-default);
+      cursor: pointer; transition: border-color 0.15s ease;
+    }
+    .dd-item:hover { border-color: var(--brand-500); }
+    .dd-item input { margin-top: 4px; width: 17px; height: 17px; accent-color: var(--brand-500); flex-shrink: 0; }
+    .dd-item.checked { opacity: 0.72; background: color-mix(in srgb, var(--emerald-50) 55%, var(--bg-subtle)); }
+    .dd-item h4 { font-size: 13.5px; font-weight: 800; margin-bottom: 4px; }
+    .dd-item p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; }
+
+    /* Sources */
+    .src-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .src-card {
+      display: flex; flex-direction: column; gap: 4px; padding: 14px;
+      border-radius: var(--radius-md); border: 1px solid var(--border-default);
+      background: var(--bg-subtle); transition: border-color 0.15s ease;
+    }
+    .src-card:hover { border-color: var(--brand-500); text-decoration: none; }
+    .src-tag { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--brand-600); }
+    .src-name { font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
+    .src-url { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); word-break: break-all; }
+
+    /* Command Palette Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(4px);
+      display: none; align-items: flex-start; justify-content: center; padding-top: 10vh;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(560px, 92vw); background: var(--bg-surface);
+      border: 1px solid var(--border-strong); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md); overflow: hidden;
+    }
+    .modal-head { padding: 14px 16px; border-bottom: 1px solid var(--border-default); display: flex; gap: 10px; align-items: center; }
+    .modal-input { flex: 1; border: none; outline: none; background: transparent; color: var(--text-primary); font-size: 15px; }
+    .modal-list { max-height: 340px; overflow-y: auto; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+    .modal-item {
+      padding: 10px 12px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 13.5px; color: var(--text-primary); text-align: left;
+    }
+    .modal-item:hover { background: var(--brand-50); color: var(--brand-600); }
+
+    @media (max-width: 1120px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; max-height: none; }
+      .kpi-grid, .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .sim-grid { grid-template-columns: 1fr; }
+      .appbar-pills { display: none; }
+    }
+    @media (max-width: 720px) {
+      .kpi-grid, .grid-2, .timeline, .dd-list, .src-grid { grid-template-columns: 1fr; }
+      .search-trigger { min-width: 0; }
+      .search-trigger span:first-child { display: none; }
+    }
+    @media print {
+      .appbar, .sidebar, .cta-btn, .table-controls, .preset-row { display: none !important; }
+      .shell { display: block; padding: 0; }
+      .card { break-inside: avoid; box-shadow: none; margin-bottom: 16px; }
+    }
+  </style>
+
+<!-- PORTAL_MUI_OPT_CSS_START -->
+ <script id="portalDetailPreferences">
+ (function () {
+ try {
+ var theme = window.localStorage.getItem('mui_portal_theme_v4');
+ theme = (theme || '').replace(/^"|"$/g, '');
+ if (theme === 'dark' || theme === 'light') {
+ document.documentElement.setAttribute('data-theme', theme);
+ }
+ if (window.localStorage.getItem('mui_portal_sidebar_collapsed_v1') === '1') {
+ document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+ }
+ } catch (e) {}
+ })();
+ </script>
+ <style id="portalMuiOptStyle">@media (min-width:1024px){.mui-sidebar{top:72px !important;max-height:none !important;overflow-y:visible !important;padding-bottom:24px !important;gap:10px !important;}html[data-sidebar-collapsed="1"] .mui-sidebar{display:none !important;}html[data-sidebar-collapsed="1"] .layout-shell{grid-template-columns:minmax(0,1fr) !important;}}.sidebar-card{padding:12px 14px !important;flex-shrink:0 !important;}.sidebar-subtitle{margin:4px 0 8px !important;font-size:0.77rem !important;line-height:1.4 !important;}.sidebar-mini-kpis{gap:4px !important;padding-top:8px !important;}.mui-sidebar .mui-nav-list{gap:2px !important;}.mui-ext-nav-link{padding:4px 8px !important;font-size:0.77rem !important;line-height:1.32 !important;}.mui-ext-nav-left > span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}.mui-nav-link{padding:5px 10px !important;font-size:0.80rem !important;}.mui-chip{box-sizing:border-box !important;display:inline-flex !important;flex-wrap:wrap !important;align-items:center !important;max-width:100% !important;min-width:0 !important;white-space:normal !important;height:auto !important;min-height:24px;line-height:1.35 !important;padding:3px 10px !important;overflow-wrap:anywhere !important;word-break:break-word !important;text-align:left !important;}.appbar-left .mui-chip{white-space:nowrap !important;flex-wrap:nowrap !important;max-width:190px !important;overflow:hidden !important;text-overflow:ellipsis !important;display:inline-block !important;}.sidebar-brand-top,.hero-overline,.mui-hero-badges,.kpi-top,.matrix-card-head{flex-wrap:wrap !important;gap:6px !important;max-width:100% !important;min-width:0 !important;}@media (max-width:1023px){.mui-sidebar{width:min(320px,88vw) !important;max-width:88vw !important;box-sizing:border-box !important;overflow-x:hidden !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;}.mui-sidebar .sidebar-card{width:100% !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important;overflow:visible !important;}.co-side-home{padding:4px 10px;min-height:28px;font-size:0.72rem;}.co-hub-btn{min-height:36px;font-size:0.76rem;}.co-hub-pills{grid-template-columns:repeat(2,minmax(0,1fr)) !important;overflow:visible !important;gap:6px;padding:6px;}.co-hub-pill{min-height:38px;padding:7px 10px;font-size:0.78rem;}.co-side-list{max-height:none !important;overflow:visible !important;gap:7px !important;padding:4px 2px !important;margin:0 !important;}.co-hub-item{height:auto !important;min-height:0 !important;padding:9px 10px !important;}}.co-side-nav{margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-subtle,#e2e8f0);}.co-side-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;}.co-side-title{font-size:0.72rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-muted,#64748b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.co-side-home{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:6px;font-size:0.70rem;font-weight:700;text-decoration:none !important;flex-shrink:0;color:#0073E6 !important;background:rgba(0,115,230,0.08);border:1px solid rgba(0,115,230,0.22);transition:all 0.16s cubic-bezier(0.4,0,0.2,1);}.co-side-home:hover{background:rgba(0,115,230,0.15);border-color:#0073E6;}[data-theme="dark"] .co-side-home,html.dark .co-side-home{color:#66B2FF !important;background:rgba(51,153,255,0.14);border-color:rgba(51,153,255,0.3);}.co-side-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}.co-hub-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 8px;border-radius:8px;font-size:0.74rem;font-weight:700;border:1px solid var(--border-default,#cbd5e1);background:var(--bg-paper,#ffffff);color:var(--text-primary,#0f172a) !important;text-decoration:none !important;cursor:pointer;transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),border-color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1),color 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-btn:hover{border-color:#3399FF;color:#0073E6 !important;background:rgba(0,115,230,0.06);transform:translateY(-1px);}.co-hub-btn:active{transform:translateY(0) scale(0.98);}.co-hub-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:5px;border-radius:10px;background:var(--bg-subtle,#f1f5f9);border:1px solid var(--border-subtle,#e2e8f0);margin-bottom:10px;}.co-hub-pill{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:6px 10px;border-radius:8px;font-size:0.76rem;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--text-secondary,#475569);transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-pill[data-co-cat="ALL"]{grid-column:1 / -1;}.co-hub-pill:not(.active):hover{color:var(--text-primary,#0f172a);background:rgba(255,255,255,0.55);}[data-theme="dark"] .co-hub-pill:not(.active):hover,html.dark .co-hub-pill:not(.active):hover{color:#F8FAFC;background:rgba(255,255,255,0.06);}.co-hub-pill.active{background:var(--bg-paper,#ffffff);color:#0073E6;box-shadow:0 1px 3px rgba(15,25,36,0.12);}[data-theme="dark"] .co-hub-pill.active,html.dark .co-hub-pill.active{color:#66B2FF;}.co-side-list{display:flex;flex-direction:column;gap:6px;max-height:none !important;overflow:visible !important;padding:4px 2px;margin:0;}.co-hub-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;border:1px solid var(--border-subtle,#e2e8f0);background:var(--bg-paper,#ffffff);text-decoration:none !important;min-width:0;transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),border-color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-item.co-hub-hidden{display:none !important;}.co-hub-item:hover{border-color:#3399FF;background:rgba(0,115,230,0.05);transform:translateY(-1px);}.co-hub-item:active{transform:translateY(0) scale(0.99);}.co-hub-item.active{border-color:#0073E6;background:rgba(0,115,230,0.08);box-shadow:0 0 0 1px #0073E6,0 2px 8px rgba(0,115,230,0.14);}[data-theme="dark"] .co-hub-item.active,html.dark .co-hub-item.active{border-color:#3399FF;background:rgba(51,153,255,0.14);box-shadow:0 0 0 1px #3399FF,0 2px 8px rgba(0,115,230,0.24);}.co-hub-ticker{flex-shrink:0;width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:0.66rem;font-weight:800;background:rgba(0,115,230,0.09) !important;color:#0073E6 !important;border:1px solid rgba(0,115,230,0.22) !important;transition:all 0.16s cubic-bezier(0.4,0,0.2,1);}[data-theme="dark"] .co-hub-ticker,html.dark .co-hub-ticker{background:rgba(51,153,255,0.14) !important;color:#66B2FF !important;border-color:rgba(51,153,255,0.28) !important;}.co-hub-item.active .co-hub-ticker{background:linear-gradient(180deg,#0073E6 0%,#0059B2 100%) !important;color:#FFFFFF !important;border-color:#0059B2 !important;}.co-hub-info{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1;}.co-hub-title{font-size:0.73rem;font-weight:700;line-height:1.3;color:var(--text-primary,#0f172a) !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}.co-hub-meta{font-size:0.63rem;color:var(--text-muted,#64748b) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}main > section,.section-block,.mui-section{content-visibility:visible !important;contain-intrinsic-size:none !important;}@media (max-width:720px){html,body{overflow-x:hidden;max-width:100vw;}.mui-chip,.mui-segmented button,.cite-link{white-space:normal !important;max-width:100%;overflow-wrap:anywhere;}.mui-input-outlined{max-width:100%;min-width:0;}.mui-appbar{padding:0 12px !important;}.mui-sidebar .mui-nav-link,.mui-sidebar .mui-ext-nav-link{min-height:36px;}}@media (max-width:440px){.appbar-left .mui-chip{display:none !important;}}</style>
+ <style id="portalDetailChrome">html{--portal-detail-width:1560px;--portal-detail-gutter:20px}.mui-appbar{position:sticky!important;top:0!important;height:60px!important;z-index:1100!important;padding:0!important;background:var(--bg-appbar,rgba(255,255,255,.92))!important;border-bottom:1px solid var(--border-subtle,#dce5ef)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.mui-appbar .mui-appbar-inner{display:flex!important;justify-content:space-between;align-items:center;gap:12px;box-sizing:border-box;width:100%;max-width:var(--portal-detail-width);height:100%;padding:0 var(--portal-detail-gutter)!important;margin:0 auto}.mui-appbar .appbar-left,.mui-appbar .appbar-right{display:flex;align-items:center;gap:8px;min-width:0}.mui-appbar .appbar-left{flex:1}.mui-appbar .appbar-right{flex-shrink:0}.mui-appbar:is(.breadcrumbs,.appbar-breadcrumb){display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;font-size:.85rem}.mui-appbar:is(.crumb-current,.appbar-breadcrumb-cur){overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:700}.mui-appbar:is(#sidebarToggleBtn,#drawerToggleBtn,#appbarThemeBtn,#themeToggle){display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 34px;width:34px!important;height:34px!important;padding:0!important;border-radius:10px!important;border:1px solid var(--border-subtle,#dce5ef)!important;background:var(--bg-paper,#fff)!important;color:var(--text-secondary,#334155)!important;cursor:pointer}.mui-appbar:is(#sidebarToggleBtn,#drawerToggleBtn,#appbarThemeBtn,#themeToggle):hover{color:var(--mui-primary-lighter,#0073e6)!important;border-color:var(--mui-primary-lighter,#0073e6)!important}.mui-appbar #langSwitchGroup{display:inline-flex!important;align-items:center;gap:2px;height:34px;padding:2px!important;border-radius:10px;background:var(--bg-subtle,#f1f5f9);border:1px solid var(--border-subtle,#dce5ef);flex-shrink:0}.mui-appbar #langSwitchGroup button{height:28px;padding:0 10px!important;border:0;border-radius:7px;font:inherit;font-size:.76rem;font-weight:700;background:transparent;color:var(--text-secondary,#334155);cursor:pointer;white-space:nowrap}.mui-appbar #langSwitchGroup button.active{background:var(--bg-paper,#fff);color:var(--mui-primary-lighter,#0059b2);box-shadow:0 1px 3px rgba(15,25,36,.12)}.mui-appbar .quick-search-wrap{position:relative;width:220px;flex-shrink:0}.mui-appbar .quick-search-input{width:100%;height:34px;border-radius:10px;background:var(--bg-paper,#fff);border:1px solid var(--border-subtle,#dce5ef);color:var(--text-primary,#0f1924)}#appbarThemeLabel{display:none!important}main code:not(pre code){font:inherit;color:inherit;background:none;border:0;padding:0;box-shadow:none}#muiSidebar .sidebar-card{border-radius:14px;border:1px solid var(--border-subtle,#dce5ef);background:var(--bg-paper,#fff);box-shadow:var(--shadow-card,0 1px 3px rgba(15,25,36,.05))}#muiSidebar .portal-reading-tools{display:flex;flex-direction:column;gap:8px}#muiSidebar .portal-reading-tools .side-theme-group,#muiSidebar .portal-reading-tools .side-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#muiSidebar .portal-reading-tools button{font:inherit;font-size:.76rem;min-height:30px;color:var(--text-secondary,#334155);border:1px solid var(--border-subtle,#dce5ef);border-radius:8px;background:var(--bg-subtle,#f1f5f9);cursor:pointer}#muiSidebar .portal-reading-tools button[aria-pressed="true"],#muiSidebar .portal-reading-tools button:hover{color:var(--mui-primary-lighter,#0059b2);border-color:var(--mui-primary-lighter,#0073e6)}#muiSidebar .portal-reading-tools button svg{margin-right:4px;vertical-align:middle}.portal-detail-extras{display:flex;flex-wrap:wrap;gap:5px}.portal-detail-extras:empty{display:none}#portalDetailBackdrop{display:none;position:fixed;inset:0;z-index:1190;background:rgba(9,13,22,.5)}@media(min-width:1024px){html .layout-shell{grid-template-columns:280px minmax(0,1fr)!important}html[data-sidebar-collapsed="1"] .layout-shell{grid-template-columns:minmax(0,1fr)!important;box-sizing:border-box;width:100%!important;max-width:var(--portal-detail-width)!important;margin-inline:auto!important;padding-inline:var(--portal-detail-gutter)!important}#muiSidebar{position:static!important;align-self:start;width:auto!important;transform:none!important;height:auto!important;max-height:none!important;overflow:visible!important;z-index:auto!important}html[data-sidebar-collapsed="1"] #muiSidebar{display:none!important}}@media(max-width:1023px){html .layout-shell{grid-template-columns:minmax(0,1fr)!important}#muiSidebar{position:fixed!important;inset:0 auto 0 0!important;width:min(320px,88vw)!important;max-height:100dvh!important;z-index:1200!important;display:flex!important;padding:16px 12px!important;background:var(--bg-paper-solid,var(--bg-canvas,#fff));transform:translateX(-104%)!important;visibility:hidden;transition:transform .24s ease,visibility .24s;overflow:auto!important}body.portal-detail-drawer #muiSidebar{transform:translateX(0)!important;visibility:visible}body.portal-detail-drawer #portalDetailBackdrop{display:block}}@media(max-width:850px){.mui-appbar .mui-appbar-inner{padding:0 12px!important}.mui-appbar .appbar-left .mui-chip{display:none!important}}@media(max-width:760px){.mui-appbar .quick-search-wrap{display:none!important}}@media print{.mui-appbar,#muiSidebar,#portalDetailBackdrop{display:none!important}}</style>
+ <script id="portalDetailMenu">
+ (function () {
+ var root = document.documentElement;
+ var sidebarKey = 'mui_portal_sidebar_collapsed_v1';
+ var wide = matchMedia('(min-width:1024px)');
+ function setCollapsed(active) {
+ if (active) root.setAttribute('data-sidebar-collapsed', '1');
+ else root.removeAttribute('data-sidebar-collapsed');
+ }
+ function syncSidebar() {
+ try { setCollapsed(localStorage.getItem(sidebarKey) === '1'); } catch (error) {}
+ }
+ function closeDrawer() {
+ if (document.body) document.body.classList.remove('portal-detail-drawer');
+ updateSidebarButton();
+ }
+ function updateSidebarButton() {
+ var control = document.querySelector('.mui-appbar :is(#sidebarToggleBtn,#drawerToggleBtn)');
+ if (!control) return;
+ var expanded = wide.matches ? root.getAttribute('data-sidebar-collapsed') !== '1'
+ : document.body.classList.contains('portal-detail-drawer');
+ control.setAttribute('aria-expanded', String(expanded));
+ control.setAttribute('aria-controls', 'muiSidebar');
+ }
+ function syncMenu() {
+ var zh = document.getElementById('langZhBtn');
+ var en = document.getElementById('langEnBtn');
+ if (!zh || !en) return;
+ var english = en.classList.contains('active') || (!zh.classList.contains('active') && root.lang === 'en');
+ if (root.lang !== (english ? 'en' : 'zh-CN')) root.lang = english ? 'en' : 'zh-CN';
+ zh.setAttribute('aria-pressed', String(!english));
+ en.setAttribute('aria-pressed', String(english));
+ var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+ document.querySelectorAll('#muiSidebar [data-portal-theme],#muiSidebar [data-side-theme]').forEach(function (button) {
+ var pressed = (button.dataset.portalTheme || button.dataset.sideTheme) === theme;
+ button.setAttribute('aria-pressed', String(pressed));
+ });
+ for (var id of ['sideThemeLightBtn','sideThemeDarkBtn']) {
+ var button = document.getElementById(id);
+ if (button) button.setAttribute('aria-pressed', String(id === (theme === 'dark' ? 'sideThemeDarkBtn' : 'sideThemeLightBtn')));
+ }
+ document.querySelectorAll('#companySubfolderHub [data-i18n-zh],.portal-reading-tools [data-portal-zh],.portal-menu-text').forEach(function (node) {
+ var label = node.getAttribute(english ? 'data-portal-en' : 'data-portal-zh')
+ || node.getAttribute(english ? 'data-i18n-en' : 'data-i18n-zh');
+ if (label && node.textContent !== label) node.textContent = label;
+ });
+ var themeButton = document.querySelector('.mui-appbar :is(#appbarThemeBtn,#themeToggle)');
+ if (themeButton) {
+ var themeLabel = english ? (theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')
+ : (theme === 'dark' ? '切换浅色模式' : '切换深色模式');
+ themeButton.setAttribute('aria-label', themeLabel);
+ themeButton.title = themeLabel;
+ }
+ updateSidebarButton();
+ }
+ function addTools() {
+ var sidebar = document.getElementById('muiSidebar');
+ if (!sidebar) return;
+ var tools = sidebar.querySelector('.sidebar-actions') || document.getElementById('portalReadingTools');
+ if (!tools) return;
+ tools.classList.add('portal-reading-tools');
+ var extras = document.createElement('div');
+ extras.className = 'portal-detail-extras';
+ var controls = document.querySelectorAll('.mui-appbar :is(#appbarDensityBtn,#densityComfortBtn,#densityCompactBtn,#densityComfBtn,#densityCompBtn)');
+ controls.forEach(function (button) { extras.appendChild(button); });
+ if (extras.childElementCount) tools.appendChild(extras);
+ }
+ syncSidebar();
+ document.addEventListener('click', function (event) {
+ var toggle = event.target.closest('.mui-appbar :is(#sidebarToggleBtn,#drawerToggleBtn)');
+ if (toggle) {
+ event.preventDefault();
+ event.stopImmediatePropagation();
+ if (wide.matches) {
+ var collapsed = root.getAttribute('data-sidebar-collapsed') !== '1';
+ setCollapsed(collapsed);
+ try { localStorage.setItem(sidebarKey, collapsed ? '1' : '0'); } catch (error) {}
+ window.dispatchEvent(new Event('resize'));
+ } else document.body.classList.toggle('portal-detail-drawer');
+ updateSidebarButton();
+ return;
+ }
+ if (event.target.closest('#portalDetailBackdrop,#muiSidebar .mui-nav-link')) closeDrawer();
+ var mode = event.target.closest('[data-portal-theme]');
+ if (mode && (root.getAttribute('data-theme') || 'light') !== mode.dataset.portalTheme) {
+ document.querySelector('.mui-appbar :is(#appbarThemeBtn,#themeToggle)')?.click();
+ }
+ if (event.target.closest('[data-portal-print]')) window.print();
+ if (event.target.closest('[data-portal-export]')) {
+ var original = document.getElementById('exportHtmlBtn') || document.getElementById('sideExportBtn');
+ if (original) original.click();
+ else {
+ var url = URL.createObjectURL(new Blob(['<!doctype html>', root.outerHTML], {type:'text/html;charset=utf-8'}));
+ var link = document.createElement('a');
+ link.href = url;
+ link.download = location.pathname.split('/').pop() || 'report.html';
+ link.click();
+ setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+ }
+ }
+ if (event.target.closest('#langZhBtn,#langEnBtn')) queueMicrotask(syncMenu);
+ }, true);
+ window.addEventListener('storage', function (event) {
+ if (event.key === sidebarKey) syncSidebar();
+ });
+ document.addEventListener('keydown', function (event) {
+ if (event.key === 'Escape') closeDrawer();
+ });
+ wide.addEventListener('change', closeDrawer);
+ document.addEventListener('DOMContentLoaded', function () {
+ addTools();
+ var en = document.getElementById('langEnBtn');
+ var observer = new MutationObserver(syncMenu);
+ observer.observe(root, {attributes:true,attributeFilter:['lang','data-lang','data-theme','data-sidebar-collapsed']});
+ if (en) observer.observe(en, {attributes:true,attributeFilter:['class']});
+ syncMenu();
+ });
+ })();
+ </script>
+
+ <script id="portalReportProse">
+ (function () {
+ 'use strict';
+ var markup = /<a\s+([^<>]*\bclass=["']cite-link["'][^<>]*)>([^<>]*)<\/a>|<(em|strong|code)>([^<>]*)<\/\3>|\*\*([^*\r\n]+)\*\*|`([^`\r\n]+)`|(?<![\w*])\*(\S(?:[^*\r\n]*?\S)?)\*(?![\w*])/gi;
+ var skip = 'a, code, pre, script, style, textarea, template, [contenteditable]';
+
+ function makeCitation(attributes, label) {
+ var href = /(?:^|\s)href=(?:"([^"]+)"|'([^']+)')/i.exec(attributes);
+ if (!href) return null;
+ var url;
+ try { url = new URL((href[1] || href[2]).replace(/&amp;/g, '&')); }
+ catch (error) { return null; }
+ if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+ var link = document.createElement('a');
+ link.className = 'cite-link';
+ link.href = url.href;
+ link.target = '_blank';
+ link.rel = 'noopener noreferrer';
+ link.textContent = label.replace(/&amp;/g, '&');
+ return link;
+ }
+
+ function formatText(node) {
+ var value = node.nodeValue;
+ markup.lastIndex = 0;
+ if (!markup.test(value) || !node.parentElement || node.parentElement.closest(skip)) return;
+ markup.lastIndex = 0;
+ var result = document.createDocumentFragment(), offset = 0, match;
+ while ((match = markup.exec(value))) {
+ var element = null;
+ if (match[1]) {
+ element = makeCitation(match[1], match[2]);
+ } else if (match[6]) {
+ element = document.createTextNode(match[6]);
+ } else {
+ element = document.createElement(match[3] ? match[3].toLowerCase() : match[7] ? 'em' : 'strong');
+ element.textContent = match[4] || match[5] || match[7] || '';
+ }
+ if (!element) continue;
+ result.append(value.slice(offset, match.index), element);
+ offset = markup.lastIndex;
+ }
+ if (!offset) return;
+ result.append(value.slice(offset));
+ node.replaceWith(result);
+ }
+
+ function formatVisibleReportProse(root) {
+ if (root.nodeType === Node.TEXT_NODE) { formatText(root); return; }
+ if (root.nodeType !== Node.ELEMENT_NODE || root.closest(skip)) return;
+ var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+ var pending = [], node;
+ while ((node = walker.nextNode())) pending.push(node);
+ pending.forEach(formatText);
+ }
+
+ document.addEventListener('DOMContentLoaded', function () {
+ var main = document.querySelector('main');
+ if (!main) return;
+ formatVisibleReportProse(main);
+ new MutationObserver(function (changes) {
+ changes.forEach(function (change) {
+ if (change.type === 'characterData') formatText(change.target);
+ else change.addedNodes.forEach(formatVisibleReportProse);
+ });
+ }).observe(main, {subtree:true, childList:true, characterData:true});
+ });
+ })();
+ </script>
+<!-- PORTAL_MUI_OPT_CSS_END -->
+  <link rel="stylesheet" href="../assets/site-header.css" />
+  <link rel="stylesheet" href="../assets/report-sidebar.css" />
+  <script src="../assets/reports-catalog.js"></script>
+
+<style id="ananTemplate3Compat">
+  #muiSidebar.mui-sidebar .side-card { background: var(--rs-bg) !important; border: 1px solid var(--rs-border) !important; border-radius: 14px !important; padding: 14px !important; box-shadow: var(--rs-shadow) !important; }
+  #muiSidebar.mui-sidebar .toc-list { display: flex !important; flex-direction: column !important; gap: 3px !important; }
+  #muiSidebar.mui-sidebar .toc-link { display: flex !important; align-items: center !important; gap: 8px !important; padding: 7px 10px !important; border-radius: 9px !important; font-size: 0.80rem !important; font-weight: 600 !important; text-decoration: none !important; }
+</style>
+</head>
+<body>
+<div id="portalDetailBackdrop" aria-hidden="true"></div>
+  <!-- Sticky MUI AppBar -->
+  <header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
+  <script src="../assets/site-header.js"></script>
+  <div style="display:none;" aria-hidden="true">
+    <button type="button" id="toggleSidebar"></button>
+    <button type="button" id="openCmd"></button>
+    <button type="button" id="toggleDensity"></button>
+    <button type="button" id="toggleTheme"></button>
+    <button type="button" data-set-lang="zh" id="compatLangZh"></button>
+    <button type="button" data-set-lang="en" id="compatLangEn"></button>
+  </div>
+  <script>
+  (function () {
+    function bridgeTemplate3() {
+      var zhBtn = document.getElementById('langZhBtn');
+      var enBtn = document.getElementById('langEnBtn');
+      var cZh = document.getElementById('compatLangZh');
+      var cEn = document.getElementById('compatLangEn');
+      function syncLang(target) {
+        if (target === 'en' && cEn) cEn.click();
+        else if (target === 'zh' && cZh) cZh.click();
+        document.documentElement.setAttribute('data-lang', target);
+        document.documentElement.setAttribute('lang', target === 'en' ? 'en' : 'zh-CN');
+        if (zhBtn && enBtn) {
+          zhBtn.classList.toggle('active', target === 'zh');
+          enBtn.classList.toggle('active', target === 'en');
+          zhBtn.setAttribute('aria-pressed', String(target === 'zh'));
+          enBtn.setAttribute('aria-pressed', String(target === 'en'));
+        }
+      }
+      if (zhBtn) zhBtn.addEventListener('click', function () { syncLang('zh'); });
+      if (enBtn) enBtn.addEventListener('click', function () { syncLang('en'); });
+      var initLang = document.documentElement.getAttribute('data-lang');
+      if (initLang === 'en') setTimeout(function () { syncLang('en'); }, 20);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bridgeTemplate3);
+    else bridgeTemplate3();
+  })();
+  </script>
+
+
+  <div class="shell" id="appShell">
+    <!-- Left Sidebar -->
+    <aside id="muiSidebar" class="mui-sidebar sidebar" aria-label="研究章节目录与站点导航">
+      <div class="side-card sidebar-card">
+        <span class="pill pill-blue">NASDAQ: RKLB · END-TO-END SPACE</span>
+        <h2 class="side-title" data-i18n="sideTitle">Rocket Lab (RKLB) 深度研报中枢</h2>
+        <p class="side-desc" data-i18n="sideDesc">
+          Electron 百发里程碑 × 空间系统占比 80% × Neutron 中型复用火箭 × 80 亿美元并购 Iridium 打造全栈太空巨头
+        </p>
+        <div class="side-kv">
+          <span data-i18n="kvPrice">收盘价 (12/03)</span>
+          <strong class="pos">$60.13 (+2.68%)</strong>
+        </div>
+        <div class="side-kv">
+          <span data-i18n="kvQ3">Q3'26 营收 / 毛利</span>
+          <strong>$267.8M · 38.4%</strong>
+        </div>
+        <div class="side-kv">
+          <span data-i18n="kvCash">账面现金 / 在手订单</span>
+          <strong class="pos">$4.45B · $3.57B</strong>
+        </div>
+        <div class="side-kv">
+          <span data-i18n="kvElec">Electron 发射 / 连胜</span>
+          <strong>101 次 · 59 连胜</strong>
+        </div>
+      </div>
+
+      <div class="side-card sidebar-card">
+        
+<div class="co-side-nav" id="companySubfolderHub" data-series-rendered="zh|__default__" data-default-cap="当前激活：Rocket Lab (NASDAQ: RKLB) 深度投研中枢（Electron 百发、Neutron 与 Iridium 并购）（商业模式 · 产品与服务 · 财报分析）。"><div class="co-series-head"><span class="co-series-title">火箭实验室 · 系列总览</span><span class="co-series-pill">12/12 ALL LIVE</span></div><div class="co-series-grid"><a class="co-series-num" href="./drv_rklb_01.html" title="火箭实验室 Rocket Lab 企业文化与组织架构深度研究报告" data-cap="当前激活：火箭实验室 Rocket Lab 企业文化与组织架构深度研究报告（企业文化）。">01</a><a class="co-series-num" href="./drv_rklb_02.html" title="火箭实验室 Rocket Lab 企业文化与组织操作系统" data-cap="当前激活：火箭实验室 Rocket Lab 企业文化与组织操作系统（企业文化）。">02</a><a class="co-series-num" href="./drv_rklb_03.html" title="Rocket Lab 2026–2032 未来战略与新增长曲线观测站" data-cap="当前激活：Rocket Lab 2026–2032 未来战略与新增长曲线观测站（商业模式）。">03</a><a class="co-series-num" href="./drv_rklb_04.html" title="火箭实验室 Rocket Lab (RKLB) 商业模式架构深度拆解" data-cap="当前激活：火箭实验室 Rocket Lab (RKLB) 商业模式架构深度拆解（商业模式）。">04</a><a class="co-series-num" href="./drv_rklb_05.html" title="火箭实验室 Rocket Lab 企业文化与组织架构深度研究报告" data-cap="当前激活：火箭实验室 Rocket Lab 企业文化与组织架构深度研究报告（企业文化）。">05</a><a class="co-series-num" href="./drv_rklb_06.html" title="火箭实验室 Rocket Lab 企业文化与组织操作系统" data-cap="当前激活：火箭实验室 Rocket Lab 企业文化与组织操作系统（企业文化）。">06</a><a class="co-series-num" href="./drv_rklb_07.html" title="Rocket Lab 2026–2032 未来战略与新增长曲线观测站" data-cap="当前激活：Rocket Lab 2026–2032 未来战略与新增长曲线观测站（商业模式）。">07</a><a class="co-series-num" href="./drv_rklb_08.html" title="火箭实验室 Rocket Lab (RKLB) 商业模式架构深度拆解" data-cap="当前激活：火箭实验室 Rocket Lab (RKLB) 商业模式架构深度拆解（商业模式）。">08</a><a class="co-series-num" href="./drv_rklb_09.html" title="Rocket Lab (RKLB) 全线 12 款核心产品与服务深度商业研报中枢（Electron·Neutron·HASTE·P…" data-cap="当前激活：Rocket Lab (RKLB) 全线 12 款核心产品与服务深度商业研报中枢（Electron·Neutron·HASTE·P…（产品与服务 · 商业模式）。">09</a><a class="co-series-num" href="./drv_rklb_10.html" title="Rocket Lab (NASDAQ: RKLB) 全量 24 位高管与独立董事会深度研报中枢（Sir Peter Beck·Sp…" data-cap="当前激活：Rocket Lab (NASDAQ: RKLB) 全量 24 位高管与独立董事会深度研报中枢（Sir Peter Beck·Sp…（高管与董事）。">10</a><a class="co-series-num" href="./drv_rklb_11.html" title="Rocket Lab Corporation (NASDAQ: RKLB) 深度商业分析与端到端航天架构研究报告（MUI 数据中心）" data-cap="当前激活：Rocket Lab Corporation (NASDAQ: RKLB) 深度商业分析与端到端航天架构研究报告（MUI 数据中心）（商业模式 · 企业文化 · 财报分析）。">11</a><a class="co-series-num is-active" href="#" title="Rocket Lab (NASDAQ: RKLB) 深度投研中枢（Electron 百发、Neutron 与 Iridium 并购）" data-cap="当前激活：Rocket Lab (NASDAQ: RKLB) 深度投研中枢（Electron 百发、Neutron 与 Iridium 并购）（商业模式 · 产品与服务 · 财报分析）。" aria-current="page">12</a></div><div class="co-series-caption" id="co-series-cap">当前激活：Rocket Lab (NASDAQ: RKLB) 深度投研中枢（Electron 百发、Neutron 与 Iridium 并购）（商业模式 · 产品与服务 · 财报分析）。</div><div class="co-series-foot"><a href="../index.html" class="co-series-link">← 首页</a><a href="../google-executives.html?company=rklb" class="co-series-link">全部 12 份目录 →</a></div></div>
+
+      <div class="nav-divider"></div>
+<div class="toc-heading" data-i18n="tocHead">核心研究章节 (00 – 07)</div>
+        <nav class="toc-list" id="tocNav">
+          <a href="#sec-00" class="toc-link active"><span class="toc-num">00</span><span data-i18n="t00">执行摘要与核心财务指标</span></a>
+          <a href="#sec-01" class="toc-link"><span class="toc-num">01</span><span data-i18n="t01">双引擎业务与 $3.57B 订单</span></a>
+          <a href="#sec-02" class="toc-link"><span class="toc-num">02</span><span data-i18n="t02">垂直整合护城河与五维雷达</span></a>
+          <a href="#sec-03" class="toc-link"><span class="toc-num">03</span><span data-i18n="t03">全球商业航天龙头横评榜</span></a>
+          <a href="#sec-04" class="toc-link"><span class="toc-num">04</span><span data-i18n="t04">六年增长与估值模拟器</span></a>
+          <a href="#sec-05" class="toc-link"><span class="toc-num">05</span><span data-i18n="t05">火箭演进与 Iridium 并购路线</span></a>
+          <a href="#sec-06" class="toc-link"><span class="toc-num">06</span><span data-i18n="t06">Rocket Lab 投资尽调核查清单</span></a>
+          <a href="#sec-07" class="toc-link"><span class="toc-num">07</span><span data-i18n="t07">SEC 财报与行业信源索引</span></a>
+        </nav>
+      </div>
+
+      <div class="side-card sidebar-card">
+        <div class="toc-heading" data-i18n="toolsHead">外观与导出工具</div>
+        <div class="tool-grid">
+          <button class="tool-btn" id="btnLight" data-i18n="btnLight">☀ 浅色模式</button>
+          <button class="tool-btn" id="btnDark" data-i18n="btnDark">☾ 深色模式</button>
+          <button class="tool-btn" id="btnExport" data-i18n="btnExport">↓ 导出 JSON</button>
+          <button class="tool-btn" id="btnPrint" data-i18n="btnPrint">⎙ 打印 / PDF</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Research Canvas -->
+    <main class="main">
+      <!-- Top KPI Strip -->
+      <section class="card">
+        <div class="kpi-header">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="pill pill-blue">ROCKET LAB CORP. · NASDAQ: RKLB</span>
+            <span style="font-size:13px;font-weight:700;color:var(--text-secondary);" data-i18n="dateAnchor">
+              基准日：2026-12-04（Q3'26 8-K & FY25 10-K）
+            </span>
+          </div>
+          <a href="#sec-04" class="cta-btn" data-i18n="jumpSim">跳转 2028E 备考估值模拟器 ↓</a>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="k1Lbl">RKLB 股价 / 总市值 / 52周区间</div>
+            <div class="kpi-val">$60.13 · $37.98B</div>
+            <div class="kpi-sub">
+              <span>52W: $42.12–$151.00</span>
+              <a class="cite-chip" href="https://investors.rocketlabcorp.com/" target="_blank" rel="noopener">IR ↗</a>
+            </div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="k2Lbl">Q3 2026 单季营收 / 同比增速</div>
+            <div class="kpi-val">$267.8M (+73% YoY)</div>
+            <div class="kpi-sub">
+              <span data-i18n="k2Sub">Q4 指引 $270M–$290M</span>
+              <a class="cite-chip" href="https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-third-quarter-2026-financial-results-posts" target="_blank" rel="noopener">Q3'26 ↗</a>
+            </div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="k3Lbl">在手订单 Backlog / 环比暴增</div>
+            <div class="kpi-val">$3.57B (+52% QoQ)</div>
+            <div class="kpi-sub">
+              <span data-i18n="k3Sub">含 117 次发射 (16 发 Neutron)</span>
+              <a class="cite-chip" href="https://www.orbitalpha.cloud/results/rklb-q3-2026" target="_blank" rel="noopener">8-K ↗</a>
+            </div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label" data-i18n="k4Lbl">现金储备 / 经营现金流转正</div>
+            <div class="kpi-val">$4.45B · OCF +$7.2M</div>
+            <div class="kpi-sub">
+              <span data-i18n="k4Sub">已全额备齐 Iridium 并购现金</span>
+              <a class="cite-chip" href="https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-fully-funds-iridium-acquisition-including-completion" target="_blank" rel="noopener">ATM ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 00: Executive Summary -->
+      <section class="card" id="sec-00">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="pill pill-blue" data-i18n="badgeModel">商业模式定评：紧随 SpaceX 之后的全球第二大“发射 + 制造 + 星座运营”垂直整合太空巨头</span>
+          <span class="pill pill-green" data-i18n="badgeMile">2026 里程碑：Electron 百发达成 · 单季 OCF 转正 · 80 亿美元并购 Iridium 获批推进</span>
+        </div>
+        <div class="eyebrow">EQUITY RESEARCH MONOGRAPH · ROCKET LAB CORPORATION (NASDAQ: RKLB) · END-TO-END SPACE</div>
+        <h1 class="hero-title" data-i18n="heroTitle">
+          Rocket Lab (NASDAQ: RKLB)：<span class="grad-text">从百发 Electron 到 80 亿美元并购 Iridium，构建全栈商业航天帝国</span>
+        </h1>
+        <p class="lead-p" data-i18n="heroLead">
+          由新西兰工程师 Sir Peter Beck 创立的 <strong>Rocket Lab Corporation（NASDAQ: RKLB）</strong> 已彻底跳出“单一小型火箭发射商”的早期标签，成长为全球唯二具备“火箭发射 + 卫星整星与核心载荷制造 + 即将并表的全球通信星座运营”三层闭环的端到端太空龙头。2026 年 11 月公布的 Q3 2026 财报见证了公司连续第六个季度刷新营收纪录：单季营收同比暴涨 <strong>73%</strong> 至 <strong>$267.8M</strong>，其中空间系统（Space Systems）贡献 <strong>$214.8M（占比 80.2%）</strong>；Non-GAAP 毛利率达 <strong>38.4%</strong>，GAAP 经营性现金流历史性转正至 <strong>+$7.2M</strong>，在手订单单季飙升 $1.2B（+52% QoQ）至创纪录的 <strong>$3.57B</strong>
+          <a class="cite-chip" href="https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-third-quarter-2026-financial-results-posts" target="_blank" rel="noopener">Q3 2026 8-K ↗</a>。与此同时，公司于 2026 年 11 月 14 日完成 Electron 火箭第 <strong>100 次发射</strong>（创商业火箭最快百发纪录，59 连胜），并通过 $1.944B ATM 增发全额筹足 <strong>$8.0B 企业价值并购 Iridium Communications</strong> 所需现金（预计 2027 年中交割），账面现金高达 <strong>$4.45B</strong>
+          <a class="cite-chip" href="https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-hits-100-electron-launches-fastest-commercial-rocket" target="_blank" rel="noopener">Electron #100 ↗</a>。
+        </p>
+
+        <div class="grid-3">
+          <div class="mini-card">
+            <div class="icon-badge ib-blue">🚀</div>
+            <h3 data-i18n="c01Title">1. Electron 绝对统治 + Neutron 破局中型运力</h3>
+            <p data-i18n="c01Body">Electron 累计 101 次发射（96/100 历史成功率、59 连胜）及 HASTE 高超声速测试构筑了全球小型发射垄断壁垒；13 吨级可复用中型火箭 Neutron 首飞箭体已运抵 LC-3，虽推迟至不早于 2027 年首飞，但 Q3 单季新签超 $515M 合同，在手订单已达 16 发。</p>
+          </div>
+          <div class="mini-card">
+            <div class="icon-badge ib-green">🛰</div>
+            <h3 data-i18n="c02Title">2. 空间系统占营收 80%：美国国防 SDA 核心主承包商</h3>
+            <p data-i18n="c02Body">先后吞并 GEOST（$275M，光电红外载荷）与 Mynaric（$155.3M，星间激光通信终端）后，Rocket Lab 手握美国太空发展局（SDA）$1.3B 卫星主承包合同（36 颗卫星，含 $816M Tranche 3 大单），同时为 NASA 火星 ESCAPADE 任务交付双星，毛利率跃升至 38.4%。</p>
+          </div>
+          <div class="mini-card">
+            <div class="icon-badge ib-amber">📡</div>
+            <h3 data-i18n="c03Title">3. $8.0B 并购 Iridium：从硬件承包商跃迁为高现金流运营商</h3>
+            <p data-i18n="c03Body">2026 年 6 月宣布以 $54/股（$27 现金 + 换股，EV 约 $8.0B）收购铱星 Iridium，已获 Iridium 股东压倒性通过并完成 $1.944B ATM 融资。交割后将直接获得 L 波段全球频谱、D2D/IoT/PNT 网络与稳定自由现金流，但需关注整合与股本稀释。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 01: Segments & Backlog -->
+      <section class="card" id="sec-01">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">CHAPTER 01</div>
+            <h2 class="sec-title" data-i18n="s1Title">双引擎业务拆解与 $3.57B 在手订单爆发</h2>
+            <p class="sec-sub" data-i18n="s1Sub">空间系统（80.2%）成为利润与订单主引擎，发射服务（19.8%）提供稀缺的轨道准入权与 Neutron 期权</p>
+          </div>
+          <span class="pill pill-violet">Q4'26E Rev: $270M–$290M · Non-GAAP GM 39%–41%</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="chart-box">
+            <div class="chart-title">
+              <span data-i18n="ch1Title">Q3 2026 营收结构拆解 ($267.8M)</span>
+              <span class="pill pill-blue">80.2% Space Systems</span>
+            </div>
+            <div class="chart-sub" data-i18n="ch1Sub">悬停查看各板块收入、同比增速与核心驱动因素</div>
+            <div class="canvas-wrap">
+              <canvas id="segmentChart"></canvas>
+              <div class="chart-tooltip" id="tipSegment"></div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-title">
+              <span data-i18n="ch2Title">在手订单 Backlog 阶跃式扩张 ($B)</span>
+              <span class="pill pill-green">+52% QoQ in Q3'26</span>
+            </div>
+            <div class="chart-sub" data-i18n="ch2Sub">从 FY2024 年末 $1.07B 飙升至 Q3 2026 的 $3.57B（含 117 次发射与 SDA 大单）</div>
+            <div class="canvas-wrap">
+              <canvas id="backlogChart"></canvas>
+              <div class="chart-tooltip" id="tipBacklog"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px;">
+          <div class="mini-card">
+            <h3 data-i18n="s1Box1T">空间系统（Space Systems · $214.8M / 80.2%）</h3>
+            <p data-i18n="s1Box1B">涵盖整星制造（Photon 平台、SDA 36 颗国防卫星、Globalstar 星座、NASA 火星 ESCAPADE 双星）与高毛利太空元器件（太阳翼、星敏感器、反作用轮、分离机构、GEOST 光学载荷及 Mynaric CONDOR Mk3 激光通信终端）。Mynaric 全季度并表与光学/太阳能系统放量直接推动 Q3 Non-GAAP 毛利率达 38.4%，Q4 指引进一步上探至 39%–41%。</p>
+          </div>
+          <div class="mini-card">
+            <h3 data-i18n="s1Box2T">发射服务（Launch Services · $53.1M / 19.8%）</h3>
+            <p data-i18n="s1Box2B">以新西兰 LC-1 与美国弗吉尼亚州 LC-2 双半球发射场为依托，Electron 2025 年全年完成 21 发（100% 成功），2026 年 11 月冲破第 100/101 发；HASTE 亚轨道高超声速测试版本单价更高、政府需求强劲。截至 Q3 末发射在手订单高达 117 次（含 16 发 Neutron），客户高度复购（如日本 iQPS 连续 11 发并加订 7 发）。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 02: Moat & Radar -->
+      <section class="card" id="sec-02">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">CHAPTER 02</div>
+            <h2 class="sec-title" data-i18n="s2Title">端到端垂直整合护城河与五维竞争力雷达</h2>
+            <p class="sec-sub" data-i18n="s2Sub">对比传统国防航天承包商，Rocket Lab 在发射响应速度、垂直元器件自供率与商业化迭代效率上具备代际优势</p>
+          </div>
+        </div>
+        <div class="grid-2" style="align-items:center;">
+          <div class="chart-box">
+            <div class="chart-title">
+              <span data-i18n="ch3Title">五维竞争力雷达：Rocket Lab vs 传统航天承包商</span>
+              <span class="pill pill-blue">5-Axis Benchmark</span>
+            </div>
+            <div class="chart-sub" data-i18n="ch3Sub">悬停节点查看各维度评分与核心量化依据</div>
+            <div class="canvas-wrap tall">
+              <canvas id="radarChart"></canvas>
+              <div class="chart-tooltip" id="tipRadar"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="mini-card">
+              <h3 data-i18n="m1T">1. 不可复制的“100 发”工程壁垒</h3>
+              <p data-i18n="m1B">商业火箭最大护城河是飞行遗产（Flight Heritage）。Electron 在不到 10 年内达成 100 发与 59 连胜，让竞争对手在保险费率、发射审批和政府信任度上落后至少 5 年。</p>
+            </div>
+            <div class="mini-card">
+              <h3 data-i18n="m2T">2. 从核心部件到整星的“太空超市”闭环</h3>
+              <p data-i18n="m2B">通过精准并购 Sinclair、SolAero、GEOST、Mynaric，Rocket Lab 掌握了卫星太阳翼、光学传感器、激光通信与软件飞控，既可对外卖高毛利部件，又可内部降本竞标国防大单。</p>
+            </div>
+            <div class="mini-card">
+              <h3 data-i18n="m3T">3. Iridium 并购补齐“太空应用层”终极拼图</h3>
+              <p data-i18n="m3B">类似 SpaceX 用 Falcon 9 托举 Starlink，Rocket Lab 收购 Iridium 后将拥有自有全球 L 波段频谱与数百万终端用户，未来可用自有卫星产线和 Neutron 火箭低成本迭代下一代星座。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 03: Peer Comparison -->
+      <section class="card" id="sec-03">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">CHAPTER 03</div>
+            <h2 class="sec-title" data-i18n="s3Title">全球商业航天核心标的横评榜（2026 年 12 月）</h2>
+            <p class="sec-sub" data-i18n="s3Sub">对比美股上市商业航天龙头与 SpaceX 标杆（市值数据截至 2026-12-03 收盘，财务为 Q3 2026 实绩）</p>
+          </div>
+        </div>
+
+        <div class="table-controls">
+          <input type="text" class="filter-input" id="peerSearch" placeholder="筛选公司、代码或赛道（如 RKLB、卫星、火箭）..." />
+          <div class="filter-chips" id="peerFilters">
+            <button class="chip-btn active" data-filter="all" data-i18n="fAll">全部标的 (6)</button>
+            <button class="chip-btn" data-filter="launch" data-i18n="fLaunch">火箭与全栈</button>
+            <button class="chip-btn" data-filter="sat" data-i18n="fSat">卫星通信与月球</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thCo">公司 / 代码</th>
+                <th data-i18n="thTrack">核心赛道定位</th>
+                <th data-i18n="thMcap">总市值 (12/03/26)</th>
+                <th data-i18n="thRev">Q3 2026 营收 / 同比</th>
+                <th data-i18n="thBack">在手订单 / 现金</th>
+                <th data-i18n="thEdge">核心竞争壁垒与 2026 催化</th>
+              </tr>
+            </thead>
+            <tbody id="peerBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 04: 6-Year Growth & Valuation Simulator -->
+      <section class="card" id="sec-04">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">CHAPTER 04</div>
+            <h2 class="sec-title" data-i18n="s4Title">六年营收毛利爬坡曲线与 2028E 备考估值模拟器</h2>
+            <p class="sec-sub" data-i18n="s4Sub">2020–2026E 营收增长近 28 倍；拖动下方滑块动态测算 Neutron 放量 + Iridium 并表后的 2028E 目标股价</p>
+          </div>
+          <span class="pill pill-amber">基准现价: $60.13 · 2028E 备考股本 ~720M</span>
+        </div>
+
+        <div class="chart-box" style="margin-bottom:20px;">
+          <div class="chart-title">
+            <span data-i18n="ch4Title">FY2020 – FY2026E 年度营收 ($M) 与 GAAP 毛利率 (%) 演进</span>
+            <span class="pill pill-green">FY26E 逼近 $1.0B 营收大关</span>
+          </div>
+          <div class="chart-sub" data-i18n="ch4Sub">蓝柱：年度总营收 ($M)；绿线：GAAP 毛利率 (%)，受益于空间系统放量与并购整合持续抬升</div>
+          <div class="canvas-wrap">
+            <canvas id="historyChart"></canvas>
+            <div class="chart-tooltip" id="tipHistory"></div>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div>
+            <div class="preset-row">
+              <button class="preset-btn" data-preset="bear" data-i18n="pBear">保守情景 (Neutron 延迟/低倍数)</button>
+              <button class="preset-btn" data-preset="base" data-i18n="pBase">中性基准 (2028E 稳态放量)</button>
+              <button class="preset-btn" data-preset="bull" data-i18n="pBull">乐观情景 (全栈重估/高发射频次)</button>
+            </div>
+            <div class="slider-group">
+              <div class="slider-item">
+                <div class="slider-top">
+                  <span data-i18n="sl1">2028E 原生业务营收 (Space Systems + Electron)</span>
+                  <span class="slider-val" id="valCore">$1.85B</span>
+                </div>
+                <input type="range" id="slCore" min="1.10" max="3.20" step="0.05" value="1.85" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-top">
+                  <span data-i18n="sl2">2028E Neutron 年度商业发射次数 (@ $50M/发)</span>
+                  <span class="slider-val" id="valNeutron">8 次 ($0.40B)</span>
+                </div>
+                <input type="range" id="slNeutron" min="0" max="20" step="1" value="8" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-top">
+                  <span data-i18n="sl3">2028E Iridium 并表营收贡献 (预计 2027 年中交割)</span>
+                  <span class="slider-val" id="valIrdm">$0.95B</span>
+                </div>
+                <input type="range" id="slIrdm" min="0.00" max="1.30" step="0.05" value="0.95" />
+              </div>
+              <div class="slider-item">
+                <div class="slider-top">
+                  <span data-i18n="sl4">目标远期 EV / Sales 估值倍数</span>
+                  <span class="slider-val" id="valMult">16.0x</span>
+                </div>
+                <input type="range" id="slMult" min="8.0" max="26.0" step="0.5" value="16.0" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sim-out-grid">
+              <div class="sim-kpi">
+                <div class="label" data-i18n="outRev">2028E 备考总营收</div>
+                <div class="big" id="outRev">$3.20B</div>
+              </div>
+              <div class="sim-kpi">
+                <div class="label" data-i18n="outEv">对应企业价值 (EV)</div>
+                <div class="big" id="outEv">$51.20B</div>
+              </div>
+              <div class="sim-kpi">
+                <div class="label" data-i18n="outPrice">隐含目标股价 (720M 股)</div>
+                <div class="big" id="outPrice">$69.44</div>
+              </div>
+              <div class="sim-kpi">
+                <div class="label" data-i18n="outUp">较现价 ($60.13) 空间</div>
+                <div class="big pos" id="outUp">+15.5%</div>
+              </div>
+            </div>
+
+            <div class="chart-box">
+              <div class="chart-title">
+                <span data-i18n="ch5Title">2028E 备考营收结构拆分 ($B)</span>
+                <span class="pill pill-violet" id="simNetDebtNote">假设交割后净债务 $1.2B</span>
+              </div>
+              <div class="canvas-wrap" style="height:190px;">
+                <canvas id="simChart"></canvas>
+                <div class="chart-tooltip" id="tipSim"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 05: Roadmap & M&A History -->
+      <section class="card" id="sec-05">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">CHAPTER 05</div>
+            <h2 class="sec-title" data-i18n="s5Title">二十年演进史与四大战略跃迁（2006 – 2027E）</h2>
+            <p class="sec-sub" data-i18n="s5Sub">从新西兰碳纤维小型火箭起步，通过精准并购与国防大单演变为端到端太空巨头</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-year">2006 – 2021</div>
+            <h4 data-i18n="tl1T">Electron 破冰与 SPAC 上市</h4>
+            <p data-i18n="tl1B">Sir Peter Beck 创立 Rocket Lab，首创全碳纤维箭体与 3D 打印电泵 Rutherford 发动机。2017 年首飞，2021 年登陆纳斯达克（RKLB），启动“空间系统”多元化转型。</p>
+          </div>
+          <div class="tl-item" style="border-top-color:#059669;">
+            <div class="tl-year">2022 – 2025</div>
+            <h4 data-i18n="tl2T">空间系统放量与 SDA 大单</h4>
+            <p data-i18n="tl2B">连续收购 Sinclair、SolAero、GEOST（$275M）；2025 年营收首破 $601.8M，完成 21 次 Electron 发射 100% 成功，中标美国 SDA $816M Tranche 3 卫星主承包合同，交付 NASA 火星 ESCAPADE 双星。</p>
+          </div>
+          <div class="tl-item" style="border-top-color:#7C3AED;">
+            <div class="tl-year">2026 (关键拐点年)</div>
+            <h4 data-i18n="tl3T">百发里程碑 · 并购 Mynaric & 签约 Iridium</h4>
+            <p data-i18n="tl3B">4 月 $155.3M 完成收购德国激光通信龙头 Mynaric；6 月宣布 $8.0B EV 并购 Iridium 并于 9 月完成 $1.944B ATM 融资；11 月 Q3 经营现金流转正、订单破 $3.57B，Electron 达成第 100/101 发。</p>
+          </div>
+          <div class="tl-item" style="border-top-color:#D97706;">
+            <div class="tl-year">2027E – 2028E</div>
+            <h4 data-i18n="tl4T">Neutron 首飞与 Iridium 交割</h4>
+            <p data-i18n="tl4B">预计 2027 年中完成 Iridium 交割实现高现金流并表；Neutron（13 吨级可复用、9 台 Archimedes 甲烷发动机、“饥饿河马”一体整流罩）瞄准 2027 年首飞并履约 16 发在手订单。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 06: Interactive DD Checklist -->
+      <section class="card" id="sec-06">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">CHAPTER 06</div>
+            <h2 class="sec-title" data-i18n="s6Title">Rocket Lab 投资尽调与核心风险核查清单</h2>
+            <p class="sec-sub" data-i18n="s6Sub">勾选状态自动保存在本地浏览器，建议结合 2027 年关键催化剂逐项追踪验证</p>
+          </div>
+          <span class="pill pill-blue" id="ddProgress">已完成 0 / 6 项核查</span>
+        </div>
+        <div class="dd-list" id="ddList"></div>
+      </section>
+
+      <!-- Section 07: Primary Sources -->
+      <section class="card" id="sec-07">
+        <div class="sec-head">
+          <div>
+            <div class="sec-num">CHAPTER 07</div>
+            <h2 class="sec-title" data-i18n="s7Title">SEC 财报、官方新闻稿与行业信源索引</h2>
+            <p class="sec-sub" data-i18n="s7Sub">本研报所有财务指标、订单口径、发射记录与并购条款均直接溯源至以下公开披露文件</p>
+          </div>
+        </div>
+        <div class="src-grid">
+          <a class="src-card" href="https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-announces-third-quarter-2026-financial-results-posts" target="_blank" rel="noopener">
+            <span class="src-tag">SEC 8-K / IR · 2026-11-09</span>
+            <span class="src-name">Rocket Lab Q3 2026 Financial Results ($267.8M Rev, $3.57B Backlog, Positive OCF)</span>
+            <span class="src-url">investors.rocketlabcorp.com/.../rocket-lab-announces-third-quarter-2026-financial-results-posts</span>
+          </a>
+          <a class="src-card" href="https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-acquire-iridium-historic-deal-creating-fully" target="_blank" rel="noopener">
+            <span class="src-tag">M&A PR · 2026-06-29</span>
+            <span class="src-name">Rocket Lab to Acquire Iridium Communications ($8.0B EV, $54/Share Cash & Stock)</span>
+            <span class="src-url">investors.rocketlabcorp.com/.../rocket-lab-acquire-iridium-historic-deal-creating-fully</span>
+          </a>
+          <a class="src-card" href="https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-fully-funds-iridium-acquisition-including-completion" target="_blank" rel="noopener">
+            <span class="src-tag">FINANCING · 2026-09-15</span>
+            <span class="src-name">Rocket Lab Fully Funds Iridium Acquisition ($1.944B ATM Offering & $1.775B Credit Facility)</span>
+            <span class="src-url">investors.rocketlabcorp.com/.../rocket-lab-fully-funds-iridium-acquisition-including-completion</span>
+          </a>
+          <a class="src-card" href="https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-hits-100-electron-launches-fastest-commercial-rocket" target="_blank" rel="noopener">
+            <span class="src-tag">MILESTONE · 2026-11-14</span>
+            <span class="src-name">Rocket Lab Hits 100 Electron Launches ("The Mountain God Rises" for iQPS)</span>
+            <span class="src-url">investors.rocketlabcorp.com/.../rocket-lab-hits-100-electron-launches-fastest-commercial-rocket</span>
+          </a>
+          <a class="src-card" href="https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/rklb-20251231.htm" target="_blank" rel="noopener">
+            <span class="src-tag">SEC FORM 10-K · FY2025</span>
+            <span class="src-name">Rocket Lab Corporation FY2025 Annual Report ($601.8M Revenue, Segment & Geographic Mix)</span>
+            <span class="src-url">sec.gov/Archives/edgar/data/1819994/000181999426000013/rklb-20251231.htm</span>
+          </a>
+          <a class="src-card" href="https://www.stocktitan.net/news/RKLB/rocket-lab-completes-mynaric-acquisition-adding-laser-optical-q4ec17ymwoa2.html" target="_blank" rel="noopener">
+            <span class="src-tag">M&A CLOSE · 2026-04-14</span>
+            <span class="src-name">Rocket Lab Completes $155.3M Mynaric Acquisition (Laser Optical Comms & Munich HQ)</span>
+            <span class="src-url">stocktitan.net/news/RKLB/rocket-lab-completes-mynaric-acquisition...</span>
+          </a>
+          <a class="src-card" href="https://investors.rocketlabcorp.com/news-releases/news-release-details/rocket-lab-provides-update-neutron-development-and-adjusts" target="_blank" rel="noopener">
+            <span class="src-tag">NEUTRON UPDATE · 2026-10-14</span>
+            <span class="src-name">Rocket Lab Neutron Development Update & Adjusted 2027 First Launch Target</span>
+            <span class="src-url">investors.rocketlabcorp.com/.../rocket-lab-provides-update-neutron-development-and-adjusts</span>
+          </a>
+          <a class="src-card" href="https://www.orbitalpha.cloud/results" target="_blank" rel="noopener">
+            <span class="src-tag">SECTOR BENCHMARK · Q3 2026</span>
+            <span class="src-name">Q3 2026 Listed Space Stocks Comparison (RKLB, ASTS, LUNR, FLY)</span>
+            <span class="src-url">orbitalpha.cloud/results</span>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Command Palette Modal (⌘K) -->
+  <div class="modal-backdrop" id="cmdModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Quick Jump">
+      <div class="modal-head">
+        <span style="color:var(--text-muted);font-weight:700;">⌕</span>
+        <input type="text" class="modal-input" id="cmdInput" placeholder="输入关键词快速跳转（如 Neutron、Iridium、估值、订单）..." />
+        <button class="kbd" id="closeCmd">ESC</button>
+      </div>
+      <div class="modal-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <script>
+    /* ======================== I18N DICTIONARY ======================== */
+    const I18N = {
+      zh: {
+        brandHub: "MUI 投研中枢",
+        companyShort: "Rocket Lab",
+        searchPh: "检索章节、Neutron、Iridium...",
+        densityBtn: "舒适排版",
+        densityCompact: "紧凑排版",
+        sideTitle: "Rocket Lab (RKLB) 深度研报中枢",
+        sideDesc: "Electron 百发里程碑 × 空间系统占比 80% × Neutron 中型复用火箭 × 80 亿美元并购 Iridium 打造全栈太空巨头",
+        kvPrice: "收盘价 (12/03)",
+        kvQ3: "Q3'26 营收 / 毛利",
+        kvCash: "账面现金 / 在手订单",
+        kvElec: "Electron 发射 / 连胜",
+        tocHead: "核心研究章节 (00 – 07)",
+        t00: "执行摘要与核心财务指标",
+        t01: "双引擎业务与 $3.57B 订单",
+        t02: "垂直整合护城河与五维雷达",
+        t03: "全球商业航天龙头横评榜",
+        t04: "六年增长与估值模拟器",
+        t05: "火箭演进与 Iridium 并购路线",
+        t06: "Rocket Lab 投资尽调核查清单",
+        t07: "SEC 财报与行业信源索引",
+        toolsHead: "外观与导出工具",
+        btnLight: "☀ 浅色模式",
+        btnDark: "☾ 深色模式",
+        btnExport: "↓ 导出 JSON",
+        btnPrint: "⎙ 打印 / PDF",
+        dateAnchor: "基准日：2026-12-04（Q3'26 8-K & FY25 10-K）",
+        jumpSim: "跳转 2028E 备考估值模拟器 ↓",
+        k1Lbl: "RKLB 股价 / 总市值 / 52周区间",
+        k2Lbl: "Q3 2026 单季营收 / 同比增速",
+        k2Sub: "Q4 指引 $270M–$290M",
+        k3Lbl: "在手订单 Backlog / 环比暴增",
+        k3Sub: "含 117 次发射 (16 发 Neutron)",
+        k4Lbl: "现金储备 / 经营现金流转正",
+        k4Sub: "已全额备齐 Iridium 并购现金",
+        badgeModel: "商业模式定评：紧随 SpaceX 之后的全球第二大“发射 + 制造 + 星座运营”垂直整合太空巨头",
+        badgeMile: "2026 里程碑：Electron 百发达成 · 单季 OCF 转正 · 80 亿美元并购 Iridium 获批推进",
+        c01Title: "1. Electron 绝对统治 + Neutron 破局中型运力",
+        c01Body: "Electron 累计 101 次发射（96/100 历史成功率、59 连胜）及 HASTE 高超声速测试构筑了全球小型发射垄断壁垒；13 吨级可复用中型火箭 Neutron 首飞箭体已运抵 LC-3，虽推迟至不早于 2027 年首飞，但 Q3 单季新签超 $515M 合同，在手订单已达 16 发。",
+        c02Title: "2. 空间系统占营收 80%：美国国防 SDA 核心主承包商",
+        c02Body: "先后吞并 GEOST（$275M，光电红外载荷）与 Mynaric（$155.3M，星间激光通信终端）后，Rocket Lab 手握美国太空发展局（SDA）$1.3B 卫星主承包合同（36 颗卫星，含 $816M Tranche 3 大单），同时为 NASA 火星 ESCAPADE 任务交付双星，毛利率跃升至 38.4%。",
+        c03Title: "3. $8.0B 并购 Iridium：从硬件承包商跃迁为高现金流运营商",
+        c03Body: "2026 年 6 月宣布以 $54/股（$27 现金 + 换股，EV 约 $8.0B）收购铱星 Iridium，已获 Iridium 股东压倒性通过并完成 $1.944B ATM 融资。交割后将直接获得 L 波段全球频谱、D2D/IoT/PNT 网络与稳定自由现金流，但需关注整合与股本稀释。",
+        s1Title: "双引擎业务拆解与 $3.57B 在手订单爆发",
+        s1Sub: "空间系统（80.2%）成为利润与订单主引擎，发射服务（19.8%）提供稀缺的轨道准入权与 Neutron 期权",
+        ch1Title: "Q3 2026 营收结构拆解 ($267.8M)",
+        ch1Sub: "悬停查看各板块收入、同比增速与核心驱动因素",
+        ch2Title: "在手订单 Backlog 阶跃式扩张 ($B)",
+        ch2Sub: "从 FY2024 年末 $1.07B 飙升至 Q3 2026 的 $3.57B（含 117 次发射与 SDA 大单）",
+        s1Box1T: "空间系统（Space Systems · $214.8M / 80.2%）",
+        s1Box1B: "涵盖整星制造（Photon 平台、SDA 36 颗国防卫星、Globalstar 星座、NASA 火星 ESCAPADE 双星）与高毛利太空元器件（太阳翼、星敏感器、反作用轮、分离机构、GEOST 光学载荷及 Mynaric CONDOR Mk3 激光通信终端）。Mynaric 全季度并表与光学/太阳能系统放量直接推动 Q3 Non-GAAP 毛利率达 38.4%，Q4 指引进一步上探至 39%–41%。",
+        s1Box2T: "发射服务（Launch Services · $53.1M / 19.8%）",
+        s1Box2B: "以新西兰 LC-1 与美国弗吉尼亚州 LC-2 双半球发射场为依托，Electron 2025 年全年完成 21 发（100% 成功），2026 年 11 月冲破第 100/101 发；HASTE 亚轨道高超声速测试版本单价更高、政府需求强劲。截至 Q3 末发射在手订单高达 117 次（含 16 发 Neutron），客户高度复购（如日本 iQPS 连续 11 发并加订 7 发）。",
+        s2Title: "端到端垂直整合护城河与五维竞争力雷达",
+        s2Sub: "对比传统国防航天承包商，Rocket Lab 在发射响应速度、垂直元器件自供率与商业化迭代效率上具备代际优势",
+        ch3Title: "五维竞争力雷达：Rocket Lab vs 传统航天承包商",
+        ch3Sub: "悬停节点查看各维度评分与核心量化依据",
+        m1T: "1. 不可复制的“100 发”工程壁垒",
+        m1B: "商业火箭最大护城河是飞行遗产（Flight Heritage）。Electron 在不到 10 年内达成 100 发与 59 连胜，让竞争对手在保险费率、发射审批和政府信任度上落后至少 5 年。",
+        m2T: "2. 从核心部件到整星的“太空超市”闭环",
+        m2B: "通过精准并购 Sinclair、SolAero、GEOST、Mynaric，Rocket Lab 掌握了卫星太阳翼、光学传感器、激光通信与软件飞控，既可对外卖高毛利部件，又可内部降本竞标国防大单。",
+        m3T: "3. Iridium 并购补齐“太空应用层”终极拼图",
+        m3B: "类似 SpaceX 用 Falcon 9 托举 Starlink，Rocket Lab 收购 Iridium 后将拥有自有全球 L 波段频谱与数百万终端用户，未来可用自有卫星产线和 Neutron 火箭低成本迭代下一代星座。",
+        s3Title: "全球商业航天核心标的横评榜（2026 年 12 月）",
+        s3Sub: "对比美股上市商业航天龙头与 SpaceX 标杆（市值数据截至 2026-12-03 收盘，财务为 Q3 2026 实绩）",
+        fAll: "全部标的 (6)",
+        fLaunch: "火箭与全栈",
+        fSat: "卫星通信与月球",
+        thCo: "公司 / 代码",
+        thTrack: "核心赛道定位",
+        thMcap: "总市值 (12/03/26)",
+        thRev: "Q3 2026 营收 / 同比",
+        thBack: "在手订单 / 现金",
+        thEdge: "核心竞争壁垒与 2026 催化",
+        s4Title: "六年营收毛利爬坡曲线与 2028E 备考估值模拟器",
+        s4Sub: "2020–2026E 营收增长近 28 倍；拖动下方滑块动态测算 Neutron 放量 + Iridium 并表后的 2028E 目标股价",
+        ch4Title: "FY2020 – FY2026E 年度营收 ($M) 与 GAAP 毛利率 (%) 演进",
+        ch4Sub: "蓝柱：年度总营收 ($M)；绿线：GAAP 毛利率 (%)，受益于空间系统放量与并购整合持续抬升",
+        pBear: "保守情景 (Neutron 延迟/低倍数)",
+        pBase: "中性基准 (2028E 稳态放量)",
+        pBull: "乐观情景 (全栈重估/高发射频次)",
+        sl1: "2028E 原生业务营收 (Space Systems + Electron)",
+        sl2: "2028E Neutron 年度商业发射次数 (@ $50M/发)",
+        sl3: "2028E Iridium 并表营收贡献 (预计 2027 年中交割)",
+        sl4: "目标远期 EV / Sales 估值倍数",
+        outRev: "2028E 备考总营收",
+        outEv: "对应企业价值 (EV)",
+        outPrice: "隐含目标股价 (720M 股)",
+        outUp: "较现价 ($60.13) 空间",
+        ch5Title: "2028E 备考营收结构拆分 ($B)",
+        s5Title: "二十年演进史与四大战略跃迁（2006 – 2027E）",
+        s5Sub: "从新西兰碳纤维小型火箭起步，通过精准并购与国防大单演变为端到端太空巨头",
+        tl1T: "Electron 破冰与 SPAC 上市",
+        tl1B: "Sir Peter Beck 创立 Rocket Lab，首创全碳纤维箭体与 3D 打印电泵 Rutherford 发动机。2017 年首飞，2021 年登陆纳斯达克（RKLB），启动“空间系统”多元化转型。",
+        tl2T: "空间系统放量与 SDA 大单",
+        tl2B: "连续收购 Sinclair、SolAero、GEOST（$275M）；2025 年营收首破 $601.8M，完成 21 次 Electron 发射 100% 成功，中标美国 SDA $816M Tranche 3 卫星主承包合同，交付 NASA 火星 ESCAPADE 双星。",
+        tl3T: "百发里程碑 · 并购 Mynaric & 签约 Iridium",
+        tl3B: "4 月 $155.3M 完成收购德国激光通信龙头 Mynaric；6 月宣布 $8.0B EV 并购 Iridium 并于 9 月完成 $1.944B ATM 融资；11 月 Q3 经营现金流转正、订单破 $3.57B，Electron 达成第 100/101 发。",
+        tl4T: "Neutron 首飞与 Iridium 交割",
+        tl4B: "预计 2027 年中完成 Iridium 交割实现高现金流并表；Neutron（13 吨级可复用、9 台 Archimedes 甲烷发动机、“饥饿河马”一体整流罩）瞄准 2027 年首飞并履约 16 发在手订单。",
+        s6Title: "Rocket Lab 投资尽调与核心风险核查清单",
+        s6Sub: "勾选状态自动保存在本地浏览器，建议结合 2027 年关键催化剂逐项追踪验证",
+        s7Title: "SEC 财报、官方新闻稿与行业信源索引",
+        s7Sub: "本研报所有财务指标、订单口径、发射记录与并购条款均直接溯源至以下公开披露文件"
+      },
+      en: {
+        brandHub: "MUI Research Hub",
+        companyShort: "Rocket Lab Corp.",
+        searchPh: "Jump to chapter, Neutron, Iridium...",
+        densityBtn: "Comfortable",
+        densityCompact: "Compact",
+        sideTitle: "Rocket Lab (RKLB) Research Hub",
+        sideDesc: "100+ Electron Flights × 80% Space Systems Mix × Neutron Medium-Lift × $8.0B Iridium Acquisition",
+        kvPrice: "RKLB Close (12/03/26)",
+        kvQ3: "Q3'26 Rev / Non-GAAP GM",
+        kvCash: "Cash / Record Backlog",
+        kvElec: "Electron Flights / Streak",
+        tocHead: "Research Chapters (00 – 07)",
+        t00: "Executive Summary & Core KPIs",
+        t01: "Dual-Engine Mix & $3.57B Backlog",
+        t02: "Vertical Integration Moat Radar",
+        t03: "Global Space Peers Benchmark",
+        t04: "6-Year Growth & Valuation Sim",
+        t05: "20-Year Roadmap & Iridium Deal",
+        t06: "Investment Due-Diligence List",
+        t07: "SEC Filings & Primary Sources",
+        toolsHead: "Appearance & Export",
+        btnLight: "☀ Light Mode",
+        btnDark: "☾ Dark Mode",
+        btnExport: "↓ Export JSON",
+        btnPrint: "⎙ Print / PDF",
+        dateAnchor: "As of Dec 4, 2026 (Latest Filings: Q3 2026 8-K & FY2025 10-K)",
+        jumpSim: "Jump to 2028E Pro-Forma Simulator ↓",
+        k1Lbl: "RKLB Price / Market Cap / 52W Range",
+        k2Lbl: "Q3 2026 Revenue / YoY Growth",
+        k2Sub: "Q4 Guide: $270M–$290M",
+        k3Lbl: "Record Backlog / Sequential Surge",
+        k3Sub: "117 Launches (16 Neutron)",
+        k4Lbl: "Cash Balance / Positive GAAP OCF",
+        k4Sub: "Iridium cash fully funded via ATM",
+        badgeModel: "Thesis: Global #2 Vertically Integrated Space Powerhouse (Launch + Space Systems + Constellation)",
+        badgeMile: "2026 Milestones: Electron #100 · Positive OCF · $8.0B Iridium Deal Funded",
+        c01Title: "1. Electron Monopoly + Neutron Medium-Lift Catalyst",
+        c01Body: "Electron crossed 101 flights (96/100 lifetime success, 59-flight win streak) plus HASTE hypersonic flights. First Neutron flight hardware is at LC-3; maiden launch shifted to NET 2027, yet Q3 added >$515M in Neutron contracts (16 missions in backlog).",
+        c02Title: "2. Space Systems (80% Mix): Premier U.S. Defense Prime",
+        c02Body: "Following GEOST ($275M) and Mynaric ($155.3M laser comms) acquisitions, Rocket Lab holds $1.3B in SDA satellite prime contracts (36 spacecraft incl. $816M Tranche 3) and delivered twin NASA Mars ESCAPADE spacecraft, lifting Non-GAAP GM to 38.4%.",
+        c03Title: "3. $8.0B Iridium Deal: Leap to Cash-Generative Operator",
+        c03Body: "Announced June 2026 at $54/sh ($27 cash + stock collar, ~$8.0B EV), backed by Iridium shareholder approval and a completed $1.944B ATM raise. Targeted mid-2027 close adds L-band spectrum, D2D/IoT/PNT services, and immediate FCF.",
+        s1Title: "Dual-Engine Segments & $3.57B Backlog Surge",
+        s1Sub: "Space Systems (80.2%) drives margin expansion; Launch Services (19.8%) secures sovereign orbit access",
+        ch1Title: "Q3 2026 Revenue Breakdown ($267.8M)",
+        ch1Sub: "Hover slices for segment revenue, share, and key growth catalysts",
+        ch2Title: "Step-Function Backlog Expansion ($B)",
+        ch2Sub: "Surged from $1.07B (FY24) to $3.57B in Q3 2026 (+52% QoQ)",
+        s1Box1T: "Space Systems ($214.8M · 80.2% Mix)",
+        s1Box1B: "Encompasses spacecraft manufacturing (SDA 36 satellites, Globalstar, NASA ESCAPADE) and high-margin components (solar arrays, star trackers, GEOST EO/IR payloads, Mynaric CONDOR Mk3 laser terminals). Full-quarter Mynaric integration drove Q3 Non-GAAP GM to 38.4% (Q4 guide: 39%–41%).",
+        s1Box2T: "Launch Services ($53.1M · 19.8% Mix)",
+        s1Box2B: "Operating dual-hemisphere pads (LC-1 New Zealand & LC-2 Virginia), Electron flew 21 missions in 2025 (100% success) and hit 100/101 flights in Nov 2026. Launch backlog stands at 117 missions (incl. 16 Neutron flights), anchored by repeat buyers like iQPS.",
+        s2Title: "End-to-End Vertical Integration Moat & 5-Axis Radar",
+        s2Sub: "Compared with legacy aerospace primes, Rocket Lab leads in launch responsiveness, vertical component supply, and commercial iteration",
+        ch3Title: "5-Axis Moat Radar: Rocket Lab vs Legacy Primes",
+        ch3Sub: "Hover vertices to inspect dimension scores and quantitative backing",
+        m1T: "1. Unmatched 100-Launch Flight Heritage",
+        m1B: "Flight heritage is the deepest moat in launch. Reaching 100 commercial launches in under 10 years with a 59-flight win streak gives Electron an insurability and defense-trust edge.",
+        m2T: "2. Vertical 'Space Supermarket' Supply Chain",
+        m2B: "Acquiring Sinclair, SolAero, GEOST, and Mynaric lets Rocket Lab capture component margins externally while lowering internal bus costs on $1B+ defense prime bids.",
+        m3T: "3. Iridium Completes the Space Applications Layer",
+        m3B: "Mirroring SpaceX's Falcon 9 + Starlink flywheel, owning Iridium's global L-band spectrum lets Rocket Lab design, build, launch, and operate next-gen constellations in-house.",
+        s3Title: "Global Space Leaders Comparison (Dec 2026)",
+        s3Sub: "Live market caps as of Dec 3, 2026 close; financials from Q3 2026 filings",
+        fAll: "All Peers (6)",
+        fLaunch: "Launch & Full-Stack",
+        fSat: "SatCom & Lunar",
+        thCo: "Company / Ticker",
+        thTrack: "Core Focus",
+        thMcap: "Market Cap (12/03/26)",
+        thRev: "Q3 2026 Rev / YoY",
+        thBack: "Backlog / Cash",
+        thEdge: "Key Moat & 2026 Catalysts",
+        s4Title: "6-Year Revenue/Margin Ramp & 2028E Valuation Simulator",
+        s4Sub: "Revenue scaled ~28x from FY20 to FY26E; adjust sliders to model Neutron ramp + Iridium consolidation",
+        ch4Title: "FY2020 – FY2026E Annual Revenue ($M) & GAAP Gross Margin (%)",
+        ch4Sub: "Blue bars: Revenue ($M); Green line: GAAP Gross Margin (%) expanding via Space Systems mix",
+        pBear: "Bear Case (Neutron Slip / Low Mult)",
+        pBase: "Base Case (2028E Steady Ramp)",
+        pBull: "Bull Case (Full-Stack Re-Rating)",
+        sl1: "2028E Organic Revenue (Space Systems + Electron)",
+        sl2: "2028E Neutron Annual Launches (@ $50M/flight)",
+        sl3: "2028E Iridium Consolidated Revenue (Mid-2027 Close)",
+        sl4: "Target Forward EV / Sales Multiple",
+        outRev: "2028E Pro-Forma Revenue",
+        outEv: "Implied Enterprise Value",
+        outPrice: "Implied Target Price (720M sh)",
+        outUp: "Upside vs $60.13",
+        ch5Title: "2028E Pro-Forma Revenue Mix ($B)",
+        s5Title: "20-Year Evolution & Four Strategic Leaps (2006 – 2027E)",
+        s5Sub: "From carbon-composite small launcher to vertically integrated end-to-end space powerhouse",
+        tl1T: "Electron Breakthrough & Nasdaq Listing",
+        tl1B: "Founded by Sir Peter Beck; pioneered 3D-printed Rutherford engines and carbon-composite rockets. First launch 2017; listed on Nasdaq (RKLB) in 2021.",
+        tl2T: "Space Systems Scale & SDA Prime Wins",
+        tl2B: "Acquired Sinclair, SolAero, GEOST ($275M); hit $601.8M FY25 rev, 21 Electron flights (100% success), $816M SDA Tranche 3 win, and NASA Mars ESCAPADE delivery.",
+        tl3T: "100th Flight · Mynaric Close & Iridium Deal",
+        tl3B: "Closed $155.3M Mynaric deal (Apr); announced $8.0B Iridium deal (Jun) & raised $1.944B ATM (Sep); Q3 positive OCF, $3.57B backlog, and Electron #100/#101 (Nov).",
+        tl4T: "Neutron Maiden Flight & Iridium Close",
+        tl4B: "Mid-2027 target close for Iridium adds immediate FCF; Neutron (13t reusable, 9 Archimedes methalox engines, Hungry Hippo fairing) targets 2027 debut with 16 booked flights.",
+        s6Title: "Rocket Lab Investment Due-Diligence Checklist",
+        s6Sub: "Selections persist in localStorage; track these six pivotal 2027–2028 execution gates",
+        s7Title: "SEC Filings, Press Releases & Primary Sources",
+        s7Sub: "All financial metrics, backlog figures, launch records, and M&A terms trace directly to primary filings"
+      }
+    };
+
+    /* ======================== DATA MODELS ======================== */
+    const PEERS = [
+      {
+        name: "Rocket Lab (RKLB)",
+        cat: "launch",
+        highlight: true,
+        trackZh: "全栈商业航天 (发射+卫星+并购铱星)",
+        trackEn: "End-to-End Space (Launch + Sat + Iridium)",
+        mcap: "$37.98B",
+        rev: "$267.8M (+73%)",
+        back: "$3.57B / $4.45B Cash",
+        edgeZh: "Electron 101 发、空间系统占比 80%、Neutron 16 发订单、$8B 收购 Iridium",
+        edgeEn: "101 Electron flights, 80% Space Systems, 16 Neutron flights, $8B Iridium deal"
+      },
+      {
+        name: "SpaceX (Benchmark)",
+        cat: "launch",
+        trackZh: "全球绝对霸主 (Falcon/Starship/Starlink)",
+        trackEn: "Global Leader (Falcon/Starship/Starlink)",
+        mcap: "2026.6 创纪录 IPO",
+        rev: "行业绝对领跑",
+        back: "Starlink 全球垄断",
+        edgeZh: "2026 年 6 月完成约 $86B 募资的史上最大 IPO，垂直整合终极对标模板",
+        edgeEn: "Completed ~$86B record IPO in June 2026; ultimate vertical-integration benchmark"
+      },
+      {
+        name: "AST SpaceMobile (ASTS)",
+        cat: "sat",
+        trackZh: "手机直连卫星宽带 (D2D 星座)",
+        trackEn: "Direct-to-Device (D2D) Cellular Constellation",
+        mcap: "$12.14B",
+        rev: "$42.3M (+187%)",
+        back: "~$3.2B Cash",
+        edgeZh: "高弹性 D2D 宽带星座，无自有火箭需依赖外部运力发射",
+        edgeEn: "High-beta D2D broadband constellation; relies on third-party launch vehicles"
+      },
+      {
+        name: "Iridium Comm. (IRDM)",
+        cat: "sat",
+        trackZh: "全球 L 波段卫星通信 (RKLB 拟并购标的)",
+        trackEn: "Global L-Band SatCom (RKLB Pending Target)",
+        mcap: "$4.94B ($8.0B EV 报价)",
+        rev: "稳定高现金流",
+        back: "P/E 30.8x · 股息 1.29%",
+        edgeZh: "已获股东通过以 $54/股并入 Rocket Lab，预计 2027 年中完成交割",
+        edgeEn: "Shareholders approved $54/sh merger into Rocket Lab; mid-2027 target close"
+      },
+      {
+        name: "Firefly Aerospace (FLY)",
+        cat: "launch",
+        trackZh: "中小型火箭 + 月球着陆器 (Alpha/Blue Ghost)",
+        trackEn: "Small/Med Launch & Lunar Lander",
+        mcap: "$3.92B",
+        rev: "$110.7M (+259%)",
+        back: "$1.7B Backlog",
+        edgeZh: "Q3 营收高增且在手订单创 $1.7B 新高，但发射频次与毛利仍落后 RKLB",
+        edgeEn: "Strong Q3 revenue surge and $1.7B backlog; smaller launch cadence than RKLB"
+      },
+      {
+        name: "Intuitive Machines (LUNR)",
+        cat: "sat",
+        trackZh: "月球基础设施与深空通信 (NSNS)",
+        trackEn: "Lunar Infrastructure & Deep Space Comms",
+        mcap: "$2.61B",
+        rev: "$269.3M (+400%+)",
+        back: "$1.9B Backlog",
+        edgeZh: "NASA 月球数据中继核心承包商，但现金消耗较高且缺乏自有运载火箭",
+        edgeEn: "Key NASA lunar relay contractor; higher cash burn and no in-house launcher"
+      }
+    ];
+
+    const DD_ITEMS = [
+      {
+        id: "dd1",
+        zhT: "1. 追踪 Neutron 2027 年首飞进度与测试节点",
+        zhB: "2026 年 1 月静力/资格测试故障已将首飞推迟至不早于 2027 年；需紧盯 LC-3 热试车（Hot Fire）与首飞时间表，防止进一步延期影响 16 发订单履约。",
+        enT: "1. Track Neutron 2027 Maiden Flight & Hot-Fire Milestones",
+        enB: "After Jan 2026 qualification setbacks pushed debut to NET 2027, monitor LC-3 static fires closely to safeguard the 16-mission backlog."
+      },
+      {
+        id: "dd2",
+        zhT: "2. 监控 $8.0B Iridium 并购监管审批与整合协同",
+        zhB: "虽已完成 $1.944B ATM 融资并获 Iridium 股东与债权人同意，仍需关注 FCC/反垄断审批（目标 2027 年中交割）及并购后净债务与股本摊薄节奏。",
+        enT: "2. Monitor $8.0B Iridium Regulatory Clearance & Integration",
+        enB: "Cash financing ($1.944B ATM) and shareholder votes are secured; track FCC/antitrust approvals ahead of mid-2027 close and post-deal dilution."
+      },
+      {
+        id: "dd3",
+        zhT: "3. 验证 Non-GAAP 毛利率能否站稳 40%+ 平台",
+        zhB: "Q3 2026 Non-GAAP 毛利率 38.4%，Q4 指引 39%–41%；重点核查 Mynaric 激光通信与 GEOST 光学载荷的产能爬坡能否持续抬升空间系统利润率。",
+        enT: "3. Verify Non-GAAP Gross Margin Sustaining 40%+",
+        enB: "Q3 hit 38.4% and Q4 guides 39%–41%; confirm Mynaric laser terminal scaling and GEOST optical payloads sustain margin expansion."
+      },
+      {
+        id: "dd4",
+        zhT: "4. 评估美国国防 SDA 合同履约与固定价格风险",
+        zhB: "手握 $1.3B SDA 卫星主承包订单（36 颗），FY25 曾因单个合同成本估算调整出现 $7.9M 追溯扣减；需持续关注交付周期与成本控制。",
+        enT: "4. Audit SDA Fixed-Price Execution & Cost Controls",
+        enB: "With $1.3B in SDA satellite prime contracts (36 spacecraft), monitor schedule adherence after FY25's minor $7.9M EAC catch-up adjustment."
+      },
+      {
+        id: "dd5",
+        zhT: "5. 审视高估值倍数下的波动与宏观 Beta 风险",
+        zhB: "RKLB 52 周区间高达 $42.12–$151.00，当前市值 $37.98B 对应 FY26E 营收约 39x P/S，对利率变动、SpaceX 竞争及 Neutron 研发新闻高度敏感。",
+        enT: "5. Weigh Valuation Multiple & High-Beta Volatility",
+        enB: "With a $42.12–$151.00 52W range and ~$38B market cap (~39x FY26E sales), shares carry high sensitivity to Neutron updates and macro rates."
+      },
+      {
+        id: "dd6",
+        zhT: "6. 确认正向经营现金流（OCF）的可持续性",
+        zhB: "Q3 2026 实现 +$7.2M 正向 GAAP OCF 是重要拐点，但 Q4 指引 Adj. EBITDA 仍亏损 $14M–$20M；需跟踪 Neutron 研发资本开支见顶回落时点。",
+        enT: "6. Confirm Durability of Positive Operating Cash Flow",
+        enB: "Q3's +$7.2M GAAP OCF is a major inflection, though Q4 guides -$14M to -$20M Adj. EBITDA as Neutron R&D peaks."
+      }
+    ];
+
+    /* ======================== STATE & THEME ======================== */
+    const state = {
+      lang: "zh",
+      theme: localStorage.getItem("rklb_theme") || "light",
+      density: localStorage.getItem("rklb_density") || "comfortable",
+      peerFilter: "all",
+      ddChecked: JSON.parse(localStorage.getItem("rklb_dd") || "{}")
+    };
+
+    function applyTheme(t) {
+      state.theme = t;
+      document.documentElement.setAttribute("data-theme", t);
+      localStorage.setItem("rklb_theme", t);
+      drawAllCharts();
+    }
+
+    function applyDensity(d) {
+      state.density = d;
+      document.documentElement.setAttribute("data-density", d);
+      localStorage.setItem("rklb_density", d);
+      const btn = document.getElementById("toggleDensity");
+      btn.textContent = d === "compact" ? I18N[state.lang].densityCompact : I18N[state.lang].densityBtn;
+    }
+
+    function applyLang(l) {
+      state.lang = l;
+      document.documentElement.setAttribute("data-lang", l);
+      document.querySelectorAll("[data-set-lang]").forEach(b => b.classList.toggle("active", b.dataset.setLang === l));
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[l][key]) el.textContent = I18N[l][key];
+      });
+      document.getElementById("toggleDensity").textContent =
+        state.density === "compact" ? I18N[l].densityCompact : I18N[l].densityBtn;
+      renderPeers();
+      renderDD();
+      updateSim();
+      drawAllCharts();
+    }
+
+    /* ======================== PEERS TABLE ======================== */
+    function renderPeers() {
+      const q = (document.getElementById("peerSearch").value || "").trim().toLowerCase();
+      const tbody = document.getElementById("peerBody");
+      const rows = PEERS.filter(p => {
+        if (state.peerFilter !== "all" && p.cat !== state.peerFilter) return false;
+        const blob = `${p.name} ${p.trackZh} ${p.trackEn} ${p.edgeZh} ${p.edgeEn}`.toLowerCase();
+        return !q || blob.includes(q);
+      });
+      tbody.innerHTML = rows.map(p => `
+        <tr class="${p.highlight ? "highlight-row" : ""}">
+          <td><strong>${p.name}</strong></td>
+          <td>${state.lang === "zh" ? p.trackZh : p.trackEn}</td>
+          <td class="mono">${p.mcap}</td>
+          <td class="mono">${p.rev}</td>
+          <td class="mono">${p.back}</td>
+          <td>${state.lang === "zh" ? p.edgeZh : p.edgeEn}</td>
+        </tr>
+      `).join("");
+    }
+
+    /* ======================== DD CHECKLIST ======================== */
+    function renderDD() {
+      const wrap = document.getElementById("ddList");
+      wrap.innerHTML = DD_ITEMS.map(item => {
+        const ck = !!state.ddChecked[item.id];
+        return `
+          <label class="dd-item ${ck ? "checked" : ""}">
+            <input type="checkbox" data-dd="${item.id}" ${ck ? "checked" : ""} />
+            <div>
+              <h4>${state.lang === "zh" ? item.zhT : item.enT}</h4>
+              <p>${state.lang === "zh" ? item.zhB : item.enB}</p>
+            </div>
+          </label>
+        `;
+      }).join("");
+      wrap.querySelectorAll("input[type='checkbox']").forEach(cb => {
+        cb.addEventListener("change", () => {
+          state.ddChecked[cb.dataset.dd] = cb.checked;
+          localStorage.setItem("rklb_dd", JSON.stringify(state.ddChecked));
+          renderDD();
+        });
+      });
+      const done = Object.values(state.ddChecked).filter(Boolean).length;
+      document.getElementById("ddProgress").textContent =
+        state.lang === "zh" ? `已完成 ${done} / ${DD_ITEMS.length} 项核查` : `Completed ${done} / ${DD_ITEMS.length}`;
+    }
+
+    /* ======================== CANVAS HELPERS ======================== */
+    function setupCanvas(id) {
+      const canvas = document.getElementById(id);
+      const rect = canvas.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(160, Math.floor(rect.height * dpr));
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      return { canvas, ctx, w: rect.width, h: rect.height };
+    }
+
+    function themeColors() {
+      const dark = state.theme === "dark";
+      return {
+        text: dark ? "#E2E8F0" : "#0F172A",
+        muted: dark ? "#94A3B8" : "#64748B",
+        grid: dark ? "rgba(148,163,184,0.16)" : "rgba(15,23,42,0.08)",
+        blue: dark ? "#3399FF" : "#0073E6",
+        green: dark ? "#34D399" : "#059669",
+        violet: dark ? "#A78BFA" : "#7C3AED",
+        amber: dark ? "#FBBF24" : "#D97706",
+        surface: dark ? "#111827" : "#FFFFFF"
+      };
+    }
+
+    function showTip(tipId, x, y, html) {
+      const el = document.getElementById(tipId);
+      el.innerHTML = html;
+      el.style.left = Math.min(x + 12, el.parentElement.clientWidth - 210) + "px";
+      el.style.top = Math.max(8, y - 42) + "px";
+      el.style.opacity = "1";
+    }
+    function hideTip(tipId) {
+      const el = document.getElementById(tipId);
+      if (el) el.style.opacity = "0";
+    }
+
+    /* Chart 1: Segment Donut */
+    let segSlices = [];
+    function drawSegmentChart() {
+      const { canvas, ctx, w, h } = setupCanvas("segmentChart");
+      const c = themeColors();
+      const cx = w * 0.34, cy = h * 0.5, r = Math.min(w * 0.25, h * 0.38);
+      const data = [
+        { label: state.lang === "zh" ? "空间系统 Space Systems" : "Space Systems", val: 214.8, pct: 80.2, color: c.blue, note: "SDA + GEOST + Mynaric" },
+        { label: state.lang === "zh" ? "发射服务 Launch Services" : "Launch Services", val: 53.1, pct: 19.8, color: c.green, note: "Electron + HASTE" }
+      ];
+      let start = -Math.PI / 2;
+      segSlices = [];
+      data.forEach(d => {
+        const ang = (d.val / 267.9) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, start + ang);
+        ctx.closePath();
+        ctx.fillStyle = d.color;
+        ctx.fill();
+        segSlices.push({ ...d, start, end: start + ang, cx, cy, r });
+        start += ang;
+      });
+      ctx.beginPath();
+      ctx.arc(cx, cy, r * 0.58, 0, Math.PI * 2);
+      ctx.fillStyle = c.surface;
+      ctx.fill();
+
+      ctx.fillStyle = c.text;
+      ctx.font = "800 18px JetBrains Mono, monospace";
+      ctx.textAlign = "center";
+      ctx.fillText("$267.8M", cx, cy + 2);
+      ctx.fillStyle = c.muted;
+      ctx.font = "600 11px Inter, sans-serif";
+      ctx.fillText("Q3 2026 Rev", cx, cy + 20);
+
+      // Legend
+      let ly = h * 0.34;
+      const lx = w * 0.62;
+      ctx.textAlign = "left";
+      data.forEach(d => {
+        ctx.fillStyle = d.color;
+        ctx.fillRect(lx, ly - 10, 12, 12);
+        ctx.fillStyle = c.text;
+        ctx.font = "700 13px Inter, sans-serif";
+        ctx.fillText(d.label, lx + 18, ly);
+        ctx.fillStyle = c.muted;
+        ctx.font = "600 12px JetBrains Mono, monospace";
+        ctx.fillText(`$${d.val}M (${d.pct}%)`, lx + 18, ly + 18);
+        ctx.fillText(d.note, lx + 18, ly + 34);
+        ly += 68;
+      });
+
+      canvas.onmousemove = e => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        const dx = mx - cx, dy = my - cy, dist = Math.hypot(dx, dy);
+        if (dist <= r && dist >= r * 0.56) {
+          let ang = Math.atan2(dy, dx);
+          if (ang < -Math.PI / 2) ang += Math.PI * 2;
+          const hit = segSlices.find(s => ang >= s.start && ang <= s.end);
+          if (hit) {
+            showTip("tipSegment", mx, my, `<b>${hit.label}</b><br>$${hit.val}M (${hit.pct}%)<br>${hit.note}`);
+            return;
+          }
+        }
+        hideTip("tipSegment");
+      };
+      canvas.onmouseleave = () => hideTip("tipSegment");
+    }
+
+    /* Chart 2: Backlog Bar */
+    function drawBacklogChart() {
+      const { canvas, ctx, w, h } = setupCanvas("backlogChart");
+      const c = themeColors();
+      const items = [
+        { k: "FY24", v: 1.07, note: "Base Backlog" },
+        { k: "FY25", v: 1.85, note: "+73% YoY (SDA Tranche 3)" },
+        { k: "Q2'26", v: 2.35, note: "Pre-Q3 Surge" },
+        { k: "Q3'26", v: 3.57, note: "+52% QoQ (117 Launches)" }
+      ];
+      const padL = 44, padR = 20, padT = 26, padB = 38;
+      const cw = w - padL - padR, ch = h - padT - padB;
+      const maxV = 4.0;
+      const bars = [];
+
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + ch - (ch * i) / 4;
+        ctx.strokeStyle = c.grid;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = c.muted; ctx.font = "600 11px JetBrains Mono, monospace"; ctx.textAlign = "right";
+        ctx.fillText(`$${i}B`, padL - 8, y + 4);
+      }
+
+      const step = cw / items.length;
+      const bw = Math.min(56, step * 0.52);
+      items.forEach((d, idx) => {
+        const x = padL + step * idx + (step - bw) / 2;
+        const bh = (d.v / maxV) * ch;
+        const y = padT + ch - bh;
+        ctx.fillStyle = idx === 3 ? c.green : c.blue;
+        ctx.beginPath();
+        ctx.roundRect(x, y, bw, bh, [8, 8, 0, 0]);
+        ctx.fill();
+
+        ctx.fillStyle = c.text; ctx.font = "800 12px JetBrains Mono, monospace"; ctx.textAlign = "center";
+        ctx.fillText(`$${d.v.toFixed(2)}B`, x + bw / 2, y - 8);
+        ctx.fillStyle = c.muted; ctx.font = "700 12px Inter, sans-serif";
+        ctx.fillText(d.k, x + bw / 2, h - 14);
+        bars.push({ x, y, bw, bh, ...d });
+      });
+
+      canvas.onmousemove = e => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        const hit = bars.find(b => mx >= b.x && mx <= b.x + b.bw && my >= b.y && my <= b.y + b.bh);
+        if (hit) showTip("tipBacklog", mx, my, `<b>${hit.k} Backlog</b><br>$${hit.v.toFixed(2)}B<br>${hit.note}`);
+        else hideTip("tipBacklog");
+      };
+      canvas.onmouseleave = () => hideTip("tipBacklog");
+    }
+
+    /* Chart 3: 5-Axis Moat Radar */
+    function drawRadarChart() {
+      const { canvas, ctx, w, h } = setupCanvas("radarChart");
+      const c = themeColors();
+      const axes = state.lang === "zh"
+        ? ["发射频次与可靠性", "空间系统垂直整合", "星座频谱(铱星)", "现金流动性($4.45B)", "中型复用运力"]
+        : ["Launch Reliability", "Space Systems", "Spectrum (Iridium)", "Liquidity ($4.45B)", "Medium-Lift"];
+      const rklb = [9.5, 9.2, 8.8, 9.4, 7.8];
+      const legacy = [5.8, 7.6, 5.2, 7.0, 6.2];
+      const cx = w / 2, cy = h * 0.52, r = Math.min(w, h) * 0.33;
+      const n = axes.length;
+
+      for (let ring = 1; ring <= 4; ring++) {
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+          const rr = (r * ring) / 4;
+          const x = cx + Math.cos(a) * rr, y = cy + Math.sin(a) * rr;
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = c.grid;
+        ctx.stroke();
+      }
+
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+        ctx.strokeStyle = c.grid; ctx.stroke();
+        const lx = cx + Math.cos(a) * (r + 22), ly = cy + Math.sin(a) * (r + 18);
+        ctx.fillStyle = c.text; ctx.font = "700 11.5px Inter, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(axes[i], lx, ly + 4);
+      }
+
+      function poly(vals, stroke, fill, record) {
+        ctx.beginPath();
+        vals.forEach((v, i) => {
+          const a = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+          const x = cx + Math.cos(a) * r * (v / 10);
+          const y = cy + Math.sin(a) * r * (v / 10);
+          i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          if (record) pts.push({ x, y, label: axes[i], rklb: v, leg: legacy[i] });
+        });
+        ctx.closePath();
+        ctx.fillStyle = fill; ctx.fill();
+        ctx.strokeStyle = stroke; ctx.lineWidth = 2.2; ctx.stroke();
+      }
+      poly(legacy, c.muted, "rgba(148,163,184,0.16)", false);
+      poly(rklb, c.blue, "rgba(0,115,230,0.22)", true);
+
+      pts.forEach(p => {
+        ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = c.blue; ctx.fill();
+      });
+
+      canvas.onmousemove = e => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        const hit = pts.find(p => Math.hypot(mx - p.x, my - p.y) < 16);
+        if (hit) showTip("tipRadar", mx, my, `<b>${hit.label}</b><br>RKLB: ${hit.rklb}/10<br>Legacy: ${hit.leg}/10`);
+        else hideTip("tipRadar");
+      };
+      canvas.onmouseleave = () => hideTip("tipRadar");
+    }
+
+    /* Chart 4: FY20-FY26E Revenue & GAAP GM Combo */
+    function drawHistoryChart() {
+      const { canvas, ctx, w, h } = setupCanvas("historyChart");
+      const c = themeColors();
+      const data = [
+        { y: "FY20", rev: 35.2, gm: -10.0 },
+        { y: "FY21", rev: 62.2, gm: -3.0 },
+        { y: "FY22", rev: 211.0, gm: 9.0 },
+        { y: "FY23", rev: 244.6, gm: 14.9 },
+        { y: "FY24", rev: 436.2, gm: 25.4 },
+        { y: "FY25", rev: 601.8, gm: 30.5 },
+        { y: "FY26E", rev: 975.0, gm: 34.5 }
+      ];
+      const padL = 52, padR = 48, padT = 26, padB = 34;
+      const cw = w - padL - padR, ch = h - padT - padB;
+      const maxRev = 1100;
+      const bars = [];
+
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + ch - (ch * i) / 4;
+        ctx.strokeStyle = c.grid; ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+        ctx.fillStyle = c.muted; ctx.font = "600 11px JetBrains Mono, monospace"; ctx.textAlign = "right";
+        ctx.fillText(`$${Math.round((maxRev * i) / 4)}M`, padL - 8, y + 4);
+        ctx.textAlign = "left";
+        ctx.fillText(`${Math.round(-10 + (50 * i) / 4)}%`, w - padR + 8, y + 4);
+      }
+
+      const step = cw / data.length;
+      const bw = Math.min(44, step * 0.5);
+      data.forEach((d, idx) => {
+        const x = padL + step * idx + (step - bw) / 2;
+        const bh = (d.rev / maxRev) * ch;
+        const y = padT + ch - bh;
+        ctx.fillStyle = idx === 6 ? c.violet : c.blue;
+        ctx.beginPath(); ctx.roundRect(x, y, bw, bh, [6, 6, 0, 0]); ctx.fill();
+        ctx.fillStyle = c.muted; ctx.font = "700 11.5px Inter, sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(d.y, x + bw / 2, h - 12);
+        bars.push({ x, y, bw, bh, cx: x + bw / 2, ...d });
+      });
+
+      // Line for GAAP GM (-10% to 40%)
+      ctx.beginPath();
+      bars.forEach((b, idx) => {
+        const gy = padT + ch - ((b.gm + 10) / 50) * ch;
+        b.gy = gy;
+        idx === 0 ? ctx.moveTo(b.cx, gy) : ctx.lineTo(b.cx, gy);
+      });
+      ctx.strokeStyle = c.green; ctx.lineWidth = 2.6; ctx.stroke();
+      bars.forEach(b => {
+        ctx.beginPath(); ctx.arc(b.cx, b.gy, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = c.green; ctx.fill();
+      });
+
+      canvas.onmousemove = e => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        const hit = bars.find(b => mx >= b.x - 10 && mx <= b.x + b.bw + 10);
+        if (hit) showTip("tipHistory", mx, my, `<b>${hit.y}</b><br>Rev: $${hit.rev.toFixed(1)}M<br>GAAP GM: ${hit.gm.toFixed(1)}%`);
+        else hideTip("tipHistory");
+      };
+      canvas.onmouseleave = () => hideTip("tipHistory");
+    }
+
+    /* Chart 5: Interactive Simulator Breakdown */
+    let simData = { core: 1.85, neutron: 0.40, irdm: 0.95 };
+    function drawSimChart() {
+      const { canvas, ctx, w, h } = setupCanvas("simChart");
+      const c = themeColors();
+      const items = [
+        { k: state.lang === "zh" ? "原生业务" : "Organic", v: simData.core, color: c.blue },
+        { k: "Neutron", v: simData.neutron, color: c.violet },
+        { k: "Iridium", v: simData.irdm, color: c.green }
+      ];
+      const padL = 78, padR = 54, padT = 16, padB = 16;
+      const cw = w - padL - padR, ch = h - padT - padB;
+      const maxV = Math.max(2.0, ...items.map(i => i.v)) * 1.12;
+      const rowH = ch / items.length;
+      const rects = [];
+
+      items.forEach((d, idx) => {
+        const y = padT + idx * rowH + rowH * 0.22;
+        const bh = rowH * 0.56;
+        const bw = (d.v / maxV) * cw;
+        ctx.fillStyle = c.muted; ctx.font = "700 12px Inter, sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(d.k, padL - 10, y + bh / 2 + 4);
+        ctx.fillStyle = d.color;
+        ctx.beginPath(); ctx.roundRect(padL, y, Math.max(4, bw), bh, [0, 7, 7, 0]); ctx.fill();
+        ctx.fillStyle = c.text; ctx.font = "800 12px JetBrains Mono, monospace"; ctx.textAlign = "left";
+        ctx.fillText(`$${d.v.toFixed(2)}B`, padL + bw + 8, y + bh / 2 + 4);
+        rects.push({ x: padL, y, bw, bh, ...d });
+      });
+
+      canvas.onmousemove = e => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+        const hit = rects.find(r => my >= r.y && my <= r.y + r.bh);
+        if (hit) showTip("tipSim", mx, my, `<b>${hit.k}</b><br>2028E: $${hit.v.toFixed(2)}B`);
+        else hideTip("tipSim");
+      };
+      canvas.onmouseleave = () => hideTip("tipSim");
+    }
+
+    function updateSim() {
+      const core = parseFloat(document.getElementById("slCore").value);
+      const nCount = parseInt(document.getElementById("slNeutron").value, 10);
+      const neutron = nCount * 0.05; // $50M per launch
+      const irdm = parseFloat(document.getElementById("slIrdm").value);
+      const mult = parseFloat(document.getElementById("slMult").value);
+
+      document.getElementById("valCore").textContent = `$${core.toFixed(2)}B`;
+      document.getElementById("valNeutron").textContent =
+        state.lang === "zh" ? `${nCount} 次 ($${neutron.toFixed(2)}B)` : `${nCount} flights ($${neutron.toFixed(2)}B)`;
+      document.getElementById("valIrdm").textContent = `$${irdm.toFixed(2)}B`;
+      document.getElementById("valMult").textContent = `${mult.toFixed(1)}x`;
+
+      const totalRev = core + neutron + irdm;
+      const ev = totalRev * mult;
+      const netDebt = irdm > 0 ? 1.2 : -1.5; // Post-Iridium net debt ~$1.2B vs standalone net cash
+      const eqVal = Math.max(0, ev - netDebt);
+      const shares = irdm > 0 ? 0.72 : 0.68; // 720M pro-forma shares incl. Iridium stock consideration
+      const price = eqVal / shares;
+      const upside = ((price - 60.13) / 60.13) * 100;
+
+      document.getElementById("outRev").textContent = `$${totalRev.toFixed(2)}B`;
+      document.getElementById("outEv").textContent = `$${ev.toFixed(2)}B`;
+      document.getElementById("outPrice").textContent = `$${price.toFixed(2)}`;
+      const upEl = document.getElementById("outUp");
+      upEl.textContent = `${upside >= 0 ? "+" : ""}${upside.toFixed(1)}%`;
+      upEl.className = `big ${upside >= 0 ? "pos" : "neg"}`;
+      document.getElementById("simNetDebtNote").textContent =
+        state.lang === "zh"
+          ? (irdm > 0 ? "备考净债务 ~$1.2B · 720M 股" : "独立净现金 ~$1.5B · 680M 股")
+          : (irdm > 0 ? "Pro-Forma Net Debt ~$1.2B · 720M sh" : "Standalone Net Cash ~$1.5B · 680M sh");
+
+      simData = { core, neutron, irdm };
+      drawSimChart();
+    }
+
+    function drawAllCharts() {
+      drawSegmentChart();
+      drawBacklogChart();
+      drawRadarChart();
+      drawHistoryChart();
+      drawSimChart();
+    }
+
+    /* ======================== COMMAND PALETTE ======================== */
+    const CMD_TARGETS = [
+      { id: "sec-00", kw: "执行摘要 summary kpi electron 100 iridium", labelZh: "00 · 执行摘要与核心财务指标", labelEn: "00 · Executive Summary & KPIs" },
+      { id: "sec-01", kw: "空间系统 space systems launch backlog 订单", labelZh: "01 · 双引擎业务与 $3.57B 订单", labelEn: "01 · Segments & $3.57B Backlog" },
+      { id: "sec-02", kw: "护城河 moat 雷达 radar vertical integration", labelZh: "02 · 垂直整合护城河与五维雷达", labelEn: "02 · Vertical Integration Moat" },
+      { id: "sec-03", kw: "同行 peer spacex asts lunr fly irdm 横评", labelZh: "03 · 全球商业航天龙头横评榜", labelEn: "03 · Global Space Peers Table" },
+      { id: "sec-04", kw: "估值 simulator neutron 2028 营收 毛利率", labelZh: "04 · 六年增长与 2028E 估值模拟器", labelEn: "04 · 6-Year Growth & Valuation Sim" },
+      { id: "sec-05", kw: "历史 roadmap mynaric geost iridium neutron", labelZh: "05 · 二十年演进与 Iridium 并购路线", labelEn: "05 · 20-Year Roadmap & M&A" },
+      { id: "sec-06", kw: "尽调 checklist 风险 risk sda", labelZh: "06 · Rocket Lab 投资尽调核查清单", labelEn: "06 · Due-Diligence Checklist" },
+      { id: "sec-07", kw: "sec 财报 信源 sources 10-k 8-k", labelZh: "07 · SEC 财报与行业信源索引", labelEn: "07 · SEC Filings & Sources" }
+    ];
+
+    function openCmd() {
+      document.getElementById("cmdModal").classList.add("open");
+      const inp = document.getElementById("cmdInput");
+      inp.value = "";
+      renderCmdList("");
+      setTimeout(() => inp.focus(), 20);
+    }
+    function closeCmd() { document.getElementById("cmdModal").classList.remove("open"); }
+    function renderCmdList(q) {
+      const ql = q.trim().toLowerCase();
+      const list = document.getElementById("cmdList");
+      const hits = CMD_TARGETS.filter(t => !ql || t.kw.includes(ql) || t.labelZh.toLowerCase().includes(ql) || t.labelEn.toLowerCase().includes(ql));
+      list.innerHTML = hits.map(t => `
+        <button class="modal-item" data-jump="${t.id}">
+          <span>${state.lang === "zh" ? t.labelZh : t.labelEn}</span>
+          <span class="kbd">↵</span>
+        </button>
+      `).join("");
+      list.querySelectorAll("[data-jump]").forEach(b => {
+        b.addEventListener("click", () => {
+          closeCmd();
+          document.getElementById(b.dataset.jump).scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    /* ======================== EVENTS & INIT ======================== */
+    document.getElementById("toggleSidebar").addEventListener("click", () => {
+      document.getElementById("appShell").classList.toggle("sidebar-collapsed");
+      setTimeout(drawAllCharts, 60);
+    });
+    document.getElementById("toggleTheme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark"));
+    document.getElementById("btnLight").addEventListener("click", () => applyTheme("light"));
+    document.getElementById("btnDark").addEventListener("click", () => applyTheme("dark"));
+    document.getElementById("toggleDensity").addEventListener("click", () => applyDensity(state.density === "compact" ? "comfortable" : "compact"));
+    document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.setLang)));
+
+    document.getElementById("peerSearch").addEventListener("input", renderPeers);
+    document.querySelectorAll("#peerFilters .chip-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#peerFilters .chip-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        state.peerFilter = b.dataset.filter;
+        renderPeers();
+      });
+    });
+
+    ["slCore", "slNeutron", "slIrdm", "slMult"].forEach(id => document.getElementById(id).addEventListener("input", updateSim));
+    document.querySelectorAll("[data-preset]").forEach(b => {
+      b.addEventListener("click", () => {
+        const p = b.dataset.preset;
+        const map = {
+          bear: [1.40, 2, 0.80, 11.0],
+          base: [1.85, 8, 0.95, 16.0],
+          bull: [2.45, 15, 1.10, 21.0]
+        }[p];
+        document.getElementById("slCore").value = map[0];
+        document.getElementById("slNeutron").value = map[1];
+        document.getElementById("slIrdm").value = map[2];
+        document.getElementById("slMult").value = map[3];
+        updateSim();
+      });
+    });
+
+    document.getElementById("openCmd").addEventListener("click", openCmd);
+    document.getElementById("closeCmd").addEventListener("click", closeCmd);
+    document.getElementById("cmdModal").addEventListener("click", e => { if (e.target.id === "cmdModal") closeCmd(); });
+    document.getElementById("cmdInput").addEventListener("input", e => renderCmdList(e.target.value));
+    window.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmd(); }
+      if (e.key === "Escape") closeCmd();
+    });
+
+    document.getElementById("btnPrint").addEventListener("click", () => window.print());
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const payload = {
+        ticker: "RKLB",
+        asOf: "2026-12-04",
+        closePrice: 60.13,
+        marketCapUSD: 37981012953,
+        q3_2026: { revenueM: 267.8, spaceSystemsM: 214.8, launchM: 53.1, nonGaapGM: 38.4, backlogB: 3.57, cashB: 4.45, gaapOcfM: 7.2 },
+        iridiumDeal: { evB: 8.0, offerPerShare: 54.0, atmRaisedB: 1.944, expectedClose: "Mid-2027" },
+        checklist: state.ddChecked
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "RocketLab_RKLB_Research_2026.json";
+      a.click();
+    });
+
+    // Scrollspy for Sidebar TOC
+    const sections = Array.from(document.querySelectorAll("main section[id^='sec-']"));
+    const tocLinks = Array.from(document.querySelectorAll("#tocNav .toc-link"));
+    window.addEventListener("scroll", () => {
+      let cur = sections[0].id;
+      const y = window.scrollY + 140;
+      sections.forEach(s => { if (s.offsetTop <= y) cur = s.id; });
+      tocLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+    }, { passive: true });
+
+    window.addEventListener("resize", drawAllCharts);
+
+    // Boot
+    applyTheme(state.theme);
+    applyDensity(state.density);
+    applyLang("zh");
+  </script>
+</body>
+</html>

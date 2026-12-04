@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>标普500ETF-SPDR (NYSE Arca: SPY) 深度结构剖析、流动性护城河与费率对比研究报告 | MUI 数据中心</title>
+  <meta name="description" content="SPDR S&P 500 ETF Trust (NYSE Arca: SPY) 深度分析研究报告：1993 年全球首只美国 ETF、$789.2B 资产规模、日均 6,676 万股流动性霸权、UIT 信托架构与现金拖累机制、前十大持仓 (36.85%)、以及与 VOO / IVV / SPYM 的 30 年复利费率实测。" />
+  <style>
+    /* ==========================================================================
+       MUI Official Branding Design System (https://mui.com/)
+       Dark Obsidian (#090D16) + Sapphire Glow (#0073E6 / #3399FF) + Crisp Light
+       Zero External Blocking CDN · Instant Offline & Canvas Rendering
+       ========================================================================== */
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #090D16;
+      --bg-canvas-elevated: #0C1320;
+      --bg-paper: rgba(15, 25, 36, 0.82);
+      --bg-paper-solid: #0F1924;
+      --bg-subtle: rgba(19, 35, 55, 0.62);
+      --bg-hover: rgba(51, 153, 255, 0.08);
+      --bg-active: rgba(0, 115, 230, 0.16);
+      --bg-appbar: rgba(9, 13, 22, 0.78);
+      --bg-code: rgba(12, 20, 32, 0.92);
+
+      --border-subtle: rgba(51, 153, 255, 0.14);
+      --border-default: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(51, 153, 255, 0.42);
+      --divider: rgba(148, 163, 184, 0.12);
+
+      --text-primary: #F3F6F9;
+      --text-secondary: #B2BAC2;
+      --text-muted: #7E8C9A;
+      --text-inverse: #090D16;
+
+      --mui-primary-main: #0073E6;
+      --mui-primary-light: #3399FF;
+      --mui-primary-lighter: #66B2FF;
+      --mui-primary-bg: rgba(0, 115, 230, 0.15);
+      --mui-primary-border: rgba(51, 153, 255, 0.35);
+
+      --mui-success-main: #1AA251;
+      --mui-success-text: #66BB6A;
+      --mui-success-bg: rgba(26, 162, 81, 0.14);
+      --mui-success-border: rgba(102, 187, 106, 0.34);
+
+      --mui-warning-main: #DEA500;
+      --mui-warning-text: #FFB74D;
+      --mui-warning-bg: rgba(255, 183, 77, 0.14);
+      --mui-warning-border: rgba(255, 183, 77, 0.34);
+
+      --mui-error-main: #EB0014;
+      --mui-error-text: #FF6B6B;
+      --mui-error-bg: rgba(235, 0, 20, 0.14);
+      --mui-error-border: rgba(255, 107, 107, 0.34);
+
+      --mui-violet-text: #A78BFA;
+      --mui-violet-bg: rgba(139, 92, 246, 0.14);
+      --mui-violet-border: rgba(167, 139, 250, 0.32);
+
+      --hero-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.24), rgba(9, 13, 22, 0) 70%);
+      --blueprint-grid: linear-gradient(rgba(51, 153, 255, 0.065) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(51, 153, 255, 0.065) 1px, transparent 1px);
+      --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 26px rgba(0, 0, 0, 0.30);
+      --shadow-popover: 0 16px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(51, 153, 255, 0.22);
+
+      --chart-grid: rgba(148, 163, 184, 0.13);
+      --chart-tick: #94A3B8;
+      --chart-c1: #3399FF;
+      --chart-c2: #22C55E;
+      --chart-c3: #FFB74D;
+      --chart-c4: #A78BFA;
+    }
+
+    :root,
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg-canvas: #F8FAFC;
+      --bg-canvas-elevated: #F1F5F9;
+      --bg-paper: rgba(255, 255, 255, 0.94);
+      --bg-paper-solid: #FFFFFF;
+      --bg-subtle: #F1F5F9;
+      --bg-hover: rgba(0, 115, 230, 0.06);
+      --bg-active: rgba(0, 115, 230, 0.11);
+      --bg-appbar: rgba(255, 255, 255, 0.84);
+      --bg-code: #F1F5F9;
+
+      --border-subtle: #E2E8F0;
+      --border-default: #CBD5E1;
+      --border-strong: #0073E6;
+      --divider: #E2E8F0;
+
+      --text-primary: #0F1924;
+      --text-secondary: #334155;
+      --text-muted: #5B6B7C;
+      --text-inverse: #FFFFFF;
+
+      --mui-primary-main: #0073E6;
+      --mui-primary-light: #0059B2;
+      --mui-primary-lighter: #0059B2;
+      --mui-primary-bg: rgba(0, 115, 230, 0.09);
+      --mui-primary-border: rgba(0, 115, 230, 0.28);
+
+      --mui-success-main: #15803D;
+      --mui-success-text: #15803D;
+      --mui-success-bg: rgba(21, 128, 61, 0.09);
+      --mui-success-border: rgba(21, 128, 61, 0.26);
+
+      --mui-warning-main: #B45309;
+      --mui-warning-text: #B45309;
+      --mui-warning-bg: rgba(180, 83, 9, 0.09);
+      --mui-warning-border: rgba(180, 83, 9, 0.26);
+
+      --mui-error-main: #C62828;
+      --mui-error-text: #C62828;
+      --mui-error-bg: rgba(198, 40, 40, 0.08);
+      --mui-error-border: rgba(198, 40, 40, 0.26);
+
+      --mui-violet-text: #6D28D9;
+      --mui-violet-bg: rgba(109, 40, 217, 0.08);
+      --mui-violet-border: rgba(109, 40, 217, 0.25);
+
+      --hero-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.10), rgba(248, 250, 252, 0) 70%);
+      --blueprint-grid: linear-gradient(rgba(0, 115, 230, 0.05) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(0, 115, 230, 0.05) 1px, transparent 1px);
+      --shadow-card: 0 1px 3px rgba(15, 25, 36, 0.04), 0 6px 20px rgba(15, 25, 36, 0.04);
+      --shadow-popover: 0 14px 34px rgba(15, 25, 36, 0.14), 0 0 0 1px #CBD5E1;
+
+      --chart-grid: rgba(100, 116, 139, 0.16);
+      --chart-tick: #475569;
+      --chart-c1: #0073E6;
+      --chart-c2: #16A34A;
+      --chart-c3: #D97706;
+      --chart-c4: #7C3AED;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; overflow-x: hidden; max-width: 100%; }
+    body {
+      font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      background-color: var(--bg-canvas);
+      background-image: var(--hero-glow);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      line-height: 1.65;
+      overflow-x: hidden;
+      max-width: 100%;
+      min-height: 100vh;
+    }
+
+    .mono { font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    a { color: var(--mui-primary-lighter); text-decoration: none; transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease; }
+    a:hover { text-decoration: underline; }
+
+    .cite-link {
+      display: inline-flex; align-items: center; gap: 3px; font-size: 0.76rem; font-weight: 600;
+      line-height: 1.3; padding: 1px 7px; margin: 0 2px; border-radius: 6px;
+      background: var(--mui-primary-bg); border: 1px solid var(--mui-primary-border);
+      color: var(--mui-primary-lighter); white-space: nowrap; vertical-align: baseline;
+      text-decoration: none !important; max-width: 100%;
+    }
+    .cite-link:hover { background: var(--bg-active); border-color: var(--mui-primary-light); transform: translateY(-0.5px); }
+
+    #readingProgressBar {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, #0073E6 0%, #3399FF 60%, #22C55E 100%);
+      z-index: 1300; transition: width 0.08s linear;
+    }
+
+    /* Sticky Frosted Glass MUI AppBar */
+    .mui-appbar {
+      position: sticky; top: 0; z-index: 1100; height: 60px;
+      background: var(--bg-appbar); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .mui-appbar-inner {
+      max-width: 1560px; height: 100%; margin: 0 auto; padding: 0 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .appbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .appbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .mui-icon-btn, .mui-theme-icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 10px;
+      border: 1px solid var(--border-subtle); background: var(--bg-paper);
+      color: var(--text-secondary); cursor: pointer; transition: all 0.16s ease; flex-shrink: 0;
+    }
+    .mui-icon-btn:hover, .mui-theme-icon-btn:hover { border-color: var(--border-strong); background: var(--bg-hover); color: var(--mui-primary-lighter); }
+
+    .brand-monogram {
+      width: 48px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, #0073E6 0%, #004C99 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(0, 115, 230, 0.32);
+      color: #FFFFFF; font-weight: 800; font-size: 0.68rem; letter-spacing: 0.02em;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .breadcrumbs { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .breadcrumbs .crumb-brand { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 7px; color: var(--text-secondary); font-weight: 600; }
+    .breadcrumbs .crumb-current { color: var(--text-primary); font-weight: 700; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+    /* Quick Jump Search Input */
+    .quick-search-wrap { position: relative; width: 220px; flex-shrink: 0; }
+    .quick-search-input {
+      width: 100%; height: 34px; padding: 0 44px 0 32px; border-radius: 10px;
+      border: 1px solid var(--border-subtle); background: var(--bg-paper);
+      color: var(--text-primary); font-size: 0.8rem; outline: none; transition: all 0.16s ease;
+    }
+    .quick-search-input:focus { border-color: var(--mui-primary-light); box-shadow: 0 0 0 3px var(--mui-primary-bg); }
+    .quick-search-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-muted); pointer-events: none; display: flex; }
+    .quick-search-kbd {
+      position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+      font-size: 0.68rem; font-weight: 700; padding: 1px 5px; border-radius: 5px;
+      border: 1px solid var(--border-default); background: var(--bg-subtle); color: var(--text-muted); pointer-events: none;
+    }
+    .quick-jump-popover {
+      position: absolute; top: 40px; right: 0; width: 320px; max-height: 340px; overflow-y: auto;
+      border-radius: 12px; background: var(--bg-paper-solid); box-shadow: var(--shadow-popover);
+      padding: 6px; display: none; z-index: 1250;
+    }
+    .quick-jump-popover.open { display: block; }
+    .quick-jump-item {
+      display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left;
+      padding: 8px 10px; border: none; border-radius: 8px; background: transparent;
+      color: var(--text-primary); cursor: pointer; font-family: inherit;
+    }
+    .quick-jump-item:hover { background: var(--bg-hover); }
+    .quick-jump-item-title { font-size: 0.82rem; font-weight: 700; color: var(--mui-primary-lighter); }
+    .quick-jump-item-sub { font-size: 0.74rem; color: var(--text-secondary); }
+
+    /* Language Switch */
+    .mui-lang-switch {
+      display: inline-flex; align-items: center; height: 34px; padding: 2px;
+      border-radius: 10px; border: 1px solid var(--border-subtle); background: var(--bg-subtle);
+      gap: 2px; flex-shrink: 0;
+    }
+    .mui-lang-btn {
+      height: 28px; padding: 0 10px; border: none; border-radius: 7px; background: transparent;
+      color: var(--text-secondary); font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; transition: all 0.15s ease; white-space: nowrap;
+    }
+    .mui-lang-btn:hover { color: var(--text-primary); }
+    .mui-lang-btn.active { background: var(--bg-paper); color: var(--mui-primary-lighter); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12); }
+
+    /* Segmented Controls & Buttons */
+    .mui-segmented {
+      display: inline-flex; align-items: center; padding: 3px; border-radius: 10px;
+      background: var(--bg-subtle); border: 1px solid var(--border-subtle); gap: 2px;
+    }
+    .mui-seg-btn {
+      border: none; background: transparent; color: var(--text-secondary); font-family: inherit;
+      font-size: 0.78rem; font-weight: 600; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px; transition: all 0.16s ease; white-space: nowrap;
+    }
+    .mui-seg-btn:hover { color: var(--text-primary); }
+    .mui-seg-btn.active { background: var(--bg-paper-solid); color: var(--mui-primary-lighter); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.12), 0 0 0 1px var(--border-subtle); }
+
+    .mui-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 34px; padding: 0 12px; border-radius: 10px; font-family: inherit; font-size: 0.8rem;
+      font-weight: 600; cursor: pointer; transition: all 0.16s ease; white-space: nowrap;
+      border: 1px solid var(--border-subtle); background: var(--bg-paper); color: var(--text-primary);
+    }
+    .mui-btn:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+
+    /* MUI Chips */
+    .mui-chip {
+      display: inline-flex; align-items: center; gap: 5px; min-height: 24px; padding: 3px 10px;
+      border-radius: 999px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.01em;
+      border: 1px solid var(--border-subtle); background: var(--bg-subtle); color: var(--text-secondary);
+      line-height: 1.35; max-width: 100%;
+    }
+    .mui-chip-primary { background: var(--mui-primary-bg); border-color: var(--mui-primary-border); color: var(--mui-primary-lighter); }
+    .mui-chip-success { background: var(--mui-success-bg); border-color: var(--mui-success-border); color: var(--mui-success-text); }
+    .mui-chip-warning { background: var(--mui-warning-bg); border-color: var(--mui-warning-border); color: var(--mui-warning-text); }
+    .mui-chip-error { background: var(--mui-error-bg); border-color: var(--mui-error-border); color: var(--mui-error-text); }
+    .mui-chip-violet { background: var(--mui-violet-bg); border-color: var(--mui-violet-border); color: var(--mui-violet-text); }
+
+    /* Main Centered MUI Docs Layout Shell */
+    .layout-shell {
+      max-width: 1560px; margin: 0 auto; display: grid;
+      grid-template-columns: 280px minmax(0, 1fr); gap: 28px;
+      padding: 24px 20px 72px; align-items: start;
+    }
+    body.sidebar-collapsed .layout-shell { grid-template-columns: minmax(0, 1fr); max-width: 1280px; }
+    body.sidebar-collapsed .mui-sidebar { display: none; }
+
+    /* Left Persistent MUI Docs Sidebar */
+    .mui-sidebar {
+      position: sticky; top: 76px; max-height: calc(100vh - 92px); overflow-y: auto;
+      display: flex; flex-direction: column; gap: 12px; padding-right: 4px;
+    }
+    .mui-sidebar::-webkit-scrollbar { width: 5px; }
+    .mui-sidebar::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 999px; }
+
+    .sidebar-card {
+      background: var(--bg-paper); border: 1px solid var(--border-subtle);
+      border-radius: 14px; padding: 14px 16px; box-shadow: var(--shadow-card); flex-shrink: 0;
+    }
+    .sidebar-brand-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .sidebar-title { font-size: 1rem; font-weight: 800; color: var(--text-primary); letter-spacing: -0.01em; }
+    .sidebar-subtitle { font-size: 0.77rem; color: var(--text-secondary); line-height: 1.48; margin-top: 4px; }
+    .sidebar-mini-kpis { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--divider); }
+    .sidebar-mini-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.75rem; }
+    .sidebar-mini-label { color: var(--text-muted); }
+    .sidebar-mini-val { font-weight: 700; color: var(--text-primary); white-space: nowrap; }
+
+    .nav-section-label { font-size: 0.7rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 8px; padding-left: 8px; }
+    .mui-nav-list { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+    .mui-nav-link {
+      display: flex; align-items: center; gap: 9px; padding: 7px 10px 7px 12px; border-radius: 9px;
+      font-size: 0.81rem; font-weight: 600; color: var(--text-secondary); position: relative;
+      text-decoration: none !important; transition: all 0.15s ease;
+    }
+    .mui-nav-link::before {
+      content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 3px;
+      border-radius: 999px; background: transparent; transition: background 0.15s ease;
+    }
+    .mui-nav-link:hover { background: var(--bg-hover); color: var(--text-primary); }
+    .mui-nav-link.active { background: var(--mui-primary-bg); color: var(--mui-primary-lighter); font-weight: 700; }
+    .mui-nav-link.active::before { background: var(--mui-primary-light); }
+    .nav-idx { font-size: 0.72rem; font-weight: 700; padding: 1px 6px; border-radius: 5px; background: var(--bg-subtle); color: var(--text-muted); }
+    .mui-nav-link.active .nav-idx { background: rgba(0, 115, 230, 0.24); color: var(--mui-primary-lighter); }
+
+    .sidebar-actions { display: flex; flex-direction: column; gap: 8px; }
+    .side-theme-group { display: grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 9px; background: var(--bg-subtle); border: 1px solid var(--border-subtle); gap: 3px; }
+    .side-theme-opt {
+      height: 28px; border: none; border-radius: 6px; background: transparent; color: var(--text-secondary);
+      font-family: inherit; font-size: 0.76rem; font-weight: 600; display: inline-flex; align-items: center;
+      justify-content: center; gap: 5px; cursor: pointer; transition: all 0.15s ease;
+    }
+    .side-theme-opt:hover { color: var(--text-primary); }
+    .side-theme-opt.active { background: var(--bg-paper-solid); color: var(--mui-primary-lighter); box-shadow: 0 1px 3px rgba(15, 25, 36, 0.10), 0 0 0 1px var(--border-subtle); }
+    .side-tool-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mui-tool-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 32px;
+      padding: 0 8px; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-paper-solid);
+      color: var(--text-secondary); font-family: inherit; font-size: 0.76rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: all 0.15s ease;
+    }
+    .mui-tool-btn:hover { color: var(--mui-primary-lighter); border-color: var(--mui-primary-border); background: var(--bg-hover); }
+
+    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(3, 7, 18, 0.64); backdrop-filter: blur(4px); z-index: 1180; }
+
+    /* Main Content Stack */
+    .main-content { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+    .mui-paper {
+      background: var(--bg-paper); border: 1px solid var(--border-subtle);
+      border-radius: 14px; box-shadow: var(--shadow-card);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+      min-width: 0; max-width: 100%;
+    }
+    .mui-card-interactive:hover { border-color: var(--border-strong); }
+
+    /* Hero Blueprint Card */
+    .hero-card { position: relative; overflow: hidden; padding: 28px; background-image: var(--blueprint-grid); background-size: 28px 28px; }
+    .hero-card::after {
+      content: ""; position: absolute; top: -90px; right: -90px; width: 320px; height: 320px;
+      border-radius: 50%; background: radial-gradient(circle, rgba(0, 115, 230, 0.22) 0%, transparent 70%); pointer-events: none;
+    }
+    .status-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .hero-overline { display: inline-flex; align-items: center; gap: 8px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em; color: var(--mui-primary-lighter); margin-bottom: 10px; }
+    .hero-h1 { font-size: clamp(1.5rem, 2.5vw, 2.15rem); font-weight: 800; line-height: 1.28; letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 16px; }
+    .hero-h1 .gradient-accent { background: linear-gradient(90deg, #0059B2 0%, #0073E6 60%, #15803D 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    html[data-theme="dark"] .hero-h1 .gradient-accent { background: linear-gradient(90deg, #3399FF 0%, #66B2FF 55%, #66BB6A 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .lead-prose { font-size: 0.96rem; color: var(--text-secondary); line-height: 1.78; margin-bottom: 22px; }
+    .lead-prose strong { color: var(--text-primary); font-weight: 700; }
+
+    /* Grid Helpers */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-radar { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 18px; align-items: stretch; }
+
+    .feature-card {
+      padding: 18px; background: var(--bg-canvas-elevated); border: 1px solid var(--border-subtle);
+      border-radius: 12px; display: flex; flex-direction: column; gap: 8px;
+      transition: border-color 0.16s ease, transform 0.16s ease; min-width: 0;
+    }
+    .feature-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .mui-avatar-icon {
+      width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--mui-primary-bg); border: 1px solid var(--mui-primary-border); color: var(--mui-primary-lighter); flex-shrink: 0;
+    }
+    .feature-card h3 { font-size: 0.95rem; font-weight: 700; color: var(--text-primary); }
+    .feature-card p { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.6; }
+
+    .kpi-card { padding: 18px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden; min-width: 0; }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .kpi-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
+    .kpi-value { font-size: 1.72rem; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); line-height: 1.2; margin: 2px 0; }
+    .kpi-desc { font-size: 0.79rem; color: var(--text-secondary); line-height: 1.52; }
+
+    /* Section Header */
+    .section-block { scroll-margin-top: 76px; padding: 26px; }
+    .sec-header {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--divider);
+    }
+    .sec-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--mui-primary-lighter); margin-bottom: 6px; }
+    .sec-h2 { font-size: clamp(1.22rem, 1.9vw, 1.48rem); font-weight: 800; color: var(--text-primary); letter-spacing: -0.015em; line-height: 1.35; }
+    .sec-sub { font-size: 0.86rem; color: var(--text-secondary); margin-top: 4px; }
+
+    /* Alerts */
+    .mui-alert {
+      display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 12px;
+      border: 1px solid var(--mui-primary-border); background: var(--mui-primary-bg); font-size: 0.85rem; color: var(--text-primary);
+    }
+    .mui-alert-success { border-color: var(--mui-success-border); background: var(--mui-success-bg); }
+    .mui-alert-warning { border-color: var(--mui-warning-border); background: var(--mui-warning-bg); }
+
+    /* Architectural Blueprint Diagram */
+    .arch-blueprint {
+      padding: 18px; border-radius: 12px; border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas-elevated); background-image: var(--blueprint-grid);
+      background-size: 24px 24px; margin-bottom: 18px;
+    }
+    .arch-hub {
+      text-align: center; padding: 12px 16px; border-radius: 10px;
+      background: linear-gradient(90deg, rgba(0, 115, 230, 0.20), rgba(51, 153, 255, 0.10), rgba(0, 115, 230, 0.20));
+      border: 1px solid var(--mui-primary-border); margin-bottom: 12px;
+    }
+    .arch-hub-title { font-size: 0.9rem; font-weight: 800; color: var(--text-primary); }
+    .arch-hub-sub { font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px; }
+    .arch-nodes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .arch-node { padding: 11px 12px; border-radius: 10px; background: var(--bg-paper); border: 1px solid var(--border-subtle); }
+    .arch-node-tag { font-size: 0.68rem; font-weight: 800; color: var(--mui-primary-lighter); text-transform: uppercase; letter-spacing: 0.04em; }
+    .arch-node-name { font-size: 0.84rem; font-weight: 700; color: var(--text-primary); margin: 2px 0; }
+    .arch-node-desc { font-size: 0.74rem; color: var(--text-secondary); line-height: 1.45; }
+    .arch-platform-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .arch-platform { padding: 10px 14px; border-radius: 10px; background: var(--mui-success-bg); border: 1px solid var(--mui-success-border); display: flex; flex-direction: column; gap: 2px; }
+    .arch-platform strong { font-size: 0.82rem; color: var(--mui-success-text); }
+    .arch-platform span { font-size: 0.75rem; color: var(--text-secondary); }
+
+    /* Expandable Matrix Card */
+    .matrix-card {
+      padding: 18px; border-radius: 12px; background: var(--bg-canvas-elevated);
+      border: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 10px;
+      transition: border-color 0.16s ease;
+    }
+    .matrix-card:hover { border-color: var(--border-strong); }
+    .matrix-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .matrix-card-title { font-size: 0.95rem; font-weight: 700; color: var(--text-primary); line-height: 1.4; }
+    .matrix-card-body { font-size: 0.84rem; color: var(--text-secondary); line-height: 1.65; }
+    .collapse-toggle {
+      align-self: flex-start; border: none; background: transparent; color: var(--mui-primary-lighter);
+      font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; padding: 4px 0;
+    }
+    .collapse-panel { display: none; padding-top: 10px; border-top: 1px dashed var(--divider); font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; }
+    .collapse-panel.open { display: block; }
+
+    /* Charts */
+    .chart-card { padding: 18px; border-radius: 12px; background: var(--bg-canvas-elevated); border: 1px solid var(--border-subtle); }
+    .chart-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .chart-title { font-size: 0.94rem; font-weight: 700; color: var(--text-primary); }
+    .chart-caption { font-size: 0.77rem; color: var(--text-muted); margin-top: 2px; }
+    .canvas-stage { position: relative; width: 100%; height: 326px; overflow: hidden; }
+    .canvas-stage-tall { position: relative; width: 100%; height: 356px; overflow: hidden; }
+    .canvas-stage-bars { position: relative; width: 100%; height: 420px; overflow: hidden; }
+    .canvas-stage-sim { position: relative; width: 100%; height: 232px; overflow: hidden; }
+    .canvas-stage canvas, .canvas-stage-tall canvas, .canvas-stage-bars canvas, .canvas-stage-sim canvas { width: 100% !important; height: 100% !important; display: block; }
+    .chart-axis-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.73rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; padding: 0 4px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+    .legend-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 600;
+      color: var(--text-secondary); padding: 4px 10px; border-radius: 999px;
+      border: 1px solid var(--border-subtle); background: var(--bg-paper); cursor: pointer;
+      font-family: inherit; transition: all 0.15s ease;
+    }
+    .legend-pill.muted { opacity: 0.42; }
+    .legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Pillar Cards */
+    .pillar-stack { display: flex; flex-direction: column; gap: 10px; }
+    .pillar-card {
+      width: 100%; text-align: left; padding: 15px 16px; border-radius: 12px;
+      border: 1px solid var(--border-subtle); background: var(--bg-canvas-elevated);
+      color: var(--text-primary); cursor: pointer; font-family: inherit; transition: all 0.16s ease;
+    }
+    .pillar-card:hover { border-color: var(--border-strong); }
+    .pillar-card.active { border-color: var(--mui-primary-light); background: var(--mui-primary-bg); box-shadow: inset 3px 0 0 var(--mui-primary-light); }
+    .pillar-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .pillar-title { font-size: 0.92rem; font-weight: 700; color: var(--text-primary); }
+    .pillar-desc { font-size: 0.83rem; color: var(--text-secondary); line-height: 1.6; }
+
+    /* DataGrid Table */
+    .datagrid-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .mui-input-outlined {
+      height: 36px; min-width: 240px; flex: 1; max-width: 380px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--border-subtle); background: var(--bg-canvas-elevated); color: var(--text-primary);
+      font-family: inherit; font-size: 0.83rem; outline: none; transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .mui-input-outlined:focus { border-color: var(--mui-primary-light); box-shadow: 0 0 0 3px var(--mui-primary-bg); }
+    .table-wrap { width: 100%; overflow-x: auto; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--bg-canvas-elevated); }
+    .mui-table { width: 100%; border-collapse: collapse; min-width: 860px; font-size: 0.83rem; }
+    .mui-table th {
+      text-align: left; padding: 12px 14px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--text-muted); background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border-subtle); white-space: nowrap;
+    }
+    .mui-table td { padding: 14px; border-bottom: 1px solid var(--divider); color: var(--text-secondary); vertical-align: top; line-height: 1.58; }
+    .mui-table tr:last-child td { border-bottom: none; }
+    .mui-table tbody tr:hover td { background: var(--bg-hover); }
+    .mui-table tr.benchmark-row td { background: rgba(0, 115, 230, 0.06); }
+    mark.hl { background: rgba(255, 183, 77, 0.28); color: var(--text-primary); padding: 0 2px; border-radius: 3px; }
+
+    /* Simulator */
+    .simulator-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 18px; margin-top: 18px; }
+    .sim-controls, .sim-output-panel {
+      padding: 18px; border-radius: 12px; border: 1px solid var(--border-subtle);
+      background: var(--bg-canvas-elevated); display: flex; flex-direction: column; gap: 14px;
+    }
+    .preset-stack { display: flex; flex-direction: column; gap: 6px; }
+    .preset-btn {
+      width: 100%; text-align: left; padding: 9px 12px; border-radius: 9px;
+      border: 1px solid var(--border-subtle); background: var(--bg-paper); color: var(--text-secondary);
+      font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; transition: all 0.15s ease;
+    }
+    .preset-btn:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .preset-btn.active { border-color: var(--mui-primary-light); background: var(--mui-primary-bg); color: var(--mui-primary-lighter); font-weight: 700; }
+    .slider-group { display: flex; flex-direction: column; gap: 5px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-secondary); font-weight: 600; }
+    .slider-val { color: var(--mui-primary-lighter); font-weight: 800; }
+    input[type="range"].mui-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; background: var(--border-default); outline: none; cursor: pointer; }
+    input[type="range"].mui-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
+      background: #0073E6; border: 2px solid #FFFFFF; box-shadow: 0 2px 6px rgba(0, 115, 230, 0.45);
+    }
+    .mui-switch-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--mui-success-border);
+      background: var(--mui-success-bg); cursor: pointer;
+    }
+    .mui-switch-row input { width: 18px; height: 18px; accent-color: #0073E6; cursor: pointer; }
+    .sim-readouts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .sim-stat-box { padding: 12px 14px; border-radius: 10px; background: var(--bg-paper); border: 1px solid var(--border-subtle); }
+    .sim-stat-label { font-size: 0.73rem; color: var(--text-muted); font-weight: 700; }
+    .sim-stat-num { font-size: 1.32rem; font-weight: 800; color: var(--text-primary); margin-top: 2px; }
+
+    /* Timeline */
+    .mui-timeline { display: flex; flex-direction: column; gap: 14px; position: relative; padding-left: 24px; margin-bottom: 20px; }
+    .mui-timeline::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(180deg, #0073E6 0%, #3399FF 55%, #22C55E 100%); }
+    .timeline-step { position: relative; padding: 16px 18px; border-radius: 12px; background: var(--bg-canvas-elevated); border: 1px solid var(--border-subtle); }
+    .timeline-dot { position: absolute; left: -23px; top: 20px; width: 14px; height: 14px; border-radius: 50%; background: var(--mui-primary-main); border: 3px solid var(--bg-canvas); box-shadow: 0 0 0 2px var(--mui-primary-light); }
+
+    /* Checklist */
+    .progress-track { width: 100%; height: 8px; border-radius: 999px; background: var(--bg-subtle); overflow: hidden; border: 1px solid var(--border-subtle); margin: 10px 0 16px; }
+    .progress-fill { height: 100%; width: 50%; border-radius: 999px; background: linear-gradient(90deg, #0073E6 0%, #3399FF 60%, #22C55E 100%); transition: width 0.24s cubic-bezier(0.4, 0, 0.2, 1); }
+    .checklist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .check-card {
+      display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 12px;
+      border: 1px solid var(--border-subtle); background: var(--bg-canvas-elevated); cursor: pointer; transition: all 0.15s ease;
+    }
+    .check-card:hover { border-color: var(--border-strong); }
+    .check-card.checked { border-color: var(--mui-primary-border); background: var(--mui-primary-bg); }
+    .check-card input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: #0073E6; cursor: pointer; flex-shrink: 0; }
+    .check-title { font-size: 0.88rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+    .check-desc { font-size: 0.79rem; color: var(--text-secondary); line-height: 1.55; }
+
+    /* Tooltip & Snackbar */
+    #chartTooltip {
+      position: fixed; pointer-events: none; z-index: 1400; padding: 10px 13px; border-radius: 10px;
+      background: var(--bg-paper-solid); border: 1px solid var(--border-strong); color: var(--text-primary);
+      font-size: 0.77rem; line-height: 1.55; box-shadow: var(--shadow-popover); display: none; max-width: 290px;
+    }
+    #muiSnackbar {
+      position: fixed; bottom: 22px; right: 22px; z-index: 1500; padding: 11px 16px; border-radius: 10px;
+      background: var(--bg-paper-solid); color: var(--text-primary); border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-popover); font-size: 0.82rem; font-weight: 600;
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #muiSnackbar.show { opacity: 1; transform: translateY(0); }
+
+    .sources-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; list-style: none; margin-top: 12px; font-size: 0.79rem; }
+    .sources-list li { display: flex; align-items: baseline; gap: 7px; color: var(--text-secondary); word-break: break-word; }
+
+    @media (max-width: 1120px) {
+      .layout-shell { grid-template-columns: minmax(0, 1fr); }
+      .mui-sidebar {
+        position: fixed; top: 0; left: 0; bottom: 0; width: min(300px, 88vw); max-height: 100vh;
+        background: var(--bg-paper-solid); border-right: 1px solid var(--border-subtle);
+        padding: 18px 14px; z-index: 1200; transform: translateX(-104%);
+        transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1); display: flex !important;
+      }
+      body.drawer-open .mui-sidebar { transform: translateX(0); }
+      body.drawer-open .drawer-backdrop { display: block; }
+      .grid-4, .arch-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-radar, .simulator-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 760px) {
+      .quick-search-wrap, .hide-sm { display: none; }
+      .layout-shell { padding: 16px 12px 56px; gap: 18px; }
+      .hero-card, .section-block { padding: 18px; }
+      .grid-3, .grid-2, .grid-4, .arch-nodes, .arch-platform-bar, .checklist-grid, .sources-list, .sim-readouts { grid-template-columns: minmax(0, 1fr); }
+      .mui-segmented { flex-wrap: wrap; max-width: 100%; }
+      .mui-input-outlined { min-width: 0; width: 100%; max-width: 100%; }
+    }
+
+    @media print {
+      body { background: #FFFFFF !important; color: #0F1924 !important; }
+      .mui-appbar, .mui-sidebar, #readingProgressBar, #muiSnackbar, #chartTooltip { display: none !important; }
+      .layout-shell { grid-template-columns: 1fr !important; padding: 0 !important; }
+      .mui-paper { box-shadow: none !important; border: 1px solid #CBD5E1 !important; break-inside: avoid; }
+    }
+  </style>
+
+<!-- PORTAL_MUI_OPT_CSS_START -->
+ <script id="portalDetailPreferences">
+ (function () {
+ try {
+ var theme = window.localStorage.getItem('mui_portal_theme_v4');
+ theme = (theme || '').replace(/^"|"$/g, '');
+ if (theme === 'dark' || theme === 'light') {
+ document.documentElement.setAttribute('data-theme', theme);
+ }
+ if (window.localStorage.getItem('mui_portal_sidebar_collapsed_v1') === '1') {
+ document.documentElement.setAttribute('data-sidebar-collapsed', '1');
+ }
+ } catch (e) {}
+ })();
+ </script>
+ <style id="portalMuiOptStyle">@media (min-width:1024px){.mui-sidebar{top:72px !important;max-height:none !important;overflow-y:visible !important;padding-bottom:24px !important;gap:10px !important;}html[data-sidebar-collapsed="1"] .mui-sidebar{display:none !important;}html[data-sidebar-collapsed="1"] .layout-shell{grid-template-columns:minmax(0,1fr) !important;}}.sidebar-card{padding:12px 14px !important;flex-shrink:0 !important;}.sidebar-subtitle{margin:4px 0 8px !important;font-size:0.77rem !important;line-height:1.4 !important;}.sidebar-mini-kpis{gap:4px !important;padding-top:8px !important;}.mui-sidebar .mui-nav-list{gap:2px !important;}.mui-ext-nav-link{padding:4px 8px !important;font-size:0.77rem !important;line-height:1.32 !important;}.mui-ext-nav-left > span:last-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}.mui-nav-link{padding:5px 10px !important;font-size:0.80rem !important;}.mui-chip{box-sizing:border-box !important;display:inline-flex !important;flex-wrap:wrap !important;align-items:center !important;max-width:100% !important;min-width:0 !important;white-space:normal !important;height:auto !important;min-height:24px;line-height:1.35 !important;padding:3px 10px !important;overflow-wrap:anywhere !important;word-break:break-word !important;text-align:left !important;}.appbar-left .mui-chip{white-space:nowrap !important;flex-wrap:nowrap !important;max-width:190px !important;overflow:hidden !important;text-overflow:ellipsis !important;display:inline-block !important;}.sidebar-brand-top,.hero-overline,.mui-hero-badges,.kpi-top,.matrix-card-head{flex-wrap:wrap !important;gap:6px !important;max-width:100% !important;min-width:0 !important;}@media (max-width:1023px){.mui-sidebar{width:min(320px,88vw) !important;max-width:88vw !important;box-sizing:border-box !important;overflow-x:hidden !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;}.mui-sidebar .sidebar-card{width:100% !important;max-width:100% !important;min-width:0 !important;box-sizing:border-box !important;overflow:visible !important;}.co-side-home{padding:4px 10px;min-height:28px;font-size:0.72rem;}.co-hub-btn{min-height:36px;font-size:0.76rem;}.co-hub-pills{grid-template-columns:repeat(2,minmax(0,1fr)) !important;overflow:visible !important;gap:6px;padding:6px;}.co-hub-pill{min-height:38px;padding:7px 10px;font-size:0.78rem;}.co-side-list{max-height:none !important;overflow:visible !important;gap:7px !important;padding:4px 2px !important;margin:0 !important;}.co-hub-item{height:auto !important;min-height:0 !important;padding:9px 10px !important;}}.co-side-nav{margin-bottom:12px;padding-bottom:12px;border-bottom:1px dashed var(--border-subtle,#e2e8f0);}.co-side-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;}.co-side-title{font-size:0.72rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;color:var(--text-muted,#64748b);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.co-side-home{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:6px;font-size:0.70rem;font-weight:700;text-decoration:none !important;flex-shrink:0;color:#0073E6 !important;background:rgba(0,115,230,0.08);border:1px solid rgba(0,115,230,0.22);transition:all 0.16s cubic-bezier(0.4,0,0.2,1);}.co-side-home:hover{background:rgba(0,115,230,0.15);border-color:#0073E6;}[data-theme="dark"] .co-side-home,html.dark .co-side-home{color:#66B2FF !important;background:rgba(51,153,255,0.14);border-color:rgba(51,153,255,0.3);}.co-side-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}.co-hub-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;height:30px;padding:0 8px;border-radius:8px;font-size:0.74rem;font-weight:700;border:1px solid var(--border-default,#cbd5e1);background:var(--bg-paper,#ffffff);color:var(--text-primary,#0f172a) !important;text-decoration:none !important;cursor:pointer;transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),border-color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1),color 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-btn:hover{border-color:#3399FF;color:#0073E6 !important;background:rgba(0,115,230,0.06);transform:translateY(-1px);}.co-hub-btn:active{transform:translateY(0) scale(0.98);}.co-hub-pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:5px;border-radius:10px;background:var(--bg-subtle,#f1f5f9);border:1px solid var(--border-subtle,#e2e8f0);margin-bottom:10px;}.co-hub-pill{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:34px;padding:6px 10px;border-radius:8px;font-size:0.76rem;font-weight:700;cursor:pointer;border:none;background:transparent;color:var(--text-secondary,#475569);transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-pill[data-co-cat="ALL"]{grid-column:1 / -1;}.co-hub-pill:not(.active):hover{color:var(--text-primary,#0f172a);background:rgba(255,255,255,0.55);}[data-theme="dark"] .co-hub-pill:not(.active):hover,html.dark .co-hub-pill:not(.active):hover{color:#F8FAFC;background:rgba(255,255,255,0.06);}.co-hub-pill.active{background:var(--bg-paper,#ffffff);color:#0073E6;box-shadow:0 1px 3px rgba(15,25,36,0.12);}[data-theme="dark"] .co-hub-pill.active,html.dark .co-hub-pill.active{color:#66B2FF;}.co-side-list{display:flex;flex-direction:column;gap:6px;max-height:none !important;overflow:visible !important;padding:4px 2px;margin:0;}.co-hub-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:10px;border:1px solid var(--border-subtle,#e2e8f0);background:var(--bg-paper,#ffffff);text-decoration:none !important;min-width:0;transition:transform 0.16s cubic-bezier(0.4,0,0.2,1),background-color 0.16s cubic-bezier(0.4,0,0.2,1),border-color 0.16s cubic-bezier(0.4,0,0.2,1),box-shadow 0.16s cubic-bezier(0.4,0,0.2,1);}.co-hub-item.co-hub-hidden{display:none !important;}.co-hub-item:hover{border-color:#3399FF;background:rgba(0,115,230,0.05);transform:translateY(-1px);}.co-hub-item:active{transform:translateY(0) scale(0.99);}.co-hub-item.active{border-color:#0073E6;background:rgba(0,115,230,0.08);box-shadow:0 0 0 1px #0073E6,0 2px 8px rgba(0,115,230,0.14);}[data-theme="dark"] .co-hub-item.active,html.dark .co-hub-item.active{border-color:#3399FF;background:rgba(51,153,255,0.14);box-shadow:0 0 0 1px #3399FF,0 2px 8px rgba(0,115,230,0.24);}.co-hub-ticker{flex-shrink:0;width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:0.66rem;font-weight:800;background:rgba(0,115,230,0.09) !important;color:#0073E6 !important;border:1px solid rgba(0,115,230,0.22) !important;transition:all 0.16s cubic-bezier(0.4,0,0.2,1);}[data-theme="dark"] .co-hub-ticker,html.dark .co-hub-ticker{background:rgba(51,153,255,0.14) !important;color:#66B2FF !important;border-color:rgba(51,153,255,0.28) !important;}.co-hub-item.active .co-hub-ticker{background:linear-gradient(180deg,#0073E6 0%,#0059B2 100%) !important;color:#FFFFFF !important;border-color:#0059B2 !important;}.co-hub-info{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1;}.co-hub-title{font-size:0.73rem;font-weight:700;line-height:1.3;color:var(--text-primary,#0f172a) !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}.co-hub-meta{font-size:0.63rem;color:var(--text-muted,#64748b) !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}main > section,.section-block,.mui-section{content-visibility:visible !important;contain-intrinsic-size:none !important;}@media (max-width:720px){html,body{overflow-x:hidden;max-width:100vw;}.mui-chip,.mui-segmented button,.cite-link{white-space:normal !important;max-width:100%;overflow-wrap:anywhere;}.mui-input-outlined{max-width:100%;min-width:0;}.mui-appbar{padding:0 12px !important;}.mui-sidebar .mui-nav-link,.mui-sidebar .mui-ext-nav-link{min-height:36px;}}@media (max-width:440px){.appbar-left .mui-chip{display:none !important;}}</style>
+ <style id="portalDetailChrome">html{--portal-detail-width:1560px;--portal-detail-gutter:20px}.mui-appbar{position:sticky!important;top:0!important;height:60px!important;z-index:1100!important;padding:0!important;background:var(--bg-appbar,rgba(255,255,255,.92))!important;border-bottom:1px solid var(--border-subtle,#dce5ef)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.mui-appbar .mui-appbar-inner{display:flex!important;justify-content:space-between;align-items:center;gap:12px;box-sizing:border-box;width:100%;max-width:var(--portal-detail-width);height:100%;padding:0 var(--portal-detail-gutter)!important;margin:0 auto}.mui-appbar .appbar-left,.mui-appbar .appbar-right{display:flex;align-items:center;gap:8px;min-width:0}.mui-appbar .appbar-left{flex:1}.mui-appbar .appbar-right{flex-shrink:0}.mui-appbar:is(.breadcrumbs,.appbar-breadcrumb){display:flex;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;font-size:.85rem}.mui-appbar:is(.crumb-current,.appbar-breadcrumb-cur){overflow:hidden;text-overflow:ellipsis;min-width:0;font-weight:700}.mui-appbar:is(#sidebarToggleBtn,#drawerToggleBtn,#appbarThemeBtn,#themeToggle){display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 34px;width:34px!important;height:34px!important;padding:0!important;border-radius:10px!important;border:1px solid var(--border-subtle,#dce5ef)!important;background:var(--bg-paper,#fff)!important;color:var(--text-secondary,#334155)!important;cursor:pointer}.mui-appbar:is(#sidebarToggleBtn,#drawerToggleBtn,#appbarThemeBtn,#themeToggle):hover{color:var(--mui-primary-lighter,#0073e6)!important;border-color:var(--mui-primary-lighter,#0073e6)!important}.mui-appbar #langSwitchGroup{display:inline-flex!important;align-items:center;gap:2px;height:34px;padding:2px!important;border-radius:10px;background:var(--bg-subtle,#f1f5f9);border:1px solid var(--border-subtle,#dce5ef);flex-shrink:0}.mui-appbar #langSwitchGroup button{height:28px;padding:0 10px!important;border:0;border-radius:7px;font:inherit;font-size:.76rem;font-weight:700;background:transparent;color:var(--text-secondary,#334155);cursor:pointer;white-space:nowrap}.mui-appbar #langSwitchGroup button.active{background:var(--bg-paper,#fff);color:var(--mui-primary-lighter,#0059b2);box-shadow:0 1px 3px rgba(15,25,36,.12)}.mui-appbar .quick-search-wrap{position:relative;width:220px;flex-shrink:0}.mui-appbar .quick-search-input{width:100%;height:34px;border-radius:10px;background:var(--bg-paper,#fff);border:1px solid var(--border-subtle,#dce5ef);color:var(--text-primary,#0f1924)}#appbarThemeLabel{display:none!important}main code:not(pre code){font:inherit;color:inherit;background:none;border:0;padding:0;box-shadow:none}#muiSidebar .sidebar-card{border-radius:14px;border:1px solid var(--border-subtle,#dce5ef);background:var(--bg-paper,#fff);box-shadow:var(--shadow-card,0 1px 3px rgba(15,25,36,.05))}#muiSidebar .portal-reading-tools{display:flex;flex-direction:column;gap:8px}#muiSidebar .portal-reading-tools .side-theme-group,#muiSidebar .portal-reading-tools .side-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#muiSidebar .portal-reading-tools button{font:inherit;font-size:.76rem;min-height:30px;color:var(--text-secondary,#334155);border:1px solid var(--border-subtle,#dce5ef);border-radius:8px;background:var(--bg-subtle,#f1f5f9);cursor:pointer}#muiSidebar .portal-reading-tools button[aria-pressed="true"],#muiSidebar .portal-reading-tools button:hover{color:var(--mui-primary-lighter,#0059b2);border-color:var(--mui-primary-lighter,#0073e6)}#muiSidebar .portal-reading-tools button svg{margin-right:4px;vertical-align:middle}.portal-detail-extras{display:flex;flex-wrap:wrap;gap:5px}.portal-detail-extras:empty{display:none}#portalDetailBackdrop{display:none;position:fixed;inset:0;z-index:1190;background:rgba(9,13,22,.5)}@media(min-width:1024px){html .layout-shell{grid-template-columns:280px minmax(0,1fr)!important}html[data-sidebar-collapsed="1"] .layout-shell{grid-template-columns:minmax(0,1fr)!important;box-sizing:border-box;width:100%!important;max-width:var(--portal-detail-width)!important;margin-inline:auto!important;padding-inline:var(--portal-detail-gutter)!important}#muiSidebar{position:static!important;align-self:start;width:auto!important;transform:none!important;height:auto!important;max-height:none!important;overflow:visible!important;z-index:auto!important}html[data-sidebar-collapsed="1"] #muiSidebar{display:none!important}}@media(max-width:1023px){html .layout-shell{grid-template-columns:minmax(0,1fr)!important}#muiSidebar{position:fixed!important;inset:0 auto 0 0!important;width:min(320px,88vw)!important;max-height:100dvh!important;z-index:1200!important;display:flex!important;padding:16px 12px!important;background:var(--bg-paper-solid,var(--bg-canvas,#fff));transform:translateX(-104%)!important;visibility:hidden;transition:transform .24s ease,visibility .24s;overflow:auto!important}body.portal-detail-drawer #muiSidebar{transform:translateX(0)!important;visibility:visible}body.portal-detail-drawer #portalDetailBackdrop{display:block}}@media(max-width:850px){.mui-appbar .mui-appbar-inner{padding:0 12px!important}.mui-appbar .appbar-left .mui-chip{display:none!important}}@media(max-width:760px){.mui-appbar .quick-search-wrap{display:none!important}}@media print{.mui-appbar,#muiSidebar,#portalDetailBackdrop{display:none!important}}</style>
+ <script id="portalDetailMenu">
+ (function () {
+ var root = document.documentElement;
+ var sidebarKey = 'mui_portal_sidebar_collapsed_v1';
+ var wide = matchMedia('(min-width:1024px)');
+ function setCollapsed(active) {
+ if (active) root.setAttribute('data-sidebar-collapsed', '1');
+ else root.removeAttribute('data-sidebar-collapsed');
+ }
+ function syncSidebar() {
+ try { setCollapsed(localStorage.getItem(sidebarKey) === '1'); } catch (error) {}
+ }
+ function closeDrawer() {
+ if (document.body) document.body.classList.remove('portal-detail-drawer');
+ updateSidebarButton();
+ }
+ function updateSidebarButton() {
+ var control = document.querySelector('.mui-appbar :is(#sidebarToggleBtn,#drawerToggleBtn)');
+ if (!control) return;
+ var expanded = wide.matches ? root.getAttribute('data-sidebar-collapsed') !== '1'
+ : document.body.classList.contains('portal-detail-drawer');
+ control.setAttribute('aria-expanded', String(expanded));
+ control.setAttribute('aria-controls', 'muiSidebar');
+ }
+ function syncMenu() {
+ var zh = document.getElementById('langZhBtn');
+ var en = document.getElementById('langEnBtn');
+ if (!zh || !en) return;
+ var english = en.classList.contains('active') || (!zh.classList.contains('active') && root.lang === 'en');
+ if (root.lang !== (english ? 'en' : 'zh-CN')) root.lang = english ? 'en' : 'zh-CN';
+ zh.setAttribute('aria-pressed', String(!english));
+ en.setAttribute('aria-pressed', String(english));
+ var theme = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+ document.querySelectorAll('#muiSidebar [data-portal-theme],#muiSidebar [data-side-theme]').forEach(function (button) {
+ var pressed = (button.dataset.portalTheme || button.dataset.sideTheme) === theme;
+ button.setAttribute('aria-pressed', String(pressed));
+ });
+ for (var id of ['sideThemeLightBtn','sideThemeDarkBtn']) {
+ var button = document.getElementById(id);
+ if (button) button.setAttribute('aria-pressed', String(id === (theme === 'dark' ? 'sideThemeDarkBtn' : 'sideThemeLightBtn')));
+ }
+ document.querySelectorAll('#companySubfolderHub [data-i18n-zh],.portal-reading-tools [data-portal-zh],.portal-menu-text').forEach(function (node) {
+ var label = node.getAttribute(english ? 'data-portal-en' : 'data-portal-zh')
+ || node.getAttribute(english ? 'data-i18n-en' : 'data-i18n-zh');
+ if (label && node.textContent !== label) node.textContent = label;
+ });
+ var themeButton = document.querySelector('.mui-appbar :is(#appbarThemeBtn,#themeToggle)');
+ if (themeButton) {
+ var themeLabel = english ? (theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme')
+ : (theme === 'dark' ? '切换浅色模式' : '切换深色模式');
+ themeButton.setAttribute('aria-label', themeLabel);
+ themeButton.title = themeLabel;
+ }
+ updateSidebarButton();
+ }
+ function addTools() {
+ var sidebar = document.getElementById('muiSidebar');
+ if (!sidebar) return;
+ var tools = sidebar.querySelector('.sidebar-actions') || document.getElementById('portalReadingTools');
+ if (!tools) return;
+ tools.classList.add('portal-reading-tools');
+ var extras = document.createElement('div');
+ extras.className = 'portal-detail-extras';
+ var controls = document.querySelectorAll('.mui-appbar :is(#appbarDensityBtn,#densityComfortBtn,#densityCompactBtn,#densityComfBtn,#densityCompBtn)');
+ controls.forEach(function (button) { extras.appendChild(button); });
+ if (extras.childElementCount) tools.appendChild(extras);
+ }
+ syncSidebar();
+ document.addEventListener('click', function (event) {
+ var toggle = event.target.closest('.mui-appbar :is(#sidebarToggleBtn,#drawerToggleBtn)');
+ if (toggle) {
+ event.preventDefault();
+ event.stopImmediatePropagation();
+ if (wide.matches) {
+ var collapsed = root.getAttribute('data-sidebar-collapsed') !== '1';
+ setCollapsed(collapsed);
+ try { localStorage.setItem(sidebarKey, collapsed ? '1' : '0'); } catch (error) {}
+ window.dispatchEvent(new Event('resize'));
+ } else document.body.classList.toggle('portal-detail-drawer');
+ updateSidebarButton();
+ return;
+ }
+ if (event.target.closest('#portalDetailBackdrop,#muiSidebar .mui-nav-link')) closeDrawer();
+ var mode = event.target.closest('[data-portal-theme]');
+ if (mode && (root.getAttribute('data-theme') || 'light') !== mode.dataset.portalTheme) {
+ document.querySelector('.mui-appbar :is(#appbarThemeBtn,#themeToggle)')?.click();
+ }
+ if (event.target.closest('[data-portal-print]')) window.print();
+ if (event.target.closest('[data-portal-export]')) {
+ var original = document.getElementById('exportHtmlBtn') || document.getElementById('sideExportBtn');
+ if (original) original.click();
+ else {
+ var url = URL.createObjectURL(new Blob(['<!doctype html>', root.outerHTML], {type:'text/html;charset=utf-8'}));
+ var link = document.createElement('a');
+ link.href = url;
+ link.download = location.pathname.split('/').pop() || 'report.html';
+ link.click();
+ setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+ }
+ }
+ if (event.target.closest('#langZhBtn,#langEnBtn')) queueMicrotask(syncMenu);
+ }, true);
+ window.addEventListener('storage', function (event) {
+ if (event.key === sidebarKey) syncSidebar();
+ });
+ document.addEventListener('keydown', function (event) {
+ if (event.key === 'Escape') closeDrawer();
+ });
+ wide.addEventListener('change', closeDrawer);
+ document.addEventListener('DOMContentLoaded', function () {
+ addTools();
+ var en = document.getElementById('langEnBtn');
+ var observer = new MutationObserver(syncMenu);
+ observer.observe(root, {attributes:true,attributeFilter:['lang','data-lang','data-theme','data-sidebar-collapsed']});
+ if (en) observer.observe(en, {attributes:true,attributeFilter:['class']});
+ syncMenu();
+ });
+ })();
+ </script>
+
+ <script id="portalReportProse">
+ (function () {
+ 'use strict';
+ var markup = /<a\s+([^<>]*\bclass=["']cite-link["'][^<>]*)>([^<>]*)<\/a>|<(em|strong|code)>([^<>]*)<\/\3>|\*\*([^*\r\n]+)\*\*|`([^`\r\n]+)`|(?<![\w*])\*(\S(?:[^*\r\n]*?\S)?)\*(?![\w*])/gi;
+ var skip = 'a, code, pre, script, style, textarea, template, [contenteditable]';
+
+ function makeCitation(attributes, label) {
+ var href = /(?:^|\s)href=(?:"([^"]+)"|'([^']+)')/i.exec(attributes);
+ if (!href) return null;
+ var url;
+ try { url = new URL((href[1] || href[2]).replace(/&amp;/g, '&')); }
+ catch (error) { return null; }
+ if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+ var link = document.createElement('a');
+ link.className = 'cite-link';
+ link.href = url.href;
+ link.target = '_blank';
+ link.rel = 'noopener noreferrer';
+ link.textContent = label.replace(/&amp;/g, '&');
+ return link;
+ }
+
+ function formatText(node) {
+ var value = node.nodeValue;
+ markup.lastIndex = 0;
+ if (!markup.test(value) || !node.parentElement || node.parentElement.closest(skip)) return;
+ markup.lastIndex = 0;
+ var result = document.createDocumentFragment(), offset = 0, match;
+ while ((match = markup.exec(value))) {
+ var element = null;
+ if (match[1]) {
+ element = makeCitation(match[1], match[2]);
+ } else if (match[6]) {
+ element = document.createTextNode(match[6]);
+ } else {
+ element = document.createElement(match[3] ? match[3].toLowerCase() : match[7] ? 'em' : 'strong');
+ element.textContent = match[4] || match[5] || match[7] || '';
+ }
+ if (!element) continue;
+ result.append(value.slice(offset, match.index), element);
+ offset = markup.lastIndex;
+ }
+ if (!offset) return;
+ result.append(value.slice(offset));
+ node.replaceWith(result);
+ }
+
+ function formatVisibleReportProse(root) {
+ if (root.nodeType === Node.TEXT_NODE) { formatText(root); return; }
+ if (root.nodeType !== Node.ELEMENT_NODE || root.closest(skip)) return;
+ var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+ var pending = [], node;
+ while ((node = walker.nextNode())) pending.push(node);
+ pending.forEach(formatText);
+ }
+
+ document.addEventListener('DOMContentLoaded', function () {
+ var main = document.querySelector('main');
+ if (!main) return;
+ formatVisibleReportProse(main);
+ new MutationObserver(function (changes) {
+ changes.forEach(function (change) {
+ if (change.type === 'characterData') formatText(change.target);
+ else change.addedNodes.forEach(formatVisibleReportProse);
+ });
+ }).observe(main, {subtree:true, childList:true, characterData:true});
+ });
+ })();
+ </script>
+<!-- PORTAL_MUI_OPT_CSS_END -->
+  <link rel="stylesheet" href="../assets/site-header.css" />
+  <link rel="stylesheet" href="../assets/report-sidebar.css" />
+  <script src="../assets/reports-catalog.js"></script>
+</head>
+<body>
+<div id="portalDetailBackdrop" aria-hidden="true"></div>
+  <div id="readingProgressBar"></div>
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <div id="chartTooltip"></div>
+  <div id="muiSnackbar" role="status" aria-live="polite"></div>
+
+  <!-- Sticky MUI Frosted Glass AppBar -->
+  <header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
+  <script src="../assets/site-header.js"></script>
+
+  <!-- Main Centered Shell -->
+  <div class="layout-shell">
+    <!-- Left MUI Documentation Navigation Sidebar -->
+    <aside id="muiSidebar" class="mui-sidebar" aria-label="研究章节目录">
+      <div class="sidebar-card">
+        <div class="sidebar-brand-top">
+          <span class="mui-chip mui-chip-primary mono">SPY · STATE STREET SPDR</span>
+        </div>
+        <div class="sidebar-title" data-zh="标普500ETF-SPDR 研报" data-en="SPDR S&amp;P 500 (SPY) Monograph">标普500ETF-SPDR 研报</div>
+        <p class="sidebar-subtitle" data-zh="1993 年全美首只 ETF × $789.2B 资产规模 × 全球最深现货与 0DTE 期权池 × UIT 信托结构剖析" data-en="First U.S. ETF (1993) × $789.2B AUM × Deepest Equity &amp; 0DTE Options Pool × UIT Structure">1993 年全美首只 ETF × $789.2B 资产规模 × 全球最深现货与 0DTE 期权池 × UIT 信托结构剖析</p>
+
+        <div class="sidebar-mini-kpis">
+          <div class="sidebar-mini-row">
+            <span class="sidebar-mini-label" data-zh="参考价格 / 资产规模" data-en="Price / AUM">参考价格 / 资产规模</span>
+            <span class="sidebar-mini-val mono">$738.85 · $789.2B</span>
+          </div>
+          <div class="sidebar-mini-row">
+            <span class="sidebar-mini-label" data-zh="年费率 / 股息率" data-en="Expense / Yield">年费率 / 股息率</span>
+            <span class="sidebar-mini-val mono">0.0945% · 1.03%</span>
+          </div>
+          <div class="sidebar-mini-row">
+            <span class="sidebar-mini-label" data-zh="日均成交 / 持仓数" data-en="Avg Vol / Holdings">日均成交 / 持仓数</span>
+            <span class="sidebar-mini-val mono">66.8M 股 · 505 只</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Report TOC -->
+      <nav class="sidebar-card" aria-label="章节目录">
+<div class="co-side-nav" id="companySubfolderHub" data-series-rendered="zh|__default__" data-default-cap="当前激活：标普500ETF-SPDR (NYSE Arca: SPY) 深度结构剖析、流动性护城河与费率对比研究报告（商业模式 · 产品与服务 · 财报分析）。"><div class="co-series-head"><span class="co-series-title">标普500ETF-SPDR · 系列总览</span><span class="co-series-pill">2/2 ALL LIVE</span></div><div class="co-series-grid"><a class="co-series-num is-active" href="#" title="标普500ETF-SPDR (NYSE Arca: SPY) 深度结构剖析、流动性护城河与费率对比研究报告" data-cap="当前激活：标普500ETF-SPDR (NYSE Arca: SPY) 深度结构剖析、流动性护城河与费率对比研究报告（商业模式 · 产品与服务 · 财报分析）。" aria-current="page">01</a><a class="co-series-num" href="./drv_spy_02.html" title="标普500 ETF-SPDR (NYSEARCA: SPY) 深度投研中枢（UIT 机制与长期复利费率模型）" data-cap="当前激活：标普500 ETF-SPDR (NYSEARCA: SPY) 深度投研中枢（UIT 机制与长期复利费率模型）（产品与服务 · 财报分析）。">02</a></div><div class="co-series-caption" id="co-series-cap">当前激活：标普500ETF-SPDR (NYSE Arca: SPY) 深度结构剖析、流动性护城河与费率对比研究报告（商业模式 · 产品与服务 · 财报分析）。</div><div class="co-series-foot"><a href="../index.html" class="co-series-link">← 首页</a><a href="../google-executives.html?company=spy" class="co-series-link">全部 2 份目录 →</a></div></div>
+
+      <div class="nav-divider"></div>
+
+        <div class="nav-section-label" data-zh="核心研究章节 (00 – 07)" data-en="Report Chapters (00 – 07)">核心研究章节 (00 – 07)</div>
+        <ul class="mui-nav-list" id="tocNavList">
+          <li><a href="#sec-00" class="mui-nav-link active" data-sec="sec-00"><span class="nav-idx mono">00</span><span data-zh="执行摘要与核心指标" data-en="Executive Summary &amp; KPIs">执行摘要与核心指标</span></a></li>
+          <li><a href="#sec-01" class="mui-nav-link" data-sec="sec-01"><span class="nav-idx mono">01</span><span data-zh="UIT 架构、持仓与行业分布" data-en="UIT Structure, Holdings &amp; Sectors">UIT 架构、持仓与行业分布</span></a></li>
+          <li><a href="#sec-02" class="mui-nav-link" data-sec="sec-02"><span class="nav-idx mono">02</span><span data-zh="四大机制支柱与五维雷达" data-en="4 Structural Pillars &amp; Radar">四大机制支柱与五维雷达</span></a></li>
+          <li><a href="#sec-03" class="mui-nav-link" data-sec="sec-03"><span class="nav-idx mono">03</span><span data-zh="SPY vs VOO / IVV / SPYM 对比" data-en="SPY vs VOO / IVV / SPYM">SPY vs VOO / IVV / SPYM 对比</span></a></li>
+          <li><a href="#sec-04" class="mui-nav-link" data-sec="sec-04"><span class="nav-idx mono">04</span><span data-zh="2026 轮动、费率拖累与推演" data-en="2026 Rotation &amp; Fee Simulator">2026 轮动、费率拖累与推演</span></a></li>
+          <li><a href="#sec-05" class="mui-nav-link" data-sec="sec-05"><span class="nav-idx mono">05</span><span data-zh="33 年金融史演进与里程碑" data-en="33-Year ETF History">33 年金融史演进与里程碑</span></a></li>
+          <li><a href="#sec-06" class="mui-nav-link" data-sec="sec-06"><span class="nav-idx mono">06</span><span data-zh="标普500 ETF 选基核查清单" data-en="S&amp;P 500 ETF Selection Checklist">标普500 ETF 选基核查清单</span></a></li>
+          <li><a href="#sec-07" class="mui-nav-link" data-sec="sec-07"><span class="nav-idx mono">07</span><span data-zh="SSGA 官方文件与信源索引" data-en="SSGA Filings &amp; Sources">SSGA 官方文件与信源索引</span></a></li>
+        </ul>
+      </nav>
+
+      <!-- Utility Controls -->
+      <div class="sidebar-card sidebar-actions" aria-label="阅读与导出工具">
+        <div class="nav-section-label" style="margin-bottom:2px;padding-left:2px;" data-zh="阅读与导出工具" data-en="Reading &amp; Export Tools">阅读与导出工具</div>
+        <div class="side-theme-group" role="group" aria-label="外观模式切换">
+          <button type="button" id="sideThemeLightBtn" class="side-theme-opt active">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <span data-zh="浅色外观" data-en="Light">浅色外观</span>
+          </button>
+          <button type="button" id="sideThemeDarkBtn" class="side-theme-opt">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <span data-zh="深色外观" data-en="Dark">深色外观</span>
+          </button>
+        </div>
+
+        <div class="side-tool-grid">
+          <button type="button" id="sideExportBtn" class="mui-tool-btn" title="导出独立 HTML 文件 (.html)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-zh="导出 HTML" data-en="Export HTML">导出 HTML</span>
+          </button>
+          <button type="button" id="sidePrintBtn" class="mui-tool-btn" title="打印或导出 PDF 研报">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span data-zh="打印 / PDF" data-en="Print / PDF">打印 / PDF</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Analytical Content -->
+    <main class="main-content">
+
+      <!-- ================================================================
+           00 执行摘要与核心指标
+           ================================================================ -->
+      <section id="sec-00" class="mui-paper hero-card section-block">
+        <div class="status-strip">
+          <span class="mui-chip mui-chip-primary" data-zh="金融史定评：1993 年开创美国 ETF 纪元 · 全球现货与期权流动性无可撼动的霸主" data-en="Verdict: First U.S. ETF (1993) · Unrivaled Global Equity &amp; Options Liquidity King">金融史定评：1993 年开创美国 ETF 纪元 · 全球现货与期权流动性无可撼动的霸主</span>
+          <span class="mui-chip" data-zh="托管与发行：道富环球投资管理 (SSGA) · 单位投资信托 (UIT) 架构 · 505 只成分股" data-en="Sponsor: State Street Global Advisors (SSGA) · Unit Investment Trust (UIT) · 505 Holdings">托管与发行：道富环球投资管理 (SSGA) · 单位投资信托 (UIT) 架构 · 505 只成分股</span>
+          <span class="mui-chip mui-chip-success mono" data-zh="数据基准：2026.12.01–04" data-en="Baseline: Dec 1–4, 2026">数据基准：2026.12.01–04</span>
+        </div>
+
+        <div class="hero-overline mono" data-zh="CORE THESIS · $789.2B AUM × 66.8M DAILY VOL × 0.0945% UIT FEE × TOP-10 CONCENTRATION 36.85%" data-en="CORE THESIS · $789.2B AUM × 66.8M DAILY VOL × 0.0945% UIT FEE × TOP-10 CONCENTRATION 36.85%">
+          CORE THESIS · $789.2B AUM × 66.8M DAILY VOL × 0.0945% UIT FEE × TOP-10 CONCENTRATION 36.85%
+        </div>
+
+        <h1 class="hero-h1" id="heroH1">
+          标普500ETF-SPDR (NYSE Arca: SPY) 深度结构与投资研究报告：<span class="gradient-accent">全球流动性之王、UIT 信托局限与 VOO / SPYM 选基博弈</span>
+        </h1>
+
+        <p class="lead-prose" id="heroLead">
+          作为 1993 年 1 月 22 日在美国挂牌上市的历史首只 ETF，道富旗下的 <strong>SPDR S&amp;P 500 ETF Trust（NYSE Arca: SPY）</strong>不仅是追踪美国大盘股的基准工具，更是全球资本市场事实上的“流动性基础设施”。截至 2026 年 12 月初，SPY 交易价格约 <strong>$738.85</strong>（52 周区间 $629.28–$781.62），资产管理规模高达 <strong>$789.18B</strong>，日均成交量达 <strong>6,676 万股（日均名义成交额约 $490 亿+）</strong>，持有 <strong>505 只</strong>标普 500 成分股，整体市盈率 <strong>23.52x</strong>、30 天 SEC 收益率 <strong>1.01%</strong>，FactSet 预期未来 3–5 年成分股 EPS 年复合增速 <strong>20.89%</strong>
+          <a class="cite-link" href="https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy" target="_blank" rel="noopener noreferrer">SSGA Official ↗</a>
+          <a class="cite-link" href="https://robinhood.com/us/en/stocks/SPY/" target="_blank" rel="noopener noreferrer">Dec 2026 Stats ↗</a>。
+          但对于不同类型投资者，SPY 存在极为清晰的“结构分化”：由于保留了 1993 年的<strong>单位投资信托（UIT）</strong>法律架构，SPY 无法进行证券出借且分红在季度派息前无法自动再投资（产生微小现金拖累），年费率维持在 <strong>0.0945%</strong>——虽仍为机构对冲与期权交易员的不二之选，但长期定投者往往可转向费率仅 <strong>0.03% 的 VOO / IVV</strong> 或道富自家仅 <strong>0.02% 的 SPYM（原 SPLG）</strong>
+          <a class="cite-link" href="https://www.nerdwallet.com/investing/learn/sp-500-etfs" target="_blank" rel="noopener noreferrer">NerdWallet Dec 2026 ↗</a>。
+        </p>
+
+        <!-- 3 Core Thesis Cards -->
+        <div class="grid-3" style="margin-bottom: 18px;">
+          <div class="feature-card">
+            <div class="mui-avatar-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3 data-zh="全球第一流动性池：机构与期权之王" data-en="#1 Global Liquidity Pool &amp; Options King">全球第一流动性池：机构与期权之王</h3>
+            <p data-zh="日均成交 6,676 万股（~$49B+/日），买卖价差常年仅 $0.01（0.0014%），拥有全球最深的每日到期（0DTE）期权链，大资金进出零冲击成本。" data-en="66.8M avg daily shares (~$49B+/day) with $0.01 penny-wide spreads and the deepest 0DTE equity options chain on Earth.">日均成交 6,676 万股（~$49B+/日），买卖价差常年仅 $0.01（0.0014%），拥有全球最深的每日到期（0DTE）期权链，大资金进出零冲击成本。</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="mui-avatar-icon" style="color: var(--mui-success-text); background: var(--mui-success-bg); border-color: var(--mui-success-border);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            </div>
+            <h3 data-zh="美国核心资产引擎：科技 36.1% × 505 巨头" data-en="U.S. Core Engine: 36.1% Tech × 505 Leaders">美国核心资产引擎：科技 36.1% × 505 巨头</h3>
+            <p data-zh="一键配置苹果 (8.02%)、英伟达 (5.93%)、微软 (5.53%) 等全球顶级现金牛，近 3 年累计美元回报 +65.5%，标普委员会持续淘汰弱者、纳入新星。" data-en="Instant ownership of Apple (8.02%), NVIDIA (5.93%), Microsoft (5.53%) and 505 U.S. leaders; +65.5% 3-year cumulative return.">一键配置苹果 (8.02%)、英伟达 (5.93%)、微软 (5.53%) 等全球顶级现金牛，近 3 年累计美元回报 +65.5%，标普委员会持续淘汰弱者、纳入新星。</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="mui-avatar-icon" style="color: var(--mui-warning-text); background: var(--mui-warning-bg); border-color: var(--mui-warning-border);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 data-zh="UIT 结构局限：长线持有费率高于 VOO/SPYM" data-en="UIT Trade-Off: Higher Fee vs. VOO &amp; SPYM">UIT 结构局限：长线持有费率高于 VOO/SPYM</h3>
+            <p data-zh="0.0945% 费率约为 VOO/IVV (0.03%) 的 3 倍、SPYM (0.02%) 的 4.7 倍，且无法出借证券或盘中复投分红；2026 年 1Y 回报 10.82% 略落后 VOO/SPYM 的 10.86%。" data-en="0.0945% fee is 3x VOO/IVV (0.03%) and 4.7x SPYM (0.02%), with no securities lending or interim dividend reinvestment (1Y 10.82% vs 10.86%).">0.0945% 费率约为 VOO/IVV (0.03%) 的 3 倍、SPYM (0.02%) 的 4.7 倍，且无法出借证券或盘中复投分红；2026 年 1Y 回报 10.82% 略落后 VOO/SPYM 的 10.86%。</p>
+          </div>
+        </div>
+
+        <!-- 4 KPI Cards -->
+        <div class="grid-4">
+          <div class="mui-paper mui-card-interactive kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label" data-zh="资产规模 AUM / 市价" data-en="AUM &amp; Market Price">资产规模 AUM / 市价</span>
+              <span class="mui-chip mui-chip-primary mono" data-zh="近 1 月流入 +$10.7B" data-en="+$10.7B 1M Flow">近 1 月流入 +$10.7B</span>
+            </div>
+            <div class="kpi-value mono">$789.2B / $738.9</div>
+            <p class="kpi-desc" data-zh="52 周价格区间 $629.28–$781.62；AUM 仅次于 VOO (~$957B+) 与 IVV (~$888B)。" data-en="52-week range $629.28–$781.62; 3rd largest ETF globally behind VOO and IVV.">52 周价格区间 $629.28–$781.62；AUM 仅次于 VOO (~$957B+) 与 IVV (~$888B)。</p>
+          </div>
+
+          <div class="mui-paper mui-card-interactive kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label" data-zh="年费率 / 30天收益率" data-en="Expense Ratio / Yield">年费率 / 30天收益率</span>
+              <span class="mui-chip mui-chip-warning mono" data-zh="UIT 信托架构" data-en="UIT Structure">UIT 信托架构</span>
+            </div>
+            <div class="kpi-value mono">0.0945% / 1.01%</div>
+            <p class="kpi-desc" data-zh="每投资 $10,000 年费 $9.45（季度派息，派息率 1.03%–1.09%）；无法证券出借。" data-en="$9.45 per $10,000 annually; quarterly dividend distribution (~1.03%–1.09% yield).">每投资 $10,000 年费 $9.45（季度派息，派息率 1.03%–1.09%）；无法证券出借。</p>
+          </div>
+
+          <div class="mui-paper mui-card-interactive kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label" data-zh="整体估值 P/E / EPS 增速" data-en="P/E Ratio / 3-5Y EPS">整体估值 P/E / EPS 增速</span>
+              <span class="mui-chip mui-chip-success mono" data-zh="505 只成分股" data-en="505 Holdings">505 只成分股</span>
+            </div>
+            <div class="kpi-value mono">23.52x / +20.9%</div>
+            <p class="kpi-desc" data-zh="FactSet 预期未来 3–5 年成分股 EPS 年均增速 20.89%，科技板块权重 36.08%。" data-en="FactSet estimates 20.89% 3–5Y EPS growth across 505 holdings; Technology is 36.08%.">FactSet 预期未来 3–5 年成分股 EPS 年均增速 20.89%，科技板块权重 36.08%。</p>
+          </div>
+
+          <div class="mui-paper mui-card-interactive kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label" data-zh="日均成交 / 2026 YTD" data-en="Avg Daily Vol / YTD">日均成交 / 2026 YTD</span>
+              <span class="mui-chip mui-chip-primary mono" data-zh="流动性第 1" data-en="#1 Liquidity">流动性第 1</span>
+            </div>
+            <div class="kpi-value mono">66.8M / +7.6%</div>
+            <p class="kpi-desc" data-zh="2026 年初至今 +7.6%（跑赢 QQQ +6.3%，落后等权 RSP +15.4%），近 3 年 +65.5%。" data-en="+7.6% YTD 2026 (ahead of QQQ +6.3%, trailing equal-weight RSP +15.4%); +65.5% 3Y.">2026 年初至今 +7.6%（跑赢 QQQ +6.3%，落后等权 RSP +15.4%），近 3 年 +65.5%。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           01 UIT 架构、前十大持仓与行业分布
+           ================================================================ -->
+      <section id="sec-01" class="mui-paper section-block">
+        <div class="sec-header">
+          <div>
+            <div class="sec-eyebrow mono">CHAPTER 01 · UIT TRUST ARCHITECTURE, TOP HOLDINGS &amp; GICS SECTORS</div>
+            <h2 class="sec-h2" data-zh="一、SPY 底层架构与资产透视：UIT 信托运作机制、前十大巨头与 11 大行业分布" data-en="1. SPY Structural Anatomy: UIT Mechanics, Top-10 Mega-Caps &amp; 11 GICS Sectors">一、SPY 底层架构与资产透视：UIT 信托运作机制、前十大巨头与 11 大行业分布</h2>
+            <p class="sec-sub" data-zh="道富银行托管 × 一级市场实物申赎（In-Kind Creation/Redemption）× 科技金融双核心权重" data-en="State Street Trustee × In-Kind Creation/Redemption Engine × Tech &amp; Financials Core">道富银行托管 × 一级市场实物申赎（In-Kind Creation/Redemption）× 科技金融双核心权重</p>
+          </div>
+          <span class="mui-chip mui-chip-primary mono" data-zh="前 10 大持仓占比 36.85%" data-en="Top-10 Weight = 36.85%">前 10 大持仓占比 36.85%</span>
+        </div>
+
+        <!-- Architectural Blueprint Diagram -->
+        <div class="arch-blueprint">
+          <div class="arch-hub">
+            <div class="arch-hub-title" data-zh="SPDR S&amp;P 500 ETF Trust (NYSE Arca: SPY · CUSIP 78462F103) 单位投资信托中枢" data-en="SPDR S&amp;P 500 ETF Trust (NYSE Arca: SPY · CUSIP 78462F103) UIT Core">SPDR S&amp;P 500 ETF Trust (NYSE Arca: SPY · CUSIP 78462F103) 单位投资信托中枢</div>
+            <div class="arch-hub-sub" data-zh="受托人：State Street Global Advisors Trust Co. × 行政管理人：State Street Bank &amp; Trust × 分销商：ALPS Distributors" data-en="Trustee: State Street Global Advisors Trust Co. × Administrator: State Street Bank &amp; Trust × Distributor: ALPS Distributors">受托人：State Street Global Advisors Trust Co. × 行政管理人：State Street Bank &amp; Trust × 分销商：ALPS Distributors</div>
+          </div>
+          <div class="arch-nodes">
+            <div class="arch-node">
+              <div class="arch-node-tag mono">LAYER 01 · FULL REPLICATION</div>
+              <div class="arch-node-name">505 只全复制持仓</div>
+              <div class="arch-node-desc" data-zh="严格按流通市值加权全额复制标普 500 指数，99.9% 美国本土资产，杜绝抽样偏离。" data-en="Strict float-adjusted market-cap full replication of 505 S&amp;P 500 securities (99.9% U.S. equities).">严格按流通市值加权全额复制标普 500 指数，99.9% 美国本土资产，杜绝抽样偏离。</div>
+            </div>
+            <div class="arch-node">
+              <div class="arch-node-tag mono">LAYER 02 · IN-KIND TAX SHIELD</div>
+              <div class="arch-node-name">实物申赎避税机制</div>
+              <div class="arch-node-desc" data-zh="授权参与商（AP）以一篮子股票实物申赎，极大减少基金层面资本利得派发，税效远超传统共同基金。" data-en="Authorized Participants create/redeem via in-kind stock baskets, deferring taxable capital gains distributions.">授权参与商（AP）以一篮子股票实物申赎，极大减少基金层面资本利得派发，税效远超传统共同基金。</div>
+            </div>
+            <div class="arch-node">
+              <div class="arch-node-tag mono">LAYER 03 · UIT CONSTRAINT</div>
+              <div class="arch-node-name">无证券出借 · 现金沉淀</div>
+              <div class="arch-node-desc" data-zh="受 1993 UIT 契约限制，成分股分红在季度派息前只能以无息现金留存，牛市存在轻微现金拖累（Cash Drag）。" data-en="1993 UIT deed bars securities lending and interim dividend reinvestment, creating minor bull-market cash drag.">受 1993 UIT 契约限制，成分股分红在季度派息前只能以无息现金留存，牛市存在轻微现金拖累（Cash Drag）。</div>
+            </div>
+            <div class="arch-node">
+              <div class="arch-node-tag mono">LAYER 04 · DERIVATIVES KING</div>
+              <div class="arch-node-name">0DTE 与机构期权霸权</div>
+              <div class="arch-node-desc" data-zh="全球做市商、量化对冲基金与散户的终极期权战场，流动性网络效应形成难以复制的护城河。" data-en="The ultimate venue for market makers, hedge funds, and 0DTE options—a self-reinforcing liquidity network effect.">全球做市商、量化对冲基金与散户的终极期权战场，流动性网络效应形成难以复制的护城河。</div>
+            </div>
+          </div>
+          <div class="arch-platform-bar">
+            <div class="arch-platform">
+              <strong data-zh="前十大权重股高度集中（截至 2026.12.01 合计 36.85%）" data-en="Mega-Cap Concentration (Top 10 = 36.85% as of Dec 1, 2026)">前十大权重股高度集中（截至 2026.12.01 合计 36.85%）</strong>
+              <span data-zh="Apple (8.02%)、NVIDIA (5.93%)、Microsoft (5.53%)、Alphabet A+C (4.96%)、Amazon (4.03%)、Broadcom (2.54%)、Meta (2.24%)、Tesla (1.88%)、Eli Lilly (1.72%)。" data-en="Apple (8.02%), NVIDIA (5.93%), Microsoft (5.53%), Alphabet A+C (4.96%), Amazon (4.03%), Broadcom (2.54%), Meta (2.24%), Tesla (1.88%), Eli Lilly (1.72%).">Apple (8.02%)、NVIDIA (5.93%)、Microsoft (5.53%)、Alphabet A+C (4.96%)、Amazon (4.03%)、Broadcom (2.54%)、Meta (2.24%)、Tesla (1.88%)、Eli Lilly (1.72%)。</span>
+            </div>
+            <div class="arch-platform">
+              <strong data-zh="2026 下半年科技权重温和再平衡（39.7% → 36.1%）" data-en="H2 2026 Sector Rebalancing (Tech 39.7% → 36.1%)">2026 下半年科技权重温和再平衡（39.7% → 36.1%）</strong>
+              <span data-zh="相比 2026 年 9 月底（科技 39.71%、英伟达 8.38%），12 月初市场广度扩散带动金融 (12.34%) 与医疗 (10.24%) 权重回升。" data-en="Down from 39.71% Tech (8.38% NVDA) on Sept 30, 2026 as market breadth rotated into Financials (12.34%) and Healthcare (10.24%).">相比 2026 年 9 月底（科技 39.71%、英伟达 8.38%），12 月初市场广度扩散带动金融 (12.34%) 与医疗 (10.24%) 权重回升。</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart 1 & Chart 2 -->
+        <div class="grid-2">
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <div class="chart-title" data-zh="SPY 前九大核心持仓公司权重 (%)（2026.12.01）" data-en="SPY Top 9 Constituent Companies by Weight (%)">SPY 前九大核心持仓公司权重 (%)（2026.12.01）</div>
+                <div class="chart-subtitle" data-zh="Alphabet A+C 合并计 4.96% · 前十只股票合计占 36.85%" data-en="Alphabet A+C combined 4.96% · Top 10 shares = 36.85%">Alphabet A+C 合并计 4.96% · 前十只股票合计占 36.85%</div>
+              </div>
+              <span class="mui-chip mui-chip-primary mono">Top 10 = 36.85%</span>
+            </div>
+            <div class="chart-canvas-wrap"><canvas id="chartTop10"></canvas></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <div class="chart-title" data-zh="SPY 11 大 GICS 行业权重分布 (%)（2026.12.01）" data-en="SPY GICS Sector Weights (%) as of Dec 1, 2026">SPY 11 大 GICS 行业权重分布 (%)（2026.12.01）</div>
+                <div class="chart-subtitle" data-zh="科技 36.08% + 金融 12.34% + 医疗 10.24% + 可选 9.97% + 通信 9.27%" data-en="Tech 36.08% + Financials 12.34% + Health 10.24% + Cons Cyc 9.97%">科技 36.08% + 金融 12.34% + 医疗 10.24% + 可选 9.97% + 通信 9.27%</div>
+              </div>
+              <span class="mui-chip mui-chip-success mono">11 GICS Sectors</span>
+            </div>
+            <div class="chart-canvas-wrap"><canvas id="chartSectors"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           02 四大机制支柱与五维竞争力雷达图
+           ================================================================ -->
+      <section id="sec-02" class="mui-paper section-block">
+        <div class="sec-header">
+          <div>
+            <div class="sec-eyebrow mono">CHAPTER 02 · STRUCTURAL PILLARS &amp; 5-AXIS ETF RADAR</div>
+            <h2 class="sec-h2" data-zh="二、四大机制支柱：流动性网络效应、UIT 现金拖累、税务优势与生态分层" data-en="2. Four Structural Pillars: Liquidity Network, UIT Cash Drag, Tax Shield &amp; User Fit">二、四大机制支柱：流动性网络效应、UIT 现金拖累、税务优势与生态分层</h2>
+            <p class="sec-sub" data-zh="点击左侧任一支柱卡片，联动查看 SPY 底层设计逻辑与 SPY vs VOO/SPYM 五维雷达图" data-en="Click any pillar card to inspect SPY's mechanics and 5-axis comparison vs. VOO/SPYM">点击左侧任一支柱卡片，联动查看 SPY 底层设计逻辑与 SPY vs VOO/SPYM 五维雷达图</p>
+          </div>
+          <span class="mui-chip mui-chip-success" data-zh="定位：交易员与机构首选 SPY · 长期定投首选 VOO/SPYM" data-en="Rule: Traders → SPY · Buy-and-Hold → VOO/SPYM">定位：交易员与机构首选 SPY · 长期定投首选 VOO/SPYM</span>
+        </div>
+
+        <div class="grid-radar">
+          <div class="pillar-stack" id="pillarStack">
+            <button type="button" class="pillar-card active" data-pillar="0">
+              <div class="pillar-head">
+                <span class="pillar-title" data-zh="01 · 不可撼动的流动性与期权霸权（Liquidity Moat）" data-en="01 · Unmatched Spot &amp; Options Liquidity Moat">01 · 不可撼动的流动性与期权霸权（Liquidity Moat）</span>
+                <span class="mui-chip mui-chip-primary mono">66.8M Vol · $0.01 Spread</span>
+              </div>
+              <p class="pillar-desc" data-zh="日均 6,676 万股成交量与全球最深 0DTE 期权链，使机构在剧烈波动中可瞬间完成数十亿美元对冲，节省的冲击成本远超 6.5 bps 年费差。" data-en="66.8M daily volume and the deepest 0DTE options market let institutions hedge billions instantly—saving far more in slippage than the 6.5 bps fee gap.">日均 6,676 万股成交量与全球最深 0DTE 期权链，使机构在剧烈波动中可瞬间完成数十亿美元对冲，节省的冲击成本远超 6.5 bps 年费差。</p>
+            </button>
+
+            <button type="button" class="pillar-card" data-pillar="1">
+              <div class="pillar-head">
+                <span class="pillar-title" data-zh="02 · UIT 信托架构与现金拖累效应（Cash Drag）" data-en="02 · 1993 UIT Deed &amp; Dividend Cash Drag">02 · UIT 信托架构与现金拖累效应（Cash Drag）</span>
+                <span class="mui-chip mui-chip-warning mono">No Reinvest / Lending</span>
+              </div>
+              <p class="pillar-desc" data-zh="与开放式基金 VOO/IVV 不同，SPY 无法用成分股分红立即买入股票或期货，也不能出借股票赚取借券收入来补贴费率，造成牛市轻微跑输。" data-en="Unlike open-end VOO/IVV, SPY cannot immediately reinvest interim dividends or lend shares to offset fees, creating slight bull-market drag.">与开放式基金 VOO/IVV 不同，SPY 无法用成分股分红立即买入股票或期货，也不能出借股票赚取借券收入来补贴费率，造成牛市轻微跑输。</p>
+            </button>
+
+            <button type="button" class="pillar-card" data-pillar="2">
+              <div class="pillar-head">
+                <span class="pillar-title" data-zh="03 · 实物申赎税务护盾（In-Kind Tax Efficiency）" data-en="03 · In-Kind Creation/Redemption Tax Shield">03 · 实物申赎税务护盾（In-Kind Tax Efficiency）</span>
+                <span class="mui-chip mui-chip-success mono">Near-Zero Cap Gains</span>
+              </div>
+              <p class="pillar-desc" data-zh="依托 ETF 独有的实物申赎机制，SPY 极少在基金层面派发应税资本利得，对于应税账户而言税效大幅优于传统开放式共同基金。" data-en="In-kind basket redemptions virtually eliminate fund-level capital gains distributions, making SPY far more tax-efficient than mutual funds in taxable accounts.">依托 ETF 独有的实物申赎机制，SPY 极少在基金层面派发应税资本利得，对于应税账户而言税效大幅优于传统开放式共同基金。</p>
+            </button>
+
+            <button type="button" class="pillar-card" data-pillar="3">
+              <div class="pillar-head">
+                <span class="pillar-title" data-zh="04 · 道富“双品牌”分层策略（SPY × SPYM）" data-en="04 · State Street Dual-Tier Strategy (SPY × SPYM)">04 · 道富“双品牌”分层策略（SPY × SPYM）</span>
+                <span class="mui-chip mui-chip-violet mono">0.0945% vs 0.02%</span>
+              </div>
+              <p class="pillar-desc" data-zh="道富刻意保持 SPY 的 0.0945% 高利润率收割机构交易流动性，同时推出 0.02% 全市场最低费率的 SPYM（原 SPLG）迎战先锋 VOO 与贝莱德 IVV。" data-en="State Street preserves SPY's lucrative 0.0945% fee for institutional liquidity while deploying 0.02% SPYM (ex-SPLG) to win buy-and-hold flows from VOO/IVV.">道富刻意保持 SPY 的 0.0945% 高利润率收割机构交易流动性，同时推出 0.02% 全市场最低费率的 SPYM（原 SPLG）迎战先锋 VOO 与贝莱德 IVV。</p>
+            </button>
+
+            <div id="pillarFocusNote" class="mui-alert" style="margin-top: 4px;">
+              <div>
+                <strong>当前选中支柱解读（01 流动性霸权）：</strong>即使先锋 VOO 的 AUM 已突破 $957B 跃居全球第一，SPY 依然稳坐全球日成交额与期权未平仓合约榜首，是无法被替代的金融市场定价锚 <a class="cite-link" href="https://8figures.com/blog/stocks/best-sp500-index-funds-2026" target="_blank" rel="noopener noreferrer">2026 Comparison ↗</a>。
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: 5-Axis Radar Chart -->
+          <div class="chart-card" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div class="chart-head">
+                <div>
+                  <div class="chart-title" data-zh="五维 ETF 竞争力雷达图（SPY vs VOO/SPYM）" data-en="5-Axis ETF Comparison Radar (SPY vs. VOO/SPYM)">五维 ETF 竞争力雷达图（SPY vs VOO/SPYM）</div>
+                  <div class="chart-subtitle" data-zh="期权深度 · 现货价差 · 税务效率 · 费率优势 · 分红复投效率" data-en="Options Depth · Spot Spread · Tax Efficiency · Fee · Div Reinvest">期权深度 · 现货价差 · 税务效率 · 费率优势 · 分红复投效率</div>
+                </div>
+                <span class="mui-chip mui-chip-primary mono">5-Axis Model</span>
+              </div>
+              <div class="chart-canvas-wrap" style="height: 330px;"><canvas id="chartRadar"></canvas></div>
+            </div>
+            <div style="font-size:0.78rem;color:var(--text-muted);padding-top:8px;border-top:1px solid var(--divider);" data-zh="对比结论：SPY 在期权深度 (100) 与现货价差 (99) 绝对统治；VOO/SPYM 则在费率优势 (98) 与分红即时复投 (95) 完胜长期配置场景。" data-en="Takeaway: SPY dominates Options Depth (100) and Spot Spread (99); VOO/SPYM win Fee Competitiveness (98) and Dividend Reinvestment (95) for buy-and-hold.">
+              对比结论：SPY 在期权深度 (100) 与现货价差 (99) 绝对统治；VOO/SPYM 则在费率优势 (98) 与分红即时复投 (95) 完胜长期配置场景。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           03 SPY vs VOO / IVV / SPYM / FXAIX 同业矩阵
+           ================================================================ -->
+      <section id="sec-03" class="mui-paper section-block">
+        <div class="sec-header">
+          <div>
+            <div class="sec-eyebrow mono">CHAPTER 03 · S&amp;P 500 INDEX FUNDS PEER MATRIX (2026)</div>
+            <h2 class="sec-h2" data-zh="三、标普500 核心指数基金横向对比：SPY vs VOO vs IVV vs SPYM vs FXAIX" data-en="3. S&amp;P 500 Index Fund Matrix: SPY vs. VOO vs. IVV vs. SPYM vs. FXAIX">三、标普500 核心指数基金横向对比：SPY vs VOO vs IVV vs SPYM vs FXAIX</h2>
+            <p class="sec-sub" data-zh="支持实时搜索与结构筛选，一键厘清不同账户类型与交易频次下的最优标普500工具" data-en="Search and filter by structure to identify the optimal S&amp;P 500 vehicle for your account and strategy">支持实时搜索与结构筛选，一键厘清不同账户类型与交易频次下的最优标普500工具</p>
+          </div>
+          <span class="mui-chip mui-chip-primary mono" data-zh="2026.12 费率与规模口径" data-en="Dec 2026 Data">2026.12 费率与规模口径</span>
+        </div>
+
+        <div class="datagrid-toolbar">
+          <input type="search" id="peerSearchInput" class="mui-input-outlined" placeholder="搜索代码、发行商或适用场景（如 SPY、VOO、期权、定投）…" />
+          <div class="mui-segmented" id="peerFilterGroup" role="group" aria-label="基金类型筛选">
+            <button type="button" class="mui-seg-btn active" data-cat="all" data-zh="全部" data-en="All">全部</button>
+            <button type="button" class="mui-seg-btn" data-cat="uit" data-zh="UIT 信托" data-en="UIT">UIT 信托</button>
+            <button type="button" class="mui-seg-btn" data-cat="open" data-zh="开放式 ETF" data-en="Open-End ETF">开放式 ETF</button>
+            <button type="button" class="mui-seg-btn" data-cat="mf" data-zh="共同基金" data-en="Mutual Fund">共同基金</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-bottom: 18px;">
+          <table class="mui-table" id="peerTable">
+            <thead>
+              <tr>
+                <th data-zh="基金名称 / 代码" data-en="Fund / Ticker">基金名称 / 代码</th>
+                <th data-zh="资产规模 AUM" data-en="AUM">资产规模 AUM</th>
+                <th data-zh="年费率 (TER)" data-en="Expense Ratio">年费率 (TER)</th>
+                <th data-zh="法律架构" data-en="Legal Structure">法律架构</th>
+                <th data-zh="近 1 年回报 (2026.12)" data-en="1Y Return">近 1 年回报 (2026.12)</th>
+                <th data-zh="最佳适用投资者画像" data-en="Best Suited For">最佳适用投资者画像</th>
+              </tr>
+            </thead>
+            <tbody id="peerTableBody"></tbody>
+          </table>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div class="chart-title" data-zh="四大标普500 ETF：资产规模 ($B) 与年费率 (bps) 横向对比" data-en="Top 4 S&amp;P 500 ETFs: AUM ($B) vs. Expense Ratio (bps)">四大标普500 ETF：资产规模 ($B) 与年费率 (bps) 横向对比</div>
+              <div class="chart-subtitle" data-zh="VOO (~$957B+, 3 bps) 与 IVV (~$888B, 3 bps) 已在规模上反超 SPY ($789B, 9.45 bps)" data-en="VOO (~$957B+, 3 bps) &amp; IVV (~$888B, 3 bps) surpass SPY ($789B, 9.45 bps) in AUM">VOO (~$957B+, 3 bps) 与 IVV (~$888B, 3 bps) 已在规模上反超 SPY ($789B, 9.45 bps)</div>
+            </div>
+            <span class="mui-chip mui-chip-primary mono">AUM vs Fee (bps)</span>
+          </div>
+          <div class="chart-canvas-wrap"><canvas id="chartPeers"></canvas></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           04 2026 市场轮动与 30 年费率复利推演器
+           ================================================================ -->
+      <section id="sec-04" class="mui-paper section-block">
+        <div class="sec-header">
+          <div>
+            <div class="sec-eyebrow mono">CHAPTER 04 · 2026 BREADTH ROTATION &amp; 30-YEAR FEE-DRAG SIMULATOR</div>
+            <h2 class="sec-h2" data-zh="四、2026 市场广度轮动与 30 年定投复利及费率拖累实测" data-en="4. 2026 Market-Breadth Rotation &amp; 30-Year DCA Fee-Drag Simulator">四、2026 市场广度轮动与 30 年定投复利及费率拖累实测</h2>
+            <p class="sec-sub" data-zh="量化对比 2026 年市值加权（SPY）vs 等权（RSP）轮动，并精确测算 SPY 与 VOO/SPYM 长期费率差距" data-en="Comparing 2026 cap-weight (SPY) vs. equal-weight (RSP) rotation and quantifying multi-decade fee drag">量化对比 2026 年市值加权（SPY）vs 等权（RSP）轮动，并精确测算 SPY 与 VOO/SPYM 长期费率差距</p>
+          </div>
+          <span class="mui-chip mui-chip-warning mono" data-zh="2026 YTD：RSP +15.4% vs SPY +7.6%" data-en="2026 YTD: RSP +15.4% vs SPY +7.6%">2026 YTD：RSP +15.4% vs SPY +7.6%</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 18px;">
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <div class="chart-title" data-zh="2026 年初至今主要美股指数 ETF 收益对比 (%)" data-en="2026 YTD Return Comparison Across Major U.S. ETFs (%)">2026 年初至今主要美股指数 ETF 收益对比 (%)</div>
+                <div class="chart-subtitle" data-zh="截至 2026.11.29：等权 RSP (+15.4%) 显著跑赢 SPY (+7.6%) 与 QQQ (+6.3%)" data-en="As of Nov 29, 2026: Equal-weight RSP (+15.4%) led SPY (+7.6%) and QQQ (+6.3%)">截至 2026.11.29：等权 RSP (+15.4%) 显著跑赢 SPY (+7.6%) 与 QQQ (+6.3%)</div>
+              </div>
+              <span class="mui-chip mui-chip-success mono">Breadth Rotation</span>
+            </div>
+            <div class="chart-canvas-wrap"><canvas id="chartYtdRot"></canvas></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <div>
+                <div class="chart-title" data-zh="配置风险收益光谱：保守 / 平衡 / 进取组合 10 年年化回报" data-en="10-Year Annualized Return &amp; Volatility by SPY Allocation">配置风险收益光谱：保守 / 平衡 / 进取组合 10 年年化回报</div>
+                <div class="chart-subtitle" data-zh="进取型 (80% 股) 10Y 年化 16.6% (夏普 0.91) vs 平衡型 11.5% vs 保守型 6.3%" data-en="Aggressive (80% Eq) 16.6% (Sharpe 0.91) vs Moderate 11.5% vs Conservative 6.3%">进取型 (80% 股) 10Y 年化 16.6% (夏普 0.91) vs 平衡型 11.5% vs 保守型 6.3%</div>
+              </div>
+              <span class="mui-chip mui-chip-primary mono">Sharpe 0.91</span>
+            </div>
+            <div class="chart-canvas-wrap"><canvas id="chartAlloc"></canvas></div>
+          </div>
+        </div>
+
+        <!-- Interactive 10-30 Year DCA & Fee-Drag Simulator -->
+        <div class="mui-paper" style="padding: 20px; margin-bottom: 18px; border-color: var(--mui-primary-border); background: var(--bg-subtle);">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+            <div>
+              <h3 style="font-size:1.02rem;font-weight:800;color:var(--text-primary);" data-zh="SPY (0.0945%) vs VOO (0.03%) / SPYM (0.02%) 长期定投复利与费率差距模拟器" data-en="SPY (0.0945%) vs. VOO (0.03%) / SPYM (0.02%) DCA &amp; Fee-Drag Simulator">SPY (0.0945%) vs VOO (0.03%) / SPYM (0.02%) 长期定投复利与费率差距模拟器</h3>
+              <p style="font-size:0.80rem;color:var(--text-muted);" data-zh="自定义初始本金、每月定投额、年化毛回报率与投资年限，精确计算多付的管理费复利机会成本" data-en="Customize initial capital, monthly DCA, gross return, and horizon to quantify exact compounding fee drag">自定义初始本金、每月定投额、年化毛回报率与投资年限，精确计算多付的管理费复利机会成本</p>
+            </div>
+            <div class="mui-segmented" id="simPresetGroup">
+              <button type="button" class="mui-seg-btn" data-preset="10y" data-zh="10 年中线" data-en="10Y">10 年中线</button>
+              <button type="button" class="mui-seg-btn active" data-preset="20y" data-zh="20 年定投" data-en="20Y">20 年定投</button>
+              <button type="button" class="mui-seg-btn" data-preset="30y" data-zh="30 年退休" data-en="30Y">30 年退休</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="align-items:center;">
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:4px;">
+                  <span data-zh="初始投入本金 ($)" data-en="Initial Investment ($)">初始投入本金 ($)</span>
+                  <strong class="mono" style="color:var(--mui-primary-lighter);" id="valInit">$50,000</strong>
+                </div>
+                <input type="range" id="slInit" min="5000" max="500000" step="5000" value="50000" style="width:100%;accent-color:var(--mui-primary-main);" />
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:4px;">
+                  <span data-zh="每月持续定投金额 ($)" data-en="Monthly DCA ($)">每月持续定投金额 ($)</span>
+                  <strong class="mono" style="color:var(--mui-primary-lighter);" id="valDca">$1,000</strong>
+                </div>
+                <input type="range" id="slDca" min="0" max="10000" step="250" value="1000" style="width:100%;accent-color:var(--mui-primary-main);" />
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:4px;">
+                  <span data-zh="预期年化毛回报率 (%)" data-en="Expected Gross Return (%)">预期年化毛回报率 (%)</span>
+                  <strong class="mono" style="color:var(--mui-primary-lighter);" id="valRet">9.5%</strong>
+                </div>
+                <input type="range" id="slRet" min="4" max="14" step="0.5" value="9.5" style="width:100%;accent-color:var(--mui-primary-main);" />
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:700;margin-bottom:4px;">
+                  <span data-zh="复利投资年限 (Years)" data-en="Investment Horizon (Years)">复利投资年限 (Years)</span>
+                  <strong class="mono" style="color:var(--mui-primary-lighter);" id="valYrs">20 年</strong>
+                </div>
+                <input type="range" id="slYrs" min="5" max="35" step="1" value="20" style="width:100%;accent-color:var(--mui-primary-main);" />
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:10px;">
+              <div class="mui-paper kpi-card" style="padding:14px;">
+                <span class="kpi-label mono" data-zh="SPY 期末总资产 (0.0945%)" data-en="SPY Ending Value">SPY 期末总资产 (0.0945%)</span>
+                <div class="kpi-value mono" id="outSpy" style="font-size:1.32rem;">$967K</div>
+              </div>
+              <div class="mui-paper kpi-card" style="padding:14px;">
+                <span class="kpi-label mono" data-zh="SPYM 期末总资产 (0.02%)" data-en="SPYM Ending Value">SPYM 期末总资产 (0.02%)</span>
+                <div class="kpi-value mono" id="outSpym" style="font-size:1.32rem;color:var(--mui-success-text);">$976K</div>
+              </div>
+              <div class="mui-paper kpi-card" style="padding:14px;">
+                <span class="kpi-label mono" data-zh="累计投入本金总额" data-en="Total Principal">累计投入本金总额</span>
+                <div class="kpi-value mono" id="outPrin" style="font-size:1.32rem;">$290K</div>
+              </div>
+              <div class="mui-paper kpi-card" style="padding:14px;">
+                <span class="kpi-label mono" data-zh="SPY 相对 SPYM 费率差" data-en="Cumulative Fee Drag">SPY 相对 SPYM 费率差</span>
+                <div class="kpi-value mono" id="outDrag" style="font-size:1.32rem;color:var(--mui-warning-text);">-$9,340</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual Strategic Edge vs Critical Lens Alerts -->
+        <div class="grid-2">
+          <div class="mui-alert mui-alert-success" style="flex-direction:column; gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="mui-chip mui-chip-success mono">STRATEGIC EDGE</span>
+              <strong data-zh="何时必须毫不犹豫选择 SPY？" data-en="When SPY Is the Undisputed Winner">何时必须毫不犹豫选择 SPY？</strong>
+            </div>
+            <p style="font-size:0.83rem;color:var(--text-secondary);line-height:1.65;">
+              <strong>1. 期权策略与备兑增强（Covered Call / 0DTE）：</strong>SPY 拥有最密集的行权价与最窄期权买卖价差，卖 Call/Put 收益轻松覆盖费率差。<br/>
+              <strong>2. 机构大额日内择时与对冲：</strong>日均 ~$49B 成交额保证数亿美元进出几乎无滑点。<br/>
+              <strong>3. 穿越 33 年周期的极致信任背书：</strong>经历 2000、2008、2020、2022 历次极端流动性危机考验。
+            </p>
+          </div>
+
+          <div class="mui-alert mui-alert-warning" style="flex-direction:column; gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="mui-chip mui-chip-warning mono">CRITICAL LENS</span>
+              <strong data-zh="理性风险与替代方案提醒" data-en="Structural Risks &amp; Smarter Alternatives">理性风险与替代方案提醒</strong>
+            </div>
+            <p style="font-size:0.83rem;color:var(--text-secondary);line-height:1.65;">
+              <strong>1. 头部科技股高度集中：</strong>前 10 大持仓占 36.85%、科技板块占 36.08%，2026 年市场广度切换时跑输等权 RSP (+15.4% vs +7.6%)。<br/>
+              <strong>2. 估值与宏观敏感度：</strong>23.52x 市盈率叠加仅 1.01% 股息率，对美联储利率路径与 AI 资本开支回报高度敏感。<br/>
+              <strong>3. 长线定投费率劣势：</strong>若仅做 10–30 年买入持有且不交易期权，选 VOO (0.03%) 或 SPYM (0.02%) 每年可稳定多留存 6.5–7.5 bps 净收益。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           05 33 年金融史演进与里程碑
+           ================================================================ -->
+      <section id="sec-05" class="mui-paper section-block">
+        <div class="sec-header">
+          <div>
+            <div class="sec-eyebrow mono">CHAPTER 05 · 33-YEAR ETF REVOLUTION (1993–2026)</div>
+            <h2 class="sec-h2" data-zh="五、三十三年金融史演进：从“蜘蛛”诞生的制度实验到万亿被动投资时代" data-en="5. 33-Year ETF Evolution: From the 1993 'Spider' Experiment to Passive Supremacy">五、三十三年金融史演进：从“蜘蛛”诞生的制度实验到万亿被动投资时代</h2>
+            <p class="sec-sub" data-zh="重塑全球资产管理格局的三幕里程碑" data-en="Three acts that permanently transformed global asset management">重塑全球资产管理格局的三幕里程碑</p>
+          </div>
+          <span class="mui-chip mui-chip-primary mono" data-zh="成立 33 周年 (1993–2026)" data-en="33 Years (1993–2026)">成立 33 周年 (1993–2026)</span>
+        </div>
+
+        <div class="mui-timeline">
+          <div class="timeline-step">
+            <span class="timeline-dot"></span>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:6px;">
+              <strong style="font-size:0.95rem;" data-zh="第一幕 · 1993 年“蜘蛛”破冰（1993–2008）—— 开创美股 ETF 纪元" data-en="Act I · Birth of the 'Spider' (1993–2008) — Creating the U.S. ETF Era">第一幕 · 1993 年“蜘蛛”破冰（1993–2008）—— 开创美股 ETF 纪元</strong>
+              <span class="mui-chip mono" data-zh="1993.01.22 挂牌 · UIT 架构" data-en="Listed Jan 22, 1993">1993.01.22 挂牌 · UIT 架构</span>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-secondary);" data-zh="为应对 1987 年黑色星期一后市场对盘中一篮子交易工具的呼声，道富与美交所推出全球首只美国 ETF（SPY），初始规模仅 $6.5M，却彻底改写了华尔街交易史。" data-en="Born after the 1987 crash to enable intraday basket trading, State Street launched SPY with just $6.5M in seed assets—sparking a multi-trillion-dollar industry.">为应对 1987 年黑色星期一后市场对盘中一篮子交易工具的呼声，道富与美交所推出全球首只美国 ETF（SPY），初始规模仅 $6.5M，却彻底改写了华尔街交易史。</p>
+          </div>
+
+          <div class="timeline-step">
+            <span class="timeline-dot" style="background:#3399FF;"></span>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:6px;">
+              <strong style="font-size:0.95rem;" data-zh="第二幕 · 机构化与低费率三雄争霸（2009–2023）—— 流动性与费率分化" data-en="Act II · Rise of VOO &amp; IVV (2009–2023) — Liquidity vs. Fee Bifurcation">第二幕 · 机构化与低费率三雄争霸（2009–2023）—— 流动性与费率分化</strong>
+              <span class="mui-chip mui-chip-primary mono" data-zh="0DTE 期权爆发 · 费率战至 0.02%" data-en="0DTE Boom · 0.02% Fee War">0DTE 期权爆发 · 费率战至 0.02%</span>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-secondary);" data-zh="先锋 VOO（2010）与贝莱德 IVV 凭借开放式结构与 0.03% 低费率吸走大量长期配置资金；SPY 则凭借每日到期（0DTE）期权与做市商生态筑起不可攻破的交易护城河。" data-en="Vanguard's VOO and BlackRock's IVV captured long-term flows at 0.03%, while SPY cemented absolute dominance in daily 0DTE options and institutional trading.">先锋 VOO（2010）与贝莱德 IVV 凭借开放式结构与 0.03% 低费率吸走大量长期配置资金；SPY 则凭借每日到期（0DTE）期权与做市商生态筑起不可攻破的交易护城河。</p>
+          </div>
+
+          <div class="timeline-step">
+            <span class="timeline-dot" style="background:#22C55E;"></span>
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:6px;">
+              <strong style="font-size:0.95rem;" data-zh="第三幕 · $789B 巨无霸与 AI 时代广度切换（2024–2026）" data-en="Act III · $789B Giant &amp; 2026 Market-Breadth Rotation (2024–2026)">第三幕 · $789B 巨无霸与 AI 时代广度切换（2024–2026）</strong>
+              <span class="mui-chip mui-chip-success mono" data-zh="$739 股价 · 3年 +65.5%" data-en="$739 Price · +65.5% 3Y">$739 股价 · 3年 +65.5%</span>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-secondary);" data-zh="截至 2026 年 12 月，SPY 规模站稳 $789B、股价达 $739；虽然科技巨头权重一度逼近 40%，但 2026 下半年等权与金融/医疗板块接棒，彰显标普 500 自我进化韧性。" data-en="By Dec 2026, SPY commands $789B AUM at ~$739/share; H2 2026 rotation beyond mega-cap tech into financials and healthcare highlights S&amp;P 500 self-cleansing resilience.">截至 2026 年 12 月，SPY 规模站稳 $789B、股价达 $739；虽然科技巨头权重一度逼近 40%，但 2026 下半年等权与金融/医疗板块接棒，彰显标普 500 自我进化韧性。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           06 标普500 ETF 选基与配置核查清单
+           ================================================================ -->
+      <section id="sec-06" class="mui-paper section-block">
+        <div class="sec-header">
+          <div>
+            <div class="sec-eyebrow mono">CHAPTER 06 · INTERACTIVE ALLOCATION CHECKLIST</div>
+            <h2 class="sec-h2" data-zh="六、“标普500ETF-SPDR (SPY)”配置决策与风控核查清单" data-en="6. SPDR S&amp;P 500 (SPY) Allocation &amp; Risk Checklist">六、“标普500ETF-SPDR (SPY)”配置决策与风控核查清单</h2>
+            <p class="sec-sub" data-zh="勾选进度自动保存至本地存储，助你确认 SPY 是否是当前资金与策略的最优载体" data-en="Progress saves locally to verify whether SPY is the optimal S&amp;P 500 vehicle for your portfolio">勾选进度自动保存至本地存储，助你确认 SPY 是否是当前资金与策略的最优载体</p>
+          </div>
+          <button type="button" id="resetChecklistBtn" class="mui-btn" data-zh="重置勾选" data-en="Reset">重置勾选</button>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
+          <strong class="mono" id="checkCount">0 / 6</strong>
+          <div class="progress-track" style="flex:1;"><div class="progress-fill" id="checkBar" style="width:0%;"></div></div>
+          <span class="mui-chip mui-chip-success mono" id="checkPct">0%</span>
+        </div>
+
+        <div id="checklistWrap" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </section>
+
+      <!-- ================================================================
+           07 SSGA 官方文件与信源核验索引
+           ================================================================ -->
+      <section id="sec-07" class="mui-paper section-block">
+        <div class="sec-header">
+          <div>
+            <div class="sec-eyebrow mono">CHAPTER 07 · OFFICIAL SSGA DOCUMENTS &amp; VERIFIED SOURCES</div>
+            <h2 class="sec-h2" data-zh="七、数据来源与道富 SSGA 官方信源核验索引" data-en="7. Official SSGA Disclosures &amp; Verified Market Sources">七、数据来源与道富 SSGA 官方信源核验索引</h2>
+            <p class="sec-sub" data-zh="本报告所有基金费率、持仓权重、行业分布与同业规模均 100% 核验自 2026 年 11–12 月官方数据" data-en="All expense ratios, holdings, sector weights, and AUM metrics verified as of Nov–Dec 2026">本报告所有基金费率、持仓权重、行业分布与同业规模均 100% 核验自 2026 年 11–12 月官方数据</p>
+          </div>
+          <span class="mui-chip mono">Updated 2026.12.04</span>
+        </div>
+
+        <div class="grid-2">
+          <a class="feature-card" href="https://www.ssga.com/us/en/intermediary/etfs/state-street-spdr-sp-500-etf-trust-spy" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+            <span class="mui-chip mui-chip-primary mono" style="width:fit-content;">SSGA Official Page</span>
+            <h3 style="margin-top:6px;">State Street SPDR S&amp;P 500 ETF Trust (SPY) — Dec 4, 2026</h3>
+            <p>费率 0.0945%、1993.01.22 成立、505 只持仓、FactSet 预期 3–5Y EPS 增速 20.89%、CUSIP 78462F103。</p>
+          </a>
+          <a class="feature-card" href="https://www.ssga.com/library-content/products/factsheets/etfs/us/factsheet-us-en-spy.pdf" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+            <span class="mui-chip mui-chip-success mono" style="width:fit-content;">SSGA Fact Sheet</span>
+            <h3 style="margin-top:6px;">SPDR S&amp;P 500 ETF Trust Official Fact Sheet (Sept 30, 2026)</h3>
+            <p>官方季度持仓与行业披露（Q3 末科技 39.71%、英伟达 8.38%），用于对比 12 月广度轮动。</p>
+          </a>
+          <a class="feature-card" href="https://robinhood.com/us/en/stocks/SPY/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+            <span class="mui-chip mui-chip-violet mono" style="width:fit-content;">Dec 2026 Holdings</span>
+            <h3 style="margin-top:6px;">SPY Live Quote, Top 10 Holdings &amp; Sector Weights (Dec 1–4, 2026)</h3>
+            <p>AUM $789.18B、市价 $738.85、P/E 23.52x、日均量 66.76M、前 10 持仓 36.85%、科技 36.08%。</p>
+          </a>
+          <a class="feature-card" href="https://www.nerdwallet.com/investing/learn/sp-500-etfs" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+            <span class="mui-chip mui-chip-warning mono" style="width:fit-content;">Peer Comparison</span>
+            <h3 style="margin-top:6px;">NerdWallet: Top S&amp;P 500 ETFs for December 2026 (IVV, VOO, SPY, SPYM)</h3>
+            <p>SPYM (0.02%)、VOO/IVV (0.03%) 与 SPY (0.0945%) 费率与 1Y 回报 (10.86% vs 10.82%) 对标。</p>
+          </a>
+          <a class="feature-card" href="https://8figures.com/blog/stocks/best-sp500-index-funds-2026" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+            <span class="mui-chip mono" style="width:fit-content;">Structural Guide</span>
+            <h3 style="margin-top:6px;">Best S&amp;P 500 Index Funds 2026: UIT vs. Open-End Architecture</h3>
+            <p>深度拆解 SPY UIT 架构的现金拖累、无证券出借机制与应税账户实物申赎税效优势。</p>
+          </a>
+          <a class="feature-card" href="https://www.trefis.com/data/etfs/SPY" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+            <span class="mui-chip mono" style="width:fit-content;">2026 Performance</span>
+            <h3 style="margin-top:6px;">Trefis SPY Quantitative Dashboard (Nov 29, 2026)</h3>
+            <p>2026 YTD +7.6%（RSP +15.4% / QQQ +6.3%）、3 年累计 +65.5%、近 1 月净流入 +$10.73B。</p>
+          </a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var state = { lang: 'zh', theme: 'light', peerCat: 'all', peerQuery: '', activePillar: 0, checked: {} };
+      var STORAGE_KEY = 'spy_mui_checklist_v1';
+
+      var PEERS = [
+        { cat: 'uit', hl: true, nameZh: 'SPDR S&P 500 ETF Trust (SPY)', nameEn: 'SPDR S&P 500 ETF Trust (SPY)', aum: '$789.2B', ter: '0.0945%', struct: 'UIT 信托 (1993)', ret: '10.82%', descZh: '日均 6,676 万股 + 全球最深 0DTE 期权池 · 机构对冲与活跃交易员首选', descEn: '66.8M avg vol + deepest 0DTE options · #1 for active traders &amp; institutions' },
+        { cat: 'open', hl: false, nameZh: 'Vanguard S&P 500 ETF (VOO)', nameEn: 'Vanguard S&P 500 ETF (VOO)', aum: '~$957B+', ter: '0.03%', struct: '开放式 ETF', ret: '10.86%', descZh: '支持分红盘中复投 + 证券出借 · 应税账户长期买入持有与定投默认首选', descEn: 'Interim div reinvest + securities lending · Default for long-term buy-and-hold' },
+        { cat: 'open', hl: false, nameZh: 'iShares Core S&P 500 ETF (IVV)', nameEn: 'iShares Core S&P 500 ETF (IVV)', aum: '~$888B', ter: '0.03%', struct: '开放式 ETF', ret: '10.85%', descZh: '贝莱德旗舰低费率标普 500 ETF · 兼顾高机构流动性与 3 bps 超低费率', descEn: 'BlackRock flagship · Blends high institutional liquidity with 3 bps cost' },
+        { cat: 'open', hl: false, nameZh: 'SPDR Portfolio S&P 500 (SPYM / 原 SPLG)', nameEn: 'SPDR Portfolio S&P 500 (SPYM)', aum: '~$154B', ter: '0.02%', struct: '开放式 ETF', ret: '10.86%', descZh: '道富自家“迷你 SPY”，全市场费率最低（仅 SPY 的 1/4.7），单价亲民', descEn: 'State Street lowest-fee S&amp;P 500 ETF (0.02%) for fee-minimizing investors' },
+        { cat: 'mf', hl: false, nameZh: 'Fidelity 500 Index Fund (FXAIX)', nameEn: 'Fidelity 500 Index Fund (FXAIX)', aum: '超大规模', ter: '0.015%', struct: '开放式共同基金', ret: '~10.87%', descZh: '仅按收盘净值成交 · 极适合 IRA / 401(k) 递延税账户全自动按金额定投', descEn: 'End-of-day NAV pricing · Ideal for IRA/401(k) tax-advantaged auto-investing' }
+      ];
+
+      var PILLAR_NOTES = [
+        { zh: '<strong>当前选中支柱解读（01 流动性霸权）：</strong>即使先锋 VOO 在 AUM 上已反超 SPY，SPY 仍垄断全球日内现货成交与期权流动性，大资金滑点优势远超 6.5 bps 费率差 <a class="cite-link" href="https://8figures.com/blog/stocks/best-sp500-index-funds-2026" target="_blank" rel="noopener noreferrer">2026 Comparison ↗</a>。', en: '<strong>Selected Pillar (01 Liquidity Moat):</strong> Even as VOO leads in AUM, SPY dominates global trading volume and options liquidity, saving institutions far more in spread than 6.5 bps.' },
+        { zh: '<strong>当前选中支柱解读（02 UIT 现金拖累）：</strong>2026 年 12 月 1 日数据显示，SPY 过去 1 年回报为 10.82%，较 VOO/SPYM 的 10.86% 存在约 4 bps 微幅结构差。', en: '<strong>Selected Pillar (02 UIT Cash Drag):</strong> As of Dec 1, 2026, SPY 1-year return (10.82%) trailed VOO/SPYM (10.86%) by ~4 bps due to UIT fee and cash drag.' },
+        { zh: '<strong>当前选中支柱解读（03 实物申赎税效）：</strong>通过授权参与商（AP）实物换股机制，SPY 极少在基金层面派发应税资本利得，税效显著优于传统共同基金。', en: '<strong>Selected Pillar (03 Tax Shield):</strong> In-kind basket creation/redemption shields taxable investors from unwanted annual capital gains distributions.' },
+        { zh: '<strong>当前选中支柱解读（04 道富双品牌策略）：</strong>道富用 SPY (0.0945%) 稳收机构交易费，用 SPYM (0.02%) 抢夺个人长线定投，实现利润最大化。', en: '<strong>Selected Pillar (04 Dual-Tier Strategy):</strong> State Street monetizes institutional liquidity via SPY (0.0945%) while capturing retail buy-and-hold via SPYM (0.02%).' }
+      ];
+
+      var CHECKLIST = [
+        { id: 's1', zh: '明确自身交易类型：是否需要高频择时、大额对冲或 Covered Call / 0DTE 期权？（若否，优先考察 VOO/SPYM）', en: 'Define strategy: Do you trade options (0DTE/Covered Calls) or large intraday blocks? (If no, consider VOO/SPYM)' },
+        { id: 's2', zh: '评估科技股集中度风险：前 10 大持仓占 36.85%、科技占 36.08%，是否需搭配等权 RSP 或债基分散？', en: 'Evaluate concentration: Top 10 = 36.85% &amp; Tech = 36.08% — pair with equal-weight RSP or bonds?' },
+        { id: 's3', zh: '核查账户税务属性：应税账户优先 ETF（SPY/VOO/SPYM）享实物避税；美股退休账户可对比 FXAIX (0.015%)', en: 'Check account tax status: ETFs win in taxable accounts; FXAIX (0.015%) fits IRA/401(k)' },
+        { id: 's4', zh: '关注非美居民股息预扣税（30% WHT）：非美国税务居民长线配置可同步对比爱尔兰注册 UCITS 标普500 ETF（CSPX/VUSD）', en: 'For non-U.S. residents: weigh 30% U.S. dividend withholding tax vs. Irish-domiciled UCITS ETFs (CSPX/VUSD)' },
+        { id: 's5', zh: '追踪标普 500 盈利预期兑现：当前 23.52x P/E 依赖 FactSet 20.89% 3–5 年 EPS 增长预期支撑', en: 'Monitor earnings delivery: 23.52x P/E relies on FactSet 20.89% 3–5Y EPS growth consensus' },
+        { id: 's6', zh: '设定纪律化定投或再平衡周期：利用 2026 市场广度轮动，避免在单一板块高位情绪追涨', en: 'Set systematic DCA/rebalancing discipline to navigate 2026 breadth rotation without chasing' }
+      ];
+
+      var QUICK_ITEMS = [
+        { id: 'sec-00', num: '00', zh: '执行摘要与核心指标', en: 'Executive Summary &amp; KPIs' },
+        { id: 'sec-01', num: '01', zh: 'UIT 架构、持仓与行业分布', en: 'UIT Structure, Holdings &amp; Sectors' },
+        { id: 'sec-02', num: '02', zh: '四大机制支柱与五维雷达', en: '4 Structural Pillars &amp; Radar' },
+        { id: 'sec-03', num: '03', zh: 'SPY vs VOO / IVV / SPYM 对比', en: 'SPY vs VOO / IVV / SPYM' },
+        { id: 'sec-04', num: '04', zh: '2026 轮动与 30 年费率模拟器', en: '2026 Rotation &amp; Fee Simulator' },
+        { id: 'sec-05', num: '05', zh: '33 年金融史演进与里程碑', en: '33-Year ETF History' },
+        { id: 'sec-06', num: '06', zh: '标普500 ETF 选基核查清单', en: 'S&amp;P 500 ETF Checklist' },
+        { id: 'sec-07', num: '07', zh: 'SSGA 官方文件与信源索引', en: 'SSGA Filings &amp; Sources' }
+      ];
+
+      function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+      function snack(msg) {
+        var el = document.getElementById('muiSnackbar'); if (!el) return;
+        el.textContent = msg; el.classList.add('show');
+        clearTimeout(snack._t); snack._t = setTimeout(function () { el.classList.remove('show'); }, 2200);
+      }
+
+      function updateThemeIcons() {
+        var icon = document.getElementById('appbarThemeIcon'), isDark = state.theme === 'dark';
+        if (icon) {
+          icon.innerHTML = isDark
+            ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+            : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+        }
+        document.getElementById('sideThemeLightBtn').classList.toggle('active', !isDark);
+        document.getElementById('sideThemeDarkBtn').classList.toggle('active', isDark);
+      }
+
+      function setTheme(t) { state.theme = t; document.documentElement.setAttribute('data-theme', t); updateThemeIcons(); drawAllCharts(); }
+
+      function setLang(l) {
+        state.lang = l; document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+        document.getElementById('langZhBtn').classList.toggle('active', l === 'zh');
+        document.getElementById('langEnBtn').classList.toggle('active', l === 'en');
+        document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+          el.textContent = l === 'zh' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
+        });
+        document.getElementById('pillarFocusNote').innerHTML = '<div>' + PILLAR_NOTES[state.activePillar][l] + '</div>';
+        renderPeers(); renderChecklist(); updateSim(); drawAllCharts();
+      }
+
+      function renderPeers() {
+        var tb = document.getElementById('peerTableBody'); if (!tb) return;
+        var q = state.peerQuery.trim().toLowerCase();
+        var list = PEERS.filter(function (p) {
+          if (state.peerCat !== 'all' && p.cat !== state.peerCat) return false;
+          return !q || (p.nameZh + ' ' + p.nameEn + ' ' + p.descZh + ' ' + p.descEn + ' ' + p.struct).toLowerCase().indexOf(q) !== -1;
+        });
+        tb.innerHTML = list.length ? list.map(function (p) {
+          return '<tr style="' + (p.hl ? 'background:var(--mui-primary-bg);font-weight:600;' : '') + '">' +
+            '<td><strong>' + (state.lang === 'zh' ? p.nameZh : p.nameEn) + '</strong></td>' +
+            '<td class="mono">' + p.aum + '</td>' +
+            '<td class="mono" style="font-weight:700;">' + p.ter + '</td>' +
+            '<td>' + p.struct + '</td>' +
+            '<td class="mono" style="color:var(--mui-success-text);font-weight:700;">' + p.ret + '</td>' +
+            '<td>' + (state.lang === 'zh' ? p.descZh : p.descEn) + '</td>' +
+          '</tr>';
+        }).join('') : '<tr><td colspan="6" style="text-align:center;padding:18px;color:var(--text-muted);">未找到匹配基金</td></tr>';
+      }
+
+      function fv(init, dca, annRate, yrs) {
+        var rm = annRate / 12, n = yrs * 12;
+        if (rm <= 0) return init + dca * n;
+        var g = Math.pow(1 + rm, n);
+        return init * g + dca * ((g - 1) / rm);
+      }
+
+      function fmtMoney(v) {
+        if (v >= 1e6) return '$' + (v / 1e6).toFixed(2) + 'M';
+        return '$' + Math.round(v / 1000).toLocaleString() + 'K';
+      }
+
+      function updateSim() {
+        var init = parseFloat(document.getElementById('slInit').value) || 50000;
+        var dca = parseFloat(document.getElementById('slDca').value) || 0;
+        var ret = parseFloat(document.getElementById('slRet').value) || 9.5;
+        var yrs = parseInt(document.getElementById('slYrs').value, 10) || 20;
+        document.getElementById('valInit').textContent = '$' + init.toLocaleString();
+        document.getElementById('valDca').textContent = '$' + dca.toLocaleString();
+        document.getElementById('valRet').textContent = ret.toFixed(1) + '%';
+        document.getElementById('valYrs').textContent = yrs + (state.lang === 'zh' ? ' 年' : ' Yrs');
+        var vSpy = fv(init, dca, (ret - 0.0945) / 100, yrs);
+        var vSpym = fv(init, dca, (ret - 0.02) / 100, yrs);
+        var prin = init + dca * yrs * 12;
+        var drag = vSpym - vSpy;
+        document.getElementById('outSpy').textContent = fmtMoney(vSpy);
+        document.getElementById('outSpym').textContent = fmtMoney(vSpym);
+        document.getElementById('outPrin').textContent = fmtMoney(prin);
+        document.getElementById('outDrag').textContent = '-$' + Math.round(drag).toLocaleString();
+      }
+
+      function loadCheck() { try { var r = localStorage.getItem(STORAGE_KEY); if (r) state.checked = JSON.parse(r) || {}; } catch (e) { state.checked = {}; } }
+      function saveCheck() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.checked)); } catch (e) {} }
+      function renderChecklist() {
+        var w = document.getElementById('checklistWrap'); if (!w) return;
+        var done = 0;
+        w.innerHTML = CHECKLIST.map(function (c) {
+          var ok = !!state.checked[c.id]; if (ok) done++;
+          return '<label class="feature-card" style="flex-direction:row;align-items:flex-start;gap:10px;padding:12px 14px;cursor:pointer;' + (ok ? 'opacity:0.7;border-color:var(--mui-success-border);' : '') + '">' +
+            '<input type="checkbox" data-cid="' + c.id + '" ' + (ok ? 'checked' : '') + ' style="margin-top:3px;width:16px;height:16px;accent-color:var(--mui-primary-main);"/>' +
+            '<span style="font-size:0.86rem;color:var(--text-primary);' + (ok ? 'text-decoration:line-through;color:var(--text-muted);' : '') + '">' + (state.lang === 'zh' ? c.zh : c.en) + '</span>' +
+          '</label>';
+        }).join('');
+        var pct = Math.round((done / CHECKLIST.length) * 100);
+        document.getElementById('checkCount').textContent = done + ' / ' + CHECKLIST.length;
+        document.getElementById('checkPct').textContent = pct + '%';
+        document.getElementById('checkBar').style.width = pct + '%';
+      }
+
+      /* ---------- High-DPI Canvas Charts ---------- */
+      function prep(id) {
+        var cv = document.getElementById(id); if (!cv) return null;
+        var r = cv.parentElement.getBoundingClientRect();
+        var w = Math.max(250, Math.floor(r.width)), h = Math.max(210, Math.floor(r.height));
+        var dpr = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = w * dpr; cv.height = h * dpr;
+        var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return { cv: cv, ctx: ctx, w: w, h: h };
+      }
+
+      function bindTip(cv, hits) {
+        var tip = document.getElementById('chartTooltip'); if (!tip) return;
+        cv._hits = hits;
+        if (cv._tipBound) return; cv._tipBound = true;
+        cv.addEventListener('mousemove', function (e) {
+          var r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, found = null;
+          for (var i = 0; i < (cv._hits || []).length; i++) {
+            var b = cv._hits[i];
+            if (b.mode === 'y' ? (my >= b.y1 && my <= b.y2) : (mx >= b.x1 && mx <= b.x2)) { found = b; break; }
+          }
+          if (found) {
+            tip.innerHTML = found.html; tip.style.display = 'block';
+            tip.style.left = Math.min(window.innerWidth - 210, e.clientX + 14) + 'px';
+            tip.style.top = Math.max(12, e.clientY - 16) + 'px';
+          } else tip.style.display = 'none';
+        });
+        cv.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+      }
+
+      function drawTop10() {
+        var c = prep('chartTop10'); if (!c) return;
+        var ctx = c.ctx, w = c.w, h = c.h;
+        var items = [
+          { n: 'Apple (AAPL)', v: 8.02 }, { n: 'NVIDIA (NVDA)', v: 5.93 }, { n: 'Microsoft (MSFT)', v: 5.53 },
+          { n: 'Alphabet (A+C)', v: 4.96 }, { n: 'Amazon (AMZN)', v: 4.03 }, { n: 'Broadcom (AVGO)', v: 2.54 },
+          { n: 'Meta (META)', v: 2.24 }, { n: 'Tesla (TSLA)', v: 1.88 }, { n: 'Eli Lilly (LLY)', v: 1.72 }
+        ];
+        var pad = { l: 108, r: 46, t: 10, b: 10 }, cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+        var st = ch / items.length, bh = Math.min(18, st * 0.62);
+        var c1 = cssVar('--chart-c1'), tc = cssVar('--chart-tick'), tp = cssVar('--text-primary');
+        var hits = [];
+        for (var i = 0; i < items.length; i++) {
+          var cy = pad.t + st * (i + 0.5), bw = (items[i].v / 9) * cw;
+          ctx.font = '600 10.5px IBM Plex Mono, monospace'; ctx.fillStyle = tc; ctx.textAlign = 'right';
+          ctx.fillText(items[i].n, pad.l - 8, cy + 4);
+          ctx.fillStyle = i < 3 ? c1 : (c1 + 'BB'); ctx.fillRect(pad.l, cy - bh / 2, bw, bh);
+          ctx.fillStyle = tp; ctx.font = '700 10.5px IBM Plex Mono, monospace'; ctx.textAlign = 'left';
+          ctx.fillText(items[i].v.toFixed(2) + '%', pad.l + bw + 6, cy + 4);
+          hits.push({ mode: 'y', y1: cy - st / 2, y2: cy + st / 2, html: '<strong>' + items[i].n + '</strong><br>SPY Weight: ' + items[i].v.toFixed(2) + '%' });
+        }
+        bindTip(c.cv, hits);
+      }
+
+      function drawSectors() {
+        var c = prep('chartSectors'); if (!c) return;
+        var ctx = c.ctx, w = c.w, h = c.h;
+        var items = [
+          { n: 'Technology', v: 36.08, col: cssVar('--chart-c1') },
+          { n: 'Financials', v: 12.34, col: cssVar('--chart-c2') },
+          { n: 'Healthcare', v: 10.24, col: cssVar('--chart-c4') },
+          { n: 'Cons. Cyclical', v: 9.97, col: cssVar('--chart-c3') },
+          { n: 'Comm. Services', v: 9.27, col: cssVar('--chart-c1') },
+          { n: 'Industrials', v: 7.88, col: cssVar('--chart-c2') },
+          { n: 'Cons. Staples', v: 5.04, col: cssVar('--chart-c4') },
+          { n: 'Energy+Util+RE', v: 9.18, col: cssVar('--chart-c3') }
+        ];
+        var pad = { l: 104, r: 48, t: 10, b: 10 }, cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+        var st = ch / items.length, bh = Math.min(20, st * 0.62);
+        var tc = cssVar('--chart-tick'), tp = cssVar('--text-primary');
+        var hits = [];
+        for (var i = 0; i < items.length; i++) {
+          var cy = pad.t + st * (i + 0.5), bw = (items[i].v / 40) * cw;
+          ctx.font = '600 10.5px Plus Jakarta Sans, sans-serif'; ctx.fillStyle = tc; ctx.textAlign = 'right';
+          ctx.fillText(items[i].n, pad.l - 8, cy + 4);
+          ctx.fillStyle = items[i].col; ctx.fillRect(pad.l, cy - bh / 2, bw, bh);
+          ctx.fillStyle = tp; ctx.font = '700 10.5px IBM Plex Mono, monospace'; ctx.textAlign = 'left';
+          ctx.fillText(items[i].v.toFixed(2) + '%', pad.l + bw + 6, cy + 4);
+          hits.push({ mode: 'y', y1: cy - st / 2, y2: cy + st / 2, html: '<strong>' + items[i].n + '</strong><br>GICS Weight: ' + items[i].v.toFixed(2) + '%' });
+        }
+        bindTip(c.cv, hits);
+      }
+
+      function drawRadar() {
+        var c = prep('chartRadar'); if (!c) return;
+        var ctx = c.ctx, w = c.w, h = c.h, cx = w / 2, cy = h / 2 + 6, rad = Math.min(w, h) * 0.34;
+        var axes = state.lang === 'zh' ? ['期权深度', '现货价差', '税务效率', '费率优势', '分红复投'] : ['Options', 'Spread', 'Tax Eff.', 'Low Fee', 'Reinvest'];
+        var spy = [100, 99, 94, 48, 62], voo = [55, 92, 97, 98, 95];
+        var gc = cssVar('--chart-grid'), tc = cssVar('--chart-tick'), c1 = cssVar('--chart-c1'), c2 = cssVar('--chart-c2');
+        for (var ring = 1; ring <= 4; ring++) {
+          var rr = (rad * ring) / 4; ctx.strokeStyle = gc; ctx.beginPath();
+          for (var i = 0; i < 5; i++) {
+            var ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+            var x = cx + Math.cos(ang) * rr, y = cy + Math.sin(ang) * rr;
+            i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          }
+          ctx.closePath(); ctx.stroke();
+        }
+        ctx.font = '700 11px Plus Jakarta Sans, sans-serif'; ctx.fillStyle = tc; ctx.textAlign = 'center';
+        for (var i = 0; i < 5; i++) {
+          var ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
+          ctx.strokeStyle = gc; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad); ctx.stroke();
+          ctx.fillText(axes[i], cx + Math.cos(ang) * (rad + 22), cy + Math.sin(ang) * (rad + 18) + 4);
+        }
+        function poly(vals, col, alpha) {
+          ctx.beginPath();
+          vals.forEach(function (v, idx) {
+            var ang = -Math.PI / 2 + (idx * Math.PI * 2) / 5, r = (v / 100) * rad;
+            var x = cx + Math.cos(ang) * r, y = cy + Math.sin(ang) * r;
+            idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+          });
+          ctx.closePath(); ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.stroke();
+          ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = col; ctx.fill(); ctx.restore();
+        }
+        poly(voo, c2, 0.16); poly(spy, c1, 0.24);
+      }
+
+      function drawPeers() {
+        var c = prep('chartPeers'); if (!c) return;
+        var ctx = c.ctx, w = c.w, h = c.h;
+        var lb = ['VOO (Vanguard)', 'IVV (iShares)', 'SPY (SPDR)', 'SPYM (SPDR)'];
+        var aum = [957, 888, 789, 154], bps = [3.0, 3.0, 9.45, 2.0];
+        var pad = { l: 50, r: 44, t: 24, b: 30 }, cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+        var gc = cssVar('--chart-grid'), tc = cssVar('--chart-tick'), c1 = cssVar('--chart-c1'), c3 = cssVar('--chart-c3'), tp = cssVar('--text-primary');
+        ctx.font = '600 11px IBM Plex Mono, monospace';
+        for (var g = 0; g <= 4; g++) {
+          var y = pad.t + ch - (g / 4) * ch;
+          ctx.strokeStyle = gc; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillStyle = tc; ctx.textAlign = 'right'; ctx.fillText('$' + (g * 275) + 'B', pad.l - 6, y + 4);
+          ctx.textAlign = 'left'; ctx.fillText((g * 3) + ' bps', w - pad.r + 6, y + 4);
+        }
+        var st = cw / lb.length, bw = Math.min(34, st * 0.28), hits = [];
+        for (var i = 0; i < lb.length; i++) {
+          var cx = pad.l + st * (i + 0.5), h1 = (aum[i] / 1100) * ch, h2 = (bps[i] / 12) * ch;
+          ctx.fillStyle = c1; ctx.fillRect(cx - bw - 2, pad.t + ch - h1, bw, h1);
+          ctx.fillStyle = c3; ctx.fillRect(cx + 2, pad.t + ch - h2, bw, h2);
+          ctx.fillStyle = tp; ctx.font = '700 10px IBM Plex Mono, monospace'; ctx.textAlign = 'center';
+          ctx.fillText('$' + aum[i] + 'B', cx - bw / 2 - 2, pad.t + ch - h1 - 5);
+          ctx.fillText(bps[i] + 'bp', cx + bw / 2 + 2, pad.t + ch - h2 - 5);
+          ctx.fillStyle = tc; ctx.font = '600 10.5px IBM Plex Mono, monospace'; ctx.fillText(lb[i], cx, h - 10);
+          hits.push({ x1: cx - st / 2, x2: cx + st / 2, html: '<strong>' + lb[i] + '</strong><br>AUM: ~$' + aum[i] + 'B<br>Fee: ' + bps[i] + ' bps' });
+        }
+        bindTip(c.cv, hits);
+      }
+
+      function drawYtdRot() {
+        var c = prep('chartYtdRot'); if (!c) return;
+        var ctx = c.ctx, w = c.w, h = c.h;
+        var lb = ['RSP (等权500)', 'VTI (全美市场)', 'SPY (标普500)', 'QQQ (纳指100)'], val = [15.4, 8.1, 7.6, 6.3];
+        var pad = { l: 44, r: 16, t: 24, b: 30 }, cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+        var gc = cssVar('--chart-grid'), tc = cssVar('--chart-tick'), c1 = cssVar('--chart-c1'), c2 = cssVar('--chart-c2'), tp = cssVar('--text-primary');
+        ctx.font = '600 11px IBM Plex Mono, monospace';
+        [0, 5, 10, 15, 20].forEach(function (v) {
+          var y = pad.t + ch - (v / 20) * ch;
+          ctx.strokeStyle = gc; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillStyle = tc; ctx.textAlign = 'right'; ctx.fillText(v + '%', pad.l - 6, y + 4);
+        });
+        var st = cw / lb.length, bw = Math.min(44, st * 0.45), hits = [];
+        for (var i = 0; i < lb.length; i++) {
+          var cx = pad.l + st * (i + 0.5), bh = (val[i] / 20) * ch;
+          ctx.fillStyle = i === 0 ? c2 : (i === 2 ? c1 : (c1 + '99'));
+          ctx.fillRect(cx - bw / 2, pad.t + ch - bh, bw, bh);
+          ctx.fillStyle = tp; ctx.font = '700 10.5px IBM Plex Mono, monospace'; ctx.textAlign = 'center';
+          ctx.fillText('+' + val[i] + '%', cx, pad.t + ch - bh - 6);
+          ctx.fillStyle = tc; ctx.font = '600 10px Plus Jakarta Sans, sans-serif'; ctx.fillText(lb[i], cx, h - 10);
+          hits.push({ x1: cx - st / 2, x2: cx + st / 2, html: '<strong>' + lb[i] + '</strong><br>2026 YTD: +' + val[i] + '%' });
+        }
+        bindTip(c.cv, hits);
+      }
+
+      function drawAlloc() {
+        var c = prep('chartAlloc'); if (!c) return;
+        var ctx = c.ctx, w = c.w, h = c.h;
+        var lb = ['保守 (25% 股)', '平衡 (55% 股)', '进取 (80% 股)'], ret = [6.3, 11.5, 16.6], vol = [7.1, 11.0, 15.1];
+        var pad = { l: 44, r: 16, t: 24, b: 30 }, cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+        var gc = cssVar('--chart-grid'), tc = cssVar('--chart-tick'), c1 = cssVar('--chart-c1'), c3 = cssVar('--chart-c3'), tp = cssVar('--text-primary');
+        ctx.font = '600 11px IBM Plex Mono, monospace';
+        [0, 5, 10, 15, 20].forEach(function (v) {
+          var y = pad.t + ch - (v / 20) * ch;
+          ctx.strokeStyle = gc; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillStyle = tc; ctx.textAlign = 'right'; ctx.fillText(v + '%', pad.l - 6, y + 4);
+        });
+        var st = cw / lb.length, bw = Math.min(30, st * 0.28), hits = [];
+        for (var i = 0; i < lb.length; i++) {
+          var cx = pad.l + st * (i + 0.5), h1 = (ret[i] / 20) * ch, h2 = (vol[i] / 20) * ch;
+          ctx.fillStyle = c1; ctx.fillRect(cx - bw - 2, pad.t + ch - h1, bw, h1);
+          ctx.fillStyle = c3; ctx.fillRect(cx + 2, pad.t + ch - h2, bw, h2);
+          ctx.fillStyle = tp; ctx.font = '700 10px IBM Plex Mono, monospace'; ctx.textAlign = 'center';
+          ctx.fillText(ret[i] + '%', cx - bw / 2 - 2, pad.t + ch - h1 - 5);
+          ctx.fillText(vol[i] + '%', cx + bw / 2 + 2, pad.t + ch - h2 - 5);
+          ctx.fillStyle = tc; ctx.font = '600 10.5px Plus Jakarta Sans, sans-serif'; ctx.fillText(lb[i], cx, h - 10);
+          hits.push({ x1: cx - st / 2, x2: cx + st / 2, html: '<strong>' + lb[i] + '</strong><br>10Y Return: ' + ret[i] + '%/yr<br>Volatility: ' + vol[i] + '%' });
+        }
+        bindTip(c.cv, hits);
+      }
+
+      function drawAllCharts() { drawTop10(); drawSectors(); drawRadar(); drawPeers(); drawYtdRot(); drawAlloc(); }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        loadCheck(); updateThemeIcons();
+        document.getElementById('appbarThemeBtn').addEventListener('click', function () { setTheme(state.theme === 'light' ? 'dark' : 'light'); });
+        document.getElementById('sideThemeLightBtn').addEventListener('click', function () { setTheme('light'); });
+        document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { setTheme('dark'); });
+        document.getElementById('langZhBtn').addEventListener('click', function () { setLang('zh'); snack('已切换至中文'); });
+        document.getElementById('langEnBtn').addEventListener('click', function () { setLang('en'); snack('Switched to English'); });
+
+        var sb = document.getElementById('muiSidebar'), bd = document.getElementById('drawerBackdrop');
+        document.getElementById('sidebarToggleBtn').addEventListener('click', function () { sb.classList.toggle('open'); bd.classList.toggle('open'); });
+        bd.addEventListener('click', function () { sb.classList.remove('open'); bd.classList.remove('open'); });
+
+        document.getElementById('sideExportBtn').addEventListener('click', function () {
+          var blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+          var u = URL.createObjectURL(blob), a = document.createElement('a');
+          a.href = u; a.download = 'SPY_ETF_Analysis.html';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(u); }, 800); snack('已导出独立 HTML 研报');
+        });
+        document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
+
+        var qi = document.getElementById('quickJumpInput'), qp = document.getElementById('quickJumpPopover');
+        function renderQuick(val) {
+          var q = (val || '').trim().toLowerCase();
+          var list = QUICK_ITEMS.filter(function (x) { return !q || (x.num + ' ' + x.zh + ' ' + x.en).toLowerCase().indexOf(q) !== -1; });
+          qp.innerHTML = list.map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="' + x.id + '"><span class="mono" style="color:var(--mui-primary-lighter);margin-right:8px;">' + x.num + '</span>' + (state.lang === 'zh' ? x.zh : x.en) + '</button>'; }).join('');
+          qp.classList.add('open');
+        }
+        qi.addEventListener('focus', function () { renderQuick(qi.value); });
+        qi.addEventListener('input', function () { renderQuick(qi.value); });
+        qp.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-jump]'); if (!b) return;
+          qp.classList.remove('open');
+          var t = document.getElementById(b.getAttribute('data-jump')); if (t) t.scrollIntoView({ behavior: 'smooth' });
+        });
+        document.addEventListener('click', function (e) { if (!e.target.closest('.quick-search-wrap')) qp.classList.remove('open'); });
+        document.addEventListener('keydown', function (e) {
+          if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); qi.focus(); renderQuick(qi.value); }
+          else if (e.key === 'Escape') qp.classList.remove('open');
+        });
+
+        document.getElementById('pillarStack').addEventListener('click', function (e) {
+          var btn = e.target.closest('.pillar-card'); if (!btn) return;
+          state.activePillar = parseInt(btn.getAttribute('data-pillar'), 10) || 0;
+          document.querySelectorAll('.pillar-card').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          document.getElementById('pillarFocusNote').innerHTML = '<div>' + PILLAR_NOTES[state.activePillar][state.lang] + '</div>';
+        });
+
+        document.getElementById('peerSearchInput').addEventListener('input', function (e) { state.peerQuery = e.target.value; renderPeers(); });
+        document.getElementById('peerFilterGroup').addEventListener('click', function (e) {
+          var b = e.target.closest('.mui-seg-btn'); if (!b) return;
+          state.peerCat = b.getAttribute('data-cat');
+          document.querySelectorAll('#peerFilterGroup .mui-seg-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+          renderPeers();
+        });
+
+        ['slInit', 'slDca', 'slRet', 'slYrs'].forEach(function (id) { document.getElementById(id).addEventListener('input', updateSim); });
+        document.getElementById('simPresetGroup').addEventListener('click', function (e) {
+          var b = e.target.closest('[data-preset]'); if (!b) return;
+          var m = { '10y': [50000, 1000, 9.5, 10], '20y': [50000, 1000, 9.5, 20], '30y': [50000, 1500, 9.5, 30] }[b.getAttribute('data-preset')] || [50000, 1000, 9.5, 20];
+          document.getElementById('slInit').value = m[0]; document.getElementById('slDca').value = m[1];
+          document.getElementById('slRet').value = m[2]; document.getElementById('slYrs').value = m[3];
+          document.querySelectorAll('#simPresetGroup .mui-seg-btn').forEach(function (x) { x.classList.toggle('active', x === b); });
+          updateSim();
+        });
+
+        document.getElementById('checklistWrap').addEventListener('change', function (e) {
+          var id = e.target.getAttribute('data-cid'); if (!id) return;
+          state.checked[id] = e.target.checked; saveCheck(); renderChecklist();
+        });
+        document.getElementById('resetChecklistBtn').addEventListener('click', function () {
+          state.checked = {}; saveCheck(); renderChecklist(); snack('核查清单已重置');
+        });
+
+        window.addEventListener('scroll', function () {
+          var dh = document.documentElement.scrollHeight - window.innerHeight;
+          document.getElementById('readingProgressBar').style.width = (dh > 0 ? Math.min(100, (window.scrollY / dh) * 100) : 0) + '%';
+          var act = 'sec-00';
+          QUICK_ITEMS.forEach(function (x) { var el = document.getElementById(x.id); if (el && el.getBoundingClientRect().top <= 130) act = x.id; });
+          document.querySelectorAll('.mui-nav-link').forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-sec') === act); });
+        }, { passive: true });
+        window.addEventListener('resize', function () { clearTimeout(drawAllCharts._r); drawAllCharts._r = setTimeout(drawAllCharts, 120); });
+
+        setLang('zh');
+      });
+    })();
+  </script>
+</body>
+</html>

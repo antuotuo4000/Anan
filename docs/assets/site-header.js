@@ -152,7 +152,7 @@
             '</a>' +
             '<a href="' + base + 'blocks.html?cat=fin" class="sh-dd-item">' +
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="财报分析深度全集" data-sh-en="Financial Analysis Hub">财报分析深度全集</span><span class="sh-dd-desc" data-sh-zh="直达 106 份财报拆解与自由现金流估值页面" data-sh-en="106 uploaded financial &amp; FCF valuation breakdowns">直达 106 份财报拆解与自由现金流估值页面</span></span>' +
+              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="财报分析深度全集" data-sh-en="Financial Analysis Hub">财报分析深度全集</span><span class="sh-dd-desc" data-sh-zh="直达 119 份财报拆解与自由现金流估值页面" data-sh-en="119 uploaded financial &amp; FCF valuation breakdowns">直达 119 份财报拆解与自由现金流估值页面</span></span>' +
             '</a>' +
             '<a href="' + base + 'reports/drv_cost_01.html" class="sh-dd-item">' +
               '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/></svg></span>' +
@@ -769,7 +769,8 @@
           { zh: '博通 Broadcom', en: 'Broadcom', href: 'google-executives.html?company=avgo' },
           { zh: 'Arm', en: 'Arm', href: 'google-executives.html?company=arm' },
           { zh: 'SpaceX', en: 'SpaceX', href: 'google-executives.html?company=spcx' },
-          { zh: '火箭实验室', en: 'Rocket Lab', href: 'google-executives.html?company=rklb' }
+          { zh: '火箭实验室', en: 'Rocket Lab', href: 'google-executives.html?company=rklb' },
+          { zh: '软银集团 SoftBank', en: 'SoftBank Group', href: 'google-executives.html?company=sftby' }
         ]
       },
       {
@@ -783,7 +784,8 @@
           { zh: '勃肯 Birkenstock', en: 'Birkenstock', href: 'google-executives.html?company=birk' },
           { zh: '开市客 Costco', en: 'Costco', href: 'google-executives.html?company=cost' },
           { zh: '奥驰亚 Altria', en: 'Altria', href: 'google-executives.html?company=altria' },
-          { zh: 'Take-Two', en: 'Take-Two', href: 'google-executives.html?company=ttwo' }
+          { zh: 'Take-Two', en: 'Take-Two', href: 'google-executives.html?company=ttwo' },
+          { zh: '标普500 ETF (SPY)', en: 'SPDR S&P 500 (SPY)', href: 'google-executives.html?company=spy' }
         ]
       },
       {

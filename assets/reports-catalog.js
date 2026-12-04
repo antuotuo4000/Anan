@@ -1,3 +1,4 @@
+/* Auto-generated complete Anan Research reports catalog (aligned with Drive) */
 window.ANAN_REPORTS_CATALOG = {
   "cats": [
     {
@@ -647,6 +648,20 @@ window.ANAN_REPORTS_CATALOG = {
       "zh": "默沙东",
       "en": "Merck",
       "sub": "Merck & Co., Inc."
+    },
+    {
+      "id": "sftby",
+      "ticker": "SFTBY",
+      "zh": "软银集团",
+      "en": "SoftBank Group",
+      "sub": "SoftBank Group Corp. (ADR: SFTBY / TSE: 9984)"
+    },
+    {
+      "id": "spy",
+      "ticker": "SPY",
+      "zh": "标普500ETF-SPDR",
+      "en": "SPDR S&P 500 ETF",
+      "sub": "SPDR S&P 500 ETF Trust (NYSE Arca: SPY)"
     }
   ],
   "reports": [
@@ -6054,6 +6069,163 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "apple",
+      "file": "drv_aapl_06.html",
+      "zhTitle": "苹果公司 Apple Inc. (AAPL) 深度商业分析与组织架构研究报告（MUI 数据中心）",
+      "enTitle": "Apple Inc. (AAPL) Deep Business & Org Architecture Report (MUI)",
+      "cats": [
+        "biz",
+        "culture",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "google",
+      "file": "drv_google_10.html",
+      "zhTitle": "谷歌母公司 Alphabet / Google (GOOGL) 深度商业分析与组织架构研究报告（MUI 数据中心）",
+      "enTitle": "Alphabet / Google (GOOGL) Deep Business & Org Architecture Report (MUI)",
+      "cats": [
+        "biz",
+        "culture",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "ant",
+      "file": "drv_ant_07.html",
+      "zhTitle": "Anthropic, PBC (NASDAQ: ANT) 深度商业分析与组织架构研究报告（MUI 数据中心）",
+      "enTitle": "Anthropic, PBC (ANT) Deep Business & Org Architecture Report (MUI)",
+      "cats": [
+        "biz",
+        "culture",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "sftby",
+      "file": "drv_sftby_01.html",
+      "zhTitle": "软银集团 SoftBank Group (ADR: SFTBY / TSE: 9984) 深度商业分析与组织架构研究报告",
+      "enTitle": "SoftBank Group (SFTBY / 9984) Deep Business & Capital Architecture Report",
+      "cats": [
+        "biz",
+        "culture",
+        "fin"
+      ],
+      "isNew": true,
+      "featured": true
+    },
+    {
+      "entity": "sftby",
+      "file": "drv_sftby_02.html",
+      "zhTitle": "软银集团 SoftBank Group (ADR: SFTBY / TSE: 9984) 深度研报中枢（ASI 堆栈与 NAV 折价估值）",
+      "enTitle": "SoftBank Group (SFTBY) Research Hub · ASI Stack & NAV Valuation",
+      "cats": [
+        "biz",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "ui",
+      "file": "drv_ui_05.html",
+      "zhTitle": "厄比奎蒂 Ubiquiti Inc. (NYSE: UI) 深度商业分析与组织架构研究报告（MUI 数据中心）",
+      "enTitle": "Ubiquiti Inc. (UI) Deep Business & Org Architecture Report (MUI)",
+      "cats": [
+        "biz",
+        "culture",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "ui",
+      "file": "drv_ui_06.html",
+      "zhTitle": "厄比奎蒂 Ubiquiti Inc. (NYSE: UI) 深度研报中枢（UniFi 零订阅全栈与估值模型）",
+      "enTitle": "Ubiquiti Inc. (UI) Research Hub · UniFi Stack & Valuation Model",
+      "cats": [
+        "biz",
+        "prod",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "chwy",
+      "file": "drv_chwy_05.html",
+      "zhTitle": "Chewy, Inc. (NYSE: CHWY) 深度商业分析、宠物医疗生态与治理研究报告（MUI 数据中心）",
+      "enTitle": "Chewy, Inc. (CHWY) Business, Vet Ecosystem & Governance Report (MUI)",
+      "cats": [
+        "biz",
+        "prod",
+        "exec",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "rklb",
+      "file": "drv_rklb_11.html",
+      "zhTitle": "Rocket Lab Corporation (NASDAQ: RKLB) 深度商业分析与端到端航天架构研究报告（MUI 数据中心）",
+      "enTitle": "Rocket Lab (RKLB) Deep Business & End-to-End Space Architecture Report (MUI)",
+      "cats": [
+        "biz",
+        "culture",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "rklb",
+      "file": "drv_rklb_12.html",
+      "zhTitle": "Rocket Lab (NASDAQ: RKLB) 深度投研中枢（Electron 百发、Neutron 与 Iridium 并购）",
+      "enTitle": "Rocket Lab (RKLB) Precision Research Hub · Electron, Neutron & Iridium",
+      "cats": [
+        "biz",
+        "prod",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "birk",
+      "file": "drv_birk_07.html",
+      "zhTitle": "勃肯公司 Birkenstock Holding plc (NYSE: BIRK) 深度商业分析与百年工艺护城河研究报告（MUI 数据中心）",
+      "enTitle": "Birkenstock (BIRK) Deep Business & Heritage Craftsmanship Report (MUI)",
+      "cats": [
+        "biz",
+        "culture",
+        "fin"
+      ],
+      "isNew": true
+    },
+    {
+      "entity": "spy",
+      "file": "drv_spy_01.html",
+      "zhTitle": "标普500ETF-SPDR (NYSE Arca: SPY) 深度结构剖析、流动性护城河与费率对比研究报告",
+      "enTitle": "SPDR S&P 500 ETF (SPY) Structure, Liquidity Moat & Fee Comparison Report",
+      "cats": [
+        "biz",
+        "prod",
+        "fin"
+      ],
+      "isNew": true,
+      "featured": true
+    },
+    {
+      "entity": "spy",
+      "file": "drv_spy_02.html",
+      "zhTitle": "标普500 ETF-SPDR (NYSEARCA: SPY) 深度投研中枢（UIT 机制与长期复利费率模型）",
+      "enTitle": "SPDR S&P 500 ETF (SPY) Precision Research Hub · UIT & Fee Drag Model",
+      "cats": [
+        "prod",
+        "fin"
+      ],
+      "isNew": true
     }
   ]
 };
