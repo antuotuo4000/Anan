@@ -664,6 +664,13 @@ window.ANAN_REPORTS_CATALOG = {
       "sub": "SPDR S&P 500 ETF Trust (NYSE Arca: SPY)"
     },
     {
+      "id": "qqq",
+      "ticker": "QQQ",
+      "zh": "纳斯达克100ETF-Invesco",
+      "en": "Invesco QQQ Trust",
+      "sub": "Invesco QQQ Trust, Series 1 (NASDAQ: QQQ)"
+    },
+    {
       "id": "openai",
       "ticker": "OPENAI",
       "zh": "OpenAI",
@@ -6277,6 +6284,19 @@ window.ANAN_REPORTS_CATALOG = {
         "fin"
       ],
       "isNew": true
+    },
+    {
+      "entity": "qqq",
+      "file": "drv_qqq_01.html",
+      "zhTitle": "纳斯达克 100 ETF (Invesco QQQ) 及 48 家核心成分股深度研报中枢（苹果·英伟达·微软·美光·SpaceX·Anthropic等）",
+      "enTitle": "Invesco QQQ (Nasdaq-100) & 48 Core Constituents Interactive Monograph Hub",
+      "cats": [
+        "biz",
+        "prod",
+        "fin"
+      ],
+      "isNew": true,
+      "featured": true
     },
     {
       "entity": "openai",
