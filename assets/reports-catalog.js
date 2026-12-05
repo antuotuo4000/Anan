@@ -1736,6 +1736,20 @@ window.ANAN_REPORTS_CATALOG = {
     },
     {
       "entity": "buffett",
+      "file": "buffett_checklist.html",
+      "zhTitle": "沃伦·巴菲特的投资检查清单（24 条交互核查表 · 商业模式 / 管理层 / 财务状况）",
+      "enTitle": "Warren Buffett's 24-Point Investment Checklist (Business · Management · Financials)",
+      "cats": [
+        "investor",
+        "biz",
+        "exec",
+        "fin"
+      ],
+      "isNew": true,
+      "featured": true
+    },
+    {
+      "entity": "buffett",
       "file": "buffett_vol_11.html",
       "zhTitle": "第 11 卷 · 并购艺术、经济商誉与三类储蓄账户",
       "enTitle": "Warren Buffett · Vol. 11 · Acquisitions, Economic Goodwill & Savings Accounts",
