@@ -507,7 +507,7 @@ function wireCanvasTooltip(canvasId){
   function handlePointer(clientX,clientY){
     var rect=canvas.getBoundingClientRect();var mx=clientX-rect.left,my=clientY-rect.top;
     var regions=hitRegions[canvasId]||[];var found=null;
-    for(var i=0;i<regions.length;i++){var r=regions[i];if(mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h){found=r;break;}}
+    for(var i=0;i<regions.length;i++){var r=regions[i];if(mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h){found=r;break;}} if (!found && regions.length) { var _bd = 96; for (var _j = 0; _j < regions.length; _j++) { var _rg = regions[_j]; var _d = Math.hypot(mx - (_rg.x + _rg.w * 0.5), my - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; found = _rg; } } }
     var nextIdx=found&&typeof found.idx==="number"?found.idx:-1;
     if(hoverState[canvasId]!==nextIdx){hoverState[canvasId]=nextIdx;if(redrawMap[canvasId])redrawMap[canvasId]();}
     if(found){

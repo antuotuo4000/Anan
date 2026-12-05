@@ -883,16 +883,16 @@
  refreshAuditChip();
  } catch (e) {}
 
- document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+ document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
  if (window.innerWidth < 1024) { var o = document.getElementById('muiSidebar').classList.toggle('open'); document.getElementById('drawerBackdrop').classList.toggle('open', o); }
  else { var c = document.documentElement.getAttribute('data-sidebar-collapsed') === '1'; if (c) document.documentElement.removeAttribute('data-sidebar-collapsed'); else document.documentElement.setAttribute('data-sidebar-collapsed', '1'); setTimeout(drawAll, 60); }
  });
  document.getElementById('drawerBackdrop').addEventListener('click', function () { document.getElementById('muiSidebar').classList.remove('open'); this.classList.remove('open'); });
  document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); });
  document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); });
- document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); try { localStorage.setItem(STORAGE_THEME_KEY, state.theme); } catch (e) {} });
- document.getElementById('langZhBtn').addEventListener('click', function () { applyLang('zh', false); });
- document.getElementById('langEnBtn').addEventListener('click', function () { applyLang('en', false); });
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); try { localStorage.setItem(STORAGE_THEME_KEY, state.theme); } catch (e) {} });
+ document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLang('zh', false); });
+ document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLang('en', false); });
  document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
  document.getElementById('sideExportBtn').addEventListener('click', function () {
  var url = URL.createObjectURL(new Blob(['<!doctype html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));
@@ -902,7 +902,7 @@
 
  var qIn = document.getElementById('quickJumpInput'), qPop = document.getElementById('quickJumpPopover');
  var QITEMS = [{ id: 'sec-c0', t: 'C0 纯IP分拆拓扑与百人悖论', d: '150人智库 · $2.96M/人' }, { id: 'sec-c1', t: 'C1 四大文化代码与资源罗盘', d: '原创发明 · 协商优先 · 诉讼兜底' }, { id: 'sec-c2', t: 'C2 三代治理演进时间轴', d: 'Tessera/TiVo → Paul Davis → Dipti Vachani' }, { id: 'sec-c3', t: 'C3 全球 IP 巨头基因光谱', d: 'ADEA vs ARM / AAPL / IDCC' }, { id: 'sec-c4', t: 'C4 专利压力模拟与六律体检', d: '混合键合渗透率 · 6项自检' }];
- qIn.addEventListener('focus', function () { qPop.innerHTML = QITEMS.map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.id + '"><span class="quick-jump-item-title">' + x.t + '</span><span class="quick-jump-item-sub">' + x.d + '</span></button>'; }).join(''); qPop.classList.add('open'); });
+ qIn?.addEventListener('focus', function () { qPop.innerHTML = QITEMS.map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.id + '"><span class="quick-jump-item-title">' + x.t + '</span><span class="quick-jump-item-sub">' + x.d + '</span></button>'; }).join(''); qPop.classList.add('open'); });
  qPop.addEventListener('click', function (e) { var b = e.target.closest('[data-jump]'); if (b) { document.querySelector(b.getAttribute('data-jump')).scrollIntoView({ behavior: 'smooth' }); qPop.classList.remove('open'); } });
  document.addEventListener('click', function (e) { if (!e.target.closest('.quick-search-wrap')) qPop.classList.remove('open'); });
  window.addEventListener('scroll', function () { var dh = document.documentElement.scrollHeight - window.innerHeight; document.getElementById('readingProgressBar').style.width = (dh > 0 ? (window.scrollY / dh) * 100 : 0) + '%'; }, { passive: true });

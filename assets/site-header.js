@@ -1209,3 +1209,201 @@
     mountOverlays();
   }
 })();
+
+/* ============================================================================
+   Universal Zero-Conflict Chart Hover Fallback Engine (Real Drawn-Data Labels)
+   Activates ONLY when a <canvas> chart's own mousemove handler shows no tooltip
+   ============================================================================ */
+(function () {
+  'use strict';
+  if (window.__ananChartHoverInstalled) return;
+  window.__ananChartHoverInstalled = true;
+
+  var canvasLabels = new WeakMap();
+  var proto = window.CanvasRenderingContext2D && window.CanvasRenderingContext2D.prototype;
+  if (!proto) return;
+
+  var origClear = proto.clearRect;
+  var origFillText = proto.fillText;
+
+  proto.clearRect = function (x, y, w, h) {
+    try {
+      var cv = this.canvas;
+      if (cv && w >= Math.min(cv.width, cv.clientWidth || cv.width) * 0.45 && h >= Math.min(cv.height, cv.clientHeight || cv.height) * 0.45) {
+        canvasLabels.set(cv, []);
+      }
+    } catch (e) {}
+    return origClear.apply(this, arguments);
+  };
+
+  proto.fillText = function (text, x, y) {
+    try {
+      var cv = this.canvas;
+      var s = String(text == null ? '' : text).trim();
+      if (cv && s && s.length <= 64) {
+        var cw = cv.clientWidth || cv.width || 1;
+        var ch = cv.clientHeight || cv.height || 1;
+        var scaleX = cv.width / cw;
+        var scaleY = cv.height / ch;
+        var m = typeof this.getTransform === 'function' ? this.getTransform() : null;
+        var dx = m ? (m.a * x + m.c * y + m.e) / (scaleX || 1) : x;
+        var dy = m ? (m.b * x + m.d * y + m.f) / (scaleY || 1) : y;
+        var list = canvasLabels.get(cv);
+        if (!list) { list = []; canvasLabels.set(cv, list); }
+        if (list.length < 300) {
+          list.push({ t: s, x: dx, y: dy });
+        }
+      }
+    } catch (e) {}
+    return origFillText.apply(this, arguments);
+  };
+
+  var autoTip = null;
+  function getAutoTip() {
+    if (autoTip && document.body && document.body.contains(autoTip)) return autoTip;
+    if (!document.body) return null;
+    autoTip = document.getElementById('ananAutoChartTip');
+    if (!autoTip) {
+      autoTip = document.createElement('div');
+      autoTip.id = 'ananAutoChartTip';
+      autoTip.className = 'chart-tip';
+      autoTip.style.cssText = 'position:fixed;display:none;pointer-events:none;z-index:1500;padding:9px 12px;font-size:0.76rem;line-height:1.52;max-width:280px;';
+      document.body.appendChild(autoTip);
+    }
+    return autoTip;
+  }
+
+  function hideAutoTip() {
+    if (autoTip) autoTip.style.display = 'none';
+  }
+
+  function hasNativeTipVisible() {
+    var nodes = document.querySelectorAll('#chartTooltip, .chart-tooltip, .chart-tip, [id*="tooltip" i], [id$="Tip"]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.id === 'ananAutoChartTip') continue;
+      var cs = getComputedStyle(el);
+      if (cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.05 && el.textContent.trim().length > 0) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  document.addEventListener('mousemove', function (e) {
+    var cv = e.target && e.target.tagName === 'CANVAS' ? e.target : null;
+    if (!cv || !cv.closest('main, .chart-card, .bm-canvas-box, .bm-panel, section')) {
+      hideAutoTip();
+      return;
+    }
+    if (window.Chart && typeof window.Chart.getChart === 'function' && window.Chart.getChart(cv)) {
+      hideAutoTip();
+      return;
+    }
+    if (hasNativeTipVisible()) {
+      hideAutoTip();
+      return;
+    }
+    var labels = canvasLabels.get(cv);
+    var rect = cv.getBoundingClientRect();
+    var mx = e.clientX - rect.left;
+    var my = e.clientY - rect.top;
+    if (!labels || !labels.length) {
+      // Sparkline/mini-simulator canvas without fillText labels: surface live sibling KPI readouts
+      var simCard = cv.closest('.sim-output-panel, .simulator-grid, .chart-card, .bm-panel, section');
+      var pairs = [];
+      if (simCard) {
+        var boxes = simCard.querySelectorAll('.sim-stat-box, .sim-kpi, .kpi-card, .kpi-box, .metric-card');
+        for (var b = 0; b < boxes.length && pairs.length < 3; b++) {
+          var lEl = boxes[b].querySelector('.sim-stat-label, .kpi-label, span, label');
+          var vEl = boxes[b].querySelector('.sim-stat-num, .kpi-value, strong, .mono');
+          if (lEl && vEl && lEl !== vEl && vEl.textContent.trim()) {
+            pairs.push({ k: lEl.textContent.trim().slice(0, 22), v: vEl.textContent.trim().slice(0, 28) });
+          }
+        }
+      }
+      if (!pairs.length) { hideAutoTip(); return; }
+      var pct = Math.max(0, Math.min(100, Math.round((mx / Math.max(1, rect.width)) * 100)));
+      var tipS = getAutoTip();
+      if (!tipS) return;
+      tipS.innerHTML = '<div style="font-weight:800;margin-bottom:3px;">推演轨迹进度 · ' + pct + '%</div>' +
+        pairs.map(function (p) { return '<div>' + esc(p.k) + '：<b class="mono">' + esc(p.v) + '</b></div>'; }).join('');
+      tipS.style.display = 'block';
+      tipS.style.opacity = '1';
+      var twS = tipS.offsetWidth || 210, thS = tipS.offsetHeight || 60;
+      tipS.style.left = (e.clientX + 16 + twS > window.innerWidth - 10 ? Math.max(10, e.clientX - twS - 16) : e.clientX + 16) + 'px';
+      tipS.style.top = Math.max(10, Math.min(window.innerHeight - thS - 10, e.clientY - 16)) + 'px';
+      return;
+    }
+
+    // Filter out pure left-margin Y-axis numeric ticks when enough non-margin labels exist
+    var nonMargin = labels.filter(function (lb) { return lb.x > 52; });
+    var pool = nonMargin.length >= 3 ? nonMargin : labels;
+
+    // Find closest label by distance (prioritizing X proximity for vertical charts)
+    var best = null, bestScore = 1e9;
+    for (var i = 0; i < pool.length; i++) {
+      var lb = pool[i];
+      var d = Math.hypot((lb.x - mx) * 1.15, (lb.y - my) * 0.65);
+      if (d < bestScore) { bestScore = d; best = lb; }
+    }
+    if (!best || bestScore > Math.max(rect.width, rect.height) * 0.45) {
+      hideAutoTip();
+      return;
+    }
+
+    // Collect vertical column cluster vs horizontal row cluster around best
+    var colItems = pool.filter(function (lb) { return Math.abs(lb.x - best.x) <= 38; });
+    var rowItems = labels.filter(function (lb) { return Math.abs(lb.y - best.y) <= 16; });
+    var chosen = (rowItems.length >= 2 && colItems.length <= 1) ? rowItems : colItems;
+    if (!chosen.length) chosen = [best];
+
+    // Deduplicate and order cleanly (axis/category label first, then values)
+    var seen = {};
+    var unique = [];
+    chosen.sort(function (a, b) { return b.y - a.y; }); // bottom X-axis label first if column
+    if (chosen === rowItems) chosen.sort(function (a, b) { return a.x - b.x; });
+    for (var k = 0; k < chosen.length; k++) {
+      var txt = chosen[k].t;
+      if (!seen[txt]) { seen[txt] = 1; unique.push(txt); }
+    }
+
+    // Add chart card title for context if only 1-2 items
+    var card = cv.closest('.chart-card, .bm-panel, .bm-chart-card, section');
+    var headingEl = card ? card.querySelector('.chart-title, .bm-chart-title, h3, h4') : null;
+    var heading = headingEl ? headingEl.textContent.trim().slice(0, 42) : '';
+
+    var html = '';
+    if (unique.length >= 2) {
+      html = '<div style="font-weight:800;margin-bottom:3px;">' + esc(unique[0]) + '</div>' +
+        unique.slice(1, 5).map(function (v) { return '<div class="mono" style="font-weight:700;">• ' + esc(v) + '</div>'; }).join('');
+    } else {
+      html = (heading ? '<div style="font-size:0.7rem;opacity:0.75;margin-bottom:2px;">' + esc(heading) + '</div>' : '') +
+        '<div style="font-weight:800;">' + esc(unique[0]) + '</div>';
+    }
+
+    var tip = getAutoTip();
+    if (!tip) return;
+    tip.innerHTML = html;
+    tip.style.display = 'block';
+    tip.style.opacity = '1';
+    var tw = tip.offsetWidth || 200;
+    var th = tip.offsetHeight || 54;
+    var lx = e.clientX + 16;
+    if (lx + tw > window.innerWidth - 10) lx = Math.max(10, e.clientX - tw - 16);
+    var ly = Math.max(10, Math.min(window.innerHeight - th - 10, e.clientY - 16));
+    tip.style.left = lx + 'px';
+    tip.style.top = ly + 'px';
+  }, { passive: true });
+
+  window.addEventListener('scroll', function () {
+    hideAutoTip();
+    var nativeTip = document.getElementById('chartTooltip');
+    if (nativeTip) nativeTip.style.display = 'none';
+  }, { passive: true });
+})();
+

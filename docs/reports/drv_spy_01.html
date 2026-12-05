@@ -452,15 +452,17 @@
     .collapse-panel.open { display: block; }
 
     /* Charts */
-    .chart-card { padding: 18px; border-radius: 12px; background: var(--bg-canvas-elevated); border: 1px solid var(--border-subtle); }
-    .chart-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-    .chart-title { font-size: 0.94rem; font-weight: 700; color: var(--text-primary); }
-    .chart-caption { font-size: 0.77rem; color: var(--text-muted); margin-top: 2px; }
+    .chart-card { padding: 18px; border-radius: 12px; background: var(--bg-canvas-elevated); border: 1px solid var(--border-subtle); min-width: 0; overflow: hidden; }
+    .chart-toolbar, .chart-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 12px; margin-bottom: 14px; }
+    .chart-head > div { min-width: 0; flex: 1 1 200px; }
+    .chart-title { font-size: 0.94rem; font-weight: 700; color: var(--text-primary); line-height: 1.38; }
+    .chart-caption, .chart-subtitle { font-size: 0.77rem; color: var(--text-muted); margin-top: 3px; line-height: 1.48; }
+    .chart-canvas-wrap { position: relative; width: 100%; height: 290px; overflow: hidden; }
     .canvas-stage { position: relative; width: 100%; height: 326px; overflow: hidden; }
     .canvas-stage-tall { position: relative; width: 100%; height: 356px; overflow: hidden; }
     .canvas-stage-bars { position: relative; width: 100%; height: 420px; overflow: hidden; }
     .canvas-stage-sim { position: relative; width: 100%; height: 232px; overflow: hidden; }
-    .canvas-stage canvas, .canvas-stage-tall canvas, .canvas-stage-bars canvas, .canvas-stage-sim canvas { width: 100% !important; height: 100% !important; display: block; }
+    .chart-canvas-wrap canvas, .canvas-stage canvas, .canvas-stage-tall canvas, .canvas-stage-bars canvas, .canvas-stage-sim canvas { width: 100% !important; height: 100% !important; display: block; }
     .chart-axis-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.73rem; font-weight: 700; color: var(--text-muted); margin-bottom: 6px; padding: 0 4px; }
     .chart-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
     .legend-pill {
@@ -596,6 +598,8 @@
       .layout-shell { padding: 16px 12px 56px; gap: 18px; }
       .hero-card, .section-block { padding: 18px; }
       .grid-3, .grid-2, .grid-4, .arch-nodes, .arch-platform-bar, .checklist-grid, .sources-list, .sim-readouts { grid-template-columns: minmax(0, 1fr); }
+      .chart-card { padding: 14px; }
+      .chart-canvas-wrap { height: 260px; }
       .mui-segmented { flex-wrap: wrap; max-width: 100%; }
       .mui-input-outlined { min-width: 0; width: 100%; max-width: 100%; }
     }
@@ -1451,7 +1455,7 @@
   <script>
     (function () {
       'use strict';
-      var state = { lang: 'zh', theme: 'light', peerCat: 'all', peerQuery: '', activePillar: 0, checked: {} };
+      var state = { lang: 'zh', theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', peerCat: 'all', peerQuery: '', activePillar: 0, checked: {} };
       var STORAGE_KEY = 'spy_mui_checklist_v1';
 
       var PEERS = [
@@ -1590,13 +1594,65 @@
 
       /* ---------- High-DPI Canvas Charts ---------- */
       function prep(id) {
-        var cv = document.getElementById(id); if (!cv) return null;
+        var cv = document.getElementById(id); if (!cv || !cv.parentElement) return null;
         var r = cv.parentElement.getBoundingClientRect();
-        var w = Math.max(250, Math.floor(r.width)), h = Math.max(210, Math.floor(r.height));
+        var w = Math.floor(r.width), h = Math.floor(r.height);
+        if (w < 20 || h < 20) return null;
         var dpr = Math.min(2, window.devicePixelRatio || 1);
-        cv.width = w * dpr; cv.height = h * dpr;
-        var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cv.width = Math.round(w * dpr);
+        cv.height = Math.round(h * dpr);
+        cv.style.width = w + 'px';
+        cv.style.height = h + 'px';
+        var ctx = cv.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
         return { cv: cv, ctx: ctx, w: w, h: h };
+      }
+
+      function fillRoundedBar(ctx, x, y, w, h, r, dir) {
+        if (w <= 0 || h <= 0) return;
+        var rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        if (dir === 'right') {
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + w - rad, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+          ctx.lineTo(x + w, y + h - rad);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+          ctx.lineTo(x, y + h);
+        } else {
+          ctx.moveTo(x, y + h);
+          ctx.lineTo(x, y + rad);
+          ctx.quadraticCurveTo(x, y, x + rad, y);
+          ctx.lineTo(x + w - rad, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+          ctx.lineTo(x + w, y + h);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function drawLegend(ctx, items, w, y, tc) {
+        ctx.save();
+        ctx.font = '600 11px Plus Jakarta Sans, -apple-system, sans-serif';
+        var total = 0;
+        var widths = items.map(function (it) {
+          var tw = 14 + ctx.measureText(it.label).width;
+          total += tw;
+          return tw;
+        });
+        total += Math.max(0, items.length - 1) * 16;
+        var x = Math.max(8, (w - total) / 2);
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        items.forEach(function (it, idx) {
+          ctx.fillStyle = it.color;
+          ctx.fillRect(x, y - 4, 9, 9);
+          ctx.fillStyle = tc;
+          ctx.fillText(it.label, x + 14, y + 0.5);
+          x += widths[idx] + 16;
+        });
+        ctx.restore();
       }
 
       function bindTip(cv, hits) {
@@ -1607,12 +1663,24 @@
           var r = cv.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, found = null;
           for (var i = 0; i < (cv._hits || []).length; i++) {
             var b = cv._hits[i];
-            if (b.mode === 'y' ? (my >= b.y1 && my <= b.y2) : (mx >= b.x1 && mx <= b.x2)) { found = b; break; }
+            if (b.mode === 'y') {
+              if (my >= b.y1 && my <= b.y2) { found = b; break; }
+            } else if (b.mode === 'pt') {
+              var dx = mx - b.x, dy = my - b.y;
+              if (dx * dx + dy * dy <= b.r * b.r) { found = b; break; }
+            } else {
+              if (mx >= b.x1 && mx <= b.x2) { found = b; break; }
+            }
           }
           if (found) {
             tip.innerHTML = found.html; tip.style.display = 'block';
-            tip.style.left = Math.min(window.innerWidth - 210, e.clientX + 14) + 'px';
-            tip.style.top = Math.max(12, e.clientY - 16) + 'px';
+            var tw = tip.offsetWidth || 200, th = tip.offsetHeight || 60;
+            var left = e.clientX + 14;
+            if (left + tw > window.innerWidth - 12) left = Math.max(12, e.clientX - tw - 14);
+            var top = e.clientY - 16;
+            if (top + th > window.innerHeight - 12) top = Math.max(12, window.innerHeight - th - 12);
+            tip.style.left = left + 'px';
+            tip.style.top = Math.max(12, top) + 'px';
           } else tip.style.display = 'none';
         });
         cv.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
@@ -1626,18 +1694,34 @@
           { n: 'Alphabet (A+C)', v: 4.96 }, { n: 'Amazon (AMZN)', v: 4.03 }, { n: 'Broadcom (AVGO)', v: 2.54 },
           { n: 'Meta (META)', v: 2.24 }, { n: 'Tesla (TSLA)', v: 1.88 }, { n: 'Eli Lilly (LLY)', v: 1.72 }
         ];
-        var pad = { l: 108, r: 46, t: 10, b: 10 }, cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
-        var st = ch / items.length, bh = Math.min(18, st * 0.62);
-        var c1 = cssVar('--chart-c1'), tc = cssVar('--chart-tick'), tp = cssVar('--text-primary');
+        var pad = { l: w < 360 ? 98 : 114, r: 52, t: 8, b: 22 }, cw = Math.max(60, w - pad.l - pad.r), ch = h - pad.t - pad.b;
+        var st = ch / items.length, bh = Math.min(18, Math.max(10, st * 0.62));
+        var gc = cssVar('--chart-grid'), c1 = cssVar('--chart-c1'), tc = cssVar('--chart-tick'), tp = cssVar('--text-primary');
+        ctx.font = '600 10px IBM Plex Mono, monospace';
+        [0, 3, 6, 9].forEach(function (v) {
+          var gx = pad.l + (v / 9) * cw;
+          ctx.strokeStyle = gc; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(gx, pad.t); ctx.lineTo(gx, pad.t + ch); ctx.stroke();
+          ctx.fillStyle = tc; ctx.textAlign = 'center';
+          ctx.fillText(v + '%', gx, h - 6);
+        });
         var hits = [];
         for (var i = 0; i < items.length; i++) {
           var cy = pad.t + st * (i + 0.5), bw = (items[i].v / 9) * cw;
-          ctx.font = '600 10.5px IBM Plex Mono, monospace'; ctx.fillStyle = tc; ctx.textAlign = 'right';
-          ctx.fillText(items[i].n, pad.l - 8, cy + 4);
-          ctx.fillStyle = i < 3 ? c1 : (c1 + 'BB'); ctx.fillRect(pad.l, cy - bh / 2, bw, bh);
+          ctx.font = '600 ' + (w < 360 ? '9.5' : '10.5') + 'px IBM Plex Mono, monospace';
+          ctx.fillStyle = tc; ctx.textAlign = 'right';
+          ctx.fillText(items[i].n, pad.l - 8, cy + 3.5);
+          ctx.save();
+          ctx.fillStyle = c1;
+          ctx.globalAlpha = i < 3 ? 1 : 0.72;
+          fillRoundedBar(ctx, pad.l, cy - bh / 2, bw, bh, 4, 'right');
+          ctx.restore();
           ctx.fillStyle = tp; ctx.font = '700 10.5px IBM Plex Mono, monospace'; ctx.textAlign = 'left';
-          ctx.fillText(items[i].v.toFixed(2) + '%', pad.l + bw + 6, cy + 4);
-          hits.push({ mode: 'y', y1: cy - st / 2, y2: cy + st / 2, html: '<strong>' + items[i].n + '</strong><br>SPY Weight: ' + items[i].v.toFixed(2) + '%' });
+          ctx.fillText(items[i].v.toFixed(2) + '%', pad.l + bw + 6, cy + 3.5);
+          hits.push({
+            mode: 'y', y1: cy - st / 2, y2: cy + st / 2,
+            html: '<strong>' + items[i].n + '</strong><br>' + (state.lang === 'zh' ? 'SPY 持仓权重：' : 'SPY Weight: ') + items[i].v.toFixed(2) + '%'
+          });
         }
         bindTip(c.cv, hits);
       }
@@ -1645,53 +1729,88 @@
       function drawSectors() {
         var c = prep('chartSectors'); if (!c) return;
         var ctx = c.ctx, w = c.w, h = c.h;
+        var zh = state.lang === 'zh';
         var items = [
-          { n: 'Technology', v: 36.08, col: cssVar('--chart-c1') },
-          { n: 'Financials', v: 12.34, col: cssVar('--chart-c2') },
-          { n: 'Healthcare', v: 10.24, col: cssVar('--chart-c4') },
-          { n: 'Cons. Cyclical', v: 9.97, col: cssVar('--chart-c3') },
-          { n: 'Comm. Services', v: 9.27, col: cssVar('--chart-c1') },
-          { n: 'Industrials', v: 7.88, col: cssVar('--chart-c2') },
-          { n: 'Cons. Staples', v: 5.04, col: cssVar('--chart-c4') },
-          { n: 'Energy+Util+RE', v: 9.18, col: cssVar('--chart-c3') }
+          { n: zh ? '信息技术' : 'Technology', v: 36.08, col: cssVar('--chart-c1') },
+          { n: zh ? '金融' : 'Financials', v: 12.34, col: cssVar('--chart-c2') },
+          { n: zh ? '医疗保健' : 'Healthcare', v: 10.24, col: cssVar('--chart-c4') },
+          { n: zh ? '可选消费' : 'Cons. Cyclical', v: 9.97, col: cssVar('--chart-c3') },
+          { n: zh ? '通信服务' : 'Comm. Services', v: 9.27, col: cssVar('--chart-c1') },
+          { n: zh ? '能源/公用/地产' : 'Energy+Util+RE', v: 9.18, col: cssVar('--chart-c3') },
+          { n: zh ? '工业' : 'Industrials', v: 7.88, col: cssVar('--chart-c2') },
+          { n: zh ? '必需消费' : 'Cons. Staples', v: 5.04, col: cssVar('--chart-c4') }
         ];
-        var pad = { l: 104, r: 48, t: 10, b: 10 }, cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
-        var st = ch / items.length, bh = Math.min(20, st * 0.62);
-        var tc = cssVar('--chart-tick'), tp = cssVar('--text-primary');
+        var pad = { l: zh ? (w < 360 ? 86 : 98) : (w < 360 ? 94 : 108), r: 54, t: 8, b: 22 }, cw = Math.max(60, w - pad.l - pad.r), ch = h - pad.t - pad.b;
+        var st = ch / items.length, bh = Math.min(20, Math.max(11, st * 0.62));
+        var gc = cssVar('--chart-grid'), tc = cssVar('--chart-tick'), tp = cssVar('--text-primary');
+        ctx.font = '600 10px IBM Plex Mono, monospace';
+        [0, 10, 20, 30, 40].forEach(function (v) {
+          var gx = pad.l + (v / 40) * cw;
+          ctx.strokeStyle = gc; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(gx, pad.t); ctx.lineTo(gx, pad.t + ch); ctx.stroke();
+          ctx.fillStyle = tc; ctx.textAlign = 'center';
+          ctx.fillText(v + '%', gx, h - 6);
+        });
         var hits = [];
         for (var i = 0; i < items.length; i++) {
           var cy = pad.t + st * (i + 0.5), bw = (items[i].v / 40) * cw;
-          ctx.font = '600 10.5px Plus Jakarta Sans, sans-serif'; ctx.fillStyle = tc; ctx.textAlign = 'right';
-          ctx.fillText(items[i].n, pad.l - 8, cy + 4);
-          ctx.fillStyle = items[i].col; ctx.fillRect(pad.l, cy - bh / 2, bw, bh);
+          ctx.font = '600 10.5px Plus Jakarta Sans, -apple-system, sans-serif'; ctx.fillStyle = tc; ctx.textAlign = 'right';
+          ctx.fillText(items[i].n, pad.l - 8, cy + 3.5);
+          ctx.fillStyle = items[i].col;
+          fillRoundedBar(ctx, pad.l, cy - bh / 2, bw, bh, 4, 'right');
           ctx.fillStyle = tp; ctx.font = '700 10.5px IBM Plex Mono, monospace'; ctx.textAlign = 'left';
-          ctx.fillText(items[i].v.toFixed(2) + '%', pad.l + bw + 6, cy + 4);
-          hits.push({ mode: 'y', y1: cy - st / 2, y2: cy + st / 2, html: '<strong>' + items[i].n + '</strong><br>GICS Weight: ' + items[i].v.toFixed(2) + '%' });
+          ctx.fillText(items[i].v.toFixed(2) + '%', pad.l + bw + 6, cy + 3.5);
+          hits.push({
+            mode: 'y', y1: cy - st / 2, y2: cy + st / 2,
+            html: '<strong>' + items[i].n + '</strong><br>' + (zh ? 'GICS 行业权重：' : 'GICS Weight: ') + items[i].v.toFixed(2) + '%'
+          });
         }
         bindTip(c.cv, hits);
       }
 
       function drawRadar() {
         var c = prep('chartRadar'); if (!c) return;
-        var ctx = c.ctx, w = c.w, h = c.h, cx = w / 2, cy = h / 2 + 6, rad = Math.min(w, h) * 0.34;
-        var axes = state.lang === 'zh' ? ['期权深度', '现货价差', '税务效率', '费率优势', '分红复投'] : ['Options', 'Spread', 'Tax Eff.', 'Low Fee', 'Reinvest'];
+        var ctx = c.ctx, w = c.w, h = c.h;
+        var zh = state.lang === 'zh';
+        var axes = zh ? ['期权深度', '现货价差', '税务效率', '费率优势', '分红复投'] : ['Options', 'Spread', 'Tax Eff.', 'Low Fee', 'Reinvest'];
         var spy = [100, 99, 94, 48, 62], voo = [55, 92, 97, 98, 95];
         var gc = cssVar('--chart-grid'), tc = cssVar('--chart-tick'), c1 = cssVar('--chart-c1'), c2 = cssVar('--chart-c2');
+        drawLegend(ctx, [
+          { label: 'SPY (0.0945%)', color: c1 },
+          { label: 'VOO / SPYM (0.02–0.03%)', color: c2 }
+        ], w, 14, tc);
+        var cx = w / 2, cy = h / 2 + 18;
+        var rad = Math.max(54, Math.min((w - 150) / 2, (h - 94) / 2));
         for (var ring = 1; ring <= 4; ring++) {
-          var rr = (rad * ring) / 4; ctx.strokeStyle = gc; ctx.beginPath();
+          var rr = (rad * ring) / 4;
+          ctx.strokeStyle = gc; ctx.lineWidth = 1; ctx.beginPath();
           for (var i = 0; i < 5; i++) {
             var ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
             var x = cx + Math.cos(ang) * rr, y = cy + Math.sin(ang) * rr;
             i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
           }
           ctx.closePath(); ctx.stroke();
+          ctx.font = '600 9px IBM Plex Mono, monospace'; ctx.fillStyle = tc; ctx.textAlign = 'left';
+          ctx.fillText(String(ring * 25), cx + 4, cy - rr + 3);
         }
-        ctx.font = '700 11px Plus Jakarta Sans, sans-serif'; ctx.fillStyle = tc; ctx.textAlign = 'center';
+        var hits = [];
+        ctx.font = '700 11px Plus Jakarta Sans, -apple-system, sans-serif';
         for (var i = 0; i < 5; i++) {
           var ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
-          ctx.strokeStyle = gc; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad); ctx.stroke();
-          ctx.fillText(axes[i], cx + Math.cos(ang) * (rad + 22), cy + Math.sin(ang) * (rad + 18) + 4);
+          var ax = cx + Math.cos(ang) * rad, ay = cy + Math.sin(ang) * rad;
+          ctx.strokeStyle = gc; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(ax, ay); ctx.stroke();
+          var lx = cx + Math.cos(ang) * (rad + 14), ly = cy + Math.sin(ang) * (rad + 14);
+          var cosA = Math.cos(ang);
+          ctx.fillStyle = tc;
+          ctx.textAlign = Math.abs(cosA) < 0.15 ? 'center' : (cosA > 0 ? 'left' : 'right');
+          ctx.textBaseline = Math.sin(ang) < -0.5 ? 'bottom' : (Math.sin(ang) > 0.5 ? 'top' : 'middle');
+          ctx.fillText(axes[i], lx, ly);
+          hits.push({
+            mode: 'pt', x: ax, y: ay, r: 36,
+            html: '<strong>' + axes[i] + '</strong><br>SPY: <b>' + spy[i] + '</b> / 100<br>VOO/SPYM: <b>' + voo[i] + '</b> / 100'
+          });
         }
+        ctx.textBaseline = 'alphabetic';
         function poly(vals, col, alpha) {
           ctx.beginPath();
           vals.forEach(function (v, idx) {
@@ -1699,36 +1818,52 @@
             var x = cx + Math.cos(ang) * r, y = cy + Math.sin(ang) * r;
             idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
           });
-          ctx.closePath(); ctx.strokeStyle = col; ctx.lineWidth = 2.4; ctx.stroke();
+          ctx.closePath(); ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke();
           ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = col; ctx.fill(); ctx.restore();
+          vals.forEach(function (v, idx) {
+            var ang = -Math.PI / 2 + (idx * Math.PI * 2) / 5, r = (v / 100) * rad;
+            ctx.beginPath(); ctx.arc(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r, 3.2, 0, Math.PI * 2);
+            ctx.fillStyle = col; ctx.fill();
+          });
         }
-        poly(voo, c2, 0.16); poly(spy, c1, 0.24);
+        poly(voo, c2, 0.16); poly(spy, c1, 0.22);
+        bindTip(c.cv, hits);
       }
 
       function drawPeers() {
         var c = prep('chartPeers'); if (!c) return;
         var ctx = c.ctx, w = c.w, h = c.h;
-        var lb = ['VOO (Vanguard)', 'IVV (iShares)', 'SPY (SPDR)', 'SPYM (SPDR)'];
+        var zh = state.lang === 'zh';
+        var tickers = ['VOO', 'IVV', 'SPY', 'SPYM'];
+        var issuers = ['Vanguard', 'iShares', 'SPDR (UIT)', 'SPDR (Mini)'];
         var aum = [957, 888, 789, 154], bps = [3.0, 3.0, 9.45, 2.0];
-        var pad = { l: 50, r: 44, t: 24, b: 30 }, cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
         var gc = cssVar('--chart-grid'), tc = cssVar('--chart-tick'), c1 = cssVar('--chart-c1'), c3 = cssVar('--chart-c3'), tp = cssVar('--text-primary');
-        ctx.font = '600 11px IBM Plex Mono, monospace';
+        drawLegend(ctx, [
+          { label: zh ? '资产规模 AUM ($B · 左轴)' : 'AUM ($B · Left)', color: c1 },
+          { label: zh ? '年费率 (bps · 右轴)' : 'Expense Ratio (bps · Right)', color: c3 }
+        ], w, 12, tc);
+        var pad = { l: 56, r: 54, t: 36, b: 38 }, cw = Math.max(80, w - pad.l - pad.r), ch = h - pad.t - pad.b;
+        ctx.font = '600 10.5px IBM Plex Mono, monospace';
         for (var g = 0; g <= 4; g++) {
           var y = pad.t + ch - (g / 4) * ch;
-          ctx.strokeStyle = gc; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
-          ctx.fillStyle = tc; ctx.textAlign = 'right'; ctx.fillText('$' + (g * 275) + 'B', pad.l - 6, y + 4);
-          ctx.textAlign = 'left'; ctx.fillText((g * 3) + ' bps', w - pad.r + 6, y + 4);
+          ctx.strokeStyle = gc; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillStyle = tc; ctx.textAlign = 'right'; ctx.fillText('$' + (g * 275) + 'B', pad.l - 7, y + 3.5);
+          ctx.textAlign = 'left'; ctx.fillText((g * 3) + ' bps', w - pad.r + 7, y + 3.5);
         }
-        var st = cw / lb.length, bw = Math.min(34, st * 0.28), hits = [];
-        for (var i = 0; i < lb.length; i++) {
+        var st = cw / tickers.length, bw = Math.min(36, Math.max(14, st * 0.28)), gap = 4, hits = [];
+        for (var i = 0; i < tickers.length; i++) {
           var cx = pad.l + st * (i + 0.5), h1 = (aum[i] / 1100) * ch, h2 = (bps[i] / 12) * ch;
-          ctx.fillStyle = c1; ctx.fillRect(cx - bw - 2, pad.t + ch - h1, bw, h1);
-          ctx.fillStyle = c3; ctx.fillRect(cx + 2, pad.t + ch - h2, bw, h2);
+          ctx.fillStyle = c1; fillRoundedBar(ctx, cx - bw - gap / 2, pad.t + ch - h1, bw, h1, 4, 'up');
+          ctx.fillStyle = c3; fillRoundedBar(ctx, cx + gap / 2, pad.t + ch - h2, bw, h2, 4, 'up');
           ctx.fillStyle = tp; ctx.font = '700 10px IBM Plex Mono, monospace'; ctx.textAlign = 'center';
-          ctx.fillText('$' + aum[i] + 'B', cx - bw / 2 - 2, pad.t + ch - h1 - 5);
-          ctx.fillText(bps[i] + 'bp', cx + bw / 2 + 2, pad.t + ch - h2 - 5);
-          ctx.fillStyle = tc; ctx.font = '600 10.5px IBM Plex Mono, monospace'; ctx.fillText(lb[i], cx, h - 10);
-          hits.push({ x1: cx - st / 2, x2: cx + st / 2, html: '<strong>' + lb[i] + '</strong><br>AUM: ~$' + aum[i] + 'B<br>Fee: ' + bps[i] + ' bps' });
+          ctx.fillText('$' + aum[i] + 'B', cx - bw / 2 - gap / 2, pad.t + ch - h1 - 5);
+          ctx.fillText(bps[i] + 'bp', cx + bw / 2 + gap / 2, pad.t + ch - h2 - 5);
+          ctx.fillStyle = tp; ctx.font = '700 11px IBM Plex Mono, monospace'; ctx.fillText(tickers[i], cx, h - 20);
+          ctx.fillStyle = tc; ctx.font = '600 9.5px Plus Jakarta Sans, -apple-system, sans-serif'; ctx.fillText(issuers[i], cx, h - 7);
+          hits.push({
+            x1: cx - st / 2, x2: cx + st / 2,
+            html: '<strong>' + tickers[i] + ' (' + issuers[i] + ')</strong><br>AUM: ~$' + aum[i] + 'B<br>' + (zh ? '年费率：' : 'Fee: ') + bps[i] + ' bps'
+          });
         }
         bindTip(c.cv, hits);
       }
@@ -1736,24 +1871,32 @@
       function drawYtdRot() {
         var c = prep('chartYtdRot'); if (!c) return;
         var ctx = c.ctx, w = c.w, h = c.h;
-        var lb = ['RSP (等权500)', 'VTI (全美市场)', 'SPY (标普500)', 'QQQ (纳指100)'], val = [15.4, 8.1, 7.6, 6.3];
-        var pad = { l: 44, r: 16, t: 24, b: 30 }, cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
-        var gc = cssVar('--chart-grid'), tc = cssVar('--chart-tick'), c1 = cssVar('--chart-c1'), c2 = cssVar('--chart-c2'), tp = cssVar('--text-primary');
-        ctx.font = '600 11px IBM Plex Mono, monospace';
+        var zh = state.lang === 'zh';
+        var tickers = ['RSP', 'VTI', 'SPY', 'QQQ'];
+        var subs = zh ? ['等权500', '全美市场', '标普500', '纳指100'] : ['Equal-Wt', 'Total US', 'S&P 500', 'Nasdaq-100'];
+        var val = [15.4, 8.1, 7.6, 6.3];
+        var pad = { l: 42, r: 16, t: 22, b: 38 }, cw = Math.max(80, w - pad.l - pad.r), ch = h - pad.t - pad.b;
+        var gc = cssVar('--chart-grid'), tc = cssVar('--chart-tick'), c1 = cssVar('--chart-c1'), c2 = cssVar('--chart-c2'), c3 = cssVar('--chart-c3'), c4 = cssVar('--chart-c4'), tp = cssVar('--text-primary');
+        ctx.font = '600 10.5px IBM Plex Mono, monospace';
         [0, 5, 10, 15, 20].forEach(function (v) {
           var y = pad.t + ch - (v / 20) * ch;
-          ctx.strokeStyle = gc; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
-          ctx.fillStyle = tc; ctx.textAlign = 'right'; ctx.fillText(v + '%', pad.l - 6, y + 4);
+          ctx.strokeStyle = gc; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillStyle = tc; ctx.textAlign = 'right'; ctx.fillText(v + '%', pad.l - 6, y + 3.5);
         });
-        var st = cw / lb.length, bw = Math.min(44, st * 0.45), hits = [];
-        for (var i = 0; i < lb.length; i++) {
+        var cols = [c2, c4, c1, c3];
+        var st = cw / tickers.length, bw = Math.min(46, Math.max(20, st * 0.46)), hits = [];
+        for (var i = 0; i < tickers.length; i++) {
           var cx = pad.l + st * (i + 0.5), bh = (val[i] / 20) * ch;
-          ctx.fillStyle = i === 0 ? c2 : (i === 2 ? c1 : (c1 + '99'));
-          ctx.fillRect(cx - bw / 2, pad.t + ch - bh, bw, bh);
+          ctx.fillStyle = cols[i];
+          fillRoundedBar(ctx, cx - bw / 2, pad.t + ch - bh, bw, bh, 5, 'up');
           ctx.fillStyle = tp; ctx.font = '700 10.5px IBM Plex Mono, monospace'; ctx.textAlign = 'center';
-          ctx.fillText('+' + val[i] + '%', cx, pad.t + ch - bh - 6);
-          ctx.fillStyle = tc; ctx.font = '600 10px Plus Jakarta Sans, sans-serif'; ctx.fillText(lb[i], cx, h - 10);
-          hits.push({ x1: cx - st / 2, x2: cx + st / 2, html: '<strong>' + lb[i] + '</strong><br>2026 YTD: +' + val[i] + '%' });
+          ctx.fillText('+' + val[i].toFixed(1) + '%', cx, pad.t + ch - bh - 6);
+          ctx.fillStyle = tp; ctx.font = '700 10.5px IBM Plex Mono, monospace'; ctx.fillText(tickers[i], cx, h - 20);
+          ctx.fillStyle = tc; ctx.font = '600 9.5px Plus Jakarta Sans, -apple-system, sans-serif'; ctx.fillText(subs[i], cx, h - 7);
+          hits.push({
+            x1: cx - st / 2, x2: cx + st / 2,
+            html: '<strong>' + tickers[i] + ' (' + subs[i] + ')</strong><br>2026 YTD: +' + val[i].toFixed(1) + '%'
+          });
         }
         bindTip(c.cv, hits);
       }
@@ -1761,25 +1904,36 @@
       function drawAlloc() {
         var c = prep('chartAlloc'); if (!c) return;
         var ctx = c.ctx, w = c.w, h = c.h;
-        var lb = ['保守 (25% 股)', '平衡 (55% 股)', '进取 (80% 股)'], ret = [6.3, 11.5, 16.6], vol = [7.1, 11.0, 15.1];
-        var pad = { l: 44, r: 16, t: 24, b: 30 }, cw = w - pad.l - pad.r, ch = h - pad.t - pad.b;
+        var zh = state.lang === 'zh';
+        var titles = zh ? ['保守型', '平衡型', '进取型'] : ['Conservative', 'Moderate', 'Aggressive'];
+        var subs = zh ? ['25% 股票', '55% 股票', '80% 股票'] : ['25% Equity', '55% Equity', '80% Equity'];
+        var ret = [6.3, 11.5, 16.6], vol = [7.1, 11.0, 15.1];
         var gc = cssVar('--chart-grid'), tc = cssVar('--chart-tick'), c1 = cssVar('--chart-c1'), c3 = cssVar('--chart-c3'), tp = cssVar('--text-primary');
-        ctx.font = '600 11px IBM Plex Mono, monospace';
+        drawLegend(ctx, [
+          { label: zh ? '10年年化回报 (%)' : '10Y Return (%)', color: c1 },
+          { label: zh ? '年化波动率 (%)' : 'Volatility (%)', color: c3 }
+        ], w, 12, tc);
+        var pad = { l: 42, r: 16, t: 36, b: 38 }, cw = Math.max(80, w - pad.l - pad.r), ch = h - pad.t - pad.b;
+        ctx.font = '600 10.5px IBM Plex Mono, monospace';
         [0, 5, 10, 15, 20].forEach(function (v) {
           var y = pad.t + ch - (v / 20) * ch;
-          ctx.strokeStyle = gc; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
-          ctx.fillStyle = tc; ctx.textAlign = 'right'; ctx.fillText(v + '%', pad.l - 6, y + 4);
+          ctx.strokeStyle = gc; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(w - pad.r, y); ctx.stroke();
+          ctx.fillStyle = tc; ctx.textAlign = 'right'; ctx.fillText(v + '%', pad.l - 6, y + 3.5);
         });
-        var st = cw / lb.length, bw = Math.min(30, st * 0.28), hits = [];
-        for (var i = 0; i < lb.length; i++) {
+        var st = cw / titles.length, bw = Math.min(34, Math.max(14, st * 0.28)), gap = 4, hits = [];
+        for (var i = 0; i < titles.length; i++) {
           var cx = pad.l + st * (i + 0.5), h1 = (ret[i] / 20) * ch, h2 = (vol[i] / 20) * ch;
-          ctx.fillStyle = c1; ctx.fillRect(cx - bw - 2, pad.t + ch - h1, bw, h1);
-          ctx.fillStyle = c3; ctx.fillRect(cx + 2, pad.t + ch - h2, bw, h2);
+          ctx.fillStyle = c1; fillRoundedBar(ctx, cx - bw - gap / 2, pad.t + ch - h1, bw, h1, 4, 'up');
+          ctx.fillStyle = c3; fillRoundedBar(ctx, cx + gap / 2, pad.t + ch - h2, bw, h2, 4, 'up');
           ctx.fillStyle = tp; ctx.font = '700 10px IBM Plex Mono, monospace'; ctx.textAlign = 'center';
-          ctx.fillText(ret[i] + '%', cx - bw / 2 - 2, pad.t + ch - h1 - 5);
-          ctx.fillText(vol[i] + '%', cx + bw / 2 + 2, pad.t + ch - h2 - 5);
-          ctx.fillStyle = tc; ctx.font = '600 10.5px Plus Jakarta Sans, sans-serif'; ctx.fillText(lb[i], cx, h - 10);
-          hits.push({ x1: cx - st / 2, x2: cx + st / 2, html: '<strong>' + lb[i] + '</strong><br>10Y Return: ' + ret[i] + '%/yr<br>Volatility: ' + vol[i] + '%' });
+          ctx.fillText(ret[i].toFixed(1) + '%', cx - bw / 2 - gap / 2, pad.t + ch - h1 - 5);
+          ctx.fillText(vol[i].toFixed(1) + '%', cx + bw / 2 + gap / 2, pad.t + ch - h2 - 5);
+          ctx.fillStyle = tp; ctx.font = '700 10.5px Plus Jakarta Sans, -apple-system, sans-serif'; ctx.fillText(titles[i], cx, h - 20);
+          ctx.fillStyle = tc; ctx.font = '600 9.5px Plus Jakarta Sans, -apple-system, sans-serif'; ctx.fillText(subs[i], cx, h - 7);
+          hits.push({
+            x1: cx - st / 2, x2: cx + st / 2,
+            html: '<strong>' + titles[i] + ' (' + subs[i] + ')</strong><br>' + (zh ? '10年年化回报：' : '10Y Return: ') + ret[i].toFixed(1) + '%/yr<br>' + (zh ? '年化波动率：' : 'Volatility: ') + vol[i].toFixed(1) + '%'
+          });
         }
         bindTip(c.cv, hits);
       }
@@ -1788,14 +1942,14 @@
 
       document.addEventListener('DOMContentLoaded', function () {
         loadCheck(); updateThemeIcons();
-        document.getElementById('appbarThemeBtn').addEventListener('click', function () { setTheme(state.theme === 'light' ? 'dark' : 'light'); });
+        document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { setTheme(state.theme === 'light' ? 'dark' : 'light'); });
         document.getElementById('sideThemeLightBtn').addEventListener('click', function () { setTheme('light'); });
         document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { setTheme('dark'); });
-        document.getElementById('langZhBtn').addEventListener('click', function () { setLang('zh'); snack('已切换至中文'); });
-        document.getElementById('langEnBtn').addEventListener('click', function () { setLang('en'); snack('Switched to English'); });
+        document.getElementById('langZhBtn')?.addEventListener('click', function () { setLang('zh'); snack('已切换至中文'); });
+        document.getElementById('langEnBtn')?.addEventListener('click', function () { setLang('en'); snack('Switched to English'); });
 
         var sb = document.getElementById('muiSidebar'), bd = document.getElementById('drawerBackdrop');
-        document.getElementById('sidebarToggleBtn').addEventListener('click', function () { sb.classList.toggle('open'); bd.classList.toggle('open'); });
+        document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () { sb.classList.toggle('open'); bd.classList.toggle('open'); });
         bd.addEventListener('click', function () { sb.classList.remove('open'); bd.classList.remove('open'); });
 
         document.getElementById('sideExportBtn').addEventListener('click', function () {
@@ -1867,7 +2021,27 @@
           QUICK_ITEMS.forEach(function (x) { var el = document.getElementById(x.id); if (el && el.getBoundingClientRect().top <= 130) act = x.id; });
           document.querySelectorAll('.mui-nav-link').forEach(function (a) { a.classList.toggle('active', a.getAttribute('data-sec') === act); });
         }, { passive: true });
-        window.addEventListener('resize', function () { clearTimeout(drawAllCharts._r); drawAllCharts._r = setTimeout(drawAllCharts, 120); });
+        function scheduleChartRedraw() {
+          clearTimeout(drawAllCharts._r);
+          drawAllCharts._r = setTimeout(drawAllCharts, 60);
+        }
+        window.addEventListener('resize', scheduleChartRedraw);
+        window.addEventListener('anan:themechange', function (e) {
+          var t = (e && e.detail && e.detail.theme) || document.documentElement.getAttribute('data-theme') || 'light';
+          state.theme = t === 'dark' ? 'dark' : 'light';
+          updateThemeIcons();
+          scheduleChartRedraw();
+        });
+        if (window.ResizeObserver) {
+          var mainEl = document.querySelector('.main-content');
+          if (mainEl) {
+            var ro = new ResizeObserver(scheduleChartRedraw);
+            ro.observe(mainEl);
+          }
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(scheduleChartRedraw);
+        }
 
         setLang('zh');
       });

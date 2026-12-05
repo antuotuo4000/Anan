@@ -2307,7 +2307,7 @@
         var canvas = document.getElementById(id), tip = document.getElementById('chartTooltip'); if (!canvas || !tip) return;
         function handle(cx, cy) {
           var rect = canvas.getBoundingClientRect(), mx = cx - rect.left, my = cy - rect.top, regs = hitRegions[id] || [], found = null;
-          for (var i = 0; i < regs.length; i++) { var r = regs[i]; if (mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h) { found = r; break; } }
+          for (var i = 0; i < regs.length; i++) { var r = regs[i]; if (mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h) { found = r; break; } } if (!found && regs.length) { var _bd = 96; for (var _j = 0; _j < regs.length; _j++) { var _rg = regs[_j]; var _d = Math.hypot(mx - (_rg.x + _rg.w * 0.5), my - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; found = _rg; } } }
           var nxt = found && typeof found.idx === 'number' ? found.idx : -1;
           if (hoverState[id] !== nxt) { hoverState[id] = nxt; redrawMap[id](); }
           if (found) {
@@ -2338,15 +2338,15 @@
 
         applyTheme(state.theme, true); applyLanguage(state.lang, true);
 
-        document.getElementById('langZhBtn').addEventListener('click', function () { applyLanguage('zh', false); });
-        document.getElementById('langEnBtn').addEventListener('click', function () { applyLanguage('en', false); });
-        document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
+        document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLanguage('zh', false); });
+        document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLanguage('en', false); });
+        document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
         document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); });
         document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); });
         document.getElementById('sideExportBtn').addEventListener('click', exportHtml);
         document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
 
-        document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+        document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
           if (window.innerWidth <= 1120) document.body.classList.toggle('drawer-open');
           else { document.body.classList.toggle('sidebar-collapsed'); setTimeout(renderAllCharts, 60); }
         });

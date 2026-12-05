@@ -941,7 +941,7 @@
  var c = document.getElementById(cid), tip = document.getElementById('chartTooltip'); if (!c || !tip) return;
  c.addEventListener('mousemove', function (ev) {
  var r = c.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top, arr = hits[cid] || [], hit = null;
- for (var i = 0; i < arr.length; i++) { var rg = arr[i]; if (mx >= rg.x && mx <= rg.x + rg.w && my >= rg.y && my <= rg.y + rg.h) { hit = rg; break; } }
+ for (var i = 0; i < arr.length; i++) { var rg = arr[i]; if (mx >= rg.x && mx <= rg.x + rg.w && my >= rg.y && my <= rg.y + rg.h) { hit = rg; break; } } if (!hit && arr.length) { var _bd = 96; for (var _j = 0; _j < arr.length; _j++) { var _rg = arr[_j]; var _d = Math.hypot(mx - (_rg.x + _rg.w * 0.5), my - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; hit = _rg; } } }
  if (hit) { tip.innerHTML = '<div style="font-weight:800;color:var(--mui-primary-lighter);margin-bottom:2px;">' + hit.title + '</div><div>' + hit.body + '</div>'; tip.style.display = 'block'; tip.style.left = Math.min(window.innerWidth - 300, ev.clientX + 14) + 'px'; tip.style.top = Math.max(12, ev.clientY - 28) + 'px'; }
  else tip.style.display = 'none';
  });
@@ -965,7 +965,7 @@
  qPop.classList.toggle('open', m.length > 0);
  }
  if (qIn && qPop) {
- qIn.addEventListener('focus', function () { renderQ(qIn.value); }); qIn.addEventListener('input', function () { renderQ(qIn.value); });
+ qIn?.addEventListener('focus', function () { renderQ(qIn.value); }); qIn?.addEventListener('input', function () { renderQ(qIn.value); });
  qPop.addEventListener('click', function (e) { var jb = e.target.closest('[data-jump]'); if (!jb) return; var target = document.querySelector(jb.getAttribute('data-jump')); if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' }); qPop.classList.remove('open'); });
  document.addEventListener('click', function (e) { if (!e.target.closest('.quick-search-wrap')) qPop.classList.remove('open'); });
  }
@@ -985,7 +985,7 @@
  }, { passive: true });
 
  try { applyTheme((localStorage.getItem(STORAGE_THEME_KEY) || 'light').replace(/^"|"$/g, ''), true); applyLang((localStorage.getItem(STORAGE_LANG_KEY) || 'zh').replace(/^"|"$/g, ''), true); } catch (e) {}
- document.getElementById('appbarThemeBtn').addEventListener('click', function () { var nxt = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(nxt, false); try { localStorage.setItem(STORAGE_THEME_KEY, nxt); } catch (e) {} });
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { var nxt = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(nxt, false); try { localStorage.setItem(STORAGE_THEME_KEY, nxt); } catch (e) {} });
  document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); try { localStorage.setItem(STORAGE_THEME_KEY, 'light'); } catch (e) {} });
  document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); try { localStorage.setItem(STORAGE_THEME_KEY, 'dark'); } catch (e) {} });
  document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
@@ -994,7 +994,7 @@
  var a = document.createElement('a'); a.href = u; a.download = 'Amgen_Future_Horizon_2030_Blueprint.html'; a.click(); setTimeout(function () { URL.revokeObjectURL(u); }, 1500);
  showToast('已导出独立网页 Amgen_Future_Horizon_2030_Blueprint.html');
  });
- document.getElementById('langSwitchGroup').addEventListener('click', function (e) { var lb = e.target.closest('[data-lang]'); if (!lb) return; var nl = lb.getAttribute('data-lang'); applyLang(nl, false); try { localStorage.setItem(STORAGE_LANG_KEY, nl); } catch (err) {} });
+ document.getElementById('langSwitchGroup')?.addEventListener('click', function (e) { var lb = e.target.closest('[data-lang]'); if (!lb) return; var nl = lb.getAttribute('data-lang'); applyLang(nl, false); try { localStorage.setItem(STORAGE_LANG_KEY, nl); } catch (err) {} });
  var rt = null; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(drawAll, 90); });
  recalcOptionality(); drawAll();
  })();

@@ -1212,7 +1212,7 @@
  { id: 'sec-c4', t: 'C4 Bloat Stress Test & 6-Law Audit', s: 'Headcount Bloat Simulator · 6-Point Organizational Audit' }
  ];
  var qIn = document.getElementById('quickJumpInput'), qPop = document.getElementById('quickJumpPopover');
- qIn.addEventListener('focus', function () {
+ qIn?.addEventListener('focus', function () {
  var src = isEn() ? QITEMS_EN : QITEMS_ZH;
  qPop.innerHTML = src.map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.id + '"><span class="quick-jump-item-title">' + x.t + '</span><span class="quick-jump-item-sub">' + x.s + '</span></button>'; }).join('');
  qPop.classList.add('open');
@@ -1239,10 +1239,10 @@
  applyLang((localStorage.getItem(STORAGE_LANG_KEY) || 'zh').replace(/^"|"$/g, ''), true);
  } catch (e) { applyLang('zh', true); }
 
- document.getElementById('appbarThemeBtn').addEventListener('click', function () {
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () {
  var nxt = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(nxt, false); try { localStorage.setItem(STORAGE_THEME_KEY, nxt); } catch (e) {}
  });
- document.getElementById('langSwitchGroup').addEventListener('click', function (e) {
+ document.getElementById('langSwitchGroup')?.addEventListener('click', function (e) {
  var lb = e.target.closest('[data-lang]'); if (!lb) return;
  var nl = lb.getAttribute('data-lang'); applyLang(nl, false); try { localStorage.setItem(STORAGE_LANG_KEY, nl); } catch (err) {}
  });

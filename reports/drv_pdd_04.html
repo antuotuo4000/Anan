@@ -1354,7 +1354,7 @@
  function handlePtr(clientX, clientY) {
  var r = c.getBoundingClientRect(), mx = clientX - r.left, my = clientY - r.top;
  var list = hitRegions[cid] || [], hit = null;
- for (var i = 0; i < list.length; i++) { var rg = list[i]; if (mx >= rg.x && mx <= rg.x + rg.w && my >= rg.y && my <= rg.y + rg.h) { hit = rg; break; } }
+ for (var i = 0; i < list.length; i++) { var rg = list[i]; if (mx >= rg.x && mx <= rg.x + rg.w && my >= rg.y && my <= rg.y + rg.h) { hit = rg; break; } } if (!hit && list.length) { var _bd = 96; for (var _j = 0; _j < list.length; _j++) { var _rg = list[_j]; var _d = Math.hypot(mx - (_rg.x + _rg.w * 0.5), my - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; hit = _rg; } } }
  var nextIdx = hit ? hit.idx : -1;
  if (state.hover[cid] !== nextIdx) { state.hover[cid] = nextIdx; redrawFn(); }
  if (hit) {
@@ -1433,10 +1433,10 @@
  var url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'PDD_Business_Model_Analysis.html'; a.click();
  setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
  });
- document.getElementById('appbarThemeBtn').addEventListener('click', function () {
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () {
  var nxt = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(nxt, false); try { localStorage.setItem(STORAGE_THEME_KEY, nxt); } catch (e) {}
  });
- document.getElementById('langSwitchGroup').addEventListener('click', function (e) {
+ document.getElementById('langSwitchGroup')?.addEventListener('click', function (e) {
  var lb = e.target.closest('[data-lang]'); if (!lb) return;
  var nl = lb.getAttribute('data-lang'); applyLang(nl, false); try { localStorage.setItem(STORAGE_LANG_KEY, nl); } catch (err) {}
  });

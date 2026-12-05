@@ -2257,7 +2257,7 @@
           for (var i = 0; i < regions.length; i++) {
             var r = regions[i];
             if (mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h) { found = r; break; }
-          }
+          } if (!found && regions.length) { var _bd = 96; for (var _j = 0; _j < regions.length; _j++) { var _rg = regions[_j]; var _d = Math.hypot(mx - (_rg.x + _rg.w * 0.5), my - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; found = _rg; } } }
           var nextIdx = found ? found.idx : -1;
           if (hoverState[id] !== nextIdx) { hoverState[id] = nextIdx; redrawMap[id](); }
           if (found) {
@@ -2357,7 +2357,7 @@
         renderMatrixTable();
         renderChecklist();
 
-        document.getElementById('appbarThemeBtn').addEventListener('click', function () {
+        document.getElementById('appbarThemeBtn')?.addEventListener('click', function () {
           applyTheme(state.theme === 'dark' ? 'light' : 'dark', false);
         });
         document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); });
@@ -2365,7 +2365,7 @@
         document.getElementById('sideExportBtn').addEventListener('click', exportHtml);
         document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
 
-        document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+        document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
           if (window.innerWidth <= 1120) document.body.classList.toggle('drawer-open');
           else { document.body.classList.toggle('sidebar-collapsed'); setTimeout(renderAllCharts, 60); }
         });
@@ -2391,8 +2391,8 @@
             : '<div style="padding:10px;font-size:0.78rem;color:var(--text-muted);">未匹配到对应章节</div>';
           jumpPop.classList.add('open');
         }
-        jumpInput.addEventListener('focus', function () { renderJump(this.value); });
-        jumpInput.addEventListener('input', function () { renderJump(this.value); });
+        jumpInput?.addEventListener('focus', function () { renderJump(this.value); });
+        jumpInput?.addEventListener('input', function () { renderJump(this.value); });
         jumpPop.addEventListener('click', function (e) {
           var b = e.target.closest('[data-jump-sec]');
           if (!b) return;

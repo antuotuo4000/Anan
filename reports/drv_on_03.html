@@ -1845,7 +1845,7 @@
     var regs = hitRegions[cid] || [], hit = null;
     for (var i = 0; i < regs.length; i++) {
      if (x >= regs[i].x && x <= regs[i].x + regs[i].w && y >= regs[i].y && y <= regs[i].y + regs[i].h) { hit = regs[i]; break; }
-    }
+    } if (!hit && regs.length) { var _bd = 96; for (var _j = 0; _j < regs.length; _j++) { var _rg = regs[_j]; var _d = Math.hypot(x - (_rg.x + _rg.w * 0.5), y - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; hit = _rg; } } }
     if (hit) {
      tip.innerHTML = hit.html;
      tip.style.display = 'block';
@@ -1979,7 +1979,7 @@
     else showToast(isEn() ? ('Companion file in 4-page suite: ' + item.getAttribute('data-sibling-doc')) : ('请打开同套交付网页：《' + item.getAttribute('data-sibling-doc') + '》'));
    }
   });
-  document.querySelector('[data-scroll-top="1"]').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.querySelector('[data-scroll-top="1"]')?.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
   var QJUMP = [
    { sec: 'sec-00', t: '00 执行摘要与核心指标', s: 'CHF 3.01B 营收 · 3,963人零裁员 · 66.9% 基础毛利率' },
@@ -2000,8 +2000,8 @@
    }).join('');
    qPop.classList.toggle('open', list.length > 0);
   }
-  qIn.addEventListener('focus', function () { renderQ(qIn.value); });
-  qIn.addEventListener('input', function () { renderQ(qIn.value); });
+  qIn?.addEventListener('focus', function () { renderQ(qIn.value); });
+  qIn?.addEventListener('input', function () { renderQ(qIn.value); });
   qPop.addEventListener('click', function (e) {
    var b = e.target.closest('[data-jump-sec]');
    if (!b) return;
@@ -2012,7 +2012,7 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('.quick-search-wrap')) qPop.classList.remove('open'); });
 
   var sb = document.getElementById('muiSidebar'), bd = document.getElementById('drawerBackdrop');
-  document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+  document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
    if (window.innerWidth < 1024) { var op = sb.classList.toggle('open'); bd.classList.toggle('open', op); }
    else {
     var col = document.documentElement.getAttribute('data-sidebar-collapsed') === '1';
@@ -2028,11 +2028,11 @@
    if (e.key === 'Escape') { qPop.classList.remove('open'); sb.classList.remove('open'); bd.classList.remove('open'); }
   });
 
-  document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
+  document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
   document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); });
   document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); });
-  document.getElementById('langZhBtn').addEventListener('click', function () { applyLang('zh', false); });
-  document.getElementById('langEnBtn').addEventListener('click', function () { applyLang('en', false); });
+  document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLang('zh', false); });
+  document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLang('en', false); });
 
   document.getElementById('sideExportBtn').addEventListener('click', function () {
    var blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });

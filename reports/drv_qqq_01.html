@@ -3075,7 +3075,8 @@
       peerQuery: '',
       epsHidden: { bars: false, line: false },
       sim: { principal: 10000, years: 15, cagr: 14.0, drip: true, preset: 'p1' },
-      checks: []
+      checks: [],
+      hover: { ch1: -1, radar: -1, bars: -1, eps: -1, sim: -1 }
     };
 
     function curIp() { return IP_MAP[state.ipId] || IP_MAP[IP_ORDER[0]]; }
@@ -3105,8 +3106,9 @@
 
     function getThemeColors() {
       var cs = getComputedStyle(document.documentElement);
+      var dark = document.documentElement.getAttribute('data-theme') === 'dark';
       return {
-        dark: document.documentElement.getAttribute('data-theme') === 'dark',
+        dark: dark,
         grid: cs.getPropertyValue('--chart-grid').trim() || 'rgba(100,116,139,0.16)',
         tick: cs.getPropertyValue('--chart-tick').trim() || '#475569',
         text: cs.getPropertyValue('--text-primary').trim() || '#0F1924',
@@ -3115,7 +3117,9 @@
         c2: cs.getPropertyValue('--chart-c2').trim() || '#16A34A',
         c3: cs.getPropertyValue('--chart-c3').trim() || '#D97706',
         c4: cs.getPropertyValue('--chart-c4').trim() || '#7C3AED',
-        paper: cs.getPropertyValue('--bg-paper-solid').trim() || '#FFFFFF'
+        paper: cs.getPropertyValue('--bg-paper-solid').trim() || '#FFFFFF',
+        hoverBand: dark ? 'rgba(255, 255, 255, 0.055)' : 'rgba(139, 30, 46, 0.055)',
+        guide: dark ? 'rgba(255, 255, 255, 0.30)' : 'rgba(139, 30, 46, 0.32)'
       };
     }
 
@@ -3171,31 +3175,47 @@
       if (!tipEl) return;
       tipEl.innerHTML = html;
       tipEl.style.display = 'block';
-      var x = e.clientX + 14;
-      var y = e.clientY - 12;
-      var tw = tipEl.offsetWidth || 200;
-      var th = tipEl.offsetHeight || 60;
-      if (x + tw > window.innerWidth - 12) x = e.clientX - tw - 14;
-      if (y + th > window.innerHeight - 12) y = window.innerHeight - th - 12;
+      tipEl.style.opacity = '1';
+      var x = e.clientX + 16;
+      var y = e.clientY - 14;
+      var tw = tipEl.offsetWidth || 210;
+      var th = tipEl.offsetHeight || 64;
+      if (x + tw > window.innerWidth - 12) x = Math.max(10, e.clientX - tw - 16);
+      if (y + th > window.innerHeight - 12) y = Math.max(10, window.innerHeight - th - 12);
       if (y < 10) y = 10;
       tipEl.style.left = x + 'px';
       tipEl.style.top = y + 'px';
     }
     function hideTooltip() {
-      if (tipEl) tipEl.style.display = 'none';
+      if (tipEl) {
+        tipEl.style.display = 'none';
+        tipEl.style.opacity = '0';
+      }
     }
 
-    function bindCanvasHover(canvas, getHit) {
+    function bindStatefulHover(canvas, hoverKey, redrawFn, getHit) {
       if (!canvas) return;
+      canvas.style.cursor = 'crosshair';
       canvas.onmousemove = function (e) {
         var r = canvas.getBoundingClientRect();
         var mx = e.clientX - r.left;
         var my = e.clientY - r.top;
-        var html = getHit(mx, my);
-        if (html) showTooltip(e, html);
+        var res = getHit(mx, my);
+        var nextIdx = res ? res.idx : -1;
+        if (state.hover[hoverKey] !== nextIdx) {
+          state.hover[hoverKey] = nextIdx;
+          redrawFn();
+        }
+        if (res && res.html) showTooltip(e, res.html);
         else hideTooltip();
       };
-      canvas.onmouseleave = hideTooltip;
+      canvas.onmouseleave = function () {
+        if (state.hover[hoverKey] !== -1) {
+          state.hover[hoverKey] = -1;
+          redrawFn();
+        }
+        hideTooltip();
+      };
     }
 
     // ---------- Chart 1: Segment Mix (View A) or 5-Year Trajectory (View B) ----------
@@ -3239,6 +3259,18 @@
       function yOf(v) { return pad.t + ph - ((v - rng.min) / (rng.max - rng.min)) * ph; }
       var y0 = yOf(0);
 
+      var n = labels.length;
+      var grpW = pw / Math.max(1, n);
+      var barW = Math.min(34, Math.max(12, grpW * (show1 && show2 ? 0.30 : 0.44)));
+
+      // Active hover highlight band
+      if (state.hover.ch1 >= 0 && state.hover.ch1 < n) {
+        ctx.fillStyle = tc.hoverBand;
+        ctx.beginPath();
+        ctx.roundRect(pad.l + grpW * state.hover.ch1 + 4, pad.t, grpW - 8, ph, 6);
+        ctx.fill();
+      }
+
       ctx.font = '600 11px "IBM Plex Mono", monospace';
       rng.ticks.forEach(function (tv) {
         var yy = yOf(tv);
@@ -3251,12 +3283,9 @@
         ctx.fillText(fmtSigned(tv, cfg.prefix || '', cfg.unit || '', Math.abs(rng.step) < 1 ? 1 : 0), pad.l - 8, yy);
       });
 
-      var n = labels.length;
-      var grpW = pw / Math.max(1, n);
-      var barW = Math.min(34, Math.max(12, grpW * (show1 && show2 ? 0.30 : 0.44)));
       var hits = [];
-
       labels.forEach(function (lb, i) {
+        var isHov = state.hover.ch1 === i;
         var cx = pad.l + grpW * (i + 0.5);
         var x1 = show1 && show2 ? cx - barW - 3 : cx - barW / 2;
         var x2 = show1 && show2 ? cx + 3 : cx - barW / 2;
@@ -3266,9 +3295,14 @@
           var top1 = Math.min(y0, yOf(v1));
           var bh1 = Math.max(2, Math.abs(yOf(v1) - y0));
           ctx.fillStyle = tc.c1;
+          ctx.globalAlpha = state.hover.ch1 >= 0 && !isHov ? 0.65 : 1;
           ctx.beginPath(); ctx.roundRect(x1, top1, barW, bh1, [4, 4, 0, 0]); ctx.fill();
+          if (isHov) {
+            ctx.strokeStyle = tc.text; ctx.lineWidth = 1.5; ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
           ctx.fillStyle = tc.text;
-          ctx.font = '700 10.5px "IBM Plex Mono", monospace';
+          ctx.font = (isHov ? '800 ' : '700 ') + '10.5px "IBM Plex Mono", monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = v1 >= 0 ? 'bottom' : 'top';
           ctx.fillText(fmtSigned(v1, cfg.prefix || '', cfg.unit || '', 1), x1 + barW / 2, v1 >= 0 ? top1 - 4 : top1 + bh1 + 4);
@@ -3278,39 +3312,44 @@
           var top2 = Math.min(y0, yOf(v2));
           var bh2 = Math.max(2, Math.abs(yOf(v2) - y0));
           ctx.fillStyle = tc.c2;
+          ctx.globalAlpha = state.hover.ch1 >= 0 && !isHov ? 0.65 : 1;
           ctx.beginPath(); ctx.roundRect(x2, top2, barW, bh2, [4, 4, 0, 0]); ctx.fill();
+          if (isHov) {
+            ctx.strokeStyle = tc.text; ctx.lineWidth = 1.5; ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
           ctx.fillStyle = tc.text;
-          ctx.font = '700 10.5px "IBM Plex Mono", monospace';
+          ctx.font = (isHov ? '800 ' : '700 ') + '10.5px "IBM Plex Mono", monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = v2 >= 0 ? 'bottom' : 'top';
           ctx.fillText(fmtSigned(v2, cfg.prefix || '', cfg.unit || '', 1), x2 + barW / 2, v2 >= 0 ? top2 - 4 : top2 + bh2 + 4);
         }
 
-        ctx.fillStyle = tc.tick;
-        ctx.font = '600 11px system-ui, sans-serif';
+        ctx.fillStyle = isHov ? tc.text : tc.tick;
+        ctx.font = (isHov ? '800 ' : '600 ') + '11px system-ui, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         var shortLb = lb.length > 10 ? lb.slice(0, 9) + '…' : lb;
         ctx.fillText(shortLb, cx, h - pad.b + 10);
 
         hits.push({
-          x0: pad.l + grpW * i, x1: pad.l + grpW * (i + 1),
+          idx: i, x0: pad.l + grpW * i, x1: pad.l + grpW * (i + 1),
           html: '<strong>' + escapeHtml(lb) + '</strong><br/>' +
-            escapeHtml(cfg.s1Lbl) + ': <b>' + fmtSigned(s1[i], cfg.prefix || '', cfg.unit || '', 1) + '</b><br/>' +
-            escapeHtml(cfg.s2Lbl) + ': <b>' + fmtSigned(s2[i], cfg.prefix || '', cfg.unit || '', 1) + '</b>'
+            '<span style="color:' + tc.c1 + ';">■</span> ' + escapeHtml(cfg.s1Lbl) + ': <b>' + fmtSigned(s1[i], cfg.prefix || '', cfg.unit || '', 1) + '</b><br/>' +
+            '<span style="color:' + tc.c2 + ';">■</span> ' + escapeHtml(cfg.s2Lbl) + ': <b>' + fmtSigned(s2[i], cfg.prefix || '', cfg.unit || '', 1) + '</b>'
         });
       });
 
-      bindCanvasHover(canvas, function (mx, my) {
-        if (my < pad.t || my > h - pad.b) return null;
+      bindStatefulHover(canvas, 'ch1', renderChartCh1, function (mx, my) {
+        if (my < pad.t - 8 || my > h - pad.b + 24) return null;
         for (var k = 0; k < hits.length; k++) {
-          if (mx >= hits[k].x0 && mx <= hits[k].x1) return hits[k].html;
+          if (mx >= hits[k].x0 && mx <= hits[k].x1) return hits[k];
         }
         return null;
       });
     }
 
-    // ---------- Chart 2: 5-Axis Moat Radar ----------
+    // ---------- Chart 2: 5-Axis Moat Radar (Full 5-Sector Angular Hover) ----------
     function renderChartRadar() {
       var ip = curIp();
       var canvas = document.getElementById('chartRadar');
@@ -3320,13 +3359,26 @@
       var tc = getThemeColors();
       var axes = ip.radarAxes;
       var cx = w / 2, cy = h / 2 + 6;
-      var R = Math.min(w, h) * 0.34;
+      var R = Math.min(w, h) * 0.285;
       var n = axes.length;
+      var focusIdx = state.hover.radar >= 0 ? state.hover.radar : state.activePillar;
 
       function pt(idx, score) {
         var ang = -Math.PI / 2 + (Math.PI * 2 * idx) / n;
         var rr = (score / 10) * R;
         return { x: cx + Math.cos(ang) * rr, y: cy + Math.sin(ang) * rr };
+      }
+
+      // Highlight hovered sector wedge
+      if (state.hover.radar >= 0 && state.hover.radar < n) {
+        var midAng = -Math.PI / 2 + (Math.PI * 2 * state.hover.radar) / n;
+        var halfSlice = Math.PI / n;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, R, midAng - halfSlice, midAng + halfSlice);
+        ctx.closePath();
+        ctx.fillStyle = tc.hoverBand;
+        ctx.fill();
       }
 
       [2, 4, 6, 8, 10].forEach(function (lv) {
@@ -3344,13 +3396,13 @@
       for (var i = 0; i < n; i++) {
         var end = pt(i, 10);
         ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(end.x, end.y);
-        ctx.strokeStyle = i === state.activePillar ? tc.c1 : tc.grid;
-        ctx.lineWidth = i === state.activePillar ? 2 : 1;
+        ctx.strokeStyle = i === focusIdx ? tc.c1 : tc.grid;
+        ctx.lineWidth = i === focusIdx ? 2.2 : 1;
         ctx.stroke();
 
         var lblPt = pt(i, 12.1);
-        ctx.font = (i === state.activePillar ? '800 ' : '600 ') + '11.5px system-ui, sans-serif';
-        ctx.fillStyle = i === state.activePillar ? tc.c1 : tc.text;
+        ctx.font = (i === focusIdx ? '800 ' : '600 ') + '11.5px system-ui, sans-serif';
+        ctx.fillStyle = i === focusIdx ? tc.c1 : tc.text;
         ctx.textAlign = Math.abs(lblPt.x - cx) < 14 ? 'center' : (lblPt.x > cx ? 'left' : 'right');
         ctx.textBaseline = 'middle';
         ctx.fillText(axes[i], lblPt.x, lblPt.y);
@@ -3359,10 +3411,9 @@
       var series = [
         { key: 'bench', vals: ip.radarBench, color: tc.c3, fill: 'rgba(217,119,6,0.12)', name: ip.radarNames[2] },
         { key: 'peer', vals: ip.radarPeer, color: tc.c2, fill: 'rgba(22,163,74,0.14)', name: ip.radarNames[1] },
-        { key: 'target', vals: ip.radar, color: tc.c1, fill: 'rgba(0,115,230,0.20)', name: ip.radarNames[0] }
+        { key: 'target', vals: ip.radar, color: tc.c1, fill: 'rgba(139,30,46,0.18)', name: ip.radarNames[0] }
       ];
 
-      var vertices = [];
       series.forEach(function (s) {
         if (state.radarHidden[s.key]) return;
         ctx.beginPath();
@@ -3379,25 +3430,32 @@
 
         s.vals.forEach(function (v, idx) {
           var p = pt(idx, v);
-          ctx.beginPath(); ctx.arc(p.x, p.y, s.key === 'target' ? 4 : 3, 0, Math.PI * 2);
-          ctx.fillStyle = s.color; ctx.fill();
-          if (s.key === 'target') {
-            vertices.push({ x: p.x, y: p.y, idx: idx });
+          var isHov = state.hover.radar === idx;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, isHov ? (s.key === 'target' ? 6.5 : 5) : (s.key === 'target' ? 4 : 3), 0, Math.PI * 2);
+          ctx.fillStyle = isHov ? tc.paper : s.color;
+          ctx.fill();
+          if (isHov) {
+            ctx.strokeStyle = s.color;
+            ctx.lineWidth = 2.6;
+            ctx.stroke();
           }
         });
       });
 
-      bindCanvasHover(canvas, function (mx, my) {
-        for (var k = 0; k < vertices.length; k++) {
-          var v = vertices[k];
-          if (Math.hypot(mx - v.x, my - v.y) < 18) {
-            return '<strong>' + escapeHtml(axes[v.idx]) + '</strong><br/>' +
-              escapeHtml(ip.radarNames[0]) + ': <b>' + ip.radar[v.idx].toFixed(1) + ' / 10</b><br/>' +
-              escapeHtml(ip.radarNames[1]) + ': <b>' + ip.radarPeer[v.idx].toFixed(1) + ' / 10</b><br/>' +
-              escapeHtml(ip.radarNames[2]) + ': <b>' + ip.radarBench[v.idx].toFixed(1) + ' / 10</b>';
-          }
-        }
-        return null;
+      bindStatefulHover(canvas, 'radar', renderChartRadar, function (mx, my) {
+        var dist = Math.hypot(mx - cx, my - cy);
+        if (dist > R * 1.42) return null;
+        var ang = Math.atan2(my - cy, mx - cx) + Math.PI / 2;
+        if (ang < 0) ang += Math.PI * 2;
+        var idx = Math.round((ang / (Math.PI * 2)) * n) % n;
+        return {
+          idx: idx,
+          html: '<strong>' + escapeHtml(axes[idx]) + '（10分制）</strong><br/>' +
+            '<span style="color:' + tc.c1 + ';">●</span> ' + escapeHtml(ip.radarNames[0]) + ': <b>' + ip.radar[idx].toFixed(1) + ' / 10</b><br/>' +
+            '<span style="color:' + tc.c2 + ';">●</span> ' + escapeHtml(ip.radarNames[1]) + ': <b>' + ip.radarPeer[idx].toFixed(1) + ' / 10</b><br/>' +
+            '<span style="color:' + tc.c3 + ';">●</span> ' + escapeHtml(ip.radarNames[2]) + ': <b>' + ip.radarBench[idx].toFixed(1) + ' / 10</b>'
+        };
       });
     }
 
@@ -3424,9 +3482,15 @@
         var cy = y + rowH / 2;
         var bh = Math.min(20, rowH * 0.54);
         var color = tc[r.c] || tc.c1;
+        var isHov = state.hover.bars === idx;
 
-        ctx.fillStyle = tc.text;
-        ctx.font = '600 12px system-ui, sans-serif';
+        if (isHov) {
+          ctx.fillStyle = tc.hoverBand;
+          ctx.beginPath(); ctx.roundRect(6, y + 2, w - 12, rowH - 4, 6); ctx.fill();
+        }
+
+        ctx.fillStyle = isHov ? tc.c1 : tc.text;
+        ctx.font = (isHov ? '800 ' : '600 ') + '12px system-ui, sans-serif';
         ctx.textAlign = 'right';
         ctx.textBaseline = 'middle';
         var txt = r.l.length > 20 && w < 520 ? r.l.slice(0, 18) + '…' : r.l;
@@ -3437,22 +3501,27 @@
 
         var frac = Math.min(1, Math.max(0.03, Math.abs(r.v) / scaleMax));
         ctx.fillStyle = r.v < 0 ? '#E11D48' : color;
+        ctx.globalAlpha = state.hover.bars >= 0 && !isHov ? 0.65 : 1;
         ctx.beginPath(); ctx.roundRect(labelW, cy - bh / 2, barArea * frac, bh, 5); ctx.fill();
+        if (isHov) {
+          ctx.strokeStyle = tc.text; ctx.lineWidth = 1.4; ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
 
         ctx.fillStyle = tc.text;
-        ctx.font = '700 11.5px "IBM Plex Mono", monospace';
+        ctx.font = (isHov ? '800 ' : '700 ') + '11.5px "IBM Plex Mono", monospace';
         ctx.textAlign = 'left';
         ctx.fillText(fmtSigned(r.v, '', '%', 1), labelW + barArea + 8, cy);
 
         hits.push({
-          y0: y, y1: y + rowH,
+          idx: idx, y0: y, y1: y + rowH,
           html: '<strong>' + escapeHtml(r.l) + '</strong><br/>核验数值：<b>' + fmtSigned(r.v, '', '%', 1) + '</b>'
         });
       });
 
-      bindCanvasHover(canvas, function (mx, my) {
+      bindStatefulHover(canvas, 'bars', renderChartBars, function (mx, my) {
         for (var k = 0; k < hits.length; k++) {
-          if (my >= hits[k].y0 && my <= hits[k].y1) return hits[k].html;
+          if (my >= hits[k].y0 && my <= hits[k].y1) return hits[k];
         }
         return null;
       });
@@ -3485,6 +3554,22 @@
       function yL(v) { return pad.t + ph - ((v - lRng.min) / (lRng.max - lRng.min)) * ph; }
       var yB0 = yB(0);
 
+      var n = years.length;
+      var grpW = pw / Math.max(1, n);
+      var barW = Math.min(42, Math.max(18, grpW * 0.42));
+
+      if (state.hover.eps >= 0 && state.hover.eps < n) {
+        var hcx = pad.l + grpW * (state.hover.eps + 0.5);
+        ctx.fillStyle = tc.hoverBand;
+        ctx.beginPath(); ctx.roundRect(pad.l + grpW * state.hover.eps + 6, pad.t, grpW - 12, ph, 6); ctx.fill();
+        ctx.save();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = tc.guide;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(hcx, pad.t); ctx.lineTo(hcx, h - pad.b); ctx.stroke();
+        ctx.restore();
+      }
+
       ctx.font = '600 10.5px "IBM Plex Mono", monospace';
       bRng.ticks.forEach(function (tv) {
         var yy = yB(tv);
@@ -3505,34 +3590,37 @@
         ctx.fillText(fmtSigned(tv, cfg.p2, cfg.u2, Math.abs(lRng.step) < 1 ? 1 : 0), w - pad.r + 8, yy);
       });
 
-      var n = years.length;
-      var grpW = pw / Math.max(1, n);
-      var barW = Math.min(42, Math.max(18, grpW * 0.42));
       var pts = [];
       var hits = [];
 
       years.forEach(function (yr, i) {
         var cx = pad.l + grpW * (i + 0.5);
+        var isHov = state.hover.eps === i;
         if (showB) {
           var bv = bars[i] || 0;
           var top = Math.min(yB0, yB(bv));
           var bh = Math.max(2, Math.abs(yB(bv) - yB0));
           ctx.fillStyle = bv < 0 ? 'rgba(225,29,72,0.82)' : tc.c1;
+          ctx.globalAlpha = state.hover.eps >= 0 && !isHov ? 0.62 : 1;
           ctx.beginPath(); ctx.roundRect(cx - barW / 2, top, barW, bh, [4, 4, 0, 0]); ctx.fill();
+          if (isHov) {
+            ctx.strokeStyle = tc.text; ctx.lineWidth = 1.5; ctx.stroke();
+          }
+          ctx.globalAlpha = 1;
         }
-        pts.push({ x: cx, y: yL(line[i] || 0), val: line[i] || 0 });
+        pts.push({ x: cx, y: yL(line[i] || 0), val: line[i] || 0, idx: i });
 
-        ctx.fillStyle = tc.tick;
-        ctx.font = '600 11px "IBM Plex Mono", monospace';
+        ctx.fillStyle = isHov ? tc.text : tc.tick;
+        ctx.font = (isHov ? '800 ' : '600 ') + '11px "IBM Plex Mono", monospace';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
         ctx.fillText(yr, cx, h - pad.b + 10);
 
         hits.push({
-          x0: pad.l + grpW * i, x1: pad.l + grpW * (i + 1),
+          idx: i, x0: pad.l + grpW * i, x1: pad.l + grpW * (i + 1),
           html: '<strong>' + escapeHtml(yr) + '</strong><br/>' +
-            escapeHtml(cfg.leg1) + ': <b>' + fmtSigned(bars[i], cfg.p1, cfg.u1, cfg.d1) + '</b><br/>' +
-            escapeHtml(cfg.leg2) + ': <b>' + fmtSigned(line[i], cfg.p2, cfg.u2, cfg.d2) + '</b>'
+            '<span style="color:' + tc.c1 + ';">■</span> ' + escapeHtml(cfg.leg1) + ': <b>' + fmtSigned(bars[i], cfg.p1, cfg.u1, cfg.d1) + '</b><br/>' +
+            '<span style="color:' + tc.c2 + ';">●</span> ' + escapeHtml(cfg.leg2) + ': <b>' + fmtSigned(line[i], cfg.p2, cfg.u2, cfg.d2) + '</b>'
         });
       });
 
@@ -3544,32 +3632,33 @@
         ctx.stroke();
 
         pts.forEach(function (p) {
-          ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2);
+          var isHov = state.hover.eps === p.idx;
+          ctx.beginPath(); ctx.arc(p.x, p.y, isHov ? 6.5 : 4.5, 0, Math.PI * 2);
           ctx.fillStyle = tc.paper; ctx.fill();
-          ctx.strokeStyle = tc.c2; ctx.lineWidth = 2.4; ctx.stroke();
-          ctx.font = '700 10.5px "IBM Plex Mono", monospace';
+          ctx.strokeStyle = tc.c2; ctx.lineWidth = isHov ? 3 : 2.4; ctx.stroke();
+          ctx.font = (isHov ? '800 ' : '700 ') + '10.5px "IBM Plex Mono", monospace';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
           var lblTxt = fmtSigned(p.val, cfg.p2, cfg.u2, cfg.d2);
           ctx.strokeStyle = tc.paper;
           ctx.lineWidth = 3.6;
           ctx.lineJoin = 'round';
-          ctx.strokeText(lblTxt, p.x, p.y - 8);
+          ctx.strokeText(lblTxt, p.x, p.y - 9);
           ctx.fillStyle = tc.text;
-          ctx.fillText(lblTxt, p.x, p.y - 8);
+          ctx.fillText(lblTxt, p.x, p.y - 9);
         });
       }
 
-      bindCanvasHover(canvas, function (mx, my) {
-        if (my < pad.t || my > h - pad.b) return null;
+      bindStatefulHover(canvas, 'eps', renderChartEps, function (mx, my) {
+        if (my < pad.t - 8 || my > h - pad.b + 24) return null;
         for (var k = 0; k < hits.length; k++) {
-          if (mx >= hits[k].x0 && mx <= hits[k].x1) return hits[k].html;
+          if (mx >= hits[k].x0 && mx <= hits[k].x1) return hits[k];
         }
         return null;
       });
     }
 
-    // ---------- Chart 5: Compounding Simulator ----------
+    // ---------- Chart 5: Compounding Simulator (Live Crosshair + Dual Curve Dots) ----------
     function updateSimulatorUI() {
       var ip = curIp();
       var P = state.sim.principal;
@@ -3640,8 +3729,8 @@
       ctx.lineTo(xOf(Y), yOf(0));
       ctx.closePath();
       var grad = ctx.createLinearGradient(0, pad.t, 0, h - pad.b);
-      grad.addColorStop(0, tc.dark ? 'rgba(51,153,255,0.34)' : 'rgba(0,115,230,0.22)');
-      grad.addColorStop(1, 'rgba(0,115,230,0.01)');
+      grad.addColorStop(0, tc.dark ? 'rgba(225,85,102,0.28)' : 'rgba(139,30,46,0.18)');
+      grad.addColorStop(1, 'rgba(139,30,46,0.01)');
       ctx.fillStyle = grad;
       ctx.fill();
 
@@ -3661,6 +3750,28 @@
       ctx.lineWidth = 2.6;
       ctx.stroke();
 
+      // Active hover crosshair + dual dots
+      if (state.hover.sim >= 0 && state.hover.sim <= Y) {
+        var hy = state.hover.sim;
+        var hx = xOf(hy);
+        ctx.save();
+        ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = tc.guide;
+        ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.moveTo(hx, pad.t); ctx.lineTo(hx, h - pad.b); ctx.stroke();
+        ctx.restore();
+
+        // Base curve dot
+        ctx.beginPath(); ctx.arc(hx, yOf(seriesBase[hy]), 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = tc.paper; ctx.fill();
+        ctx.strokeStyle = tc.muted; ctx.lineWidth = 2.2; ctx.stroke();
+
+        // Total curve glowing dot
+        ctx.beginPath(); ctx.arc(hx, yOf(seriesTot[hy]), 6, 0, Math.PI * 2);
+        ctx.fillStyle = tc.paper; ctx.fill();
+        ctx.strokeStyle = tc.c1; ctx.lineWidth = 2.8; ctx.stroke();
+      }
+
       // X ticks
       var stepX = Y <= 10 ? 2 : Y <= 20 ? 5 : 6;
       for (var t = 0; t <= Y; t += stepX) {
@@ -3672,15 +3783,18 @@
         ctx.fillText('Y' + Y, xOf(Y), h - pad.b + 8);
       }
 
-      bindCanvasHover(canvas, function (mx, my) {
-        if (mx < pad.l || mx > w - pad.r || my < pad.t || my > h - pad.b) return null;
+      bindStatefulHover(canvas, 'sim', updateSimulatorUI, function (mx, my) {
+        if (mx < pad.l - 12 || mx > w - pad.r + 12 || my < pad.t - 8 || my > h - pad.b + 16) return null;
         var yr = Math.round(((mx - pad.l) / pw) * Y);
         yr = Math.max(0, Math.min(Y, yr));
         var diff = seriesTot[yr] - seriesBase[yr];
-        return '<strong>第 ' + yr + ' 年复利测算</strong><br/>' +
-          '含回购/分红复投：<b>' + fmtUsd(seriesTot[yr]) + '</b><br/>' +
-          '基础内生增长：<b>' + fmtUsd(seriesBase[yr]) + '</b><br/>' +
-          '剪刀差增厚：<b>+' + fmtUsd(diff) + '</b>';
+        return {
+          idx: yr,
+          html: '<strong>第 ' + yr + ' 年复利测算</strong><br/>' +
+            '<span style="color:' + tc.c1 + ';">●</span> 含回购/分红复投：<b>' + fmtUsd(seriesTot[yr]) + '</b><br/>' +
+            '<span style="color:' + tc.muted + ';">●</span> 基础内生增长：<b>' + fmtUsd(seriesBase[yr]) + '</b><br/>' +
+            '复利剪刀差增厚：<b>+' + fmtUsd(diff) + '</b>'
+        };
       });
     }
 
@@ -3894,14 +4008,14 @@
         '<div class="sec-header"><div>' +
           '<div class="sec-eyebrow mono">CHAPTER 02 · COMPETITIVE MOAT &amp; 5-AXIS RADAR</div>' +
           '<h2 class="sec-h2">二、商业模式深度剖析与五维竞争护城河评估</h2>' +
-          '<p class="sec-sub">点击左侧任一护城河支柱卡片，联动高亮右侧五维雷达图对应维度并展开深度解析</p>' +
+          '<p class="sec-sub">点击左侧任一护城河支柱卡片，或在右侧五维雷达图任意扇区悬停查看对比评分</p>' +
         '</div><span class="mui-chip mui-chip-success">' + escapeHtml(ip.moatBadge) + '</span></div>' +
         '<div class="grid-radar">' +
           '<div class="pillar-stack" id="pillarStack">' + pillarsHtml +
             '<div id="pillarFocusNote" class="mui-alert" style="margin-top:4px;"><div>' + ip.pillars[state.activePillar].note + '</div></div>' +
           '</div>' +
           '<div class="chart-card" style="display:flex;flex-direction:column;justify-content:space-between;">' +
-            '<div><div class="chart-title">' + escapeHtml(ip.nameZh) + ' 五维护城河雷达图（10分制标杆评估）</div><div class="chart-caption">点击下方图例胶囊可开关对比曲线，悬停顶点查看精确评分</div></div>' +
+            '<div><div class="chart-title">' + escapeHtml(ip.nameZh) + ' 五维护城河雷达图（10分制标杆评估）</div><div class="chart-caption">点击下方图例胶囊可开关对比曲线，在雷达图任意扇区悬停即显示精确对比分值</div></div>' +
             '<div class="canvas-stage-tall"><canvas id="chartRadar"></canvas></div>' +
             '<div class="chart-legend" id="radarLegend">' +
               '<button type="button" class="legend-pill' + (state.radarHidden.target ? ' dimmed' : '') + '" data-radar-key="target"><span class="legend-dot" style="background:var(--chart-c1);"></span><span>' + escapeHtml(ip.radarNames[0]) + '</span></button>' +
@@ -4063,6 +4177,8 @@
       state.epsHidden = { bars: false, line: false };
       state.sim = { principal: ip.sim.p1[0], years: ip.sim.p1[1], cagr: ip.sim.p1[2], drip: ip.sim.p1[3], preset: 'p1' };
       state.checks = [];
+      state.hover = { ch1: -1, radar: -1, bars: -1, eps: -1, sim: -1 };
+      hideTooltip();
 
       document.querySelectorAll('#ipPillGrid .ip-pill-btn').forEach(function (btn) {
         var active = btn.getAttribute('data-switch-ip') === newId;
@@ -4133,6 +4249,7 @@
       var ch1Btn = e.target.closest('[data-ch1-view]');
       if (ch1Btn) {
         state.ch1View = ch1Btn.getAttribute('data-ch1-view');
+        state.hover.ch1 = -1;
         document.querySelectorAll('[data-ch1-view]').forEach(function (b) { b.classList.toggle('active', b === ch1Btn); });
         renderChartCh1();
         return;
@@ -4271,8 +4388,9 @@
       else if (e.key === ']') stepIp(1);
     });
 
-    // Scroll progress & TOC active spy
+    // Scroll progress, TOC spy & auto-hide tooltip on scroll
     function updateScroll() {
+      hideTooltip();
       var docEl = document.documentElement;
       var st = window.scrollY || docEl.scrollTop || 0;
       var maxS = Math.max(1, docEl.scrollHeight - window.innerHeight);

@@ -1427,7 +1427,7 @@
     for (var i = 0; i < arr.length; i++) {
      var rg = arr[i];
      if (mx >= rg.x && mx <= rg.x + rg.w && my >= rg.y && my <= rg.y + rg.h) { hit = rg; break; }
-    }
+    } if (!hit && arr.length) { var _bd = 96; for (var _j = 0; _j < arr.length; _j++) { var _rg = arr[_j]; var _d = Math.hypot(mx - (_rg.x + _rg.w * 0.5), my - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; hit = _rg; } } }
     if (hit) {
      tip.innerHTML = '<div style="font-weight:800;color:var(--mui-primary-lighter);margin-bottom:2px;">' + hit.title + '</div><div>' + hit.body + '</div>';
      tip.style.display = 'block';
@@ -1462,7 +1462,7 @@
     else showToast(isEn() ? ('Companion file in 4-page suite: ' + item.getAttribute('data-sibling-doc')) : ('请打开同套交付网页：《' + item.getAttribute('data-sibling-doc') + '》'));
    }
   });
-  document.querySelector('[data-scroll-top="1"]').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.querySelector('[data-scroll-top="1"]')?.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
   var QITEMS = [
    { id: 'sec-c0', t: 'C0 椋鸟群智拓扑与全价控货沙盘', s: '昂跑全链路一统 vs 传统运动大厂品类诸侯压货对比' },
@@ -1480,8 +1480,8 @@
    }).join('');
    qPop.classList.toggle('open', m.length > 0);
   }
-  qIn.addEventListener('focus', function () { renderQ(qIn.value); });
-  qIn.addEventListener('input', function () { renderQ(qIn.value); });
+  qIn?.addEventListener('focus', function () { renderQ(qIn.value); });
+  qIn?.addEventListener('input', function () { renderQ(qIn.value); });
   qPop.addEventListener('click', function (e) {
    var jb = e.target.closest('[data-jump]');
    if (!jb) return;
@@ -1492,7 +1492,7 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('.quick-search-wrap')) qPop.classList.remove('open'); });
 
   var sb = document.getElementById('muiSidebar'), bd = document.getElementById('drawerBackdrop');
-  document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+  document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
    if (window.innerWidth < 1024) { var open = sb.classList.toggle('open'); bd.classList.toggle('open', open); }
    else {
     var col = document.documentElement.getAttribute('data-sidebar-collapsed') === '1';
@@ -1522,7 +1522,7 @@
   });
   document.getElementById('printPdfBtn').addEventListener('click', function () { window.print(); });
 
-  document.getElementById('appbarThemeBtn').addEventListener('click', function () {
+  document.getElementById('appbarThemeBtn')?.addEventListener('click', function () {
    var nxt = state.theme === 'dark' ? 'light' : 'dark';
    applyTheme(nxt, false);
    try { localStorage.setItem(STORAGE_THEME_KEY, nxt); } catch (e) {}
@@ -1534,7 +1534,7 @@
    applyTheme(m, false);
    try { localStorage.setItem(STORAGE_THEME_KEY, m); } catch (err) {}
   });
-  document.getElementById('langSwitchGroup').addEventListener('click', function (e) {
+  document.getElementById('langSwitchGroup')?.addEventListener('click', function (e) {
    var lb = e.target.closest('[data-lang]');
    if (!lb) return;
    var nl = lb.getAttribute('data-lang');

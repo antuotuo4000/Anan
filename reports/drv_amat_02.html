@@ -741,7 +741,35 @@
   function applyTheme(t, silent) {
    state.theme = t === 'dark' ? 'dark' : 'light'; document.documentElement.setAttribute('data-theme', state.theme);
    document.getElementById('sideThemeDarkBtn').classList.toggle('active', state.theme === 'dark'); document.getElementById('sideThemeLightBtn').classList.toggle('active', state.theme === 'light');
-   renderAllCharts(); if (!silent) showToast(state.theme === 'dark' ? '已切换至深色蓝图模式' : '已切换至浅色模式');
+   renderAllCharts();
+      Object.keys(hitRegions).forEach(function (_cid) {
+        var _cv = document.getElementById(_cid), _tp = document.getElementById('chartTooltip');
+        if (!_cv || !_tp) return;
+        _cv.addEventListener('mousemove', function (_ev) {
+          var _rc = _cv.getBoundingClientRect(), _mx = _ev.clientX - _rc.left, _my = _ev.clientY - _rc.top;
+          var _arr = hitRegions[_cid] || [], _hit = null;
+          for (var _i = 0; _i < _arr.length; _i++) {
+            var _rg = _arr[_i];
+            if (_mx >= _rg.x && _mx <= _rg.x + _rg.w && _my >= _rg.y && _my <= _rg.y + _rg.h) { _hit = _rg; break; }
+          }
+          if (!_hit && _arr.length) {
+            var _bd = 96;
+            for (var _j = 0; _j < _arr.length; _j++) {
+              var _r2 = _arr[_j], _d = Math.hypot(_mx - (_r2.x + _r2.w * 0.5), _my - (_r2.y + _r2.h * 0.5));
+              if (_d < _bd) { _bd = _d; _hit = _r2; }
+            }
+          }
+          if (_hit) {
+            _tp.innerHTML = _hit.html || ('<strong>' + (_hit.title || '') + '</strong><div>' + (_hit.body || '') + '</div>');
+            _tp.style.display = 'block'; _tp.style.opacity = '1';
+            var _tw = _tp.offsetWidth || 240, _th = _tp.offsetHeight || 64;
+            _tp.style.left = (_ev.clientX + 14 + _tw > window.innerWidth - 10 ? Math.max(10, _ev.clientX - _tw - 14) : _ev.clientX + 14) + 'px';
+            _tp.style.top = Math.max(10, Math.min(window.innerHeight - _th - 10, _ev.clientY - 18)) + 'px';
+          } else { _tp.style.display = 'none'; }
+        });
+        _cv.addEventListener('mouseleave', function () { _tp.style.display = 'none'; });
+      });
+     if (!silent) showToast(state.theme === 'dark' ? '已切换至深色蓝图模式' : '已切换至浅色模式');
   }
   function applyLang(lang, silent) {
    state.lang = lang === 'en' ? 'en' : 'zh'; document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
@@ -913,16 +941,16 @@
    try { var sc = JSON.parse(localStorage.getItem(STORAGE_CHECK_KEY) || 'null'); if (Array.isArray(sc) && sc.length === 6) state.checks = sc; } catch (e) {}
    renderPeerTable(); renderChecklist(); updateSimulatorUI(); renderAllCharts();
 
-   document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+   document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
     if (window.innerWidth <= 1120) document.body.classList.toggle('drawer-open');
     else { document.documentElement.toggleAttribute('data-sidebar-collapsed'); setTimeout(renderAllCharts, 60); }
    });
    document.getElementById('drawerBackdrop').addEventListener('click', function () { document.body.classList.remove('drawer-open'); });
-   document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
+   document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
    document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); });
    document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); });
-   document.getElementById('langZhBtn').addEventListener('click', function () { applyLang('zh', false); });
-   document.getElementById('langEnBtn').addEventListener('click', function () { applyLang('en', false); });
+   document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLang('zh', false); });
+   document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLang('en', false); });
    document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
    document.getElementById('sideExportBtn').addEventListener('click', function () {
     var url = URL.createObjectURL(new Blob(['<!doctype html>\n', document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));

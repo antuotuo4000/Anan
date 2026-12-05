@@ -1272,16 +1272,16 @@ function init() {
   } catch (e) {}
   setTheme(theme);
   applyLanguage(lang);
-  document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+  document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
     if (window.innerWidth <= 1120) document.body.classList.toggle('drawer-open');
     else { document.body.classList.toggle('sidebar-collapsed'); setTimeout(renderAllCharts, 60); }
   });
   document.getElementById('drawerBackdrop').addEventListener('click', function () { document.body.classList.remove('drawer-open'); });
-  document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', true); });
+  document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', true); });
   document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', true); });
   document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', true); });
-  document.getElementById('langZhBtn').addEventListener('click', function () { applyLanguage('zh', true); });
-  document.getElementById('langEnBtn').addEventListener('click', function () { applyLanguage('en', true); });
+  document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLanguage('zh', true); });
+  document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLanguage('en', true); });
   window.addEventListener('storage', function (event) {
     var value = (event.newValue || '').replace(/^"|"$/g, '');
     if (event.key === 'mui_portal_theme_v4' && (value === 'light' || value === 'dark') && value !== state.theme) applyTheme(value);

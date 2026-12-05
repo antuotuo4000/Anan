@@ -983,7 +983,7 @@
  if (!canvas || !tip) return;
  canvas.addEventListener('mousemove', function (e) {
  var rect = canvas.getBoundingClientRect(), mx = e.clientX - rect.left, my = e.clientY - rect.top;
- var found = (hitRegions[id] || []).find(function (r) { return mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h; });
+ var found = (hitRegions[id] || []).find(function (r) { return mx >= r.x && mx <= r.x + r.w && my >= r.y && my <= r.y + r.h; }); if (!found) { var _arr = hitRegions[id] || [], _bd = 96; for (var _j = 0; _j < _arr.length; _j++) { var _rg = _arr[_j]; var _d = Math.hypot(mx - (_rg.x + _rg.w * 0.5), my - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; found = _rg; } } }
  if (found) {
  tip.innerHTML = found.html; tip.style.display = 'block';
  tip.style.left = Math.min(window.innerWidth - 280, e.clientX + 14) + 'px';
@@ -1052,11 +1052,11 @@
  showToast('已导出独立单品研报：' + ip.filename);
  }
 
- document.getElementById('langZhBtn').addEventListener('click', function () { applyLanguage('zh', false); });
- document.getElementById('langEnBtn').addEventListener('click', function () { applyLanguage('en', false); });
- document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
+ document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLanguage('zh', false); });
+ document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLanguage('en', false); });
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
  document.getElementById('appbarDensityBtn').addEventListener('click', function () { applyDensity(state.density === 'compact' ? 'relaxed' : 'compact', false); });
- document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+ document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
  if (window.innerWidth < 1120) document.body.classList.toggle('drawer-open');
  else {
  var c = document.documentElement.getAttribute('data-sidebar-collapsed') !== '1';
@@ -1162,8 +1162,8 @@
  }).join('');
  jumpPop.classList.add('open');
  }
- jumpInput.addEventListener('focus', function () { renderJump(jumpInput.value); });
- jumpInput.addEventListener('input', function () { renderJump(jumpInput.value); });
+ jumpInput?.addEventListener('focus', function () { renderJump(jumpInput.value); });
+ jumpInput?.addEventListener('input', function () { renderJump(jumpInput.value); });
  jumpPop.addEventListener('click', function (e) {
  var b = e.target.closest('[data-jump-id]'); if (!b) return;
  if (b.getAttribute('data-jump-type') === 'ip') switchIp(b.getAttribute('data-jump-id'), false);

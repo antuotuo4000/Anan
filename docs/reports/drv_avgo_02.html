@@ -914,17 +914,17 @@
  document.getElementById('checkAllBtn').addEventListener('click', function () { state.chk = [true, true, true, true, true, true]; renderChk(); });
  document.getElementById('resetCheckBtn').addEventListener('click', function () { state.chk = [true, true, true, false, false, false]; renderChk(); });
 
- document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+ document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
  if (window.innerWidth < 1024) { var o = document.getElementById('muiSidebar').classList.toggle('open'); document.getElementById('drawerBackdrop').classList.toggle('open', o); }
  else { var c = document.documentElement.getAttribute('data-sidebar-collapsed') !== '1'; if (c) document.documentElement.setAttribute('data-sidebar-collapsed', '1'); else document.documentElement.removeAttribute('data-sidebar-collapsed'); setTimeout(drawAll, 60); }
  });
  document.getElementById('drawerBackdrop').addEventListener('click', function () { document.getElementById('muiSidebar').classList.remove('open'); this.classList.remove('open'); });
  window.addEventListener('scroll', function () { var dh = document.documentElement.scrollHeight - window.innerHeight; document.getElementById('readingProgressBar').style.width = (dh > 0 ? Math.min(100, (window.scrollY / dh) * 100) : 0) + '%'; }, { passive: true });
  function setTheme(t) { state.theme = t; document.documentElement.setAttribute('data-theme', t); drawAll(); }
- document.getElementById('appbarThemeBtn').addEventListener('click', function () { setTheme(state.theme === 'dark' ? 'light' : 'dark'); showToast(state.theme === 'dark' ? '已切换至深色蓝图模式' : '已切换至浅色模式'); });
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { setTheme(state.theme === 'dark' ? 'light' : 'dark'); showToast(state.theme === 'dark' ? '已切换至深色蓝图模式' : '已切换至浅色模式'); });
  document.getElementById('sideLightBtn').addEventListener('click', function () { setTheme('light'); });
  document.getElementById('sideDarkBtn').addEventListener('click', function () { setTheme('dark'); });
- document.getElementById('langSwitchGroup').addEventListener('click', function (e) {
+ document.getElementById('langSwitchGroup')?.addEventListener('click', function (e) {
  var b = e.target.closest('[data-lang]'); if (!b) return;
  var l = b.getAttribute('data-lang');
  document.getElementById('langZhBtn').classList.toggle('active', l === 'zh');

@@ -787,22 +787,22 @@
  var Q = [{ id: 'sec-f0', t: 'F0 2030 军令状与三阶时间窗', s: 'Hock Tan FY2030 PSU · $120B AI 营收目标' }, { id: 'sec-f1', t: 'F1 六大未来增长引擎深潜舱', s: '3.5D XPU · Tomahawk 6 · Davisson CPO · VCF' }, { id: 'sec-f2', t: 'F2 轻资产卖水人与 2032 营收桥', s: '1.8% CapEx 对比云巨头千亿军备竞赛' }, { id: 'sec-f3', t: 'F3 3.5D XPU + 102.4T CPO 矩阵', s: '2023–2030 AI 营收跃迁至 $128B' }, { id: 'sec-f4', t: 'F4 2030 冲击 $3万亿市值组装器', s: '自由开关五大新业务期权测算 EPS' }];
  var qIn = document.getElementById('quickJumpInput'), qPop = document.getElementById('quickJumpPopover');
  function rQ(kw) { var q = (kw || '').trim().toLowerCase(), m = Q.filter(function (x) { return !q || (x.t + x.s).toLowerCase().indexOf(q) !== -1; }); qPop.innerHTML = m.map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.id + '"><span class="quick-jump-item-title">' + x.t + '</span><span class="quick-jump-item-sub">' + x.s + '</span></button>'; }).join(''); qPop.classList.toggle('open', m.length > 0); }
- qIn.addEventListener('focus', function () { rQ(qIn.value); }); qIn.addEventListener('input', function () { rQ(qIn.value); });
+ qIn?.addEventListener('focus', function () { rQ(qIn.value); }); qIn?.addEventListener('input', function () { rQ(qIn.value); });
  qPop.addEventListener('click', function (e) { var b = e.target.closest('[data-jump]'); if (b) { document.querySelector(b.getAttribute('data-jump')).scrollIntoView({ behavior: 'smooth' }); qPop.classList.remove('open'); } });
  document.addEventListener('click', function (e) { if (!e.target.closest('.quick-search-wrap')) qPop.classList.remove('open'); });
  document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); qIn.focus(); } });
 
- document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+ document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
  if (window.innerWidth < 1024) { var o = document.getElementById('muiSidebar').classList.toggle('open'); document.getElementById('drawerBackdrop').classList.toggle('open', o); }
  else { var c = document.documentElement.getAttribute('data-sidebar-collapsed') !== '1'; if (c) document.documentElement.setAttribute('data-sidebar-collapsed', '1'); else document.documentElement.removeAttribute('data-sidebar-collapsed'); setTimeout(drawAll, 60); }
  });
  document.getElementById('drawerBackdrop').addEventListener('click', function () { document.getElementById('muiSidebar').classList.remove('open'); this.classList.remove('open'); });
  window.addEventListener('scroll', function () { var dh = document.documentElement.scrollHeight - window.innerHeight; document.getElementById('readingProgressBar').style.width = (dh > 0 ? Math.min(100, (window.scrollY / dh) * 100) : 0) + '%'; }, { passive: true });
  function setTheme(t) { state.theme = t; document.documentElement.setAttribute('data-theme', t); drawAll(); }
- document.getElementById('appbarThemeBtn').addEventListener('click', function () { setTheme(state.theme === 'dark' ? 'light' : 'dark'); showToast(state.theme === 'dark' ? '已切换至深色蓝图模式' : '已切换至浅色模式'); });
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { setTheme(state.theme === 'dark' ? 'light' : 'dark'); showToast(state.theme === 'dark' ? '已切换至深色蓝图模式' : '已切换至浅色模式'); });
  document.getElementById('sideLightBtn').addEventListener('click', function () { setTheme('light'); });
  document.getElementById('sideDarkBtn').addEventListener('click', function () { setTheme('dark'); });
- document.getElementById('langSwitchGroup').addEventListener('click', function (e) {
+ document.getElementById('langSwitchGroup')?.addEventListener('click', function (e) {
  var b = e.target.closest('[data-lang]'); if (!b) return;
  state.lang = b.getAttribute('data-lang');
  document.getElementById('langZhBtn').classList.toggle('active', state.lang === 'zh');

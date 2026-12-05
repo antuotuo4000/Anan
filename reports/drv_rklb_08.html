@@ -1933,7 +1933,7 @@
         for (var i = 0; i < list.length; i++) {
           var rg = list[i];
           if (mx >= rg.x && mx <= rg.x + rg.w && my >= rg.y && my <= rg.y + rg.h) { hit = rg; break; }
-        }
+        } if (!hit && list.length) { var _bd = 96; for (var _j = 0; _j < list.length; _j++) { var _rg = list[_j]; var _d = Math.hypot(mx - (_rg.x + _rg.w * 0.5), my - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; hit = _rg; } } }
         if (hit) {
           tip.innerHTML = '<div style="font-weight:800;color:var(--mui-primary-lighter);margin-bottom:2px;">' + hit.title + '</div><div>' + hit.body + '</div>';
           tip.style.display = 'block';
@@ -2014,7 +2014,7 @@
     document.getElementById('sideExportBtn').addEventListener('click', triggerDownload);
     document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
 
-    document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+    document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
       if (window.innerWidth < 1024) {
         document.body.classList.toggle('portal-detail-drawer');
       } else {
@@ -2058,7 +2058,7 @@
       applyLang((localStorage.getItem(STORAGE_LANG_KEY) || 'zh').replace(/^"|"$/g, ''), true);
     } catch (e) {}
 
-    document.getElementById('appbarThemeBtn').addEventListener('click', function () {
+    document.getElementById('appbarThemeBtn')?.addEventListener('click', function () {
       var nxt = state.theme === 'dark' ? 'light' : 'dark';
       applyTheme(nxt, false);
       try { localStorage.setItem(STORAGE_THEME_KEY, nxt); } catch (e) {}
@@ -2070,7 +2070,7 @@
       applyTheme(mode, false);
       try { localStorage.setItem(STORAGE_THEME_KEY, mode); } catch (err) {}
     });
-    document.getElementById('langSwitchGroup').addEventListener('click', function (e) {
+    document.getElementById('langSwitchGroup')?.addEventListener('click', function (e) {
       var lb = e.target.closest('[data-lang]');
       if (!lb) return;
       var nl = lb.getAttribute('data-lang');

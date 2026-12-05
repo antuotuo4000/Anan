@@ -1069,13 +1069,41 @@
  if (sD && sL) { sD.classList.toggle('active', state.theme === 'dark'); sL.classList.toggle('active', state.theme === 'light'); }
  try { localStorage.setItem(STORAGE_THEME_KEY, state.theme); } catch (e) {}
  renderAllCharts();
+      Object.keys(hitRegions).forEach(function (_cid) {
+        var _cv = document.getElementById(_cid), _tp = document.getElementById('chartTooltip');
+        if (!_cv || !_tp) return;
+        _cv.addEventListener('mousemove', function (_ev) {
+          var _rc = _cv.getBoundingClientRect(), _mx = _ev.clientX - _rc.left, _my = _ev.clientY - _rc.top;
+          var _arr = hitRegions[_cid] || [], _hit = null;
+          for (var _i = 0; _i < _arr.length; _i++) {
+            var _rg = _arr[_i];
+            if (_mx >= _rg.x && _mx <= _rg.x + _rg.w && _my >= _rg.y && _my <= _rg.y + _rg.h) { _hit = _rg; break; }
+          }
+          if (!_hit && _arr.length) {
+            var _bd = 96;
+            for (var _j = 0; _j < _arr.length; _j++) {
+              var _r2 = _arr[_j], _d = Math.hypot(_mx - (_r2.x + _r2.w * 0.5), _my - (_r2.y + _r2.h * 0.5));
+              if (_d < _bd) { _bd = _d; _hit = _r2; }
+            }
+          }
+          if (_hit) {
+            _tp.innerHTML = _hit.html || ('<strong>' + (_hit.title || '') + '</strong><div>' + (_hit.body || '') + '</div>');
+            _tp.style.display = 'block'; _tp.style.opacity = '1';
+            var _tw = _tp.offsetWidth || 240, _th = _tp.offsetHeight || 64;
+            _tp.style.left = (_ev.clientX + 14 + _tw > window.innerWidth - 10 ? Math.max(10, _ev.clientX - _tw - 14) : _ev.clientX + 14) + 'px';
+            _tp.style.top = Math.max(10, Math.min(window.innerHeight - _th - 10, _ev.clientY - 18)) + 'px';
+          } else { _tp.style.display = 'none'; }
+        });
+        _cv.addEventListener('mouseleave', function () { _tp.style.display = 'none'; });
+      });
+    
  if (!silent) showToast(state.theme === 'dark' ? '已切换至深色模式' : '已切换至浅色模式');
  }
 
- document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
  document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); });
  document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); });
- document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+ document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
  if (window.innerWidth <= 1120) document.body.classList.toggle('drawer-open');
  else { document.body.classList.toggle('sidebar-collapsed'); setTimeout(renderAllCharts, 60); }
  });

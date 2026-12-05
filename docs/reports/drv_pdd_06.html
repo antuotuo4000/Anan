@@ -600,7 +600,7 @@
  var c = document.getElementById(cid), tip = document.getElementById('chartTooltip'); if (!c || !tip) return;
  c.addEventListener('mousemove', function (ev) {
  var r = c.getBoundingClientRect(), mx = ev.clientX - r.left, my = ev.clientY - r.top, arr = hits[cid] || [], hit = null;
- for (var i = 0; i < arr.length; i++) { var rg = arr[i]; if (mx >= rg.x && mx <= rg.x + rg.w && my >= rg.y && my <= rg.y + rg.h) { hit = rg; break; } }
+ for (var i = 0; i < arr.length; i++) { var rg = arr[i]; if (mx >= rg.x && mx <= rg.x + rg.w && my >= rg.y && my <= rg.y + rg.h) { hit = rg; break; } } if (!hit && arr.length) { var _bd = 96; for (var _j = 0; _j < arr.length; _j++) { var _rg = arr[_j]; var _d = Math.hypot(mx - (_rg.x + _rg.w * 0.5), my - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; hit = _rg; } } }
  if (hit) { tip.innerHTML = '<div style="font-weight:800;color:var(--mui-primary-lighter);margin-bottom:2px;">' + hit.title + '</div><div>' + hit.body + '</div>'; tip.style.display = 'block'; tip.style.left = Math.min(window.innerWidth - 305, Math.max(12, ev.clientX + 14)) + 'px'; tip.style.top = Math.min(window.innerHeight - tip.offsetHeight - 12, Math.max(12, ev.clientY - 28)) + 'px'; } else tip.style.display = 'none';
  });
  c.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
@@ -609,8 +609,8 @@
 
  var qIn = document.getElementById('quickJumpInput'), qPop = document.getElementById('quickJumpPopover');
  var QIDX = [{ id: 'sec-c0', t: 'C0 原子化拓扑与极简悖论' }, { id: 'sec-c1', t: 'C1 四大文化基因与时间罗盘' }, { id: 'sec-c2', t: 'C2 三代治理演进时间轴' }, { id: 'sec-c3', t: 'C3 巨头组织基因光谱对比' }, { id: 'sec-c4', t: 'C4 组织熵增模拟器与六律体检' }];
- qIn.addEventListener('focus', function () { qPop.innerHTML = QIDX.map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.id + '"><span class="quick-jump-item-title">' + x.t + '</span></button>'; }).join(''); qPop.classList.add('open'); });
- qIn.addEventListener('input', function () { var q = qIn.value.toLowerCase(); qPop.innerHTML = QIDX.filter(function (x) { return x.t.toLowerCase().indexOf(q) !== -1; }).map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.id + '"><span class="quick-jump-item-title">' + x.t + '</span></button>'; }).join(''); qPop.classList.add('open'); });
+ qIn?.addEventListener('focus', function () { qPop.innerHTML = QIDX.map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.id + '"><span class="quick-jump-item-title">' + x.t + '</span></button>'; }).join(''); qPop.classList.add('open'); });
+ qIn?.addEventListener('input', function () { var q = qIn.value.toLowerCase(); qPop.innerHTML = QIDX.filter(function (x) { return x.t.toLowerCase().indexOf(q) !== -1; }).map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.id + '"><span class="quick-jump-item-title">' + x.t + '</span></button>'; }).join(''); qPop.classList.add('open'); });
  qPop.addEventListener('click', function (e) { var jb = e.target.closest('[data-jump]'); if (!jb) return; document.querySelector(jb.getAttribute('data-jump')).scrollIntoView({ behavior: 'smooth' }); qPop.classList.remove('open'); });
  document.addEventListener('click', function (e) { if (!e.target.closest('.quick-search-wrap')) qPop.classList.remove('open'); });
  document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); qIn.focus(); } });
@@ -637,8 +637,8 @@
  document.getElementById('sideDarkBtn').addEventListener('click', function () { applyTheme('dark', false); try { localStorage.setItem(STORAGE_THEME_KEY, 'dark'); } catch (e) {} });
  document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
  document.getElementById('sideExportBtn').addEventListener('click', function () { var blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }); var url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'PDD_Corporate_Culture_Blueprint.html'; a.click(); setTimeout(function () { URL.revokeObjectURL(url); }, 1500); });
- document.getElementById('appbarThemeBtn').addEventListener('click', function () { var nxt = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(nxt, false); try { localStorage.setItem(STORAGE_THEME_KEY, nxt); } catch (e) {} });
- document.getElementById('langSwitchGroup').addEventListener('click', function (e) { var lb = e.target.closest('[data-lang]'); if (!lb) return; var nl = lb.getAttribute('data-lang'); applyLang(nl, false); try { localStorage.setItem(STORAGE_LANG_KEY, nl); } catch (err) {} });
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { var nxt = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(nxt, false); try { localStorage.setItem(STORAGE_THEME_KEY, nxt); } catch (e) {} });
+ document.getElementById('langSwitchGroup')?.addEventListener('click', function (e) { var lb = e.target.closest('[data-lang]'); if (!lb) return; var nl = lb.getAttribute('data-lang'); applyLang(nl, false); try { localStorage.setItem(STORAGE_LANG_KEY, nl); } catch (err) {} });
 
  try {
  applyTheme((localStorage.getItem(STORAGE_THEME_KEY) || 'light').replace(/^"|"$/g, ''), true);

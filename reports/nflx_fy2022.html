@@ -2808,7 +2808,7 @@
         if (!c || !tip) return;
         c.addEventListener('mousemove', function (e) {
           var r = c.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
-          var found = (hitRegions[id] || []).find(function (b) { return mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h; });
+          var found = (hitRegions[id] || []).find(function (b) { return mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h; }); if (!found) { var _arr = hitRegions[id] || [], _bd = 96; for (var _j = 0; _j < _arr.length; _j++) { var _rg = _arr[_j]; var _d = Math.hypot(mx - (_rg.x + _rg.w * 0.5), my - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; found = _rg; } } }
           var idx = found ? found.idx : -1;
           if (hoverState[id] !== idx) { hoverState[id] = idx; if (id !== 'chartSim') redrawMap[id](); }
           if (found) {

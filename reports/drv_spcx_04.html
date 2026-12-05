@@ -1967,7 +1967,7 @@
  for (var i = 0; i < list.length; i++) {
  var r = list[i];
  if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) { hit = r; break; }
- }
+ } if (!hit && list.length) { var _bd = 96; for (var _j = 0; _j < list.length; _j++) { var _rg = list[_j]; var _d = Math.hypot(x - (_rg.x + _rg.w * 0.5), y - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; hit = _rg; } } }
  if (hit) {
  tip.innerHTML = hit.html;
  tip.style.display = 'block';
@@ -2149,8 +2149,8 @@
  }).join('');
  qPop.classList.toggle('open', list.length > 0);
  }
- qIn.addEventListener('focus', function () { renderQ(qIn.value); });
- qIn.addEventListener('input', function () { renderQ(qIn.value); });
+ qIn?.addEventListener('focus', function () { renderQ(qIn.value); });
+ qIn?.addEventListener('input', function () { renderQ(qIn.value); });
  qPop.addEventListener('click', function (e) {
  var b = e.target.closest('[data-jump-sec]');
  if (!b) return;
@@ -2169,7 +2169,7 @@
  });
 
  var sb = document.getElementById('muiSidebar'), bd = document.getElementById('drawerBackdrop');
- document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+ document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
  if (window.innerWidth > 1120) {
  var col = document.documentElement.getAttribute('data-sidebar-collapsed') === '1';
  if (col) document.documentElement.removeAttribute('data-sidebar-collapsed');
@@ -2201,12 +2201,12 @@
  });
  document.getElementById('printPdfBtn').addEventListener('click', function () { window.print(); });
 
- document.getElementById('appbarThemeBtn').addEventListener('click', function () {
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () {
  var nxt = state.theme === 'dark' ? 'light' : 'dark';
  applyTheme(nxt, false);
  try { localStorage.setItem(STORAGE_THEME_KEY, nxt); } catch (err) {}
  });
- document.getElementById('langSwitchGroup').addEventListener('click', function (e) {
+ document.getElementById('langSwitchGroup')?.addEventListener('click', function (e) {
  var lb = e.target.closest('[data-lang]');
  if (!lb) return;
  var nl = lb.getAttribute('data-lang');

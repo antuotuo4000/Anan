@@ -2295,7 +2295,7 @@
           for (var i = 0; i < regs.length; i++) {
             var r = regs[i];
             if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) { hit = r; break; }
-          }
+          } if (!hit && regs.length) { var _bd = 96; for (var _j = 0; _j < regs.length; _j++) { var _rg = regs[_j]; var _d = Math.hypot(x - (_rg.x + _rg.w * 0.5), y - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; hit = _rg; } } }
           var next = hit ? hit.idx : -1;
           if (hoverState[id] !== next) { hoverState[id] = next; redrawFn(); }
           if (hit) {
@@ -2344,16 +2344,16 @@
         applyTheme(state.theme, true);
         applyLanguage(state.lang, true);
 
-        document.getElementById('langZhBtn').addEventListener('click', function () { applyLanguage('zh', false); });
-        document.getElementById('langEnBtn').addEventListener('click', function () { applyLanguage('en', false); });
-        document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
+        document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLanguage('zh', false); });
+        document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLanguage('en', false); });
+        document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
         document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); });
         document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); });
         document.getElementById('densityToggleBtn').addEventListener('click', function () { applyDensity(state.density === 'compact' ? 'comfortable' : 'compact', false); });
         document.getElementById('sideExportBtn').addEventListener('click', exportStandaloneHtml);
         document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
 
-        document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+        document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
           if (window.innerWidth <= 1080) document.body.classList.toggle('drawer-open');
           else { document.body.classList.toggle('sidebar-collapsed'); setTimeout(renderAllCharts, 60); }
         });
@@ -2396,8 +2396,8 @@
           }).join('');
           qPop.classList.add('open');
         }
-        qIn.addEventListener('focus', function () { renderJump(qIn.value); });
-        qIn.addEventListener('input', function () { renderJump(qIn.value); });
+        qIn?.addEventListener('focus', function () { renderJump(qIn.value); });
+        qIn?.addEventListener('input', function () { renderJump(qIn.value); });
         qPop.addEventListener('click', function (e) {
           var b = e.target.closest('[data-jump-sec]');
           if (!b) return;

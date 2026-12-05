@@ -749,7 +749,35 @@
  if (ic) ic.innerHTML = state.theme === 'dark' ? '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>';
  var l = document.getElementById('sideThemeLightBtn'), d = document.getElementById('sideThemeDarkBtn');
  if (l && d) { l.classList.toggle('active', state.theme === 'light'); d.classList.toggle('active', state.theme === 'dark'); }
- renderAllCharts(); if (!silent) showToast(state.theme === 'dark' ? '已切换至深色蓝图模式' : '已切换至 MUI 浅色模式');
+ renderAllCharts();
+      Object.keys(hitRegions).forEach(function (_cid) {
+        var _cv = document.getElementById(_cid), _tp = document.getElementById('chartTooltip');
+        if (!_cv || !_tp) return;
+        _cv.addEventListener('mousemove', function (_ev) {
+          var _rc = _cv.getBoundingClientRect(), _mx = _ev.clientX - _rc.left, _my = _ev.clientY - _rc.top;
+          var _arr = hitRegions[_cid] || [], _hit = null;
+          for (var _i = 0; _i < _arr.length; _i++) {
+            var _rg = _arr[_i];
+            if (_mx >= _rg.x && _mx <= _rg.x + _rg.w && _my >= _rg.y && _my <= _rg.y + _rg.h) { _hit = _rg; break; }
+          }
+          if (!_hit && _arr.length) {
+            var _bd = 96;
+            for (var _j = 0; _j < _arr.length; _j++) {
+              var _r2 = _arr[_j], _d = Math.hypot(_mx - (_r2.x + _r2.w * 0.5), _my - (_r2.y + _r2.h * 0.5));
+              if (_d < _bd) { _bd = _d; _hit = _r2; }
+            }
+          }
+          if (_hit) {
+            _tp.innerHTML = _hit.html || ('<strong>' + (_hit.title || '') + '</strong><div>' + (_hit.body || '') + '</div>');
+            _tp.style.display = 'block'; _tp.style.opacity = '1';
+            var _tw = _tp.offsetWidth || 240, _th = _tp.offsetHeight || 64;
+            _tp.style.left = (_ev.clientX + 14 + _tw > window.innerWidth - 10 ? Math.max(10, _ev.clientX - _tw - 14) : _ev.clientX + 14) + 'px';
+            _tp.style.top = Math.max(10, Math.min(window.innerHeight - _th - 10, _ev.clientY - 18)) + 'px';
+          } else { _tp.style.display = 'none'; }
+        });
+        _cv.addEventListener('mouseleave', function () { _tp.style.display = 'none'; });
+      });
+     if (!silent) showToast(state.theme === 'dark' ? '已切换至深色蓝图模式' : '已切换至 MUI 浅色模式');
  }
  function applyLanguage(lang, silent) {
  state.lang = lang === 'en' ? 'en' : 'zh'; document.documentElement.setAttribute('lang', state.lang === 'en' ? 'en' : 'zh-CN');
@@ -956,12 +984,12 @@
  qPop.innerHTML = m.map(function (x) { return '<button type="button" class="quick-jump-item" data-jump-sec="' + x.sec + '"><span class="quick-jump-item-title">' + x.t + '</span><span class="quick-jump-item-sub">' + x.s + '</span></button>'; }).join('');
  qPop.classList.toggle('open', m.length > 0);
  }
- qIn.addEventListener('focus', function () { renderQ(qIn.value); }); qIn.addEventListener('input', function () { renderQ(qIn.value); });
+ qIn?.addEventListener('focus', function () { renderQ(qIn.value); }); qIn?.addEventListener('input', function () { renderQ(qIn.value); });
  qPop.addEventListener('click', function (e) { var b = e.target.closest('[data-jump-sec]'); if (!b) return; var el = document.getElementById(b.getAttribute('data-jump-sec')); if (el) el.scrollIntoView({ behavior: 'smooth' }); qPop.classList.remove('open'); });
  document.addEventListener('click', function (e) { if (!e.target.closest('.quick-search-wrap')) qPop.classList.remove('open'); });
  document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); qIn.focus(); } });
 
- document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+ document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
  if (window.innerWidth <= 1120) document.body.classList.toggle('drawer-open');
  else { document.body.classList.toggle('sidebar-collapsed'); setTimeout(renderAllCharts, 60); }
  });
@@ -977,7 +1005,7 @@
  applyTheme((localStorage.getItem(STORAGE_THEME_KEY) || 'light').replace(/^"|"$/g, ''), true);
  applyLanguage((localStorage.getItem(STORAGE_LANG_KEY) || 'zh').replace(/^"|"$/g, ''), true);
  } catch (e) {}
- document.getElementById('appbarThemeBtn').addEventListener('click', function () { var n = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(n, false); try { localStorage.setItem(STORAGE_THEME_KEY, n); } catch (e) {} });
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { var n = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(n, false); try { localStorage.setItem(STORAGE_THEME_KEY, n); } catch (e) {} });
  document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); try { localStorage.setItem(STORAGE_THEME_KEY, 'light'); } catch (e) {} });
  document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); try { localStorage.setItem(STORAGE_THEME_KEY, 'dark'); } catch (e) {} });
  document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
@@ -986,8 +1014,8 @@
  var a = document.createElement('a'); a.href = u; a.download = 'Amgen_Corporate_Culture_Analysis.html'; a.click(); setTimeout(function () { URL.revokeObjectURL(u); }, 1500);
  showToast('已导出独立网页 Amgen_Corporate_Culture_Analysis.html');
  });
- document.getElementById('langZhBtn').addEventListener('click', function () { applyLanguage('zh', false); try { localStorage.setItem(STORAGE_LANG_KEY, 'zh'); } catch (e) {} });
- document.getElementById('langEnBtn').addEventListener('click', function () { applyLanguage('en', false); try { localStorage.setItem(STORAGE_LANG_KEY, 'en'); } catch (e) {} });
+ document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLanguage('zh', false); try { localStorage.setItem(STORAGE_LANG_KEY, 'zh'); } catch (e) {} });
+ document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLanguage('en', false); try { localStorage.setItem(STORAGE_LANG_KEY, 'en'); } catch (e) {} });
  window.addEventListener('resize', renderAllCharts);
  renderPeerTable(); renderChecklist(); updateSimulatorUI(); renderAllCharts();
  })();

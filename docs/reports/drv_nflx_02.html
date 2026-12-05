@@ -2210,7 +2210,7 @@
  for (var i = 0; i < regions.length; i++) {
  var r = regions[i];
  if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) { matched = r; break; }
- }
+ } if (!matched && regions.length) { var _bd = 96; for (var _j = 0; _j < regions.length; _j++) { var _rg = regions[_j]; var _d = Math.hypot(x - (_rg.x + _rg.w * 0.5), y - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; matched = _rg; } } }
  var nextIdx = matched ? matched.idx : -1;
  if (hoverState[canvasId] !== nextIdx) { hoverState[canvasId] = nextIdx; redrawMap[canvasId](); }
  if (matched) {
@@ -2245,9 +2245,9 @@
  applyTheme(state.theme, true);
  applyLang(state.lang, true);
 
- document.getElementById('langZhBtn').addEventListener('click', function () { applyLang('zh', false); });
- document.getElementById('langEnBtn').addEventListener('click', function () { applyLang('en', false); });
- document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
+ document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLang('zh', false); });
+ document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLang('en', false); });
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
  document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); });
  document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); });
 
@@ -2259,7 +2259,7 @@
  });
  }
 
- document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+ document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
  if (window.innerWidth >= 1120) {
  var col = document.documentElement.getAttribute('data-sidebar-collapsed') === '1';
  if (col) document.documentElement.removeAttribute('data-sidebar-collapsed');
@@ -2297,8 +2297,8 @@
  }).join('');
  jumpPop.classList.toggle('open', list.length > 0);
  }
- jumpInput.addEventListener('focus', function () { renderJumpList(jumpInput.value); });
- jumpInput.addEventListener('input', function () { renderJumpList(jumpInput.value); });
+ jumpInput?.addEventListener('focus', function () { renderJumpList(jumpInput.value); });
+ jumpInput?.addEventListener('input', function () { renderJumpList(jumpInput.value); });
  jumpPop.addEventListener('click', function (e) {
  var btn = e.target.closest('[data-jump-sec]');
  if (!btn) return;

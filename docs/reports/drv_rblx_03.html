@@ -1732,7 +1732,7 @@
           for (var i = 0; i < arr.length; i++) {
             var rg = arr[i];
             if (mx >= rg.x && mx <= rg.x + rg.w && my >= rg.y && my <= rg.y + rg.h) { hit = rg; break; }
-          }
+          } if (!hit && arr.length) { var _bd = 96; for (var _j = 0; _j < arr.length; _j++) { var _rg = arr[_j]; var _d = Math.hypot(mx - (_rg.x + _rg.w * 0.5), my - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; hit = _rg; } } }
           if (hit) {
             tip.innerHTML = '<div style="font-weight:800;color:var(--mui-primary-lighter);margin-bottom:2px;">' + hit.title + '</div><div>' + hit.body + '</div>';
             tip.style.display = 'block';
@@ -1799,8 +1799,8 @@
         }).join('');
         qPop.classList.toggle('open', m.length > 0);
       }
-      qIn.addEventListener('focus', function () { renderQ(qIn.value); });
-      qIn.addEventListener('input', function () { renderQ(qIn.value); });
+      qIn?.addEventListener('focus', function () { renderQ(qIn.value); });
+      qIn?.addEventListener('input', function () { renderQ(qIn.value); });
       qPop.addEventListener('click', function (e) {
         var b = e.target.closest('[data-jump]');
         if (!b) return;
@@ -1833,18 +1833,18 @@
         refreshStress();
       } catch (e) {}
 
-      document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+      document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
         if (window.innerWidth <= 1023) document.body.classList.toggle('drawer-open');
         else { document.body.classList.toggle('sidebar-collapsed'); setTimeout(drawAll, 60); }
       });
       document.getElementById('drawerBackdrop').addEventListener('click', function () { document.body.classList.remove('drawer-open'); });
-      document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
+      document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
       document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); });
       document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); });
       document.getElementById('sideExportBtn').addEventListener('click', exportHtml);
       document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
-      document.getElementById('langZhBtn').addEventListener('click', function () { applyLang('zh', false); });
-      document.getElementById('langEnBtn').addEventListener('click', function () { applyLang('en', false); });
+      document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLang('zh', false); });
+      document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLang('en', false); });
 
       window.addEventListener('scroll', function () {
         var dh = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);

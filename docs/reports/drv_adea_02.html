@@ -1152,16 +1152,16 @@
  c.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
  });
 
- document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+ document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
  if (window.innerWidth <= 1120) document.body.classList.toggle('drawer-open');
  else { document.body.classList.toggle('sidebar-collapsed'); setTimeout(renderAllCharts, 60); }
  });
  document.getElementById('drawerBackdrop').addEventListener('click', function () { document.body.classList.remove('drawer-open'); });
  document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); });
  document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); });
- document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); try { localStorage.setItem(STORAGE_THEME_KEY, state.theme); } catch (e) {} });
- document.getElementById('langZhBtn').addEventListener('click', function () { applyLang('zh', false); });
- document.getElementById('langEnBtn').addEventListener('click', function () { applyLang('en', false); });
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); try { localStorage.setItem(STORAGE_THEME_KEY, state.theme); } catch (e) {} });
+ document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLang('zh', false); });
+ document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLang('en', false); });
  document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
  document.getElementById('sideExportBtn').addEventListener('click', function () {
  var url = URL.createObjectURL(new Blob(['<!doctype html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }));
@@ -1171,7 +1171,7 @@
 
  var qIn = document.getElementById('quickJumpInput'), qPop = document.getElementById('quickJumpPopover');
  var QIDX = [{ s: 'sec-00', t: '00 执行摘要与核心指标', d: '150 FTE · $2.96M/人' }, { s: 'sec-01', t: '01 150人研发-法务-授权铁三角', d: 'Dipti Vachani · 研发 $67.5M' }, { s: 'sec-02', t: '02 四大文化支柱', d: '协商优先 · 五维雷达图' }, { s: 'sec-03', t: '03 全球 IP 巨头对比', d: 'ADEA vs ARM / IDCC / AAPL' }, { s: 'sec-04', t: '04 运营杠杆与复利推演', d: '62.6% EBITDA · 复利模拟' }, { s: 'sec-05', t: '05 三代演进与四大战役', d: 'Disney / AMD / S&P BB' }, { s: 'sec-06', t: '06 Adeia 文化法则核查清单', d: '6项组织诊断自检' }];
- qIn.addEventListener('focus', function () { qPop.innerHTML = QIDX.map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.s + '"><span class="quick-jump-item-title">' + x.t + '</span><span class="quick-jump-item-sub">' + x.d + '</span></button>'; }).join(''); qPop.classList.add('open'); });
+ qIn?.addEventListener('focus', function () { qPop.innerHTML = QIDX.map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.s + '"><span class="quick-jump-item-title">' + x.t + '</span><span class="quick-jump-item-sub">' + x.d + '</span></button>'; }).join(''); qPop.classList.add('open'); });
  qPop.addEventListener('click', function (e) { var b = e.target.closest('[data-jump]'); if (b) { document.querySelector(b.getAttribute('data-jump')).scrollIntoView({ behavior: 'smooth' }); qPop.classList.remove('open'); } });
  document.addEventListener('click', function (e) { if (!e.target.closest('.quick-search-wrap')) qPop.classList.remove('open'); });
  window.addEventListener('scroll', function () { var dh = document.documentElement.scrollHeight - window.innerHeight; document.getElementById('readingProgressBar').style.width = (dh > 0 ? (window.scrollY / dh) * 100 : 0) + '%'; }, { passive: true });

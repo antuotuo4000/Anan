@@ -808,7 +808,7 @@
  var c = document.getElementById(cid), tip = document.getElementById('chartTooltip'); if (!c || !tip) return;
  c.addEventListener('mousemove', function (e) {
  var r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, arr = hitRegions[cid] || [], hit = null;
- for (var i = 0; i < arr.length; i++) { var rg = arr[i]; if (x >= rg.x && x <= rg.x + rg.w && y >= rg.y && y <= rg.y + rg.h) { hit = rg; break; } }
+ for (var i = 0; i < arr.length; i++) { var rg = arr[i]; if (x >= rg.x && x <= rg.x + rg.w && y >= rg.y && y <= rg.y + rg.h) { hit = rg; break; } } if (!hit && arr.length) { var _bd = 96; for (var _j = 0; _j < arr.length; _j++) { var _rg = arr[_j]; var _d = Math.hypot(x - (_rg.x + _rg.w * 0.5), y - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; hit = _rg; } } }
  if (hit) { tip.innerHTML = hit.html; tip.style.display = 'block'; tip.style.left = Math.min(window.innerWidth - 305, Math.max(12, e.clientX + 14)) + 'px'; tip.style.top = Math.min(window.innerHeight - tip.offsetHeight - 12, Math.max(12, e.clientY - 28)) + 'px'; } else tip.style.display = 'none';
  });
  c.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
@@ -835,8 +835,8 @@
 
  var qIn = document.getElementById('quickJumpInput'), qPop = document.getElementById('quickJumpPopover');
  var QIDX = [{ s: 'sec-00', t: '00 执行摘要与核心指标' }, { s: 'sec-01', t: '01 原子化组织与双核协同' }, { s: 'sec-02', t: '02 四大文化支柱与雷达' }, { s: 'sec-03', t: '03 全球巨头文化横向对比' }, { s: 'sec-04', t: '04 极简人效与现金复利' }, { s: 'sec-05', t: '05 三代演进与四大战役' }, { s: 'sec-06', t: '06 拼多多文化核查清单' }, { s: 'sec-07', t: '07 数据来源与监管索引' }];
- qIn.addEventListener('focus', function () { qPop.innerHTML = QIDX.map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.s + '"><span class="quick-jump-item-title">' + x.t + '</span></button>'; }).join(''); qPop.classList.add('open'); });
- qIn.addEventListener('input', function () { var kw = qIn.value.toLowerCase(); qPop.innerHTML = QIDX.filter(function (x) { return x.t.toLowerCase().indexOf(kw) !== -1; }).map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.s + '"><span class="quick-jump-item-title">' + x.t + '</span></button>'; }).join(''); qPop.classList.add('open'); });
+ qIn?.addEventListener('focus', function () { qPop.innerHTML = QIDX.map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.s + '"><span class="quick-jump-item-title">' + x.t + '</span></button>'; }).join(''); qPop.classList.add('open'); });
+ qIn?.addEventListener('input', function () { var kw = qIn.value.toLowerCase(); qPop.innerHTML = QIDX.filter(function (x) { return x.t.toLowerCase().indexOf(kw) !== -1; }).map(function (x) { return '<button type="button" class="quick-jump-item" data-jump="#' + x.s + '"><span class="quick-jump-item-title">' + x.t + '</span></button>'; }).join(''); qPop.classList.add('open'); });
  qPop.addEventListener('click', function (e) { var jb = e.target.closest('[data-jump]'); if (!jb) return; document.querySelector(jb.getAttribute('data-jump')).scrollIntoView({ behavior: 'smooth' }); qPop.classList.remove('open'); });
  document.addEventListener('click', function (e) { if (!e.target.closest('.quick-search-wrap')) qPop.classList.remove('open'); });
  document.addEventListener('keydown', function (e) { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); qIn.focus(); } });
@@ -850,8 +850,8 @@
  document.getElementById('sideDarkBtn').addEventListener('click', function () { applyTheme('dark', false); try { localStorage.setItem(STORAGE_THEME_KEY, 'dark'); } catch (e) {} });
  document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
  document.getElementById('sideExportBtn').addEventListener('click', function () { var blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' }); var url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = 'PDD_Corporate_Culture_Analysis.html'; a.click(); setTimeout(function () { URL.revokeObjectURL(url); }, 1500); });
- document.getElementById('appbarThemeBtn').addEventListener('click', function () { var nxt = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(nxt, false); try { localStorage.setItem(STORAGE_THEME_KEY, nxt); } catch (e) {} });
- document.getElementById('langSwitchGroup').addEventListener('click', function (e) { var lb = e.target.closest('[data-lang]'); if (!lb) return; var nl = lb.getAttribute('data-lang'); applyLang(nl, false); try { localStorage.setItem(STORAGE_LANG_KEY, nl); } catch (err) {} });
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { var nxt = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(nxt, false); try { localStorage.setItem(STORAGE_THEME_KEY, nxt); } catch (e) {} });
+ document.getElementById('langSwitchGroup')?.addEventListener('click', function (e) { var lb = e.target.closest('[data-lang]'); if (!lb) return; var nl = lb.getAttribute('data-lang'); applyLang(nl, false); try { localStorage.setItem(STORAGE_LANG_KEY, nl); } catch (err) {} });
 
  try {
  var sc = JSON.parse(localStorage.getItem(STORAGE_CHECK_KEY) || 'null'); if (Array.isArray(sc) && sc.length === 6) state.checks = sc;

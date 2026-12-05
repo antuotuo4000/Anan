@@ -1103,7 +1103,7 @@
  var canvas = document.getElementById(canvasId), tip = document.getElementById('chartTooltip'); if (!canvas || !tip) return;
  function handlePointer(cx, cy) {
  var rect = canvas.getBoundingClientRect(), mx = cx-rect.left, my = cy-rect.top, regions = hitRegions[canvasId]||[], found = null;
- for (var i=0;i<regions.length;i++) { var r=regions[i]; if (mx>=r.x && mx<=r.x+r.w && my>=r.y && my<=r.y+r.h) { found=r; break; } }
+ for (var i=0;i<regions.length;i++) { var r=regions[i]; if (mx>=r.x && mx<=r.x+r.w && my>=r.y && my<=r.y+r.h) { found=r; break; } } if (!found && regions.length) { var _bd = 96; for (var _j = 0; _j < regions.length; _j++) { var _rg = regions[_j]; var _d = Math.hypot(mx - (_rg.x + _rg.w * 0.5), my - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; found = _rg; } } }
  var nextIdx = found && typeof found.idx === 'number' ? found.idx : -1;
  if (hoverState[canvasId] !== nextIdx) { hoverState[canvasId] = nextIdx; if (redrawMap[canvasId]) redrawMap[canvasId](); }
  if (found) { tip.innerHTML = found.html; tip.style.display = 'block'; tip.style.left = Math.min(window.innerWidth-280, cx+14)+'px'; tip.style.top = Math.max(12, cy-18)+'px'; }
@@ -1205,10 +1205,10 @@
  if (savedLang === 'en' || savedLang === 'zh') state.lang = savedLang;
  switchIp(DEFAULT_IP_ID, true);
  applyTheme(state.theme, true);
- document.getElementById('langZhBtn').addEventListener('click', function () { applyLanguage('zh', false); });
- document.getElementById('langEnBtn').addEventListener('click', function () { applyLanguage('en', false); });
- document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
- document.getElementById('sidebarToggleBtn').addEventListener('click', toggleSidebar);
+ document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLanguage('zh', false); });
+ document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLanguage('en', false); });
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
+ document.getElementById('sidebarToggleBtn')?.addEventListener('click', toggleSidebar);
  document.getElementById('drawerBackdrop').addEventListener('click', closeMobileDrawer);
  document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); });
  document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); });
@@ -1252,8 +1252,8 @@
  jumpPop.innerHTML = items.length ? items.map(function (it) { return '<button type="button" class="quick-jump-item" data-jump-type="' + it.type + '" data-jump-id="' + it.id + '"><span class="quick-jump-item-title">' + escapeHtml(it.title) + '</span><span class="quick-jump-item-sub">' + escapeHtml(it.sub) + '</span></button>'; }).join('') : '<div style="padding:10px;font-size:0.78rem;color:var(--text-muted);">未匹配</div>';
  jumpPop.classList.add('open');
  }
- jumpInput.addEventListener('focus', function () { renderJumpList(jumpInput.value); });
- jumpInput.addEventListener('input', function () { renderJumpList(jumpInput.value); });
+ jumpInput?.addEventListener('focus', function () { renderJumpList(jumpInput.value); });
+ jumpInput?.addEventListener('input', function () { renderJumpList(jumpInput.value); });
  jumpPop.addEventListener('click', function (e) {
  var btn = e.target.closest('[data-jump-id]'); if (!btn) return;
  if (btn.getAttribute('data-jump-type') === 'ip') switchIp(btn.getAttribute('data-jump-id'), false);

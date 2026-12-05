@@ -1379,7 +1379,7 @@
           ctx.font = '600 11px system-ui, -apple-system, sans-serif';
           ctx.fillText(it.label, bx + bw / 2, padT + plotH + 18);
 
-          barHitboxes.push({ x: bx, y: by, w: bw, h: Math.max(bh, 12), label: it.label, val: it.val });
+          barHitboxes.push({ x: bx - 6, y: 12, w: bw + 12, h: Math.max(h - 24, bh),  label: it.label, val: it.val });
         });
 
         var leg = document.getElementById('vol19Legend');
@@ -1401,23 +1401,23 @@
           for (var i = 0; i < barHitboxes.length; i++) {
             var b = barHitboxes[i];
             if (mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h) { hit = b; break; }
-          }
+          } if (!hit && barHitboxes.length) { var _bd = 96; for (var _j = 0; _j < barHitboxes.length; _j++) { var _rg = barHitboxes[_j]; var _d = Math.hypot(mx - (_rg.x + _rg.w * 0.5), my - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; hit = _rg; } } }
           if (hit) {
             tooltipEl.textContent = hit.label + ': ' + hit.val;
             tooltipEl.style.left = (e.clientX + 12) + 'px';
             tooltipEl.style.top = (e.clientY - 28) + 'px';
-            tooltipEl.style.opacity = '1';
+            tooltipEl.style.display = 'block'; tooltipEl.style.opacity = '1';
           } else {
-            tooltipEl.style.opacity = '0';
+            tooltipEl.style.opacity = '0'; tooltipEl.style.display = 'none';
           }
         });
-        canvasEl.addEventListener('mouseleave', function () { tooltipEl.style.opacity = '0'; });
+        canvasEl.addEventListener('mouseleave', function () { tooltipEl.style.opacity = '0'; tooltipEl.style.display = 'none'; });
       }
 
       // Event bindings
-      document.getElementById('langZhBtn').addEventListener('click', function () { applyLang('zh'); });
-      document.getElementById('langEnBtn').addEventListener('click', function () { applyLang('en'); });
-      document.getElementById('appbarThemeBtn').addEventListener('click', function () {
+      document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLang('zh'); });
+      document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLang('en'); });
+      document.getElementById('appbarThemeBtn')?.addEventListener('click', function () {
         applyTheme(state.theme === 'light' ? 'dark' : 'light');
       });
       document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light'); });
@@ -1615,7 +1615,7 @@
           setTimeout(drawChart, 220);
         }
       }
-      document.getElementById('sidebarToggleBtn').addEventListener('click', toggleSidebar);
+      document.getElementById('sidebarToggleBtn')?.addEventListener('click', toggleSidebar);
       backdrop.addEventListener('click', function () {
         sidebar.classList.remove('open');
         backdrop.classList.remove('open');

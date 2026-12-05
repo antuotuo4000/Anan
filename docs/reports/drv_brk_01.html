@@ -3539,7 +3539,7 @@
         var redrawMap = { chartCh1: drawCh1Chart, chartRadar: drawRadarChart, chartBars: drawHorizontalBars, chartEps: drawEpsComboChart, chartSim: drawSimChart };
         function handlePointer(cx, cy) {
           var rect = canvas.getBoundingClientRect(), x = cx - rect.left, y = cy - rect.top, regions = hitRegions[canvasId] || [], matched = null;
-          for (var i = 0; i < regions.length; i++) { var r = regions[i]; if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) { matched = r; break; } }
+          for (var i = 0; i < regions.length; i++) { var r = regions[i]; if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) { matched = r; break; } } if (!matched && regions.length) { var _bd = 96; for (var _j = 0; _j < regions.length; _j++) { var _rg = regions[_j]; var _d = Math.hypot(x - (_rg.x + _rg.w * 0.5), y - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; matched = _rg; } } }
           var ni = matched ? matched.idx : -1;
           if (hoverState[canvasId] !== ni) { hoverState[canvasId] = ni; if (redrawMap[canvasId]) redrawMap[canvasId](); }
           if (matched) { tip.innerHTML = matched.html; tip.style.display = 'block'; tip.style.left = Math.min(window.innerWidth - 285, Math.max(12, cx + 14)) + 'px'; tip.style.top = Math.max(12, cy - tip.offsetHeight - 12) + 'px'; }
@@ -3567,10 +3567,10 @@
         if (sc) { try { var p = JSON.parse(sc); if (Array.isArray(p) && p.length === CHECKLIST_ITEMS.length) state.checks = p.map(Boolean); } catch (e) {} }
 
         applyTheme(state.theme, true); applyLanguage(state.lang, true);
-        document.getElementById('langZhBtn').addEventListener('click', function () { applyLanguage('zh', false); });
-        document.getElementById('langEnBtn').addEventListener('click', function () { applyLanguage('en', false); });
-        document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
-        document.getElementById('sidebarToggleBtn').addEventListener('click', toggleSidebar);
+        document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLanguage('zh', false); });
+        document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLanguage('en', false); });
+        document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
+        document.getElementById('sidebarToggleBtn')?.addEventListener('click', toggleSidebar);
         document.getElementById('drawerBackdrop').addEventListener('click', closeMobileDrawer);
         document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); });
         document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); });
@@ -3601,8 +3601,8 @@
             : list.map(function (it) { return '<button type="button" class="quick-jump-item" data-jump-sec="' + it.sec + '"><span class="quick-jump-item-title">' + escapeHtml(it.title) + '</span><span class="quick-jump-item-sub">' + escapeHtml(it.sub) + '</span></button>'; }).join('');
           jumpPop.classList.add('open');
         }
-        jumpInput.addEventListener('focus', function () { renderJumpList(jumpInput.value); });
-        jumpInput.addEventListener('input', function () { renderJumpList(jumpInput.value); });
+        jumpInput?.addEventListener('focus', function () { renderJumpList(jumpInput.value); });
+        jumpInput?.addEventListener('input', function () { renderJumpList(jumpInput.value); });
         jumpPop.addEventListener('click', function (e) {
           var btn = e.target.closest('[data-jump-sec]'); if (!btn) return;
           var el = document.getElementById(btn.getAttribute('data-jump-sec')); if (el) el.scrollIntoView({ behavior: 'smooth' });

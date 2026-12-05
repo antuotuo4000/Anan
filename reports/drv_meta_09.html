@@ -1986,7 +1986,7 @@
  for (var i = 0; i < regs.length; i++) {
  var r = regs[i];
  if (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h) { matched = r; break; }
- }
+ } if (!matched && regs.length) { var _bd = 96; for (var _j = 0; _j < regs.length; _j++) { var _rg = regs[_j]; var _d = Math.hypot(x - (_rg.x + _rg.w * 0.5), y - (_rg.y + _rg.h * 0.5)); if (_d < _bd) { _bd = _d; matched = _rg; } } }
  var nextIdx = matched ? matched.idx : -1;
  if (hoverState[cid] !== nextIdx) { hoverState[cid] = nextIdx; if (redrawMap[cid]) redrawMap[cid](); }
  if (matched) {
@@ -2037,15 +2037,15 @@
  el.addEventListener('click', function () { showToast(el.getAttribute('data-nav-toast')); });
  });
 
- document.getElementById('langZhBtn').addEventListener('click', function () { applyLanguage('zh', false); });
- document.getElementById('langEnBtn').addEventListener('click', function () { applyLanguage('en', false); });
- document.getElementById('appbarThemeBtn').addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
+ document.getElementById('langZhBtn')?.addEventListener('click', function () { applyLanguage('zh', false); });
+ document.getElementById('langEnBtn')?.addEventListener('click', function () { applyLanguage('en', false); });
+ document.getElementById('appbarThemeBtn')?.addEventListener('click', function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark', false); });
  document.getElementById('sideThemeLightBtn').addEventListener('click', function () { applyTheme('light', false); });
  document.getElementById('sideThemeDarkBtn').addEventListener('click', function () { applyTheme('dark', false); });
  document.querySelectorAll('[data-export-self]').forEach(function (b) { b.addEventListener('click', exportSelfHtml); });
  document.getElementById('sidePrintBtn').addEventListener('click', function () { window.print(); });
 
- document.getElementById('sidebarToggleBtn').addEventListener('click', function () {
+ document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
  if (window.innerWidth >= 1120) {
  var col = document.documentElement.getAttribute('data-sidebar-collapsed') !== '1';
  if (col) document.documentElement.setAttribute('data-sidebar-collapsed', '1');
