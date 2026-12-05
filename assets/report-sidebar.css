@@ -991,21 +991,79 @@ section.mui-paper {
   padding: 32px 34px !important;
 }
 
-/* Hero Masthead — 3px Burgundy Editorial Rule, Zero Gradient Slop */
+/* Keep multi-column command deck grids strictly transparent (prevents double-layer card background) */
+.bm-command-deck {
+  background: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+
+/* Hero Masthead — Single-Layer Card with 3px Burgundy Editorial Rule, Zero Gradient Slop */
 .hero-card,
-.bm-command-deck,
+.bm-thesis-deck,
+.mt-thesis-deck,
+.cc-hero-shell,
+.ft-manifesto,
+.fh-manifesto-card,
+.cul-hero,
+.mono-hero,
+.mui-hero,
+.os-hero,
+.os-hero-card,
 .ip-hub-banner {
   position: relative;
+  border: 1px solid var(--border-subtle) !important;
   border-top: 3px solid var(--accent-primary) !important;
   border-radius: var(--radius-lg) !important;
   background: var(--bg-paper) !important;
+  background-image: none !important;
   box-shadow: var(--shadow-card) !important;
+}
+
+.bm-panel,
+.bm-subpanel,
+.cc-panel {
+  background: var(--bg-paper) !important;
+  background-image: none !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+.bm-node-inspector {
+  background: var(--bg-paper-solid) !important;
+  background-image: none !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: var(--radius-md) !important;
 }
 
 .hero-card::before,
 .hero-card::after,
 .bm-command-deck::before,
 .bm-command-deck::after,
+.bm-thesis-deck::before,
+.bm-thesis-deck::after,
+.mt-thesis-deck::before,
+.mt-thesis-deck::after,
+.cc-hero-shell::before,
+.cc-hero-shell::after,
+.ft-manifesto::before,
+.ft-manifesto::after,
+.fh-manifesto-card::before,
+.fh-manifesto-card::after,
+.cul-hero::before,
+.cul-hero::after,
+.mono-hero::before,
+.mono-hero::after,
+.mui-hero::before,
+.mui-hero::after,
+.os-hero::before,
+.os-hero::after,
+.os-hero-card::before,
+.os-hero-card::after,
 .ip-hub-banner::before,
 .ip-hub-banner::after {
   display: none !important;
@@ -1047,6 +1105,7 @@ section.mui-paper {
 .hero-h1 .gradient-accent,
 .gradient-accent,
 .bm-gradient-txt,
+.cc-grad,
 .grad-text,
 .hl-blue {
   background: none !important;
@@ -1234,11 +1293,95 @@ section.mui-paper {
   box-shadow: inset 3px 0 0 var(--accent-primary) !important;
 }
 
+/* Unified Editorial Selection Style across all report templates (Zero legacy royal blue) */
+.bm-node-btn,
+.cc-quad-card,
+.cc-era-tab,
+.mt-node-btn,
+.mt-rail-btn,
+.ft-rail-btn,
+.ft-hz-btn,
+.fh-eng-btn,
+.bm-subcard {
+  border-radius: var(--radius-md) !important;
+  border-color: var(--border-subtle) !important;
+  background: var(--bg-subtle) !important;
+}
+
+.bm-node-btn:hover,
+.cc-quad-card:hover,
+.cc-era-tab:hover,
+.mt-node-btn:hover,
+.mt-rail-btn:hover,
+.ft-rail-btn:hover,
+.ft-hz-btn:hover,
+.fh-eng-btn:hover,
+.bm-subcard:hover {
+  border-color: var(--accent-primary-border) !important;
+  background: var(--bg-paper-solid) !important;
+}
+
 .bm-node.active,
-.step-card.active {
+.bm-node-btn.active,
+html[data-theme="dark"] .bm-node-btn.active,
+.bm-subcard.active,
+.step-card.active,
+.cc-quad-card.active,
+html[data-theme="dark"] .cc-quad-card.active,
+.cc-era-tab.active,
+html[data-theme="dark"] .cc-era-tab.active,
+.mt-node-btn.active,
+html[data-theme="dark"] .mt-node-btn.active,
+.mt-rail-btn.active,
+html[data-theme="dark"] .mt-rail-btn.active,
+.ft-rail-btn.active,
+html[data-theme="dark"] .ft-rail-btn.active,
+.ft-hz-btn.active,
+html[data-theme="dark"] .ft-hz-btn.active,
+.fh-eng-btn.active,
+html[data-theme="dark"] .fh-eng-btn.active,
+.dial-btn.active,
+.era-pill.active,
+.era-tab.active,
+.os-era-btn.active,
+.stage-btn.active,
+.org-node.active {
   border-color: var(--accent-primary) !important;
   background: var(--accent-primary-soft) !important;
-  box-shadow: none !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 0 0 1px var(--accent-primary) !important;
+}
+
+.bm-node-step,
+.cc-quad-num,
+.mt-node-step,
+.mt-rail-idx,
+.ft-rail-idx,
+.fh-eng-code {
+  border-radius: var(--radius-sm) !important;
+  background: var(--accent-primary-soft) !important;
+  color: var(--accent-primary) !important;
+  border: 1px solid var(--accent-primary-border) !important;
+}
+
+.bm-node-btn.active .bm-node-step,
+html[data-theme="dark"] .bm-node-btn.active .bm-node-step,
+.cc-quad-card.active .cc-quad-num,
+html[data-theme="dark"] .cc-quad-card.active .cc-quad-num,
+.mt-node-btn.active .mt-node-step,
+.mt-rail-btn.active .mt-rail-idx,
+.ft-rail-btn.active .ft-rail-idx,
+.fh-eng-btn.active .fh-eng-code,
+.co-hub-item.active-ip .co-hub-ticker {
+  background: var(--accent-primary) !important;
+  background-image: none !important;
+  color: var(--text-inverse) !important;
+  border-color: var(--accent-primary) !important;
+}
+
+.bm-slider-row input[type="range"],
+.bm-check-label input {
+  accent-color: var(--accent-primary) !important;
 }
 
 .mui-avatar-icon,
