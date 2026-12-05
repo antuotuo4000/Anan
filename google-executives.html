@@ -239,7 +239,7 @@
       font-weight: 500;
     }
     .align-cat-tab.is-active .align-cat-ico {
-      color: var(--tab-accent, var(--primary-base));
+      color: var(--tab-accent, #7d52f4);
     }
     [data-theme="dark"] .align-cat-tab:hover {
       background: rgba(255, 255, 255, 0.05);
@@ -450,15 +450,13 @@
 
   </style>
   <link rel="stylesheet" href="./assets/site-header.css" />
-  <link rel="stylesheet" href="./assets/taste-ui.css" />
   <script src="./assets/reports-catalog.js"></script>
 </head>
-<body class="ts-portal-page">
-  <a class="ts-skip-link" href="#company-main">跳至正文内容</a>
+<body>
   <header id="anan-site-header" class="anan-sh" data-page-type="portal"></header>
   <script src="./assets/site-header.js"></script>
 
-  <main id="company-main">
+  <main>
     <section class="section-band">
       <div class="framed">
         <div class="hero-inner">
@@ -477,11 +475,16 @@
       <div class="framed">
         <div class="group-inner">
           <div class="cat-guide-rail">
+            <span class="cat-guide-node is-edge-left" aria-hidden="true"></span>
             <span class="cat-pill-cluster">
+              <span class="cat-pill-node is-left" aria-hidden="true"></span>
               <span class="cat-eyebrow-pill">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
                 <span id="cat-eyebrow-label">研究维度分类</span>
               </span>
+              <span class="cat-pill-node" aria-hidden="true"></span>
             </span>
+            <span class="cat-guide-node is-edge-right" aria-hidden="true"></span>
           </div>
           <div class="align-cat-tabs" id="company-pills" role="tablist"></div>
         </div>
@@ -524,8 +527,8 @@
     </section>
   </main>
 
-    <footer class="ts-footer-dark">
-    <div class="framed">
+    <footer>
+    <div class="framed crosshair-top">
       <div class="footer-inner">
         <div class="footer-ruler-line" aria-hidden="true"></div>
         <div id="anan-ext-links-mount"></div>
@@ -634,26 +637,21 @@
         safeSet('anan_lang', state.lang);
       }
 
-      var IC_ARROW_SVG = '<svg class="ts-ic-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
-
       function renderTile(r, isEn, isFeatured) {
         var title = isEn ? r.enTitle : r.zhTitle;
         var cat = isEn ? r.enCat : r.zhCat;
         var tag = isFeatured
-          ? '<span class="ts-ic-badge ts-ic-badge--feat">' + (isEn ? '★ Featured' : '★ 特别推荐') + '</span>'
-          : (r.isNew ? '<span class="ts-ic-badge">' + (isEn ? 'New' : '新增') + '</span>' : '');
-        return '<a class="tile ts-index-card' + (isFeatured ? ' tile-featured' : '') + '" href="' + r.href + '">' +
-          '<div>' +
-            '<div class="ts-ic-top">' +
-              '<span class="ts-ic-kicker">' + cat + '</span>' +
-              IC_ARROW_SVG +
-            '</div>' +
-            '<div class="ts-ic-title">' + title + '</div>' +
-          '</div>' +
-          '<div class="ts-ic-foot">' +
-            '<span class="ts-ic-count">' + (isEn ? 'Interactive Report' : '交互式研报') + '</span>' +
-            tag +
-          '</div>' +
+          ? '<span class="tile-feat-tag">' + (isEn ? '★ Featured' : '★ 特别推荐') + '</span>'
+          : (r.isNew ? '<span class="tile-new">' + (isEn ? '+New' : '新增') + '</span>' : '');
+        return '<a class="tile' + (isFeatured ? ' tile-featured' : '') + '" href="' + r.href + '">' +
+          '<span class="tile-tray">' +
+            '<span class="tile-window">' +
+              '<span class="tile-bar"><i class="tile-dot"></i><span class="tile-lines"><b></b><b></b><b></b></span></span>' +
+              '<span class="tile-name">' + title + '</span>' +
+            '</span>' +
+          '</span>' +
+          '<span class="tile-label">' + title + '</span>' +
+          '<span class="tile-count"><span>' + cat + '</span>' + tag + '</span>' +
         '</a>';
       }
 
@@ -678,13 +676,13 @@
           : '© 2026 王安安数据中心 · Anan Research. All rights reserved.';
 
         var CAT_VISUALS = {
-          all: { accent: '#1a4be0', svg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg>' },
-          biz: { accent: '#1a4be0', svg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 2.5 7.5a.75.75 0 0 0 .35 1.42h18.3a.75.75 0 0 0 .35-1.42L12 2.5ZM5 11v7h2.5v-7H5Zm5.75 0v7h2.5v-7h-2.5ZM16.5 11v7H19v-7h-2.5ZM3 19.5a1 1 0 0 0 0 2h18a1 1 0 1 0 0-2H3Z"/></svg>' },
-          prod: { accent: '#d94e28', svg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 7V6a4.5 4.5 0 0 1 9 0v1h2.25A2.25 2.25 0 0 1 21 9.25v9.5A3.25 3.25 0 0 1 17.75 22H6.25A3.25 3.25 0 0 1 3 18.75v-9.5A2.25 2.25 0 0 1 5.25 7H7.5Zm2 0h5V6a2.5 2.5 0 0 0-5 0v1Zm-.25 4.25a1 1 0 1 0-1.5 1.32 5.7 5.7 0 0 0 8.5 0 1 1 0 1 0-1.5-1.32 3.7 3.7 0 0 1-5.5 0Z"/></svg>' },
-          exec: { accent: '#0d7480', svg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.25"/><path d="M4.2 19.5c.6-3.7 3.7-6 7.8-6s7.2 2.3 7.8 6a1.5 1.5 0 0 1-1.48 1.75H5.68A1.5 1.5 0 0 1 4.2 19.5Z"/></svg>' },
-          culture: { accent: '#14804a', svg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 4.5 5.6v5.7c0 5.05 3.22 9.6 7.5 11.2 4.28-1.6 7.5-6.15 7.5-11.2V5.6L12 2.5Zm3.53 7.53-4.2 4.2a1 1 0 0 1-1.41 0l-1.95-1.95a1 1 0 1 1 1.41-1.41l1.25 1.24 3.49-3.49a1 1 0 0 1 1.41 1.41Z"/></svg>' },
-          fin: { accent: '#0369a1', svg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 3a1 1 0 0 1 1 1v2.25h.75A1.75 1.75 0 0 1 12 8v7a1.75 1.75 0 0 1-1.75 1.75H9.5V20a1 1 0 1 1-2 0v-3.25h-.75A1.75 1.75 0 0 1 5 15V8a1.75 1.75 0 0 1 1.75-1.75h.75V4a1 1 0 0 1 1-1Zm8 2a1 1 0 0 1 1 1v3.25h.75A1.75 1.75 0 0 1 20 11v5a1.75 1.75 0 0 1-1.75 1.75h-.75V20a1 1 0 1 1-2 0v-2.25h-.75A1.75 1.75 0 0 1 13 16v-5a1.75 1.75 0 0 1 1.75-1.75h.75V6a1 1 0 0 1 1-1Z"/></svg>' },
-          investor: { accent: '#b45309', svg: '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c.48 0 .9.31 1.05.77l1.82 5.45 5.45 1.82a1.1 1.1 0 0 1 0 2.09l-5.45 1.82-1.82 5.45a1.1 1.1 0 0 1-2.09 0l-1.82-5.45-5.45-1.82a1.1 1.1 0 0 1 0-2.09l5.45-1.82 1.82-5.45c.14-.46.56-.77 1.04-.77Z"/></svg>' }
+          all: { accent: '#335cff', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.2"/><rect x="13" y="3" width="8" height="8" rx="2.2"/><rect x="3" y="13" width="8" height="8" rx="2.2"/><rect x="13" y="13" width="8" height="8" rx="2.2"/></svg>' },
+          biz: { accent: '#335cff', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 2.5 7.5a.75.75 0 0 0 .35 1.42h18.3a.75.75 0 0 0 .35-1.42L12 2.5ZM5 11v7h2.5v-7H5Zm5.75 0v7h2.5v-7h-2.5ZM16.5 11v7H19v-7h-2.5ZM3 19.5a1 1 0 0 0 0 2h18a1 1 0 1 0 0-2H3Z"/></svg>' },
+          prod: { accent: '#f2552c', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 7V6a4.5 4.5 0 0 1 9 0v1h2.25A2.25 2.25 0 0 1 21 9.25v9.5A3.25 3.25 0 0 1 17.75 22H6.25A3.25 3.25 0 0 1 3 18.75v-9.5A2.25 2.25 0 0 1 5.25 7H7.5Zm2 0h5V6a2.5 2.5 0 0 0-5 0v1Zm-.25 4.25a1 1 0 1 0-1.5 1.32 5.7 5.7 0 0 0 8.5 0 1 1 0 1 0-1.5-1.32 3.7 3.7 0 0 1-5.5 0Z"/></svg>' },
+          exec: { accent: '#7d52f4', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.5" r="4.25"/><path d="M4.2 19.5c.6-3.7 3.7-6 7.8-6s7.2 2.3 7.8 6a1.5 1.5 0 0 1-1.48 1.75H5.68A1.5 1.5 0 0 1 4.2 19.5Z"/></svg>' },
+          culture: { accent: '#1fc16b', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5 4.5 5.6v5.7c0 5.05 3.22 9.6 7.5 11.2 4.28-1.6 7.5-6.15 7.5-11.2V5.6L12 2.5Zm3.53 7.53-4.2 4.2a1 1 0 0 1-1.41 0l-1.95-1.95a1 1 0 1 1 1.41-1.41l1.25 1.24 3.49-3.49a1 1 0 0 1 1.41 1.41Z"/></svg>' },
+          fin: { accent: '#0ea5e9', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 3a1 1 0 0 1 1 1v2.25h.75A1.75 1.75 0 0 1 12 8v7a1.75 1.75 0 0 1-1.75 1.75H9.5V20a1 1 0 1 1-2 0v-3.25h-.75A1.75 1.75 0 0 1 5 15V8a1.75 1.75 0 0 1 1.75-1.75h.75V4a1 1 0 0 1 1-1Zm8 2a1 1 0 0 1 1 1v3.25h.75A1.75 1.75 0 0 1 20 11v5a1.75 1.75 0 0 1-1.75 1.75h-.75V20a1 1 0 1 1-2 0v-2.25h-.75A1.75 1.75 0 0 1 13 16v-5a1.75 1.75 0 0 1 1.75-1.75h.75V6a1 1 0 0 1 1-1Z"/></svg>' },
+          investor: { accent: '#f59e0b', svg: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c.48 0 .9.31 1.05.77l1.82 5.45 5.45 1.82a1.1 1.1 0 0 1 0 2.09l-5.45 1.82-1.82 5.45a1.1 1.1 0 0 1-2.09 0l-1.82-5.45-5.45-1.82a1.1 1.1 0 0 1 0-2.09l5.45-1.82 1.82-5.45c.14-.46.56-.77 1.04-.77Z"/></svg>' }
         };
         var eyebrowLbl = document.getElementById('cat-eyebrow-label');
         if (eyebrowLbl) eyebrowLbl.textContent = isEn ? 'Dimension-specific' : '研究维度分类';
