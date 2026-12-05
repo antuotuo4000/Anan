@@ -850,8 +850,8 @@
           });
           // Display themed topics cleanly (Xueqiu Shares first or natural order, volumes sorted 01..N)
           var displayOrder = seriesOrder.slice().sort(function (a, b) {
-            if (a === 'duan-xueqiu' || a === 'orcl-10yr-fin') return -1;
-            if (b === 'duan-xueqiu' || b === 'orcl-10yr-fin') return 1;
+            if (a === 'duan-xueqiu' || a === 'orcl-10yr-fin' || a === 'nflx-10yr-fin') return -1;
+            if (b === 'duan-xueqiu' || b === 'orcl-10yr-fin' || b === 'nflx-10yr-fin') return 1;
             return 0;
           });
           seriesMount.innerHTML = displayOrder.map(function (sid) {
@@ -870,7 +870,11 @@
                   ? (isEn ? 'Standalone audited Form 10-K financial deep dives for every fiscal year from FY2017 to FY2026, with interactive charts & stress-test simulators.' : '基于 SEC Form 10-K 审计财报，逐年独立拆解甲骨文 FY2017–FY2026 近十年营收结构、利润表、现金流、杠杆与交互压力测试。')
                   : sid === 'orcl-special'
                     ? (isEn ? 'Quarterly earnings trackers and thematic deep dives on Oracle AI infrastructure, RPO backlog, and debt dynamics.' : '甲骨文最新季度财报追踪、股价复盘与 AI 算力/债务专题研究合集。')
-                    : (isEn ? 'Chronological archive volumes sorted in series order.' : '按卷次整理收录的经典语录全集，点击卡片直达对应分卷。');
+                    : sid === 'nflx-10yr-fin'
+                      ? (isEn ? 'Standalone audited Form 10-K financial deep dives for every fiscal year from FY2016 to FY2025, covering global subscribers, content spend vs. FCF inflection, and interactive stress tests.' : '基于 SEC Form 10-K 与官方致股东信，逐年独立拆解奈飞 FY2016–FY2025 近十年区域营收、付费会员、内容投入与自由现金流周期逆转。')
+                      : sid === 'nflx-special'
+                        ? (isEn ? 'Business model blueprints, Netflix culture monographs, original movie IP hubs, and 2026–2032 strategic trackers.' : '奈飞商业模式拆解、企业文化与组织操作系统、原创电影 IP 中枢及未来战略专题合集。')
+                        : (isEn ? 'Chronological archive volumes sorted in series order.' : '按卷次整理收录的经典语录全集，点击卡片直达对应分卷。');
             var cntTxt = isEn ? (grp.items.length + (grp.items.length === 1 ? ' Report' : ' Reports')) : (grp.items.length + ' 份研报');
             return '<section class="section-band" data-series-section="' + sid + '">' +
               '<div class="framed"><div class="group-inner">' +

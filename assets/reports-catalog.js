@@ -3097,7 +3097,10 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "biz"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "nflx-special",
+      "seriesZh": "商业与专题研报",
+      "seriesEn": "Business & Thematic"
     },
     {
       "entity": "nflx",
@@ -3107,7 +3110,10 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "culture"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "nflx-special",
+      "seriesZh": "商业与专题研报",
+      "seriesEn": "Business & Thematic"
     },
     {
       "entity": "nflx",
@@ -3117,7 +3123,10 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "biz"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "nflx-special",
+      "seriesZh": "商业与专题研报",
+      "seriesEn": "Business & Thematic"
     },
     {
       "entity": "nflx",
@@ -3127,7 +3136,10 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "culture"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "nflx-special",
+      "seriesZh": "商业与专题研报",
+      "seriesEn": "Business & Thematic"
     },
     {
       "entity": "on",
@@ -5239,7 +5251,10 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "biz"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "nflx-special",
+      "seriesZh": "商业与专题研报",
+      "seriesEn": "Business & Thematic"
     },
     {
       "entity": "nflx",
@@ -5249,7 +5264,10 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "culture"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "nflx-special",
+      "seriesZh": "商业与专题研报",
+      "seriesEn": "Business & Thematic"
     },
     {
       "entity": "nflx",
@@ -5259,7 +5277,10 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "biz"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "nflx-special",
+      "seriesZh": "商业与专题研报",
+      "seriesEn": "Business & Thematic"
     },
     {
       "entity": "nflx",
@@ -5269,7 +5290,10 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "culture"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "nflx-special",
+      "seriesZh": "商业与专题研报",
+      "seriesEn": "Business & Thematic"
     },
     {
       "entity": "nflx",
@@ -5280,7 +5304,10 @@ window.ANAN_REPORTS_CATALOG = {
         "prod"
       ],
       "isNew": true,
-      "featured": true
+      "featured": true,
+      "seriesId": "nflx-special",
+      "seriesZh": "商业与专题研报",
+      "seriesEn": "Business & Thematic"
     },
     {
       "entity": "nflx",
@@ -5291,7 +5318,10 @@ window.ANAN_REPORTS_CATALOG = {
         "prod"
       ],
       "isNew": true,
-      "featured": true
+      "featured": true,
+      "seriesId": "nflx-special",
+      "seriesZh": "商业与专题研报",
+      "seriesEn": "Business & Thematic"
     },
     {
       "entity": "ntdoy",
@@ -6505,6 +6535,136 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "nflx",
+      "file": "nflx_fy2016.html",
+      "zhTitle": "奈飞 Netflix FY2016 年报深度分析：全球 130 国“大爆炸”扩张与举债自制内容元年",
+      "enTitle": "Netflix FY2016 10-K Deep Dive · 130-Country Global Big Bang & Debt-Fueled Originals Era",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "nflx-10yr-fin",
+      "seriesZh": "十年年报 (FY16–25)",
+      "seriesEn": "10-Yr 10-K (FY16–25)"
+    },
+    {
+      "entity": "nflx",
+      "file": "nflx_fy2017.html",
+      "zhTitle": "奈飞 Netflix FY2017 年报深度分析：跨越 1 亿付费会员大关，国际用户首超美国",
+      "enTitle": "Netflix FY2017 10-K Deep Dive · 100M Paid Members Milestone & International Overtake",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "nflx-10yr-fin",
+      "seriesZh": "十年年报 (FY16–25)",
+      "seriesEn": "10-Yr 10-K (FY16–25)"
+    },
+    {
+      "entity": "nflx",
+      "file": "nflx_fy2018.html",
+      "zhTitle": "奈飞 Netflix FY2018 年报深度分析：35.1% 十年增速峰值、国际营收首超美国与百亿债务墙",
+      "enTitle": "Netflix FY2018 10-K Deep Dive · 35.1% Peak Growth, International Profit Flip & $10B Debt Wall",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "nflx-10yr-fin",
+      "seriesZh": "十年年报 (FY16–25)",
+      "seriesEn": "10-Yr 10-K (FY16–25)"
+    },
+    {
+      "entity": "nflx",
+      "file": "nflx_fy2019.html",
+      "zhTitle": "奈飞 Netflix FY2019 年报深度分析：营收破 $200 亿、-$32.7 亿现金流最深谷底与流媒体大战爆发",
+      "enTitle": "Netflix FY2019 10-K Deep Dive · $20B Revenue, -$3.27B Peak Cash Burn & Streaming Wars Eruption",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "nflx-10yr-fin",
+      "seriesZh": "十年年报 (FY16–25)",
+      "seriesEn": "10-Yr 10-K (FY16–25)"
+    },
+    {
+      "entity": "nflx",
+      "file": "nflx_fy2020.html",
+      "zhTitle": "奈飞 Netflix FY2020 年报深度分析：疫情红利助会员破 2 亿，自由现金流历史性翻正 +$19.2 亿",
+      "enTitle": "Netflix FY2020 10-K Deep Dive · 204M Subscribers, Historic +$1.92B FCF Flip & End of Debt Reliance",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "nflx-10yr-fin",
+      "seriesZh": "十年年报 (FY16–25)",
+      "seriesEn": "10-Yr 10-K (FY16–25)"
+    },
+    {
+      "entity": "nflx",
+      "file": "nflx_fy2021.html",
+      "zhTitle": "奈飞 Netflix FY2021 年报深度分析：营业利润率首破 20%、《鱿鱼游戏》封神与 $177 亿内容投入峰值",
+      "enTitle": "Netflix FY2021 10-K Deep Dive · 20.9% Operating Margin, Squid Game Phenomenon & $17.7B Content Peak",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "nflx-10yr-fin",
+      "seriesZh": "十年年报 (FY16–25)",
+      "seriesEn": "10-Yr 10-K (FY16–25)"
+    },
+    {
+      "entity": "nflx",
+      "file": "nflx_fy2022.html",
+      "zhTitle": "奈飞 Netflix FY2022 年报深度分析：十年首现会员流失与股价腰斩，果断推出广告套餐绝地转向",
+      "enTitle": "Netflix FY2022 10-K Deep Dive · The Great Streaming Reckoning, Ad-Tier Pivot & Permanent Positive FCF",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "nflx-10yr-fin",
+      "seriesZh": "十年年报 (FY16–25)",
+      "seriesEn": "10-Yr 10-K (FY16–25)"
+    },
+    {
+      "entity": "nflx",
+      "file": "nflx_fy2023.html",
+      "zhTitle": "奈飞 Netflix FY2023 年报深度分析：密码严打狂揽近 3,000 万会员，FCF 核爆 4.3 倍至 $69.3 亿",
+      "enTitle": "Netflix FY2023 10-K Deep Dive · Paid Sharing Triumph, $6.93B FCF Explosion & $6.05B Buybacks",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "nflx-10yr-fin",
+      "seriesZh": "十年年报 (FY16–25)",
+      "seriesEn": "10-Yr 10-K (FY16–25)"
+    },
+    {
+      "entity": "nflx",
+      "file": "nflx_fy2024.html",
+      "zhTitle": "奈飞 Netflix FY2024 年报深度分析：狂揽 4,135 万会员破 3 亿、营业利润破百亿与体育直播破圈",
+      "enTitle": "Netflix FY2024 10-K Deep Dive · 301.6M Subscribers (+41.4M Record), $10.4B Operating Profit & Live Sports",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "nflx-10yr-fin",
+      "seriesZh": "十年年报 (FY16–25)",
+      "seriesEn": "10-Yr 10-K (FY16–25)"
+    },
+    {
+      "entity": "nflx",
+      "file": "nflx_fy2025.html",
+      "zhTitle": "奈飞 Netflix FY2025 年报深度分析：营收破 $452 亿、净利首破百亿、$94.6 亿 FCF 与 10 拆 1 拆股",
+      "enTitle": "Netflix FY2025 10-K Deep Dive · $45.2B Revenue, $11.0B Net Income, $9.46B FCF & 10-for-1 Split",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "nflx-10yr-fin",
+      "seriesZh": "十年年报 (FY16–25)",
+      "seriesEn": "10-Yr 10-K (FY16–25)"
     }
   ]
 };
