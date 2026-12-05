@@ -18,6 +18,147 @@
   var isPreview = /[?&]preview=1\b/.test(window.location.search || '');
   if (isReport) {
     document.documentElement.classList.add('sh-is-report');
+    (function installEditorialChartPalette() {
+      if (window.__ananEditorialCanvasPatched) return;
+      window.__ananEditorialCanvasPatched = true;
+      var SOLID_LIGHT = {
+        '#0073E6': '#8B1E2E', '#3399FF': '#8B1E2E', '#0066CC': '#8B1E2E', '#0059B2': '#6E1522',
+        '#004C99': '#6E1522', '#66B2FF': '#A32638', '#2563EB': '#8B1E2E', '#3B82F6': '#8B1E2E',
+        '#60A5FA': '#A32638', '#0284C7': '#8B1E2E', '#0EA5E9': '#8B1E2E', '#38BDF8': '#A32638',
+        '#1D4ED8': '#6E1522', '#335CFF': '#8B1E2E', '#1985F1': '#8B1E2E',
+        '#16A34A': '#1E5641', '#22C55E': '#1E5641', '#15803D': '#1E5641', '#1AA251': '#1E5641',
+        '#34D399': '#287055', '#10B981': '#1E5641', '#059669': '#1E5641', '#4ADE80': '#287055',
+        '#66BB6A': '#287055', '#0F766E': '#1E5641', '#0D9488': '#1E5641', '#1FC16B': '#1E5641',
+        '#3F6212': '#1E5641', '#65A30D': '#1E5641', '#A3E635': '#287055',
+        '#D97706': '#9A6721', '#F59E0B': '#9A6721', '#FFB74D': '#9A6721', '#FBBF24': '#9A6721',
+        '#B45309': '#9A6721', '#DEA500': '#9A6721', '#EA580C': '#9A6721', '#F97316': '#9A6721',
+        '#F2552C': '#8B1E2E',
+        '#7C3AED': '#354F63', '#6D28D9': '#354F63', '#A78BFA': '#354F63', '#8B5CF6': '#354F63',
+        '#6366F1': '#354F63', '#4F46E5': '#354F63', '#818CF8': '#354F63', '#C084FC': '#354F63',
+        '#DC2626': '#A62626', '#EB0014': '#A62626', '#EF4444': '#A62626', '#FF6B6B': '#A62626',
+        '#E11D48': '#A62626', '#F43F5E': '#A62626', '#FB3748': '#A62626'
+      };
+      var SOLID_DARK = {
+        '#0073E6': '#DE6876', '#3399FF': '#DE6876', '#0066CC': '#DE6876', '#0059B2': '#EA828F',
+        '#004C99': '#B94857', '#66B2FF': '#E67D8A', '#2563EB': '#DE6876', '#3B82F6': '#DE6876',
+        '#60A5FA': '#E67D8A', '#0284C7': '#DE6876', '#0EA5E9': '#DE6876', '#38BDF8': '#E67D8A',
+        '#1D4ED8': '#B94857', '#335CFF': '#DE6876', '#1985F1': '#DE6876',
+        '#16A34A': '#52B18B', '#22C55E': '#52B18B', '#15803D': '#52B18B', '#1AA251': '#52B18B',
+        '#34D399': '#64C29C', '#10B981': '#52B18B', '#059669': '#52B18B', '#4ADE80': '#64C29C',
+        '#66BB6A': '#64C29C', '#0F766E': '#52B18B', '#0D9488': '#52B18B', '#1FC16B': '#52B18B',
+        '#3F6212': '#52B18B', '#65A30D': '#52B18B', '#A3E635': '#64C29C',
+        '#D97706': '#D8A452', '#F59E0B': '#D8A452', '#FFB74D': '#D8A452', '#FBBF24': '#D8A452',
+        '#B45309': '#D8A452', '#DEA500': '#D8A452', '#EA580C': '#D8A452', '#F97316': '#D8A452',
+        '#F2552C': '#DE6876',
+        '#7C3AED': '#7FA5C2', '#6D28D9': '#7FA5C2', '#A78BFA': '#7FA5C2', '#8B5CF6': '#7FA5C2',
+        '#6366F1': '#7FA5C2', '#4F46E5': '#7FA5C2', '#818CF8': '#7FA5C2', '#C084FC': '#7FA5C2',
+        '#DC2626': '#E56B6F', '#EB0014': '#E56B6F', '#EF4444': '#E56B6F', '#FF6B6B': '#E56B6F',
+        '#E11D48': '#E56B6F', '#F43F5E': '#E56B6F', '#FB3748': '#E56B6F'
+      };
+      var STOP_LIGHT = {
+        '#3399FF': '#A32638', '#66B2FF': '#A32638', '#38BDF8': '#A32638', '#60A5FA': '#A32638', '#0EA5E9': '#A32638', '#3B82F6': '#A32638',
+        '#0073E6': '#751725', '#0066CC': '#751725', '#0059B2': '#751725', '#004C99': '#6E1522', '#2563EB': '#751725', '#0284C7': '#751725', '#1D4ED8': '#6E1522',
+        '#22C55E': '#287055', '#34D399': '#287055', '#4ADE80': '#287055', '#66BB6A': '#287055', '#10B981': '#287055',
+        '#16A34A': '#194736', '#15803D': '#194736', '#1AA251': '#194736', '#059669': '#194736', '#0F766E': '#194736', '#0D9488': '#194736',
+        '#FFB74D': '#B57C2D', '#FBBF24': '#B57C2D', '#F59E0B': '#B57C2D',
+        '#D97706': '#7F5216', '#B45309': '#7F5216', '#DEA500': '#7F5216', '#EA580C': '#7F5216',
+        '#A78BFA': '#4A6A82', '#8B5CF6': '#4A6A82', '#C084FC': '#4A6A82',
+        '#7C3AED': '#293F50', '#6D28D9': '#293F50', '#4F46E5': '#293F50',
+        '#FF6B6B': '#C23838', '#EF4444': '#B52D2D', '#DC2626': '#851C1C', '#EB0014': '#851C1C'
+      };
+      var STOP_DARK = {
+        '#3399FF': '#E67D8A', '#66B2FF': '#E67D8A', '#38BDF8': '#E67D8A', '#60A5FA': '#E67D8A', '#0EA5E9': '#E67D8A', '#3B82F6': '#E67D8A',
+        '#0073E6': '#B94857', '#0066CC': '#B94857', '#0059B2': '#B94857', '#004C99': '#A23A48', '#2563EB': '#B94857', '#0284C7': '#B94857', '#1D4ED8': '#A23A48',
+        '#22C55E': '#64C29C', '#34D399': '#64C29C', '#4ADE80': '#64C29C', '#66BB6A': '#64C29C', '#10B981': '#64C29C',
+        '#16A34A': '#3A8B6B', '#15803D': '#3A8B6B', '#1AA251': '#3A8B6B', '#059669': '#3A8B6B', '#0F766E': '#3A8B6B', '#0D9488': '#3A8B6B',
+        '#FFB74D': '#E2B568', '#FBBF24': '#E2B568', '#F59E0B': '#E2B568',
+        '#D97706': '#B58438', '#B45309': '#B58438', '#DEA500': '#B58438', '#EA580C': '#B58438',
+        '#A78BFA': '#95B7D1', '#8B5CF6': '#95B7D1', '#C084FC': '#95B7D1',
+        '#7C3AED': '#6389A8', '#6D28D9': '#6389A8', '#4F46E5': '#6389A8',
+        '#FF6B6B': '#EE8387', '#EF4444': '#E56B6F', '#DC2626': '#BE4C51', '#EB0014': '#BE4C51'
+      };
+      var RGB_GROUP = {
+        '0,115,230': 'p', '51,153,255': 'p', '0,102,204': 'p', '0,89,178': 'p', '37,99,235': 'p',
+        '59,130,246': 'p', '14,165,233': 'p', '2,132,199': 'p', '56,189,248': 'p', '96,165,250': 'p', '51,92,255': 'p',
+        '22,163,74': 's', '34,197,94': 's', '21,128,61': 's', '26,162,81': 's', '16,185,129': 's',
+        '52,211,153': 's', '15,118,110': 's', '31,193,107': 's', '102,187,106': 's', '101,163,13': 's',
+        '217,119,6': 'w', '245,158,11': 'w', '255,183,77': 'w', '251,191,36': 'w', '180,83,9': 'w', '222,165,0': 'w',
+        '124,58,237': 'v', '109,40,217': 'v', '167,139,250': 'v', '139,92,246': 'v', '99,102,241': 'v',
+        '220,38,38': 'e', '235,0,20': 'e', '239,68,68': 'e', '255,107,107': 'e', '251,55,72': 'e'
+      };
+      var RGB_LIGHT = { p: '139, 30, 46', s: '30, 86, 65', w: '154, 103, 33', v: '53, 79, 99', e: '166, 38, 38' };
+      var RGB_DARK  = { p: '222, 104, 118', s: '82, 177, 139', w: '216, 164, 82', v: '127, 165, 194', e: '229, 107, 111' };
+
+      function remapColor(val, isStop) {
+        if (typeof val !== 'string') return val;
+        var s = val.trim();
+        if (!s) return val;
+        var dark = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
+        if (s.charAt(0) === '#') {
+          var u = s.toUpperCase();
+          if (isStop) {
+            var sm = dark ? STOP_DARK[u] : STOP_LIGHT[u];
+            if (sm) return sm;
+          }
+          var m = dark ? SOLID_DARK[u] : SOLID_LIGHT[u];
+          return m || val;
+        }
+        if (s.indexOf('rgb') === 0) {
+          var rx = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([0-9.]+))?\s*\)$/i.exec(s);
+          if (rx) {
+            var key = rx[1] + ',' + rx[2] + ',' + rx[3];
+            var grp = RGB_GROUP[key];
+            if (grp) {
+              var rgb = dark ? RGB_DARK[grp] : RGB_LIGHT[grp];
+              return rx[4] !== undefined ? ('rgba(' + rgb + ', ' + rx[4] + ')') : ('rgb(' + rgb + ')');
+            }
+          }
+        }
+        return val;
+      }
+
+      try {
+        if (window.CanvasGradient && CanvasGradient.prototype && CanvasGradient.prototype.addColorStop) {
+          var origAddStop = CanvasGradient.prototype.addColorStop;
+          CanvasGradient.prototype.addColorStop = function (offset, color) {
+            return origAddStop.call(this, offset, remapColor(color, true));
+          };
+        }
+        if (window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype) {
+          ['fillStyle', 'strokeStyle', 'shadowColor'].forEach(function (prop) {
+            var desc = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, prop);
+            if (desc && desc.set) {
+              Object.defineProperty(CanvasRenderingContext2D.prototype, prop, {
+                configurable: true,
+                enumerable: desc.enumerable,
+                get: desc.get,
+                set: function (v) { desc.set.call(this, typeof v === 'string' ? remapColor(v, false) : v); }
+              });
+            }
+          });
+        }
+      } catch (e) {}
+
+      // Harmonize inline HTML legend dots & telemetry bars painted with legacy colors
+      function harmonizeInlineDots() {
+        var VAR_MAP = { p: 'var(--chart-c1)', s: 'var(--chart-c2)', w: 'var(--chart-c3)', v: 'var(--chart-c4)', e: 'var(--accent-error)' };
+        var nodes = document.querySelectorAll('.legend-dot[style], .bm-tel-bar-fill[style]');
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          var bg = (el.style.backgroundColor || el.style.background || '').trim();
+          var rx = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i.exec(bg);
+          if (rx) {
+            var grp = RGB_GROUP[rx[1] + ',' + rx[2] + ',' + rx[3]];
+            if (grp && VAR_MAP[grp]) el.style.background = VAR_MAP[grp];
+          }
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', harmonizeInlineDots);
+      } else {
+        harmonizeInlineDots();
+      }
+    })();
   }
   if (isPreview) {
     document.documentElement.classList.add('sh-preview-mode');

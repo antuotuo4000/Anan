@@ -1960,12 +1960,557 @@
       #reader-ticker { display: none; }
       .footer-wordmark-svg { max-height: 98px; }
     }
+
+    /* ==========================================================================
+       Warm Archival Editorial Monograph — Homepage Visual Redesign
+       与研报详情页、研报库统一温润档案期刊视觉体系，严格保留原有字体栈
+       ========================================================================== */
+    :root,
+    html[data-theme="light"],
+    html[data-theme="paper"] {
+      color-scheme: light;
+      --bg-canvas: #F5F2EB;
+      --bg-white-0: #FDFCF9;
+      --bg-paper-solid: #FFFFFF;
+      --bg-weak-25: #FAF8F4;
+      --bg-weak-50: #FAF8F4;
+      --bg-soft-200: #EDE8DE;
+      --bg-strong-950: #171614;
+
+      --text-strong-950: #171614;
+      --text-sub-600: #434039;
+      --text-soft-400: #767166;
+      --text-white-0: #FAF8F4;
+
+      --stroke-strong-950: #171614;
+      --stroke-sub-300: #CFC7B8;
+      --stroke-soft-200: #E2DCD0;
+
+      --primary-base: #8B1E2E;
+      --primary-darker: #6E1522;
+      --primary-alpha-24: rgba(139, 30, 46, 0.24);
+      --primary-alpha-16: rgba(139, 30, 46, 0.08);
+      --primary-lighter: rgba(139, 30, 46, 0.08);
+      --primary-on-fill: #FAF8F4;
+
+      --accent-orange: #8B1E2E;
+      --orange-50: rgba(139, 30, 46, 0.08);
+      --orange-400: #A32638;
+      --orange-500: #8B1E2E;
+      --orange-600: #6E1522;
+      --orange-alpha-24: rgba(139, 30, 46, 0.24);
+      --orange-alpha-16: rgba(139, 30, 46, 0.08);
+
+      --success-dark: #1E5641;
+      --success-base: #1E5641;
+      --success-lighter: rgba(30, 86, 65, 0.085);
+      --information-dark: #354F63;
+      --information-base: #354F63;
+      --information-lighter: rgba(53, 79, 99, 0.085);
+      --warning-dark: #9A6721;
+      --warning-base: #9A6721;
+      --warning-lighter: rgba(154, 103, 33, 0.09);
+      --stable-dark: #354F63;
+      --stable-base: #354F63;
+      --stable-lighter: rgba(53, 79, 99, 0.085);
+
+      --shadow-regular-xs: 0 1px 2px rgba(23, 22, 20, 0.04);
+      --shadow-regular-sm: 0 2px 6px rgba(23, 22, 20, 0.05);
+      --shadow-regular-md: 0 10px 28px rgba(23, 22, 20, 0.07), 0 1px 2px rgba(23, 22, 20, 0.04);
+      --shadow-regular-lg: 0 16px 38px rgba(23, 22, 20, 0.12);
+      --shadow-floating-bar: 0 1px 2px rgba(23, 22, 20, 0.04), 0 6px 20px rgba(23, 22, 20, 0.05);
+      --shadow-fancy-primary: 0 1px 2px rgba(23, 22, 20, 0.16);
+
+      --radius-xs: 3px;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-xl: 8px;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-canvas: #121110;
+      --bg-white-0: #1B1A17;
+      --bg-paper-solid: #211F1C;
+      --bg-weak-25: #181715;
+      --bg-weak-50: #181715;
+      --bg-soft-200: #25231F;
+      --bg-strong-950: #F2EEE6;
+
+      --text-strong-950: #F2EEE6;
+      --text-sub-600: #BBB4A7;
+      --text-soft-400: #868075;
+      --text-white-0: #121110;
+
+      --stroke-strong-950: #F2EEE6;
+      --stroke-sub-300: rgba(242, 236, 225, 0.18);
+      --stroke-soft-200: rgba(242, 236, 225, 0.10);
+
+      --primary-base: #DE6876;
+      --primary-darker: #EA828F;
+      --primary-alpha-24: rgba(222, 104, 118, 0.34);
+      --primary-alpha-16: rgba(222, 104, 118, 0.13);
+      --primary-lighter: rgba(222, 104, 118, 0.13);
+      --primary-on-fill: #121110;
+
+      --accent-orange: #DE6876;
+      --orange-50: rgba(222, 104, 118, 0.13);
+      --orange-400: #EA828F;
+      --orange-500: #DE6876;
+      --orange-600: #EA828F;
+
+      --success-dark: #52B18B;
+      --success-base: #52B18B;
+      --success-lighter: rgba(82, 177, 139, 0.13);
+      --information-dark: #7FA5C2;
+      --information-base: #7FA5C2;
+      --information-lighter: rgba(127, 165, 194, 0.13);
+      --warning-dark: #D8A452;
+      --warning-base: #D8A452;
+      --warning-lighter: rgba(216, 164, 82, 0.13);
+      --stable-dark: #7FA5C2;
+      --stable-base: #7FA5C2;
+      --stable-lighter: rgba(127, 165, 194, 0.13);
+
+      --shadow-regular-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-regular-sm: 0 2px 6px rgba(0, 0, 0, 0.42);
+      --shadow-regular-md: 0 14px 36px rgba(0, 0, 0, 0.55);
+      --shadow-floating-bar: 0 4px 20px rgba(0, 0, 0, 0.42);
+    }
+
+    html, body {
+      background-color: var(--bg-canvas) !important;
+      color: var(--text-strong-950);
+    }
+
+    /* Top Announcement Bar — Deep Archival Ink */
+    .announcement-bar {
+      background: #171614 !important;
+      border-bottom: 1px solid rgba(242, 236, 225, 0.10) !important;
+      color: #DDD6C8 !important;
+    }
+    html[data-theme="dark"] .announcement-bar {
+      background: #181715 !important;
+    }
+    .announcement-cta {
+      color: #FAF8F4 !important;
+      text-decoration-color: rgba(222, 104, 118, 0.65) !important;
+    }
+    .announcement-cta:hover {
+      color: #DE6876 !important;
+    }
+
+    /* Floating Header — Editorial Paper Bar matching blocks.html & detail pages */
+    .site-header .header-inner {
+      border-radius: 8px !important;
+      background: color-mix(in srgb, var(--bg-white-0) 92%, transparent) !important;
+      border-color: var(--stroke-soft-200) !important;
+      box-shadow: var(--shadow-floating-bar) !important;
+    }
+    .brand-mark {
+      background: var(--primary-base) !important;
+      color: var(--primary-on-fill) !important;
+      border-radius: 5px !important;
+      box-shadow: 0 2px 6px var(--primary-alpha-24) !important;
+    }
+    .nav-link {
+      border-radius: 5px !important;
+    }
+    .nav-dropdown {
+      border-radius: 8px !important;
+      background: var(--bg-white-0) !important;
+      border-color: var(--stroke-soft-200) !important;
+    }
+    .nav-dd-item {
+      border-radius: 6px !important;
+    }
+    .nav-dd-icon {
+      border-radius: 6px !important;
+    }
+    .quick-search-trigger {
+      border-radius: 6px !important;
+      background: var(--bg-weak-50) !important;
+      border-color: var(--stroke-soft-200) !important;
+    }
+    .quick-search-trigger .kbd {
+      border-radius: 3px !important;
+    }
+    .lang-switch {
+      border-radius: 6px !important;
+    }
+    .lang-btn {
+      border-radius: 4px !important;
+    }
+
+    /* Editorial Monograph Section Stack */
+    main#top {
+      max-width: 1132px;
+      margin: 0 auto;
+      padding: 24px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .section-band {
+      border-bottom: none !important;
+      background: transparent !important;
+    }
+    .framed {
+      background: var(--bg-white-0) !important;
+      border: 1px solid var(--stroke-soft-200) !important;
+      border-radius: var(--radius-lg) !important;
+      box-shadow: var(--shadow-regular-xs) !important;
+      overflow: hidden;
+    }
+    main#top > .section-band:first-of-type .framed {
+      border-top: 3px solid var(--primary-base) !important;
+    }
+    .hero-ruler,
+    .crosshair-top::before,
+    .crosshair-top::after {
+      display: none !important;
+    }
+
+    /* Hero Masthead */
+    .hero-inner {
+      padding: 52px 36px 46px !important;
+    }
+    .hero-trust-chip {
+      border-radius: 4px !important;
+      background: var(--bg-weak-50) !important;
+      border: 1px solid var(--stroke-soft-200) !important;
+      box-shadow: none !important;
+    }
+    .hero-display-title {
+      font-weight: 800 !important;
+      letter-spacing: -0.028em !important;
+    }
+    .hero-caret {
+      background: var(--primary-base) !important;
+    }
+    .hero-cta-dark {
+      border-radius: var(--radius-md) !important;
+      background: var(--primary-base) !important;
+      color: var(--primary-on-fill) !important;
+      border: 1px solid var(--primary-base) !important;
+      box-shadow: var(--shadow-regular-sm) !important;
+      transition: background-color 160ms ease, transform 160ms ease !important;
+    }
+    .hero-cta-dark:hover {
+      background: var(--primary-darker) !important;
+      border-color: var(--primary-darker) !important;
+      transform: translateY(-1px);
+    }
+    .hero-cta-dark .hero-cta-muted {
+      color: color-mix(in srgb, var(--primary-on-fill) 78%, transparent) !important;
+    }
+
+    /* Section 1: 4-Tab Company Showcase */
+    .showcase-tabs-row {
+      background: var(--bg-weak-50) !important;
+      border-bottom: 1px solid var(--stroke-soft-200) !important;
+    }
+    .showcase-tab {
+      background: transparent !important;
+      border-right-color: var(--stroke-soft-200) !important;
+    }
+    .showcase-tab.is-active {
+      background: var(--bg-white-0) !important;
+      box-shadow: inset 0 3px 0 0 var(--primary-base) !important;
+    }
+    .showcase-tab.is-active::before {
+      background: var(--primary-base) !important;
+      height: 2px !important;
+    }
+    .showcase-tab-icon {
+      border-radius: 4px !important;
+      background: var(--bg-paper-solid) !important;
+      border: 1px solid var(--stroke-soft-200) !important;
+    }
+    .showcase-tab.is-active .showcase-tab-icon {
+      background: var(--primary-base) !important;
+      border-color: var(--primary-base) !important;
+      color: var(--primary-on-fill) !important;
+    }
+    .badge {
+      border-radius: 3px !important;
+    }
+    .badge-orange {
+      background: var(--primary-lighter) !important;
+      color: var(--primary-base) !important;
+      border: 1px solid var(--primary-alpha-24) !important;
+    }
+    .badge-green {
+      background: var(--success-lighter) !important;
+      color: var(--success-dark) !important;
+      border: 1px solid rgba(30, 86, 65, 0.24) !important;
+    }
+    .browser-stage {
+      background: var(--bg-weak-50) !important;
+      padding: 28px 28px 34px !important;
+    }
+    .browser-window,
+    .custom-window {
+      border-radius: var(--radius-lg) !important;
+      background: var(--bg-white-0) !important;
+      border: 1px solid var(--stroke-soft-200) !important;
+      box-shadow: var(--shadow-regular-md) !important;
+    }
+    .browser-chrome,
+    .custom-subbar {
+      background: var(--bg-weak-50) !important;
+      border-bottom-color: var(--stroke-soft-200) !important;
+    }
+    .browser-url {
+      border-radius: 4px !important;
+      background: var(--bg-paper-solid) !important;
+      border: 1px solid var(--stroke-soft-200) !important;
+    }
+    .ui-card {
+      border-radius: var(--radius-md) !important;
+      background: var(--bg-white-0) !important;
+      border: 1px solid var(--stroke-soft-200) !important;
+      box-shadow: var(--shadow-regular-xs) !important;
+    }
+    .ui-pro-chip {
+      border-radius: 3px !important;
+      background: var(--primary-lighter) !important;
+      color: var(--primary-base) !important;
+      border: 1px solid var(--primary-alpha-24) !important;
+    }
+    [data-theme="dark"] .ui-switch-track {
+      background: var(--primary-base) !important;
+      border-color: var(--primary-base) !important;
+    }
+    .ui-file-badge {
+      border-radius: 4px !important;
+      background: var(--primary-lighter) !important;
+      color: var(--primary-base) !important;
+      border: 1px solid var(--primary-alpha-24) !important;
+    }
+    .ui-progress-fill.is-orange {
+      background: var(--primary-base) !important;
+    }
+    .ui-btn-dark-solid {
+      border-radius: var(--radius-md) !important;
+      background: var(--primary-base) !important;
+      color: var(--primary-on-fill) !important;
+      border: 1px solid var(--primary-base) !important;
+    }
+    .ui-btn-dark-solid:hover {
+      background: var(--primary-darker) !important;
+    }
+    .browser-fade-veil {
+      background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg-white-0) 86%, transparent) 68%, var(--bg-white-0) 100%) !important;
+    }
+    .floating-cta-pill {
+      border-radius: var(--radius-lg) !important;
+      background: var(--bg-white-0) !important;
+      border: 1px solid var(--stroke-sub-300) !important;
+      box-shadow: var(--shadow-regular-md) !important;
+    }
+    .floating-cta-icon {
+      border-radius: 4px !important;
+      background: var(--primary-lighter) !important;
+      color: var(--primary-base) !important;
+      border: 1px solid var(--primary-alpha-24) !important;
+    }
+    .btn,
+    .btn-fancy-orange,
+    .btn-primary {
+      border-radius: var(--radius-md) !important;
+    }
+    .btn-fancy-orange {
+      background: var(--primary-base) !important;
+      border-color: var(--primary-base) !important;
+      color: var(--primary-on-fill) !important;
+      box-shadow: none !important;
+    }
+    .btn-fancy-orange:hover {
+      background: var(--primary-darker) !important;
+      border-color: var(--primary-darker) !important;
+    }
+
+    /* Section 2: Stacked Coverage Deck */
+    .section-inner {
+      padding: 40px 34px 42px !important;
+    }
+    .coverage-mobile-eyebrow,
+    .cb-pill,
+    .section-eyebrow-pill {
+      border-radius: 3px !important;
+      background: var(--primary-lighter) !important;
+      border: 1px solid var(--primary-alpha-24) !important;
+      color: var(--primary-base) !important;
+      box-shadow: none !important;
+    }
+    .cb-pill-badge {
+      border-radius: 2px !important;
+      background: var(--primary-base) !important;
+      color: var(--primary-on-fill) !important;
+    }
+    .title-h2,
+    .cb-title {
+      font-weight: 800 !important;
+      letter-spacing: -0.025em !important;
+    }
+    .company-pill-btn {
+      border-radius: var(--radius-md) !important;
+      background: var(--bg-weak-50) !important;
+      border: 1px solid var(--stroke-soft-200) !important;
+      box-shadow: none !important;
+    }
+    .company-pill-btn:hover {
+      border-color: var(--stroke-sub-300) !important;
+      background: var(--bg-paper-solid) !important;
+    }
+    .company-pill-btn.is-active {
+      border-color: var(--primary-base) !important;
+      background: var(--primary-lighter) !important;
+      color: var(--primary-base) !important;
+      box-shadow: none !important;
+    }
+    .pill-app-icon {
+      border-radius: 4px !important;
+    }
+
+    /* Section 3: 8 Flagship Company & Investor Hubs */
+    .cb-browse-link {
+      color: var(--primary-base) !important;
+    }
+    .cb-thumb {
+      border-radius: var(--radius-md) !important;
+      background: var(--bg-weak-50) !important;
+      border: 1px solid var(--stroke-soft-200) !important;
+    }
+    .cb-card:hover .cb-thumb {
+      border-color: var(--primary-alpha-24) !important;
+      background: var(--primary-lighter) !important;
+    }
+    .cb-bottom-fade {
+      background: linear-gradient(to bottom, transparent 0%, var(--bg-white-0) 100%) !important;
+    }
+    .cb-float-cta {
+      border-radius: var(--radius-md) !important;
+      background: var(--primary-base) !important;
+      color: var(--primary-on-fill) !important;
+      border: 1px solid var(--primary-base) !important;
+      box-shadow: var(--shadow-regular-md) !important;
+    }
+    .cb-float-cta:hover {
+      background: var(--primary-darker) !important;
+    }
+    .cb-float-cta-muted {
+      color: color-mix(in srgb, var(--primary-on-fill) 78%, transparent) !important;
+    }
+
+    /* Section 4: Customizer & Subscription Window */
+    .preview-pane {
+      background: var(--bg-weak-50) !important;
+    }
+    .preview-form-box {
+      border-radius: var(--radius-lg) !important;
+      background: var(--bg-white-0) !important;
+      border: 1px solid var(--stroke-soft-200) !important;
+    }
+    .preview-lock-circle {
+      border-radius: var(--radius-md) !important;
+      background: var(--primary-lighter) !important;
+      border: 1px solid var(--primary-alpha-24) !important;
+      color: var(--primary-base) !important;
+    }
+    .code-file-tab.is-active {
+      color: var(--primary-base) !important;
+      border-bottom-color: var(--primary-base) !important;
+    }
+
+    /* Footer */
+    footer {
+      max-width: 1132px;
+      margin: 0 auto 36px;
+      padding: 0 16px;
+    }
+    footer .framed {
+      border-radius: var(--radius-lg) !important;
+      background: var(--bg-white-0) !important;
+    }
+    .footer-inner {
+      padding: 28px 34px 0 !important;
+    }
+    .disclaimer {
+      border-radius: var(--radius-sm) !important;
+      background: var(--bg-weak-50) !important;
+      border: 1px solid var(--stroke-soft-200) !important;
+      border-left: 3px solid var(--primary-base) !important;
+    }
+    .footer-ruler-line::before,
+    .footer-ruler-line::after {
+      display: none !important;
+    }
+    .footer-wordmark-text {
+      stroke: color-mix(in srgb, var(--stroke-sub-300) 76%, transparent) !important;
+    }
+    html[data-theme="dark"] .footer-wordmark-text {
+      stroke: rgba(242, 236, 225, 0.14) !important;
+    }
+    .footer-wordmark-fade {
+      background: linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--bg-white-0) 78%, transparent) 72%, var(--bg-white-0) 100%) !important;
+    }
+
+    /* Modals & Command Search Dialog */
+    .command-dialog,
+    .reader-modal {
+      border-radius: var(--radius-lg) !important;
+      background: var(--bg-white-0) !important;
+      border: 1px solid var(--stroke-soft-200) !important;
+    }
+    .command-item {
+      border-radius: var(--radius-md) !important;
+    }
+
+    @media (max-width: 720px) {
+      .site-header .header-inner {
+        border-radius: 0 !important;
+      }
+      main#top {
+        padding: 12px 12px 24px;
+        gap: 16px;
+      }
+      footer {
+        padding: 0 12px;
+        margin-bottom: 24px;
+      }
+      .hero-inner {
+        padding: 28px 18px 28px !important;
+      }
+      .hero-trust-chip {
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        border-radius: 0 !important;
+      }
+      .section-inner {
+        padding: 26px 16px 28px !important;
+      }
+      .browser-stage {
+        padding: 16px 12px 20px !important;
+      }
+      .footer-inner {
+        padding: 22px 16px 0 !important;
+      }
+      .mobile-sub-banner {
+        border-radius: var(--radius-md) !important;
+        background: var(--bg-white-0) !important;
+        border-color: var(--stroke-soft-200) !important;
+      }
+    }
   </style>
 </head>
 <body>
   <!-- ==================== 1. Exact AlignUI Announcement Bar ==================== -->
   <div class="announcement-bar">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f2552c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#DE6876" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
     <span data-i18n="annText">最新全景研报：Alphabet &amp; Google 20 大核心高管深度解构</span>
     <span class="announcement-sep" style="opacity:0.35;" aria-hidden="true">·</span>
     <button type="button" class="announcement-cta" data-open="google-20-executives" data-i18n="annCta">立即阅读 →</button>
@@ -2124,7 +2669,7 @@
     <!-- Screenshot 1 Mobile Sub-Banner Pill (Visible only <=720px) -->
     <button type="button" class="mobile-sub-banner" data-open="google-20-executives">
       <span style="display:inline-flex;align-items:center;gap:9px;min-width:0;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f2552c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--primary-base)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
         <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" data-i18n-html="mobileSubBanner">最新深度研报：<strong>Google 20 大高管图谱</strong>已上线！</span>
       </span>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -2194,11 +2739,11 @@
           <!-- Twin Focus Markers (Mirrors "Built for React · Styled with TailwindCSS") -->
           <div class="hero-markers">
             <span class="hero-marker-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#335cff" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--primary-base)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
               <span data-i18n-html="heroMarker1">专注 <strong>长期基本面</strong></span>
             </span>
             <span class="hero-marker-item">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f2552c" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--success-base)" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               <span data-i18n-html="heroMarker2">坚守 <strong>安全边际</strong></span>
             </span>
           </div>
@@ -2314,28 +2859,28 @@
 
           <div class="company-pills-wrap" id="deck-company-pills">
             <button type="button" class="company-pill-btn is-active" data-deck-company="biz">
-              <span class="pill-app-icon" style="background:#1fc16b;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 2.5 7.5a.75.75 0 0 0 .35 1.42h18.3a.75.75 0 0 0 .35-1.42L12 2.5ZM5 11v7h2.5v-7H5Zm5.75 0v7h2.5v-7h-2.5ZM16.5 11v7H19v-7h-2.5ZM3 19.5a1 1 0 0 0 0 2h18a1 1 0 1 0 0-2H3Z"/></svg></span>
+              <span class="pill-app-icon" style="background:#1E5641;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 2.5 7.5a.75.75 0 0 0 .35 1.42h18.3a.75.75 0 0 0 .35-1.42L12 2.5ZM5 11v7h2.5v-7H5Zm5.75 0v7h2.5v-7h-2.5ZM16.5 11v7H19v-7h-2.5ZM3 19.5a1 1 0 0 0 0 2h18a1 1 0 1 0 0-2H3Z"/></svg></span>
               <span data-i18n="catBiz">商业模式</span>
               <span class="badge badge-green">NEW</span>
             </button>
             <button type="button" class="company-pill-btn" data-deck-company="prod">
-              <span class="pill-app-icon" style="background:#f2552c;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 7V6a4.5 4.5 0 0 1 9 0v1h2.25A2.25 2.25 0 0 1 21 9.25v9.5A3.25 3.25 0 0 1 17.75 22H6.25A3.25 3.25 0 0 1 3 18.75v-9.5A2.25 2.25 0 0 1 5.25 7H7.5Zm2 0h5V6a2.5 2.5 0 0 0-5 0v1Z"/></svg></span>
+              <span class="pill-app-icon" style="background:#8B1E2E;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 7V6a4.5 4.5 0 0 1 9 0v1h2.25A2.25 2.25 0 0 1 21 9.25v9.5A3.25 3.25 0 0 1 17.75 22H6.25A3.25 3.25 0 0 1 3 18.75v-9.5A2.25 2.25 0 0 1 5.25 7H7.5Zm2 0h5V6a2.5 2.5 0 0 0-5 0v1Z"/></svg></span>
               <span data-i18n="catProd">产品与服务</span>
             </button>
             <button type="button" class="company-pill-btn" data-deck-company="exec">
-              <span class="pill-app-icon" style="background:#7d52f4;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.25"/><path d="M4.2 19.5c.6-3.7 3.7-6 7.8-6s7.2 2.3 7.8 6a1.5 1.5 0 0 1-1.48 1.75H5.68A1.5 1.5 0 0 1 4.2 19.5Z"/></svg></span>
+              <span class="pill-app-icon" style="background:#354F63;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.25"/><path d="M4.2 19.5c.6-3.7 3.7-6 7.8-6s7.2 2.3 7.8 6a1.5 1.5 0 0 1-1.48 1.75H5.68A1.5 1.5 0 0 1 4.2 19.5Z"/></svg></span>
               <span data-i18n="catExec">高管与董事</span>
             </button>
             <button type="button" class="company-pill-btn" data-deck-company="culture">
-              <span class="pill-app-icon" style="background:#335cff;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 4.5 5.6v5.7c0 5.05 3.22 9.6 7.5 11.2 4.28-1.6 7.5-6.15 7.5-11.2V5.6L12 2.5Zm3.53 7.53-4.2 4.2a1 1 0 0 1-1.41 0l-1.95-1.95a1 1 0 1 1 1.41-1.41l1.25 1.24 3.49-3.49a1 1 0 0 1 1.41 1.41Z"/></svg></span>
+              <span class="pill-app-icon" style="background:#1E5641;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 4.5 5.6v5.7c0 5.05 3.22 9.6 7.5 11.2 4.28-1.6 7.5-6.15 7.5-11.2V5.6L12 2.5Zm3.53 7.53-4.2 4.2a1 1 0 0 1-1.41 0l-1.95-1.95a1 1 0 1 1 1.41-1.41l1.25 1.24 3.49-3.49a1 1 0 0 1 1.41 1.41Z"/></svg></span>
               <span data-i18n="catCulture">企业文化</span>
             </button>
             <button type="button" class="company-pill-btn" data-deck-company="fin">
-              <span class="pill-app-icon" style="background:#0ea5e9;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3a1 1 0 0 1 1 1v2.25h.75A1.75 1.75 0 0 1 12 8v7a1.75 1.75 0 0 1-1.75 1.75H9.5V20a1 1 0 1 1-2 0v-3.25h-.75A1.75 1.75 0 0 1 5 15V8a1.75 1.75 0 0 1 1.75-1.75h.75V4a1 1 0 0 1 1-1Zm8 2a1 1 0 0 1 1 1v3.25h.75A1.75 1.75 0 0 1 20 11v5a1.75 1.75 0 0 1-1.75 1.75h-.75V20a1 1 0 1 1-2 0v-2.25h-.75A1.75 1.75 0 0 1 13 16v-5a1.75 1.75 0 0 1 1.75-1.75h.75V6a1 1 0 0 1 1-1Z"/></svg></span>
+              <span class="pill-app-icon" style="background:#354F63;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3a1 1 0 0 1 1 1v2.25h.75A1.75 1.75 0 0 1 12 8v7a1.75 1.75 0 0 1-1.75 1.75H9.5V20a1 1 0 1 1-2 0v-3.25h-.75A1.75 1.75 0 0 1 5 15V8a1.75 1.75 0 0 1 1.75-1.75h.75V4a1 1 0 0 1 1-1Zm8 2a1 1 0 0 1 1 1v3.25h.75A1.75 1.75 0 0 1 20 11v5a1.75 1.75 0 0 1-1.75 1.75h-.75V20a1 1 0 1 1-2 0v-2.25h-.75A1.75 1.75 0 0 1 13 16v-5a1.75 1.75 0 0 1 1.75-1.75h.75V6a1 1 0 0 1 1-1Z"/></svg></span>
               <span data-i18n="catFin">财报分析</span>
             </button>
             <button type="button" class="company-pill-btn" data-deck-company="investor">
-              <span class="pill-app-icon" style="background:#fb3748;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c.48 0 .9.31 1.05.77l1.82 5.45 5.45 1.82a1.1 1.1 0 0 1 0 2.09l-5.45 1.82-1.82 5.45a1.1 1.1 0 0 1-2.09 0l-1.82-5.45-5.45-1.82a1.1 1.1 0 0 1 0-2.09l5.45-1.82 1.82-5.45c.14-.46.56-.77 1.04-.77Z"/></svg></span>
+              <span class="pill-app-icon" style="background:#9A6721;"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c.48 0 .9.31 1.05.77l1.82 5.45 5.45 1.82a1.1 1.1 0 0 1 0 2.09l-5.45 1.82-1.82 5.45a1.1 1.1 0 0 1-2.09 0l-1.82-5.45-5.45-1.82a1.1 1.1 0 0 1 0-2.09l5.45-1.82 1.82-5.45c.14-.46.56-.77 1.04-.77Z"/></svg></span>
               <span data-i18n="catInvestor">知名投资人</span>
             </button>
           </div>
@@ -2905,7 +3450,7 @@
       // Multi-Page Stacked Deck Data (6 Research Dimensions × 3 Real Uploaded HTML Pages)
       const DECK_COMPANIES = {
         biz: {
-          name: '商业模式', enName: 'Business Model', color: '#1fc16b', catUrl: './blocks.html?cat=biz',
+          name: '商业模式', enName: 'Business Model', color: '#1E5641', catUrl: './blocks.html?cat=biz',
           icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 2.5 7.5a.75.75 0 0 0 .35 1.42h18.3a.75.75 0 0 0 .35-1.42L12 2.5ZM5 11v7h2.5v-7H5Zm5.75 0v7h2.5v-7h-2.5ZM16.5 11v7H19v-7h-2.5ZM3 19.5a1 1 0 0 0 0 2h18a1 1 0 1 0 0-2H3Z"/></svg>',
           pages: [
             { short: '谷歌商业模式', enShort: 'Google Model', title: '谷歌 Alphabet 商业模式架构深度拆解', enTitle: 'Alphabet Business Model Architecture', desc: '搜索现金牛、自研 TPU 算力成本壁垒与云服务 AI 商业闭环全景拆解。', enDesc: 'Search cash cow, custom TPU cost moat, and full-stack AI cloud economics.', url: './reports/drv_google_03.html' },
@@ -2914,7 +3459,7 @@
           ]
         },
         prod: {
-          name: '产品与服务', enName: 'Products & Services', color: '#f2552c', catUrl: './blocks.html?cat=prod',
+          name: '产品与服务', enName: 'Products & Services', color: '#8B1E2E', catUrl: './blocks.html?cat=prod',
           icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 7V6a4.5 4.5 0 0 1 9 0v1h2.25A2.25 2.25 0 0 1 21 9.25v9.5A3.25 3.25 0 0 1 17.75 22H6.25A3.25 3.25 0 0 1 3 18.75v-9.5A2.25 2.25 0 0 1 5.25 7H7.5Zm2 0h5V6a2.5 2.5 0 0 0-5 0v1Z"/></svg>',
           pages: [
             { short: '谷歌 12 款产品', enShort: 'Google 12 Hub', title: 'Alphabet & Google 全线 12 款核心产品商业中枢', enTitle: 'Google 12 Core Products Commercial Hub', desc: 'Search、YouTube、Ads、Cloud、Gemini 等 12 大核心产品交互式深度研报中枢。', enDesc: 'Interactive 12-product commercial hub covering Search, YouTube, Cloud & Gemini.', url: './reports/drv_google_09.html' },
@@ -2923,7 +3468,7 @@
           ]
         },
         exec: {
-          name: '高管与董事', enName: 'Executives & Board', color: '#7d52f4', catUrl: './blocks.html?cat=exec',
+          name: '高管与董事', enName: 'Executives & Board', color: '#354F63', catUrl: './blocks.html?cat=exec',
           icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.25"/><path d="M4.2 19.5c.6-3.7 3.7-6 7.8-6s7.2 2.3 7.8 6a1.5 1.5 0 0 1-1.48 1.75H5.68A1.5 1.5 0 0 1 4.2 19.5Z"/></svg>',
           pages: [
             { short: '谷歌 20 大高管', enShort: 'Google 20 Execs', title: 'Alphabet & Google 20 大核心高管全景深度研报', enTitle: 'Google 20 Senior Executives Dossier', desc: '不设 COO 架构下的 20 位核心业务掌门人权力版图、薪酬激励与资本配置。', enDesc: 'Flat non-COO org chart, 20 core leaders, TSR incentives & AI capex.', url: './reports/Google_20_Senior_Executives.single.html' },
@@ -2932,7 +3477,7 @@
           ]
         },
         culture: {
-          name: '企业文化', enName: 'Corporate Culture', color: '#335cff', catUrl: './blocks.html?cat=culture',
+          name: '企业文化', enName: 'Corporate Culture', color: '#1E5641', catUrl: './blocks.html?cat=culture',
           icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5 4.5 5.6v5.7c0 5.05 3.22 9.6 7.5 11.2 4.28-1.6 7.5-6.15 7.5-11.2V5.6L12 2.5Zm3.53 7.53-4.2 4.2a1 1 0 0 1-1.41 0l-1.95-1.95a1 1 0 1 1 1.41-1.41l1.25 1.24 3.49-3.49a1 1 0 0 1 1.41 1.41Z"/></svg>',
           pages: [
             { short: '奥驰亚企业文化', enShort: 'Altria Culture', title: '奥驰亚集团 Altria 企业文化与组织架构深度研报', enTitle: 'Altria Corporate Culture & Organization', desc: '5,900 人极简控股中台、人均创收 $3.41M 与连续 57 年加息组织纪律。', enDesc: '5,900-staff lean hub, $3.41M rev/employee & 57-year dividend streak.', url: './reports/Altria_Corporate_Culture_Analysis.html' },
@@ -2941,7 +3486,7 @@
           ]
         },
         fin: {
-          name: '财报分析', enName: 'Financial Analysis', color: '#0ea5e9', catUrl: './blocks.html?cat=fin',
+          name: '财报分析', enName: 'Financial Analysis', color: '#354F63', catUrl: './blocks.html?cat=fin',
           icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3a1 1 0 0 1 1 1v2.25h.75A1.75 1.75 0 0 1 12 8v7a1.75 1.75 0 0 1-1.75 1.75H9.5V20a1 1 0 1 1-2 0v-3.25h-.75A1.75 1.75 0 0 1 5 15V8a1.75 1.75 0 0 1 1.75-1.75h.75V4a1 1 0 0 1 1-1Zm8 2a1 1 0 0 1 1 1v3.25h.75A1.75 1.75 0 0 1 20 11v5a1.75 1.75 0 0 1-1.75 1.75h-.75V20a1 1 0 1 1-2 0v-2.25h-.75A1.75 1.75 0 0 1 13 16v-5a1.75 1.75 0 0 1 1.75-1.75h.75V6a1 1 0 0 1 1-1Z"/></svg>',
           pages: [
             { short: 'Costco 财报', enShort: 'Costco FY26', title: 'Costco 好市多 FY2026 $303.15B 12 大板块全景拆解', enTitle: 'Costco FY2026 $303.15B Financial Hub', desc: '92.9% 续费率会员费纯利结构、极简 SKU 库存周转与 12 大业务财报拆解。', enDesc: '$303.15B revenue, membership fee pure-profit engine & 12-segment model.', url: './reports/drv_cost_01.html' },
@@ -2950,7 +3495,7 @@
           ]
         },
         investor: {
-          name: '知名投资人', enName: 'Famous Investors', color: '#fb3748', catUrl: './blocks.html?cat=investor',
+          name: '知名投资人', enName: 'Famous Investors', color: '#9A6721', catUrl: './blocks.html?cat=investor',
           icon: '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c.48 0 .9.31 1.05.77l1.82 5.45 5.45 1.82a1.1 1.1 0 0 1 0 2.09l-5.45 1.82-1.82 5.45a1.1 1.1 0 0 1-2.09 0l-1.82-5.45-5.45-1.82a1.1 1.1 0 0 1 0-2.09l5.45-1.82 1.82-5.45c.14-.46.56-.77 1.04-.77Z"/></svg>',
           pages: [
             { short: '史蒂夫·乔布斯', enShort: 'Steve Jobs', title: '史蒂夫·乔布斯 (1955–2011) 深度商业研究报告', enTitle: 'Steve Jobs (1955–2011) Monograph', desc: 'Apple 2×2 救亡四宫格、2.2% 极简研发杠杆与全栈闭环商业逆转复盘。', enDesc: 'Apple 2×2 turnaround, 2.2% R&D leverage & whole-widget moat.', url: './reports/steve_jobs_1955_2011_15.html' },
@@ -3501,7 +4046,7 @@
             SJ: () => wrap('linear-gradient(155deg,#3f3f46,#18181b)', jobsSvg, 'rgba(255,255,255,0.14)'),
             '01': () => wrap('#171717', appleSvg, 'rgba(255,255,255,0.12)'),
             '02': () => wrap('linear-gradient(155deg,#3f3f46,#18181b)', jobsSvg, 'rgba(255,255,255,0.14)'),
-            '03': () => wrap('linear-gradient(135deg,#f2552c,#ea580c)', `<svg width="${Math.round(sz*0.52)}" height="${Math.round(sz*0.52)}" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2l2.6 6.8L21 12l-6.4 3.2L12 22l-2.6-6.8L3 12l6.4-3.2L12 2z"/></svg>`, 'rgba(242,85,44,0.25)')
+            '03': () => wrap('linear-gradient(135deg,#8B1E2E,#6B1522)', `<svg width="${Math.round(sz*0.52)}" height="${Math.round(sz*0.52)}" viewBox="0 0 24 24" fill="#ffffff"><path d="M12 2l2.6 6.8L21 12l-6.4 3.2L12 22l-2.6-6.8L3 12l6.4-3.2L12 2z"/></svg>`, 'rgba(139,30,46,0.22)')
           };
           return (map[code] ? map[code]() : wrap('var(--bg-weak-50)', `<span style="font-size:11px;font-weight:700;color:var(--text-strong-950);">${code}</span>`));
         };
@@ -3658,7 +4203,7 @@
                 <div style="font-size:0.96rem;font-weight:600;color:var(--text-strong-950);margin-bottom:4px;">${d.centerCard.title}</div>
                 <div class="paragraph-xs">${d.centerCard.sub}</div>
                 <div class="ui-divider-dashed" style="margin:13px 0;"></div>
-                <div class="ui-field-label">${d.centerCard.fieldLabel} <span style="color:#f2552c;">*</span></div>
+                <div class="ui-field-label">${d.centerCard.fieldLabel} <span style="color:var(--primary-base);">*</span></div>
                 <div class="ui-field-box" style="cursor:pointer;" data-open-url="${d.reportUrl}">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" style="flex-shrink:0;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
                   <span style="overflow:hidden;text-overflow:ellipsis;">${d.centerCard.fieldVal}</span>
@@ -4486,7 +5031,7 @@ function revealVisible(){
 }
 if(!rm&&'IntersectionObserver' in window){
   var cols=isMob?3:4;
-  var step=isMob?45:55;
+  var step=isMob?30:35;
   var io=new IntersectionObserver(function(es){
     es.forEach(function(x){
       if(x.isIntersecting){
@@ -4494,10 +5039,11 @@ if(!rm&&'IntersectionObserver' in window){
         io.unobserve(x.target);
       }
     });
-  },{threshold:0.02,rootMargin:'0px 0px 40px 0px'});
+  },{threshold:0.02,rootMargin:'0px 0px 80px 0px'});
   els.forEach(function(e,i){
     e.classList.add('am-reveal');
-    e.style.setProperty('--am-d',((i%cols)*step)+'ms');
+    var idx=e.classList.contains('cb-card')&&e.parentNode?[].indexOf.call(e.parentNode.children,e):i;
+    e.style.setProperty('--am-d',((idx%cols)*step)+'ms');
     io.observe(e);
   });
   requestAnimationFrame(revealVisible);
