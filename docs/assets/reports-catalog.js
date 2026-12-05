@@ -6270,7 +6270,10 @@ window.ANAN_REPORTS_CATALOG = {
         "fin"
       ],
       "isNew": true,
-      "featured": true
+      "featured": true,
+      "seriesId": "orcl-special",
+      "seriesZh": "专题与季度研报",
+      "seriesEn": "Thematic & Quarterly"
     },
     {
       "entity": "orcl",
@@ -6281,7 +6284,10 @@ window.ANAN_REPORTS_CATALOG = {
         "fin",
         "biz"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "orcl-special",
+      "seriesZh": "专题与季度研报",
+      "seriesEn": "Thematic & Quarterly"
     },
     {
       "entity": "orcl",
@@ -6292,7 +6298,10 @@ window.ANAN_REPORTS_CATALOG = {
         "fin",
         "biz"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "orcl-special",
+      "seriesZh": "专题与季度研报",
+      "seriesEn": "Thematic & Quarterly"
     },
     {
       "entity": "orcl",
@@ -6303,7 +6312,10 @@ window.ANAN_REPORTS_CATALOG = {
         "fin",
         "biz"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "orcl-special",
+      "seriesZh": "专题与季度研报",
+      "seriesEn": "Thematic & Quarterly"
     },
     {
       "entity": "orcl",
@@ -6314,7 +6326,140 @@ window.ANAN_REPORTS_CATALOG = {
         "fin",
         "biz"
       ],
-      "isNew": true
+      "isNew": true,
+      "seriesId": "orcl-special",
+      "seriesZh": "专题与季度研报",
+      "seriesEn": "Thematic & Quarterly"
+    },
+    {
+      "entity": "orcl",
+      "file": "orcl_fy2017.html",
+      "zhTitle": "甲骨文 Oracle FY2017 年报深度分析：并表 NetSuite $93 亿、云转型拐点与 $661 亿海外现金困局",
+      "enTitle": "Oracle FY2017 10-K Deep Dive · $9.3B NetSuite Merger, Cloud Inflection & $66.1B Offshore Cash",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "orcl-10yr-fin",
+      "seriesZh": "十年年报 (FY17–26)",
+      "seriesEn": "10-Yr 10-K (FY17–26)"
+    },
+    {
+      "entity": "orcl",
+      "file": "orcl_fy2018.html",
+      "zhTitle": "甲骨文 Oracle FY2018 年报深度分析：TCJA 税改 $90.7 亿一次性冲击、报表口径重组与现金大解封",
+      "enTitle": "Oracle FY2018 10-K Deep Dive · $9.07B TCJA Tax Shock, Segment Reclassification & Cash Unlock",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "orcl-10yr-fin",
+      "seriesZh": "十年年报 (FY17–26)",
+      "seriesEn": "10-Yr 10-K (FY17–26)"
+    },
+    {
+      "entity": "orcl",
+      "file": "orcl_fy2019.html",
+      "zhTitle": "甲骨文 Oracle FY2019 年报深度分析：史诗级 $366 亿闪电回购、净现金转净负债与 ASC 606 首曝 $362 亿 RPO",
+      "enTitle": "Oracle FY2019 10-K Deep Dive · Historic $36.6B Buyback Blitz, Net Debt Shift & $36.2B RPO Debut",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "orcl-10yr-fin",
+      "seriesZh": "十年年报 (FY17–26)",
+      "seriesEn": "10-Yr 10-K (FY17–26)"
+    },
+    {
+      "entity": "orcl",
+      "file": "orcl_fy2020.html",
+      "zhTitle": "甲骨文 Oracle FY2020 年报深度分析：新冠疫情压力测试、云占比首破 70% 与 $200 亿低息发债囤粮",
+      "enTitle": "Oracle FY2020 10-K Deep Dive · COVID-19 Stress Test, 70% Recurring Mix & $20B Bond Issuance",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "orcl-10yr-fin",
+      "seriesZh": "十年年报 (FY17–26)",
+      "seriesEn": "10-Yr 10-K (FY17–26)"
+    },
+    {
+      "entity": "orcl",
+      "file": "orcl_fy2021.html",
+      "zhTitle": "甲骨文 Oracle FY2021 年报深度分析：37.6% 十年营业利润率巅峰、营收破 $400 亿与迁都奥斯汀",
+      "enTitle": "Oracle FY2021 10-K Deep Dive · Peak 37.6% Operating Margin, $40.5B Breakout & Austin HQ Move",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "orcl-10yr-fin",
+      "seriesZh": "十年年报 (FY17–26)",
+      "seriesEn": "10-Yr 10-K (FY17–26)"
+    },
+    {
+      "entity": "orcl",
+      "file": "orcl_fy2022.html",
+      "zhTitle": "甲骨文 Oracle FY2022 年报深度分析：HP $47.1 亿诉讼重击、股东权益转负 -$62 亿与 $283 亿押注 Cerner",
+      "enTitle": "Oracle FY2022 10-K Deep Dive · $4.71B HP Litigation Hit, -$6.2B Negative Equity & $28.3B Cerner Bet",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "orcl-10yr-fin",
+      "seriesZh": "十年年报 (FY17–26)",
+      "seriesEn": "10-Yr 10-K (FY17–26)"
+    },
+    {
+      "entity": "orcl",
+      "file": "orcl_fy2023.html",
+      "zhTitle": "甲骨文 Oracle FY2023 年报深度分析：Cerner 并表引爆 +17.7% 十年最大增速、$905 亿债务峰值与生成式 AI 启航",
+      "enTitle": "Oracle FY2023 10-K Deep Dive · Cerner +17.7% Revenue Leap, $90.5B Debt & GenAI Infrastructure Dawn",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "orcl-10yr-fin",
+      "seriesZh": "十年年报 (FY17–26)",
+      "seriesEn": "10-Yr 10-K (FY17–26)"
+    },
+    {
+      "entity": "orcl",
+      "file": "orcl_fy2024.html",
+      "zhTitle": "甲骨文 Oracle FY2024 年报深度分析：多云数据库世纪破壁、RPO 飙升至 $979 亿与 FCF 重返 $118 亿",
+      "enTitle": "Oracle FY2024 10-K Deep Dive · MultiCloud Breakthrough, $97.9B RPO Surge & $11.8B FCF Rebound",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "orcl-10yr-fin",
+      "seriesZh": "十年年报 (FY17–26)",
+      "seriesEn": "10-Yr 10-K (FY17–26)"
+    },
+    {
+      "entity": "orcl",
+      "file": "orcl_fy2025.html",
+      "zhTitle": "甲骨文 Oracle FY2025 年报深度分析：AI 资本开支狂飙至 $212 亿、FCF 数十年首转负与星际之门启幕",
+      "enTitle": "Oracle FY2025 10-K Deep Dive · $21.2B AI CapEx Surge, Negative FCF Inflection & Stargate Launch",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "orcl-10yr-fin",
+      "seriesZh": "十年年报 (FY17–26)",
+      "seriesEn": "10-Yr 10-K (FY17–26)"
+    },
+    {
+      "entity": "orcl",
+      "file": "orcl_fy2026.html",
+      "zhTitle": "甲骨文 Oracle FY2026 年报深度分析：云营收首破 50% 大关、$6,380 亿 RPO 核爆与 -$237 亿扩产阵痛",
+      "enTitle": "Oracle FY2026 10-K Deep Dive · 50.5% Cloud Majority, $638B RPO Shockwave & -$23.7B FCF Crucible",
+      "cats": [
+        "fin"
+      ],
+      "isNew": true,
+      "seriesId": "orcl-10yr-fin",
+      "seriesZh": "十年年报 (FY17–26)",
+      "seriesEn": "10-Yr 10-K (FY17–26)"
     },
     {
       "entity": "sap",
