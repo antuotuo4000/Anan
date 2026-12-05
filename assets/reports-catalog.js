@@ -6288,8 +6288,8 @@ window.ANAN_REPORTS_CATALOG = {
     {
       "entity": "qqq",
       "file": "drv_qqq_01.html",
-      "zhTitle": "纳斯达克 100 ETF (Invesco QQQ) 及 48 家核心成分股深度研报中枢（苹果·英伟达·微软·美光·SpaceX·Anthropic等）",
-      "enTitle": "Invesco QQQ (Nasdaq-100) & 48 Core Constituents Interactive Monograph Hub",
+      "zhTitle": "纳斯达克 100 ETF (Invesco QQQ) 及全部 100 家成分股深度研报中枢（含 12/21 快进 Anthropic · 共 102 份）",
+      "enTitle": "Invesco QQQ (Nasdaq-100) & All 100 Constituents Interactive Monograph Hub (102 Reports)",
       "cats": [
         "biz",
         "prod",
