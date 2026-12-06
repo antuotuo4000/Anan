@@ -2959,6 +2959,19 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "meituan",
+      "file": "drv_meituan_18.html",
+      "zhTitle": "美团 24 家核心投资与并购公司深度研报中枢（智谱AI·宇树·Kimi·理想汽车·蜜雪·古茗·叮咚买菜等）",
+      "enTitle": "Meituan 24 Invested & Acquired Companies Hub (Zhipu · Unitree · Kimi · Li Auto · Mixue · Guming · Dingdong)",
+      "cats": [
+        "biz",
+        "fin",
+        "investor"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "meta",
       "file": "drv_meta_01.html",
       "zhTitle": "Meta企业文化与组织操作系统图谱：创始人锁权、极致扁平与战时算力",
