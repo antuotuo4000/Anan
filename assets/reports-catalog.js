@@ -6294,6 +6294,18 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "apple",
+      "file": "drv_aapl_08.html",
+      "zhTitle": "苹果公司 Apple Inc. (AAPL) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "Apple Inc. (AAPL) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "google",
       "file": "drv_google_10.html",
       "zhTitle": "谷歌母公司 Alphabet / Google (GOOGL) 深度商业分析与组织架构研究报告（MUI 数据中心）",
