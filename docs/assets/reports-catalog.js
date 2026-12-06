@@ -6300,6 +6300,19 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "spy",
+      "file": "drv_spy_03.html",
+      "zhTitle": "标普 500 ETF (SPDR SPY) 及全部 500 家成分股深度研报中枢（11 大 GICS 行业全覆盖 · 共 501 份）",
+      "enTitle": "SPDR S&P 500 ETF (SPY) & All 500 Constituents Interactive Monograph Hub (501 Reports)",
+      "cats": [
+        "biz",
+        "prod",
+        "fin"
+      ],
+      "isNew": true,
+      "featured": true
+    },
+    {
       "entity": "qqq",
       "file": "drv_qqq_01.html",
       "zhTitle": "纳斯达克 100 ETF (Invesco QQQ) 及全部 100 家成分股深度研报中枢（含 12/21 快进 Anthropic · 共 102 份）",
