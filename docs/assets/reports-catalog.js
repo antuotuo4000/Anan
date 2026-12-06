@@ -5305,6 +5305,17 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "msft",
+      "file": "drv_msft_11.html",
+      "zhTitle": "微软 Microsoft (MSFT) 近十年 41 季度财报全景中枢（FY2017 Q1–FY2027 Q1 · 49.8% 营利率巅峰 · Azure +48%）",
+      "enTitle": "Microsoft 10-Year 41-Quarter Financial Hub (FY17 Q1–FY27 Q1 · 49.8% OpM · Azure +48%)",
+      "cats": [
+        "fin"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "mu",
       "file": "drv_mu_01.html",
       "zhTitle": "Micron 美光科技全产品与服务 10 大板块深度研报中枢（FY2026 $133.19B 全景拆解）",
