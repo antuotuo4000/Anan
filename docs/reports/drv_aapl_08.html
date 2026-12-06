@@ -662,13 +662,34 @@
       background: var(--bg-canvas-elevated);
     }
     .q-yr-label {
+      width: 100%;
       font-size: 0.7rem;
       font-weight: 800;
-      color: var(--text-muted);
+      color: var(--text-primary);
       letter-spacing: 0.04em;
       text-align: center;
-      padding-bottom: 4px;
+      padding: 3px 4px 4px;
+      margin: 0;
+      border: 1px solid transparent;
       border-bottom: 1px solid var(--divider);
+      border-radius: var(--radius-sm, 4px);
+      background: transparent;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .q-yr-label:hover {
+      border-color: var(--accent-primary, var(--mui-primary-main));
+      color: var(--accent-primary, var(--mui-primary-main));
+      background: var(--bg-hover);
+    }
+    .q-yr-label.active {
+      background: var(--accent-primary, var(--mui-primary-main));
+      border-color: var(--accent-primary, var(--mui-primary-main));
+      color: var(--text-inverse, #FFFFFF);
+    }
+    .q-yr-col.is-fy-active {
+      border-color: var(--accent-primary, var(--mui-primary-main));
+      background: var(--accent-primary-soft, var(--bg-active));
     }
     .q-yr-pills {
       display: grid;
@@ -1252,7 +1273,7 @@
         <div class="ip-hub-top">
           <div class="ip-hub-title-group">
             <span class="mui-chip mui-chip-primary mono" id="bannerModeChip">VIEW · 10Y PANORAMA (40Q)</span>
-            <span class="ip-hub-heading" id="bannerHintText">点击下方 40 季度矩阵或柱状图任意柱体，即可瞬间钻取该季完整 SEC 深度分析</span>
+            <span class="ip-hub-heading" id="bannerHintText">点击下方任意年份（如 FY26）查看完整年报，点击 Q1–Q4 或柱体钻取单季深度分析</span>
           </div>
           <div class="ip-hub-controls">
             <button type="button" class="mui-btn" id="btnPrevQ">← 上一季</button>
@@ -1262,16 +1283,16 @@
         </div>
 
         <div class="q-matrix-grid-10" id="quarterMatrixGrid" role="group" aria-label="40 季度财报切换矩阵">
-          <div class="q-yr-col"><span class="q-yr-label mono">FY26</span><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY26Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY26Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY26Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY26Q4">Q4</button></div></div>
-          <div class="q-yr-col"><span class="q-yr-label mono">FY25</span><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY25Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY25Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY25Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY25Q4">Q4</button></div></div>
-          <div class="q-yr-col"><span class="q-yr-label mono">FY24</span><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY24Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY24Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY24Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY24Q4">Q4</button></div></div>
-          <div class="q-yr-col"><span class="q-yr-label mono">FY23</span><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY23Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY23Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY23Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY23Q4">Q4</button></div></div>
-          <div class="q-yr-col"><span class="q-yr-label mono">FY22</span><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY22Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY22Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY22Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY22Q4">Q4</button></div></div>
-          <div class="q-yr-col"><span class="q-yr-label mono">FY21</span><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY21Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY21Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY21Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY21Q4">Q4</button></div></div>
-          <div class="q-yr-col"><span class="q-yr-label mono">FY20</span><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY20Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY20Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY20Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY20Q4">Q4</button></div></div>
-          <div class="q-yr-col"><span class="q-yr-label mono">FY19</span><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY19Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY19Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY19Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY19Q4">Q4</button></div></div>
-          <div class="q-yr-col"><span class="q-yr-label mono">FY18</span><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY18Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY18Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY18Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY18Q4">Q4</button></div></div>
-          <div class="q-yr-col"><span class="q-yr-label mono">FY17</span><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY17Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY17Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY17Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY17Q4">Q4</button></div></div>
+          <div class="q-yr-col"><button type="button" class="q-yr-label mono" data-select-fy="FY2026" title="点击查看 FY2026 完整年报深度分析">FY26</button><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY26Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY26Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY26Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY26Q4">Q4</button></div></div>
+          <div class="q-yr-col"><button type="button" class="q-yr-label mono" data-select-fy="FY2025" title="点击查看 FY2025 完整年报深度分析">FY25</button><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY25Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY25Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY25Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY25Q4">Q4</button></div></div>
+          <div class="q-yr-col"><button type="button" class="q-yr-label mono" data-select-fy="FY2024" title="点击查看 FY2024 完整年报深度分析">FY24</button><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY24Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY24Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY24Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY24Q4">Q4</button></div></div>
+          <div class="q-yr-col"><button type="button" class="q-yr-label mono" data-select-fy="FY2023" title="点击查看 FY2023 完整年报深度分析">FY23</button><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY23Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY23Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY23Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY23Q4">Q4</button></div></div>
+          <div class="q-yr-col"><button type="button" class="q-yr-label mono" data-select-fy="FY2022" title="点击查看 FY2022 完整年报深度分析">FY22</button><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY22Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY22Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY22Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY22Q4">Q4</button></div></div>
+          <div class="q-yr-col"><button type="button" class="q-yr-label mono" data-select-fy="FY2021" title="点击查看 FY2021 完整年报深度分析">FY21</button><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY21Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY21Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY21Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY21Q4">Q4</button></div></div>
+          <div class="q-yr-col"><button type="button" class="q-yr-label mono" data-select-fy="FY2020" title="点击查看 FY2020 完整年报深度分析">FY20</button><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY20Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY20Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY20Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY20Q4">Q4</button></div></div>
+          <div class="q-yr-col"><button type="button" class="q-yr-label mono" data-select-fy="FY2019" title="点击查看 FY2019 完整年报深度分析">FY19</button><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY19Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY19Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY19Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY19Q4">Q4</button></div></div>
+          <div class="q-yr-col"><button type="button" class="q-yr-label mono" data-select-fy="FY2018" title="点击查看 FY2018 完整年报深度分析">FY18</button><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY18Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY18Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY18Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY18Q4">Q4</button></div></div>
+          <div class="q-yr-col"><button type="button" class="q-yr-label mono" data-select-fy="FY2017" title="点击查看 FY2017 完整年报深度分析">FY17</button><div class="q-yr-pills"><button type="button" class="q-pill mono" data-select-q="FY17Q1">Q1</button><button type="button" class="q-pill mono" data-select-q="FY17Q2">Q2</button><button type="button" class="q-pill mono" data-select-q="FY17Q3">Q3</button><button type="button" class="q-pill mono" data-select-q="FY17Q4">Q4</button></div></div>
         </div>
       </section>
 
@@ -1868,6 +1889,82 @@
       var Q_BY_ID = {};
       for (var _qi = 0; _qi < QUARTERS.length; _qi++) Q_BY_ID[QUARTERS[_qi].id] = QUARTERS[_qi];
 
+      var A_BY_ID = {};
+      for (var _ai = 0; _ai < ANNUALS.length; _ai++) A_BY_ID['FY' + ANNUALS[_ai].fy] = ANNUALS[_ai];
+
+      var ANNUAL_META = {
+        FY2017: {
+          era: 'era1',
+          tag_zh: '走出 FY16 回调重返增长 · AirPods 首秀与服务迈向 $30B',
+          tag_en: 'Return to Growth · AirPods Debut & $30B Services',
+          hl_zh: 'FY2017 是苹果重拾增长动能与生态扩张的起点之年：iPhone 7/7 Plus 双摄旗舰带动全年营收重返正增长（$229.23B），初代 AirPods 与 Apple Watch S3 引爆可穿戴赛道，服务年收入逼近 $30B（$29.98B，占比 13.1%），全年自由现金流达 $51.77B，奠定下一轮超级周期的装机底座。',
+          hl_en: 'FY2017 marked Apple’s return to growth ($229.23B) behind the dual-camera iPhone 7/7 Plus cycle, the debut of AirPods, and Services reaching $29.98B (13.1% mix) alongside $51.77B in annual FCF.'
+        },
+        FY2018: {
+          era: 'era1',
+          tag_zh: 'iPhone X 破千元价格带 · 登顶首个 $1T 市值与 TCJA 回购大潮',
+          tag_en: 'iPhone X $999 Reset · First $1T Market Cap & TCJA Buybacks',
+          hl_zh: 'FY2018 是苹果估值体系重构的里程碑财年：iPhone X 首次突破 $999 价格锚推动全年营收劲增 +15.9% 至 $265.60B，服务同比暴增 +32.6% 至 $39.75B；借美国 TCJA 税改红利，苹果单年狂掷 $72.74B 股票回购并宣布“净现金中性”战略，2018 年 8 月成为美股史上首家万亿美元市值公司。',
+          hl_en: 'iPhone X broke the $999 ASP ceiling, lifting FY18 revenue +15.9% to $265.60B and Services +32.6% to $39.75B; post-TCJA tax reform catalyzed $72.74B in buybacks and made Apple the first $1T U.S. company.'
+        },
+        FY2019: {
+          era: 'era1',
+          tag_zh: '大中华区逆风下生态扛压 · 首披露服务高毛利与可穿戴暴增 41%',
+          tag_en: 'Ecosystem Resilience Amid China Headwind · Wearables +41%',
+          hl_zh: '面对中美贸易摩擦与换机周期拉长导致 iPhone 全年下滑 13.7%（总营收微降 -2.0% 至 $260.17B），苹果正式停止披露硬件销量、首次拆分披露 63%+ 高毛利服务业务（$46.29B，+16.5%）；AirPods 与 Watch 带动可穿戴暴涨 40.9% 至 $24.48B，全年回购 $66.90B 稳住 EPS 零下滑。',
+          hl_en: 'Despite a -13.7% iPhone dip from China headwinds (total rev -2.0% to $260.17B), Apple debuted 63%+ Services GM disclosures ($46.29B, +16.5%), surged +40.9% in Wearables, and kept EPS flat via $66.90B in buybacks.'
+        },
+        FY2020: {
+          era: 'era2',
+          tag_zh: '疫情封控下逆势增长 +5.5% · 官宣 Apple Silicon 与 1 拆 4 跨 $2T',
+          tag_en: 'COVID Resilience (+5.5%) · Apple Silicon Pivot & $2T Cap',
+          hl_zh: '面对全球疫情停摆与 iPhone 12 延后发布，苹果全年营收仍逆势增长 +5.5% 至 $274.52B，居家办公引爆 Mac（+11.2%）与 iPad（+11.5%），服务首破 $50B（$53.77B）；WWDC20 历史性官宣 Mac 全面转向自研 Apple Silicon 并实施 1 拆 4 拆股，全年 FCF 飙升至 $73.37B、市值跨过 $2T。',
+          hl_en: 'Even with pandemic disruptions and iPhone 12’s October delay, FY20 grew +5.5% to $274.52B on WFH Mac/iPad demand and $53.77B Services, while unveiling Apple Silicon, executing a 4-for-1 split, and crossing $2T.'
+        },
+        FY2021: {
+          era: 'era2',
+          tag_zh: '5G 超级周期与 M1 革命 · 年营收狂飙 +33.3% 净增 $91B 至 $365.8B',
+          tag_en: '5G Supercycle & M1 Revolution · +33.3% Surge to $365.8B',
+          hl_zh: 'FY2021 创下苹果近十年最快年度增速（+33.3%），单年净增 $91.3B 营收至 $365.82B！5G iPhone 12 系列带动 iPhone 暴涨 39.3%，首批 M1 自研芯片 Mac 推动电脑大增 23.0%，大中华区狂飙 69.6%；综合毛利率一年跃升 +355 bps 至 41.78%，营业利润与经营现金流双双史上首破 $100B。',
+          hl_en: 'FY2021 delivered Apple’s fastest growth of the decade (+33.3%, adding $91.3B to hit $365.82B) on 5G iPhone 12 (+39.3%), M1 Macs (+23.0%), and Greater China (+69.6%), lifting GM +355 bps to 41.78% and topping $100B in OpInc & OCF.'
+        },
+        FY2022: {
+          era: 'era2',
+          tag_zh: '高基数续创 $394.3B 新高 · FCF 首破 $111B 与市值首触 $3T',
+          tag_en: '$394.3B Peak Atop Massive Comp · $111.4B FCF & $3T Cap',
+          hl_zh: '在 FY21 暴涨 33% 的超高基数与强美元、上海封控扰动下，苹果仍凭借 iPhone 13 与 M1 Pro/Max/M2 Mac（全年首破 $40.18B）实现 +7.8% 稳健增长至 $394.33B；综合毛利率再上台阶至 43.31%，净利润逼近千亿（$99.80B），年度自由现金流首次突破 $111.44B，2022 年初盘中首触 $3T 市值。',
+          hl_en: 'Atop FY21’s +33% surge, Apple grew another +7.8% to $394.33B behind iPhone 13 and a record $40.18B Mac year; GM expanded to 43.31%, net income approached $100B ($99.80B), and FCF hit a milestone $111.44B.'
+        },
+        FY2023: {
+          era: 'era3',
+          tag_zh: '横盘消化期毛利率逆势破 44% · 活跃设备破 20 亿与 Vision Pro 亮相',
+          tag_en: 'Margin Expansion Past 44% During Pause · 2B Active Devices',
+          hl_zh: '受郑州产线扰动、疫后 PC 消化及强美元拖累，FY2023 营收小幅回调 -2.8% 至 $383.29B，但公司盈利结构逆势跃升：综合毛利率再增 +82 bps 至 44.13%，服务攀升至 $85.20B（占比 22.2%，付费订阅破 10 亿），全球活跃设备跨过 20 亿大关；全年仍产生 $99.58B FCF 并派发/回购 $92.58B。',
+          hl_en: 'Despite a mild -2.8% revenue pause ($383.29B) from FX and post-WFH PC digestion, GM expanded +82 bps to 44.13%, Services rose to $85.20B (1B+ paid subs), active devices crossed 2B, and FCF stayed near $100B ($99.58B).'
+        },
+        FY2024: {
+          era: 'era3',
+          tag_zh: '毛利率飙升至 46.2% · $110B 史高回购授权与 Apple Intelligence 启航',
+          tag_en: '46.2% GM Leap · Record $110B Buyback & Apple Intelligence',
+          hl_zh: 'FY2024 营收重返增长至 $391.04B（+2.0%），盈利能力实现跨越式跃升：服务同比 +12.9% 至 $96.17B（毛利率逼近 74%），推动合并毛利率暴涨 +208 bps 至 46.21%、营业利润创新高 $123.22B（31.5% 营利率）；虽 Q4 计提 $10.25B 欧盟一次性税费压低表观净利至 $93.74B，但全年 FCF 高达 $108.81B，实际回购 $94.95B 创史。',
+          hl_en: 'FY2024 returned to growth ($391.04B, +2.0%) as Services (+12.9% to $96.17B) drove a +208 bps GM leap to 46.21% and $123.22B OpInc; despite Q4’s $10.25B EU tax charge, FCF reached $108.81B and actual buybacks hit a record $94.95B.'
+        },
+        FY2025: {
+          era: 'era3',
+          tag_zh: '营收首破 $416B · 服务跨过 $100B 千亿门槛与净利首破 $112B',
+          tag_en: 'First $400B+ Year ($416.2B) · $109.2B Services & $112B Net Income',
+          hl_zh: 'FY2025 苹果史上首次跨过 $400B 年度营收大关（$416.16B，+6.4%），服务业务历史性突破千亿美元里程碑至 $109.16B（+13.5%，占比 26.2%），综合毛利率站稳 46.91%，营业利润 $133.05B（32.0% 营利率），GAAP 净利润史上首破千亿达 $112.01B（EPS $7.47），持续回购 $90.71B。',
+          hl_en: 'Apple crossed $400B in annual revenue for the first time ($416.16B, +6.4%) as Services surpassed $100B ($109.16B, +13.5%), lifting GM to 46.91%, OpInc to $133.05B, and GAAP Net Income to a milestone $112.01B ($7.47 EPS).'
+        },
+        FY2026: {
+          era: 'era4',
+          tag_zh: 'iPhone 17 超级周期四季破千亿 · Q3 首破 50% 毛利与 $478.8B 史高收官',
+          tag_en: 'Four $100B+ Quarters · First 50% GM & Record $478.8B Year',
+          hl_zh: 'FY2026 铸就苹果商业史巅峰年度：iPhone 17 超级周期叠加新 CEO John Ternus 掌舵推出折叠屏 iPhone Duo 与全新 Siri AI，全年四个季度全部突破千亿美元（总营收 $478.83B，+15.1%）；服务狂飙至 $123.30B（76.2% 毛利率），大中华区强力反弹 +28.0% 至 $82.38B，合并毛利率跃至 48.79%（Q3 首破 50.06%），全年 FCF 创 $136.06B 历史纪录。',
+          hl_en: 'Apple’s crowning fiscal year: iPhone 17 delivered four straight $100B+ quarters ($478.83B, +15.1% YoY), Services hit $123.30B (76.2% GM), Greater China rebounded +28.0% to $82.38B, GM reached 48.79% (50.06% in Q3), and FCF set an all-time $136.06B record.'
+        }
+      };
+
       var STORAGE_THEME_KEY = 'anan_mui_theme_v1';
       var STORAGE_LANG_KEY = 'anan_mui_lang_v1';
       var STORAGE_CHECK_KEY = 'aapl_10y_40q_checks_v1';
@@ -2049,6 +2146,8 @@
       /* =====================================================================
          Dynamic View Rendering (10-Year Panorama vs Any of 40 Quarters)
          ===================================================================== */
+      function isAnnualMode() { return !!A_BY_ID[state.mode]; }
+
       function syncModeControls() {
         var ovBtn = document.getElementById('btnOverviewMode');
         if (ovBtn) ovBtn.classList.toggle('active', state.mode === 'overview');
@@ -2056,7 +2155,13 @@
         for (var i = 0; i < pills.length; i++) {
           pills[i].classList.toggle('active', pills[i].getAttribute('data-select-q') === state.mode);
         }
-        var idx = state.mode === 'overview' ? -1 : QUARTERS.findIndex(function (x) { return x.id === state.mode; });
+        var fyBtns = document.querySelectorAll('[data-select-fy]');
+        for (var j = 0; j < fyBtns.length; j++) {
+          var isActFy = fyBtns[j].getAttribute('data-select-fy') === state.mode;
+          fyBtns[j].classList.toggle('active', isActFy);
+          var col = fyBtns[j].closest('.q-yr-col');
+          if (col) col.classList.toggle('is-fy-active', isActFy);
+        }
         var prevBtn = document.getElementById('btnPrevQ');
         var nextBtn = document.getElementById('btnNextQ');
         var backBtn = document.getElementById('btnBackOverview');
@@ -2064,7 +2169,19 @@
           if (prevBtn) { prevBtn.disabled = false; prevBtn.textContent = isEn() ? 'Oldest: FY17 Q1' : '最早: FY17 Q1'; }
           if (nextBtn) { nextBtn.disabled = false; nextBtn.textContent = isEn() ? 'Latest: FY26 Q4 →' : '最新: FY26 Q4 →'; }
           if (backBtn) { backBtn.disabled = true; backBtn.textContent = isEn() ? '10Y Panorama (40Q)' : '当前：十年全景 (40Q)'; }
+        } else if (isAnnualMode()) {
+          var aIdx = ANNUALS.findIndex(function (x) { return ('FY' + x.fy) === state.mode; });
+          if (prevBtn) {
+            prevBtn.disabled = aIdx <= 0;
+            prevBtn.textContent = aIdx > 0 ? ('← FY' + ANNUALS[aIdx - 1].fy) : (isEn() ? '← First FY' : '← 已是首年');
+          }
+          if (nextBtn) {
+            nextBtn.disabled = aIdx >= ANNUALS.length - 1;
+            nextBtn.textContent = aIdx < ANNUALS.length - 1 ? ('FY' + ANNUALS[aIdx + 1].fy + ' →') : (isEn() ? 'Latest FY →' : '已是最新年 →');
+          }
+          if (backBtn) { backBtn.disabled = false; backBtn.textContent = isEn() ? 'Back to 10Y Panorama' : '返回十年全景'; }
         } else {
+          var idx = QUARTERS.findIndex(function (x) { return x.id === state.mode; });
           if (prevBtn) {
             prevBtn.disabled = idx <= 0;
             prevBtn.textContent = idx > 0 ? ('← ' + QUARTERS[idx - 1].id) : (isEn() ? '← First Qtr' : '← 已是首季');
@@ -2080,9 +2197,10 @@
       function renderActiveView() {
         syncModeControls();
         var en = isEn();
-        var q = state.mode === 'overview' ? null : Q_BY_ID[state.mode];
+        var aObj = A_BY_ID[state.mode] || null;
+        var q = (!aObj && state.mode !== 'overview') ? (Q_BY_ID[state.mode] || null) : null;
 
-        if (!q) {
+        if (!q && !aObj) {
           // ===== 10-YEAR PANORAMA MODE =====
           document.getElementById('sideBrandChip').textContent = 'AAPL · 10Y / 40Q HUB';
           document.getElementById('sideKpi1Lbl').textContent = en ? '10Y Cum Rev / FY26' : '十年累计营收 / FY26';
@@ -2094,8 +2212,8 @@
 
           document.getElementById('bannerModeChip').textContent = en ? 'VIEW · 10-YEAR PANORAMA (40Q)' : '当前视图 · 十年 40 季度全景总览';
           document.getElementById('bannerHintText').textContent = en
-            ? 'Click any pill in the 10Y×4Q matrix below or any chart bar to open that quarter’s full SEC deep dive.'
-            : '点击下方 40 季度矩阵或柱状图任意柱体，即可瞬间钻取该季完整 SEC 深度分析';
+            ? 'Click any fiscal year header (e.g. FY26) for its full annual report, or any Q1–Q4 pill / bar for a quarterly deep dive.'
+            : '点击下方任意年份（如 FY26）查看完整年报，点击 Q1–Q4 或柱体钻取单季深度分析';
 
           document.getElementById('heroStatusStrip').innerHTML = en
             ? '<span class="mui-chip mui-chip-primary">Decade Verdict: From Cyclical Hardware Giant to $478.8B Ecosystem Cash Compounder</span><span class="mui-chip">Coverage: FY2017 Q1 (Dec 2016) – FY2026 Q4 (Sep 2026) · 40 Consecutive Quarters</span><span class="mui-chip mui-chip-success mono">100% SEC EDGAR Reconciled</span>'
@@ -2170,6 +2288,124 @@
               tag: 'GEOGRAPHIC FOOTPRINT',
               t: en ? 'Americas $198B · Europe $128B · China $82B' : '美洲 $198B · 欧洲 $128B · 大中华 $82B',
               p: en ? 'Americas (+105% 10Y) and Europe (+132% 10Y) grew steadily, Rest of Asia Pacific surged +161% (India expansion), while Greater China rebounded +28% in FY26 to $82.38B.' : '十年美洲（+105%）与欧洲（+132%）稳健扩张，亚太其他（印度领衔）飙升 +161% 至 $39.86B，大中华区 FY26 强力反弹 +28% 至 $82.38B。'
+            }
+          ].map(function (c) {
+            return '<div class="feature-card"><span class="mui-chip mono">' + c.tag + '</span><h3>' + c.t + '</h3><p>' + c.p + '</p></div>';
+          }).join('');
+
+        } else if (aObj) {
+          // ===== ANNUAL 10-K DEEP-DIVE MODE (ANY OF 10 FISCAL YEARS) =====
+          var fyId = 'FY' + aObj.fy;
+          var am = ANNUAL_META[fyId] || ANNUAL_META.FY2026;
+          var eraObjA = ERA_LABELS[am.era] || ERA_LABELS.era4;
+          var fyQs = QUARTERS.filter(function (x) { return x.fy === aObj.fy; });
+          var q4Ref = fyQs[fyQs.length - 1] || QUARTERS[QUARTERS.length - 1];
+          var aIdx = ANNUALS.findIndex(function (x) { return x.fy === aObj.fy; });
+          var prevA = aIdx > 0 ? ANNUALS[aIdx - 1] : null;
+          var yoyOpA = prevA ? ((aObj.op_inc / prevA.op_inc - 1) * 100) : null;
+          var yoySvcA = prevA ? ((aObj.svc / prevA.svc - 1) * 100) : null;
+          var yoyIpA = prevA ? ((aObj.iphone / prevA.iphone - 1) * 100) : null;
+          var yoyCnA = prevA ? ((aObj.china / prevA.china - 1) * 100) : null;
+          var yoyEpsA = prevA ? ((aObj.eps_sum / prevA.eps_sum - 1) * 100) : null;
+          var ipMixA = (aObj.iphone / aObj.rev * 100);
+          var rdPctA = (aObj.rd / aObj.rev * 100);
+          var fcfConvA = (aObj.fcf / aObj.ni * 100);
+
+          document.getElementById('sideBrandChip').textContent = 'AAPL · ' + fyId + ' ANNUAL';
+          document.getElementById('sideKpi1Lbl').textContent = en ? (fyId + ' Revenue / YoY') : (fyId + ' 全年营收 / 同比');
+          document.getElementById('sideKpi1Val').textContent = fmtB1(aObj.rev) + ' · ' + fmtDeltaPlain(aObj.yoy_rev);
+          document.getElementById('sideKpi2Lbl').textContent = en ? 'Annual GM / OpM' : '全年毛利率 / 营利率';
+          document.getElementById('sideKpi2Val').textContent = aObj.gm_pct.toFixed(1) + '% · ' + aObj.opm_pct.toFixed(1) + '%';
+          document.getElementById('sideKpi3Lbl').textContent = en ? 'Annual FCF / Cap Return' : '全年 FCF / 股东回报';
+          document.getElementById('sideKpi3Val').textContent = fmtB1(aObj.fcf) + ' · ' + fmtB1(aObj.buy + aObj.div);
+
+          document.getElementById('bannerModeChip').textContent = (en ? 'ANNUAL REPORT DEEP DIVE · ' : '年度深度研报 · ') + fyId + (en ? ' Full Year (4Q)' : ' 全年年报 (四季汇总)');
+          document.getElementById('bannerHintText').textContent = en ? am.tag_en : am.tag_zh;
+
+          document.getElementById('heroStatusStrip').innerHTML =
+            '<span class="mui-chip mui-chip-primary mono">' + fyId + ' · ' + (en ? ('Fiscal Year Ended ' + q4Ref.end) : ('完整财年截止 ' + q4Ref.end)) + '</span>' +
+            '<span class="mui-chip">' + (en ? eraObjA.en : eraObjA.zh) + '</span>' +
+            '<span class="mui-chip mui-chip-success mono">' + (en ? '100% SEC 10-K / 4Q Reconciled' : 'SEC 10-K / 四季零误差对账') + '</span>';
+
+          document.getElementById('heroOverline').textContent =
+            fyId + ' ANNUAL REPORT MONOGRAPH · REV ' + fmtB(aObj.rev) + ' (' + fmtDeltaPlain(aObj.yoy_rev) + ' YoY) · GM ' + aObj.gm_pct.toFixed(2) + '% · OPM ' + aObj.opm_pct.toFixed(2) + '% · FCF ' + fmtB(aObj.fcf);
+
+          document.getElementById('heroH1').innerHTML = en
+            ? ('Apple Inc. ' + fyId + ' Annual Financial Report: <span class="gradient-accent">' + esc(am.tag_en) + '</span>')
+            : ('苹果公司 ' + fyId + ' 完整财年深度年报：<span class="gradient-accent">' + esc(am.tag_zh) + '</span>');
+
+          document.getElementById('heroLead').innerHTML = en
+            ? (esc(am.hl_en) + ' Across all four quarters of ' + fyId + ' (ended ' + q4Ref.end + '), Apple generated <strong>' + fmtB(aObj.rev) + '</strong> in annual revenue (' + fmtDelta(aObj.yoy_rev) + ' YoY), <strong>' + aObj.gm_pct.toFixed(2) + '%</strong> gross margin, <strong>' + fmtB(aObj.op_inc) + '</strong> operating income (' + aObj.opm_pct.toFixed(2) + '% margin), <strong>' + fmtB(aObj.ni) + '</strong> net income (split-adj EPS sum <strong>$' + aObj.eps_sum.toFixed(2) + '</strong>), and <strong>' + fmtB(aObj.fcf) + '</strong> in free cash flow (' + fcfConvA.toFixed(1) + '% conversion), returning <strong>' + fmtB(aObj.buy + aObj.div) + '</strong> to shareholders. <a class="cite-link" href="' + q4Ref.url + '" target="_blank" rel="noopener noreferrer">SEC FY' + String(aObj.fy).slice(2) + ' Filing ↗</a>')
+            : (esc(am.hl_zh) + ' ' + fyId + ' 全年（截止 ' + q4Ref.end + '）苹果录得总营收 <strong>' + fmtB(aObj.rev) + '</strong>（同比 ' + fmtDelta(aObj.yoy_rev) + '），合并毛利率 <strong>' + aObj.gm_pct.toFixed(2) + '%</strong>，营业利润 <strong>' + fmtB(aObj.op_inc) + '</strong>（营业利润率 ' + aObj.opm_pct.toFixed(2) + '%），净利润 <strong>' + fmtB(aObj.ni) + '</strong>（四季复权 EPS 合计 <strong>$' + aObj.eps_sum.toFixed(2) + '</strong>），全年自由现金流 <strong>' + fmtB(aObj.fcf) + '</strong>（净利转化率 ' + fcfConvA.toFixed(1) + '%），累计股东回报 <strong>' + fmtB(aObj.buy + aObj.div) + '</strong>。 <a class="cite-link" href="' + q4Ref.url + '" target="_blank" rel="noopener noreferrer">SEC FY' + String(aObj.fy).slice(2) + ' 原始财报 ↗</a>');
+
+          document.getElementById('heroThesisGrid').innerHTML = [
+            {
+              ic: 'mui-avatar-icon',
+              t: en ? ('Annual Product Mix · iPhone ' + ipMixA.toFixed(1) + '% / Svc ' + aObj.svc_mix.toFixed(1) + '%') : ('全年业务结构 · iPhone ' + ipMixA.toFixed(1) + '% / 服务 ' + aObj.svc_mix.toFixed(1) + '%'),
+              p: en
+                ? ('iPhone ' + fmtB(aObj.iphone) + ' (' + fmtDeltaPlain(yoyIpA) + '), Services ' + fmtB(aObj.svc) + ' (' + fmtDeltaPlain(yoySvcA) + '), Mac ' + fmtB(aObj.mac) + ', Wearables ' + fmtB(aObj.wear) + ', iPad ' + fmtB(aObj.ipad) + '.')
+                : ('iPhone ' + fmtB(aObj.iphone) + '（同比 ' + fmtDeltaPlain(yoyIpA) + '）、服务 ' + fmtB(aObj.svc) + '（' + fmtDeltaPlain(yoySvcA) + '）、Mac ' + fmtB(aObj.mac) + '、可穿戴 ' + fmtB(aObj.wear) + '、iPad ' + fmtB(aObj.ipad) + '。')
+            },
+            {
+              ic: 'mui-avatar-icon ib-green',
+              t: en ? ('Annual Profitability · GM ' + aObj.gm_pct.toFixed(1) + '% / OpM ' + aObj.opm_pct.toFixed(1) + '%') : ('全年盈利与研发 · 毛利 ' + aObj.gm_pct.toFixed(1) + '% / 营利 ' + aObj.opm_pct.toFixed(1) + '%'),
+              p: en
+                ? ('Annual Gross Profit ' + fmtB(aObj.gm) + '; R&D ' + fmtB(aObj.rd) + ' (' + rdPctA.toFixed(1) + '% of rev); SG&A ' + fmtB(aObj.sga) + '; Operating Income ' + fmtB(aObj.op_inc) + ' (' + fmtDeltaPlain(yoyOpA) + ' YoY).')
+                : ('全年毛利 ' + fmtB(aObj.gm) + '；研发投入 ' + fmtB(aObj.rd) + '（研发率 ' + rdPctA.toFixed(1) + '%）；销管费用 ' + fmtB(aObj.sga) + '；营业利润 ' + fmtB(aObj.op_inc) + '（同比 ' + fmtDeltaPlain(yoyOpA) + '）。')
+            },
+            {
+              ic: 'mui-avatar-icon ib-amber',
+              t: en ? ('Annual FCF & Return · ' + fmtB(aObj.fcf) + ' FCF') : ('全年现金流与回报 · FCF ' + fmtB(aObj.fcf)),
+              p: en
+                ? ('Annual OCF ' + fmtB(aObj.ocf) + ', CapEx ' + fmtB(aObj.capex) + ', FCF ' + fmtB(aObj.fcf) + '; Buybacks ' + fmtB(aObj.buy) + ' + Dividends ' + fmtB(aObj.div) + ' = ' + fmtB(aObj.buy + aObj.div) + ' returned.')
+                : ('全年经营现金流 ' + fmtB(aObj.ocf) + '，CapEx ' + fmtB(aObj.capex) + '，自由现金流 ' + fmtB(aObj.fcf) + '；全年回购 ' + fmtB(aObj.buy) + ' + 分红 ' + fmtB(aObj.div) + ' = ' + fmtB(aObj.buy + aObj.div) + '。')
+            }
+          ].map(function (c) {
+            return '<div class="feature-card"><div class="' + c.ic + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div><h3>' + c.t + '</h3><p>' + c.p + '</p></div>';
+          }).join('');
+
+          document.getElementById('heroKpiGrid').innerHTML = [
+            { l: en ? (fyId + ' Annual Revenue') : (fyId + ' 全年总营收'), chip: fmtDeltaPlain(aObj.yoy_rev) + ' YoY', chipCls: 'mui-chip-primary', v: fmtB(aObj.rev), s: (en ? 'Products ' : '硬件 ') + fmtB(aObj.prod) + ' · ' + (en ? 'Services ' : '服务 ') + fmtB(aObj.svc) + ' (' + aObj.svc_mix.toFixed(1) + '%)' },
+            { l: en ? 'Annual Gross / Op Margin' : '全年综合毛利率', chip: 'OpM ' + aObj.opm_pct.toFixed(1) + '%', chipCls: 'mui-chip-success', v: aObj.gm_pct.toFixed(2) + '%', s: (en ? 'OpInc ' : '营业利润 ') + fmtB(aObj.op_inc) + ' (' + fmtDeltaPlain(yoyOpA) + ' YoY)' },
+            { l: en ? 'Annual Net Income & EPS' : '全年净利润 / 复权 EPS', chip: 'EPS $' + aObj.eps_sum.toFixed(2), chipCls: 'mui-chip-warning', v: fmtB(aObj.ni), s: (en ? 'Net Margin ' : '净利率 ') + aObj.nim_pct.toFixed(1) + '% · ' + (en ? 'EPS YoY ' : 'EPS 同比 ') + fmtDeltaPlain(yoyEpsA) },
+            { l: en ? 'Annual FCF & Return' : '全年自由现金流 (FCF)', chip: fcfConvA.toFixed(0) + '% 转化率', chipCls: 'mui-chip-violet', v: fmtB(aObj.fcf), s: (en ? 'Buybacks ' : '回购 ') + fmtB(aObj.buy) + ' · ' + (en ? 'Div ' : '分红 ') + fmtB(aObj.div) }
+          ].map(function (k) {
+            return '<div class="kpi-card"><div class="kpi-top"><span class="kpi-label">' + k.l + '</span><span class="mui-chip ' + k.chipCls + ' mono">' + k.chip + '</span></div><div class="kpi-value mono">' + k.v + '</div><p class="kpi-desc">' + k.s + '</p></div>';
+          }).join('');
+
+          document.getElementById('sec01Kicker').textContent = 'CHAPTER 01 · ' + fyId + ' FULL-YEAR QUARTERLY CADENCE & SEGMENT SPLIT';
+          document.getElementById('sec01Title').textContent = en ? (fyId + ' Q1–Q4 Quarterly Cadence & Full-Year Financial Breakdown') : (fyId + ' 全年四季度节奏拆解与完整年度财务结构');
+          document.getElementById('sec01Chip').textContent = fyId + ' FULL YEAR (Q1–Q4)';
+
+          var qCadenceEn = fyQs.map(function (x) { return 'Q' + x.q + ' ' + fmtB1(x.rev) + ' (' + x.gm_pct.toFixed(1) + '% GM)'; }).join(' · ');
+          var qCadenceZh = fyQs.map(function (x) { return 'Q' + x.q + ' ' + fmtB1(x.rev) + '（毛利 ' + x.gm_pct.toFixed(1) + '%）'; }).join(' · ');
+
+          document.getElementById('sec01CardsGrid').innerHTML = [
+            {
+              tag: 'ANNUAL GAAP P&L · $B',
+              t: en ? (fyId + ' P&L: Rev ' + fmtB(aObj.rev) + ' → NI ' + fmtB(aObj.ni)) : (fyId + ' 年度损益表：营收 ' + fmtB(aObj.rev) + ' → 净利 ' + fmtB(aObj.ni)),
+              p: en
+                ? ('Products ' + fmtB(aObj.prod) + ' + Services ' + fmtB(aObj.svc) + '; Cost of Sales ' + fmtB(aObj.cos) + '; Gross Profit ' + fmtB(aObj.gm) + ' (' + aObj.gm_pct.toFixed(2) + '%); R&D ' + fmtB(aObj.rd) + ', SG&A ' + fmtB(aObj.sga) + '; OpInc ' + fmtB(aObj.op_inc) + '.')
+                : ('硬件产品 ' + fmtB(aObj.prod) + ' + 服务 ' + fmtB(aObj.svc) + '；销售成本 ' + fmtB(aObj.cos) + '；毛利 ' + fmtB(aObj.gm) + '（' + aObj.gm_pct.toFixed(2) + '%）；研发 ' + fmtB(aObj.rd) + '、销管 ' + fmtB(aObj.sga) + '；营业利润 ' + fmtB(aObj.op_inc) + '。')
+            },
+            {
+              tag: '5 PRODUCT CATEGORIES',
+              t: en ? ('Annual Mix: iPhone ' + ipMixA.toFixed(1) + '% · Services ' + aObj.svc_mix.toFixed(1) + '%') : ('全年五大品类：iPhone ' + ipMixA.toFixed(1) + '% · 服务 ' + aObj.svc_mix.toFixed(1) + '%'),
+              p: en
+                ? ('iPhone ' + fmtB(aObj.iphone) + ' | Services ' + fmtB(aObj.svc) + ' | Wearables/Home ' + fmtB(aObj.wear) + ' | Mac ' + fmtB(aObj.mac) + ' | iPad ' + fmtB(aObj.ipad) + '.')
+                : ('iPhone ' + fmtB(aObj.iphone) + '｜服务 ' + fmtB(aObj.svc) + '｜可穿戴/家居 ' + fmtB(aObj.wear) + '｜Mac ' + fmtB(aObj.mac) + '｜iPad ' + fmtB(aObj.ipad) + '。')
+            },
+            {
+              tag: '5 GEOGRAPHIC REGIONS',
+              t: en ? ('Regions: Americas ' + (aObj.amer / aObj.rev * 100).toFixed(1) + '% · China ' + (aObj.china / aObj.rev * 100).toFixed(1) + '%') : ('全年五大区域：美洲 ' + (aObj.amer / aObj.rev * 100).toFixed(1) + '% · 大中华 ' + (aObj.china / aObj.rev * 100).toFixed(1) + '%'),
+              p: en
+                ? ('Americas ' + fmtB(aObj.amer) + ' | Europe ' + fmtB(aObj.eur) + ' | Greater China ' + fmtB(aObj.china) + ' (' + fmtDeltaPlain(yoyCnA) + ' YoY) | Japan ' + fmtB(aObj.jpn) + ' | Rest of AP ' + fmtB(aObj.roap) + '.')
+                : ('美洲 ' + fmtB(aObj.amer) + '｜欧洲 ' + fmtB(aObj.eur) + '｜大中华区 ' + fmtB(aObj.china) + '（同比 ' + fmtDeltaPlain(yoyCnA) + '）｜日本 ' + fmtB(aObj.jpn) + '｜亚太其他 ' + fmtB(aObj.roap) + '。')
+            },
+            {
+              tag: 'Q1–Q4 CADENCE & CASH FLOW',
+              t: en ? ('Q1–Q4 Cadence · Annual FCF ' + fmtB(aObj.fcf)) : ('四季节奏与现金流 · 全年 FCF ' + fmtB(aObj.fcf)),
+              p: (en ? (qCadenceEn + '. OCF ' + fmtB(aObj.ocf) + ', CapEx ' + fmtB(aObj.capex) + ', Buybacks ' + fmtB(aObj.buy) + ', Div ' + fmtB(aObj.div) + '.') : (qCadenceZh + '。全年 OCF ' + fmtB(aObj.ocf) + '、CapEx ' + fmtB(aObj.capex) + '、回购 ' + fmtB(aObj.buy) + '、分红 ' + fmtB(aObj.div) + '。'))
             }
           ].map(function (c) {
             return '<div class="feature-card"><span class="mui-chip mono">' + c.tag + '</span><h3>' + c.t + '</h3><p>' + c.p + '</p></div>';
@@ -2286,6 +2522,7 @@
         }
 
         syncChartHeaders();
+        renderAnnualTable();
         renderPeerTable();
         renderAllCharts();
       }
@@ -2299,10 +2536,14 @@
         var en = isEn(), bq = getActiveBarsQuarter();
         var resetBtn = document.getElementById('barsResetBtn');
         var metaStrip = document.getElementById('barsMetaStrip');
-        var src = bq || ANNUALS[9];
+        var activeAnnual = A_BY_ID[state.mode] || ANNUALS[9];
+        var src = bq || activeAnnual;
         if (!bq) {
-          document.getElementById('barsTitle').textContent = en ? 'FY2026 Revenue Mix (%) · Full Year' : 'FY2026 营收结构拆解：五大品类与区域 (%)';
-          document.getElementById('barsSub').textContent = en ? 'Full-year FY2026 ($478.83B) · Click any row in the 40Q table on the right to update this chart live' : 'FY2026 全年 $478.83B · 点击右侧 40 季度表格任意一行，实时切换该季占比';
+          var fyLbl = 'FY' + activeAnnual.fy;
+          document.getElementById('barsTitle').textContent = en ? (fyLbl + ' Revenue Mix (%) · Full Year') : (fyLbl + ' 全年营收结构：五大品类与区域 (%)');
+          document.getElementById('barsSub').textContent = en
+            ? ('Full-year ' + fyLbl + ' (' + fmtB(activeAnnual.rev) + ') · Click any row in the 40Q table on the right to inspect a quarter')
+            : (fyLbl + ' 全年 ' + fmtB(activeAnnual.rev) + ' · 点击右侧 40 季度表格任意一行，实时切换该季占比');
           if (resetBtn) resetBtn.style.display = 'none';
         } else {
           document.getElementById('barsTitle').textContent = en ? (bq.id + ' Revenue Mix (%)') : (bq.id + ' 当季五大品类与区域占比 (%)');
@@ -2327,7 +2568,32 @@
       }
 
       function syncChartHeaders() {
-        var en = isEn(), q = state.mode === 'overview' ? null : Q_BY_ID[state.mode];
+        var en = isEn(), aObj = A_BY_ID[state.mode] || null, q = (!aObj && state.mode !== 'overview') ? Q_BY_ID[state.mode] : null;
+        if (aObj) {
+          var fyId = 'FY' + aObj.fy;
+          if (state.ch1View === 'viewA') {
+            document.getElementById('ch1Title').textContent = en ? (fyId + ' Quarterly Revenue Cadence: Products vs. Services ($B)') : (fyId + ' 全年四季度营收节奏：硬件产品 vs 服务 ($B)');
+            document.getElementById('ch1Sub').textContent = en ? ('Full-Year ' + fyId + ' (' + fmtB(aObj.rev) + ', ' + fmtDeltaPlain(aObj.yoy_rev) + ' YoY) · Click any bar to drill into that quarter') : (fyId + ' 全年 ' + fmtB(aObj.rev) + '（同比 ' + fmtDeltaPlain(aObj.yoy_rev) + '）· 点击任意季度柱体直达单季详报');
+            document.getElementById('ch1Leg1').textContent = en ? 'Products' : '硬件产品';
+            document.getElementById('ch1Leg2').textContent = en ? 'Services' : '服务业务';
+          } else {
+            document.getElementById('ch1Title').textContent = en ? (fyId + ' Q1–Q4 Gross & Operating Margin Progression (%)') : (fyId + ' 全年四季度毛利率与营业利润率走势 (%)');
+            document.getElementById('ch1Sub').textContent = en ? (fyId + ' Full Year: GM ' + aObj.gm_pct.toFixed(2) + '% · OpM ' + aObj.opm_pct.toFixed(2) + '%') : (fyId + ' 全年均值：毛利率 ' + aObj.gm_pct.toFixed(2) + '% · 营业利润率 ' + aObj.opm_pct.toFixed(2) + '%');
+            document.getElementById('ch1Leg1').textContent = en ? 'Gross Margin %' : '综合毛利率 %';
+            document.getElementById('ch1Leg2').textContent = en ? 'Operating Margin %' : '营业利润率 %';
+          }
+          var pFy = A_BY_ID['FY' + (aObj.fy - 1)];
+          document.getElementById('radarTitle').textContent = en ? (fyId + ' vs. ' + (pFy ? ('FY' + pFy.fy) : 'FY2017') + ' & 10Y Avg Radar') : (fyId + ' vs ' + (pFy ? ('FY' + pFy.fy) : 'FY2017') + ' & 十年均值雷达');
+          document.getElementById('radarLeg1').textContent = fyId;
+          document.getElementById('radarLeg2').textContent = pFy ? ('FY' + pFy.fy) : 'FY2017';
+          document.getElementById('radarLeg3').textContent = en ? '10Y Avg' : '十年均值';
+          document.getElementById('epsChartTitle').textContent = en ? ('10-Year Operating Income ($B) & Margin (%) · Highlighting ' + fyId) : ('十年营业利润 ($B) 与营利率 (%) · 高亮 ' + fyId);
+          document.getElementById('epsChartSub').textContent = en ? (fyId + ': OpInc ' + fmtB(aObj.op_inc) + ' · OpM ' + aObj.opm_pct.toFixed(2) + '% · FCF ' + fmtB(aObj.fcf)) : (fyId + '：营业利润 ' + fmtB(aObj.op_inc) + ' · 营业利润率 ' + aObj.opm_pct.toFixed(2) + '% · FCF ' + fmtB(aObj.fcf));
+          document.getElementById('epsLeg1').textContent = en ? 'Operating Income ($B)' : '年度营业利润 ($B)';
+          document.getElementById('epsLeg2').textContent = en ? 'Operating Margin (%)' : '营业利润率 (%)';
+          syncBarsHeader();
+          return;
+        }
         if (!q) {
           if (state.ch1View === 'viewA') {
             document.getElementById('ch1Title').textContent = en ? 'Apple 40-Quarter Revenue: Products vs. Services ($B)' : '苹果近十年 40 季度营收结构：硬件产品 vs 高毛利服务 ($B)';
@@ -2376,8 +2642,18 @@
         syncBarsHeader();
       }
 
+      function normalizeMode(raw) {
+        if (!raw) return 'overview';
+        var up = String(raw).trim().toUpperCase();
+        if (up === 'OVERVIEW') return 'overview';
+        if (Q_BY_ID[up]) return up;
+        if (A_BY_ID[up]) return up;
+        if (/^FY\d{2}$/.test(up) && A_BY_ID['FY20' + up.slice(2)]) return 'FY20' + up.slice(2);
+        return 'overview';
+      }
+
       function selectMode(newMode, shouldScroll) {
-        if (newMode !== 'overview' && !Q_BY_ID[newMode]) newMode = 'overview';
+        newMode = normalizeMode(newMode);
         state.mode = newMode;
         state.barsQuarter = null;
         try {
@@ -2399,8 +2675,10 @@
       function renderAnnualTable() {
         var tb = document.getElementById('annualTableBody'); if (!tb) return;
         tb.innerHTML = ANNUALS.slice().reverse().map(function (a) {
-          return '<tr>' +
-            '<td class="mono"><strong>FY' + a.fy + '</strong></td>' +
+          var fyId = 'FY' + a.fy;
+          var isCurA = state.mode === fyId;
+          return '<tr class="q-table-row-clickable' + (isCurA ? ' is-current' : '') + '" data-annual-fy="' + fyId + '" title="点击查看 ' + fyId + ' 完整年报深度分析">' +
+            '<td class="mono"><strong>' + fyId + '</strong></td>' +
             '<td class="mono"><strong>' + fmtB(a.rev) + '</strong></td>' +
             '<td class="mono">' + fmtDelta(a.yoy_rev) + '</td>' +
             '<td class="mono">' + fmtB(a.prod) + '</td>' +
@@ -2472,6 +2750,10 @@
          ===================================================================== */
       function getChart1Slice() {
         if (state.mode === 'overview') return QUARTERS;
+        if (A_BY_ID[state.mode]) {
+          var fyNum = A_BY_ID[state.mode].fy;
+          return QUARTERS.filter(function (x) { return x.fy === fyNum; });
+        }
         var idx = QUARTERS.findIndex(function (x) { return x.id === state.mode; });
         var start = Math.max(0, idx - 7);
         return QUARTERS.slice(start, idx + 1);
@@ -2713,20 +2995,33 @@
           : ['营收规模', '毛利率水平', '服务占比', '营业利润率', '现金流质量'];
 
         var series = [];
+        function scA(a) {
+          return [
+            Math.min(100, Math.max(12, Math.round(a.rev / 500000 * 100))),
+            Math.min(100, Math.max(15, Math.round((a.gm_pct - 30) / 22 * 100))),
+            Math.min(100, Math.max(15, Math.round((a.svc_mix - 8) / 22 * 100))),
+            Math.min(100, Math.max(15, Math.round((a.opm_pct - 18) / 18 * 100))),
+            Math.min(100, Math.max(15, Math.round(a.fcf / 140000 * 100)))
+          ];
+        }
         if (state.mode === 'overview') {
-          function scA(a) {
-            return [
-              Math.min(100, Math.round(a.rev / 500000 * 100)),
-              Math.min(100, Math.round((a.gm_pct - 30) / 22 * 100)),
-              Math.min(100, Math.round((a.svc_mix - 8) / 22 * 100)),
-              Math.min(100, Math.round((a.opm_pct - 18) / 18 * 100)),
-              Math.min(100, Math.round(a.fcf / 140000 * 100))
-            ];
-          }
           series = [
             { key: 's1', name: 'FY2026', color: pal.c1, vals: scA(ANNUALS[9]) },
             { key: 's2', name: 'FY2021', color: pal.c2, vals: scA(ANNUALS[4]) },
             { key: 's3', name: 'FY2017', color: pal.c3, vals: scA(ANNUALS[0]) }
+          ];
+        } else if (A_BY_ID[state.mode]) {
+          var aCur = A_BY_ID[state.mode];
+          var aPrev = A_BY_ID['FY' + (aCur.fy - 1)] || ANNUALS[0];
+          var sRev = 0, sGm = 0, sSvc = 0, sOp = 0, sFcf = 0;
+          for (var az = 0; az < ANNUALS.length; az++) {
+            sRev += ANNUALS[az].rev; sGm += ANNUALS[az].gm_pct; sSvc += ANNUALS[az].svc_mix; sOp += ANNUALS[az].opm_pct; sFcf += ANNUALS[az].fcf;
+          }
+          var avgA = { rev: sRev / ANNUALS.length, gm_pct: sGm / ANNUALS.length, svc_mix: sSvc / ANNUALS.length, opm_pct: sOp / ANNUALS.length, fcf: sFcf / ANNUALS.length };
+          series = [
+            { key: 's1', name: 'FY' + aCur.fy, color: pal.c1, vals: scA(aCur) },
+            { key: 's2', name: 'FY' + aPrev.fy, color: pal.c2, vals: scA(aPrev) },
+            { key: 's3', name: en ? '10Y Avg' : '十年均值', color: pal.c3, vals: scA(avgA) }
           ];
         } else {
           var q = Q_BY_ID[state.mode];
@@ -2795,7 +3090,7 @@
         var ctx = env.ctx, w = env.w, h = env.h, pal = getPal(), en = isEn();
         hitRegions.chartBars = [];
         var bq = getActiveBarsQuarter();
-        var src = bq || ANNUALS[9];
+        var src = bq || A_BY_ID[state.mode] || ANNUALS[9];
         var rev = src.rev;
         var items = [
           { label: 'iPhone', val: src.iphone / rev * 100, sub: fmtB(src.iphone), note: en ? 'Flagship Hardware Anchor' : '核心旗舰硬件基本盘', c1: pal.c1Top, c2: pal.c1 },
@@ -2837,7 +3132,7 @@
         var env = prepCanvas('chartEps'); if (!env) return;
         var ctx = env.ctx, w = env.w, h = env.h, pal = getPal(), en = isEn();
         hitRegions.chartEps = [];
-        var isOv = state.mode === 'overview';
+        var isOv = state.mode === 'overview' || !!A_BY_ID[state.mode];
         var labels = [], barVals = [], lineVals = [], subVals = [];
 
         if (isOv) {
@@ -2875,7 +3170,8 @@
         var step = pw / labels.length, bw = Math.min(34, Math.max(12, step * 0.52)), pts = [];
         for (var k = 0; k < labels.length; k++) {
           var cx = pad.left + step * (k + 0.5);
-          if (hoverState.chartEps === k) { ctx.fillStyle = pal.hoverBand; rRect(ctx, pad.left + step * k + 2, pad.top, step - 4, ph, 5); ctx.fill(); }
+          var isActFyBar = isOv && A_BY_ID[state.mode] && ANNUALS[k] && ('FY' + ANNUALS[k].fy) === state.mode;
+          if (hoverState.chartEps === k || isActFyBar) { ctx.fillStyle = isActFyBar ? pal.activeBand : pal.hoverBand; rRect(ctx, pad.left + step * k + 2, pad.top, step - 4, ph, 5); ctx.fill(); }
           if (state.epsSeries.opinc) {
             var bh = (barVals[k] / maxBar) * ph, by = pad.top + ph - bh;
             var eg = ctx.createLinearGradient(0, by, 0, pad.top + ph); eg.addColorStop(0, pal.c1Top); eg.addColorStop(1, pal.c1Dark);
@@ -3058,7 +3354,7 @@
 
         try {
           var qp = new URLSearchParams(window.location.search).get('q');
-          if (qp && Q_BY_ID[qp.toUpperCase()]) state.mode = qp.toUpperCase();
+          if (qp) state.mode = normalizeMode(qp);
         } catch (e) {}
 
         applyTheme(state.theme, true);
@@ -3075,18 +3371,38 @@
         // 40-Quarter Switcher Events
         document.getElementById('btnOverviewMode')?.addEventListener('click', function () { selectMode('overview', true); document.body.classList.remove('drawer-open'); });
         document.getElementById('quarterMatrixGrid')?.addEventListener('click', function (e) {
+          var fyBtn = e.target.closest('[data-select-fy]');
+          if (fyBtn) {
+            selectMode(fyBtn.getAttribute('data-select-fy'), true);
+            document.body.classList.remove('drawer-open');
+            return;
+          }
           var btn = e.target.closest('[data-select-q]'); if (!btn) return;
           selectMode(btn.getAttribute('data-select-q'), true);
           document.body.classList.remove('drawer-open');
         });
+        document.getElementById('annualTableBody')?.addEventListener('click', function (e) {
+          var tr = e.target.closest('[data-annual-fy]'); if (!tr) return;
+          selectMode(tr.getAttribute('data-annual-fy'), true);
+        });
         document.getElementById('btnBackOverview')?.addEventListener('click', function () { selectMode('overview', true); });
         document.getElementById('btnPrevQ')?.addEventListener('click', function () {
           if (state.mode === 'overview') { selectMode(QUARTERS[0].id, true); return; }
+          if (isAnnualMode()) {
+            var aIdx = ANNUALS.findIndex(function (x) { return ('FY' + x.fy) === state.mode; });
+            if (aIdx > 0) selectMode('FY' + ANNUALS[aIdx - 1].fy, true);
+            return;
+          }
           var idx = QUARTERS.findIndex(function (x) { return x.id === state.mode; });
           if (idx > 0) selectMode(QUARTERS[idx - 1].id, true);
         });
         document.getElementById('btnNextQ')?.addEventListener('click', function () {
           if (state.mode === 'overview') { selectMode(QUARTERS[QUARTERS.length - 1].id, true); return; }
+          if (isAnnualMode()) {
+            var aIdx = ANNUALS.findIndex(function (x) { return ('FY' + x.fy) === state.mode; });
+            if (aIdx >= 0 && aIdx < ANNUALS.length - 1) selectMode('FY' + ANNUALS[aIdx + 1].fy, true);
+            return;
+          }
           var idx = QUARTERS.findIndex(function (x) { return x.id === state.mode; });
           if (idx >= 0 && idx < QUARTERS.length - 1) selectMode(QUARTERS[idx + 1].id, true);
         });
