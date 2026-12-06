@@ -2211,6 +2211,19 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "amzn",
+      "file": "drv_amzn_07.html",
+      "zhTitle": "亚马逊 15 家核心投资与并购公司深度研报中枢（Anthropic·Whole Foods·Globalstar·MGM·Annapurna·Kiva等）",
+      "enTitle": "Amazon 15 Invested & Acquired Companies Hub (Anthropic · Whole Foods · Globalstar · MGM · Annapurna · Kiva)",
+      "cats": [
+        "biz",
+        "fin",
+        "investor"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "ant",
       "file": "drv_ant_01.html",
       "zhTitle": "Anthropic 企业文化与组织操作系统图谱：信托立宪、白盒对齐与双核驱动",
@@ -5168,6 +5181,19 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "meta",
+      "file": "drv_meta_12.html",
+      "zhTitle": "Meta 13 家核心投资与并购公司深度研报中枢（Instagram·WhatsApp·Scale AI·依视路陆逊梯卡·Manus·Oculus等）",
+      "enTitle": "Meta 13 Invested & Acquired Companies Hub (Instagram · WhatsApp · Scale AI · EssilorLuxottica · Manus AI · Oculus)",
+      "cats": [
+        "biz",
+        "fin",
+        "investor"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "altria",
       "file": "drv_altria_01.html",
       "zhTitle": "奥驰亚集团 Altria Group (NYSE: MO) 10 大爆款产品矩阵深度商业研报中枢（Marlboro·Black &…",
@@ -5264,6 +5290,19 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "msft",
+      "file": "drv_msft_10.html",
+      "zhTitle": "微软 15 家核心投资与并购公司深度研报中枢（OpenAI·动视暴雪·LinkedIn·GitHub·Nuance·Anthropic等）",
+      "enTitle": "Microsoft 15 Invested & Acquired Companies Hub (OpenAI · Activision · LinkedIn · GitHub · Nuance · Anthropic)",
+      "cats": [
+        "biz",
+        "fin",
+        "investor"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "mu",
@@ -5423,6 +5462,19 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "nvda",
+      "file": "drv_nvda_04.html",
+      "zhTitle": "英伟达 19 家核心投资与并购公司深度研报中枢（OpenAI·Intel·CoreWeave·SpaceX/xAI·Nebius·Mellanox等）",
+      "enTitle": "NVIDIA 19 Invested & Acquired Companies Hub (OpenAI · Intel · CoreWeave · SpaceX/xAI · Nebius · Mellanox)",
+      "cats": [
+        "biz",
+        "fin",
+        "investor"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "nxpi",
@@ -5871,6 +5923,19 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "tsla",
+      "file": "drv_tsla_06.html",
+      "zhTitle": "特斯拉 13 家核心投资与并购公司深度研报中枢（xAI $20亿·SolarCity·Maxwell·Grohmann·Hibar·Wiferion等）",
+      "enTitle": "Tesla 13 Invested & Acquired Companies Hub (xAI $2B · SolarCity · Maxwell · Grohmann · Hibar · Wiferion)",
+      "cats": [
+        "biz",
+        "fin",
+        "investor"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "tsmc",
       "file": "drv_tsmc_01.html",
       "zhTitle": "TSMC 台积电全产品线与服务 12 大板块深度研报中枢（Q3'26 $46.72B 全景拆解）",
@@ -6168,6 +6233,19 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "apple",
+      "file": "drv_aapl_07.html",
+      "zhTitle": "苹果 12 家核心投资与并购公司深度研报中枢（Beats·Q.ai·P.A.Semi·Intel基带·PrimeSense·NeXT·滴滴等）",
+      "enTitle": "Apple 12 Invested & Acquired Companies Hub (Beats · Q.ai · P.A. Semi · Intel Modem · PrimeSense · NeXT · DiDi)",
+      "cats": [
+        "biz",
+        "fin",
+        "investor"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "google",
       "file": "drv_google_10.html",
       "zhTitle": "谷歌母公司 Alphabet / Google (GOOGL) 深度商业分析与组织架构研究报告（MUI 数据中心）",
@@ -6177,6 +6255,19 @@ window.ANAN_REPORTS_CATALOG = {
         "culture",
         "fin"
       ],
+      "isNew": true
+    },
+    {
+      "entity": "google",
+      "file": "drv_google_11.html",
+      "zhTitle": "谷歌 Alphabet 15 家核心投资与并购公司深度研报中枢（Wiz·Anthropic·SpaceX·YouTube·Android·DeepMind等）",
+      "enTitle": "Google / Alphabet 15 Invested & Acquired Companies Hub (Wiz · Anthropic · SpaceX · YouTube · Android · DeepMind)",
+      "cats": [
+        "biz",
+        "fin",
+        "investor"
+      ],
+      "featured": true,
       "isNew": true
     },
     {
