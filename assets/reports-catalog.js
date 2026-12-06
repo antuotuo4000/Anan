@@ -5194,6 +5194,18 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "meta",
+      "file": "drv_meta_13.html",
+      "zhTitle": "Meta Platforms (META) 近十年 43 季度财报全景深度研究报告中枢（FY2016 Q1 – FY2026 Q3）",
+      "enTitle": "Meta Platforms (META) 10-Year 43-Quarter Financial Monograph Hub (FY2016 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "altria",
       "file": "drv_altria_01.html",
       "zhTitle": "奥驰亚集团 Altria Group (NYSE: MO) 10 大爆款产品矩阵深度商业研报中枢（Marlboro·Black &…",
