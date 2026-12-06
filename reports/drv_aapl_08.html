@@ -862,13 +862,96 @@
     .era-pill-btn {
       cursor: pointer;
     }
+    .sec-filings-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+    }
+    .sec-filings-caption {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .sec-filings-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .sec-filings-actions .sec-scroll-btn {
+      min-width: 30px;
+      padding: 4px 8px;
+    }
     .sec-grid-2 {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(2, minmax(0, auto));
+      grid-auto-flow: column;
+      grid-auto-columns: 266px;
       gap: 10px;
+      overflow-x: auto;
+      padding: 2px 2px 8px;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .sec-grid-2.is-expanded {
+      grid-template-rows: none;
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-columns: auto;
+      overflow-x: visible;
+      padding-bottom: 2px;
+    }
+    .sec-grid-2 .feature-card {
+      padding: 10px 12px !important;
+      gap: 6px;
+      justify-content: space-between;
+      scroll-snap-align: start;
+    }
+    .sec-grid-2 .feature-card > div:first-child {
+      margin-bottom: 0 !important;
+      gap: 6px !important;
+      flex-wrap: nowrap;
+    }
+    .sec-grid-2 .feature-card > div:first-child > span:last-child {
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-size: 0.66rem !important;
+    }
+    .sec-grid-2 .mui-chip {
+      font-size: 0.63rem !important;
+      padding: 2px 6px !important;
+      min-height: 20px !important;
+      white-space: nowrap !important;
+      max-width: calc(100% - 72px) !important;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: inline-block !important;
+    }
+    .sec-grid-2 .feature-card p {
+      font-size: 0.74rem !important;
+      line-height: 1.42 !important;
+      margin: 0 !important;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .sec-grid-2 .cite-link {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      width: auto;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      margin-top: 2px;
     }
     @media (max-width: 1180px) {
       .q-matrix-grid-10 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .sec-grid-2.is-expanded { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
     @media (max-width: 1120px) {
       .q-linked-split {
@@ -887,10 +970,15 @@
       }
     }
     @media (max-width: 780px) {
-      .sec-grid-2, .sim-readouts-3 { grid-template-columns: 1fr; }
+      .sim-readouts-3 { grid-template-columns: 1fr; }
+      .sec-grid-2 { grid-auto-columns: 236px; }
+      .sec-grid-2.is-expanded { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .q-matrix-grid-10 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .preset-row { grid-template-columns: 1fr; }
       .q-linked-meta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .sec-grid-2.is-expanded { grid-template-columns: 1fr; }
     }
 
   </style>
@@ -1636,7 +1724,16 @@
           </div>
         </div>
 
-        <div class="sec-grid-2">
+        <div class="sec-filings-bar">
+          <span class="sec-filings-caption" data-zh="共 20 份 SEC 原始财报公告 · 两行横向多条展示（支持左右滑动或展开全部）" data-en="20 Primary SEC Filings · 2-Row Multi-Card Shelf (Scroll horizontally or expand all)">共 20 份 SEC 原始财报公告 · 两行横向多条展示（支持左右滑动或展开全部）</span>
+          <div class="sec-filings-actions">
+            <button type="button" id="secFilingsPrevBtn" class="mui-btn sec-scroll-btn" aria-label="向左滚动 SEC 索引">←</button>
+            <button type="button" id="secFilingsNextBtn" class="mui-btn sec-scroll-btn" aria-label="向右滚动 SEC 索引">→</button>
+            <button type="button" id="secFilingsToggleBtn" class="mui-btn" data-zh="展开全部 20 份" data-en="Expand All 20">展开全部 20 份</button>
+          </div>
+        </div>
+
+        <div class="sec-grid-2" id="secFilingsGrid">
 
           <div class="feature-card" style="padding:12px 14px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
@@ -3071,6 +3168,23 @@
           state.checks = [true, true, true, true, false, false]; safeSet(STORAGE_CHECK_KEY, JSON.stringify(state.checks)); renderChecklist();
           showToast(isEn() ? 'Reset checklist to baseline' : '核查清单已恢复默认基准');
         });
+
+        var secGrid = document.getElementById('secFilingsGrid');
+        var secPrevBtn = document.getElementById('secFilingsPrevBtn');
+        var secNextBtn = document.getElementById('secFilingsNextBtn');
+        var secToggleBtn = document.getElementById('secFilingsToggleBtn');
+        if (secGrid && secToggleBtn) {
+          secPrevBtn?.addEventListener('click', function () { secGrid.scrollBy({ left: -508, behavior: 'smooth' }); });
+          secNextBtn?.addEventListener('click', function () { secGrid.scrollBy({ left: 508, behavior: 'smooth' }); });
+          secToggleBtn.addEventListener('click', function () {
+            var expanded = secGrid.classList.toggle('is-expanded');
+            if (secPrevBtn) secPrevBtn.style.display = expanded ? 'none' : '';
+            if (secNextBtn) secNextBtn.style.display = expanded ? 'none' : '';
+            secToggleBtn.setAttribute('data-zh', expanded ? '收起至两行' : '展开全部 20 份');
+            secToggleBtn.setAttribute('data-en', expanded ? 'Collapse to 2 Rows' : 'Expand All 20');
+            secToggleBtn.textContent = expanded ? (isEn() ? 'Collapse to 2 Rows' : '收起至两行') : (isEn() ? 'Expand All 20' : '展开全部 20 份');
+          });
+        }
 
         function onScroll() {
           var d = document.documentElement, st = window.scrollY || d.scrollTop || 0;
