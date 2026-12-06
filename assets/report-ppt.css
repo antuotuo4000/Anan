@@ -1,0 +1,1066 @@
+/* ==========================================================================
+   王安安数据中心 · 财报与研报正文全屏 PPT 演示系统
+   Warm Archival Editorial Presentation Mode (Light & Dark)
+   Zero-Leak Scoped Overrides (html.anan-ppt-active)
+   ========================================================================== */
+
+:root {
+  --ppt-bg: #F5F2EB;
+  --ppt-surface: rgba(253, 252, 249, 0.94);
+  --ppt-surface-solid: #FDFCF9;
+  --ppt-surface-weak: #FAF8F4;
+  --ppt-surface-hover: rgba(139, 30, 46, 0.065);
+  --ppt-border: #E2DCD0;
+  --ppt-border-strong: #CFC7B8;
+  --ppt-text: #171614;
+  --ppt-text-sub: #434039;
+  --ppt-text-muted: #767166;
+  --ppt-accent: #8B1E2E;
+  --ppt-accent-hover: #6E1522;
+  --ppt-accent-soft: rgba(139, 30, 46, 0.09);
+  --ppt-accent-border: rgba(139, 30, 46, 0.28);
+  --ppt-shadow-slide: 0 12px 42px rgba(23, 22, 20, 0.075), 0 1px 3px rgba(23, 22, 20, 0.04);
+  --ppt-shadow-dock: 0 14px 38px rgba(23, 22, 20, 0.14), 0 1px 3px rgba(23, 22, 20, 0.06);
+  --ppt-backdrop: rgba(245, 242, 235, 0.92);
+}
+
+html[data-theme="dark"],
+html.dark {
+  --ppt-bg: #121110;
+  --ppt-surface: rgba(27, 26, 23, 0.94);
+  --ppt-surface-solid: #1B1A17;
+  --ppt-surface-weak: #211F1C;
+  --ppt-surface-hover: rgba(222, 104, 118, 0.12);
+  --ppt-border: rgba(242, 236, 225, 0.12);
+  --ppt-border-strong: rgba(242, 236, 225, 0.24);
+  --ppt-text: #F2EEE6;
+  --ppt-text-sub: #BBB4A7;
+  --ppt-text-muted: #868075;
+  --ppt-accent: #DE6876;
+  --ppt-accent-hover: #EA828F;
+  --ppt-accent-soft: rgba(222, 104, 118, 0.15);
+  --ppt-accent-border: rgba(222, 104, 118, 0.36);
+  --ppt-shadow-slide: 0 20px 56px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(242, 236, 225, 0.08);
+  --ppt-shadow-dock: 0 18px 46px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(242, 236, 225, 0.12);
+  --ppt-backdrop: rgba(18, 17, 16, 0.92);
+}
+
+/* --------------------------------------------------------------------------
+   1. Entry Trigger Buttons (Header / Hub Switcher / Sidebar)
+   -------------------------------------------------------------------------- */
+header#anan-site-header .anan-ppt-header-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--ppt-accent-border);
+  background: var(--ppt-accent-soft);
+  color: var(--ppt-accent);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+header#anan-site-header .anan-ppt-header-btn:hover {
+  background: var(--ppt-accent);
+  border-color: var(--ppt-accent);
+  color: #FAF8F4;
+  box-shadow: 0 4px 12px rgba(139, 30, 46, 0.22);
+}
+
+header#anan-site-header .anan-ppt-header-btn:active {
+  transform: translateY(0.5px);
+}
+
+header#anan-site-header .anan-ppt-header-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 980px) {
+  header#anan-site-header .anan-ppt-header-btn {
+    width: 36px;
+    padding: 0;
+  }
+  header#anan-site-header .anan-ppt-header-btn .anan-ppt-btn-label {
+    display: none;
+  }
+}
+
+/* Switcher Banner Trigger Button */
+.anan-ppt-hub-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  border: 1px solid var(--ppt-accent-border) !important;
+  background: var(--ppt-accent-soft) !important;
+  color: var(--ppt-accent) !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
+}
+
+.anan-ppt-hub-btn:hover {
+  background: var(--ppt-accent) !important;
+  border-color: var(--ppt-accent) !important;
+  color: #FAF8F4 !important;
+}
+
+.anan-ppt-hub-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+/* Sidebar TOC Card PPT Launch Button */
+.anan-ppt-side-wrap {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--ppt-border);
+}
+
+.anan-ppt-side-btn {
+  grid-column: 1 / -1;
+  width: 100%;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  min-height: 34px;
+  padding: 6px 10px !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--ppt-accent-border) !important;
+  background: var(--ppt-accent-soft) !important;
+  color: var(--ppt-accent) !important;
+  font-size: 0.77rem !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.anan-ppt-side-btn:hover {
+  background: var(--ppt-accent) !important;
+  border-color: var(--ppt-accent) !important;
+  color: #FAF8F4 !important;
+}
+
+.anan-ppt-side-btn svg {
+  width: 14px;
+  height: 14px;
+  margin: 0 !important;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   2. Active Fullscreen PPT Stage (In-Place Live Presentation)
+   -------------------------------------------------------------------------- */
+html.anan-ppt-active,
+html.anan-ppt-active body {
+  overflow: hidden !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--ppt-bg) !important;
+}
+
+html.anan-ppt-active header#anan-site-header,
+html.anan-ppt-active aside#muiSidebar,
+html.anan-ppt-active footer#anan-site-footer,
+html.anan-ppt-active #anan-report-footer,
+html.anan-ppt-active #readingProgressBar,
+html.anan-ppt-active .anan-pro-ruler,
+html.anan-ppt-active #portalDetailBackdrop,
+html.anan-ppt-active #drawerBackdrop {
+  display: none !important;
+}
+
+html.anan-ppt-active .layout-shell,
+html.anan-ppt-active .shell,
+html.anan-ppt-active .app-shell,
+html.anan-ppt-active .report-shell {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  filter: none !important;
+  contain: none !important;
+}
+
+/* Fullscreen Slide Viewport */
+html.anan-ppt-active main[data-ppt-main="1"] {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 19000 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 54px clamp(20px, 4.4vw, 68px) 92px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  background: var(--ppt-bg) !important;
+  box-sizing: border-box !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ppt-border-strong) transparent;
+}
+
+html.anan-ppt-active main[data-ppt-main="1"]::-webkit-scrollbar {
+  width: 7px;
+}
+
+html.anan-ppt-active main[data-ppt-main="1"]::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.anan-ppt-active main[data-ppt-main="1"]::-webkit-scrollbar-thumb {
+  background: var(--ppt-border-strong);
+  border-radius: 99px;
+}
+
+/* Hide all non-active children of main (except active slide & popped-up switcher) */
+html.anan-ppt-active main[data-ppt-main="1"] > * {
+  display: none !important;
+}
+
+/* Active Live Slide Card */
+html.anan-ppt-active main[data-ppt-main="1"] > .anan-ppt-slide-active {
+  display: block !important;
+  width: 100% !important;
+  max-width: 1400px !important;
+  margin: auto 0 !important;
+  flex-shrink: 0 !important;
+  background: var(--bg-paper, var(--ppt-surface-solid)) !important;
+  border: 1px solid var(--ppt-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--ppt-shadow-slide) !important;
+  padding: clamp(22px, 2.8vw, 36px) clamp(22px, 3.2vw, 42px) !important;
+  box-sizing: border-box !important;
+}
+
+/* When idle (HUD hidden), subtly maximize vertical breathing room without jumping */
+html.anan-ppt-active.anan-ppt-fit main[data-ppt-main="1"] {
+  overflow-y: hidden !important;
+  padding: 46px clamp(18px, 3.6vw, 56px) 78px !important;
+}
+
+/* Directional Slide Entrance Animations */
+@keyframes ananPptNextIn {
+  from { opacity: 0; transform: translateX(28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ananPptPrevIn {
+  from { opacity: 0; transform: translateX(-28px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes ananPptFadeIn {
+  from { opacity: 0; transform: scale(0.988); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+html.anan-ppt-active .anan-ppt-slide-active.anan-ppt-enter-next {
+  animation: ananPptNextIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.anan-ppt-active .anan-ppt-slide-active.anan-ppt-enter-prev {
+  animation: ananPptPrevIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.anan-ppt-active .anan-ppt-slide-active.anan-ppt-enter-fade {
+  animation: ananPptFadeIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.anan-ppt-active .anan-ppt-slide-active.anan-ppt-enter-next,
+  html.anan-ppt-active .anan-ppt-slide-active.anan-ppt-enter-prev,
+  html.anan-ppt-active .anan-ppt-slide-active.anan-ppt-enter-fade {
+    animation: none !important;
+  }
+}
+
+/* Keep native tooltips & snackbars above presentation stage */
+html.anan-ppt-active #chartTooltip,
+html.anan-ppt-active .chart-tooltip,
+html.anan-ppt-active .chart-tip,
+html.anan-ppt-active #ananAutoChartTip {
+  z-index: 21000 !important;
+}
+
+html.anan-ppt-active #muiSnackbar {
+  z-index: 21050 !important;
+  bottom: 84px !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Top Progress Hairline & Minimalist Running Header
+   -------------------------------------------------------------------------- */
+#ananPptChrome {
+  display: none;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+html.anan-ppt-active #ananPptChrome {
+  display: block;
+}
+
+.anan-ppt-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 20250;
+  background: rgba(139, 30, 46, 0.10);
+  pointer-events: none;
+}
+
+html[data-theme="dark"] .anan-ppt-progress {
+  background: rgba(222, 104, 118, 0.14);
+}
+
+.anan-ppt-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--ppt-accent);
+  transition: width 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anan-ppt-topbar {
+  position: fixed;
+  top: 10px;
+  left: clamp(16px, 4vw, 64px);
+  right: clamp(16px, 4vw, 64px);
+  z-index: 20150;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.anan-ppt-topbar-left,
+.anan-ppt-topbar-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  pointer-events: auto;
+}
+
+.anan-ppt-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 6px;
+  background: var(--ppt-surface);
+  border: 1px solid var(--ppt-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ppt-text-sub);
+  font-size: 0.75rem;
+  font-weight: 600;
+  max-width: min(52vw, 520px);
+  box-shadow: 0 2px 10px rgba(23, 22, 20, 0.05);
+}
+
+.anan-ppt-meta-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ppt-accent);
+  flex-shrink: 0;
+}
+
+.anan-ppt-meta-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.anan-ppt-period-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ppt-accent-border);
+  background: var(--ppt-accent-soft);
+  color: var(--ppt-accent);
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.anan-ppt-period-chip:hover {
+  background: var(--ppt-accent);
+  color: #FAF8F4;
+}
+
+.anan-ppt-timer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ppt-border);
+  background: var(--ppt-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ppt-text-muted);
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+
+.anan-ppt-timer-btn svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.anan-ppt-timer-btn:hover {
+  color: var(--ppt-text);
+  border-color: var(--ppt-border-strong);
+}
+
+/* --------------------------------------------------------------------------
+   4. Left & Right Subtle Edge Navigation Arrows
+   -------------------------------------------------------------------------- */
+.anan-ppt-edge-nav {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20120;
+  width: 42px;
+  height: 64px;
+  border-radius: 10px;
+  border: 1px solid var(--ppt-border);
+  background: var(--ppt-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ppt-text-sub);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(23, 22, 20, 0.08);
+  transition: opacity 0.25s ease, transform 0.18s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.anan-ppt-edge-nav svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.anan-ppt-edge-prev { left: 12px; }
+.anan-ppt-edge-next { right: 12px; }
+
+.anan-ppt-edge-nav:hover:not(:disabled) {
+  background: var(--ppt-accent);
+  border-color: var(--ppt-accent);
+  color: #FAF8F4;
+  transform: translateY(-50%) scale(1.04);
+}
+
+.anan-ppt-edge-nav:disabled {
+  opacity: 0.22 !important;
+  cursor: default;
+  pointer-events: none;
+}
+
+@media (max-width: 760px) {
+  .anan-ppt-edge-nav {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Floating Bottom Presentation Dock (Auto-Hides When Idle)
+   -------------------------------------------------------------------------- */
+.anan-ppt-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20200;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  max-width: calc(100vw - 24px);
+  border-radius: 12px;
+  background: var(--ppt-surface);
+  border: 1px solid var(--ppt-border-strong);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--ppt-shadow-dock);
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Auto-hide HUD after mouse inactivity */
+html.anan-ppt-idle .anan-ppt-dock {
+  opacity: 0;
+  transform: translateX(-50%) translateY(14px);
+  pointer-events: none;
+}
+
+html.anan-ppt-idle .anan-ppt-topbar {
+  opacity: 0;
+  transform: translateY(-8px);
+  pointer-events: none;
+}
+
+html.anan-ppt-idle .anan-ppt-edge-nav {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.anan-ppt-dock-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ppt-text-sub);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.anan-ppt-dock-btn:hover:not(:disabled) {
+  background: var(--ppt-surface-hover);
+  color: var(--ppt-text);
+}
+
+.anan-ppt-dock-btn:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+.anan-ppt-dock-btn.is-active {
+  background: var(--ppt-accent-soft);
+  border-color: var(--ppt-accent-border);
+  color: var(--ppt-accent);
+}
+
+.anan-ppt-dock-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.anan-ppt-dock-sep {
+  width: 1px;
+  height: 18px;
+  background: var(--ppt-border);
+  margin: 0 3px;
+  flex-shrink: 0;
+}
+
+.anan-ppt-slide-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  border: 1px solid var(--ppt-border);
+  background: var(--ppt-surface-weak);
+  color: var(--ppt-text);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 268px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.anan-ppt-slide-pill svg {
+  width: 14px;
+  height: 14px;
+  color: var(--ppt-text-muted);
+  flex-shrink: 0;
+}
+
+.anan-ppt-slide-pill:hover {
+  border-color: var(--ppt-accent-border);
+  background: var(--ppt-accent-soft);
+}
+
+.anan-ppt-slide-pill:hover svg {
+  color: var(--ppt-accent);
+}
+
+.anan-ppt-slide-num {
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-weight: 800;
+  color: var(--ppt-accent);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.anan-ppt-slide-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ppt-text-sub);
+}
+
+.anan-ppt-autoplay-badge {
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--ppt-accent);
+  color: #FAF8F4;
+}
+
+.anan-ppt-exit-btn {
+  border-color: var(--ppt-border);
+  color: var(--ppt-text);
+}
+
+.anan-ppt-exit-btn:hover {
+  background: var(--ppt-accent) !important;
+  border-color: var(--ppt-accent) !important;
+  color: #FAF8F4 !important;
+}
+
+@media (max-width: 920px) {
+  .anan-ppt-dock .anan-ppt-dock-label,
+  .anan-ppt-slide-name,
+  .anan-ppt-topbar-right {
+    display: none;
+  }
+  .anan-ppt-dock {
+    padding: 5px 6px;
+    gap: 2px;
+  }
+  .anan-ppt-dock-btn {
+    padding: 0 7px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Slide Overview Grid Modal (Shortcut: G)
+   -------------------------------------------------------------------------- */
+.anan-ppt-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20400;
+  background: var(--ppt-backdrop);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: none;
+  flex-direction: column;
+  padding: clamp(20px, 3.5vw, 44px) clamp(18px, 4vw, 60px);
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+html.anan-ppt-overview-open #ananPptOverview {
+  display: flex;
+}
+
+.anan-ppt-modal-head {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.anan-ppt-modal-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.anan-ppt-modal-kicker {
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ppt-accent);
+}
+
+.anan-ppt-modal-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--ppt-text);
+  margin: 0;
+}
+
+.anan-ppt-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 7px;
+  border: 1px solid var(--ppt-border-strong);
+  background: var(--ppt-surface-solid);
+  color: var(--ppt-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.anan-ppt-modal-close svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.anan-ppt-modal-close:hover {
+  border-color: var(--ppt-accent);
+  color: var(--ppt-accent);
+}
+
+.anan-ppt-overview-grid {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.anan-ppt-ov-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 18px 20px;
+  text-align: left;
+  border-radius: 10px;
+  border: 1px solid var(--ppt-border);
+  background: var(--ppt-surface-solid);
+  color: var(--ppt-text);
+  cursor: pointer;
+  min-height: 148px;
+  box-shadow: 0 2px 10px rgba(23, 22, 20, 0.04);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.anan-ppt-ov-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ppt-accent);
+  box-shadow: 0 10px 26px rgba(139, 30, 46, 0.10);
+}
+
+.anan-ppt-ov-card.is-current {
+  border-color: var(--ppt-accent);
+  box-shadow: 0 0 0 2px var(--ppt-accent-soft), 0 10px 26px rgba(139, 30, 46, 0.12);
+}
+
+.anan-ppt-ov-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.anan-ppt-ov-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--ppt-surface-weak);
+  border: 1px solid var(--ppt-border);
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ppt-text-sub);
+}
+
+.anan-ppt-ov-card.is-current .anan-ppt-ov-idx {
+  background: var(--ppt-accent);
+  border-color: var(--ppt-accent);
+  color: #FAF8F4;
+}
+
+.anan-ppt-ov-tags {
+  display: inline-flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.anan-ppt-ov-tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--ppt-accent-soft);
+  color: var(--ppt-accent);
+}
+
+.anan-ppt-ov-title {
+  font-size: 0.96rem;
+  font-weight: 750;
+  line-height: 1.38;
+  color: var(--ppt-text);
+  margin: 0;
+}
+
+.anan-ppt-ov-desc {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ppt-text-muted);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   7. Live Period / Quarter Switcher Overlay (#ipHubSwitcher Modal, Shortcut: Q)
+   -------------------------------------------------------------------------- */
+html.anan-ppt-active.anan-ppt-switcher-open main[data-ppt-main="1"] {
+  z-index: 20420 !important;
+}
+
+.anan-ppt-switcher-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 20450 !important;
+  background: rgba(23, 22, 20, 0.44) !important;
+  backdrop-filter: blur(6px) !important;
+  -webkit-backdrop-filter: blur(6px) !important;
+  display: none !important;
+}
+
+html.anan-ppt-active.anan-ppt-switcher-open #ananPptSwitcherBackdrop {
+  display: block !important;
+}
+
+html.anan-ppt-active.anan-ppt-switcher-open #ipHubSwitcher {
+  display: block !important;
+  position: fixed !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  z-index: 20500 !important;
+  width: min(1240px, calc(100vw - 32px)) !important;
+  max-height: calc(100dvh - 110px) !important;
+  overflow-y: auto !important;
+  margin: 0 !important;
+  padding: 20px 22px !important;
+  border-radius: 12px !important;
+  background: var(--bg-paper, var(--ppt-surface-solid)) !important;
+  border: 1px solid var(--ppt-border-strong) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.34) !important;
+}
+
+/* Hide the PPT trigger inside the popped-up switcher to avoid redundancy */
+html.anan-ppt-active #ipHubSwitcher .anan-ppt-hub-btn {
+  display: none !important;
+}
+
+.anan-ppt-switcher-close {
+  position: fixed !important;
+  top: 16px !important;
+  right: 20px !important;
+  z-index: 20550 !important;
+  display: none !important;
+  align-items: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+  padding: 0 14px !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--ppt-border-strong) !important;
+  background: var(--ppt-surface-solid) !important;
+  color: var(--ppt-text) !important;
+  font-size: 0.8rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  box-shadow: var(--ppt-shadow-dock) !important;
+}
+
+html.anan-ppt-active.anan-ppt-switcher-open #ananPptSwitcherClose {
+  display: inline-flex !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Keyboard Shortcuts Help Popover (Shortcut: ? / H)
+   -------------------------------------------------------------------------- */
+.anan-ppt-help-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20600;
+  background: rgba(23, 22, 20, 0.42);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+html.anan-ppt-active.anan-ppt-help-open #ananPptHelp {
+  display: flex;
+}
+
+.anan-ppt-help-card {
+  width: min(560px, 100%);
+  border-radius: 12px;
+  background: var(--ppt-surface-solid);
+  border: 1px solid var(--ppt-border-strong);
+  box-shadow: var(--ppt-shadow-dock);
+  padding: 22px 24px;
+  color: var(--ppt-text);
+}
+
+.anan-ppt-help-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.anan-ppt-help-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.anan-ppt-help-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+}
+
+@media (max-width: 540px) {
+  .anan-ppt-help-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.anan-ppt-help-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--ppt-border);
+  font-size: 0.8rem;
+  color: var(--ppt-text-sub);
+}
+
+.anan-ppt-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  border: 1px solid var(--ppt-border-strong);
+  background: var(--ppt-surface-weak);
+  font-family: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ppt-text);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   9. Editorial Laser Pointer (Shortcut: L)
+   -------------------------------------------------------------------------- */
+#ananPptLaser {
+  position: fixed;
+  top: -100px;
+  left: -100px;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #D92638;
+  box-shadow: 0 0 0 4px rgba(217, 38, 56, 0.24), 0 0 18px 4px rgba(217, 38, 56, 0.55);
+  pointer-events: none;
+  z-index: 21100;
+  display: none;
+  will-change: transform;
+}
+
+html.anan-ppt-active.anan-ppt-laser-on #ananPptLaser {
+  display: block;
+}
+
+html.anan-ppt-active.anan-ppt-laser-on main[data-ppt-main="1"] {
+  cursor: none !important;
+}
+
+/* Toast Notification Inside PPT */
+#ananPptToast {
+  position: fixed;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px);
+  z-index: 21080;
+  padding: 7px 14px;
+  border-radius: 8px;
+  background: var(--ppt-text);
+  color: var(--ppt-bg);
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+#ananPptToast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

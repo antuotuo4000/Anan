@@ -566,6 +566,23 @@
     document.documentElement.classList.add('sh-preview-mode');
     document.documentElement.setAttribute('data-sidebar-collapsed', '1');
     if (document.body) document.body.classList.add('sidebar-collapsed');
+  } else if (isReport) {
+    (function loadReportPptAssets() {
+      if (document.getElementById('anan-report-ppt-css')) return;
+      var head = document.head || document.documentElement;
+      if (!head) return;
+      var css = document.createElement('link');
+      css.id = 'anan-report-ppt-css';
+      css.rel = 'stylesheet';
+      css.href = base + 'assets/report-ppt.css';
+      head.appendChild(css);
+
+      var js = document.createElement('script');
+      js.id = 'anan-report-ppt-js';
+      js.src = base + 'assets/report-ppt.js';
+      js.defer = true;
+      head.appendChild(js);
+    })();
   }
 
   var urlParams = (function () {
