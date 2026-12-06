@@ -5305,6 +5305,17 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "msft",
+      "file": "drv_msft_11.html",
+      "zhTitle": "微软 Microsoft (MSFT) 近十年 41 季度财报全景中枢（FY2017 Q1–FY2027 Q1 · 49.8% 营利率巅峰 · Azure +48%）",
+      "enTitle": "Microsoft 10-Year 41-Quarter Financial Hub (FY17 Q1–FY27 Q1 · 49.8% OpM · Azure +48%)",
+      "cats": [
+        "fin"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "mu",
       "file": "drv_mu_01.html",
       "zhTitle": "Micron 美光科技全产品与服务 10 大板块深度研报中枢（FY2026 $133.19B 全景拆解）",
@@ -5936,6 +5947,17 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "tsla",
+      "file": "drv_tsla_07.html",
+      "zhTitle": "特斯拉 Tesla (TSLA) 近十年 43 季度财报全景中枢（FY2016 Q1–FY2026 Q3 · TTM $103.6B 破千亿 · 1,010 万辆交付）",
+      "enTitle": "Tesla 10-Year 43-Quarter Financial Hub (FY16 Q1–FY26 Q3 · $103.6B TTM · 10.1M Deliveries)",
+      "cats": [
+        "fin"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "tsmc",
       "file": "drv_tsmc_01.html",
       "zhTitle": "TSMC 台积电全产品线与服务 12 大板块深度研报中枢（Q3'26 $46.72B 全景拆解）",
@@ -6326,6 +6348,18 @@ window.ANAN_REPORTS_CATALOG = {
         "biz",
         "fin",
         "investor"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
+      "entity": "google",
+      "file": "drv_google_12.html",
+      "zhTitle": "谷歌 Alphabet Inc. (GOOGL) 近十年 43 季度财报全景深度研究报告中枢（FY2016 Q1 – FY2026 Q3）",
+      "enTitle": "Alphabet Inc. (GOOGL) 10-Year 43-Quarter Financial Monograph Hub (FY2016 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
       ],
       "featured": true,
       "isNew": true
