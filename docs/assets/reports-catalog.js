@@ -6331,6 +6331,18 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "google",
+      "file": "drv_google_12.html",
+      "zhTitle": "谷歌 Alphabet Inc. (GOOGL) 近十年 43 季度财报全景深度研究报告中枢（FY2016 Q1 – FY2026 Q3）",
+      "enTitle": "Alphabet Inc. (GOOGL) 10-Year 43-Quarter Financial Monograph Hub (FY2016 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "ant",
       "file": "drv_ant_07.html",
       "zhTitle": "Anthropic, PBC (NASDAQ: ANT) 深度商业分析与组织架构研究报告（MUI 数据中心）",
