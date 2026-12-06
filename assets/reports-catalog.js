@@ -5936,6 +5936,17 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "tsla",
+      "file": "drv_tsla_07.html",
+      "zhTitle": "特斯拉 Tesla (TSLA) 近十年 43 季度财报全景中枢（FY2016 Q1–FY2026 Q3 · TTM $103.6B 破千亿 · 1,010 万辆交付）",
+      "enTitle": "Tesla 10-Year 43-Quarter Financial Hub (FY16 Q1–FY26 Q3 · $103.6B TTM · 10.1M Deliveries)",
+      "cats": [
+        "fin"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "tsmc",
       "file": "drv_tsmc_01.html",
       "zhTitle": "TSMC 台积电全产品线与服务 12 大板块深度研报中枢（Q3'26 $46.72B 全景拆解）",
