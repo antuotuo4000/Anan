@@ -6876,6 +6876,21 @@ window.ANAN_REPORTS_CATALOG = {
       "seriesId": "nflx-10yr-fin",
       "seriesZh": "十年年报 (FY16–25)",
       "seriesEn": "10-Yr 10-K (FY16–25)"
+    },
+    {
+      "entity": "nflx",
+      "file": "drv_nflx_11.html",
+      "zhTitle": "奈飞 Netflix, Inc. (NFLX) 近十年 43 季度财报全景深度研究报告中枢（FY2016 Q1 – FY2026 Q3）",
+      "enTitle": "Netflix, Inc. (NFLX) 10-Year 43-Quarter Financial Monograph Hub (FY2016 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true,
+      "seriesId": "nflx-10yr-fin",
+      "seriesZh": "十年年报 (FY16–25)",
+      "seriesEn": "10-Yr 10-K (FY16–25)"
     }
   ]
 };
