@@ -6004,6 +6004,54 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "wdc",
+      "file": "drv_wdc_03.html",
+      "zhTitle": "西部数据 Western Digital (WDC) Q2 FY2026 财报深度研究报告（$3.02B 营收 · 46.1% 毛利率 · 215 EB）",
+      "enTitle": "Western Digital (WDC) Q2 FY2026 Earnings Deep Dive ($3.02B Rev · 46.1% GM · 215 EB)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "isNew": true,
+      "featured": true
+    },
+    {
+      "entity": "wdc",
+      "file": "drv_wdc_04.html",
+      "zhTitle": "西部数据 Western Digital (WDC) Q3 FY2026 财报深度研究报告（$3.34B 营收 · 50.5% 毛利率破五 · 净现金转正）",
+      "enTitle": "Western Digital (WDC) Q3 FY2026 Earnings Deep Dive ($3.34B Rev · 50.5% GM · Net Cash Inflection)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "isNew": true,
+      "featured": true
+    },
+    {
+      "entity": "wdc",
+      "file": "drv_wdc_05.html",
+      "zhTitle": "西部数据 Western Digital (WDC) Q4 FY2026 暨 FY2026 全年财报深度研究报告（单季 $3.75B · 全年 $12.92B · $3.51B FCF）",
+      "enTitle": "Western Digital (WDC) Q4 & FY2026 Earnings Deep Dive ($3.75B Q4 · $12.92B FY26 · $3.51B FCF)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "isNew": true,
+      "featured": true
+    },
+    {
+      "entity": "wdc",
+      "file": "drv_wdc_06.html",
+      "zhTitle": "西部数据 Western Digital (WDC) Q1 FY2027 财报深度研究报告（$4.38B +55% · 58.1% 毛利率 · Q2 指引 $5.1B）",
+      "enTitle": "Western Digital (WDC) Q1 FY2027 Earnings Deep Dive ($4.38B +55% · 58.1% GM · $5.1B Q2 Guide)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "isNew": true,
+      "featured": true
+    },
+    {
       "entity": "wmt",
       "file": "drv_wmt_01.html",
       "zhTitle": "沃尔玛 Walmart Inc. (WMT) 全线 10 大业务板块深度商业研报中枢（Walmart U.S.·Sam's Clu…",
