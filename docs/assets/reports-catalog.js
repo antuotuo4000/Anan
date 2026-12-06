@@ -2045,6 +2045,18 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "adea",
+      "file": "drv_adea_05.html",
+      "zhTitle": "Adeia Inc. (ADEA) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "Adeia Inc. (ADEA) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "amat",
       "file": "drv_amat_01.html",
       "zhTitle": "Applied Materials 应用材料全产品线 12 大支柱深度研报中枢（FY2026 $34.45B 全景拆解）",
@@ -2350,6 +2362,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "arm",
+      "file": "drv_arm_07.html",
+      "zhTitle": "Arm Holdings plc (ARM) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "Arm Holdings plc (ARM) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "asml",
       "file": "drv_asml_01.html",
       "zhTitle": "ASML 阿斯麦全产品与服务 12 大板块深度研报中枢（FY2025 €32.67B · FY26E €44B–€45B）",
@@ -2410,6 +2434,18 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "culture"
       ],
+      "isNew": true
+    },
+    {
+      "entity": "asml",
+      "file": "drv_asml_07.html",
+      "zhTitle": "阿斯麦 ASML Holding N.V. (ASML) 近十年 39 季度财报全周期深度分析中枢（2017–2026 Q3）",
+      "enTitle": "ASML Holding N.V. (NASDAQ: ASML) 10-Year 39-Quarter Financial Monograph Hub (2017–2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
       "isNew": true
     },
     {
@@ -2484,6 +2520,18 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "biz"
       ],
+      "isNew": true
+    },
+    {
+      "entity": "avgo",
+      "file": "drv_avgo_06.html",
+      "zhTitle": "博通 Broadcom Inc. (AVGO) 近十年 39 季度财报全景深度研究报告中枢（FY2017–FY2026 Q3）",
+      "enTitle": "Broadcom Inc. (NASDAQ: AVGO) 10-Year 39-Quarter Financial Monograph Hub (FY2017–FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
       "isNew": true
     },
     {
@@ -2591,6 +2639,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "brk",
+      "file": "drv_brk_03.html",
+      "zhTitle": "伯克希尔·哈撒韦 Berkshire Hathaway (BRK.B) 近十年 43 季度财报全景深度分析中枢（FY2016–FY2026 Q3）",
+      "enTitle": "Berkshire Hathaway (BRK.B) 10-Year 43-Quarter Financial Monograph Hub (FY2016–FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "cbrs",
@@ -2985,6 +3045,18 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "meituan",
+      "file": "drv_meituan_19.html",
+      "zhTitle": "美团 Meituan (03690.HK) 近十年财报全景深度分析中枢（FY2017–FY2026 Q3）",
+      "enTitle": "Meituan (03690.HK) 10-Year Financial Monograph Hub (FY2017–FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "meta",
       "file": "drv_meta_01.html",
       "zhTitle": "Meta企业文化与组织操作系统图谱：创始人锁权、极致扁平与战时算力",
@@ -3095,6 +3167,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "moutai",
+      "file": "drv_moutai_07.html",
+      "zhTitle": "贵州茅台 Kweichow Moutai (600519.SH) 十年 39 季度财报全景深度分析中枢（2017–2026 Q3）",
+      "enTitle": "Kweichow Moutai (600519.SH) 10-Year 39-Quarter Financial Monograph Hub (2017–2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "msft",
@@ -3564,6 +3648,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "vrsn",
+      "file": "drv_vrsn_07.html",
+      "zhTitle": "威瑞信 VeriSign, Inc. (VRSN) 近十年 43 季度财报全景深度研究报告中枢（FY2016 Q1 – FY2026 Q3）",
+      "enTitle": "VeriSign, Inc. (VRSN) 10-Year 43-Quarter Financial Monograph Hub (FY2016 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "graham",
@@ -4668,6 +4764,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "cost",
+      "file": "drv_cost_03.html",
+      "zhTitle": "开市客 Costco Wholesale (COST) 近十年 40 季度财报全景深度分析中枢（FY2017–FY2026）",
+      "enTitle": "Costco Wholesale (NASDAQ: COST) 10-Year 40-Quarter Financial Monograph Hub (FY2017–FY2026)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "crcl",
       "file": "drv_crcl_05.html",
       "zhTitle": "Circle 全产品线 12 大板块深度研报中枢（CRCL 2026 全景拆解）",
@@ -4677,6 +4785,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "crcl",
+      "file": "drv_crcl_06.html",
+      "zhTitle": "Circle Internet Group (CRCL) 近十年及全量季度财报全景深度研究报告中枢（FY2017 – FY2026 Q3）",
+      "enTitle": "Circle Internet Group (CRCL) 10-Year & Quarterly Financial Monograph Hub (FY2017 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "crdo",
@@ -5328,6 +5448,18 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "msft",
+      "file": "drv_msft_12.html",
+      "zhTitle": "微软公司 Microsoft Corp. (MSFT) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "Microsoft Corp. (MSFT) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "mu",
       "file": "drv_mu_01.html",
       "zhTitle": "Micron 美光科技全产品与服务 10 大板块深度研报中枢（FY2026 $133.19B 全景拆解）",
@@ -5500,6 +5632,18 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "nvda",
+      "file": "drv_nvda_05.html",
+      "zhTitle": "英伟达 NVIDIA Corporation (NVDA) FY2026 年度财报深度分析 & 近十年 43 季度全景中枢",
+      "enTitle": "NVIDIA Corporation (NVDA) FY2026 Annual & 10-Year 43-Quarter Financial Monograph Hub",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "nxpi",
       "file": "drv_nxpi_01.html",
       "zhTitle": "NXP 恩智浦全产品与服务 12 大板块深度研报中枢（Q3 2026 $3.79B 全景拆解）",
@@ -5533,6 +5677,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "on",
+      "file": "drv_on_06.html",
+      "zhTitle": "昂跑 On Holding AG (ONON) 近十年财报深度分析 & 23 季度全景研究报告中枢",
+      "enTitle": "On Holding AG (ONON) 10-Year & 23-Quarter Financial Monograph Hub",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "pdd",
@@ -5673,6 +5829,18 @@ window.ANAN_REPORTS_CATALOG = {
         "prod",
         "biz"
       ],
+      "isNew": true
+    },
+    {
+      "entity": "rblx",
+      "file": "drv_rblx_09.html",
+      "zhTitle": "罗布乐思 Roblox Corporation (RBLX) 近十年 31 季度财报全景深度研究报告中枢（FY2018 – FY2026 Q3）",
+      "enTitle": "Roblox Corporation (RBLX) 10-Year 31-Quarter Financial Monograph Hub (FY2018 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
       "isNew": true
     },
     {
@@ -5993,6 +6161,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "tsmc",
+      "file": "drv_tsmc_03.html",
+      "zhTitle": "台积电 TSMC (TSM / 2330) 近十年 43 季度财报全景深度研究档案（FY2016–FY2026 Q3）",
+      "enTitle": "TSMC (NYSE: TSM / TWSE: 2330) 10-Year 43-Quarter Financial Monograph Hub (FY2016–FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "ttwo",
       "file": "drv_ttwo_01.html",
       "zhTitle": "Take-Two Interactive (TTWO) 12 大核心业务板块深度研报中枢（GTA VI·RDR·NBA 2K·Bo…",
@@ -6251,6 +6431,18 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "ttwo",
+      "file": "drv_ttwo_16.html",
+      "zhTitle": "Take-Two Interactive (TTWO) 近十年 40 季度财报全景深度分析中枢（FY2017–FY2026）",
+      "enTitle": "Take-Two Interactive (NASDAQ: TTWO) 10-Year 40-Quarter Financial Monograph Hub (FY2017–FY2026)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "apple",
       "file": "drv_aapl_01.html",
       "zhTitle": "苹果公司 Apple Inc. (AAPL) 企业文化与组织架构深度研究报告",
@@ -6389,6 +6581,18 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "ant",
+      "file": "drv_ant_08.html",
+      "zhTitle": "Anthropic, PBC (NASDAQ: ANT) 2021–2026 全周期暨 7 季度财报全景深度研究报告中枢（FY2023 – 9M FY2026）",
+      "enTitle": "Anthropic, PBC (NASDAQ: ANT) 2021–2026 Full-Cycle & 7-Quarter Financial Monograph Hub (FY2023 – 9M FY2026)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "sftby",
       "file": "drv_sftby_01.html",
       "zhTitle": "软银集团 SoftBank Group (ADR: SFTBY / TSE: 9984) 深度商业分析与组织架构研究报告",
@@ -6474,6 +6678,18 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "rklb",
+      "file": "drv_rklb_13.html",
+      "zhTitle": "火箭实验室 Rocket Lab (RKLB) 近十年 23 季度财报全景深度研究报告中枢（FY2017–FY2026 Q3）",
+      "enTitle": "Rocket Lab (RKLB) 10-Year 23-Quarter Financial Monograph Hub (FY2017–FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "birk",
       "file": "drv_birk_07.html",
       "zhTitle": "勃肯公司 Birkenstock Holding plc (NYSE: BIRK) 深度商业分析与百年工艺护城河研究报告（MUI 数据中心）",
@@ -6483,6 +6699,18 @@ window.ANAN_REPORTS_CATALOG = {
         "culture",
         "fin"
       ],
+      "isNew": true
+    },
+    {
+      "entity": "birk",
+      "file": "drv_birk_08.html",
+      "zhTitle": "勃肯 Birkenstock Holding plc (BIRK) 近十年财报全景深度研究报告中枢（FY2017 – FY2026 Q3）",
+      "enTitle": "Birkenstock Holding plc (BIRK) 10-Year Financial Monograph Hub (FY2017 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
       "isNew": true
     },
     {
@@ -6743,6 +6971,21 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "fin"
       ],
+      "isNew": true,
+      "seriesId": "orcl-10yr-fin",
+      "seriesZh": "十年年报 (FY17–26)",
+      "seriesEn": "10-Yr 10-K (FY17–26)"
+    },
+    {
+      "entity": "orcl",
+      "file": "drv_orcl_06.html",
+      "zhTitle": "甲骨文 Oracle Corporation (ORCL) FY2026 年度财报深度分析 & 近十年 41 季度全景中枢",
+      "enTitle": "Oracle Corporation (ORCL) FY2026 Annual & 10-Year 41-Quarter Financial Monograph Hub",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
       "isNew": true,
       "seriesId": "orcl-10yr-fin",
       "seriesZh": "十年年报 (FY17–26)",
