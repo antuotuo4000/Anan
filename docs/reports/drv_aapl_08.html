@@ -766,7 +766,7 @@
     }
     .q-linked-split {
       display: grid;
-      grid-template-columns: minmax(0, 1.42fr) minmax(350px, 1fr);
+      grid-template-columns: minmax(350px, 1fr) minmax(0, 1.42fr);
       gap: 16px;
       align-items: stretch;
     }
@@ -802,6 +802,7 @@
       box-shadow: inset 3px 0 0 var(--accent-primary, var(--mui-primary-main));
     }
     .q-linked-chart-card {
+      order: -1;
       display: flex;
       flex-direction: column;
       height: 520px;
@@ -925,6 +926,7 @@
         max-height: 440px;
       }
       .q-linked-chart-card {
+        order: 0;
         height: auto;
       }
       .q-linked-canvas-stage {
@@ -1478,7 +1480,7 @@
             <div class="chart-toolbar">
               <div style="min-width: 0; flex: 1;">
                 <h3 class="chart-title" id="barsTitle">营收结构拆解：五大产品线与五大地理区域占比 (%)</h3>
-                <p class="chart-caption" id="barsSub">点击左侧 40 季度表格任意一行，即可实时切换该季五大品类与区域占比（不跳转页面）</p>
+                <p class="chart-caption" id="barsSub">点击右侧 40 季度表格任意一行，即可实时切换该季五大品类与区域占比（不跳转页面）</p>
               </div>
               <button type="button" id="barsResetBtn" class="mui-btn" style="display:none; flex-shrink:0;" data-zh="恢复 FY2026 全年" data-en="Reset to FY2026">恢复 FY2026 全年</button>
             </div>
@@ -2035,6 +2037,20 @@
           ctx.bezierCurveTo(mx, p0.y, mx, p1.y, p1.x, p1.y);
         }
       }
+      function smoothBand(ctx, topPts, botPts) {
+        if (!topPts.length || !botPts.length) return;
+        ctx.beginPath(); ctx.moveTo(topPts[0].x, topPts[0].y);
+        for (var i = 0; i < topPts.length - 1; i++) {
+          var p0 = topPts[i], p1 = topPts[i + 1], mx = (p0.x + p1.x) * 0.5;
+          ctx.bezierCurveTo(mx, p0.y, mx, p1.y, p1.x, p1.y);
+        }
+        ctx.lineTo(botPts[botPts.length - 1].x, botPts[botPts.length - 1].y);
+        for (var j = botPts.length - 1; j > 0; j--) {
+          var b1 = botPts[j], b0 = botPts[j - 1], bmx = (b0.x + b1.x) * 0.5;
+          ctx.bezierCurveTo(bmx, b1.y, bmx, b0.y, b0.x, b0.y);
+        }
+        ctx.closePath();
+      }
       function badge(ctx, text, cx, cy, color, pal) {
         ctx.font = '700 10.5px "IBM Plex Mono", sans-serif';
         var tw = ctx.measureText(text).width, bw = tw + 10, bh = 18;
@@ -2302,7 +2318,7 @@
         var src = bq || ANNUALS[9];
         if (!bq) {
           document.getElementById('barsTitle').textContent = en ? 'FY2026 Revenue Mix (%) · Full Year' : 'FY2026 营收结构拆解：五大品类与区域 (%)';
-          document.getElementById('barsSub').textContent = en ? 'Full-year FY2026 ($478.83B) · Click any row in the 40Q table to update this chart live' : 'FY2026 全年 $478.83B · 点击左侧 40 季度表格任意一行，实时切换该季占比';
+          document.getElementById('barsSub').textContent = en ? 'Full-year FY2026 ($478.83B) · Click any row in the 40Q table on the right to update live' : 'FY2026 全年 $478.83B · 点击右侧 40 季度表格任意一行，实时切换该季占比';
           if (resetBtn) resetBtn.style.display = 'none';
         } else {
           document.getElementById('barsTitle').textContent = en ? (bq.id + ' Revenue Mix (%)') : (bq.id + ' 当季五大品类与区域占比 (%)');
@@ -2437,7 +2453,7 @@
         tb.innerHTML = list.map(function (q) {
           var isCur = activeBarsId === q.id;
           var curCls = isCur ? ' is-current' : '';
-          var chipTxt = isCur ? (en ? 'Active in Chart ✓' : '已联动展示 ✓') : (en ? 'View Mix →' : '联动图表 →');
+          var chipTxt = isCur ? (en ? 'Active in Chart ✓' : '已联动展示 ✓') : (en ? '← View Mix' : '← 联动图表');
           return '<tr class="q-table-row-clickable' + curCls + '" data-row-q="' + q.id + '">' +
             '<td class="mono"><strong>' + q.id + '</strong><div style="font-size:0.68rem;color:var(--text-muted);">' + q.end + '</div></td>' +
             '<td class="mono"><strong>' + q.rev.toLocaleString('en-US') + '</strong><div>' + fmtDelta(q.yoy_rev) + '</div></td>' +
@@ -2463,7 +2479,7 @@
           var isCur = rows[i].getAttribute('data-row-q') === activeBarsId;
           rows[i].classList.toggle('is-current', isCur);
           var chip = rows[i].querySelector('.q-jump-chip');
-          if (chip) chip.textContent = isCur ? (en ? 'Active in Chart ✓' : '已联动展示 ✓') : (en ? 'View Mix →' : '联动图表 →');
+          if (chip) chip.textContent = isCur ? (en ? 'Active in Chart ✓' : '已联动展示 ✓') : (en ? '← View Mix' : '← 联动图表');
         }
       }
 
@@ -2548,38 +2564,23 @@
             });
           }
         } else {
-          // View B: Gross Margin % & Operating Margin % smooth editorial curves
-          var minVal = 999, maxVal = -999;
+          // View B: Stacked Gradient Area Chart (0% -> Operating Margin % -> Gross Margin %)
+          var maxVal = 0;
           for (var mv = 0; mv < n; mv++) {
-            if (state.ch1Series.s1) { minVal = Math.min(minVal, data[mv].gm_pct); maxVal = Math.max(maxVal, data[mv].gm_pct); }
-            if (state.ch1Series.s2) { minVal = Math.min(minVal, data[mv].opm_pct); maxVal = Math.max(maxVal, data[mv].opm_pct); }
+            if (state.ch1Series.s1) maxVal = Math.max(maxVal, data[mv].gm_pct);
+            if (state.ch1Series.s2) maxVal = Math.max(maxVal, data[mv].opm_pct);
           }
-          var minM, maxM, yStep;
-          if (n > 12) {
-            minM = 20; maxM = 55; yStep = 5;
-          } else {
-            minM = Math.max(10, Math.floor((minVal - 4) / 5) * 5);
-            maxM = Math.min(60, Math.ceil((maxVal + 5) / 5) * 5);
-            if (maxM - minM < 15) maxM = minM + 15;
-            yStep = (maxM - minM) > 35 ? 10 : 5;
-            if ((maxM - minM) % yStep !== 0) maxM += yStep - ((maxM - minM) % yStep);
-          }
+          var minM = 0;
+          var maxM = n > 12 ? 55 : Math.max(40, Math.ceil((maxVal + 6) / 10) * 10);
+          var yStep = 10;
 
-          // Horizontal gridlines at clean round percentage intervals
+          // Horizontal gridlines at clean 10% intervals from 0%
           for (var yv = minM; yv <= maxM; yv += yStep) {
             var r2 = (yv - minM) / (maxM - minM), gy2 = pad.top + ph - r2 * ph;
-            ctx.strokeStyle = pal.grid; ctx.lineWidth = yv === minM ? 1.2 : 1;
+            ctx.strokeStyle = pal.grid; ctx.lineWidth = yv === 0 ? 1.3 : 1;
             ctx.beginPath(); ctx.moveTo(pad.left, gy2); ctx.lineTo(pad.left + pw, gy2); ctx.stroke();
             ctx.fillStyle = pal.tick; ctx.font = '10.5px "IBM Plex Mono", sans-serif'; ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
             ctx.fillText(yv + '%', pad.left - 8, gy2);
-          }
-
-          // 50% milestone dashed line (only when within visible scale and relevant)
-          if ((n > 12 || maxVal >= 46) && 50 > minM && 50 <= maxM) {
-            var y50 = pad.top + ph - ((50 - minM) / (maxM - minM)) * ph;
-            ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.c3; ctx.lineWidth = 1.2;
-            ctx.beginPath(); ctx.moveTo(pad.left, y50); ctx.lineTo(pad.left + pw, y50); ctx.stroke(); ctx.restore();
-            badge(ctx, en ? '50.0% Milestone' : '50.0% 里程碑', pad.left + 56, Math.max(pad.top + 11, y50 - 11), pal.c3, pal);
           }
 
           // Centered column geometry (consistent with viewA bars)
@@ -2590,14 +2591,6 @@
             var yO = pad.top + ph - ((q2.opm_pct - minM) / (maxM - minM)) * ph;
             gmPts.push({ x: px, y: yG, q: q2, act: isAct2, hov: isHov2 });
             opPts.push({ x: px, y: yO, q: q2, act: isAct2, hov: isHov2 });
-
-            if (isAct2 || isHov2) {
-              ctx.fillStyle = isAct2 ? pal.activeBand : pal.hoverBand;
-              var bandW = Math.max(8, Math.min(step2 - 4, 64));
-              rRect(ctx, px - bandW / 2, pad.top, bandW, ph, 5); ctx.fill();
-              ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = isAct2 ? pal.c1 : pal.tick; ctx.globalAlpha = 0.38; ctx.lineWidth = 1;
-              ctx.beginPath(); ctx.moveTo(px, pad.top); ctx.lineTo(px, pad.top + ph); ctx.stroke(); ctx.restore();
-            }
 
             if (n <= 12 || q2.q === 1) {
               ctx.fillStyle = isAct2 ? pal.c1 : pal.tick;
@@ -2615,50 +2608,87 @@
             hitRegions.chartCh1.push({
               idx: k, qid: q2.id, x: pad.left + step2 * k, y: pad.top, w: step2, h: ph + 36,
               html: '<strong>' + q2.id + ' (' + q2.end + ')</strong><br/>' +
-                (en ? '• Gross Margin: ' : '• 综合毛利率：') + '<strong>' + q2.gm_pct.toFixed(2) + '%</strong><br/>' +
-                (en ? '• Operating Margin: ' : '• 营业利润率：') + '<strong>' + q2.opm_pct.toFixed(2) + '%</strong><br/>' +
-                (en ? '• OpEx Ratio (GM−OpM): ' : '• 费用率 (毛利−营利)：') + (q2.gm_pct - q2.opm_pct).toFixed(2) + '%<br/>' +
+                (en ? '• Gross Margin (Total): ' : '• 综合毛利率（总高度）：') + '<strong>' + q2.gm_pct.toFixed(2) + '%</strong><br/>' +
+                (en ? '• Operating Margin (Base): ' : '• 营业利润率（底层）：') + '<strong>' + q2.opm_pct.toFixed(2) + '%</strong><br/>' +
+                (en ? '• OpEx Band (GM − OpM): ' : '• 期间费用带 (毛利−营利)：') + (q2.gm_pct - q2.opm_pct).toFixed(2) + '%<br/>' +
                 (q2.svc_gm_pct !== null ? ((en ? '• Services GM: ' : '• 服务毛利率：') + q2.svc_gm_pct.toFixed(1) + '%<br/>') : '') +
                 '<em style="opacity:0.8;">' + (en ? 'Click point to open deep dive' : '点击节点钻取该季详报') + '</em>'
             });
           }
 
-          // Subtle editorial area fills under curves
-          if (state.ch1Series.s1 && gmPts.length > 1) {
-            ctx.save();
-            smoothLine(ctx, gmPts);
-            ctx.lineTo(gmPts[gmPts.length - 1].x, pad.top + ph);
-            ctx.lineTo(gmPts[0].x, pad.top + ph);
-            ctx.closePath();
-            var gFill1 = ctx.createLinearGradient(0, pad.top, 0, pad.top + ph);
-            gFill1.addColorStop(0, pal.isDark ? 'rgba(222,104,118,0.16)' : 'rgba(139,30,46,0.10)');
-            gFill1.addColorStop(1, pal.isDark ? 'rgba(222,104,118,0.01)' : 'rgba(139,30,46,0.005)');
-            ctx.fillStyle = gFill1; ctx.fill(); ctx.restore();
-          }
+          // Layer 1 (Bottom): Operating Margin % stacked gradient area (0% -> OpM%)
           if (state.ch1Series.s2 && opPts.length > 1) {
+            var minOpY = pad.top + ph;
+            for (var oy = 0; oy < opPts.length; oy++) if (opPts[oy].y < minOpY) minOpY = opPts[oy].y;
             ctx.save();
             smoothLine(ctx, opPts);
             ctx.lineTo(opPts[opPts.length - 1].x, pad.top + ph);
             ctx.lineTo(opPts[0].x, pad.top + ph);
             ctx.closePath();
-            var gFill2 = ctx.createLinearGradient(0, pad.top + ph * 0.25, 0, pad.top + ph);
-            gFill2.addColorStop(0, pal.isDark ? 'rgba(91,179,138,0.18)' : 'rgba(29,94,65,0.11)');
-            gFill2.addColorStop(1, pal.isDark ? 'rgba(91,179,138,0.01)' : 'rgba(29,94,65,0.005)');
-            ctx.fillStyle = gFill2; ctx.fill(); ctx.restore();
+            var gOp = ctx.createLinearGradient(0, minOpY, 0, pad.top + ph);
+            gOp.addColorStop(0, pal.isDark ? 'rgba(91,179,138,0.42)' : 'rgba(29,94,65,0.34)');
+            gOp.addColorStop(0.65, pal.isDark ? 'rgba(91,179,138,0.18)' : 'rgba(29,94,65,0.14)');
+            gOp.addColorStop(1, pal.isDark ? 'rgba(91,179,138,0.04)' : 'rgba(29,94,65,0.03)');
+            ctx.fillStyle = gOp; ctx.fill(); ctx.restore();
           }
 
-          // Draw Gross Margin curve, markers, and value labels
+          // Layer 2 (Stacked on top): Gross Margin % gradient ribbon (OpM% -> GM%, or 0% -> GM% if OpM hidden)
+          if (state.ch1Series.s1 && gmPts.length > 1) {
+            var minGmY = pad.top + ph, maxBotY = pad.top;
+            for (var gy = 0; gy < gmPts.length; gy++) {
+              if (gmPts[gy].y < minGmY) minGmY = gmPts[gy].y;
+              var byRef = state.ch1Series.s2 ? opPts[gy].y : (pad.top + ph);
+              if (byRef > maxBotY) maxBotY = byRef;
+            }
+            ctx.save();
+            if (state.ch1Series.s2) {
+              smoothBand(ctx, gmPts, opPts);
+            } else {
+              smoothLine(ctx, gmPts);
+              ctx.lineTo(gmPts[gmPts.length - 1].x, pad.top + ph);
+              ctx.lineTo(gmPts[0].x, pad.top + ph);
+              ctx.closePath();
+            }
+            var gGm = ctx.createLinearGradient(0, minGmY, 0, maxBotY);
+            gGm.addColorStop(0, pal.isDark ? 'rgba(222,104,118,0.44)' : 'rgba(139,30,46,0.36)');
+            gGm.addColorStop(0.6, pal.isDark ? 'rgba(222,104,118,0.22)' : 'rgba(139,30,46,0.18)');
+            gGm.addColorStop(1, pal.isDark ? 'rgba(222,104,118,0.08)' : 'rgba(139,30,46,0.07)');
+            ctx.fillStyle = gGm; ctx.fill(); ctx.restore();
+          }
+
+          // Active / hover vertical cursor guide rendered crisply over stacked fills
+          for (var c2 = 0; c2 < n; c2++) {
+            if (gmPts[c2].act || gmPts[c2].hov) {
+              ctx.save();
+              ctx.setLineDash([3, 3]);
+              ctx.strokeStyle = gmPts[c2].act ? pal.c1 : pal.tick;
+              ctx.globalAlpha = 0.55;
+              ctx.lineWidth = 1.2;
+              ctx.beginPath(); ctx.moveTo(gmPts[c2].x, pad.top); ctx.lineTo(gmPts[c2].x, pad.top + ph); ctx.stroke();
+              ctx.restore();
+            }
+          }
+
+          // 50% milestone dashed line (only when within visible scale and relevant)
+          if ((n > 12 || maxVal >= 46) && 50 > minM && 50 <= maxM) {
+            var y50 = pad.top + ph - ((50 - minM) / (maxM - minM)) * ph;
+            ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.c3; ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(pad.left, y50); ctx.lineTo(pad.left + pw, y50); ctx.stroke(); ctx.restore();
+            badge(ctx, en ? '50.0% Milestone' : '50.0% 里程碑', pad.left + 56, Math.max(pad.top + 11, y50 - 11), pal.c3, pal);
+          }
+
+          // Stroke Gross Margin top edge, markers, and value labels
           if (state.ch1Series.s1) {
-            ctx.save(); smoothLine(ctx, gmPts); ctx.strokeStyle = pal.c1; ctx.lineWidth = 2.6; ctx.stroke(); ctx.restore();
+            ctx.save(); smoothLine(ctx, gmPts); ctx.strokeStyle = pal.c1; ctx.lineWidth = 2.5; ctx.stroke(); ctx.restore();
             for (var a = 0; a < gmPts.length; a++) {
               var gp = gmPts[a], isPeakG = gp.q.id === 'FY26Q3', showBadgeG = gp.act || gp.hov || (n > 12 && (isPeakG || a === 0));
               if (n <= 12 || showBadgeG) {
                 if (gp.act || gp.hov) {
-                  ctx.fillStyle = pal.isDark ? 'rgba(222,104,118,0.24)' : 'rgba(139,30,46,0.16)';
+                  ctx.fillStyle = pal.isDark ? 'rgba(222,104,118,0.28)' : 'rgba(139,30,46,0.20)';
                   ctx.beginPath(); ctx.arc(gp.x, gp.y, 8.5, 0, Math.PI * 2); ctx.fill();
                 }
-                ctx.fillStyle = pal.pillBg; ctx.beginPath(); ctx.arc(gp.x, gp.y, gp.act || gp.hov ? 5.2 : 4.5, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = pal.c1; ctx.beginPath(); ctx.arc(gp.x, gp.y, gp.act || gp.hov ? 3.6 : 3, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = pal.pillBg; ctx.beginPath(); ctx.arc(gp.x, gp.y, gp.act || gp.hov ? 5.2 : 4.2, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = pal.c1; ctx.beginPath(); ctx.arc(gp.x, gp.y, gp.act || gp.hov ? 3.5 : 2.8, 0, Math.PI * 2); ctx.fill();
 
                 var lblG = gp.q.gm_pct.toFixed(1) + '%';
                 if (showBadgeG) {
@@ -2673,18 +2703,18 @@
             }
           }
 
-          // Draw Operating Margin curve, markers, and value labels
+          // Stroke Operating Margin seam edge, markers, and value labels
           if (state.ch1Series.s2) {
-            ctx.save(); smoothLine(ctx, opPts); ctx.strokeStyle = pal.c2; ctx.lineWidth = 2.5; ctx.stroke(); ctx.restore();
+            ctx.save(); smoothLine(ctx, opPts); ctx.strokeStyle = pal.c2; ctx.lineWidth = 2.4; ctx.stroke(); ctx.restore();
             for (var b = 0; b < opPts.length; b++) {
               var op = opPts[b], isPeakO = op.q.id === 'FY26Q1', showBadgeO = op.act || op.hov || (n > 12 && (isPeakO || b === 0));
               if (n <= 12 || showBadgeO) {
                 if (op.act || op.hov) {
-                  ctx.fillStyle = pal.isDark ? 'rgba(91,179,138,0.24)' : 'rgba(29,94,65,0.16)';
+                  ctx.fillStyle = pal.isDark ? 'rgba(91,179,138,0.28)' : 'rgba(29,94,65,0.20)';
                   ctx.beginPath(); ctx.arc(op.x, op.y, 8.5, 0, Math.PI * 2); ctx.fill();
                 }
-                ctx.fillStyle = pal.pillBg; ctx.beginPath(); ctx.arc(op.x, op.y, op.act || op.hov ? 5.2 : 4.5, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = pal.c2; ctx.beginPath(); ctx.arc(op.x, op.y, op.act || op.hov ? 3.6 : 3, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = pal.pillBg; ctx.beginPath(); ctx.arc(op.x, op.y, op.act || op.hov ? 5.2 : 4.2, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = pal.c2; ctx.beginPath(); ctx.arc(op.x, op.y, op.act || op.hov ? 3.5 : 2.8, 0, Math.PI * 2); ctx.fill();
 
                 var lblO = op.q.opm_pct.toFixed(1) + '%';
                 var placeBelow = state.ch1Series.s1 && (op.y + 22 < pad.top + ph);
@@ -2693,7 +2723,8 @@
                   var byO = placeBelow ? Math.min(pad.top + ph - 11, op.y + 17) : Math.max(pad.top + 11, op.y - 16);
                   badge(ctx, lblO, bxO, byO, pal.c2, pal);
                 } else if (n <= 12) {
-                  ctx.fillStyle = pal.c2; ctx.font = '700 10.5px "IBM Plex Mono", sans-serif';
+                  ctx.fillStyle = pal.isDark ? '#BEEED8' : '#12422D';
+                  ctx.font = '700 10.5px "IBM Plex Mono", sans-serif';
                   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
                   var lyO = placeBelow ? (op.y + 18) : Math.max(pad.top + 12, op.y - 10);
                   ctx.fillText(lblO, op.x, lyO);
