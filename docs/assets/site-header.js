@@ -118,8 +118,11 @@
       }
 
       try {
+        var origAddStopFn = null;
+        var origFillStyleSet = null;
         if (window.CanvasGradient && CanvasGradient.prototype && CanvasGradient.prototype.addColorStop) {
           var origAddStop = CanvasGradient.prototype.addColorStop;
+          origAddStopFn = origAddStop;
           CanvasGradient.prototype.addColorStop = function (offset, color) {
             return origAddStop.call(this, offset, remapColor(color, true));
           };
@@ -128,6 +131,7 @@
           ['fillStyle', 'strokeStyle', 'shadowColor'].forEach(function (prop) {
             var desc = Object.getOwnPropertyDescriptor(CanvasRenderingContext2D.prototype, prop);
             if (desc && desc.set) {
+              if (prop === 'fillStyle') origFillStyleSet = desc.set;
               Object.defineProperty(CanvasRenderingContext2D.prototype, prop, {
                 configurable: true,
                 enumerable: desc.enumerable,
@@ -136,6 +140,404 @@
               });
             }
           });
+        }
+
+        // Site-wide institutional smooth area chart enhancer for all pure line/trend Canvas charts
+        if (window.CanvasRenderingContext2D && CanvasRenderingContext2D.prototype && typeof window.Path2D === 'function') {
+          var proto = CanvasRenderingContext2D.prototype;
+          var origClearRect = proto.clearRect;
+          var origSetTransform = proto.setTransform;
+          var origScale = proto.scale;
+          var origBeginPath = proto.beginPath;
+          var origMoveTo = proto.moveTo;
+          var origLineTo = proto.lineTo;
+          var origBezierCurveTo = proto.bezierCurveTo;
+          var origQuadraticCurveTo = proto.quadraticCurveTo;
+          var origArc = proto.arc;
+          var origArcTo = proto.arcTo;
+          var origEllipse = proto.ellipse;
+          var origRect = proto.rect;
+          var origRoundRect = proto.roundRect;
+          var origClosePath = proto.closePath;
+          var origFillRect = proto.fillRect;
+          var origFill = proto.fill;
+          var origStroke = proto.stroke;
+
+          var ctxStates = typeof WeakMap === 'function' ? new WeakMap() : null;
+
+          function makeEmptyPath() {
+            return { subpaths: 0, pts: [], closed: false, hasArcOrRect: false, circle: null, rectBox: null };
+          }
+          function makeFreshState(ctx) {
+            var c = ctx.canvas;
+            return {
+              cw: c ? c.width : 0,
+              ch: c ? c.height : 0,
+              gridYs: [],
+              barCount: 0,
+              filledAreas: [],
+              autoFilledAreas: [],
+              curveVerts: [],
+              haloDots: [],
+              path: makeEmptyPath()
+            };
+          }
+          function getSt(ctx) {
+            var st = ctxStates ? ctxStates.get(ctx) : ctx.__ananAreaSt;
+            var c = ctx.canvas;
+            var cw = c ? c.width : 0, ch = c ? c.height : 0;
+            if (!st || st.cw !== cw || st.ch !== ch) {
+              st = makeFreshState(ctx);
+              if (ctxStates) ctxStates.set(ctx, st); else ctx.__ananAreaSt = st;
+            }
+            return st;
+          }
+          function resetFrame(ctx) {
+            var st = makeFreshState(ctx);
+            if (ctxStates) ctxStates.set(ctx, st); else ctx.__ananAreaSt = st;
+            return st;
+          }
+          function getCssSize(ctx) {
+            var c = ctx.canvas;
+            if (!c) return { w: 600, h: 300 };
+            var tr = ctx.getTransform ? ctx.getTransform() : null;
+            var sx = (tr && tr.a > 0) ? tr.a : (window.devicePixelRatio || 1);
+            var sy = (tr && tr.d > 0) ? tr.d : sx;
+            return { w: c.width / sx, h: c.height / sy };
+          }
+          function parseCssColor(val) {
+            if (typeof val !== 'string') return null;
+            var s = val.trim();
+            if (!s) return null;
+            if (s.charAt(0) === '#') {
+              if (s.length === 4) {
+                return [parseInt(s[1] + s[1], 16), parseInt(s[2] + s[2], 16), parseInt(s[3] + s[3], 16), 1];
+              }
+              if (s.length === 7 || s.length === 9) {
+                var al = s.length === 9 ? parseInt(s.slice(7, 9), 16) / 255 : 1;
+                return [parseInt(s.slice(1, 3), 16), parseInt(s.slice(3, 5), 16), parseInt(s.slice(5, 7), 16), al];
+              }
+              return null;
+            }
+            var rx = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([0-9.]+))?\s*\)$/i.exec(s);
+            if (rx) {
+              return [+rx[1], +rx[2], +rx[3], rx[4] !== undefined ? parseFloat(rx[4]) : 1];
+            }
+            return null;
+          }
+          function isPaperBgColor(c) {
+            if (!c) return false;
+            var lum = 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2];
+            var sat = Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]);
+            return sat < 24 && (lum > 232 || lum < 44);
+          }
+          function matchArea(list, x0, x1, yMin) {
+            for (var i = 0; i < list.length; i++) {
+              var a = list[i];
+              if (Math.abs(a.x0 - x0) <= 8 && Math.abs(a.x1 - x1) <= 8 && Math.abs(a.yMin - yMin) <= 14) return true;
+            }
+            return false;
+          }
+          function hasDotNear(list, x, y, tol) {
+            for (var i = 0; i < list.length; i++) {
+              var dx = list[i].x - x, dy = list[i].y - y;
+              if (dx * dx + dy * dy <= tol * tol) return true;
+            }
+            return false;
+          }
+          function buildCurvePath(pts, forceSmooth) {
+            var p2 = new Path2D();
+            var n = pts.length;
+            if (!n) return p2;
+            p2.moveTo(pts[0].x, pts[0].y);
+            if (forceSmooth && n >= 3) {
+              // Fritsch-Carlson monotone cubic Hermite spline (zero ripples, zero overshoot)
+              var d = new Array(n - 1), dx = new Array(n - 1), m = new Array(n);
+              for (var i = 0; i < n - 1; i++) {
+                dx[i] = pts[i + 1].x - pts[i].x;
+                d[i] = dx[i] > 1e-6 ? (pts[i + 1].y - pts[i].y) / dx[i] : 0;
+              }
+              m[0] = d[0];
+              m[n - 1] = d[n - 2];
+              for (var k = 1; k < n - 1; k++) {
+                if (d[k - 1] * d[k] <= 0) m[k] = 0;
+                else m[k] = (d[k - 1] + d[k]) * 0.5;
+              }
+              for (var s = 0; s < n - 1; s++) {
+                if (Math.abs(d[s]) < 1e-9) {
+                  m[s] = 0; m[s + 1] = 0;
+                } else {
+                  var a = m[s] / d[s], b = m[s + 1] / d[s], r2 = a * a + b * b;
+                  if (r2 > 9) {
+                    var t = 3 / Math.sqrt(r2);
+                    m[s] = t * a * d[s];
+                    m[s + 1] = t * b * d[s];
+                  }
+                }
+              }
+              for (var j = 0; j < n - 1; j++) {
+                var h = dx[j] / 3;
+                p2.bezierCurveTo(
+                  pts[j].x + h, pts[j].y + m[j] * h,
+                  pts[j + 1].x - h, pts[j + 1].y - m[j + 1] * h,
+                  pts[j + 1].x, pts[j + 1].y
+                );
+              }
+            } else {
+              for (var u = 1; u < n; u++) {
+                var pt = pts[u];
+                if (pt.t === 'C') p2.bezierCurveTo(pt.c1x, pt.c1y, pt.c2x, pt.c2y, pt.x, pt.y);
+                else if (pt.t === 'Q') p2.quadraticCurveTo(pt.c1x, pt.c1y, pt.x, pt.y);
+                else p2.lineTo(pt.x, pt.y);
+              }
+            }
+            return p2;
+          }
+
+          proto.clearRect = function (x, y, w, h) {
+            var css = getCssSize(this);
+            if (w >= css.w * 0.45 && h >= css.h * 0.45) resetFrame(this);
+            return origClearRect.apply(this, arguments);
+          };
+          proto.setTransform = function () {
+            if (arguments.length === 6 && arguments[1] === 0 && arguments[2] === 0 && arguments[4] === 0 && arguments[5] === 0) {
+              resetFrame(this);
+            } else if (arguments.length === 1 && arguments[0] && arguments[0].b === 0 && arguments[0].c === 0 && arguments[0].e === 0 && arguments[0].f === 0) {
+              resetFrame(this);
+            }
+            return origSetTransform.apply(this, arguments);
+          };
+          proto.scale = function (sx, sy) {
+            try {
+              if (sx === sy && sx >= 1 && sx <= 4 && this.getTransform) {
+                var t = this.getTransform();
+                if (t.a === 1 && t.b === 0 && t.c === 0 && t.d === 1 && t.e === 0 && t.f === 0) {
+                  resetFrame(this);
+                }
+              }
+            } catch (e) {}
+            return origScale.apply(this, arguments);
+          };
+          proto.beginPath = function () {
+            getSt(this).path = makeEmptyPath();
+            return origBeginPath.apply(this, arguments);
+          };
+          proto.moveTo = function (x, y) {
+            var p = getSt(this).path;
+            p.subpaths++;
+            p.pts.push({ x: +x, y: +y, t: 'M' });
+            return origMoveTo.apply(this, arguments);
+          };
+          proto.lineTo = function (x, y) {
+            getSt(this).path.pts.push({ x: +x, y: +y, t: 'L' });
+            return origLineTo.apply(this, arguments);
+          };
+          proto.bezierCurveTo = function (c1x, c1y, c2x, c2y, x, y) {
+            getSt(this).path.pts.push({ x: +x, y: +y, t: 'C', c1x: +c1x, c1y: +c1y, c2x: +c2x, c2y: +c2y });
+            return origBezierCurveTo.apply(this, arguments);
+          };
+          proto.quadraticCurveTo = function (c1x, c1y, x, y) {
+            getSt(this).path.pts.push({ x: +x, y: +y, t: 'Q', c1x: +c1x, c1y: +c1y });
+            return origQuadraticCurveTo.apply(this, arguments);
+          };
+          proto.arc = function (x, y, r, sAngle, eAngle) {
+            var p = getSt(this).path;
+            p.hasArcOrRect = true;
+            if (p.pts.length === 0 && !p.circle && Math.abs(eAngle - sAngle) >= Math.PI * 1.98) {
+              p.circle = { x: +x, y: +y, r: +r };
+            } else {
+              p.circle = null;
+            }
+            return origArc.apply(this, arguments);
+          };
+          if (origArcTo) {
+            proto.arcTo = function () {
+              getSt(this).path.hasArcOrRect = true;
+              return origArcTo.apply(this, arguments);
+            };
+          }
+          if (origEllipse) {
+            proto.ellipse = function () {
+              getSt(this).path.hasArcOrRect = true;
+              return origEllipse.apply(this, arguments);
+            };
+          }
+          proto.rect = function (x, y, w, h) {
+            var p = getSt(this).path;
+            p.hasArcOrRect = true;
+            p.rectBox = { x: +x, y: +y, w: +w, h: +h };
+            return origRect.apply(this, arguments);
+          };
+          if (origRoundRect) {
+            proto.roundRect = function (x, y, w, h) {
+              var p = getSt(this).path;
+              p.hasArcOrRect = true;
+              p.closed = true;
+              p.rectBox = { x: +x, y: +y, w: +w, h: +h };
+              return origRoundRect.apply(this, arguments);
+            };
+          }
+          proto.closePath = function () {
+            getSt(this).path.closed = true;
+            return origClosePath.apply(this, arguments);
+          };
+          proto.fillRect = function (x, y, w, h) {
+            try {
+              var st = getSt(this), css = getCssSize(this);
+              var aw = Math.abs(w), ah = Math.abs(h);
+              if (aw >= 6 && aw <= css.w * 0.42 && ah >= 6 && ah <= css.h * 0.92) {
+                var fs = this.fillStyle;
+                var c = parseCssColor(fs);
+                if (typeof fs !== 'string' || (c && c[3] >= 0.22 && !isPaperBgColor(c))) {
+                  st.barCount++;
+                }
+              }
+            } catch (e) {}
+            return origFillRect.apply(this, arguments);
+          };
+          proto.fill = function () {
+            if (arguments.length > 0) return origFill.apply(this, arguments);
+            try {
+              var st = getSt(this), p = st.path, css = getCssSize(this);
+              var fs = this.fillStyle;
+              var fc = parseCssColor(fs);
+
+              // 1. Circle dots on auto-upgraded curves: add crisp institutional paper halo ring if missing
+              if (p.circle) {
+                var cr = p.circle.r;
+                if (cr >= 4.0 && cr <= 9.0 && isPaperBgColor(fc)) {
+                  st.haloDots.push({ x: p.circle.x, y: p.circle.y });
+                } else if (cr >= 2.2 && cr <= 5.5 && st.curveVerts.length > 0 && hasDotNear(st.curveVerts, p.circle.x, p.circle.y, 2.2) && !hasDotNear(st.haloDots, p.circle.x, p.circle.y, 2.5)) {
+                  var darkDot = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
+                  var haloP = new Path2D();
+                  haloP.arc(p.circle.x, p.circle.y, cr + 1.5, 0, Math.PI * 2);
+                  this.save();
+                  if (origFillStyleSet) origFillStyleSet.call(this, darkDot ? '#1A1D24' : '#FAF6F0');
+                  else this.fillStyle = darkDot ? '#1A1D24' : '#FAF6F0';
+                  origFill.call(this, haloP);
+                  this.restore();
+                  st.haloDots.push({ x: p.circle.x, y: p.circle.y });
+                }
+                return origFill.apply(this, arguments);
+              }
+
+              // 2. Closed area fill detection (both existing area charts & Pattern 2 drawSimChart dedup)
+              if (p.closed && p.pts.length >= 5) {
+                var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+                for (var i = 0; i < p.pts.length; i++) {
+                  var pt = p.pts[i];
+                  if (pt.x < minX) minX = pt.x;
+                  if (pt.x > maxX) maxX = pt.x;
+                  if (pt.y < minY) minY = pt.y;
+                  if (pt.y > maxY) maxY = pt.y;
+                }
+                var spanX = maxX - minX, spanY = maxY - minY;
+                var lastP = p.pts[p.pts.length - 1], prevP = p.pts[p.pts.length - 2];
+                var isAreaPoly = spanX >= Math.max(50, css.w * 0.25) &&
+                  Math.abs(lastP.y - prevP.y) <= 2.5 &&
+                  lastP.y >= maxY - 2.5 &&
+                  Math.abs(lastP.x - prevP.x) >= spanX * 0.72;
+                if (isAreaPoly) {
+                  // If we ALREADY auto-filled this exact curve during stroke(), suppress the duplicate jagged fill!
+                  if (matchArea(st.autoFilledAreas, minX, maxX, minY)) {
+                    return;
+                  }
+                  st.filledAreas.push({ x0: minX, x1: maxX, yMin: minY, yMax: maxY });
+                  return origFill.apply(this, arguments);
+                }
+                // Check vertical/rounded bar fills (exclude low-alpha hover bands & small pill badges)
+                if (spanX >= 6 && spanX <= css.w * 0.42 && spanY >= 8 && spanY <= css.h * 0.92) {
+                  var isOpaqueBar = typeof fs !== 'string' || (fc && fc[3] >= 0.22 && !isPaperBgColor(fc));
+                  var plotB = st.gridYs.length ? Math.max.apply(null, st.gridYs) : 0;
+                  var isPillBadge = spanY <= 24 && spanX > spanY * 1.4 && (!plotB || Math.abs(maxY - plotB) > 8);
+                  if (isOpaqueBar && !isPillBadge) st.barCount++;
+                }
+              } else if (p.rectBox) {
+                var rw = Math.abs(p.rectBox.w), rh = Math.abs(p.rectBox.h);
+                if (rw >= 6 && rw <= css.w * 0.42 && rh >= 8 && rh <= css.h * 0.92) {
+                  var isOpaqueR = typeof fs !== 'string' || (fc && fc[3] >= 0.22 && !isPaperBgColor(fc));
+                  var plotBR = st.gridYs.length ? Math.max.apply(null, st.gridYs) : 0;
+                  var isPillR = rh <= 24 && rw > rh * 1.4 && (!plotBR || Math.abs(p.rectBox.y + rh - plotBR) > 8);
+                  if (isOpaqueR && !isPillR) st.barCount++;
+                }
+              }
+            } catch (e) {}
+            return origFill.apply(this, arguments);
+          };
+          proto.stroke = function () {
+            if (arguments.length > 0) return origStroke.apply(this, arguments);
+            try {
+              var st = getSt(this), p = st.path, css = getCssSize(this);
+              // Track horizontal gridlines to discover exact plotBottom baseline
+              if (p.subpaths === 1 && p.pts.length === 2 && !p.hasArcOrRect && !p.closed) {
+                if (Math.abs(p.pts[0].y - p.pts[1].y) <= 1.0 && Math.abs(p.pts[1].x - p.pts[0].x) >= Math.max(60, css.w * 0.25)) {
+                  st.gridYs.push(p.pts[0].y);
+                }
+                return origStroke.apply(this, arguments);
+              }
+              // Check if current open path is a data trend line (monotonic X, >= 3 points, solid stroke)
+              if (p.subpaths === 1 && !p.closed && !p.hasArcOrRect && p.pts.length >= 3) {
+                var tr = this.getTransform ? this.getTransform() : null;
+                var notRotated = !tr || (Math.abs(tr.b) < 0.01 && Math.abs(tr.c) < 0.01);
+                var dash = this.getLineDash ? this.getLineDash() : [];
+                var pts = p.pts;
+                var monotonic = notRotated && this.lineWidth >= 1.4 && dash.length === 0;
+                var allStraight = true, minY = pts[0].y, maxY = pts[0].y;
+                if (monotonic) {
+                  for (var k = 1; k < pts.length; k++) {
+                    if (!(pts[k].x > pts[k - 1].x + 0.5)) { monotonic = false; break; }
+                    if (pts[k].t !== 'L') allStraight = false;
+                    if (pts[k].y < minY) minY = pts[k].y;
+                    if (pts[k].y > maxY) maxY = pts[k].y;
+                  }
+                }
+                var minX = pts[0].x, maxX = pts[pts.length - 1].x;
+                var spanX = maxX - minX;
+                if (monotonic && spanX >= Math.max(60, css.w * 0.25)) {
+                  var sc = parseCssColor(this.strokeStyle);
+                  if (sc && sc[3] >= 0.35) {
+                    var alreadyFilled = matchArea(st.filledAreas, minX, maxX, minY);
+                    if (!alreadyFilled && st.barCount < 2) {
+                      var plotBottom = st.gridYs.length ? Math.max.apply(null, st.gridYs) : Math.min(css.h - 20, Math.max(maxY + 24, css.h - 32));
+                      if (plotBottom < maxY) plotBottom = maxY + 6;
+                      var curvePath = buildCurvePath(pts, allStraight);
+                      var areaPath = buildCurvePath(pts, allStraight);
+                      areaPath.lineTo(maxX, plotBottom);
+                      areaPath.lineTo(minX, plotBottom);
+                      areaPath.closePath();
+
+                      var isDarkTheme = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
+                      var gradTop = Math.max(0, minY - 6);
+                      var grad = this.createLinearGradient(0, gradTop, 0, plotBottom);
+                      var rgbStr = sc[0] + ',' + sc[1] + ',' + sc[2];
+                      if (origAddStopFn) {
+                        origAddStopFn.call(grad, 0, 'rgba(' + rgbStr + ',' + (isDarkTheme ? '0.18' : '0.12') + ')');
+                        origAddStopFn.call(grad, 0.72, 'rgba(' + rgbStr + ',' + (isDarkTheme ? '0.045' : '0.03') + ')');
+                        origAddStopFn.call(grad, 1, 'rgba(' + rgbStr + ',' + (isDarkTheme ? '0.008' : '0.004') + ')');
+                      } else {
+                        grad.addColorStop(0, 'rgba(' + rgbStr + ',' + (isDarkTheme ? '0.18' : '0.12') + ')');
+                        grad.addColorStop(1, 'rgba(' + rgbStr + ',' + (isDarkTheme ? '0.008' : '0.004') + ')');
+                      }
+                      this.save();
+                      if (origFillStyleSet) origFillStyleSet.call(this, grad);
+                      else this.fillStyle = grad;
+                      origFill.call(this, areaPath);
+                      this.restore();
+
+                      st.autoFilledAreas.push({ x0: minX, x1: maxX, yMin: minY, yMax: maxY });
+                      for (var vi = 0; vi < pts.length; vi++) st.curveVerts.push({ x: pts[vi].x, y: pts[vi].y });
+                      return origStroke.call(this, curvePath);
+                    }
+                    // For combo bar+line charts, keep bars clean without area wash, but smooth jagged lines
+                    if (st.barCount >= 2 && allStraight) {
+                      return origStroke.call(this, buildCurvePath(pts, true));
+                    }
+                  }
+                }
+              }
+            } catch (e) {}
+            return origStroke.apply(this, arguments);
+          };
         }
       } catch (e) {}
 

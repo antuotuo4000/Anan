@@ -766,7 +766,7 @@
     }
     .q-linked-split {
       display: grid;
-      grid-template-columns: minmax(0, 1.42fr) minmax(350px, 1fr);
+      grid-template-columns: minmax(350px, 1fr) minmax(0, 1.42fr);
       gap: 16px;
       align-items: stretch;
     }
@@ -1453,6 +1453,21 @@
         </div>
 
         <div class="q-linked-split">
+          <!-- Horizontal Mix & Profitability Bars (Linked Side Panel on PC - Left) -->
+          <div class="chart-card q-linked-chart-card">
+            <div class="chart-toolbar">
+              <div style="min-width: 0; flex: 1;">
+                <h3 class="chart-title" id="barsTitle">营收结构拆解：五大产品线与五大地理区域占比 (%)</h3>
+                <p class="chart-caption" id="barsSub">点击右侧 40 季度表格任意一行，即可实时切换该季五大品类与区域占比（不跳转页面）</p>
+              </div>
+              <button type="button" id="barsResetBtn" class="mui-btn" style="display:none; flex-shrink:0;" data-zh="恢复 FY2026 全年" data-en="Reset to FY2026">恢复 FY2026 全年</button>
+            </div>
+            <div class="q-linked-meta-strip" id="barsMetaStrip"></div>
+            <div class="canvas-stage q-linked-canvas-stage">
+              <canvas id="chartBars"></canvas>
+            </div>
+          </div>
+
           <div class="table-wrap q-linked-table-wrap">
             <table class="mui-table">
               <thead>
@@ -1471,21 +1486,6 @@
               </thead>
               <tbody id="peerTableBody"></tbody>
             </table>
-          </div>
-
-          <!-- Horizontal Mix & Profitability Bars (Linked Side Panel on PC) -->
-          <div class="chart-card q-linked-chart-card">
-            <div class="chart-toolbar">
-              <div style="min-width: 0; flex: 1;">
-                <h3 class="chart-title" id="barsTitle">营收结构拆解：五大产品线与五大地理区域占比 (%)</h3>
-                <p class="chart-caption" id="barsSub">点击左侧 40 季度表格任意一行，即可实时切换该季五大品类与区域占比（不跳转页面）</p>
-              </div>
-              <button type="button" id="barsResetBtn" class="mui-btn" style="display:none; flex-shrink:0;" data-zh="恢复 FY2026 全年" data-en="Reset to FY2026">恢复 FY2026 全年</button>
-            </div>
-            <div class="q-linked-meta-strip" id="barsMetaStrip"></div>
-            <div class="canvas-stage q-linked-canvas-stage">
-              <canvas id="chartBars"></canvas>
-            </div>
           </div>
         </div>
       </section>
@@ -2302,7 +2302,7 @@
         var src = bq || ANNUALS[9];
         if (!bq) {
           document.getElementById('barsTitle').textContent = en ? 'FY2026 Revenue Mix (%) · Full Year' : 'FY2026 营收结构拆解：五大品类与区域 (%)';
-          document.getElementById('barsSub').textContent = en ? 'Full-year FY2026 ($478.83B) · Click any row in the 40Q table to update this chart live' : 'FY2026 全年 $478.83B · 点击左侧 40 季度表格任意一行，实时切换该季占比';
+          document.getElementById('barsSub').textContent = en ? 'Full-year FY2026 ($478.83B) · Click any row in the 40Q table on the right to update this chart live' : 'FY2026 全年 $478.83B · 点击右侧 40 季度表格任意一行，实时切换该季占比';
           if (resetBtn) resetBtn.style.display = 'none';
         } else {
           document.getElementById('barsTitle').textContent = en ? (bq.id + ' Revenue Mix (%)') : (bq.id + ' 当季五大品类与区域占比 (%)');
