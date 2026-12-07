@@ -2005,6 +2005,18 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "abt",
+      "file": "drv_abt_07.html",
+      "zhTitle": "雅培公司 Abbott Laboratories (ABT) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "Abbott Laboratories (ABT) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "adea",
       "file": "drv_adea_01.html",
       "zhTitle": "Adeia Inc. 2026–2032 未来战略与新增长曲线观测站",
