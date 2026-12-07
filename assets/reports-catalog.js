@@ -2759,6 +2759,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "ccoey",
+      "file": "drv_ccoey_02.html",
+      "zhTitle": "卡普空 Capcom (9697.T / CCOEY) 近十年 40 季度财报全景深度研究报告中枢（FY2017 – FY2026）",
+      "enTitle": "Capcom Co., Ltd. (9697.T / CCOEY) 10-Year 40-Quarter Financial Monograph Hub (FY2017 – FY2026)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "cdns",
       "file": "drv_cdns_01.html",
       "zhTitle": "Cadence 铿腾电子全产品线与服务 10 大板块深度研报中枢（FY2025 $5.30B · FY2026E $6.40B 全…",
@@ -4919,6 +4931,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "crdo",
+      "file": "drv_crdo_02.html",
+      "zhTitle": "Credo Technology (NASDAQ: CRDO) 7 财年 22 季度财报全景深度研究报告中枢（FY2020 – FY2027 Q2）",
+      "enTitle": "Credo Technology Group (NASDAQ: CRDO) 7-Year 22-Quarter Financial Monograph Hub (FY2020 – FY2027 Q2)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "crox",
       "file": "drv_crox_01.html",
       "zhTitle": "Crocs, Inc. (NASDAQ: CROX) 10 大核心高管与董事会治理全景深度研报中枢（Andrew Rees·Pat…",
@@ -4928,6 +4952,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "crox",
+      "file": "drv_crox_02.html",
+      "zhTitle": "卡骆驰 Crocs, Inc. (NASDAQ: CROX) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "Crocs, Inc. (NASDAQ: CROX) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "crwv",
@@ -5045,6 +5081,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "deck",
+      "file": "drv_deck_02.html",
+      "zhTitle": "Deckers Outdoor (NYSE: DECK) 近十年 42 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2027 Q2）",
+      "enTitle": "Deckers Outdoor Corporation (NYSE: DECK) 10-Year 42-Quarter Financial Monograph Hub (FY2017 Q1 – FY2027 Q2)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "dis",
@@ -5189,6 +5237,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "ibm",
+      "file": "drv_ibm_02.html",
+      "zhTitle": "IBM (NYSE: IBM) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "IBM Corporation (NYSE: IBM) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "intel",
       "file": "drv_intel_01.html",
       "zhTitle": "Intel 英特尔全业务与服务 8 大核心板块深度研报中枢（Q3 2026 $16.51B 全景拆解）",
@@ -5304,6 +5364,18 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "ko",
+      "file": "drv_ko_02.html",
+      "zhTitle": "可口可乐 The Coca-Cola Company (KO) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "The Coca-Cola Company (NYSE: KO) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "len",
       "file": "drv_len_01.html",
       "zhTitle": "Lennar 莱纳建筑全业务与服务 8 大板块深度研报中枢（FY2025 $34.19B · 9M26 全景拆解）",
@@ -5397,6 +5469,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "lrcx",
+      "file": "drv_lrcx_02.html",
+      "zhTitle": "泛林集团 Lam Research (LRCX) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "Lam Research Corporation (NASDAQ: LRCX) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "lscc",
       "file": "drv_lscc_01.html",
       "zhTitle": "莱迪思半导体 (Lattice Semiconductor, NASDAQ: LSCC) 14 大核心高管与董事会治理全景研报中枢…",
@@ -5429,6 +5513,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "mcd",
+      "file": "drv_mcd_03.html",
+      "zhTitle": "麦当劳 McDonald's (NYSE: MCD) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "McDonald's Corporation (NYSE: MCD) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "mchp",
@@ -5908,6 +6004,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "nxpi",
+      "file": "drv_nxpi_02.html",
+      "zhTitle": "恩智浦 NXP Semiconductors (NXPI) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "NXP Semiconductors N.V. (NASDAQ: NXPI) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "onsemi",
       "file": "drv_onsemi_01.html",
       "zhTitle": "onsemi 安森美半导体全产品与服务 12 大板块深度研报中枢（FY2025 $6.00B · Q3 2026 $1.72B 全…",
@@ -5918,6 +6026,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "onsemi",
+      "file": "drv_onsemi_02.html",
+      "zhTitle": "安森美 onsemi (ON) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "ON Semiconductor / onsemi (NASDAQ: ON) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "on",
@@ -5964,6 +6084,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "pg",
+      "file": "drv_pg_02.html",
+      "zhTitle": "宝洁 Procter & Gamble (PG) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "The Procter & Gamble Company (NYSE: PG) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "pm",
@@ -6183,6 +6315,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "skhy",
+      "file": "drv_skhy_02.html",
+      "zhTitle": "SK 海力士 SK hynix (000660.KS) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "SK hynix Inc. (000660.KS) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "sndk",
       "file": "drv_sndk_01.html",
       "zhTitle": "Sandisk 闪迪全产品线与服务 12 大板块深度研报中枢（FY2026 $20.25B 全景拆解）",
@@ -6323,6 +6467,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "stx",
+      "file": "drv_stx_02.html",
+      "zhTitle": "希捷科技 Seagate Technology (STX) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "Seagate Technology Holdings (NASDAQ: STX) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "stz",
       "file": "drv_stz_01.html",
       "zhTitle": "Constellation Brands (NYSE: STZ) 全线 10 大产品与服务深度商业研报中枢（Modelo·Coro…",
@@ -6427,6 +6583,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "ter",
+      "file": "drv_ter_02.html",
+      "zhTitle": "泰瑞达 Teradyne (TER) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "Teradyne, Inc. (NASDAQ: TER) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "tsla",
       "file": "drv_tsla_05.html",
       "zhTitle": "特斯拉 12 大核心产品深度研报中枢（Model Y/3 · Cybertruck · Semi · FSD · Cybercab…",
@@ -6517,6 +6685,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "txn",
+      "file": "drv_txn_02.html",
+      "zhTitle": "德州仪器 Texas Instruments (TXN) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "Texas Instruments Incorporated (NASDAQ: TXN) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "wdc",
