@@ -1147,144 +1147,422 @@
   <link rel="stylesheet" href="../assets/report-sidebar.css" />
   <script src="../assets/reports-catalog.js"></script>
 
-  <style id="tier2AaplParityStyle">
-    /* Unify Tier-2 Monograph Cards, Headers, KPIs & Sidebar 1:1 with drv_aapl_08.html */
-    .layout-shell, .app-shell {
-      max-width: 1560px !important; width: 100% !important; margin: 0 auto !important;
-      padding: 0 20px 72px !important; display: grid !important;
-      grid-template-columns: 280px minmax(0, 1fr) !important; gap: 28px !important; align-items: start !important;
-    }
-    html[data-sidebar-collapsed="1"] .layout-shell, html[data-sidebar-collapsed="1"] .app-shell,
-    body.sidebar-collapsed .layout-shell, body.sidebar-collapsed .app-shell {
+<style id="tier2AaplParityStyle">
+  /* 1:1 Warm Archival Monograph Parity with drv_aapl_08.html */
+  :root, [data-theme="light"] {
+    --bg-canvas: #F5F2EB;
+    --bg-canvas-elevated: #FAF7F2;
+    --bg-paper: #FDFCF9;
+    --bg-paper-solid: #FDFCF9;
+    --bg-card: #FDFCF9;
+    --bg-elevated: #FAF7F2;
+    --bg-subtle: #EDE8DE;
+    --bg-hover: #EFECE5;
+    --surface: #FDFCF9;
+    --surface-alt: #FAF7F2;
+    --surface-2: #EDE8DE;
+    --paper: #F5F2EB;
+    --paper-card: #FDFCF9;
+    --paper-subtle: #EDE8DE;
+    --text-primary: #1A1917;
+    --text-secondary: #534F49;
+    --text-muted: #7A746B;
+    --ink: #1A1917;
+    --ink-primary: #1A1917;
+    --ink-secondary: #534F49;
+    --ink-muted: #7A746B;
+    --border-subtle: #E2DCD0;
+    --border-default: #CFC7B8;
+    --border-strong: #CFC7B8;
+    --border: #E2DCD0;
+    --accent-primary: #8B1E2E;
+    --accent: #8B1E2E;
+    --primary: #8B1E2E;
+    --crimson: #8B1E2E;
+    --burgundy: #8B1E2E;
+    --mui-primary: #8B1E2E;
+    --mui-primary-dark: #6E1623;
+    --mui-primary-light: #A93042;
+    --mui-primary-bg: rgba(139, 30, 46, 0.08);
+    --mui-primary-border: rgba(139, 30, 46, 0.25);
+    --shadow-card: 0 1px 2px rgba(26, 25, 23, 0.04), 0 4px 14px rgba(26, 25, 23, 0.03);
+    --shadow-md: 0 1px 2px rgba(26, 25, 23, 0.04), 0 4px 14px rgba(26, 25, 23, 0.03);
+  }
+  [data-theme="dark"] {
+    --bg-canvas: #121110;
+    --bg-canvas-elevated: #171614;
+    --bg-paper: #1B1A18;
+    --bg-paper-solid: #1B1A18;
+    --bg-card: #1B1A18;
+    --bg-elevated: #171614;
+    --bg-subtle: #252320;
+    --bg-hover: #2C2925;
+    --surface: #1B1A18;
+    --surface-alt: #171614;
+    --surface-2: #252320;
+    --paper: #121110;
+    --paper-card: #1B1A18;
+    --paper-subtle: #252320;
+    --text-primary: #EFECE6;
+    --text-secondary: #B8B2A8;
+    --text-muted: #8C857B;
+    --ink: #EFECE6;
+    --ink-primary: #EFECE6;
+    --ink-secondary: #B8B2A8;
+    --ink-muted: #8C857B;
+    --border-subtle: #2D2A26;
+    --border-default: #3C3832;
+    --border-strong: #3C3832;
+    --border: #2D2A26;
+    --accent-primary: #DE6876;
+    --accent: #DE6876;
+    --primary: #DE6876;
+    --crimson: #DE6876;
+    --burgundy: #DE6876;
+    --mui-primary: #DE6876;
+    --mui-primary-dark: #F08592;
+    --mui-primary-light: #F08592;
+    --mui-primary-bg: rgba(222, 104, 118, 0.14);
+    --mui-primary-border: rgba(222, 104, 118, 0.34);
+    --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+
+  html, body {
+    margin: 0 !important;
+    background: var(--bg-canvas) !important;
+    color: var(--text-primary) !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Layout Shell: Exact 280px + 1fr Grid matching drv_aapl_08.html */
+  .layout-shell, .app-shell {
+    max-width: 1560px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 20px 72px !important;
+    display: grid !important;
+    grid-template-columns: 280px minmax(0, 1fr) !important;
+    gap: 28px !important;
+    align-items: start !important;
+    box-sizing: border-box !important;
+  }
+  html[data-sidebar-collapsed="1"] .layout-shell,
+  html[data-sidebar-collapsed="1"] .app-shell,
+  body.sidebar-collapsed .layout-shell,
+  body.sidebar-collapsed .app-shell {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  html[data-sidebar-collapsed="1"] #muiSidebar,
+  body.sidebar-collapsed #muiSidebar {
+    display: none !important;
+  }
+
+  /* Left Sidebar: Exact 2-Card Warm Archival Structure */
+  #muiSidebar {
+    position: static !important;
+    align-self: start !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  #muiSidebar .sidebar-card {
+    background: var(--rs-bg, var(--bg-paper)) !important;
+    border: 1px solid var(--rs-border, var(--border-subtle)) !important;
+    border-radius: 8px !important;
+    padding: 14px 16px !important;
+    box-shadow: var(--rs-shadow, var(--shadow-card)) !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+  #muiSidebar .sidebar-brand-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px;
+  }
+  #muiSidebar .sidebar-brand-top .mui-chip {
+    background: var(--mui-primary-bg) !important;
+    color: var(--accent-primary) !important;
+    border: 1px solid var(--mui-primary-border) !important;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+    font-size: 0.68rem !important; font-weight: 700 !important; letter-spacing: 0.04em !important;
+    border-radius: 4px !important; padding: 2px 8px !important; min-height: 22px !important;
+  }
+  #muiSidebar .sidebar-title {
+    font-family: 'Noto Serif SC', 'Source Serif 4', Georgia, serif !important;
+    font-size: 1.02rem !important; font-weight: 700 !important; line-height: 1.35 !important;
+    color: var(--text-primary) !important; margin: 0 0 4px !important;
+  }
+  #muiSidebar .sidebar-subtitle {
+    font-size: 0.76rem !important; line-height: 1.45 !important;
+    color: var(--text-muted) !important; margin: 0 0 10px !important;
+  }
+  #muiSidebar .sidebar-mini-kpis {
+    display: flex !important; flex-direction: column !important; gap: 6px !important;
+    padding-top: 10px !important; border-top: 1px dashed var(--border-subtle) !important;
+  }
+  #muiSidebar .sidebar-mini-row, #muiSidebar .mini-kpi-row {
+    display: flex !important; align-items: baseline !important; justify-content: space-between !important;
+    gap: 8px !important; font-size: 0.75rem !important; line-height: 1.35 !important;
+    padding: 0 !important; border: none !important; background: transparent !important;
+  }
+  #muiSidebar .sidebar-mini-label, #muiSidebar .mini-kpi-lbl {
+    color: var(--text-muted) !important; font-weight: 500 !important;
+  }
+  #muiSidebar .sidebar-mini-val, #muiSidebar .mini-kpi-val {
+    color: var(--text-primary) !important; font-weight: 700 !important;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+    font-size: 0.74rem !important; white-space: nowrap !important;
+  }
+  #muiSidebar .nav-group-label {
+    font-size: 0.72rem !important; font-weight: 700 !important; letter-spacing: 0.05em !important;
+    color: var(--text-muted) !important; margin: 10px 0 6px !important; padding: 0 6px !important;
+    text-transform: uppercase !important;
+  }
+  #muiSidebar .mui-nav-list, #muiSidebar .toc-list, #muiSidebar .nav-list, #muiSidebar #tocNavList, #muiSidebar #sbToc, #muiSidebar #tocList, #muiSidebar #sidebarNav, #muiSidebar #navList {
+    list-style: none !important; padding: 0 !important; margin: 0 !important;
+    display: flex !important; flex-direction: column !important; gap: 2px !important;
+  }
+  #muiSidebar .mui-nav-list a, #muiSidebar .toc-list a, #muiSidebar .nav-list a,
+  #muiSidebar #tocNavList a, #muiSidebar #sbToc a, #muiSidebar #tocList a, #muiSidebar #sidebarNav a, #muiSidebar #navList a {
+    display: flex !important; align-items: center !important; gap: 9px !important;
+    padding: 6px 10px !important; border-radius: 5px !important; border: none !important;
+    font-size: 0.80rem !important; font-weight: 500 !important; line-height: 1.35 !important;
+    color: var(--text-secondary) !important; text-decoration: none !important;
+    background: transparent !important; transition: background 0.15s, color 0.15s !important;
+  }
+  #muiSidebar .mui-nav-list a:hover, #muiSidebar .toc-list a:hover, #muiSidebar .nav-list a:hover,
+  #muiSidebar #tocNavList a:hover, #muiSidebar #sbToc a:hover, #muiSidebar #tocList a:hover, #muiSidebar #sidebarNav a:hover, #muiSidebar #navList a:hover {
+    background: var(--bg-hover) !important; color: var(--text-primary) !important;
+  }
+  #muiSidebar .mui-nav-list a.active, #muiSidebar .toc-list a.active, #muiSidebar .nav-list a.active,
+  #muiSidebar #tocNavList a.active, #muiSidebar #sbToc a.active, #muiSidebar #tocList a.active, #muiSidebar #sidebarNav a.active, #muiSidebar #navList a.active {
+    background: var(--mui-primary-bg) !important; color: var(--accent-primary) !important; font-weight: 700 !important;
+  }
+  #muiSidebar .nav-num, #muiSidebar .toc-num, #muiSidebar .sb-toc-num, #muiSidebar .nav-idx {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+    font-size: 0.69rem !important; font-weight: 700 !important; color: var(--text-muted) !important;
+    min-width: 18px !important; background: transparent !important; padding: 0 !important;
+  }
+  #muiSidebar a.active .nav-num, #muiSidebar a.active .toc-num, #muiSidebar a.active .sb-toc-num, #muiSidebar a.active .nav-idx {
+    color: var(--accent-primary) !important;
+  }
+  #muiSidebar .sidebar-actions { display: none !important; }
+
+  /* Main Content Column */
+  .main-content {
+    display: flex !important; flex-direction: column !important; gap: 26px !important;
+    min-width: 0 !important; margin: 0 !important; padding: 0 !important; max-width: 100% !important;
+  }
+
+  /* Top Interactive Switcher Banner (#ipHubSwitcher) */
+  #ipHubSwitcher {
+    background: var(--bg-paper) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-top: 3px solid var(--accent-primary) !important;
+    border-radius: 8px !important;
+    padding: 18px 22px !important;
+    box-shadow: var(--shadow-card) !important;
+    margin: 0 !important;
+  }
+  #ipHubSwitcher .q-matrix-grid-10 {
+    display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px;
+  }
+  @media (max-width: 1180px) { #ipHubSwitcher .q-matrix-grid-10 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 780px) { #ipHubSwitcher .q-matrix-grid-10 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* Chapter Sections (00 - 07) */
+  #sec-00, #sec-01, #sec-02, #sec-03, #sec-04, #sec-05, #sec-06, #sec-07 {
+    background: var(--bg-paper) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 8px !important;
+    padding: 32px 34px !important;
+    box-shadow: var(--shadow-card) !important;
+    scroll-margin-top: 76px !important;
+    margin: 0 !important;
+  }
+  #sec-00 { border-top: 3px solid var(--accent-primary) !important; }
+  #sec-00 > .hero-card, #sec-00 > .mui-card, .report-section > .mui-card {
+    background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important;
+  }
+
+  /* Section Headers */
+  .sec-header, .sec-head, .chapter-header, .section-header {
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px;
+    padding-bottom: 14px !important; margin-bottom: 22px !important;
+    border-bottom: 1px solid var(--text-primary) !important;
+  }
+  .sec-overline, .sec-eyebrow, .sec-kicker, .chapter-kicker, .chapter-eyebrow, .overline, .hero-overline {
+    color: var(--accent-primary) !important; letter-spacing: 0.08em !important; text-transform: uppercase !important;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
+    font-size: 0.72rem !important; font-weight: 700 !important;
+  }
+
+  /* Hero H1 */
+  #sec-00 h1 {
+    font-family: 'Noto Serif SC', 'Source Serif 4', Georgia, serif !important;
+    color: var(--text-primary) !important;
+    line-height: 1.24 !important;
+  }
+  #sec-00 h1 .gradient-accent, #sec-00 h1 span[class*="accent"], #sec-00 h1 em {
+    background: none !important;
+    -webkit-text-fill-color: var(--accent-primary) !important;
+    color: var(--accent-primary) !important;
+    font-style: normal !important;
+  }
+
+  /* Unified 3-Column Thesis Cards in #sec-00 */
+  #sec-00 .grid-3, #sec-00 .thesis-grid-3, #sec-00 #heroThesisGrid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    margin: 18px 0 22px !important;
+  }
+  #sec-00 .grid-3 > *, #sec-00 .thesis-grid-3 > *, #sec-00 #heroThesisGrid > * {
+    background: var(--bg-canvas-elevated) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-left: 1px solid var(--border-subtle) !important;
+    border-top: 1px solid var(--border-subtle) !important;
+    border-radius: 6px !important;
+    padding: 16px 18px !important;
+    box-shadow: none !important;
+  }
+  @media (max-width: 960px) {
+    #sec-00 .grid-3, #sec-00 .thesis-grid-3, #sec-00 #heroThesisGrid {
       grid-template-columns: minmax(0, 1fr) !important;
     }
-    html[data-sidebar-collapsed="1"] #muiSidebar, body.sidebar-collapsed #muiSidebar { display: none !important; }
-    #muiSidebar {
-      position: static !important; align-self: start !important; width: auto !important;
-      height: auto !important; max-height: none !important; overflow: visible !important;
-      display: flex !important; flex-direction: column !important; gap: 10px !important;
-      padding: 0 !important; margin: 0 !important; background: transparent !important; border: none !important; box-shadow: none !important;
+  }
+
+  /* Unified 4-Column Archival KPI Strip in #sec-00 (2px ink top rule, ZERO rainbow borders) */
+  #sec-00 .grid-4, #sec-00 .kpi-grid, #sec-00 .kpi-grid-4, #sec-00 #heroKpiGrid, #sec-00 .kpi-strip > .grid-4 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 0 !important;
+    border: none !important;
+    border-top: 2px solid var(--text-primary) !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+    background: var(--bg-canvas-elevated) !important;
+    border-radius: 0 !important;
+    margin: 18px 0 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+  #sec-00 .grid-4 > *, #sec-00 .kpi-grid > *, #sec-00 .kpi-grid-4 > *, #sec-00 #heroKpiGrid > * {
+    background: transparent !important;
+    border: none !important;
+    border-top: none !important;
+    border-left: none !important;
+    border-right: 1px solid var(--border-subtle) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 18px 16px !important;
+    margin: 0 !important;
+  }
+  #sec-00 .grid-4 > *::before, #sec-00 .kpi-grid > *::before, #sec-00 .kpi-grid-4 > *::before, #sec-00 #heroKpiGrid > *::before {
+    display: none !important;
+  }
+  #sec-00 .grid-4 > *:last-child, #sec-00 .kpi-grid > *:last-child, #sec-00 .kpi-grid-4 > *:last-child, #sec-00 #heroKpiGrid > *:last-child {
+    border-right: none !important;
+  }
+  @media (max-width: 1120px) {
+    #sec-00 .grid-4, #sec-00 .kpi-grid, #sec-00 .kpi-grid-4, #sec-00 #heroKpiGrid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
-    #muiSidebar .sidebar-card, #muiSidebar .sb-brand-card, #muiSidebar .sidebar-brand-card,
-    #muiSidebar .side-card, #muiSidebar .brand-card, #muiSidebar .mui-card {
-      background: var(--rs-bg, #FDFCF9) !important; border: 1px solid var(--rs-border, #E2DCD0) !important;
-      border-radius: 8px !important; padding: 12px 14px !important; box-shadow: var(--rs-shadow) !important;
-      flex-shrink: 0 !important; margin: 0 !important;
-    }
-    #muiSidebar .sb-tools, #muiSidebar .sidebar-tools, #muiSidebar .sidebar-controls,
-    #muiSidebar .side-tools-card, #muiSidebar .sidebar-footer, #muiSidebar .sidebar-actions {
-      display: none !important;
-    }
-    #muiSidebar .toc-list, #muiSidebar .sb-toc, #muiSidebar .nav-list, #muiSidebar #tocNavList {
-      list-style: none !important; padding: 0 !important; margin: 0 !important; display: flex !important; flex-direction: column !important; gap: 2px !important;
-    }
-    #muiSidebar .toc-list a, #muiSidebar .sb-toc a, #muiSidebar .nav-list a, #muiSidebar #tocNavList a {
-      display: flex !important; align-items: center !important; gap: 9px !important;
-      padding: 5px 10px !important; border-radius: 4px !important; border: none !important;
-      font-size: 0.80rem !important; font-weight: 500 !important; color: var(--rs-text-sub) !important;
-      text-decoration: none !important; background: transparent !important; position: relative !important;
-    }
-    #muiSidebar .toc-list a:hover, #muiSidebar .sb-toc a:hover, #muiSidebar .nav-list a:hover, #muiSidebar #tocNavList a:hover {
-      background: var(--rs-bg-hover) !important; color: var(--rs-text) !important;
-    }
-    #muiSidebar .toc-list a.active, #muiSidebar .sb-toc a.active, #muiSidebar .nav-list a.active, #muiSidebar #tocNavList a.active {
-      background: var(--rs-blue-bg) !important; color: var(--rs-blue-dark) !important; font-weight: 600 !important;
-    }
-    #muiSidebar .toc-num, #muiSidebar .sb-toc-num, #muiSidebar .nav-num, #muiSidebar .nav-idx {
-      font-size: 0.69rem !important; font-weight: 600 !important; color: var(--rs-text-muted) !important;
-      min-width: 18px !important; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
-      background: transparent !important; padding: 0 2px !important;
-    }
-    #muiSidebar a.active .toc-num, #muiSidebar a.active .sb-toc-num, #muiSidebar a.active .nav-num, #muiSidebar a.active .nav-idx {
-      color: var(--rs-blue-dark) !important;
-    }
-    .main-content { display: flex !important; flex-direction: column !important; gap: 26px !important; min-width: 0 !important; }
-    #ipHubSwitcher {
-      background: var(--bg-paper) !important; border: 1px solid var(--border-subtle) !important;
-      border-top: 3px solid var(--accent-primary) !important; border-radius: 8px !important;
-      padding: 20px 24px !important; box-shadow: var(--shadow-card) !important;
-    }
-    #ipHubSwitcher .q-matrix-grid-10 { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 7px; }
-    @media (max-width: 1180px) { #ipHubSwitcher .q-matrix-grid-10 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-    @media (max-width: 780px) { #ipHubSwitcher .q-matrix-grid-10 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    #sec-00, #sec-01, #sec-02, #sec-03, #sec-04, #sec-05, #sec-06, #sec-07 {
-      background: var(--bg-paper) !important; border: 1px solid var(--border-subtle) !important;
-      border-radius: 8px !important; padding: 32px 34px !important; box-shadow: var(--shadow-card) !important;
-      scroll-margin-top: 76px;
-    }
-    #sec-00 { border-top: 3px solid var(--accent-primary) !important; }
-    #sec-00 > .hero-card, #sec-00 > .mui-card, .report-section > .mui-card {
-      background: transparent !important; border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important;
-    }
-    .sec-header, .sec-head, .chapter-header, .section-header {
-      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px;
-      padding-bottom: 14px !important; margin-bottom: 22px !important; border-bottom: 1px solid var(--text-primary) !important;
-    }
-    .sec-overline, .sec-eyebrow, .sec-kicker, .chapter-kicker, .chapter-eyebrow, .overline, .hero-overline {
-      color: var(--accent-primary) !important; letter-spacing: 0.08em !important; text-transform: uppercase !important;
-    }
-    #sec-00 .grid-4, #sec-00 .kpi-grid, #sec-00 .hero-kpi-grid, #sec-00 .kpi-strip > .grid-4 {
-      display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-      gap: 0 !important; border-top: 2px solid var(--text-primary) !important;
-      border-bottom: 1px solid var(--border-subtle) !important; background: var(--bg-canvas-elevated) !important;
-      border-radius: 0 !important; margin-bottom: 0 !important;
-    }
-    #sec-00 .grid-4 > *, #sec-00 .kpi-grid > *, #sec-00 .hero-kpi-grid > *, #sec-00 .kpi-strip > .grid-4 > * {
-      background: transparent !important; border: none !important; border-right: 1px solid var(--border-subtle) !important;
-      border-radius: 0 !important; box-shadow: none !important; padding: 18px 16px !important;
-    }
-    #sec-00 .grid-4 > *:last-child, #sec-00 .kpi-grid > *:last-child, #sec-00 .hero-kpi-grid > *:last-child, #sec-00 .kpi-strip > .grid-4 > *:last-child {
+    #sec-00 .grid-4 > *:nth-child(2n), #sec-00 .kpi-grid > *:nth-child(2n), #sec-00 .kpi-grid-4 > *:nth-child(2n), #sec-00 #heroKpiGrid > *:nth-child(2n) {
       border-right: none !important;
     }
-    @media (max-width: 1120px) {
-      #sec-00 .grid-4, #sec-00 .kpi-grid, #sec-00 .hero-kpi-grid, #sec-00 .kpi-strip > .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-      #sec-00 .grid-4 > *:nth-child(2n), #sec-00 .kpi-grid > *:nth-child(2n), #sec-00 .hero-kpi-grid > *:nth-child(2n) { border-right: none !important; }
+  }
+
+  /* Responsive Drawer & Mobile Polish */
+  @media (max-width: 1023px) {
+    .layout-shell, .app-shell {
+      grid-template-columns: minmax(0, 1fr) !important;
+      padding: 12px 14px 56px !important;
     }
-    @media (max-width: 1023px) {
-      .layout-shell, .app-shell { grid-template-columns: minmax(0, 1fr) !important; padding: 12px 14px 56px !important; }
-      #muiSidebar {
-        position: fixed !important; inset: 0 auto 0 0 !important; width: min(320px, 88vw) !important;
-        height: 100dvh !important; max-height: 100dvh !important; z-index: 1200 !important; padding: 16px 12px !important;
-        background: var(--rs-bg) !important; border-right: 1px solid var(--rs-border) !important;
-        transform: translateX(-105%) !important; visibility: hidden !important; transition: transform 0.24s ease, visibility 0.24s ease !important;
-        overflow-y: auto !important;
-      }
-      body.portal-detail-drawer #muiSidebar, body.drawer-open #muiSidebar, #muiSidebar.open {
-        transform: translateX(0) !important; visibility: visible !important;
-      }
+    #muiSidebar {
+      position: fixed !important; inset: 0 auto 0 0 !important;
+      width: min(320px, 88vw) !important; height: 100dvh !important; max-height: 100dvh !important;
+      z-index: 1200 !important; padding: 16px 12px !important;
+      background: var(--rs-bg, var(--bg-paper)) !important;
+      border-right: 1px solid var(--rs-border, var(--border-subtle)) !important;
+      transform: translateX(-105%) !important; visibility: hidden !important;
+      transition: transform 0.24s ease, visibility 0.24s ease !important;
+      overflow-y: auto !important;
     }
-    @media (max-width: 760px) {
-      #sec-00, #sec-01, #sec-02, #sec-03, #sec-04, #sec-05, #sec-06, #sec-07 { padding: 20px 18px !important; }
-      #sec-00 .grid-4, #sec-00 .kpi-grid, #sec-00 .hero-kpi-grid { grid-template-columns: minmax(0, 1fr) !important; }
-      #sec-00 .grid-4 > *, #sec-00 .kpi-grid > *, #sec-00 .hero-kpi-grid > * { border-right: none !important; border-bottom: 1px solid var(--border-subtle) !important; }
+    body.portal-detail-drawer #muiSidebar, body.drawer-open #muiSidebar, #muiSidebar.open {
+      transform: translateX(0) !important; visibility: visible !important;
     }
-    @media print { #muiSidebar, header#anan-site-header, #portalDetailBackdrop, #drawerBackdrop { display: none !important; } }
-  </style>
+  }
+  @media (max-width: 760px) {
+    #sec-00, #sec-01, #sec-02, #sec-03, #sec-04, #sec-05, #sec-06, #sec-07 { padding: 20px 18px !important; }
+    #sec-00 .grid-4, #sec-00 .kpi-grid, #sec-00 .kpi-grid-4, #sec-00 #heroKpiGrid {
+      grid-template-columns: minmax(0, 1fr) !important;
+    }
+    #sec-00 .grid-4 > *, #sec-00 .kpi-grid > *, #sec-00 .kpi-grid-4 > *, #sec-00 #heroKpiGrid > * {
+      border-right: none !important; border-bottom: 1px solid var(--border-subtle) !important;
+    }
+  }
+  @media print {
+    #muiSidebar, header#anan-site-header, #portalDetailBackdrop, #drawerBackdrop { display: none !important; }
+  }
+</style>
+
+<style id="wdcParityExtra">
+  #ipHubSwitcher .hub-top-bar { display: flex !important; flex-wrap: wrap !important; align-items: center !important; justify-content: space-between !important; gap: 10px !important; margin-bottom: 12px !important; }
+  #ipHubSwitcher .hub-title-wrap { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 10px !important; }
+  #ipHubSwitcher .hub-title { font-size: 0.84rem !important; font-weight: 600 !important; color: var(--text-secondary) !important; margin: 0 !important; }
+  #ipHubSwitcher .era-filter-bar { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 6px !important; }
+  #ipHubSwitcher .era-filter-bar .mui-btn { padding: 4px 10px !important; font-size: 0.74rem !important; height: 28px !important; }
+  #ipHubSwitcher .q-matrix-grid-10 { display: grid !important; grid-template-columns: repeat(10, minmax(0, 1fr)) !important; gap: 6px !important; }
+  @media (max-width: 1180px) { #ipHubSwitcher .q-matrix-grid-10 { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; } }
+  @media (max-width: 780px) { #ipHubSwitcher .q-matrix-grid-10 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+  #ipHubSwitcher .fy-col {
+    background: var(--bg-canvas-elevated) !important; border: 1px solid var(--border-subtle) !important;
+    border-radius: 6px !important; padding: 6px 5px !important;
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 4px !important;
+  }
+  #ipHubSwitcher .fy-col .fy-head, #ipHubSwitcher .fy-col > .fy-label, #ipHubSwitcher .fy-col > div:first-child {
+    grid-column: 1 / -1 !important; text-align: center !important; font-size: 0.72rem !important;
+    font-weight: 700 !important; padding: 2px 0 3px !important; margin: 0 !important;
+    border-bottom: 1px solid var(--border-subtle) !important;
+  }
+  #ipHubSwitcher .q-cell, #ipHubSwitcher .q-btn {
+    padding: 4px 2px !important; font-size: 0.68rem !important; min-height: 24px !important;
+    border-radius: 4px !important; line-height: 1.15 !important; text-align: center !important;
+  }
+  #ipHubSwitcher .q-cell .q-rev, #ipHubSwitcher .q-cell small, #ipHubSwitcher .q-cell span:nth-child(2), #ipHubSwitcher .q-rev-mini {
+    display: none !important;
+  }
+  #ipHubSwitcher .active-q-banner {
+    margin-top: 10px !important; padding: 8px 12px !important;
+    background: var(--bg-canvas-elevated) !important; border: 1px solid var(--border-subtle) !important;
+    border-radius: 6px !important; display: flex !important; flex-wrap: wrap !important;
+    align-items: center !important; justify-content: space-between !important; gap: 8px !important;
+  }
+  #ipHubSwitcher .active-q-main { display: flex !important; align-items: center !important; gap: 10px !important; flex-wrap: wrap !important; }
+  #ipHubSwitcher .active-q-stats { display: flex !important; align-items: center !important; gap: 14px !important; font-size: 0.76rem !important; }
+  #sec-00 .milestone-strip {
+    background: var(--bg-canvas-elevated) !important; border: 1px solid var(--border-subtle) !important;
+    border-left: 3px solid var(--accent-primary) !important; border-radius: 6px !important;
+    padding: 12px 16px !important; margin: 14px 0 !important;
+  }
+</style>
+
 </head>
 <body>
 <div id="portalDetailBackdrop" aria-hidden="true"></div>
-<div id="readingProgressBar"></div>
-<div id="drawerBackdrop" class="drawer-backdrop"></div>
 <header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
 <script src="../assets/site-header.js"></script>
-  <div id="tier2CompatStubs" style="display:none;" aria-hidden="true">
-    <button type="button" id="mobileMenuBtn"></button>
-    <button type="button" id="themeToggleTopBtn"></button>
-    <button type="button" id="btnThemeToggle"></button>
-    <button type="button" id="btnHeaderTheme"></button>
-    <button type="button" id="headerThemeBtn"></button>
-    <button type="button" id="mobileThemeBtn"></button>
-    <button type="button" id="btnToggleSidebar"></button>
-    <button type="button" id="btnOpenSearch"></button>
-    <button type="button" id="quickSearchBtn"></button>
-    <button type="button" id="btnLangToggle"></button>
-    <button type="button" id="exportHtmlBtn"></button>
-    <span id="headerBrandTitle"></span>
-    <span id="brandTitleText"></span>
-    <span id="searchTriggerLabel"></span>
-  </div>
-<div id="chartTooltip"></div>
-<div id="muiSnackbar" role="status" aria-live="polite"></div>
+<div id="tier2CompatStubs" style="display:none;" aria-hidden="true"><div id="quickJumpGrid"></div><button id="themeToggleBtn"></button><button id="mobileThemeBtn"></button><button id="mobileMenuBtn"></button><button id="langToggleBtn"><span id="langLabel">EN</span></button></div>
 
 
 
@@ -1292,48 +1570,34 @@
 <div class="layout-shell">
   <!-- LEFT STICKY SIDEBAR -->
   <aside id="muiSidebar" class="mui-sidebar" aria-label="研究章节目录">
-    <div class="brand-card">
-      <div class="brand-eyebrow" data-i18n="eyebrow">SEC EDGAR 档案研究专题</div>
-      <div class="brand-title" data-i18n="brandTitle">西部数据 Western Digital</div>
-      <div class="brand-sub">
-        <span class="mui-chip burgundy mono">NASDAQ: WDC</span>
-        <span class="mui-chip mono">CIK 0000106040</span>
+      <div class="sidebar-card">
+        <div class="sidebar-brand-top">
+          <span class="mui-chip mui-chip-primary mono" id="sideBrandChip">WDC · 10Y / 40Q HUB</span>
+        </div>
+        <div class="sidebar-title" id="sideBrandTitle" data-zh="西部数据十年 40 季财报中枢" data-en="Western Digital 10Y / 40Q Hub">西部数据十年 40 季财报中枢</div>
+        <p class="sidebar-subtitle" id="sideBrandSub" data-zh="FY2017 Q1 – FY2026 Q4 · SEC 10-K/10-Q 核验 · 纯 HDD 与 AI 云存储寡头" data-en="FY2017 Q1 – FY2026 Q4 · SEC Verified · Pure-Play Hyperscale HDD Leader">FY2017 Q1 – FY2026 Q4 · SEC 10-K/10-Q 核验 · 纯 HDD 与 AI 云存储寡头</p>
+        <div class="sidebar-mini-kpis">
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label" data-zh="FY26 纯 HDD 营收" data-en="FY26 Pure HDD Rev">FY26 纯 HDD 营收</span><span class="sidebar-mini-val mono">$12.92B (+35.7%)</span></div>
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label" data-zh="Q4'26 GAAP 毛利率" data-en="Q4'26 GAAP GM">Q4'26 GAAP 毛利率</span><span class="sidebar-mini-val mono">54.1% · 88.9% Cloud</span></div>
+          <div class="sidebar-mini-row"><span class="sidebar-mini-label" data-zh="FY26 FCF / 稀释 EPS" data-en="FY26 FCF / EPS">FY26 FCF / 稀释 EPS</span><span class="sidebar-mini-val mono">$3.51B · $24.28</span></div>
+        </div>
       </div>
-      <div style="margin-top:8px;font-size:11.5px;color:var(--ink-muted);" data-i18n="brandSpan">
-        FY2017 Q1 – FY2026 Q4 · 40 季度全景
-      </div>
-    </div>
 
-    <div class="sidebar-controls">
-      <button class="mui-btn" id="themeToggleBtn">◐ <span data-i18n="btnTheme">暗色模式</span></button>
-      <button class="mui-btn" id="langToggleBtn">🌐 <span id="langLabel">EN</span></button>
-    </div>
-
-    <nav class="sidebar-card" aria-label="系列总览"><div class="co-side-nav" id="companySubfolderHub"></div></nav>
-    <div>
-      <div class="nav-group-title" data-i18n="navChapters">研究章节导航</div>
-      <ul class="nav-list" id="navList">
-        <li><a class="nav-link active" href="#sec-00"><span class="nav-num">00</span><span data-i18n="nav00">核心结论与实时快照</span></a></li>
-        <li><a class="nav-link" href="#sec-01"><span class="nav-num">01</span><span data-i18n="nav01">营收周期与终端结构</span></a></li>
-        <li><a class="nav-link" href="#sec-02"><span class="nav-num">02</span><span data-i18n="nav02">护城河与商业模式雷达</span></a></li>
-        <li><a class="nav-link" href="#sec-03"><span class="nav-num">03</span><span data-i18n="nav03">40 季度全量财报矩阵</span></a></li>
-        <li><a class="nav-link" href="#sec-04"><span class="nav-num">04</span><span data-i18n="nav04">利润弹性与回购模拟器</span></a></li>
-        <li><a class="nav-link" href="#sec-05"><span class="nav-num">05</span><span data-i18n="nav05">四大时代演进与复盘</span></a></li>
-        <li><a class="nav-link" href="#sec-06"><span class="nav-num">06</span><span data-i18n="nav06">机构尽调六维检查清单</span></a></li>
-        <li><a class="nav-link" href="#sec-07"><span class="nav-num">07</span><span data-i18n="nav07">口径说明与 SEC 原始档案</span></a></li>
-      </ul>
-    </div>
-
-    <div>
-      <div class="nav-group-title" data-i18n="navQuickJump">关键拐点季度速跳</div>
-      <div class="quick-jump-grid" id="quickJumpGrid"></div>
-    </div>
-
-    <div class="sidebar-footer">
-      <div data-i18n="footerNote">数据口径：SEC Form 10-K / 10-Q / 8-K（美元百万）。FY17–FY24 为合并口径（含闪存）；FY25–FY26 为分拆 Sandisk 后纯 HDD 持续经营口径。</div>
-      <div class="mono" style="margin-top:6px;">Updated: 2026-12-07 · Q1 FY27 Live</div>
-    </div>
-  </aside>
+      <nav class="sidebar-card" aria-label="研究章节导航">
+        <div class="co-side-nav" id="companySubfolderHub"></div>
+        <div class="nav-group-label" data-zh="核心研究章节 (00 – 07)" data-en="RESEARCH CHAPTERS (00 – 07)">核心研究章节 (00 – 07)</div>
+        <ul class="mui-nav-list" id="navList">
+          <li><a class="nav-link active" href="#sec-00"><span class="nav-num">00</span><span data-i18n="nav00">核心结论与实时快照</span></a></li>
+          <li><a class="nav-link" href="#sec-01"><span class="nav-num">01</span><span data-i18n="nav01">营收周期与终端结构</span></a></li>
+          <li><a class="nav-link" href="#sec-02"><span class="nav-num">02</span><span data-i18n="nav02">护城河与商业模式雷达</span></a></li>
+          <li><a class="nav-link" href="#sec-03"><span class="nav-num">03</span><span data-i18n="nav03">40 季度全量财报矩阵</span></a></li>
+          <li><a class="nav-link" href="#sec-04"><span class="nav-num">04</span><span data-i18n="nav04">利润弹性与回购模拟器</span></a></li>
+          <li><a class="nav-link" href="#sec-05"><span class="nav-num">05</span><span data-i18n="nav05">四大时代演进与复盘</span></a></li>
+          <li><a class="nav-link" href="#sec-06"><span class="nav-num">06</span><span data-i18n="nav06">机构尽调六维检查清单</span></a></li>
+          <li><a class="nav-link" href="#sec-07"><span class="nav-num">07</span><span data-i18n="nav07">口径说明与 SEC 原始档案</span></a></li>
+        </ul>
+      </nav>
+    </aside>
 
   <!-- MAIN EDITORIAL COLUMN -->
   <main class="main-content">
@@ -1345,7 +1609,7 @@
           <span class="mui-chip burgundy mono">40 QUARTERS · INTERACTIVE</span>
           <h2 class="hub-title" data-i18n="hubTitle">十年 40 季度交互式中枢（点击任意季度联动全局指标与图表）</h2>
         </div>
-        <div class="era-filter-bar" id="eraFilterBar">
+        <div class="era-filter-bar ip-hub-controls" id="eraFilterBar">
           <button class="mui-btn active" data-era="all" data-i18n="eraAll">全部 40Q</button>
           <button class="mui-btn" data-era="e1" data-i18n="era1Short">E1 并购巅峰</button>
           <button class="mui-btn" data-era="e2" data-i18n="era2Short">E2 周期震荡</button>
@@ -1795,7 +2059,6 @@
 
   </main>
 </div>
-
 
 <script>
 /* =====================================================================
@@ -2768,46 +3031,112 @@ renderEdgar();
 updateSimulator();
 selectQuarter("FY26 Q4");
 drawRadarChart();
-
-  /* === Anan Portal Unified Theme / Lang / Sidebar Sync === */
-  (function () {
-    window.addEventListener('anan:themechange', function (ev) {
-      var next = ev && ev.detail && ev.detail.theme;
-      if (next !== 'light' && next !== 'dark') return;
-      try {
-        if (typeof state !== 'undefined' && state && state.theme !== next) {
-          state.theme = next;
-          document.documentElement.setAttribute('data-theme', next);
-          if (typeof redrawAllCharts === 'function') redrawAllCharts();
-          else if (typeof renderAll === 'function') renderAll();
-          else window.dispatchEvent(new Event('resize'));
-        } else {
-          window.dispatchEvent(new Event('resize'));
-        }
-      } catch (e) { window.dispatchEvent(new Event('resize')); }
-    });
-    window.addEventListener('anan:langchange', function (ev) {
-      var next = ev && ev.detail && ev.detail.lang;
-      if (next !== 'zh' && next !== 'en') return;
-      try {
-        if (typeof state !== 'undefined' && state && state.lang !== next) {
-          if (typeof applyLanguage === 'function' && applyLanguage.length >= 1) {
-            try { applyLanguage(next); } catch (e1) { state.lang = next; applyLanguage(); }
-          } else if (typeof applyLang === 'function') {
-            state.lang = next; applyLang();
-          } else if (typeof applyLanguageLabels === 'function') {
-            state.lang = next; applyLanguageLabels(); if (typeof renderAll === 'function') renderAll();
-          } else if (typeof toggleLang === 'function') {
-            toggleLang();
-          }
-        }
-      } catch (e) {}
-    });
-    document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
-      setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 80);
-    });
-  })();
-
 </script>
+
+<script id="tier2UiBridge">
+(function () {
+  'use strict';
+  var LANG_MODE = 'toggle_btn';
+  var LANG_BTN_ID = 'langToggleBtn';
+  var THEME_BTN_ID = 'themeToggleBtn';
+  var THEME_PAIR = null;
+  var EN_H1_FALLBACK = 'Western Digital (WDC) 10-Year 40-Quarter Monograph: From Flash M&A Pain to AI Cloud HDD Re-Rating';
+  var pageLang = 'zh';
+  var pageTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  var origH1Html = null;
+
+  function syncDataZhEn(lang) {
+    document.querySelectorAll('[data-zh][data-en]').forEach(function (el) {
+      var txt = el.getAttribute(lang === 'en' ? 'data-en' : 'data-zh');
+      if (txt) el.textContent = txt;
+    });
+    var h1 = document.querySelector('#sec-00 h1');
+    if (h1) {
+      if (origH1Html === null) origH1Html = h1.innerHTML;
+      if (lang === 'en') {
+        var cur = (h1.textContent || '').trim();
+        var hasCjk = /[\u4e00-\u9fff]/.test(cur);
+        if (hasCjk && EN_H1_FALLBACK) {
+          h1.textContent = EN_H1_FALLBACK;
+        }
+      } else if (origH1Html !== null) {
+        var cur2 = (h1.textContent || '').trim();
+        if (!/[\u4e00-\u9fff]/.test(cur2)) {
+          h1.innerHTML = origH1Html;
+        }
+      }
+    }
+  }
+
+  function syncPageLang(next) {
+    if (next !== 'en' && next !== 'zh') return;
+    if (next === pageLang) {
+      syncDataZhEn(next);
+      return;
+    }
+    pageLang = next;
+    try {
+      if (LANG_MODE === 'toggle_btn' && LANG_BTN_ID) {
+        var b = document.getElementById(LANG_BTN_ID);
+        if (b) b.click();
+      } else if (LANG_MODE === 'toggle_fn') {
+        if (typeof window.toggleLang === 'function') window.toggleLang();
+        else if (LANG_BTN_ID) { var b2 = document.getElementById(LANG_BTN_ID); if (b2) b2.click(); }
+      } else if (LANG_MODE === 'group_btns' || LANG_MODE === 'direct_btns') {
+        // Pages using #langSwitchGroup or #langEnBtn/#langZhBtn already receive the click on the header button;
+        // ensure their internal state synced if triggered programmatically
+      }
+    } catch (e) {}
+    setTimeout(function () {
+      syncDataZhEn(next);
+      try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+    }, 40);
+  }
+
+  function syncPageTheme(next) {
+    if (next !== 'dark' && next !== 'light') return;
+    if (next === pageTheme) {
+      document.documentElement.setAttribute('data-theme', next);
+      return;
+    }
+    pageTheme = next;
+    try {
+      if (THEME_PAIR) {
+        var tb = document.getElementById(next === 'dark' ? THEME_PAIR[1] : THEME_PAIR[0]);
+        if (tb) tb.click();
+      } else if (THEME_BTN_ID) {
+        var btn = document.getElementById(THEME_BTN_ID);
+        if (btn) btn.click();
+      }
+    } catch (e) {}
+    document.documentElement.setAttribute('data-theme', next);
+    setTimeout(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 50);
+  }
+
+  window.addEventListener('anan:langchange', function (ev) {
+    var next = ev && ev.detail && ev.detail.lang;
+    syncPageLang(next);
+  });
+  window.addEventListener('anan:themechange', function (ev) {
+    var next = ev && ev.detail && ev.detail.theme;
+    syncPageTheme(next);
+  });
+
+  // Initial dark-mode sync if OS / stored preference started in dark mode
+  setTimeout(function () {
+    var curT = document.documentElement.getAttribute('data-theme');
+    if (curT === 'dark' && pageTheme !== 'dark') {
+      syncPageTheme('dark');
+    } else if (curT === 'dark') {
+      try { window.dispatchEvent(new Event('resize')); } catch (e) {}
+    }
+  }, 120);
+
+  document.getElementById('sidebarToggleBtn')?.addEventListener('click', function () {
+    setTimeout(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) {} }, 60);
+  });
+})();
+</script>
+
 </body>
 </html>

@@ -1241,7 +1241,7 @@
  </nav>
 
  <!-- Utility Controls -->
- <div class="sidebar-card" aria-label="阅读与导出工具">
+ <div class="sidebar-card sidebar-actions" aria-label="阅读与导出工具">
  <div class="nav-section-label" style="margin-bottom:6px;padding-left:2px;" data-zh="阅读与导出工具" data-en="Reading &amp; Export Tools">阅读与导出工具</div>
  <div class="side-theme-group" role="group" aria-label="外观模式切换" style="margin-bottom:8px;">
  <button type="button" id="sideThemeLightBtn" class="side-theme-opt active">
@@ -3006,6 +3006,7 @@
  function renderAllCharts() { drawCh1Chart(); drawRadarChart(); drawHorizontalBars(); drawEpsComboChart(); drawSimChart(); }
 
  function applyTheme(t, silent) {
+        var _prevTheme = state.theme;
  state.theme = t === 'dark' ? 'dark' : 'light';
  document.documentElement.setAttribute('data-theme', state.theme);
  safeSet(STORAGE_THEME_KEY, state.theme);
@@ -3013,7 +3014,7 @@
  if (lBtn) lBtn.classList.toggle('active', state.theme === 'light');
  if (dBtn) dBtn.classList.toggle('active', state.theme === 'dark');
  renderAllCharts();
- if (!silent) showToast(isEn() ? ('Switched to ' + state.theme + ' mode') : (state.theme === 'dark' ? '已切换至深色外观' : '已切换至浅色外观'));
+ if (!silent && _prevTheme !== state.theme) showToast(isEn() ? ('Switched to ' + state.theme + ' mode') : (state.theme === 'dark' ? '已切换至深色外观' : '已切换至浅色外观'));
  }
 
  function applyLanguage(l, silent) {

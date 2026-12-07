@@ -1183,6 +1183,14 @@
   <link rel="stylesheet" href="../assets/site-header.css" />
   <link rel="stylesheet" href="../assets/report-sidebar.css" />
   <script src="../assets/reports-catalog.js"></script>
+
+<style id="crwvMatrixFix">
+  #ipHubSwitcher .q-matrix-grid-10 { display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)) !important; gap: 8px !important; }
+  @media (max-width: 1120px) { #ipHubSwitcher .q-matrix-grid-10 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; } }
+  @media (max-width: 680px) { #ipHubSwitcher .q-matrix-grid-10 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+  #ipHubSwitcher .q-pill.is-muted { opacity: 0.50; cursor: default; background: var(--bg-subtle); color: var(--text-muted); border-style: dashed; }
+  #ipHubSwitcher .q-pill-span2 { grid-column: 1 / -1 !important; padding: 5px 6px !important; font-size: 0.68rem !important; white-space: nowrap; }
+</style>
 </head>
 <body>
 <div id="portalDetailBackdrop" aria-hidden="true"></div>
@@ -2959,13 +2967,14 @@
  function renderAllCharts() { drawCh1Chart(); drawRadarChart(); drawHorizontalBars(); drawEpsComboChart(); drawSimChart(); }
 
  function applyTheme(t, silent) {
+        var _prevTheme = state.theme;
  state.theme = t === 'dark' ? 'dark' : 'light';
  document.documentElement.setAttribute('data-theme', state.theme);
  safeSet(STORAGE_THEME_KEY, state.theme);
  document.getElementById('sideThemeLightBtn')?.classList.toggle('active', state.theme === 'light');
  document.getElementById('sideThemeDarkBtn')?.classList.toggle('active', state.theme === 'dark');
  renderAllCharts();
- if (!silent) showToast(isEn() ? ('Switched to ' + state.theme + ' mode') : (state.theme === 'dark' ? '已切换至深色外观' : '已切换至浅色外观'));
+ if (!silent && _prevTheme !== state.theme) showToast(isEn() ? ('Switched to ' + state.theme + ' mode') : (state.theme === 'dark' ? '已切换至深色外观' : '已切换至浅色外观'));
  }
 
  function applyLanguage(l, silent) {

@@ -2614,6 +2614,7 @@
       }
 
       function applyTheme(t, silent) {
+        var _prevTheme = state.theme;
         state.theme = (t === 'dark') ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', state.theme);
         safeSet(STORAGE_THEME_KEY, state.theme);
@@ -2622,7 +2623,7 @@
         if (dk) dk.classList.toggle('active', state.theme === 'dark');
         if (topBtn) topBtn.textContent = state.theme === 'dark' ? (isEn() ? 'Light' : '浅色') : (isEn() ? 'Dark' : '深色');
         renderAllCharts();
-        if (!silent) showToast(state.theme === 'dark' ? (isEn() ? 'Switched to Dark Mode' : '已切换深色外观') : (isEn() ? 'Switched to Light Mode' : '已切换浅色外观'));
+        if (!silent && _prevTheme !== state.theme) showToast(state.theme === 'dark' ? (isEn() ? 'Switched to Dark Mode' : '已切换深色外观') : (isEn() ? 'Switched to Light Mode' : '已切换浅色外观'));
       }
 
       function applyLanguage(l, silent) {

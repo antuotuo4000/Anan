@@ -1188,6 +1188,11 @@
   <link rel="stylesheet" href="../assets/site-header.css" />
   <link rel="stylesheet" href="../assets/report-sidebar.css" />
   <script src="../assets/reports-catalog.js"></script>
+
+<style id="temMatrixFix">
+  #ipHubSwitcher .q-pill.is-muted { opacity: 0.48; cursor: default; border-style: dashed; background: var(--bg-subtle); color: var(--text-muted); }
+  #ipHubSwitcher .q-yr-note { grid-column: 1 / -1 !important; text-align: center; font-size: 0.67rem; color: var(--text-muted); padding: 6px 4px; border: 1px dashed var(--border-subtle); border-radius: 5px; background: var(--bg-subtle); line-height: 1.35; }
+</style>
 </head>
 <body>
 <div id="portalDetailBackdrop" aria-hidden="true"></div>
@@ -2800,13 +2805,14 @@
  function renderAllCharts() { drawCh1Chart(); drawRadarChart(); drawHorizontalBars(); drawEpsComboChart(); drawSimChart(); }
 
  function applyTheme(t, silent) {
+        var _prevTheme = state.theme;
  state.theme = t === 'dark' ? 'dark' : 'light';
  document.documentElement.setAttribute('data-theme', state.theme);
  safeSet(STORAGE_THEME_KEY, state.theme);
  document.getElementById('sideThemeLightBtn')?.classList.toggle('active', state.theme === 'light');
  document.getElementById('sideThemeDarkBtn')?.classList.toggle('active', state.theme === 'dark');
  renderAllCharts();
- if (!silent) showToast(isEn() ? ('Switched to ' + state.theme + ' mode') : (state.theme === 'dark' ? '已切换至深色外观' : '已切换至浅色外观'));
+ if (!silent && _prevTheme !== state.theme) showToast(isEn() ? ('Switched to ' + state.theme + ' mode') : (state.theme === 'dark' ? '已切换至深色外观' : '已切换至浅色外观'));
  }
 
  function applyLanguage(l, silent) {

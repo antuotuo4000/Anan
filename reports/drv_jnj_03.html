@@ -3297,6 +3297,7 @@
       function renderAllCharts() { drawCh1Chart(); drawRadarChart(); drawHorizontalBars(); drawEpsComboChart(); drawSimChart(); }
 
       function applyTheme(t, silent) {
+        var _prevTheme = state.theme;
         state.theme = t === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', state.theme);
         safeSet(STORAGE_THEME_KEY, state.theme);
@@ -3304,7 +3305,7 @@
         if (sl) sl.classList.toggle('active', state.theme === 'light');
         if (sd) sd.classList.toggle('active', state.theme === 'dark');
         renderAllCharts();
-        if (!silent) showSnack(isEn() ? ('Theme: ' + state.theme) : (state.theme === 'dark' ? '已切换深色外观' : '已切换浅色外观'));
+        if (!silent && _prevTheme !== state.theme) showSnack(isEn() ? ('Theme: ' + state.theme) : (state.theme === 'dark' ? '已切换深色外观' : '已切换浅色外观'));
       }
 
       function applyLanguage(l, silent) {

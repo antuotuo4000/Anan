@@ -3173,13 +3173,14 @@
  function renderAllCharts() { drawCh1Chart(); drawRadarChart(); drawHorizontalBars(); drawEpsComboChart(); drawSimChart(); }
 
  function applyTheme(t, silent) {
+        var _prevTheme = state.theme;
  state.theme = t === 'dark' ? 'dark' : 'light';
  document.documentElement.setAttribute('data-theme', state.theme);
  safeSet(STORAGE_THEME_KEY, state.theme);
  document.getElementById('sideThemeLightBtn')?.classList.toggle('active', state.theme === 'light');
  document.getElementById('sideThemeDarkBtn')?.classList.toggle('active', state.theme === 'dark');
  renderAllCharts();
- if (!silent) showToast(isEn() ? ('Switched to ' + state.theme + ' mode') : (state.theme === 'dark' ? '已切换至深色外观' : '已切换至浅色外观'));
+ if (!silent && _prevTheme !== state.theme) showToast(isEn() ? ('Switched to ' + state.theme + ' mode') : (state.theme === 'dark' ? '已切换至深色外观' : '已切换至浅色外观'));
  }
 
  function applyLanguage(l, silent) {
