@@ -2132,6 +2132,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "amat",
+      "file": "drv_amat_07.html",
+      "zhTitle": "应用材料 Applied Materials, Inc. (AMAT) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "Applied Materials, Inc. (NASDAQ: AMAT) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "amgn",
       "file": "drv_amgn_01.html",
       "zhTitle": "安进公司 Amgen Inc. (AMGN) 企业文化与组织架构深度研究报告",
@@ -2169,6 +2181,18 @@ window.ANAN_REPORTS_CATALOG = {
       "cats": [
         "culture"
       ],
+      "isNew": true
+    },
+    {
+      "entity": "amgn",
+      "file": "drv_amgn_05.html",
+      "zhTitle": "安进公司 Amgen Inc. (AMGN) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "Amgen Inc. (NASDAQ: AMGN) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
       "isNew": true
     },
     {
@@ -2483,6 +2507,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "asx",
+      "file": "drv_asx_03.html",
+      "zhTitle": "日月光投控 ASE Technology Holding (3711.TW / ASX) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "ASE Technology Holding Co., Ltd. (3711.TW / ASX) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "avgo",
       "file": "drv_avgo_01.html",
       "zhTitle": "Broadcom 博通全产品线 12 大板块深度研报中枢（FY26 Q3 $29.59B 全景拆解）",
@@ -2632,6 +2668,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "bit",
+      "file": "drv_bit_03.html",
+      "zhTitle": "英美烟草 British American Tobacco p.l.c. (BTI / BATS) 近十年 21 期半年度财报全景深度解析（FY2016 – FY2026 H1）",
+      "enTitle": "British American Tobacco p.l.c. (BTI / BATS) 10-Year 21-Period Financial Monograph Hub (FY2016 – FY2026 H1)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "brk",
       "file": "drv_brk_01.html",
       "zhTitle": "伯克希尔·哈撒韦 Berkshire Hathaway (BRK.B) 企业文化与治理架构深度研究报告",
@@ -2688,6 +2736,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "cbrs",
+      "file": "drv_cbrs_03.html",
+      "zhTitle": "Cerebras Systems Inc. (CBRS) 近十年暨 15 季度财报全景深度研究报告中枢（2016–2026 Q3）",
+      "enTitle": "Cerebras Systems Inc. (CBRS) 10-Year & 15-Quarter Financial Monograph Hub (2016–2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "ccoey",
       "file": "drv_ccoey_01.html",
       "zhTitle": "卡普空 Capcom (ADR: CCOEY / 9697) 全产品与服务 12 大板块深度研报中枢（FY26 H1 ¥120.8…",
@@ -2722,6 +2782,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "cdns",
+      "file": "drv_cdns_03.html",
+      "zhTitle": "楷登电子 Cadence Design Systems (CDNS) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "Cadence Design Systems, Inc. (NASDAQ: CDNS) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "chubb",
       "file": "drv_chubb_01.html",
       "zhTitle": "安达保险（Chubb Limited）全线 12 大核心产品与服务深度商业研报中枢 | 安达数据中心",
@@ -2743,6 +2815,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "chubb",
+      "file": "drv_chubb_03.html",
+      "zhTitle": "安达保险 Chubb Limited (CB) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "Chubb Limited (NYSE: CB) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "chwy",
@@ -3477,6 +3561,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "smfg",
+      "file": "drv_smfg_03.html",
+      "zhTitle": "三井住友金融集团 SMFG (8316.T / SMFG) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "Sumitomo Mitsui Financial Group (8316.T / SMFG) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "spcx",
@@ -4857,6 +4953,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "crwv",
+      "file": "drv_crwv_03.html",
+      "zhTitle": "CoreWeave, Inc. (CRWV) 近十年发展与全量 SEC 11 季度财报全景深度研究报告中枢（2017–2026 · FY24 Q1 – FY26 Q3）",
+      "enTitle": "CoreWeave, Inc. (NASDAQ: CRWV) 10-Year Trajectory & 11-Quarter SEC Financial Hub (2017–2026 · FY24 Q1 – FY26 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "csco",
       "file": "drv_csco_01.html",
       "zhTitle": "Cisco 思科全产品线与服务 12 大板块深度研报中枢（FY2026 $63.33B & Q1 FY27 $18.52B 全景拆解）",
@@ -4880,6 +4988,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "csco",
+      "file": "drv_csco_03.html",
+      "zhTitle": "思科公司 Cisco Systems, Inc. (CSCO) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "Cisco Systems, Inc. (NASDAQ: CSCO) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "cvs",
       "file": "drv_cvs_01.html",
       "zhTitle": "CVS Health (NYSE: CVS) 全线 8 大核心业务深度商业研报中枢（Aetna·Caremark·Specialt…",
@@ -4901,6 +5021,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "cvs",
+      "file": "drv_cvs_03.html",
+      "zhTitle": "CVS Health Corp. (NYSE: CVS) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "CVS Health Corp. (NYSE: CVS) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "deck",
@@ -5033,6 +5165,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "grvy",
+      "file": "drv_grvy_03.html",
+      "zhTitle": "重力社 GRAVITY (NASDAQ: GRVY) 近十年 39 季度财报深度分析中枢（FY2017 – FY2026 Q3）",
+      "enTitle": "GRAVITY Co., Ltd. (NASDAQ: GRVY) 10-Year 39-Quarter Financial Monograph Hub (FY2017 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "ibm",
       "file": "drv_ibm_01.html",
       "zhTitle": "IBM 全系列产品与服务 12 大板块深度研报中枢（FY2025 $67.54B · 2026 Q3 全景拆解）",
@@ -5068,6 +5212,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "intel",
+      "file": "drv_intel_03.html",
+      "zhTitle": "英特尔 Intel Corporation (NASDAQ: INTC) 近十年财报全景与季度深研中枢（FY2017 – FY2026 Q3）",
+      "enTitle": "Intel Corporation (NASDAQ: INTC) 10-Year Financial Monograph Hub (FY2017 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "jnj",
       "file": "drv_jnj_01.html",
       "zhTitle": "Johnson & Johnson · 强生全线 8 大核心业务深度商业研报中枢（肿瘤·免疫·神经·心肺ID·心血管·外科·骨科·…",
@@ -5091,6 +5247,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "jnj",
+      "file": "drv_jnj_03.html",
+      "zhTitle": "强生 Johnson & Johnson (NYSE: JNJ) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）",
+      "enTitle": "Johnson & Johnson (NYSE: JNJ) 10-Year 39-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "klac",
       "file": "drv_klac_01.html",
       "zhTitle": "KLA 科磊全产品线 12 大板块深度研报中枢（FY2026 $13.58B 全景拆解）",
@@ -5112,6 +5280,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "klac",
+      "file": "drv_klac_03.html",
+      "zhTitle": "科磊 KLA Corporation (KLAC) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "KLA Corporation (NASDAQ: KLAC) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "ko",
@@ -5147,6 +5327,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "len",
+      "file": "drv_len_03.html",
+      "zhTitle": "莱纳建筑 Lennar Corporation (LEN) 近十年 39 季度全景财报分析中枢（FY2017 – FY2026 Q3）",
+      "enTitle": "Lennar Corporation (NYSE: LEN) 10-Year 39-Quarter Financial Monograph Hub (FY2017 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "lite",
       "file": "drv_lite_01.html",
       "zhTitle": "Lumentum 全系列产品与服务 8 大板块深度研报中枢（Q1 FY27 $1.26B · Marvell $115B 并购全景拆解）",
@@ -5168,6 +5360,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "lite",
+      "file": "drv_lite_03.html",
+      "zhTitle": "Lumentum Holdings Inc. (LITE) 近十年 41 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2027 Q1）",
+      "enTitle": "Lumentum Holdings Inc. (NASDAQ: LITE) 10-Year 41-Quarter Financial Monograph Hub (FY2017 Q1 – FY2027 Q1)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "lilu",
@@ -5248,6 +5452,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "mchp",
+      "file": "drv_mchp_03.html",
+      "zhTitle": "微芯科技 Microchip Technology (MCHP) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "Microchip Technology Inc. (NASDAQ: MCHP) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "meta",
@@ -5382,6 +5598,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "mrvl",
+      "file": "drv_mrvl_03.html",
+      "zhTitle": "迈威尔科技 Marvell Technology (NASDAQ: MRVL) 十年 40 季全景财务中枢（FY2017 – FY2026）",
+      "enTitle": "Marvell Technology, Inc. (NASDAQ: MRVL) 10-Year 40-Quarter Financial Monograph Hub (FY2017 – FY2026)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "msft",
@@ -5597,6 +5825,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "ntdoy",
+      "file": "drv_ntdoy_04.html",
+      "zhTitle": "任天堂 Nintendo Co., Ltd. (7974.T / NTDOY) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "Nintendo Co., Ltd. (7974.T / NTDOY) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "nvda",
       "file": "drv_nvda_01.html",
       "zhTitle": "NVIDIA 英伟达全产品与服务 12 大板块深度研报中枢（FY2026 $215.94B · Q3 FY27 $115.84B）",
@@ -5747,6 +5987,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "pm",
+      "file": "drv_pm_03.html",
+      "zhTitle": "菲利普莫里斯国际 Philip Morris International (NYSE: PM) 近十年财报深度分析研究枢纽（FY2017 – FY2026 Q3）",
+      "enTitle": "Philip Morris International Inc. (NYSE: PM) 10-Year Financial Monograph Hub (FY2017 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "qcom",
@@ -5954,6 +6206,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "sndk",
+      "file": "drv_sndk_03.html",
+      "zhTitle": "闪迪 Sandisk Corporation (NASDAQ: SNDK) 十年 40 季财报深度研报中枢（FY2017 – FY2026）",
+      "enTitle": "Sandisk Corporation (NASDAQ: SNDK) 10-Year 40-Quarter Financial Monograph Hub (FY2017 – FY2026)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "snps",
       "file": "drv_snps_01.html",
       "zhTitle": "Synopsys 新思科技全系产品与服务 10 大板块深度研报中枢（FY2026E $9.7B 全景拆解）",
@@ -5977,6 +6241,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "snps",
+      "file": "drv_snps_03.html",
+      "zhTitle": "新思科技 Synopsys, Inc. (SNPS) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4E）",
+      "enTitle": "Synopsys, Inc. (NASDAQ: SNPS) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4E)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "sony",
       "file": "drv_sony_01.html",
       "zhTitle": "Sony Group 全线 12 款核心产品与服务深度商业研报中枢（PS5·PlayStation Store·PS Plus·S…",
@@ -5998,6 +6274,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "sony",
+      "file": "drv_sony_03.html",
+      "zhTitle": "索尼集团 Sony Group (SONY / 6758.T) 近十年 40 季度财报深度研究报告中枢（FY2016 – FY2025）",
+      "enTitle": "Sony Group Corporation (SONY / 6758.T) 10-Year 40-Quarter Financial Monograph Hub (FY2016 – FY2025)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "spcx",
@@ -6080,6 +6368,18 @@ window.ANAN_REPORTS_CATALOG = {
       "featured": true
     },
     {
+      "entity": "telwy",
+      "file": "drv_telwy_03.html",
+      "zhTitle": "东京电子 Tokyo Electron (8035.T / TOELY) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "Tokyo Electron Ltd. (8035.T / TOELY) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "tem",
       "file": "drv_tem_01.html",
       "zhTitle": "Tempus AI (NASDAQ: TEM) 全产品线与服务 12 大板块深度研报中枢（FY2026E $1.60B+ 全景拆解）",
@@ -6101,6 +6401,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "tem",
+      "file": "drv_tem_03.html",
+      "zhTitle": "Tempus AI, Inc. (TEM) 近十年财报与 15 季度全景深度研究报告中枢（FY2017 – FY2026 Q3）",
+      "enTitle": "Tempus AI, Inc. (NASDAQ: TEM) 10-Year & 15-Quarter Financial Monograph Hub (FY2017 – FY2026 Q3)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "ter",
@@ -6276,6 +6588,18 @@ window.ANAN_REPORTS_CATALOG = {
       ],
       "isNew": true,
       "featured": true
+    },
+    {
+      "entity": "wdc",
+      "file": "drv_wdc_07.html",
+      "zhTitle": "西部数据 Western Digital (NASDAQ: WDC) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "Western Digital Corp. (NASDAQ: WDC) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
     },
     {
       "entity": "wmt",
@@ -6653,6 +6977,18 @@ window.ANAN_REPORTS_CATALOG = {
       "isNew": true
     },
     {
+      "entity": "ui",
+      "file": "drv_ui_07.html",
+      "zhTitle": "厄比奎蒂 Ubiquiti Inc. (UI) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）",
+      "enTitle": "Ubiquiti Inc. (NYSE: UI) 10-Year 40-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q4)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
+      "isNew": true
+    },
+    {
       "entity": "chwy",
       "file": "drv_chwy_05.html",
       "zhTitle": "Chewy, Inc. (NYSE: CHWY) 深度商业分析、宠物医疗生态与治理研究报告（MUI 数据中心）",
@@ -6663,6 +6999,18 @@ window.ANAN_REPORTS_CATALOG = {
         "exec",
         "fin"
       ],
+      "isNew": true
+    },
+    {
+      "entity": "chwy",
+      "file": "drv_chwy_06.html",
+      "zhTitle": "Chewy, Inc. (CHWY) 近十年 38 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q2）",
+      "enTitle": "Chewy, Inc. (NYSE: CHWY) 10-Year 38-Quarter Financial Monograph Hub (FY2017 Q1 – FY2026 Q2)",
+      "cats": [
+        "fin",
+        "biz"
+      ],
+      "featured": true,
       "isNew": true
     },
     {
