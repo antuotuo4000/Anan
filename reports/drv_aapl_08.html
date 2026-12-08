@@ -966,6 +966,181 @@
       .sec-grid-2 { grid-template-columns: 1fr; }
     }
 
+    /* =====================================================================
+       Interactive Income Statement Flow Sankey Module
+       ===================================================================== */
+    .sankey-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .sankey-toolbar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 0 !important;
+    }
+    .sankey-filters {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    .sankey-filter-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+    .sankey-filter-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-hover);
+    }
+    .sankey-filter-btn.active {
+      background: var(--mui-primary-main);
+      color: var(--text-inverse);
+      border-color: var(--mui-primary-main);
+    }
+    .sankey-stage-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      background: var(--bg-paper-solid);
+      padding: 6px 4px 4px;
+    }
+    html[data-theme="dark"] .sankey-stage-wrap {
+      background: #151412;
+    }
+    .sankey-svg {
+      display: block;
+      width: 100%;
+      min-width: 780px;
+      height: auto;
+      user-select: none;
+    }
+    .sankey-flow {
+      cursor: pointer;
+      transition: fill-opacity 0.18s ease, opacity 0.18s ease, stroke-opacity 0.18s ease;
+      outline: none;
+    }
+    .sankey-flow:focus-visible {
+      stroke: var(--mui-primary-main);
+      stroke-width: 1.8;
+    }
+    .sankey-node {
+      cursor: pointer;
+      transition: opacity 0.18s ease, filter 0.18s ease;
+      outline: none;
+    }
+    .sankey-node:focus-visible {
+      stroke: var(--mui-primary-main);
+      stroke-width: 2;
+    }
+    .sankey-detail-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+      padding: 10px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-subtle);
+      font-size: 0.79rem;
+      line-height: 1.45;
+      color: var(--text-primary);
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+    .sankey-detail-bar.is-focal {
+      background: var(--mui-primary-bg);
+      border-color: var(--mui-primary-border);
+    }
+    .sankey-detail-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--text-primary);
+      color: var(--text-inverse);
+      font-size: 0.68rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .sankey-detail-bar.is-focal .sankey-detail-icon {
+      background: var(--mui-primary-main);
+      color: var(--text-inverse);
+    }
+    .sankey-detail-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .sankey-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 1.5px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid var(--border-default);
+      background: var(--bg-paper-solid);
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    .sankey-pill.is-accent {
+      border-color: var(--mui-primary-border);
+      background: var(--bg-paper-solid);
+      color: var(--mui-primary-main);
+    }
+    .sankey-pill.is-muted {
+      border-color: var(--border-subtle);
+      background: var(--bg-canvas-elevated);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .sankey-detail-note {
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      min-width: 180px;
+      flex: 1;
+    }
+    @media (max-width: 720px) {
+      .sankey-filters {
+        width: 100%;
+      }
+      .sankey-filter-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 5px 8px;
+        font-size: 0.72rem;
+      }
+      .sankey-detail-bar {
+        padding: 10px 12px;
+        font-size: 0.78rem;
+      }
+    }
+    @media print {
+      .sankey-stage-wrap { overflow-x: visible; }
+      .sankey-svg { min-width: 0; }
+    }
+
   </style>
 
 <!-- PORTAL_MUI_OPT_CSS_START -->
@@ -1345,6 +1520,30 @@
             <button type="button" class="legend-pill" data-ch1-series="s1"><span class="legend-dot" style="background:var(--chart-c1);"></span><span id="ch1Leg1">硬件产品</span></button>
             <button type="button" class="legend-pill" data-ch1-series="s2"><span class="legend-dot" style="background:var(--chart-c2);"></span><span id="ch1Leg2">服务业务</span></button>
           </div>
+        </div>
+
+        <!-- Interactive Income Statement Flow Sankey Card -->
+        <div class="chart-card sankey-card" id="incomeSankeyCard" style="margin-bottom: 18px;">
+          <div class="chart-toolbar sankey-toolbar">
+            <div>
+              <h3 class="chart-title" id="sankeyTitle">营收至利润流向桑基图（Income Statement Flow）</h3>
+              <p class="chart-caption" id="sankeySub">点击或悬停任意流向带查看明细 · 比例尺 1px ≈ $347.5M · 8 节点 · 8 流向</p>
+            </div>
+            <div class="chart-controls">
+              <div class="sankey-filters" id="sankeyFilterGroup" role="tablist" aria-label="桑基图流向筛选">
+                <button type="button" class="sankey-filter-btn active" data-sankey-filter="all" data-zh="全部流向" data-en="All Flows">全部流向</button>
+                <button type="button" class="sankey-filter-btn" data-sankey-filter="services" data-zh="服务高毛利" data-en="Services GM">服务高毛利</button>
+                <button type="button" class="sankey-filter-btn" data-sankey-filter="products" data-zh="硬件与成本" data-en="Products &amp; COGS">硬件与成本</button>
+                <button type="button" class="sankey-filter-btn" data-sankey-filter="profit" data-zh="利润与费用" data-en="Profit &amp; OpEx">利润与费用</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="sankey-stage-wrap">
+            <svg id="incomeSankeySvg" class="sankey-svg" viewBox="0 0 1000 572" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sankey-aapl-title sankey-aapl-desc"></svg>
+          </div>
+
+          <div class="sankey-detail-bar is-focal" id="sankeyDetailBar" role="status" aria-live="polite"></div>
         </div>
 
         <!-- 4 Dynamic Architectural / Segment Cards -->
@@ -1974,13 +2173,25 @@
       for (var _ae = 0; _ae < ANNUALS.length; _ae++) {
         var _aIt = ANNUALS[_ae], _aId = 'FY' + _aIt.fy, _aM = ANNUAL_META[_aId] || ANNUAL_META.FY2026;
         var _q4 = Q_BY_ID['FY' + String(_aIt.fy).slice(2) + 'Q4'];
+        var _fyQs = QUARTERS.filter(function (x) { return x.fy === _aIt.fy; });
+        var _hasSplit = _fyQs.length === 4 && _fyQs.every(function (x) { return x.prod_cos !== null && x.svc_cos !== null; });
         _aIt.id = _aId;
         _aIt.end = _q4 ? _q4.end : (_aIt.fy + '-09-30');
         _aIt.tag_zh = _aM.tag_zh;
         _aIt.tag_en = _aM.tag_en;
         _aIt.hl_zh = _aM.hl_zh;
         _aIt.hl_en = _aM.hl_en;
-        _aIt.svc_gm_pct = null;
+        if (_hasSplit) {
+          _aIt.prod_cos = _fyQs.reduce(function (s, x) { return s + x.prod_cos; }, 0);
+          _aIt.svc_cos = _fyQs.reduce(function (s, x) { return s + x.svc_cos; }, 0);
+          _aIt.prod_gm_pct = ((_aIt.prod - _aIt.prod_cos) / _aIt.prod) * 100;
+          _aIt.svc_gm_pct = ((_aIt.svc - _aIt.svc_cos) / _aIt.svc) * 100;
+        } else {
+          _aIt.prod_cos = null;
+          _aIt.svc_cos = null;
+          _aIt.prod_gm_pct = null;
+          _aIt.svc_gm_pct = null;
+        }
         _aIt.isAnnual = true;
       }
 
@@ -1996,6 +2207,9 @@
         barsAnnual: null, // independent annual selection from Chapter 03 Annual DataGrid
         ch1View: 'viewA',
         ch1Series: { s1: true, s2: true },
+        sankeyFilter: 'all',
+        sankeySelected: 'svc_gp',
+        sankeyHover: null,
         radarSeries: { s1: true, s2: true, s3: true },
         epsSeries: { opinc: true, opm: true },
         activePillar: 0,
@@ -2773,6 +2987,7 @@
         state.mode = newMode;
         state.barsQuarter = null;
         state.barsAnnual = null;
+        state.sankeyHover = null;
         try {
           var u = new URL(window.location.href);
           if (newMode === 'overview') u.searchParams.delete('q');
@@ -3440,8 +3655,692 @@
         el.innerHTML = '<span class="mui-chip mui-chip-primary mono">' + (isEn() ? 'VERIFIED PROOF' : '支柱核验') + '</span><div>' + PILLAR_NOTES[state.lang][idx] + '</div>';
       }
 
+      /* =====================================================================
+         Interactive Income Statement Flow Sankey Diagram (SVG, 40Q + 10Y)
+         ===================================================================== */
+      var sankeyModel = null;
+
+      function getSankeySource() {
+        if (A_BY_ID[state.mode]) {
+          var a = A_BY_ID[state.mode];
+          var prevA = A_BY_ID['FY' + (a.fy - 1)] || null;
+          return {
+            data: a,
+            isAnnual: true,
+            isOverviewFallback: false,
+            periodCode: a.id,
+            periodLabelZh: a.id + ' 全年',
+            periodLabelEn: a.id + ' Full Year',
+            epsVal: a.eps_sum,
+            rdYoy: prevA && prevA.rd ? ((a.rd / prevA.rd - 1) * 100) : null
+          };
+        }
+        if (state.mode !== 'overview' && Q_BY_ID[state.mode]) {
+          var q = Q_BY_ID[state.mode];
+          var prevQ = Q_BY_ID['FY' + String(q.fy - 1).slice(2) + 'Q' + q.q] || null;
+          return {
+            data: q,
+            isAnnual: false,
+            isOverviewFallback: false,
+            periodCode: q.id,
+            periodLabelZh: q.id,
+            periodLabelEn: q.id,
+            epsVal: q.eps,
+            rdYoy: prevQ && prevQ.rd ? ((q.rd / prevQ.rd - 1) * 100) : null
+          };
+        }
+        var latestA = ANNUALS[ANNUALS.length - 1];
+        var prevLatestA = ANNUALS.length > 1 ? ANNUALS[ANNUALS.length - 2] : null;
+        return {
+          data: latestA,
+          isAnnual: true,
+          isOverviewFallback: true,
+          periodCode: latestA.id,
+          periodLabelZh: latestA.id + ' 全年',
+          periodLabelEn: latestA.id + ' Full Year',
+          epsVal: latestA.eps_sum,
+          rdYoy: prevLatestA && prevLatestA.rd ? ((latestA.rd / prevLatestA.rd - 1) * 100) : null
+        };
+      }
+
+      function sankeyRibbonPath(x1, y1a, y1b, x2, y2a, y2b) {
+        var mx = ((x1 + x2) * 0.5).toFixed(1);
+        return 'M' + x1.toFixed(1) + ',' + y1a.toFixed(1) +
+          ' C' + mx + ',' + y1a.toFixed(1) + ' ' + mx + ',' + y2a.toFixed(1) + ' ' + x2.toFixed(1) + ',' + y2a.toFixed(1) +
+          ' L' + x2.toFixed(1) + ',' + y2b.toFixed(1) +
+          ' C' + mx + ',' + y2b.toFixed(1) + ' ' + mx + ',' + y1b.toFixed(1) + ' ' + x1.toFixed(1) + ',' + y1b.toFixed(1) + ' Z';
+      }
+
+      function fmtSankeyScale(mPerPx) {
+        if (mPerPx >= 1000) return '$' + (mPerPx / 1000).toFixed(2) + 'B';
+        return '$' + mPerPx.toFixed(1) + 'M';
+      }
+
+      function buildSankeyModel() {
+        var src = getSankeySource();
+        var d = src.data;
+        var en = isEn();
+        var rev = d.rev;
+        var hasSplit = d.prod_cos !== null && d.prod_cos !== undefined && d.svc_cos !== null && d.svc_cos !== undefined;
+        var netTax = d.op_inc - d.ni;
+        var sgaTax = d.sga + netTax;
+
+        var H_VAL = 320;
+        var topY = 112;
+        var gap2 = 64;
+        var gap3 = 20;
+        var barW = 12;
+        var x1 = 220, x2 = 486, x3 = 752;
+        var scale = H_VAL / rev;
+        var mPerPx = rev / H_VAL;
+
+        var svcPct = (d.svc / rev) * 100;
+        var prodPct = (d.prod / rev) * 100;
+        var gmPct = (d.gm / rev) * 100;
+        var cosPct = (d.cos / rev) * 100;
+        var niPct = (d.ni / rev) * 100;
+        var rdPct = (d.rd / rev) * 100;
+        var sgaPct = (d.sga / rev) * 100;
+        var sgaTaxPct = (sgaTax / rev) * 100;
+        var rdYoyStr = src.rdYoy !== null ? (' (' + (src.rdYoy >= 0 ? '+' : '') + src.rdYoy.toFixed(1) + '%)') : '';
+        var epsStr = 'EPS $' + Number(src.epsVal).toFixed(2);
+
+        var nodes = [];
+        var flows = [];
+
+        if (hasSplit) {
+          var svcGp = d.svc - d.svc_cos;
+          var prodGp = d.prod - d.prod_cos;
+          var svcGmPct = (svcGp / d.svc) * 100;
+          var prodGmPct = (prodGp / d.prod) * 100;
+          var prodCosPctOfProd = (d.prod_cos / d.prod) * 100;
+          var svcCosPctOfSvc = (d.svc_cos / d.svc) * 100;
+          var svcGpShareOfGp = (svcGp / d.gm) * 100;
+          var prodGpShareOfGp = (prodGp / d.gm) * 100;
+          var prodCosShareOfCos = (d.prod_cos / d.cos) * 100;
+
+          var hSvc = d.svc * scale;
+          var hProd = d.prod * scale;
+          var hGp = d.gm * scale;
+          var hCos = d.cos * scale;
+          var hNi = d.ni * scale;
+          var hRd = d.rd * scale;
+          var hSgaTax = sgaTax * scale;
+
+          var ySvc = topY;
+          var yProd = topY + hSvc + gap2;
+          var yGp = topY;
+          var yCos = topY + hGp + gap2;
+          var yNi = topY;
+          var yRd = yNi + hNi + gap3;
+          var ySgaTax = yRd + hRd + gap3;
+          var yCogs = yCos;
+
+          var hSvcGp = svcGp * scale;
+          var hProdGp = prodGp * scale;
+          var hSvcCos = d.svc_cos * scale;
+
+          nodes = [
+            {
+              id: 'node_svc', stage: 1, x: x1, y: ySvc, w: barW, h: hSvc, focal: true, groups: ['services'],
+              label: en ? 'Services' : '服务 Services',
+              sub: fmtB(d.svc) + ' · ' + svcPct.toFixed(1) + '%',
+              val: d.svc, revPct: svcPct,
+              title: en ? 'Services Revenue' : '服务 Services（营收入口）',
+              note: en
+                ? ('High-margin recurring ecosystem engine: ' + fmtB(d.svc) + ' revenue (' + svcPct.toFixed(1) + '% mix), generating ' + fmtB(svcGp) + ' gross profit at ' + svcGmPct.toFixed(1) + '% GM.')
+                : ('高毛利生态复利引擎：录得营收 ' + fmtB(d.svc) + '（占总营收 ' + svcPct.toFixed(1) + '%），以 ' + svcGmPct.toFixed(1) + '% 毛利率贡献 ' + fmtB(svcGp) + ' 毛利。')
+            },
+            {
+              id: 'node_prod', stage: 1, x: x1, y: yProd, w: barW, h: hProd, focal: false, groups: ['products'],
+              label: en ? 'Products' : '硬件 Products',
+              sub: fmtB(d.prod) + ' · ' + prodPct.toFixed(1) + '%',
+              val: d.prod, revPct: prodPct,
+              title: en ? 'Products Revenue' : '硬件 Products（营收入口）',
+              note: en
+                ? ('iPhone, Mac, iPad & Wearables totaled ' + fmtB(d.prod) + ' (' + prodPct.toFixed(1) + '% of revenue), delivering ' + fmtB(prodGp) + ' gross profit at ' + prodGmPct.toFixed(1) + '% hardware GM.')
+                : ('涵盖 iPhone、Mac、iPad 与可穿戴硬件，营收 ' + fmtB(d.prod) + '（占总营收 ' + prodPct.toFixed(1) + '%），硬件毛利率 ' + prodGmPct.toFixed(1) + '%。')
+            },
+            {
+              id: 'node_gp', stage: 2, x: x2, y: yGp, w: barW, h: hGp, focal: false, groups: ['services', 'products', 'profit'],
+              label: en ? 'Gross Profit' : '毛利润 Gross Profit',
+              sub: fmtB(d.gm) + ' · ' + gmPct.toFixed(1) + '% GM',
+              val: d.gm, revPct: gmPct,
+              title: en ? 'Total Gross Profit' : '毛利润 Gross Profit',
+              note: en
+                ? ('Consolidated gross profit of ' + fmtB(d.gm) + ' (' + gmPct.toFixed(2) + '% GM): Services supplied ' + svcGpShareOfGp.toFixed(1) + '% (' + fmtB(svcGp) + ') and Products supplied ' + prodGpShareOfGp.toFixed(1) + '% (' + fmtB(prodGp) + ').')
+                : ('合并毛利润 ' + fmtB(d.gm) + '（综合毛利率 ' + gmPct.toFixed(2) + '%）：服务贡献 ' + svcGpShareOfGp.toFixed(1) + '%（' + fmtB(svcGp) + '），硬件贡献 ' + prodGpShareOfGp.toFixed(1) + '%（' + fmtB(prodGp) + '）。')
+            },
+            {
+              id: 'node_cos', stage: 2, x: x2, y: yCos, w: barW, h: hCos, focal: false, groups: ['services', 'products'],
+              label: en ? 'Cost of Sales' : '销售成本 Cost of Sales',
+              sub: fmtB(d.cos) + ' · ' + cosPct.toFixed(1) + '%',
+              val: d.cos, revPct: cosPct,
+              title: en ? 'Total Cost of Sales' : '销售成本 Cost of Sales',
+              note: en
+                ? ('Direct cost of revenue totaled ' + fmtB(d.cos) + ' (' + cosPct.toFixed(1) + '% of revenue): ' + fmtB(d.prod_cos) + ' Products COGS + ' + fmtB(d.svc_cos) + ' Services COGS.')
+                : ('合计销售成本 ' + fmtB(d.cos) + '（占总营收 ' + cosPct.toFixed(1) + '%），其中硬件成本 ' + fmtB(d.prod_cos) + '、服务成本 ' + fmtB(d.svc_cos) + '。')
+            },
+            {
+              id: 'node_ni', stage: 3, x: x3, y: yNi, w: barW, h: hNi, focal: false, groups: ['profit'],
+              label: en ? 'Net Income' : '净利润 Net Income',
+              sub: fmtB(d.ni) + ' · ' + niPct.toFixed(1) + '% · ' + epsStr,
+              val: d.ni, revPct: niPct,
+              title: en ? 'GAAP Net Income' : '净利润 Net Income',
+              note: en
+                ? ('Bottom-line GAAP profit of ' + fmtB(d.ni) + ' (' + niPct.toFixed(1) + '% net margin, ' + epsStr + '), retaining ' + ((d.ni / d.gm) * 100).toFixed(1) + '% of gross profit.')
+                : ('最终留存 GAAP 净利润 ' + fmtB(d.ni) + '（净利率 ' + niPct.toFixed(1) + '%，' + epsStr + '），将 ' + ((d.ni / d.gm) * 100).toFixed(1) + '% 的毛利润转化为股东净利。')
+            },
+            {
+              id: 'node_rd', stage: 3, x: x3, y: yRd, w: barW, h: hRd, focal: false, groups: ['profit'],
+              label: en ? 'R&D Expense' : '研发投入 R&D',
+              sub: fmtB(d.rd) + ' · ' + rdPct.toFixed(1) + '%' + rdYoyStr,
+              val: d.rd, revPct: rdPct,
+              title: en ? 'Research & Development' : '研发投入 R&D',
+              note: en
+                ? ('R&D investment reached ' + fmtB(d.rd) + ' (' + rdPct.toFixed(1) + '% of revenue' + (src.rdYoy !== null ? (', ' + (src.rdYoy >= 0 ? '+' : '') + src.rdYoy.toFixed(1) + '% YoY') : '') + '), funding Apple Silicon, OS & AI platforms.')
+                : ('研发支出 ' + fmtB(d.rd) + '（占总营收 ' + rdPct.toFixed(1) + '%' + (src.rdYoy !== null ? ('，同比 ' + (src.rdYoy >= 0 ? '+' : '') + src.rdYoy.toFixed(1) + '%') : '') + '），持续投入自研芯片、系统与端侧 AI 底座。')
+            },
+            {
+              id: 'node_sgatax', stage: 3, x: x3, y: ySgaTax, w: barW, h: hSgaTax, focal: false, groups: ['profit'],
+              label: en ? 'SG&A / Net Tax' : '销管与净税 SG&A / Tax',
+              sub: fmtB(sgaTax) + ' · ' + sgaTaxPct.toFixed(1) + '%',
+              val: sgaTax, revPct: sgaTaxPct,
+              title: en ? 'SG&A & Net Tax' : '销管与净税 SG&A / Tax',
+              note: en
+                ? ('Combines SG&A of ' + fmtB(d.sga) + ' (' + sgaPct.toFixed(1) + '% of rev) plus Net Tax & Other of ' + fmtB(netTax) + ' (Operating Income ' + fmtB(d.op_inc) + ' − Net Income ' + fmtB(d.ni) + ').')
+                : ('由销售及管理费用 ' + fmtB(d.sga) + '（占营收 ' + sgaPct.toFixed(1) + '%）与净税项 ' + fmtB(netTax) + '（营业利润 ' + fmtB(d.op_inc) + ' − 净利润 ' + fmtB(d.ni) + '）构成。')
+            },
+            {
+              id: 'node_cogs', stage: 3, x: x3, y: yCogs, w: barW, h: hCos, focal: false, groups: ['products'],
+              label: en ? 'Direct COGS' : '直接成本 COGS',
+              sub: fmtB(d.cos) + ' · ' + cosPct.toFixed(1) + '%',
+              val: d.cos, revPct: cosPct,
+              title: en ? 'Direct Cost of Goods Sold' : '直接成本 COGS',
+              note: en
+                ? ('Full Cost of Sales (' + fmtB(d.cos) + ', ' + cosPct.toFixed(1) + '% of rev) flows straight through to COGS (' + fmtB(d.prod_cos) + ' hardware + ' + fmtB(d.svc_cos) + ' services).')
+                : ('销售成本 ' + fmtB(d.cos) + '（占总营收 ' + cosPct.toFixed(1) + '%）全额结转为直接成本，其中硬件成本占比 ' + prodCosShareOfCos.toFixed(1) + '%。')
+            }
+          ];
+
+          flows = [
+            {
+              id: 'prod_cos', from: 'node_prod', to: 'node_cos', focal: false, groups: ['products'],
+              d: sankeyRibbonPath(x1 + barW, yProd + hProdGp, yProd + hProd, x2, yCos + hSvcCos, yCos + hCos),
+              val: d.prod_cos, revPct: (d.prod_cos / rev) * 100,
+              title: en ? 'Products → Cost of Sales' : '硬件 Products → 销售成本 Cost of Sales',
+              note: en
+                ? ('Hardware cost of sales was ' + fmtB(d.prod_cos) + ' (' + prodCosPctOfProd.toFixed(1) + '% of Products revenue), accounting for ' + prodCosShareOfCos.toFixed(1) + '% of total COGS.')
+                : ('硬件直接制造成本 ' + fmtB(d.prod_cos) + '（占硬件营收 ' + prodCosPctOfProd.toFixed(1) + '%），占公司总销售成本的 ' + prodCosShareOfCos.toFixed(1) + '%。'),
+              inlineLabel: (d.prod_cos * scale >= 34) ? {
+                x: (x1 + barW + x2) * 0.5,
+                y: ((yProd + hProdGp + yProd + hProd) * 0.5 + (yCos + hSvcCos + yCos + hCos) * 0.5) * 0.5,
+                line1: fmtB(d.prod_cos) + ' · ' + prodCosPctOfProd.toFixed(1) + '% OF PRODUCTS',
+                line2: null,
+                focal: false
+              } : null
+            },
+            {
+              id: 'cos_cogs', from: 'node_cos', to: 'node_cogs', focal: false, groups: ['products'],
+              d: sankeyRibbonPath(x2 + barW, yCos, yCos + hCos, x3, yCogs, yCogs + hCos),
+              val: d.cos, revPct: cosPct,
+              title: en ? 'Cost of Sales → Direct COGS' : '销售成本 Cost of Sales → 直接成本 COGS',
+              note: en
+                ? ('Total direct cost of sales of ' + fmtB(d.cos) + ' (' + cosPct.toFixed(1) + '% of revenue): ' + fmtB(d.prod_cos) + ' Products + ' + fmtB(d.svc_cos) + ' Services.')
+                : ('销售成本 ' + fmtB(d.cos) + '（占总营收 ' + cosPct.toFixed(1) + '%）结转为直接成本，其中硬件 ' + fmtB(d.prod_cos) + ' + 服务 ' + fmtB(d.svc_cos) + '。')
+            },
+            {
+              id: 'svc_cos', from: 'node_svc', to: 'node_cos', focal: false, groups: ['services'],
+              d: sankeyRibbonPath(x1 + barW, ySvc + hSvcGp, ySvc + hSvc, x2, yCos, yCos + hSvcCos),
+              val: d.svc_cos, revPct: (d.svc_cos / rev) * 100,
+              title: en ? 'Services → Cost of Sales' : '服务 Services → 销售成本 Cost of Sales',
+              note: en
+                ? ('Services cost of sales was just ' + fmtB(d.svc_cos) + ' (' + svcCosPctOfSvc.toFixed(1) + '% of Services revenue), supporting an exceptional ' + svcGmPct.toFixed(1) + '% Services gross margin.')
+                : ('服务直接成本仅 ' + fmtB(d.svc_cos) + '（仅占服务营收 ' + svcCosPctOfSvc.toFixed(1) + '%），支撑了高达 ' + svcGmPct.toFixed(1) + '% 的软件级毛利率。')
+            },
+            {
+              id: 'prod_gp', from: 'node_prod', to: 'node_gp', focal: false, groups: ['products'],
+              d: sankeyRibbonPath(x1 + barW, yProd, yProd + hProdGp, x2, yGp + hSvcGp, yGp + hGp),
+              val: prodGp, revPct: (prodGp / rev) * 100,
+              title: en ? 'Products → Gross Profit' : '硬件 Products → 毛利润 Gross Profit',
+              note: en
+                ? ('Products generated ' + fmtB(prodGp) + ' in gross profit (' + prodGmPct.toFixed(1) + '% hardware GM), contributing ' + prodGpShareOfGp.toFixed(1) + '% of total gross profit.')
+                : ('硬件产品创造毛利 ' + fmtB(prodGp) + '（硬件毛利率 ' + prodGmPct.toFixed(1) + '%），贡献了公司 ' + prodGpShareOfGp.toFixed(1) + '% 的总毛利。')
+            },
+            {
+              id: 'gp_ni', from: 'node_gp', to: 'node_ni', focal: false, groups: ['profit'],
+              d: sankeyRibbonPath(x2 + barW, yGp, yGp + hNi, x3, yNi, yNi + hNi),
+              val: d.ni, revPct: niPct,
+              title: en ? 'Gross Profit → Net Income' : '毛利润 Gross Profit → 净利润 Net Income',
+              note: en
+                ? ('Converted ' + ((d.ni / d.gm) * 100).toFixed(1) + '% of gross profit into ' + fmtB(d.ni) + ' GAAP net income (' + niPct.toFixed(1) + '% net margin, ' + epsStr + ').')
+                : ('毛利润中 ' + ((d.ni / d.gm) * 100).toFixed(1) + '% 转化为净利润 ' + fmtB(d.ni) + '（净利率 ' + niPct.toFixed(1) + '%，' + epsStr + '）。')
+            },
+            {
+              id: 'gp_rd', from: 'node_gp', to: 'node_rd', focal: false, groups: ['profit'],
+              d: sankeyRibbonPath(x2 + barW, yGp + hNi, yGp + hNi + hRd, x3, yRd, yRd + hRd),
+              val: d.rd, revPct: rdPct,
+              title: en ? 'Gross Profit → R&D Expense' : '毛利润 Gross Profit → 研发投入 R&D',
+              note: en
+                ? ('Allocated ' + fmtB(d.rd) + ' to R&D (' + rdPct.toFixed(1) + '% of revenue' + (src.rdYoy !== null ? (', ' + (src.rdYoy >= 0 ? '+' : '') + src.rdYoy.toFixed(1) + '% YoY') : '') + '), equal to ' + ((d.rd / d.gm) * 100).toFixed(1) + '% of gross profit.')
+                : ('研发投入 ' + fmtB(d.rd) + '（占总营收 ' + rdPct.toFixed(1) + '%' + (src.rdYoy !== null ? ('，同比 ' + (src.rdYoy >= 0 ? '+' : '') + src.rdYoy.toFixed(1) + '%') : '') + '），占毛利润的 ' + ((d.rd / d.gm) * 100).toFixed(1) + '%。')
+            },
+            {
+              id: 'gp_sgatax', from: 'node_gp', to: 'node_sgatax', focal: false, groups: ['profit'],
+              d: sankeyRibbonPath(x2 + barW, yGp + hNi + hRd, yGp + hGp, x3, ySgaTax, ySgaTax + hSgaTax),
+              val: sgaTax, revPct: sgaTaxPct,
+              title: en ? 'Gross Profit → SG&A / Net Tax' : '毛利润 Gross Profit → 销管与净税 SG&A / Tax',
+              note: en
+                ? ('Includes SG&A of ' + fmtB(d.sga) + ' (' + sgaPct.toFixed(1) + '% of rev) and Net Tax & Other of ' + fmtB(netTax) + ' (OpInc ' + fmtB(d.op_inc) + ' − NI ' + fmtB(d.ni) + ').')
+                : ('含销售及管理费用 ' + fmtB(d.sga) + '（占营收 ' + sgaPct.toFixed(1) + '%）与净税项 ' + fmtB(netTax) + '（营业利润 ' + fmtB(d.op_inc) + ' − 净利润 ' + fmtB(d.ni) + '）。')
+            },
+            {
+              id: 'svc_gp', from: 'node_svc', to: 'node_gp', focal: true, groups: ['services'],
+              d: sankeyRibbonPath(x1 + barW, ySvc, ySvc + hSvcGp, x2, yGp, yGp + hSvcGp),
+              val: svcGp, revPct: (svcGp / rev) * 100,
+              title: en ? 'Services → Gross Profit' : '服务 Services → 毛利润 Gross Profit',
+              note: en
+                ? ('Services gross margin reached ' + svcGmPct.toFixed(1) + '%: just ' + svcPct.toFixed(1) + '% of revenue generated ' + svcGpShareOfGp.toFixed(1) + '% of total gross profit.')
+                : ('服务毛利率高达 ' + svcGmPct.toFixed(1) + '%，仅以 ' + svcPct.toFixed(1) + '% 的营收占比贡献了 ' + svcGpShareOfGp.toFixed(1) + '% 的总毛利。'),
+              inlineLabel: (hSvcGp >= 24) ? {
+                x: (x1 + barW + x2) * 0.5,
+                y: ySvc + hSvcGp * 0.5,
+                line1: fmtB(svcGp) + ' · ' + svcGmPct.toFixed(1) + '% GM',
+                line2: hSvcGp >= 38 ? (svcGpShareOfGp.toFixed(1) + '% OF GROSS PROFIT') : null,
+                focal: true
+              } : null
+            }
+          ];
+        } else {
+          // FY2017 ASC 605 authentic fallback (no fabricated Products/Services cost split)
+          var hSvc7 = d.svc * scale;
+          var hProd7 = d.prod * scale;
+          var hNi7 = d.ni * scale;
+          var hRd7 = d.rd * scale;
+          var hSgaTax7 = sgaTax * scale;
+          var hCos7 = d.cos * scale;
+
+          var ySvc7 = topY;
+          var yProd7 = topY + hSvc7 + gap2;
+          var yRevMid = topY + 32;
+          var yNi7 = topY;
+          var yRd7 = yNi7 + hNi7 + gap3;
+          var ySgaTax7 = yRd7 + hRd7 + gap3;
+          var yCogs7 = topY + d.gm * scale + gap2;
+
+          nodes = [
+            {
+              id: 'node_svc', stage: 1, x: x1, y: ySvc7, w: barW, h: hSvc7, focal: true, groups: ['services'],
+              label: en ? 'Services' : '服务 Services',
+              sub: fmtB(d.svc) + ' · ' + svcPct.toFixed(1) + '%',
+              val: d.svc, revPct: svcPct,
+              title: en ? 'Services Revenue' : '服务 Services',
+              note: en ? ('FY17 Services revenue reached ' + fmtB(d.svc) + ' (' + svcPct.toFixed(1) + '% of total revenue). Under ASC 605, Apple did not report Services cost separately.') : ('FY17 服务营收 ' + fmtB(d.svc) + '（占总营收 ' + svcPct.toFixed(1) + '%）。当期沿用 ASC 605 未单独拆分服务成本。')
+            },
+            {
+              id: 'node_prod', stage: 1, x: x1, y: yProd7, w: barW, h: hProd7, focal: false, groups: ['products'],
+              label: en ? 'Products' : '硬件 Products',
+              sub: fmtB(d.prod) + ' · ' + prodPct.toFixed(1) + '%',
+              val: d.prod, revPct: prodPct,
+              title: en ? 'Products Revenue' : '硬件 Products',
+              note: en ? ('FY17 Products revenue totaled ' + fmtB(d.prod) + ' (' + prodPct.toFixed(1) + '% of total revenue).') : ('FY17 硬件产品营收 ' + fmtB(d.prod) + '（占总营收 ' + prodPct.toFixed(1) + '%）。')
+            },
+            {
+              id: 'node_rev_tot', stage: 2, x: x2, y: yRevMid, w: barW, h: H_VAL, focal: false, groups: ['services', 'products', 'profit'],
+              label: en ? 'Total Revenue (ASC 605)' : '合并营收 Total Revenue',
+              sub: fmtB(rev) + ' · ' + gmPct.toFixed(1) + '% GM',
+              val: rev, revPct: 100,
+              title: en ? 'Consolidated Revenue (ASC 605)' : '合并总营收（FY17 ASC 605 口径）',
+              note: en ? ('Total revenue ' + fmtB(rev) + ', consolidated gross margin ' + fmtB(d.gm) + ' (' + gmPct.toFixed(2) + '%). SEC filings began splitting Products vs Services COGS in FY18.') : ('合并总营收 ' + fmtB(rev) + '，合并毛利 ' + fmtB(d.gm) + '（毛利率 ' + gmPct.toFixed(2) + '%）。苹果自 FY18 起分拆硬件与服务销售成本。')
+            },
+            {
+              id: 'node_ni', stage: 3, x: x3, y: yNi7, w: barW, h: hNi7, focal: false, groups: ['profit'],
+              label: en ? 'Net Income' : '净利润 Net Income',
+              sub: fmtB(d.ni) + ' · ' + niPct.toFixed(1) + '% · ' + epsStr,
+              val: d.ni, revPct: niPct,
+              title: en ? 'GAAP Net Income' : '净利润 Net Income',
+              note: en ? ('GAAP Net Income ' + fmtB(d.ni) + ' (' + niPct.toFixed(1) + '% net margin, ' + epsStr + ').') : ('GAAP 净利润 ' + fmtB(d.ni) + '（净利率 ' + niPct.toFixed(1) + '%，' + epsStr + '）。')
+            },
+            {
+              id: 'node_rd', stage: 3, x: x3, y: yRd7, w: barW, h: hRd7, focal: false, groups: ['profit'],
+              label: en ? 'R&D Expense' : '研发投入 R&D',
+              sub: fmtB(d.rd) + ' · ' + rdPct.toFixed(1) + '%',
+              val: d.rd, revPct: rdPct,
+              title: en ? 'Research & Development' : '研发投入 R&D',
+              note: en ? ('R&D expense ' + fmtB(d.rd) + ' (' + rdPct.toFixed(1) + '% of revenue).') : ('研发支出 ' + fmtB(d.rd) + '（占总营收 ' + rdPct.toFixed(1) + '%）。')
+            },
+            {
+              id: 'node_sgatax', stage: 3, x: x3, y: ySgaTax7, w: barW, h: hSgaTax7, focal: false, groups: ['profit'],
+              label: en ? 'SG&A / Net Tax' : '销管与净税 SG&A / Tax',
+              sub: fmtB(sgaTax) + ' · ' + sgaTaxPct.toFixed(1) + '%',
+              val: sgaTax, revPct: sgaTaxPct,
+              title: en ? 'SG&A & Net Tax' : '销管与净税 SG&A / Tax',
+              note: en ? ('SG&A ' + fmtB(d.sga) + ' + Net Tax ' + fmtB(netTax) + ' (OpInc ' + fmtB(d.op_inc) + ' − NI ' + fmtB(d.ni) + ').') : ('含销管费用 ' + fmtB(d.sga) + ' 与净税项 ' + fmtB(netTax) + '（营业利润 ' + fmtB(d.op_inc) + ' − 净利润 ' + fmtB(d.ni) + '）。')
+            },
+            {
+              id: 'node_cogs', stage: 3, x: x3, y: yCogs7, w: barW, h: hCos7, focal: false, groups: ['products'],
+              label: en ? 'Direct COGS' : '直接成本 COGS',
+              sub: fmtB(d.cos) + ' · ' + cosPct.toFixed(1) + '%',
+              val: d.cos, revPct: cosPct,
+              title: en ? 'Total Cost of Sales' : '直接成本 COGS',
+              note: en ? ('Total Cost of Sales ' + fmtB(d.cos) + ' (' + cosPct.toFixed(1) + '% of revenue; ASC 605 combined).') : ('合并销售成本 ' + fmtB(d.cos) + '（占总营收 ' + cosPct.toFixed(1) + '%，ASC 605 合并披露）。')
+            }
+          ];
+
+          flows = [
+            {
+              id: 'prod_rev', from: 'node_prod', to: 'node_rev_tot', focal: false, groups: ['products'],
+              d: sankeyRibbonPath(x1 + barW, yProd7, yProd7 + hProd7, x2, yRevMid + hSvc7, yRevMid + H_VAL),
+              val: d.prod, revPct: prodPct,
+              title: en ? 'Products → Total Revenue' : '硬件 Products → 合并营收 Total Revenue',
+              note: en ? ('Products contributed ' + fmtB(d.prod) + ' (' + prodPct.toFixed(1) + '% of total revenue).') : ('硬件产品贡献营收 ' + fmtB(d.prod) + '（占总营收 ' + prodPct.toFixed(1) + '%）。')
+            },
+            {
+              id: 'rev_cogs', from: 'node_rev_tot', to: 'node_cogs', focal: false, groups: ['products'],
+              d: sankeyRibbonPath(x2 + barW, yRevMid + d.gm * scale, yRevMid + H_VAL, x3, yCogs7, yCogs7 + hCos7),
+              val: d.cos, revPct: cosPct,
+              title: en ? 'Total Revenue → Direct COGS' : '合并营收 → 直接成本 COGS',
+              note: en ? ('Consolidated Cost of Sales totaled ' + fmtB(d.cos) + ' (' + cosPct.toFixed(1) + '% of revenue), leaving ' + gmPct.toFixed(2) + '% gross margin.') : ('合并销售成本 ' + fmtB(d.cos) + '（占营收 ' + cosPct.toFixed(1) + '%），合并毛利率 ' + gmPct.toFixed(2) + '%。')
+            },
+            {
+              id: 'rev_ni', from: 'node_rev_tot', to: 'node_ni', focal: false, groups: ['profit'],
+              d: sankeyRibbonPath(x2 + barW, yRevMid, yRevMid + hNi7, x3, yNi7, yNi7 + hNi7),
+              val: d.ni, revPct: niPct,
+              title: en ? 'Total Revenue → Net Income' : '合并营收 → 净利润 Net Income',
+              note: en ? ('Net income ' + fmtB(d.ni) + ' (' + niPct.toFixed(1) + '% net margin, ' + epsStr + ').') : ('留存 GAAP 净利润 ' + fmtB(d.ni) + '（净利率 ' + niPct.toFixed(1) + '%，' + epsStr + '）。')
+            },
+            {
+              id: 'rev_rd', from: 'node_rev_tot', to: 'node_rd', focal: false, groups: ['profit'],
+              d: sankeyRibbonPath(x2 + barW, yRevMid + hNi7, yRevMid + hNi7 + hRd7, x3, yRd7, yRd7 + hRd7),
+              val: d.rd, revPct: rdPct,
+              title: en ? 'Total Revenue → R&D Expense' : '合并营收 → 研发投入 R&D',
+              note: en ? ('R&D investment ' + fmtB(d.rd) + ' (' + rdPct.toFixed(1) + '% of revenue).') : ('研发投入 ' + fmtB(d.rd) + '（占总营收 ' + rdPct.toFixed(1) + '%）。')
+            },
+            {
+              id: 'rev_sgatax', from: 'node_rev_tot', to: 'node_sgatax', focal: false, groups: ['profit'],
+              d: sankeyRibbonPath(x2 + barW, yRevMid + hNi7 + hRd7, yRevMid + d.gm * scale, x3, ySgaTax7, ySgaTax7 + hSgaTax7),
+              val: sgaTax, revPct: sgaTaxPct,
+              title: en ? 'Total Revenue → SG&A / Net Tax' : '合并营收 → 销管与净税 SG&A / Tax',
+              note: en ? ('SG&A ' + fmtB(d.sga) + ' + Net Tax ' + fmtB(netTax) + ' (OpInc − NI).') : ('含销管费用 ' + fmtB(d.sga) + ' + 净税项 ' + fmtB(netTax) + '（营业利润 − 净利润）。')
+            },
+            {
+              id: 'svc_rev', from: 'node_svc', to: 'node_rev_tot', focal: true, groups: ['services'],
+              d: sankeyRibbonPath(x1 + barW, ySvc7, ySvc7 + hSvc7, x2, yRevMid, yRevMid + hSvc7),
+              val: d.svc, revPct: svcPct,
+              title: en ? 'Services → Total Revenue' : '服务 Services → 合并营收 Total Revenue',
+              note: en ? ('Services contributed ' + fmtB(d.svc) + ' (' + svcPct.toFixed(1) + '% of FY17 revenue). Separate Services COGS disclosure started in FY18 under ASC 606.') : ('服务贡献营收 ' + fmtB(d.svc) + '（占总营收 ' + svcPct.toFixed(1) + '%）。苹果自 FY18 起按 ASC 606 披露服务分项毛利率。')
+            }
+          ];
+        }
+
+        var euTaxNote = (d.id === 'FY24Q4') ? (en ? ' · Incl. $10.25B EU Tax' : ' · 含 $10.25B 欧盟税') : '';
+        var legendRight = hasSplit
+          ? ('SG&A ' + fmtB(d.sga) + ' + Net Tax ' + fmtB(netTax) + ' (OpInc − NI)' + euTaxNote)
+          : (en ? 'FY17 ASC 605: Products/Services COGS not split · Net Tax ' + fmtB(netTax) : 'FY17 沿用 ASC 605 口径未拆分分项成本 · 净税项 ' + fmtB(netTax));
+
+        return {
+          src: src,
+          d: d,
+          hasSplit: hasSplit,
+          mPerPx: mPerPx,
+          x1: x1, x2: x2, x3: x3, barW: barW,
+          nodes: nodes,
+          flows: flows,
+          defaultFocusId: hasSplit ? 'svc_gp' : 'svc_rev',
+          legendRight: legendRight
+        };
+      }
+
+      function renderSankeyDetailBar() {
+        var bar = document.getElementById('sankeyDetailBar');
+        if (!bar || !sankeyModel) return;
+        var en = isEn();
+        var activeId = state.sankeyHover || state.sankeySelected || sankeyModel.defaultFocusId;
+        var item = null;
+        for (var i = 0; i < sankeyModel.flows.length; i++) {
+          if (sankeyModel.flows[i].id === activeId) { item = sankeyModel.flows[i]; break; }
+        }
+        if (!item) {
+          for (var j = 0; j < sankeyModel.nodes.length; j++) {
+            if (sankeyModel.nodes[j].id === activeId) { item = sankeyModel.nodes[j]; break; }
+          }
+        }
+        if (!item) item = sankeyModel.flows[sankeyModel.flows.length - 1];
+
+        bar.classList.toggle('is-focal', !!item.focal);
+        bar.innerHTML =
+          '<span class="sankey-detail-icon" aria-hidden="true">i</span>' +
+          '<span class="sankey-detail-title">' + esc(item.title) + '</span>' +
+          '<span class="sankey-pill mono ' + (item.focal ? 'is-accent' : '') + '">' + fmtB(item.val) + ' (' + fmtM(item.val) + ')</span>' +
+          '<span class="sankey-pill is-muted mono">' + (en ? 'Share of Rev ' : '占总营收 ') + item.revPct.toFixed(1) + '%</span>' +
+          '<span class="sankey-detail-note">' + esc(item.note) + '</span>';
+      }
+
+      function syncSankeyVisualState() {
+        var svg = document.getElementById('incomeSankeySvg');
+        if (!svg || !sankeyModel) return;
+        var isDark = state.theme === 'dark';
+        var f = state.sankeyFilter || 'all';
+        var hov = state.sankeyHover;
+        var sel = state.sankeySelected;
+
+        var focalFill = isDark ? 'rgba(230,125,138,0.32)' : 'rgba(139,30,46,0.28)';
+        var focalFillHi = isDark ? 'rgba(230,125,138,0.46)' : 'rgba(139,30,46,0.42)';
+        var focalStroke = isDark ? '#E67D8A' : '#8B1E2E';
+        var normFill = isDark ? 'rgba(242,238,230,0.13)' : 'rgba(23,22,20,0.11)';
+        var normFillHi = isDark ? 'rgba(242,238,230,0.25)' : 'rgba(23,22,20,0.22)';
+        var normStroke = isDark ? 'rgba(242,238,230,0.45)' : 'rgba(23,22,20,0.38)';
+
+        var fBtns = document.querySelectorAll('[data-sankey-filter]');
+        for (var b = 0; b < fBtns.length; b++) {
+          var isActBtn = fBtns[b].getAttribute('data-sankey-filter') === f;
+          fBtns[b].classList.toggle('active', isActBtn);
+          fBtns[b].setAttribute('aria-selected', String(isActBtn));
+        }
+
+        var isNodeTarget = function (id) { return id && id.indexOf('node_') === 0; };
+        var focusTarget = hov || (f === 'all' && sel && sel !== sankeyModel.defaultFocusId ? sel : null);
+
+        var flowEls = svg.querySelectorAll('[data-sankey-flow]');
+        for (var i = 0; i < flowEls.length; i++) {
+          var el = flowEls[i];
+          var fid = el.getAttribute('data-sankey-flow');
+          var fl = null;
+          for (var k = 0; k < sankeyModel.flows.length; k++) {
+            if (sankeyModel.flows[k].id === fid) { fl = sankeyModel.flows[k]; break; }
+          }
+          if (!fl) continue;
+          var inFilter = (f === 'all') || (fl.groups.indexOf(f) !== -1);
+          var isDirect = (hov === fid) || (!hov && sel === fid);
+          var isNodeLinked = focusTarget && isNodeTarget(focusTarget) && (fl.from === focusTarget || fl.to === focusTarget);
+
+          var op = 1;
+          var fill = fl.focal ? focalFill : normFill;
+          var stroke = 'none';
+          var sw = '0';
+
+          if (hov) {
+            if (hov === fid || isNodeLinked) {
+              op = 1;
+              fill = fl.focal ? focalFillHi : normFillHi;
+              stroke = fl.focal ? focalStroke : normStroke;
+              sw = '1.2';
+            } else {
+              op = 0.22;
+            }
+          } else if (f !== 'all') {
+            if (inFilter) {
+              op = 1;
+              if (isDirect) {
+                fill = fl.focal ? focalFillHi : normFillHi;
+                stroke = fl.focal ? focalStroke : normStroke;
+                sw = '1.1';
+              }
+            } else {
+              op = 0.18;
+            }
+          } else if (sel && sel !== sankeyModel.defaultFocusId) {
+            if (sel === fid || isNodeLinked) {
+              op = 1;
+              fill = fl.focal ? focalFillHi : normFillHi;
+              stroke = fl.focal ? focalStroke : normStroke;
+              sw = '1.2';
+            } else {
+              op = 0.34;
+            }
+          } else if (fl.focal && sel === sankeyModel.defaultFocusId) {
+            fill = focalFill;
+            stroke = 'none';
+          }
+
+          el.setAttribute('fill', fill);
+          el.setAttribute('opacity', String(op));
+          el.setAttribute('stroke', stroke);
+          el.setAttribute('stroke-width', sw);
+        }
+
+        var lblEls = svg.querySelectorAll('[data-sankey-flow-lbl]');
+        for (var l = 0; l < lblEls.length; l++) {
+          var lfid = lblEls[l].getAttribute('data-sankey-flow-lbl');
+          var matchEl = svg.querySelector('[data-sankey-flow="' + lfid + '"]');
+          var mop = matchEl ? parseFloat(matchEl.getAttribute('opacity') || '1') : 1;
+          lblEls[l].setAttribute('opacity', mop < 0.5 ? '0.25' : '1');
+        }
+
+        var nodeEls = svg.querySelectorAll('[data-sankey-node]');
+        for (var n = 0; n < nodeEls.length; n++) {
+          var nel = nodeEls[n];
+          var nid = nel.getAttribute('data-sankey-node');
+          var nd = null;
+          for (var j = 0; j < sankeyModel.nodes.length; j++) {
+            if (sankeyModel.nodes[j].id === nid) { nd = sankeyModel.nodes[j]; break; }
+          }
+          if (!nd) continue;
+          var nInFilter = (f === 'all') || (nd.groups.indexOf(f) !== -1);
+          var nOp = (!hov && f !== 'all' && !nInFilter) ? '0.32' : '1';
+          nel.setAttribute('opacity', nOp);
+        }
+
+        renderSankeyDetailBar();
+      }
+
+      function renderIncomeSankey() {
+        var svg = document.getElementById('incomeSankeySvg');
+        if (!svg) return;
+        sankeyModel = buildSankeyModel();
+        var m = sankeyModel;
+        var en = isEn();
+        var isDark = state.theme === 'dark';
+
+        // Validate current selection exists in current model
+        var validSel = false;
+        for (var vi = 0; vi < m.flows.length; vi++) if (m.flows[vi].id === state.sankeySelected) validSel = true;
+        for (var vj = 0; vj < m.nodes.length; vj++) if (m.nodes[vj].id === state.sankeySelected) validSel = true;
+        if (!validSel) state.sankeySelected = m.defaultFocusId;
+
+        // Update Card Header & Subtitle
+        var tEl = document.getElementById('sankeyTitle');
+        var sEl = document.getElementById('sankeySub');
+        var periodTag = en ? m.src.periodLabelEn : m.src.periodLabelZh;
+        if (tEl) {
+          tEl.textContent = en
+            ? ('Income Statement Flow Sankey · ' + periodTag)
+            : ('营收至利润流向桑基图（Income Statement Flow）· ' + periodTag);
+        }
+        if (sEl) {
+          var nodeCnt = m.nodes.length, flowCnt = m.flows.length;
+          sEl.textContent = en
+            ? ('Click or hover any flow ribbon to inspect · Scale 1px ≈ ' + fmtSankeyScale(m.mPerPx) + ' · ' + nodeCnt + ' nodes · ' + flowCnt + ' flows')
+            : ('点击或悬停任意流向带查看明细 · 比例尺 1px ≈ ' + fmtSankeyScale(m.mPerPx) + ' · ' + nodeCnt + ' 节点 · ' + flowCnt + ' 流向');
+        }
+
+        var ink = isDark ? '#EAE5DB' : '#171614';
+        var accent = isDark ? '#E67D8A' : '#8B1E2E';
+        var muted = isDark ? '#A59E92' : '#57524A';
+        var soft = isDark ? '#8C857A' : '#6E695E';
+        var rule = isDark ? 'rgba(242,236,225,0.12)' : 'rgba(23,22,20,0.11)';
+        var focalSwatch = isDark ? 'rgba(230,125,138,0.42)' : 'rgba(139,30,46,0.34)';
+        var normSwatch = isDark ? 'rgba(242,238,230,0.22)' : 'rgba(23,22,20,0.16)';
+        var fontSans = '"Plus Jakarta Sans", "Inter", "Noto Sans SC", "PingFang SC", system-ui, sans-serif';
+        var fontMono = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+
+        var parts = [];
+        parts.push('<title id="sankey-aapl-title">' + esc('Apple ' + m.src.periodCode + ' Income Statement Flow Sankey') + '</title>');
+        parts.push('<desc id="sankey-aapl-desc">' + esc('Interactive Sankey diagram tracing Apple ' + m.src.periodCode + ' revenue (' + fmtB(m.d.rev) + ') from Services and Products through Gross Profit and Cost of Sales to Net Income, R&D, SG&A/Tax, and COGS.') + '</desc>');
+
+        // Column Stage Headers
+        var st1 = 'STAGE 1 · REVENUE (' + fmtB1(m.d.rev) + ')';
+        var st2 = m.hasSplit ? 'STAGE 2 · GROSS SPLIT' : 'STAGE 2 · CONSOLIDATED';
+        var st3 = 'STAGE 3 · OUTCOME';
+        parts.push('<text x="' + (m.x1 + m.barW * 0.5) + '" y="36" fill="' + soft + '" font-size="10.5" font-weight="600" font-family="' + fontMono + '" text-anchor="middle" letter-spacing="0.14em">' + esc(st1) + '</text>');
+        parts.push('<text x="' + (m.x2 + m.barW * 0.5) + '" y="36" fill="' + soft + '" font-size="10.5" font-weight="600" font-family="' + fontMono + '" text-anchor="middle" letter-spacing="0.14em">' + esc(st2) + '</text>');
+        parts.push('<text x="' + (m.x3 + m.barW * 0.5) + '" y="36" fill="' + soft + '" font-size="10.5" font-weight="600" font-family="' + fontMono + '" text-anchor="middle" letter-spacing="0.14em">' + esc(st3) + '</text>');
+
+        // Ribbons Layer
+        for (var fi = 0; fi < m.flows.length; fi++) {
+          var fl = m.flows[fi];
+          parts.push('<path class="sankey-flow" tabindex="0" role="button" aria-label="' + esc(fl.title + ' ' + fmtB(fl.val)) + '" data-sankey-flow="' + fl.id + '" d="' + fl.d + '"/>');
+        }
+
+        // Inline Ribbon Annotations
+        for (var li = 0; li < m.flows.length; li++) {
+          var lfl = m.flows[li];
+          if (!lfl.inlineLabel) continue;
+          var il = lfl.inlineLabel;
+          parts.push('<g data-sankey-flow-lbl="' + lfl.id + '" style="pointer-events:none;">');
+          if (il.line2) {
+            parts.push('<text x="' + il.x.toFixed(1) + '" y="' + (il.y - 4).toFixed(1) + '" fill="' + (il.focal ? ink : muted) + '" font-size="11.5" font-weight="700" font-family="' + fontMono + '" text-anchor="middle">' + esc(il.line1) + '</text>');
+            parts.push('<text x="' + il.x.toFixed(1) + '" y="' + (il.y + 12).toFixed(1) + '" fill="' + (il.focal ? muted : soft) + '" font-size="9" font-weight="600" font-family="' + fontMono + '" text-anchor="middle" letter-spacing="0.06em">' + esc(il.line2) + '</text>');
+          } else {
+            parts.push('<text x="' + il.x.toFixed(1) + '" y="' + (il.y + 4).toFixed(1) + '" fill="' + (il.focal ? ink : muted) + '" font-size="10.5" font-weight="600" font-family="' + fontMono + '" text-anchor="middle">' + esc(il.line1) + '</text>');
+          }
+          parts.push('</g>');
+        }
+
+        // Nodes + Labels Layer
+        for (var ni = 0; ni < m.nodes.length; ni++) {
+          var nd = m.nodes[ni];
+          var barFill = nd.focal ? accent : ink;
+          var titleFill = nd.focal ? accent : ink;
+          parts.push('<g class="sankey-node" tabindex="0" role="button" aria-label="' + esc(nd.title + ' ' + fmtB(nd.val)) + '" data-sankey-node="' + nd.id + '">');
+          parts.push('<rect x="' + nd.x + '" y="' + nd.y.toFixed(1) + '" width="' + nd.w + '" height="' + Math.max(4, nd.h).toFixed(1) + '" rx="2.5" fill="' + barFill + '"/>');
+
+          if (nd.stage === 1) {
+            var lx = nd.x - 14;
+            var lcy = nd.y + nd.h * 0.5;
+            parts.push('<text x="' + lx + '" y="' + (lcy - 3).toFixed(1) + '" fill="' + titleFill + '" font-size="13" font-weight="700" font-family="' + fontSans + '" text-anchor="end">' + esc(nd.label) + '</text>');
+            parts.push('<text x="' + lx + '" y="' + (lcy + 14).toFixed(1) + '" fill="' + muted + '" font-size="10.5" font-weight="500" font-family="' + fontMono + '" text-anchor="end">' + esc(nd.sub) + '</text>');
+          } else if (nd.stage === 2) {
+            var cx2 = nd.x + nd.w * 0.5;
+            var ly2 = nd.y - 24;
+            var halo = isDark ? '#151412' : '#FFFFFF';
+            parts.push('<text x="' + cx2 + '" y="' + ly2.toFixed(1) + '" fill="' + titleFill + '" stroke="' + halo + '" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-size="13" font-weight="700" font-family="' + fontSans + '" text-anchor="middle">' + esc(nd.label) + '</text>');
+            parts.push('<text x="' + cx2 + '" y="' + (ly2 + 15.5).toFixed(1) + '" fill="' + muted + '" stroke="' + halo + '" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke" font-size="10.5" font-weight="500" font-family="' + fontMono + '" text-anchor="middle">' + esc(nd.sub) + '</text>');
+          } else {
+            var rx = nd.x + nd.w + 14;
+            var rcy = nd.y + nd.h * 0.5;
+            parts.push('<text x="' + rx + '" y="' + (rcy - 3).toFixed(1) + '" fill="' + titleFill + '" font-size="13" font-weight="700" font-family="' + fontSans + '" text-anchor="start">' + esc(nd.label) + '</text>');
+            parts.push('<text x="' + rx + '" y="' + (rcy + 14).toFixed(1) + '" fill="' + muted + '" font-size="10.5" font-weight="500" font-family="' + fontMono + '" text-anchor="start">' + esc(nd.sub) + '</text>');
+          }
+          parts.push('</g>');
+        }
+
+        // Bottom Legend Strip
+        parts.push('<line x1="28" y1="522" x2="972" y2="522" stroke="' + rule + '" stroke-width="1"/>');
+        parts.push('<text x="28" y="549" fill="' + soft + '" font-size="10" font-weight="600" font-family="' + fontMono + '" letter-spacing="0.16em">LEGEND</text>');
+        parts.push('<rect x="104" y="540" width="16" height="9" rx="2" fill="' + focalSwatch + '" stroke="' + accent + '" stroke-width="0.8"/>');
+        parts.push('<text x="128" y="549" fill="' + muted + '" font-size="11.5" font-weight="500" font-family="' + fontSans + '">' + esc(en ? 'High-Margin Engine (Services GP)' : '高毛利引擎（服务毛利）') + '</text>');
+        var sw2x = en ? 336 : 278;
+        parts.push('<rect x="' + sw2x + '" y="540" width="16" height="9" rx="2" fill="' + normSwatch + '" stroke="' + soft + '" stroke-width="0.8"/>');
+        parts.push('<text x="' + (sw2x + 24) + '" y="549" fill="' + muted + '" font-size="11.5" font-weight="500" font-family="' + fontSans + '">' + esc(en ? 'Standard Revenue & Cost Flows' : '常规营收与成本流向') + '</text>');
+        parts.push('<text x="972" y="549" fill="' + soft + '" font-size="10.5" font-style="italic" font-family="' + fontMono + '" text-anchor="end">' + esc(m.legendRight) + '</text>');
+
+        svg.innerHTML = parts.join('');
+        syncSankeyVisualState();
+      }
+
       var redrawMap = { chartCh1: drawCh1Chart, chartRadar: drawRadarChart, chartBars: drawHorizontalBars, chartEps: drawEpsComboChart, chartSim: drawSimChart };
-      function renderAllCharts() { drawCh1Chart(); drawRadarChart(); drawHorizontalBars(); drawEpsComboChart(); drawSimChart(); }
+      function renderAllCharts() { drawCh1Chart(); renderIncomeSankey(); drawRadarChart(); drawHorizontalBars(); drawEpsComboChart(); drawSimChart(); }
 
       function applyTheme(t, silent) {
         state.theme = t === 'dark' ? 'dark' : 'light';
@@ -3659,6 +4558,66 @@
           if (!state.ch1Series.s1 && !state.ch1Series.s2) state.ch1Series[k] = true;
           this.classList.toggle('muted', !state.ch1Series[k]); drawCh1Chart();
         });
+
+        var sankeyFltBtns = document.querySelectorAll('[data-sankey-filter]');
+        for (var sf = 0; sf < sankeyFltBtns.length; sf++) sankeyFltBtns[sf].addEventListener('click', function () {
+          var flt = this.getAttribute('data-sankey-filter') || 'all';
+          state.sankeyFilter = flt;
+          state.sankeyHover = null;
+          if (sankeyModel) {
+            if (flt === 'services') state.sankeySelected = sankeyModel.hasSplit ? 'svc_gp' : 'svc_rev';
+            else if (flt === 'products') state.sankeySelected = sankeyModel.hasSplit ? 'prod_cos' : 'prod_rev';
+            else if (flt === 'profit') state.sankeySelected = sankeyModel.hasSplit ? 'gp_ni' : 'rev_ni';
+            else state.sankeySelected = sankeyModel.defaultFocusId;
+          }
+          syncSankeyVisualState();
+        });
+        var sankeySvgEl = document.getElementById('incomeSankeySvg');
+        if (sankeySvgEl) {
+          var getTargetId = function (evTarget) {
+            var flEl = evTarget.closest ? evTarget.closest('[data-sankey-flow]') : null;
+            if (flEl) return flEl.getAttribute('data-sankey-flow');
+            var ndEl = evTarget.closest ? evTarget.closest('[data-sankey-node]') : null;
+            if (ndEl) return ndEl.getAttribute('data-sankey-node');
+            return null;
+          };
+          sankeySvgEl.addEventListener('mouseover', function (e) {
+            var tid = getTargetId(e.target);
+            if (state.sankeyHover !== tid) { state.sankeyHover = tid; syncSankeyVisualState(); }
+          });
+          sankeySvgEl.addEventListener('mouseleave', function () {
+            if (state.sankeyHover !== null) { state.sankeyHover = null; syncSankeyVisualState(); }
+          });
+          sankeySvgEl.addEventListener('click', function (e) {
+            var tid = getTargetId(e.target);
+            if (!tid) return;
+            if (state.sankeySelected === tid && state.sankeyFilter === 'all' && sankeyModel) {
+              state.sankeySelected = sankeyModel.defaultFocusId;
+            } else {
+              state.sankeySelected = tid;
+              if (state.sankeyFilter !== 'all') state.sankeyFilter = 'all';
+            }
+            syncSankeyVisualState();
+          });
+          sankeySvgEl.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            var tid = getTargetId(e.target);
+            if (!tid) return;
+            e.preventDefault();
+            state.sankeySelected = tid;
+            if (state.sankeyFilter !== 'all') state.sankeyFilter = 'all';
+            syncSankeyVisualState();
+          });
+        }
+        if (typeof MutationObserver !== 'undefined') {
+          new MutationObserver(function () {
+            var curT = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+            if (state.theme !== curT) {
+              state.theme = curT;
+              renderAllCharts();
+            }
+          }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        }
 
         var cBtns = document.querySelectorAll('[data-collapse-target]');
         for (var m = 0; m < cBtns.length; m++) cBtns[m].addEventListener('click', function () {
