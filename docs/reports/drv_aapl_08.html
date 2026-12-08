@@ -1053,75 +1053,6 @@
       stroke: var(--mui-primary-main);
       stroke-width: 2;
     }
-    .sankey-detail-bar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 8px;
-      padding: 10px 13px;
-      border-radius: 8px;
-      border: 1px solid var(--border-default);
-      background: var(--bg-subtle);
-      font-size: 0.79rem;
-      line-height: 1.45;
-      color: var(--text-primary);
-      transition: background-color 0.18s ease, border-color 0.18s ease;
-    }
-    .sankey-detail-bar.is-focal {
-      background: var(--mui-primary-bg);
-      border-color: var(--mui-primary-border);
-    }
-    .sankey-detail-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--text-primary);
-      color: var(--text-inverse);
-      font-size: 0.68rem;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-    .sankey-detail-bar.is-focal .sankey-detail-icon {
-      background: var(--mui-primary-main);
-      color: var(--text-inverse);
-    }
-    .sankey-detail-title {
-      font-weight: 700;
-      color: var(--text-primary);
-      white-space: nowrap;
-    }
-    .sankey-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: 1.5px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      border: 1px solid var(--border-default);
-      background: var(--bg-paper-solid);
-      color: var(--text-primary);
-      white-space: nowrap;
-    }
-    .sankey-pill.is-accent {
-      border-color: var(--mui-primary-border);
-      background: var(--bg-paper-solid);
-      color: var(--mui-primary-main);
-    }
-    .sankey-pill.is-muted {
-      border-color: var(--border-subtle);
-      background: var(--bg-canvas-elevated);
-      color: var(--text-secondary);
-      font-weight: 600;
-    }
-    .sankey-detail-note {
-      color: var(--text-secondary);
-      font-size: 0.78rem;
-      min-width: 180px;
-      flex: 1;
-    }
     .sankey-popover {
       position: absolute;
       top: 0;
@@ -1237,10 +1168,6 @@
         text-align: center;
         padding: 5px 8px;
         font-size: 0.72rem;
-      }
-      .sankey-detail-bar {
-        padding: 10px 12px;
-        font-size: 0.78rem;
       }
     }
     @media print {
@@ -1650,8 +1577,6 @@
             <svg id="incomeSankeySvg" class="sankey-svg" viewBox="0 0 1000 572" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sankey-aapl-title sankey-aapl-desc"></svg>
           </div>
           <div class="sankey-popover" id="sankeyPopover" aria-hidden="true"></div>
-
-          <div class="sankey-detail-bar is-focal" id="sankeyDetailBar" role="status" aria-live="polite"></div>
         </div>
 
         <!-- 4 Dynamic Architectural / Segment Cards -->
@@ -4201,31 +4126,6 @@
         };
       }
 
-      function renderSankeyDetailBar() {
-        var bar = document.getElementById('sankeyDetailBar');
-        if (!bar || !sankeyModel) return;
-        var en = isEn();
-        var activeId = state.sankeyHover || state.sankeySelected || sankeyModel.defaultFocusId;
-        var item = null;
-        for (var i = 0; i < sankeyModel.flows.length; i++) {
-          if (sankeyModel.flows[i].id === activeId) { item = sankeyModel.flows[i]; break; }
-        }
-        if (!item) {
-          for (var j = 0; j < sankeyModel.nodes.length; j++) {
-            if (sankeyModel.nodes[j].id === activeId) { item = sankeyModel.nodes[j]; break; }
-          }
-        }
-        if (!item) item = sankeyModel.flows[sankeyModel.flows.length - 1];
-
-        bar.classList.toggle('is-focal', !!item.focal);
-        bar.innerHTML =
-          '<span class="sankey-detail-icon" aria-hidden="true">i</span>' +
-          '<span class="sankey-detail-title">' + esc(item.title) + '</span>' +
-          '<span class="sankey-pill mono ' + (item.focal ? 'is-accent' : '') + '">' + fmtB(item.val) + ' (' + fmtM(item.val) + ')</span>' +
-          '<span class="sankey-pill is-muted mono">' + (en ? 'Share of Rev ' : '占总营收 ') + item.revPct.toFixed(1) + '%</span>' +
-          '<span class="sankey-detail-note">' + esc(item.note) + '</span>';
-      }
-
       var sankeyPointer = null;
 
       function findSankeyItem(id) {
@@ -4438,7 +4338,6 @@
         }
 
         renderSankeyPopover(interactiveId);
-        renderSankeyDetailBar();
       }
 
       function renderIncomeSankey() {
