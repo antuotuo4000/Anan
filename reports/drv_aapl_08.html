@@ -970,6 +970,7 @@
        Interactive Income Statement Flow Sankey Module
        ===================================================================== */
     .sankey-card {
+      position: relative;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -1121,7 +1122,113 @@
       min-width: 180px;
       flex: 1;
     }
+    .sankey-popover {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 35;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+      min-width: 262px;
+      max-width: 336px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--bg-paper-solid);
+      border: 1px solid var(--border-default);
+      box-shadow: 0 12px 32px rgba(23, 22, 20, 0.14), 0 2px 6px rgba(23, 22, 20, 0.06);
+      color: var(--text-primary);
+    }
+    html[data-theme="dark"] .sankey-popover {
+      background: #211F1C;
+      border-color: rgba(242, 236, 225, 0.22);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.56);
+    }
+    .sankey-popover.open {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .sankey-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .sankey-pop-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    .sankey-pop-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #2B5B84;
+      color: #FFFFFF;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sankey-popover.is-focal .sankey-pop-badge {
+      background: var(--mui-primary-main);
+      color: var(--text-inverse);
+    }
+    html[data-theme="dark"] .sankey-pop-badge {
+      background: #6DA3D4;
+      color: #121110;
+    }
+    html[data-theme="dark"] .sankey-popover.is-focal .sankey-pop-badge {
+      background: #E67D8A;
+      color: #121110;
+    }
+    .sankey-pop-kpi {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .sankey-pop-val {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: #2B5B84;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .sankey-popover.is-focal .sankey-pop-val {
+      color: var(--mui-primary-main);
+    }
+    html[data-theme="dark"] .sankey-pop-val {
+      color: #7FA5C2;
+    }
+    html[data-theme="dark"] .sankey-popover.is-focal .sankey-pop-val {
+      color: #E67D8A;
+    }
+    .sankey-pop-share {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .sankey-pop-note {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin: 0;
+    }
     @media (max-width: 720px) {
+      .sankey-popover {
+        min-width: 224px;
+        max-width: calc(100% - 24px);
+        padding: 11px 13px;
+      }
       .sankey-filters {
         width: 100%;
       }
@@ -1542,6 +1649,7 @@
           <div class="sankey-stage-wrap">
             <svg id="incomeSankeySvg" class="sankey-svg" viewBox="0 0 1000 572" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sankey-aapl-title sankey-aapl-desc"></svg>
           </div>
+          <div class="sankey-popover" id="sankeyPopover" aria-hidden="true"></div>
 
           <div class="sankey-detail-bar is-focal" id="sankeyDetailBar" role="status" aria-live="polite"></div>
         </div>
@@ -2210,6 +2318,7 @@
         sankeyFilter: 'all',
         sankeySelected: 'svc_gp',
         sankeyHover: null,
+        sankeyPinned: false,
         radarSeries: { s1: true, s2: true, s3: true },
         epsSeries: { opinc: true, opm: true },
         activePillar: 0,
@@ -2988,6 +3097,7 @@
         state.barsQuarter = null;
         state.barsAnnual = null;
         state.sankeyHover = null;
+        state.sankeyPinned = false;
         try {
           var u = new URL(window.location.href);
           if (newMode === 'overview') u.searchParams.delete('q');
@@ -4116,6 +4226,98 @@
           '<span class="sankey-detail-note">' + esc(item.note) + '</span>';
       }
 
+      var sankeyPointer = null;
+
+      function findSankeyItem(id) {
+        if (!sankeyModel || !id) return null;
+        for (var i = 0; i < sankeyModel.flows.length; i++) {
+          if (sankeyModel.flows[i].id === id) return { kind: 'flow', item: sankeyModel.flows[i] };
+        }
+        for (var j = 0; j < sankeyModel.nodes.length; j++) {
+          if (sankeyModel.nodes[j].id === id) return { kind: 'node', item: sankeyModel.nodes[j] };
+        }
+        return null;
+      }
+
+      function formatSankeyPopTitle(item) {
+        if (!item) return '';
+        var t = item.title || '';
+        if (isEn()) return t;
+        return t
+          .replace('服务 Services', '服务')
+          .replace('硬件 Products', '硬件')
+          .replace('毛利润 Gross Profit', '毛利润')
+          .replace('销售成本 Cost of Sales', '销售成本')
+          .replace('净利润 Net Income', '净利润')
+          .replace('研发投入 R&D', '研发投入 (R&D)')
+          .replace('销管与净税 SG&A / Tax', '销管与净税 (SG&A/Tax)')
+          .replace('直接成本 COGS', '直接成本 (COGS)')
+          .replace('合并营收 Total Revenue', '合并营收');
+      }
+
+      function positionSankeyPopover(pop, targetId) {
+        var card = document.getElementById('incomeSankeyCard');
+        var svg = document.getElementById('incomeSankeySvg');
+        if (!pop || !card || !svg) return;
+        var cardRect = card.getBoundingClientRect();
+        var popW = pop.offsetWidth || 292;
+        var popH = pop.offsetHeight || 118;
+        var pad = 12;
+
+        var ax = null, ay = null;
+        if (state.sankeyHover && sankeyPointer) {
+          ax = sankeyPointer.x - cardRect.left;
+          ay = sankeyPointer.y - cardRect.top;
+        } else if (targetId) {
+          var tEl = svg.querySelector('[data-sankey-flow="' + targetId + '"], [data-sankey-node="' + targetId + '"]');
+          if (tEl) {
+            var tr = tEl.getBoundingClientRect();
+            ax = (tr.left + tr.width * 0.5) - cardRect.left;
+            ay = tr.top - cardRect.top + Math.min(28, tr.height * 0.28);
+          }
+        }
+        if (ax === null || ay === null) return;
+
+        var left = ax - popW * 0.5;
+        left = Math.max(pad, Math.min(cardRect.width - popW - pad, left));
+
+        var top = ay - popH - 16;
+        if (top < 54) {
+          top = ay + 20;
+        }
+        top = Math.max(pad, Math.min(cardRect.height - popH - pad, top));
+
+        pop.style.left = Math.round(left) + 'px';
+        pop.style.top = Math.round(top) + 'px';
+      }
+
+      function renderSankeyPopover(activeId) {
+        var pop = document.getElementById('sankeyPopover');
+        if (!pop || !sankeyModel) return;
+        var found = activeId ? findSankeyItem(activeId) : null;
+        if (!found) {
+          pop.classList.remove('open');
+          pop.setAttribute('aria-hidden', 'true');
+          return;
+        }
+        var item = found.item;
+        var en = isEn();
+        pop.classList.toggle('is-focal', !!item.focal);
+        pop.innerHTML =
+          '<div class="sankey-pop-head">' +
+            '<span class="sankey-pop-title">' + esc(formatSankeyPopTitle(item)) + '</span>' +
+            '<span class="sankey-pop-badge mono">' + item.revPct.toFixed(1) + '%</span>' +
+          '</div>' +
+          '<div class="sankey-pop-kpi">' +
+            '<span class="sankey-pop-val mono">' + fmtB(item.val) + '</span>' +
+            '<span class="sankey-pop-share">' + (en ? (item.revPct.toFixed(1) + '% of Revenue') : ('占总营收 ' + item.revPct.toFixed(1) + '%')) + '</span>' +
+          '</div>' +
+          '<p class="sankey-pop-note">' + esc(item.note) + '</p>';
+        pop.setAttribute('aria-hidden', 'false');
+        pop.classList.add('open');
+        positionSankeyPopover(pop, activeId);
+      }
+
       function syncSankeyVisualState() {
         var svg = document.getElementById('incomeSankeySvg');
         if (!svg || !sankeyModel) return;
@@ -4123,13 +4325,16 @@
         var f = state.sankeyFilter || 'all';
         var hov = state.sankeyHover;
         var sel = state.sankeySelected;
+        var interactiveId = hov || (state.sankeyPinned ? sel : null);
+
+        var inkBar = isDark ? '#EAE5DB' : '#171614';
+        var accentBar = isDark ? '#E67D8A' : '#8B1E2E';
+        var hiSlateBar = isDark ? '#6DA3D4' : '#2B5B84';
 
         var focalFill = isDark ? 'rgba(230,125,138,0.32)' : 'rgba(139,30,46,0.28)';
         var focalFillHi = isDark ? 'rgba(230,125,138,0.46)' : 'rgba(139,30,46,0.42)';
-        var focalStroke = isDark ? '#E67D8A' : '#8B1E2E';
         var normFill = isDark ? 'rgba(242,238,230,0.13)' : 'rgba(23,22,20,0.11)';
-        var normFillHi = isDark ? 'rgba(242,238,230,0.25)' : 'rgba(23,22,20,0.22)';
-        var normStroke = isDark ? 'rgba(242,238,230,0.45)' : 'rgba(23,22,20,0.38)';
+        var normFillHi = isDark ? 'rgba(109,163,212,0.38)' : 'rgba(43,91,132,0.34)';
 
         var fBtns = document.querySelectorAll('[data-sankey-filter]');
         for (var b = 0; b < fBtns.length; b++) {
@@ -4139,7 +4344,24 @@
         }
 
         var isNodeTarget = function (id) { return id && id.indexOf('node_') === 0; };
-        var focusTarget = hov || (f === 'all' && sel && sel !== sankeyModel.defaultFocusId ? sel : null);
+        var activeFound = interactiveId ? findSankeyItem(interactiveId) : null;
+        var activeNodes = {};
+        var activeIsFocal = activeFound ? !!activeFound.item.focal : false;
+        if (activeFound) {
+          if (activeFound.kind === 'flow') {
+            activeNodes[activeFound.item.from] = true;
+            activeNodes[activeFound.item.to] = true;
+          } else {
+            activeNodes[activeFound.item.id] = true;
+            for (var af = 0; af < sankeyModel.flows.length; af++) {
+              var afl = sankeyModel.flows[af];
+              if (afl.from === activeFound.item.id || afl.to === activeFound.item.id) {
+                activeNodes[afl.from] = true;
+                activeNodes[afl.to] = true;
+              }
+            }
+          }
+        }
 
         var flowEls = svg.querySelectorAll('[data-sankey-flow]');
         for (var i = 0; i < flowEls.length; i++) {
@@ -4151,46 +4373,29 @@
           }
           if (!fl) continue;
           var inFilter = (f === 'all') || (fl.groups.indexOf(f) !== -1);
-          var isDirect = (hov === fid) || (!hov && sel === fid);
-          var isNodeLinked = focusTarget && isNodeTarget(focusTarget) && (fl.from === focusTarget || fl.to === focusTarget);
+          var isNodeLinked = interactiveId && isNodeTarget(interactiveId) && (fl.from === interactiveId || fl.to === interactiveId);
 
           var op = 1;
           var fill = fl.focal ? focalFill : normFill;
           var stroke = 'none';
           var sw = '0';
 
-          if (hov) {
-            if (hov === fid || isNodeLinked) {
+          if (interactiveId) {
+            if (interactiveId === fid || isNodeLinked) {
               op = 1;
-              fill = fl.focal ? focalFillHi : normFillHi;
-              stroke = fl.focal ? focalStroke : normStroke;
-              sw = '1.2';
+              fill = (fl.focal || activeIsFocal) ? focalFillHi : normFillHi;
             } else {
               op = 0.22;
             }
           } else if (f !== 'all') {
             if (inFilter) {
               op = 1;
-              if (isDirect) {
+              if (sel === fid) {
                 fill = fl.focal ? focalFillHi : normFillHi;
-                stroke = fl.focal ? focalStroke : normStroke;
-                sw = '1.1';
               }
             } else {
               op = 0.18;
             }
-          } else if (sel && sel !== sankeyModel.defaultFocusId) {
-            if (sel === fid || isNodeLinked) {
-              op = 1;
-              fill = fl.focal ? focalFillHi : normFillHi;
-              stroke = fl.focal ? focalStroke : normStroke;
-              sw = '1.2';
-            } else {
-              op = 0.34;
-            }
-          } else if (fl.focal && sel === sankeyModel.defaultFocusId) {
-            fill = focalFill;
-            stroke = 'none';
           }
 
           el.setAttribute('fill', fill);
@@ -4204,7 +4409,7 @@
           var lfid = lblEls[l].getAttribute('data-sankey-flow-lbl');
           var matchEl = svg.querySelector('[data-sankey-flow="' + lfid + '"]');
           var mop = matchEl ? parseFloat(matchEl.getAttribute('opacity') || '1') : 1;
-          lblEls[l].setAttribute('opacity', mop < 0.5 ? '0.25' : '1');
+          lblEls[l].setAttribute('opacity', mop < 0.5 ? '0.28' : '1');
         }
 
         var nodeEls = svg.querySelectorAll('[data-sankey-node]');
@@ -4216,11 +4421,23 @@
             if (sankeyModel.nodes[j].id === nid) { nd = sankeyModel.nodes[j]; break; }
           }
           if (!nd) continue;
-          var nInFilter = (f === 'all') || (nd.groups.indexOf(f) !== -1);
-          var nOp = (!hov && f !== 'all' && !nInFilter) ? '0.32' : '1';
-          nel.setAttribute('opacity', nOp);
+          var barEl = nel.querySelector('[data-sankey-bar]');
+          var defaultBarFill = nd.focal ? accentBar : inkBar;
+
+          if (interactiveId) {
+            var isConn = !!activeNodes[nid];
+            nel.setAttribute('opacity', isConn ? '1' : '0.32');
+            if (barEl) {
+              barEl.setAttribute('fill', isConn ? (activeIsFocal ? accentBar : hiSlateBar) : defaultBarFill);
+            }
+          } else {
+            var nInFilter = (f === 'all') || (nd.groups.indexOf(f) !== -1);
+            nel.setAttribute('opacity', (f !== 'all' && !nInFilter) ? '0.32' : '1');
+            if (barEl) barEl.setAttribute('fill', defaultBarFill);
+          }
         }
 
+        renderSankeyPopover(interactiveId);
         renderSankeyDetailBar();
       }
 
@@ -4303,7 +4520,7 @@
           var barFill = nd.focal ? accent : ink;
           var titleFill = nd.focal ? accent : ink;
           parts.push('<g class="sankey-node" tabindex="0" role="button" aria-label="' + esc(nd.title + ' ' + fmtB(nd.val)) + '" data-sankey-node="' + nd.id + '">');
-          parts.push('<rect x="' + nd.x + '" y="' + nd.y.toFixed(1) + '" width="' + nd.w + '" height="' + Math.max(4, nd.h).toFixed(1) + '" rx="2.5" fill="' + barFill + '"/>');
+          parts.push('<rect data-sankey-bar="1" x="' + nd.x + '" y="' + nd.y.toFixed(1) + '" width="' + nd.w + '" height="' + Math.max(4, nd.h).toFixed(1) + '" rx="2.5" fill="' + barFill + '"/>');
 
           if (nd.stage === 1) {
             var lx = nd.x - 14;
@@ -4564,6 +4781,8 @@
           var flt = this.getAttribute('data-sankey-filter') || 'all';
           state.sankeyFilter = flt;
           state.sankeyHover = null;
+          state.sankeyPinned = false;
+          sankeyPointer = null;
           if (sankeyModel) {
             if (flt === 'services') state.sankeySelected = sankeyModel.hasSplit ? 'svc_gp' : 'svc_rev';
             else if (flt === 'products') state.sankeySelected = sankeyModel.hasSplit ? 'prod_cos' : 'prod_rev';
@@ -4581,32 +4800,74 @@
             if (ndEl) return ndEl.getAttribute('data-sankey-node');
             return null;
           };
+          sankeySvgEl.addEventListener('mousemove', function (e) {
+            var tid = getTargetId(e.target);
+            sankeyPointer = { x: e.clientX, y: e.clientY };
+            if (state.sankeyHover !== tid) {
+              state.sankeyHover = tid;
+              syncSankeyVisualState();
+            } else if (tid) {
+              positionSankeyPopover(document.getElementById('sankeyPopover'), tid);
+            }
+          });
           sankeySvgEl.addEventListener('mouseover', function (e) {
             var tid = getTargetId(e.target);
+            sankeyPointer = { x: e.clientX, y: e.clientY };
             if (state.sankeyHover !== tid) { state.sankeyHover = tid; syncSankeyVisualState(); }
           });
           sankeySvgEl.addEventListener('mouseleave', function () {
+            sankeyPointer = null;
             if (state.sankeyHover !== null) { state.sankeyHover = null; syncSankeyVisualState(); }
           });
           sankeySvgEl.addEventListener('click', function (e) {
             var tid = getTargetId(e.target);
-            if (!tid) return;
-            if (state.sankeySelected === tid && state.sankeyFilter === 'all' && sankeyModel) {
-              state.sankeySelected = sankeyModel.defaultFocusId;
+            if (!tid) {
+              if (state.sankeyPinned) {
+                state.sankeyPinned = false;
+                if (sankeyModel) state.sankeySelected = sankeyModel.defaultFocusId;
+                syncSankeyVisualState();
+              }
+              return;
+            }
+            if (state.sankeyPinned && state.sankeySelected === tid) {
+              state.sankeyPinned = false;
+              if (sankeyModel) state.sankeySelected = sankeyModel.defaultFocusId;
             } else {
               state.sankeySelected = tid;
+              state.sankeyPinned = true;
               if (state.sankeyFilter !== 'all') state.sankeyFilter = 'all';
             }
             syncSankeyVisualState();
           });
           sankeySvgEl.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && state.sankeyPinned) {
+              state.sankeyPinned = false;
+              state.sankeyHover = null;
+              syncSankeyVisualState();
+              return;
+            }
             if (e.key !== 'Enter' && e.key !== ' ') return;
             var tid = getTargetId(e.target);
             if (!tid) return;
             e.preventDefault();
-            state.sankeySelected = tid;
-            if (state.sankeyFilter !== 'all') state.sankeyFilter = 'all';
+            sankeyPointer = null;
+            if (state.sankeyPinned && state.sankeySelected === tid) {
+              state.sankeyPinned = false;
+              if (sankeyModel) state.sankeySelected = sankeyModel.defaultFocusId;
+            } else {
+              state.sankeySelected = tid;
+              state.sankeyPinned = true;
+              if (state.sankeyFilter !== 'all') state.sankeyFilter = 'all';
+            }
             syncSankeyVisualState();
+          });
+          document.addEventListener('click', function (e) {
+            if (state.sankeyPinned && !e.target.closest('#incomeSankeyCard')) {
+              state.sankeyPinned = false;
+              state.sankeyHover = null;
+              if (sankeyModel) state.sankeySelected = sankeyModel.defaultFocusId;
+              syncSankeyVisualState();
+            }
           });
         }
         if (typeof MutationObserver !== 'undefined') {
