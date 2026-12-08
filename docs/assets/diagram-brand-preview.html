@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anan Research — Static Publishing Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #F5F2EB;   /* warm archival paper */
+      --color-paper-2: #EDE8DE;   /* parchment subtle */
+      --color-ink:     #171614;   /* deep charcoal */
+      --color-muted:   #434039;   /* charcoal sub */
+      --color-soft:    #666157;   /* archival taupe */
+      --color-accent:  #8B1E2E;   /* heritage burgundy */
+      --color-link:    #354F63;   /* archival slate */
+      --font-sans:     'Plus Jakarta Sans', 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif SC', serif;
+      --font-mono:     'IBM Plex Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1120px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 960px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · Anan Research Brand Skin</p>
+    <h1>Anan Research — Static Publishing Architecture</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="anan-arch-title anan-arch-desc">
+        <title id="anan-arch-title">Anan Research Static Publishing Architecture</title>
+        <desc id="anan-arch-desc">Static publishing pipeline showing research reports, unified catalog, and Warm Archival styles feeding the Anan static hub and deploying to Cloudflare Pages and GitHub Pages.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#434039"/>
+          </marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#8B1E2E"/>
+          </marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#354F63"/>
+          </marker>
+        </defs>
+
+        <!-- Background -->
+        <rect width="100%" height="100%" fill="#F5F2EB"/>
+
+        <!-- Zones (z-order: bg -> zones -> arrows -> labels -> nodes) -->
+        <rect x="36" y="40" width="228" height="340" rx="8" fill="rgba(23,22,20,0.02)" stroke="rgba(23,22,20,0.12)" stroke-width="0.8"/>
+        <rect x="52" y="44" width="116" height="12" rx="2" fill="#F5F2EB"/>
+        <text x="110" y="53" fill="#666157" font-size="7" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">CONTENT &amp; TOKENS</text>
+
+        <rect x="348" y="40" width="264" height="340" rx="8" fill="rgba(23,22,20,0.02)" stroke="rgba(23,22,20,0.12)" stroke-width="0.8"/>
+        <rect x="364" y="44" width="84" height="12" rx="2" fill="#F5F2EB"/>
+        <text x="406" y="53" fill="#666157" font-size="7" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">STATIC HUB</text>
+
+        <rect x="696" y="40" width="228" height="340" rx="8" fill="rgba(23,22,20,0.02)" stroke="rgba(23,22,20,0.12)" stroke-width="0.8"/>
+        <rect x="712" y="44" width="112" height="12" rx="2" fill="#F5F2EB"/>
+        <text x="768" y="53" fill="#666157" font-size="7" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">GLOBAL DELIVERY</text>
+
+        <!-- Orthogonal Connectors -->
+        <!-- Reports -> Static Hub -->
+        <path d="M 240,116 H 316 Q 324,116 324,124 V 168 Q 324,176 332,176 H 384" fill="none" stroke="#434039" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Catalog -> Static Hub -->
+        <line x1="240" y1="212" x2="384" y2="212" stroke="#434039" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Warm Archival CSS -> Site Shell -->
+        <line x1="240" y1="312" x2="384" y2="312" stroke="#434039" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Site Shell -> Static Hub -->
+        <line x1="480" y1="276" x2="480" y2="240" stroke="#434039" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <!-- Static Hub -> Cloudflare Pages (Headline Path) -->
+        <path d="M 576,176 H 624 Q 632,176 632,168 V 152 Q 632,144 640,144 H 720" fill="none" stroke="#8B1E2E" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <!-- Static Hub -> GitHub Pages (Mirror Path) -->
+        <path d="M 576,212 H 624 Q 632,212 632,220 V 256 Q 632,264 640,264 H 720" fill="none" stroke="#354F63" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow-link)"/>
+
+        <!-- Arrow Labels (opaque paper mask, 8px gap from stroke, inside open corridors) -->
+        <rect x="272" y="96" width="36" height="12" rx="2" fill="#F5F2EB"/>
+        <text x="290" y="105" fill="#666157" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SYNC</text>
+
+        <rect x="292" y="192" width="40" height="12" rx="2" fill="#F5F2EB"/>
+        <text x="312" y="201" fill="#666157" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">INDEX</text>
+
+        <rect x="288" y="292" width="48" height="12" rx="2" fill="#F5F2EB"/>
+        <text x="312" y="301" fill="#666157" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TOKENS</text>
+
+        <rect x="488" y="252" width="40" height="12" rx="2" fill="#F5F2EB"/>
+        <text x="508" y="261" fill="#666157" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MOUNT</text>
+
+        <rect x="644" y="124" width="44" height="12" rx="2" fill="#F5F2EB"/>
+        <text x="666" y="133" fill="#8B1E2E" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">DEPLOY</text>
+
+        <rect x="644" y="244" width="44" height="12" rx="2" fill="#F5F2EB"/>
+        <text x="666" y="253" fill="#354F63" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">MIRROR</text>
+
+        <!-- Node 1: Research Reports (input) -->
+        <rect x="60" y="80" width="180" height="72" rx="6" fill="#F5F2EB"/>
+        <rect x="60" y="80" width="180" height="72" rx="6" fill="rgba(67,64,57,0.08)" stroke="#666157" stroke-width="1"/>
+        <rect x="68" y="86" width="32" height="12" rx="2" fill="transparent" stroke="rgba(102,97,87,0.45)" stroke-width="0.8"/>
+        <text x="84" y="95" fill="#666157" font-size="7" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
+        <text x="150" y="118" fill="#171614" font-size="12" font-weight="600" font-family="'Plus Jakarta Sans', 'Inter', 'Noto Sans SC', sans-serif" text-anchor="middle">Research Reports</text>
+        <text x="150" y="134" fill="#434039" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">reports/*.html · 508</text>
+
+        <!-- Node 2: Reports Catalog (store) -->
+        <rect x="60" y="176" width="180" height="72" rx="6" fill="#F5F2EB"/>
+        <rect x="60" y="176" width="180" height="72" rx="6" fill="rgba(23,22,20,0.05)" stroke="#434039" stroke-width="1"/>
+        <rect x="68" y="182" width="36" height="12" rx="2" fill="transparent" stroke="rgba(67,64,57,0.40)" stroke-width="0.8"/>
+        <text x="86" y="191" fill="#434039" font-size="7" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">INDEX</text>
+        <text x="150" y="214" fill="#171614" font-size="12" font-weight="600" font-family="'Plus Jakarta Sans', 'Inter', 'Noto Sans SC', sans-serif" text-anchor="middle">Reports Catalog</text>
+        <text x="150" y="230" fill="#434039" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">reports-catalog.js · 93</text>
+
+        <!-- Node 3: Warm Archival CSS (store) -->
+        <rect x="60" y="276" width="180" height="72" rx="6" fill="#F5F2EB"/>
+        <rect x="60" y="276" width="180" height="72" rx="6" fill="rgba(23,22,20,0.05)" stroke="#434039" stroke-width="1"/>
+        <rect x="68" y="282" width="32" height="12" rx="2" fill="transparent" stroke="rgba(67,64,57,0.40)" stroke-width="0.8"/>
+        <text x="84" y="291" fill="#434039" font-size="7" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">SKIN</text>
+        <text x="150" y="314" fill="#171614" font-size="12" font-weight="600" font-family="'Plus Jakarta Sans', 'Inter', 'Noto Sans SC', sans-serif" text-anchor="middle">Warm Archival CSS</text>
+        <text x="150" y="330" fill="#434039" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">#F5F2EB · #8B1E2E</text>
+
+        <!-- Node 4: Anan Static Hub (FOCAL — Heritage Burgundy) -->
+        <rect x="384" y="144" width="192" height="96" rx="6" fill="#F5F2EB"/>
+        <rect x="384" y="144" width="192" height="96" rx="6" fill="rgba(139,30,46,0.08)" stroke="#8B1E2E" stroke-width="1.2"/>
+        <rect x="392" y="150" width="32" height="12" rx="2" fill="transparent" stroke="rgba(139,30,46,0.45)" stroke-width="0.8"/>
+        <text x="408" y="159" fill="#8B1E2E" font-size="7" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CORE</text>
+        <text x="480" y="194" fill="#171614" font-size="12" font-weight="600" font-family="'Plus Jakarta Sans', 'Inter', 'Noto Sans SC', sans-serif" text-anchor="middle">Anan Static Hub</text>
+        <text x="480" y="212" fill="#434039" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">docs/ · zero-build</text>
+
+        <!-- Node 5: Site Shell & Search (backend) -->
+        <rect x="384" y="276" width="192" height="72" rx="6" fill="#F5F2EB"/>
+        <rect x="384" y="276" width="192" height="72" rx="6" fill="#FFFFFF" stroke="#171614" stroke-width="1"/>
+        <rect x="392" y="282" width="24" height="12" rx="2" fill="transparent" stroke="rgba(23,22,20,0.35)" stroke-width="0.8"/>
+        <text x="404" y="291" fill="#171614" font-size="7" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">UI</text>
+        <text x="480" y="314" fill="#171614" font-size="12" font-weight="600" font-family="'Plus Jakarta Sans', 'Inter', 'Noto Sans SC', sans-serif" text-anchor="middle">Site Shell &amp; Search</text>
+        <text x="480" y="330" fill="#434039" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">site-header.js · Cmd+K</text>
+
+        <!-- Node 6: Cloudflare Pages (backend) -->
+        <rect x="720" y="104" width="180" height="80" rx="6" fill="#F5F2EB"/>
+        <rect x="720" y="104" width="180" height="80" rx="6" fill="#FFFFFF" stroke="#171614" stroke-width="1"/>
+        <rect x="728" y="110" width="28" height="12" rx="2" fill="transparent" stroke="rgba(23,22,20,0.35)" stroke-width="0.8"/>
+        <text x="742" y="119" fill="#171614" font-size="7" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CDN</text>
+        <text x="810" y="146" fill="#171614" font-size="12" font-weight="600" font-family="'Plus Jakarta Sans', 'Inter', 'Noto Sans SC', sans-serif" text-anchor="middle">Cloudflare Pages</text>
+        <text x="810" y="164" fill="#434039" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">anan-1fj.pages.dev</text>
+
+        <!-- Node 7: GitHub Pages (external) -->
+        <rect x="720" y="224" width="180" height="80" rx="6" fill="#F5F2EB"/>
+        <rect x="720" y="224" width="180" height="80" rx="6" fill="rgba(23,22,20,0.03)" stroke="rgba(23,22,20,0.30)" stroke-width="1"/>
+        <rect x="728" y="230" width="40" height="12" rx="2" fill="transparent" stroke="rgba(23,22,20,0.30)" stroke-width="0.8"/>
+        <text x="748" y="239" fill="#434039" font-size="7" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MIRROR</text>
+        <text x="810" y="266" fill="#171614" font-size="12" font-weight="600" font-family="'Plus Jakarta Sans', 'Inter', 'Noto Sans SC', sans-serif" text-anchor="middle">GitHub Pages</text>
+        <text x="810" y="284" fill="#434039" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace" text-anchor="middle">github.io/Anan</text>
+
+        <!-- Legend strip -->
+        <line x1="36" y1="416" x2="924" y2="416" stroke="rgba(23,22,20,0.12)" stroke-width="0.8"/>
+        <text x="36" y="436" fill="#434039" font-size="8" font-family="'IBM Plex Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+
+        <rect x="116" y="428" width="16" height="12" rx="3" fill="rgba(139,30,46,0.08)" stroke="#8B1E2E" stroke-width="1.2"/>
+        <text x="140" y="437" fill="#434039" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace">Focal Core</text>
+
+        <rect x="248" y="428" width="16" height="12" rx="3" fill="#FFFFFF" stroke="#171614" stroke-width="1"/>
+        <text x="272" y="437" fill="#434039" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace">Runtime / Host</text>
+
+        <rect x="404" y="428" width="16" height="12" rx="3" fill="rgba(23,22,20,0.05)" stroke="#434039" stroke-width="1"/>
+        <text x="428" y="437" fill="#434039" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace">Static Asset</text>
+
+        <line x1="548" y1="434" x2="576" y2="434" stroke="#8B1E2E" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+        <text x="584" y="437" fill="#434039" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace">Primary Deploy</text>
+
+        <line x1="724" y1="434" x2="752" y2="434" stroke="#354F63" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow-link)"/>
+        <text x="760" y="437" fill="#434039" font-size="9" font-family="'IBM Plex Mono', ui-monospace, monospace">Mirror Sync</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
