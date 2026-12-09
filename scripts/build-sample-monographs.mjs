@@ -14,7 +14,7 @@ function readOriginalReport(filename) {
   const fullPath = path.join(reportsDir, filename);
   const current = fs.readFileSync(fullPath, 'utf8');
   if (current.includes('window.MONOGRAPH_CONFIG')) {
-    return execFileSync('git', ['show', `HEAD:reports/${filename}`], {
+    return execFileSync('git', ['show', `68f1044~1:reports/${filename}`], {
       cwd: rootDir,
       encoding: 'utf8',
       maxBuffer: 25 * 1024 * 1024,
@@ -1132,7 +1132,7 @@ function buildGoogle() {
     seg2Label: '云与订阅服务',
     marginMilestone: 60,
     bd2Title: '核心业务收入拆解',
-    bd3Title: '关键盈利比率与研发强度',
+    bd3Title: '全球区域收入分布',
     sidebarKpis: [
       { k: 'TTM 总营收', v: fmtB(lastA.rev) },
       { k: 'TTM 营业利润率', v: `${lastA.opm_pct}%`, color: 'var(--mui-palette-primary-main)' },
@@ -1157,10 +1157,19 @@ function buildGoogle() {
       { label: 'TTM 归母净利润', sub: `10Y 累计净利 ${fmtB(totNi)}`, val: fmtB(lastA.ni), delta: `NIM ${lastA.nim_pct}%`, deltaType: 'pos' },
     ],
     segmentKeys: [
-      { key: 'ads', label: '搜索与 YouTube 广告', color: '#1976d2' },
-      { key: 'seg2', label: 'Google Cloud 与订阅服务', color: '#00897b' },
+      { key: 'search', label: 'Google 搜索', color: '#1976d2' },
+      { key: 'cloud', label: 'Google Cloud', color: '#00897b' },
+      { key: 'other_svc', label: '订阅/平台与硬件', color: '#0284c7' },
+      { key: 'youtube', label: 'YouTube 广告', color: '#ef6c00' },
+      { key: 'network', label: 'Google 联盟网络', color: '#7c3aed' },
+      { key: 'other_bets', label: 'Other Bets', color: '#64748b' },
     ],
-    regionKeys: [],
+    regionKeys: [
+      { key: 'us', label: '美国本土', color: '#1976d2' },
+      { key: 'emea', label: '欧洲中东非 EMEA', color: '#00897b' },
+      { key: 'apac', label: '亚太 APAC', color: '#7c3aed' },
+      { key: 'oamer', label: '其他美洲', color: '#ef6c00' },
+    ],
     grade: 'A',
     gradeDelta: '▲ 全栈 AI 与搜索护城河双重巩固',
     gradeSummary: '搜索商业意图垄断（A）、自研 TPU 全栈成本优势（A）、净现金堡垒（A）突出；反垄断拆分诉讼与 AI 搜索演进需持续监控（B/C）。',

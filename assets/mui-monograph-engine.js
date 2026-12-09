@@ -642,45 +642,91 @@
         }).join('');
     }
 
+    // Shared accounting-grade mix renderer (always anchored to total revenue/base)
+    function buildMixHtml(title, keys, fallbackList, baseVal, remainderLabel) {
+      var rawItems = (keys || []).map(function (sk) {
+        return { key: sk.key, name: sk.label, val: rec[sk.key], color: sk.color || '#1976d2' };
+      }).filter(function (s) { return typeof s.val === 'number' && isFinite(s.val) && s.val !== 0; });
+
+      var pos = rawItems.filter(function (s) { return s.val > 0; });
+      var neg = rawItems.filter(function (s) { return s.val < 0; });
+
+      if (!pos.length && fallbackList) {
+        pos = fallbackList.filter(function (s) { return typeof s.val === 'number' && isFinite(s.val) && s.val > 0; });
+        neg = [];
+      }
+      if (!pos.length) return null;
+
+      var posSum = pos.reduce(function (a, b) { return a + b.val; }, 0);
+      var negSum = neg.reduce(function (a, b) { return a + b.val; }, 0);
+      var netSum = posSum + negSum;
+      var denom = (typeof baseVal === 'number' && isFinite(baseVal) && baseVal > 0) ? baseVal : (posSum || 1);
+
+      // If net sum of reported components is materially below total revenue/base (>1.5%), show explicit residual
+      if (denom > 0 && netSum < denom * 0.985) {
+        var gap = denom - netSum;
+        if (gap > denom * 0.015) {
+          pos.push({ key: '_rest', name: remainderLabel, val: gap, color: '#94a3b8' });
+          posSum += gap;
+          netSum += gap;
+        }
+      }
+
+      var barDenom = Math.max(denom, posSum, 1);
+      var html = '<h3 class="bd-title">' + escHtml(title) + ' <span>' + escHtml(label) + '</span></h3>';
+      html += pos.map(function (s) {
+        var pctVal = (s.val / denom) * 100;
+        var barW = Math.max(0.5, Math.min(100, (s.val / barDenom) * 100));
+        return '<div style="margin-bottom:10px;">' +
+          '<div class="kv-row" style="border:none; padding:2px 0;"><span class="kv-k">' + escHtml(s.name) + '</span><span class="kv-v">' + fmtB(s.val) + ' <span style="color:var(--color-muted); font-weight:500;">(' + pctVal.toFixed(1) + '%)</span></span></div>' +
+          '<div class="mix-bar"><div class="mix-fill" style="width:' + barW.toFixed(1) + '%; background:' + s.color + ';"></div></div>' +
+        '</div>';
+      }).join('');
+
+      if (neg.length) {
+        html += neg.map(function (s) {
+          var pctVal = (s.val / denom) * 100;
+          return '<div class="kv-row" style="border-top:1px dashed var(--color-line); margin-top:4px; padding-top:6px;">' +
+            '<span class="kv-k">' + escHtml(s.name) + '</span>' +
+            '<span class="kv-v" style="color:var(--color-muted);">' + fmtB(s.val) + ' (' + pctVal.toFixed(1) + '%)</span>' +
+          '</div>';
+        }).join('');
+      }
+      return html;
+    }
+
     // 2. Revenue Segments / Products
     var bdProd = document.getElementById('bdProducts');
     if (bdProd) {
-      var segs = (CFG.segmentKeys || []).map(function (sk) {
-        return { name: sk.label, val: rec[sk.key], color: sk.color || '#1976d2' };
-      }).filter(function (s) { return s.val != null && s.val > 0; });
-      if (!segs.length) {
-        segs = [
-          { name: CFG.seg1Label, val: rec.seg1, color: '#1976d2' },
-          { name: CFG.seg2Label, val: rec.seg2, color: '#00897b' }
-        ].filter(function (s) { return s.val != null && s.val > 0; });
-      }
-      var tot = segs.reduce(function (a, b) { return a + b.val; }, 0) || rec.rev || 1;
-      bdProd.innerHTML = '<h3 class="bd-title">' + escHtml(CFG.bd2Title || '核心业务板块拆解') + ' <span>' + escHtml(label) + '</span></h3>' +
-        segs.map(function (s) {
-          var pct = ((s.val / tot) * 100).toFixed(1);
-          return '<div style="margin-bottom:10px;">' +
-            '<div class="kv-row" style="border:none; padding:2px 0;"><span class="kv-k">' + escHtml(s.name) + '</span><span class="kv-v">' + fmtB(s.val) + ' <span style="color:var(--color-muted); font-weight:500;">(' + pct + '%)</span></span></div>' +
-            '<div class="mix-bar"><div class="mix-fill" style="width:' + pct + '%; background:' + s.color + ';"></div></div>' +
-          '</div>';
-        }).join('');
+      var segFallback = [
+        { name: CFG.seg1Label, val: rec.seg1, color: '#1976d2' },
+        { name: CFG.seg2Label, val: rec.seg2, color: '#00897b' }
+      ];
+      var segHtml = buildMixHtml(
+        CFG.bd2Title || '核心业务板块拆解',
+        CFG.segmentKeys,
+        segFallback,
+        rec.rev,
+        '其他业务与未分配'
+      );
+      if (segHtml) bdProd.innerHTML = segHtml;
     }
 
     // 3. Regions or Secondary Metrics
     var bdReg = document.getElementById('bdRegions');
     if (bdReg) {
-      var regs = (CFG.regionKeys || []).map(function (rk) {
-        return { name: rk.label, val: rec[rk.key], color: rk.color || '#0073E6' };
-      }).filter(function (s) { return s.val != null && s.val > 0; });
-      if (regs.length) {
-        var rTot = regs.reduce(function (a, b) { return a + b.val; }, 0) || rec.rev || 1;
-        bdReg.innerHTML = '<h3 class="bd-title">' + escHtml(CFG.bd3Title || '区域与结构分布') + ' <span>' + escHtml(label) + '</span></h3>' +
-          regs.map(function (s) {
-            var pct = ((s.val / rTot) * 100).toFixed(1);
-            return '<div style="margin-bottom:10px;">' +
-              '<div class="kv-row" style="border:none; padding:2px 0;"><span class="kv-k">' + escHtml(s.name) + '</span><span class="kv-v">' + fmtB(s.val) + ' <span style="color:var(--color-muted); font-weight:500;">(' + pct + '%)</span></span></div>' +
-              '<div class="mix-bar"><div class="mix-fill" style="width:' + pct + '%; background:' + s.color + ';"></div></div>' +
-            '</div>';
-          }).join('');
+      var regTitle = CFG.bd3Title || '区域与结构分布';
+      var regRemLabel = /终端|业务线|事业部|订阅|产品与服务/.test(regTitle) ? '其他与未分配' : '其他地区';
+      var regBase = (CFG.bd3Base && typeof rec[CFG.bd3Base] === 'number' && rec[CFG.bd3Base] > 0) ? rec[CFG.bd3Base] : rec.rev;
+      var regHtml = buildMixHtml(
+        regTitle,
+        CFG.regionKeys,
+        null,
+        regBase,
+        regRemLabel
+      );
+      if (regHtml) {
+        bdReg.innerHTML = regHtml;
       } else {
         var extraRows = [
           ['毛利率 GM%', fmtPct(rec.gm_pct)],
@@ -689,7 +735,8 @@
           ['研发率 R&D%', rec.rev && rec.rd != null ? fmtPct((rec.rd / rec.rev) * 100) : '—'],
           ['稀释 EPS', fmtEps(rec.eps)]
         ];
-        bdReg.innerHTML = '<h3 class="bd-title">' + escHtml(CFG.bd3Title || '关键比率指标') + ' <span>' + escHtml(label) + '</span></h3>' +
+        var fallbackTitle = (CFG.bd3Title && !/地理|区域|渠道|市场/.test(CFG.bd3Title)) ? CFG.bd3Title : '关键盈利与效率指标';
+        bdReg.innerHTML = '<h3 class="bd-title">' + escHtml(fallbackTitle) + ' <span>' + escHtml(label) + '</span></h3>' +
           extraRows.map(function (r) {
             return '<div class="kv-row"><span class="kv-k">' + escHtml(r[0]) + '</span><span class="kv-v">' + escHtml(r[1]) + '</span></div>';
           }).join('');
@@ -731,6 +778,7 @@
     if (revPill) revPill.textContent = '总营收 ' + fmtB(d.rev);
     if (badgesEl) badgesEl.textContent = '毛利率 ' + fmtPct(d.gm_pct) + ' · 营利率 ' + fmtPct(d.opm_pct) + ' · 净利率 ' + fmtPct(d.nim_pct);
 
+    var hasNegElim = (CFG.segmentKeys || []).some(function (sk) { return typeof d[sk.key] === 'number' && d[sk.key] < 0; });
     var streams = (CFG.segmentKeys || []).map(function (sk) {
       return { id: 's_' + sk.key, label: sk.label, val: d[sk.key] || 0, prevVal: prev ? prev[sk.key] : null, color: sk.color || '#1976d2' };
     }).filter(function (s) { return s.val > 0; });
@@ -741,7 +789,13 @@
         { id: 's_2', label: CFG.seg2Label, val: Math.max(0, d.seg2 || 0), prevVal: prev ? prev.seg2 : null, color: '#00897b' }
       ].filter(function (s) { return s.val > 0; });
     }
-    var sumStreams = streams.reduce(function (a, b) { return a + b.val; }, 0) || d.rev || 1;
+    var sumStreams = streams.reduce(function (a, b) { return a + b.val; }, 0);
+    if (!hasNegElim && d.rev > 0 && sumStreams > 0 && sumStreams < d.rev * 0.985) {
+      var gapS = d.rev - sumStreams;
+      streams.push({ id: 's_other', label: '其他业务', val: gapS, prevVal: null, color: '#94a3b8' });
+      sumStreams += gapS;
+    }
+    sumStreams = sumStreams || d.rev || 1;
     var rev = Math.max(1, d.rev || sumStreams);
     var rawGm = d.gm != null ? d.gm : (d.gm_pct != null ? (rev * d.gm_pct / 100) : (d.op_inc != null ? Math.max(0, d.op_inc) + Math.max(0, (d.rd || 0) + (d.sga || 0)) : rev * 0.5));
     var gm = Math.max(0, Math.min(rev, rawGm));
