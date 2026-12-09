@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
@@ -10,28 +10,68 @@ import Stack from '@mui/material/Stack';
 import Breadcrumbs from '@mui/material/Breadcrumbs';
 import Link from '@mui/material/Link';
 import Button from '@mui/material/Button';
+import Autocomplete from '@mui/material/Autocomplete';
+import TextField from '@mui/material/TextField';
+import InputAdornment from '@mui/material/InputAdornment';
+import SearchIcon from '@mui/icons-material/Search';
 import AssessmentOutlinedIcon from '@mui/icons-material/AssessmentOutlined';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import { getCatalog, isTenYearFinancialHub } from '../catalog';
+import { getCatalog, isTenYearFinancialHub, type CatalogEntity } from '../catalog';
 import { useAppState } from '../context/AppStateContext';
 import { TenYearFinancialCard } from '../components/TenYearFinancialCard';
 import { MONOGRAPH_CARDS_BY_FILE } from '../monographCardsData';
 import { FONT_MONO } from '../theme';
+
+interface EntityOption extends CatalogEntity {
+  reportCount: number;
+}
+
+function readCompanyFromUrl(): string {
+  return new URLSearchParams(window.location.search).get('company') || 'apple';
+}
 
 export const CompanyArchivePage: React.FC = () => {
   const { lang } = useAppState();
   const isEn = lang === 'en';
   const catalog = useMemo(() => getCatalog(), []);
 
-  const companyId = useMemo(() => {
-    const p = new URLSearchParams(window.location.search).get('company');
-    return p || 'apple';
+  const [companyId, setCompanyId] = useState<string>(readCompanyFromUrl);
+  const [searchInput, setSearchInput] = useState<string>('');
+
+  useEffect(() => {
+    const onPop = () => setCompanyId(readCompanyFromUrl());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
   }, []);
 
+  const entityOptions = useMemo<EntityOption[]>(() => {
+    const counts = new Map<string, number>();
+    catalog.reports.forEach((r) => counts.set(r.entity, (counts.get(r.entity) ?? 0) + 1));
+    return catalog.entities
+      .map((e) => ({ ...e, reportCount: counts.get(e.id) ?? 0 }))
+      .filter((e) => e.reportCount > 0);
+  }, [catalog]);
+
   const currentEntity = useMemo(
-    () => catalog.entities.find((e) => e.id === companyId) ?? catalog.entities[0],
-    [catalog.entities, companyId]
+    () => entityOptions.find((e) => e.id === companyId) ?? entityOptions[0] ?? catalog.entities[0],
+    [entityOptions, catalog.entities, companyId]
   );
+
+  useEffect(() => {
+    if (!currentEntity) return;
+    document.title = isEn
+      ? `${currentEntity.en} (${currentEntity.ticker}) Archive · Anan Research`
+      : `${currentEntity.zh} (${currentEntity.ticker}) 公司档案 · 王安安数据中心`;
+  }, [currentEntity, isEn]);
+
+  const handleSelectCompany = (entity: EntityOption | null) => {
+    if (!entity) return;
+    setCompanyId(entity.id);
+    setSearchInput('');
+    const url = new URL(window.location.href);
+    url.searchParams.set('company', entity.id);
+    window.history.pushState(null, '', `${url.pathname}?${url.searchParams.toString()}`);
+  };
 
   const entityReports = useMemo(() => {
     if (!currentEntity) return [];
@@ -49,7 +89,7 @@ export const CompanyArchivePage: React.FC = () => {
       <Card
         sx={(theme) => ({
           mb: 3.5,
-          p: { xs: 3, sm: 4 },
+          p: { xs: 2.5, sm: 4 },
           backgroundImage:
             'linear-gradient(rgba(0, 115, 230, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 115, 230, 0.05) 1px, transparent 1px)',
           backgroundSize: '28px 28px',
@@ -59,17 +99,136 @@ export const CompanyArchivePage: React.FC = () => {
           }),
         })}
       >
-        <Breadcrumbs sx={{ mb: 1.5, fontSize: '0.8rem', fontFamily: FONT_MONO }}>
-          <Link href="./index.html" underline="hover" color="text.secondary">
-            {isEn ? 'Home' : '首页'}
-          </Link>
-          <Link href="./blocks.html" underline="hover" color="text.secondary">
-            {isEn ? 'Library' : '研报库'}
-          </Link>
-          <Typography color="primary.main" sx={{ fontSize: '0.8rem', fontFamily: FONT_MONO, fontWeight: 700 }}>
-            {currentEntity?.ticker ?? companyId.toUpperCase()}
-          </Typography>
-        </Breadcrumbs>
+        <Stack
+          direction={{ xs: 'column', sm: 'row' }}
+          spacing={1.5}
+          sx={{
+            alignItems: { xs: 'stretch', sm: 'center' },
+            justifyContent: 'space-between',
+            mb: 2.25,
+          }}
+        >
+          <Breadcrumbs sx={{ fontSize: '0.8rem', fontFamily: FONT_MONO }}>
+            <Link href="./index.html" underline="hover" color="text.secondary">
+              {isEn ? 'Home' : '首页'}
+            </Link>
+            <Link href="./blocks.html" underline="hover" color="text.secondary">
+              {isEn ? 'Library' : '研报库'}
+            </Link>
+            <Typography color="primary.main" sx={{ fontSize: '0.8rem', fontFamily: FONT_MONO, fontWeight: 700 }}>
+              {currentEntity?.ticker ?? companyId.toUpperCase()}
+            </Typography>
+          </Breadcrumbs>
+
+          <Autocomplete<EntityOption>
+            id="company-archive-search"
+            options={entityOptions}
+            value={null}
+            inputValue={searchInput}
+            onInputChange={(_, newInputValue, reason) => {
+              if (reason !== 'reset') setSearchInput(newInputValue);
+            }}
+            onChange={(_, selected) => handleSelectCompany(selected)}
+            blurOnSelect
+            clearOnBlur
+            openOnFocus
+            size="small"
+            noOptionsText={isEn ? 'No matching company found' : '未找到匹配的公司或人物'}
+            getOptionKey={(opt) => opt.id}
+            isOptionEqualToValue={(a, b) => a.id === b.id}
+            getOptionLabel={(opt) => `${opt.ticker} ${isEn ? opt.en : opt.zh}`}
+            filterOptions={(options, state) => {
+              const q = state.inputValue.trim().toLowerCase();
+              if (!q) return options;
+              return options.filter((o) =>
+                `${o.ticker} ${o.zh} ${o.en} ${o.sub} ${o.id}`.toLowerCase().includes(q)
+              );
+            }}
+            renderOption={(props, option) => {
+              const { key, ...rest } = props;
+              return (
+                <Box
+                  component="li"
+                  key={key}
+                  {...rest}
+                  sx={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 1.5,
+                    py: 0.9,
+                  }}
+                >
+                  <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0, flex: 1 }}>
+                    <Box
+                      component="span"
+                      sx={{
+                        px: 0.75,
+                        py: 0.2,
+                        borderRadius: '5px',
+                        bgcolor: 'rgba(0, 115, 230, 0.1)',
+                        color: 'primary.main',
+                        fontFamily: FONT_MONO,
+                        fontWeight: 700,
+                        fontSize: '0.7rem',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {option.ticker}
+                    </Box>
+                    <Box sx={{ minWidth: 0 }}>
+                      <Typography variant="body2" noWrap sx={{ fontWeight: 700, lineHeight: 1.3 }}>
+                        {isEn ? option.en : option.zh}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block', lineHeight: 1.2 }}>
+                        {option.sub}
+                      </Typography>
+                    </Box>
+                  </Stack>
+                  <Typography
+                    variant="caption"
+                    color="text.disabled"
+                    sx={{ fontFamily: FONT_MONO, fontWeight: 600, flexShrink: 0 }}
+                  >
+                    {option.reportCount} {isEn ? 'docs' : '篇'}
+                  </Typography>
+                </Box>
+              );
+            }}
+            sx={{ width: { xs: '100%', sm: 320, md: 360 }, flexShrink: 0 }}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                placeholder={
+                  isEn
+                    ? `Search ${entityOptions.length} companies / tickers...`
+                    : `搜索切换公司 / 代码（共 ${entityOptions.length} 家）...`
+                }
+                slotProps={{
+                  ...params.slotProps,
+                  input: {
+                    ...params.slotProps.input,
+                    startAdornment: (
+                      <InputAdornment position="start" sx={{ pl: 0.5 }}>
+                        <SearchIcon fontSize="small" color="action" />
+                      </InputAdornment>
+                    ),
+                  },
+                }}
+                sx={(theme) => ({
+                  '& .MuiOutlinedInput-root': {
+                    borderRadius: '10px',
+                    backgroundColor: 'rgba(255, 255, 255, 0.92)',
+                    fontSize: '0.86rem',
+                    ...theme.applyStyles('dark', {
+                      backgroundColor: 'rgba(15, 28, 46, 0.88)',
+                    }),
+                  },
+                })}
+              />
+            )}
+          />
+        </Stack>
 
         <Stack
           direction={{ xs: 'column', md: 'row' }}
