@@ -365,6 +365,10 @@
     return ceil * mag;
   }
 
+  function isMobileViewport() {
+    return typeof window !== 'undefined' && window.innerWidth <= 720;
+  }
+
   function renderCh1Chart() {
     var grp = document.getElementById('ch1GranGroup');
     if (grp) {
@@ -373,6 +377,7 @@
       });
     }
     var isAnnual = state.ch1Gran === 'annual';
+    var isMobile = isMobileViewport();
     var qMid = Math.max(0, QUARTERS.length - 20);
     var items = isAnnual
       ? ANNUALS
@@ -396,7 +401,15 @@
     if (!el || !items.length) return;
 
     if (state.ch1View === 'rev') {
-      var W = 1100, H = 296, pad = { t: 26, r: 22, b: 36, l: 64 };
+      var W = isMobile
+        ? (isAnnual ? Math.max(680, items.length * 64 + 84) : Math.max(960, items.length * 52 + 84))
+        : 1100;
+      var H = isMobile ? 310 : 296;
+      var pad = isMobile ? { t: 32, r: 20, b: 42, l: 64 } : { t: 26, r: 22, b: 36, l: 64 };
+      var fsY = isMobile ? '12' : '11';
+      var fsVal = isMobile ? '12' : '11';
+      var fsX = isMobile ? (isAnnual ? '12.5' : '11.5') : (isAnnual ? '11.5' : '10.5');
+      var svgStyle = isMobile ? (' style="width:' + W + 'px;min-width:' + W + 'px;height:auto;"') : '';
       var cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
       var maxRaw = Math.max.apply(null, items.map(function (x) { return Math.max(0, x.rev || 0); }));
       var maxV = niceMax(maxRaw * 1.12);
@@ -405,15 +418,15 @@
       document.getElementById('ch1Title').textContent = rangeLabel + '营收结构（' + CFG.seg1Label + ' vs ' + CFG.seg2Label + '）';
       if (noteEl) noteEl.textContent = 'MUI 蓝 = ' + CFG.seg1Label + ' · 翡翠青 = ' + CFG.seg2Label + ' · 单位：' + (CFG.unitLabel || (CUR + 'B / M')) + ' · 点击柱体切换财期';
 
-      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="营收结构趋势图">';
+      var svg = '<div class="ch1-svg-scroll"><svg viewBox="0 0 ' + W + ' ' + H + '"' + svgStyle + ' role="img" aria-label="营收结构趋势图">';
       ticks.forEach(function (v) {
         var y = pad.t + ch - (v / maxV) * ch;
         svg += '<line x1="' + pad.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y.toFixed(1) + '" stroke="rgba(100,116,139,0.18)" stroke-dasharray="' + (v === 0 ? '' : '3,3') + '" />';
-        svg += '<text x="' + (pad.l - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" font-family="IBM Plex Mono,ui-monospace,monospace" fill="#64748b">' + fmtB1(v) + '</text>';
+        svg += '<text x="' + (pad.l - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="' + fsY + '" font-family="IBM Plex Mono,ui-monospace,monospace" fill="#64748b">' + fmtB1(v) + '</text>';
       });
 
       var step = cw / items.length;
-      var bw = isAnnual ? Math.min(54, step * 0.54) : Math.min(32, Math.max(10, step - 10));
+      var bw = isAnnual ? Math.min(isMobile ? 42 : 54, step * 0.56) : Math.min(32, Math.max(12, step - 10));
       items.forEach(function (it, i) {
         var cx = pad.l + i * step + step / 2;
         var x = cx - bw / 2;
@@ -435,13 +448,13 @@
         svg += '<rect x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h1.toFixed(1) + '" fill="#1976d2" />';
         if (h2 > 0.5) svg += '<rect x="' + x.toFixed(1) + '" y="' + y2.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h2.toFixed(1) + '" fill="#00897b" rx="2" />';
         if (isAnnual) {
-          svg += '<text x="' + cx.toFixed(1) + '" y="' + (y2 - 6).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="600" fill="#1976d2">' + fmtB1(it.rev) + '</text>';
+          svg += '<text x="' + cx.toFixed(1) + '" y="' + (y2 - (isMobile ? 8 : 6)).toFixed(1) + '" text-anchor="middle" font-size="' + fsVal + '" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="600" fill="#1976d2">' + fmtB1(it.rev) + '</text>';
         }
         svg += '</g></g>';
         var xLbl = fmtPeriodX(it, isAnnual);
-        svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="' + (isAnnual ? '11' : '10') + '" font-family="IBM Plex Mono,ui-monospace,monospace" fill="' + (isAnnual || it.q === 1 ? '#1976d2' : '#64748b') + '" font-weight="' + (isAnnual || it.q === 1 ? '600' : '400') + '">' + escHtml(xLbl) + '</text>';
+        svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - (isMobile ? 14 : 12)) + '" text-anchor="middle" font-size="' + fsX + '" font-family="IBM Plex Mono,ui-monospace,monospace" fill="' + (isAnnual || it.q === 1 ? '#1976d2' : '#64748b') + '" font-weight="' + (isAnnual || it.q === 1 ? '600' : '400') + '">' + escHtml(xLbl) + '</text>';
       });
-      svg += '</svg>';
+      svg += '</svg></div>';
       el.innerHTML = svg;
       el.querySelectorAll('.q-bar').forEach(function (node) {
         var id = node.getAttribute('data-id');
@@ -482,13 +495,32 @@
       var maxP = Math.ceil((rawMax + 7) / 10) * 10;
       if (maxP - minP < 30) { maxP = minP + 40; }
 
-      var W = 1100, H = 356, pad = { t: 28, r: 34, b: 54, l: 54 };
+      var W = isMobile
+        ? (isAnnual ? Math.max(680, items.length * 64 + 84) : Math.max(960, items.length * 52 + 84))
+        : 1100;
+      var H = isMobile ? 336 : 356;
+      var pad = isMobile ? { t: 34, r: 24, b: 46, l: 50 } : { t: 28, r: 34, b: 54, l: 54 };
+      var fsY = isMobile ? '12' : '11';
+      var fsMs = isMobile ? '12' : '11';
+      var msW = isMobile ? 116 : 102;
+      var msH = isMobile ? 24 : 21;
+      var fsPlain = isMobile ? '12.5' : '10.5';
+      var fsPill = isMobile ? '12' : '10.5';
+      var pillW = isMobile ? 62 : 54;
+      var pillH = isMobile ? 22 : 19;
+      var fsX = isMobile ? (isAnnual ? '12.5' : '11.5') : (isAnnual ? '11.5' : '10.5');
+      var dotR = isMobile ? 4.4 : 3.8;
+      var swGm = isMobile ? 2.8 : 2.5;
+      var swOp = isMobile ? 2.6 : 2.3;
+      var swNi = isMobile ? 2.4 : 2.2;
+      var svgStyle = isMobile ? (' style="width:' + W + 'px;min-width:' + W + 'px;height:auto;"') : '';
+
       var cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
       var baseY = pad.t + ch;
       var gmColor = '#0073E6', opmColor = '#00897B', nimColor = '#7C3AED', msColor = '#B45309';
       var milestone = CFG.marginMilestone != null ? CFG.marginMilestone : 50;
 
-      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="毛利率、营业利润率与净利率折线面积图">';
+      var svg = '<div class="ch1-svg-scroll"><svg viewBox="0 0 ' + W + ' ' + H + '"' + svgStyle + ' role="img" aria-label="毛利率、营业利润率与净利率折线面积图">';
       svg += '<defs>' +
         '<linearGradient id="gmAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + gmColor + '" stop-opacity="0.16" /><stop offset="100%" stop-color="' + gmColor + '" stop-opacity="0.01" /></linearGradient>' +
         '<linearGradient id="opmAreaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + opmColor + '" stop-opacity="0.12" /><stop offset="100%" stop-color="' + opmColor + '" stop-opacity="0.01" /></linearGradient>' +
@@ -500,16 +532,17 @@
       for (var v = minP; v <= maxP; v += stepP) {
         var y = pad.t + ch - ((v - minP) / spanP) * ch;
         if (v === milestone && milestone > minP && milestone < maxP) {
+          var msRectY = y - msH - 4;
           svg += '<line x1="' + pad.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y.toFixed(1) + '" stroke="' + msColor + '" stroke-width="1.35" stroke-dasharray="5,4" />';
-          svg += '<rect x="' + (pad.l + 10) + '" y="' + (y - 24).toFixed(1) + '" width="96" height="20" rx="6" fill="var(--mui-palette-bg-paper)" stroke="' + msColor + '" stroke-width="1.15" />';
-          svg += '<text x="' + (pad.l + 58) + '" y="' + (y - 10.5).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="700" fill="' + msColor + '">' + milestone + '.0% 里程碑</text>';
+          svg += '<rect x="' + (pad.l + 10) + '" y="' + msRectY.toFixed(1) + '" width="' + msW + '" height="' + msH + '" rx="6" fill="var(--mui-palette-bg-paper)" stroke="' + msColor + '" stroke-width="1.15" />';
+          svg += '<text x="' + (pad.l + 10 + msW / 2) + '" y="' + (msRectY + msH / 2 + 4).toFixed(1) + '" text-anchor="middle" font-size="' + fsMs + '" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="700" fill="' + msColor + '">' + milestone + '.0% 里程碑</text>';
         } else {
           svg += '<line x1="' + pad.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y.toFixed(1) + '" stroke="' + (v === 0 ? 'rgba(100,116,139,0.38)' : 'rgba(100,116,139,0.16)') + '" />';
         }
-        svg += '<text x="' + (pad.l - 10) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="10.5" font-family="IBM Plex Mono,ui-monospace,monospace" fill="' + (v === milestone ? msColor : '#64748b') + '" font-weight="' + (v === milestone ? '700' : '400') + '">' + v + '%</text>';
+        svg += '<text x="' + (pad.l - 9) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="' + fsY + '" font-family="IBM Plex Mono,ui-monospace,monospace" fill="' + (v === milestone ? msColor : '#64748b') + '" font-weight="' + (v === milestone ? '700' : '400') + '">' + v + '%</text>';
       }
 
-      var xInset = isAnnual ? 44 : 24;
+      var xInset = isAnnual ? (isMobile ? 32 : 44) : 24;
       var innerW = cw - xInset * 2;
       var stepX = innerW / Math.max(1, items.length - 1);
       var gmPts = [], opmPts = [], nimPts = [];
@@ -530,7 +563,7 @@
       if (opmCurve) svg += '<path class="area-fill-anim" d="' + opmCurve + ' L' + opmPts[opmPts.length - 1][0].toFixed(1) + ',' + baseY.toFixed(1) + ' L' + opmPts[0][0].toFixed(1) + ',' + baseY.toFixed(1) + ' Z" fill="url(#opmAreaGrad)" />';
       if (nimCurve) svg += '<path class="area-fill-anim" d="' + nimCurve + ' L' + nimPts[nimPts.length - 1][0].toFixed(1) + ',' + baseY.toFixed(1) + ' L' + nimPts[0][0].toFixed(1) + ',' + baseY.toFixed(1) + ' Z" fill="url(#nimAreaGrad)" />';
 
-      var bandW = isAnnual ? Math.min(68, stepX * 0.62) : Math.min(38, stepX * 0.78);
+      var bandW = isAnnual ? Math.min(68, stepX * 0.68) : Math.min(42, stepX * 0.8);
       var colsSvg = '', dotsSvg = '';
       items.forEach(function (it, i) {
         var x = xs[i];
@@ -554,23 +587,25 @@
           '</g></g>';
 
         var hoverPills = '';
+        var pillHalf = pillW / 2;
+        var pillTextOff = pillH / 2 + 4;
         if (okGm) {
-          var gmPillY = Math.max(pad.t + 2, yGm - 28);
-          hoverPills += '<circle cx="' + x.toFixed(1) + '" cy="' + yGm.toFixed(1) + '" r="8" fill="rgba(0,115,230,0.20)" />' +
-            '<rect x="' + (x - 26).toFixed(1) + '" y="' + gmPillY.toFixed(1) + '" width="52" height="18" rx="5" fill="' + gmColor + '" />' +
-            '<text x="' + x.toFixed(1) + '" y="' + (gmPillY + 12.5).toFixed(1) + '" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="700" fill="#fff">' + it.gm_pct.toFixed(1) + '%</text>';
+          var gmPillY = Math.max(pad.t + 2, yGm - pillH - 10);
+          hoverPills += '<circle cx="' + x.toFixed(1) + '" cy="' + yGm.toFixed(1) + '" r="8.5" fill="rgba(0,115,230,0.20)" />' +
+            '<rect x="' + (x - pillHalf).toFixed(1) + '" y="' + gmPillY.toFixed(1) + '" width="' + pillW + '" height="' + pillH + '" rx="5.5" fill="' + gmColor + '" />' +
+            '<text x="' + x.toFixed(1) + '" y="' + (gmPillY + pillTextOff).toFixed(1) + '" text-anchor="middle" font-size="' + fsPill + '" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="700" fill="#fff">' + it.gm_pct.toFixed(1) + '%</text>';
         }
         if (okOp) {
-          var opPillY = okGm ? Math.max(yGm + 8, yOp - 27) : Math.max(pad.t + 2, yOp - 28);
-          hoverPills += '<circle cx="' + x.toFixed(1) + '" cy="' + yOp.toFixed(1) + '" r="8" fill="rgba(0,137,123,0.20)" />' +
-            '<rect x="' + (x - 26).toFixed(1) + '" y="' + opPillY.toFixed(1) + '" width="52" height="18" rx="5" fill="' + opmColor + '" />' +
-            '<text x="' + x.toFixed(1) + '" y="' + (opPillY + 12.5).toFixed(1) + '" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="700" fill="#fff">' + it.opm_pct.toFixed(1) + '%</text>';
+          var opPillY = okGm ? Math.max(yGm + 8, yOp - pillH - 9) : Math.max(pad.t + 2, yOp - pillH - 10);
+          hoverPills += '<circle cx="' + x.toFixed(1) + '" cy="' + yOp.toFixed(1) + '" r="8.5" fill="rgba(0,137,123,0.20)" />' +
+            '<rect x="' + (x - pillHalf).toFixed(1) + '" y="' + opPillY.toFixed(1) + '" width="' + pillW + '" height="' + pillH + '" rx="5.5" fill="' + opmColor + '" />' +
+            '<text x="' + x.toFixed(1) + '" y="' + (opPillY + pillTextOff).toFixed(1) + '" text-anchor="middle" font-size="' + fsPill + '" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="700" fill="#fff">' + it.opm_pct.toFixed(1) + '%</text>';
         }
         if (okNi) {
-          var niPillY = Math.min(baseY - 22, yNi + 10);
-          hoverPills += '<circle cx="' + x.toFixed(1) + '" cy="' + yNi.toFixed(1) + '" r="8" fill="rgba(124,58,237,0.20)" />' +
-            '<rect x="' + (x - 26).toFixed(1) + '" y="' + niPillY.toFixed(1) + '" width="52" height="18" rx="5" fill="' + nimColor + '" />' +
-            '<text x="' + x.toFixed(1) + '" y="' + (niPillY + 12.5).toFixed(1) + '" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="700" fill="#fff">' + it.nim_pct.toFixed(1) + '%</text>';
+          var niPillY = Math.min(baseY - pillH - 4, yNi + 10);
+          hoverPills += '<circle cx="' + x.toFixed(1) + '" cy="' + yNi.toFixed(1) + '" r="8.5" fill="rgba(124,58,237,0.20)" />' +
+            '<rect x="' + (x - pillHalf).toFixed(1) + '" y="' + niPillY.toFixed(1) + '" width="' + pillW + '" height="' + pillH + '" rx="5.5" fill="' + nimColor + '" />' +
+            '<text x="' + x.toFixed(1) + '" y="' + (niPillY + pillTextOff).toFixed(1) + '" text-anchor="middle" font-size="' + fsPill + '" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="700" fill="#fff">' + it.nim_pct.toFixed(1) + '%</text>';
         }
         var topY = okGm ? yGm : (okOp ? yOp : yNi);
         var topVal = okGm ? it.gm_pct : (okOp ? it.opm_pct : it.nim_pct);
@@ -578,20 +613,20 @@
 
         dotsSvg += '<g class="' + cls + '" data-idx="' + i + '" data-id="' + escHtml(it.id) + '" data-kind="' + (isAnnual ? 'annual' : 'quarter') + '" style="cursor:pointer;">' +
           '<g class="m-hover-layer">' + hoverPills + '</g>' +
-          (okGm ? '<circle cx="' + x.toFixed(1) + '" cy="' + yGm.toFixed(1) + '" r="3.6" fill="#fff" stroke="' + gmColor + '" stroke-width="2" />' : '') +
-          (okOp ? '<circle cx="' + x.toFixed(1) + '" cy="' + yOp.toFixed(1) + '" r="3.6" fill="#fff" stroke="' + opmColor + '" stroke-width="2" />' : '') +
-          (okNi ? '<circle cx="' + x.toFixed(1) + '" cy="' + yNi.toFixed(1) + '" r="3.6" fill="#fff" stroke="' + nimColor + '" stroke-width="2" />' : '') +
-          (showPlain && topY != null ? '<text class="m-plain-lbl" x="' + x.toFixed(1) + '" y="' + (topY - 10).toFixed(1) + '" text-anchor="middle" font-size="10" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="700" fill="' + topClr + '">' + topVal.toFixed(1) + '%</text>' : '') +
+          (okGm ? '<circle cx="' + x.toFixed(1) + '" cy="' + yGm.toFixed(1) + '" r="' + dotR + '" fill="#fff" stroke="' + gmColor + '" stroke-width="2.2" />' : '') +
+          (okOp ? '<circle cx="' + x.toFixed(1) + '" cy="' + yOp.toFixed(1) + '" r="' + dotR + '" fill="#fff" stroke="' + opmColor + '" stroke-width="2.2" />' : '') +
+          (okNi ? '<circle cx="' + x.toFixed(1) + '" cy="' + yNi.toFixed(1) + '" r="' + dotR + '" fill="#fff" stroke="' + nimColor + '" stroke-width="2.2" />' : '') +
+          (showPlain && topY != null ? '<text class="m-plain-lbl" x="' + x.toFixed(1) + '" y="' + (topY - (isMobile ? 12 : 10)).toFixed(1) + '" text-anchor="middle" font-size="' + fsPlain + '" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="700" fill="' + topClr + '">' + topVal.toFixed(1) + '%</text>' : '') +
           '<rect x="' + (x - bandW / 2).toFixed(1) + '" y="' + pad.t + '" width="' + bandW.toFixed(1) + '" height="' + (ch + 32) + '" fill="transparent" />' +
-          '<text x="' + x.toFixed(1) + '" y="' + (baseY + 20) + '" text-anchor="middle" font-size="' + (isAnnual ? '11' : '10') + '" font-family="IBM Plex Mono,ui-monospace,monospace" fill="' + (isSel ? gmColor : '#64748b') + '" font-weight="' + (isSel ? '700' : '500') + '">' + escHtml(xLbl) + '</text>' +
+          '<text x="' + x.toFixed(1) + '" y="' + (baseY + (isMobile ? 24 : 20)) + '" text-anchor="middle" font-size="' + fsX + '" font-family="IBM Plex Mono,ui-monospace,monospace" fill="' + (isSel ? gmColor : '#64748b') + '" font-weight="' + (isSel ? '700' : '500') + '">' + escHtml(xLbl) + '</text>' +
         '</g>';
       });
 
       svg += colsSvg;
-      if (gmCurve) svg += '<path d="' + gmCurve + '" fill="none" stroke="' + gmColor + '" stroke-width="2.5" stroke-linecap="round" />';
-      if (opmCurve) svg += '<path d="' + opmCurve + '" fill="none" stroke="' + opmColor + '" stroke-width="2.3" stroke-linecap="round" />';
-      if (nimCurve) svg += '<path d="' + nimCurve + '" fill="none" stroke="' + nimColor + '" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="6,4" />';
-      svg += dotsSvg + '</svg>';
+      if (gmCurve) svg += '<path d="' + gmCurve + '" fill="none" stroke="' + gmColor + '" stroke-width="' + swGm + '" stroke-linecap="round" />';
+      if (opmCurve) svg += '<path d="' + opmCurve + '" fill="none" stroke="' + opmColor + '" stroke-width="' + swOp + '" stroke-linecap="round" />';
+      if (nimCurve) svg += '<path d="' + nimCurve + '" fill="none" stroke="' + nimColor + '" stroke-width="' + swNi + '" stroke-linecap="round" stroke-dasharray="6,4" />';
+      svg += dotsSvg + '</svg></div>';
       svg += '<div class="margin-legend-row">' +
         (hasGm ? '<span class="margin-legend-chip"><span class="margin-legend-dot" style="background:' + gmColor + ';"></span>综合毛利率 (GM%)</span>' : '') +
         (hasOp ? '<span class="margin-legend-chip"><span class="margin-legend-dot" style="background:' + opmColor + ';"></span>营业利润率 (OpM%)</span>' : '') +
@@ -1024,6 +1059,7 @@
   function renderRadar() {
     var el = document.getElementById('radarChart');
     if (!el || !CFG.radar) return;
+    var isMobile = isMobileViewport();
     var axes = CFG.radar.axes;
     var series = CFG.radar.series;
     var W = 440, H = 276, cx = W / 2, cy = 142, R = 82;
@@ -1045,7 +1081,7 @@
       var anchor = Math.abs(cosA) < 0.15 ? 'middle' : (cosA > 0 ? 'start' : 'end');
       var dy = sinA < -0.5 ? -4 : (sinA > 0.5 ? 12 : 4);
       svg += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="rgba(100,116,139,0.22)" />';
-      svg += '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + dy).toFixed(1) + '" text-anchor="' + anchor + '" font-size="11.5" font-weight="600" fill="#0f172a">' + escHtml(lbl) + '</text>';
+      svg += '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + dy).toFixed(1) + '" text-anchor="' + anchor + '" font-size="' + (isMobile ? '13' : '11.5') + '" font-weight="600" fill="#0f172a">' + escHtml(lbl) + '</text>';
     });
     series.forEach(function (s) {
       var pts = s.vals.map(function (v, i) { return pt(i, v / 100).map(function (c) { return c.toFixed(1); }).join(','); }).join(' ');
@@ -1132,13 +1168,17 @@
     var endBase = baseArr[Y], endBoost = boostArr[Y], extra = endBoost - endBase;
     var maxV = Math.max(endBoost, endBase) * 1.1;
 
-    var W = 620, H = 230, pad = { t: 20, r: 22, b: 32, l: 62 };
+    var isMobile = isMobileViewport();
+    var W = isMobile ? 360 : 620;
+    var H = isMobile ? 220 : 230;
+    var pad = isMobile ? { t: 20, r: 16, b: 32, l: 52 } : { t: 20, r: 22, b: 32, l: 62 };
+    var fsSim = isMobile ? '11.5' : '10.5';
     var cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="回购复利推演">';
     [0, 0.25, 0.5, 0.75, 1].forEach(function (f) {
       var yy = pad.t + ch - f * ch;
       svg += '<line x1="' + pad.l + '" y1="' + yy.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + yy.toFixed(1) + '" stroke="rgba(100,116,139,0.16)" stroke-dasharray="' + (f === 0 ? '' : '3,3') + '" />';
-      svg += '<text x="' + (pad.l - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="10" font-family="IBM Plex Mono,ui-monospace,monospace" fill="#64748b">$' + Math.round((maxV * f) / 1000) + 'k</text>';
+      svg += '<text x="' + (pad.l - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="' + fsSim + '" font-family="IBM Plex Mono,ui-monospace,monospace" fill="#64748b">$' + Math.round((maxV * f) / 1000) + 'k</text>';
     });
     var ptsBase = baseArr.map(function (v, i) { return [pad.l + (i / Y) * cw, pad.t + ch - (v / maxV) * ch]; });
     var ptsBoost = boostArr.map(function (v, i) { return [pad.l + (i / Y) * cw, pad.t + ch - (v / maxV) * ch]; });
@@ -1148,8 +1188,8 @@
     svg += '<path d="' + dBase + '" fill="none" stroke="#00897b" stroke-width="2" stroke-dasharray="5,4" />';
     svg += '<path d="' + dBoost + '" fill="none" stroke="#0073E6" stroke-width="2.6" />';
     svg += '<circle cx="' + ptsBoost[Y][0].toFixed(1) + '" cy="' + ptsBoost[Y][1].toFixed(1) + '" r="4.5" fill="#0073E6" />';
-    svg += '<text x="' + ptsBoost[0][0].toFixed(1) + '" y="' + (H - 10) + '" font-size="10" font-family="IBM Plex Mono,ui-monospace,monospace" fill="#64748b">Y0</text>';
-    svg += '<text x="' + ptsBoost[Y][0].toFixed(1) + '" y="' + (H - 10) + '" text-anchor="end" font-size="10" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="700" fill="#0073E6">Y' + Y + '</text>';
+    svg += '<text x="' + ptsBoost[0][0].toFixed(1) + '" y="' + (H - 10) + '" font-size="' + fsSim + '" font-family="IBM Plex Mono,ui-monospace,monospace" fill="#64748b">Y0</text>';
+    svg += '<text x="' + ptsBoost[Y][0].toFixed(1) + '" y="' + (H - 10) + '" text-anchor="end" font-size="' + fsSim + '" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="700" fill="#0073E6">Y' + Y + '</text>';
     svg += '</svg>';
 
     var sc = document.getElementById('simChart');
@@ -1622,6 +1662,21 @@
       target.appendChild(ripple);
       setTimeout(function () { if (ripple.parentNode) ripple.parentNode.removeChild(ripple); }, 580);
     });
+
+    // Re-render responsive SVG charts when switching between mobile and desktop viewports
+    if (window.matchMedia) {
+      var mqMobile = window.matchMedia('(max-width: 720px)');
+      var onBpChange = function () {
+        renderCh1Chart();
+        renderRadar();
+        renderSim();
+      };
+      if (mqMobile.addEventListener) {
+        mqMobile.addEventListener('change', onBpChange);
+      } else if (mqMobile.addListener) {
+        mqMobile.addListener(onBpChange);
+      }
+    }
   }
 
   /* ========================== INIT ========================== */

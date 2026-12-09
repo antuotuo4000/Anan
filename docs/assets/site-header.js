@@ -599,37 +599,62 @@
     return (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
   }
 
-  var LOGO_SVG = '<svg width="15" height="15" viewBox="0 0 16 16" fill="none"><rect x="2" y="2.5" width="4.5" height="11" rx="1.5" fill="currentColor"/><rect x="9.5" y="2.5" width="4.5" height="6.5" rx="1.5" fill="currentColor" opacity="0.72"/><circle cx="11.75" cy="11.75" r="1.75" fill="#ffffff"/></svg>';
-  var CHEV_SVG = '<svg class="sh-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>';
-  var ARROW_NE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>';
-  var SEARCH_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>';
-  var MENU_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
+  var MENU_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>';
+  var SEARCH_SVG = '<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>';
+  var TRANSLATE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12.87 15.07-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7 1.62-4.33L19.12 17h-3.24z"/></svg>';
+  var DARK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.37 5.51A7.35 7.35 0 0 0 9.1 7.5c0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27A7.014 7.014 0 0 1 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1"/></svg>';
+  var LIGHT_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 9c1.65 0 3 1.35 3 3s-1.35 3-3 3-3-1.35-3-3 1.35-3 3-3m0-2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0a.996.996 0 0 0 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>';
+  var CLOSE_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>';
+  var OPEN_NEW_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 19H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>';
+  var NAV_ICONS = {
+    home: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 5.69 5 4.5V18h-2v-6H9v6H7v-7.81zM12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></svg>',
+    fin: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 16H5V5h14zM7 10h2v7H7zm4-3h2v10h-2zm4 6h2v4h-2z"/></svg>',
+    blocks: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2m0 14H8V4h12zM10 9h8v2h-8zm0 3h4v2h-4zm0-6h8v2h-8z"/></svg>',
+    company: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 7V3H2v18h20V7zM6 19H4v-2h2zm0-4H4v-2h2zm0-4H4V9h2zm0-4H4V5h2zm4 12H8v-2h2zm0-4H8v-2h2zm0-4H8V9h2zm0-4H8V5h2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8zm-2-8h-2v2h2zm0 4h-2v2h2z"/></svg>',
+    checklist: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 7h-9v2h9zm0 8h-9v2h9zM5.54 11 2 7.46l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41zm0 8L2 15.46l1.41-1.41 2.12 2.12 4.24-4.24 1.41 1.41z"/></svg>',
+    toc: '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 9h14V7H3zm0 4h14v-2H3zm0 4h14v-2H3zm16 0h2v-2h-2zm0-10v2h2V7zm0 6h2v-2h-2z"/></svg>'
+  };
+
+  var TEN_YEAR_FILES = {
+    'drv_aapl_08.html':1,'drv_abt_07.html':1,'drv_adea_05.html':1,'drv_amat_07.html':1,'drv_amgn_05.html':1,
+    'drv_ant_08.html':1,'drv_arm_07.html':1,'drv_asml_07.html':1,'drv_asx_03.html':1,'drv_avgo_06.html':1,
+    'drv_birk_08.html':1,'drv_bit_03.html':1,'drv_brk_03.html':1,'drv_cbrs_03.html':1,'drv_ccoey_02.html':1,
+    'drv_cdns_03.html':1,'drv_chubb_03.html':1,'drv_chwy_06.html':1,'drv_cost_03.html':1,'drv_crcl_06.html':1,
+    'drv_crdo_02.html':1,'drv_crox_02.html':1,'drv_crwv_03.html':1,'drv_csco_03.html':1,'drv_cvs_03.html':1,
+    'drv_deck_02.html':1,'drv_google_12.html':1,'drv_grvy_03.html':1,'drv_ibm_02.html':1,'drv_intel_03.html':1,
+    'drv_jnj_03.html':1,'drv_klac_03.html':1,'drv_ko_02.html':1,'drv_len_03.html':1,'drv_lite_03.html':1,
+    'drv_lrcx_02.html':1,'drv_mcd_03.html':1,'drv_mchp_03.html':1,'drv_meituan_19.html':1,'drv_meta_13.html':1,
+    'drv_moutai_07.html':1,'drv_mrvl_03.html':1,'drv_msft_11.html':1,'drv_msft_12.html':1,'drv_nflx_11.html':1,
+    'drv_ntdoy_04.html':1,'drv_nvda_05.html':1,'drv_nxpi_02.html':1,'drv_on_06.html':1,'drv_onsemi_02.html':1,
+    'drv_orcl_06.html':1,'drv_pg_02.html':1,'drv_pm_03.html':1,'drv_rblx_09.html':1,'drv_rklb_13.html':1,
+    'drv_skhy_02.html':1,'drv_smfg_03.html':1,'drv_sndk_03.html':1,'drv_snps_03.html':1,'drv_sony_03.html':1,
+    'drv_stx_02.html':1,'drv_telwy_03.html':1,'drv_tem_03.html':1,'drv_ter_02.html':1,'drv_tsla_07.html':1,
+    'drv_tsmc_03.html':1,'drv_ttwo_16.html':1,'drv_txn_02.html':1,'drv_ui_07.html':1,'drv_vrsn_07.html':1,
+    'drv_wdc_07.html':1
+  };
 
   var curFile = path.split('/').pop() || 'index.html';
-  var activeHome = (!inReports && (curFile === 'index.html' || curFile === '')) ? ' is-active' : '';
-  var activeBlocks = (curFile === 'blocks.html' || curFile === 'google-executives.html') ? ' is-active' : '';
+  var activePage = 'blocks';
+  if (!inReports && (curFile === 'index.html' || curFile === '')) activePage = 'home';
+  else if (curFile === 'buffett_checklist.html') activePage = 'checklist';
+  else if (TEN_YEAR_FILES[curFile]) activePage = 'fin';
+  else if (curFile === 'google-executives.html') activePage = 'company';
 
-  // 详情页左侧 PC 端菜单按钮：三横图标 (☰)
-  var sidebarBtnHtml = isReport
-    ? '<button type="button" id="sidebarToggleBtn" class="mui-icon-btn" aria-label="切换目录侧边栏" title="展开/收起章节目录">' + MENU_SVG + '</button>'
-    : '';
-
-  // 所有页面搜索栏统一与主页保持一致（快速搜索... /）
-  var searchHtml = '<button type="button" class="sh-search-pill" id="sh-open-search">' +
-      '<span style="display:inline-flex;align-items:center;gap:6px;">' + SEARCH_SVG + '<span data-sh-zh="快速搜索..." data-sh-en="Quick search...">快速搜索...</span></span>' +
-      '<span class="sh-kbd">/</span>' +
-    '</button>';
-
-  var langHtml = isReport
-    ? '<div id="langSwitchGroup" class="mui-lang-switch" role="group" aria-label="语言切换">' +
-        '<button type="button" id="langZhBtn" class="mui-lang-btn active" data-lang="zh" aria-pressed="true">中</button>' +
-        '<button type="button" id="langEnBtn" class="mui-lang-btn" data-lang="en" aria-pressed="false">EN</button>' +
-      '</div>'
-    : '<button type="button" class="sh-lang-btn" id="sh-lang-toggle" aria-label="中英文切换">EN</button>';
+  var NAV_ITEMS = [
+    { id: 'home', zh: '首页', en: 'Home', href: base + 'index.html', icon: NAV_ICONS.home },
+    { id: 'fin', zh: '十年财报中枢', en: '10Y Financials', href: base + 'blocks.html?cat=fin', icon: NAV_ICONS.fin },
+    { id: 'blocks', zh: '全部研报', en: 'Library', href: base + 'blocks.html', icon: NAV_ICONS.blocks },
+    { id: 'company', zh: '公司与人物', en: 'Companies', href: base + 'google-executives.html?company=apple', icon: NAV_ICONS.company },
+    { id: 'checklist', zh: '巴菲特 24 条', en: 'Buffett 24', href: base + 'reports/buffett_checklist.html', icon: NAV_ICONS.checklist }
+  ];
 
   // 详情页原有脚本兼容钩子（隐藏，确保切换高管/产品/主题/语言零报错）
   var compatStubs = isReport
     ? '<div style="display:none;" aria-hidden="true">' +
+        '<div id="langSwitchGroup" class="mui-lang-switch" role="group">' +
+          '<button type="button" id="langZhBtn" class="mui-lang-btn active" data-lang="zh" aria-pressed="true">中</button>' +
+          '<button type="button" id="langEnBtn" class="mui-lang-btn" data-lang="en" aria-pressed="false">EN</button>' +
+        '</div>' +
         '<input type="search" id="quickJumpInput" autocomplete="off" /><div id="quickJumpPopover"></div>' +
         '<button type="button" id="appbarThemeBtn"><span id="appbarThemeIcon"></span><span id="appbarThemeLabel"></span></button>' +
         '<button type="button" id="appbarDensityBtn"></button>' +
@@ -641,179 +666,134 @@
   host.innerHTML = '' +
     '<div class="sh-inner">' +
       '<div class="sh-left">' +
-        sidebarBtnHtml +
+        '<button type="button" class="sh-menu-btn" id="sh-menu-open" aria-label="打开导航菜单">' + MENU_SVG + '</button>' +
         '<a href="' + base + 'index.html" class="sh-brand">' +
-          '<span class="sh-brand-mark" aria-hidden="true">' + LOGO_SVG + '</span>' +
-          '<span class="sh-brand-name brand-name" data-sh-zh="王安安" data-sh-en="Anan">王安安</span>' +
+          '<span class="sh-brand-mark" aria-hidden="true">ANAN</span>' +
+          '<span class="sh-brand-text">' +
+            '<span class="sh-brand-name brand-name" data-sh-zh="王安安数据中心" data-sh-en="Anan Research">王安安数据中心</span>' +
+            '<span class="sh-brand-sub">MUI · VALUE RESEARCH HUB</span>' +
+          '</span>' +
         '</a>' +
       '</div>' +
 
       '<nav class="sh-nav" aria-label="主导航">' +
-        '<a href="' + base + 'index.html" class="sh-nav-link' + activeHome + '" data-sh-zh="首页" data-sh-en="Home">首页</a>' +
-        '<div class="sh-nav-item">' +
-          '<button type="button" class="sh-nav-link" data-sh-dd>' +
-            '<span data-sh-zh="研究专栏" data-sh-en="Research">研究专栏</span>' + CHEV_SVG +
-          '</button>' +
-          '<div class="sh-dropdown">' +
-            '<a href="' + base + 'reports/On_11_Blockbuster_Products.html" class="sh-dd-item">' +
-              '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="公司与产品拆解" data-sh-en="Company &amp; Products">公司与产品拆解</span><span class="sh-dd-desc" data-sh-zh="昂跑 11 大爆款矩阵与 66.9% 毛利经济学" data-sh-en="On Holding 11 blockbusters &amp; 66.9% gross margin">昂跑 11 大爆款矩阵与 66.9% 毛利经济学</span></span>' +
-            '</a>' +
-            '<a href="' + base + 'reports/Google_20_Senior_Executives.single.html" class="sh-dd-item">' +
-              '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="高管全景图谱" data-sh-en="Executive Power Map">高管全景图谱</span><span class="sh-dd-desc" data-sh-zh="Alphabet 20 大核心高管权力版图与资本配置" data-sh-en="Alphabet 20 senior executives &amp; capital allocation">Alphabet 20 大核心高管权力版图与资本配置</span></span>' +
-            '</a>' +
-            '<a href="' + base + 'reports/Altria_Corporate_Culture_Analysis.html" class="sh-dd-item">' +
-              '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="企业文化与组织" data-sh-en="Culture &amp; Org">企业文化与组织</span><span class="sh-dd-desc" data-sh-zh="奥驰亚 5,900 人极简中台与 57 年股息复利" data-sh-en="Altria 5,900-staff lean hub &amp; 57-yr dividend">奥驰亚 5,900 人极简中台与 57 年股息复利</span></span>' +
-            '</a>' +
-            '<a href="' + base + 'reports/steve_jobs_1955_2011_15.html" class="sh-dd-item">' +
-              '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="领袖与投资大师档案" data-sh-en="Founders &amp; Investors">领袖与投资大师档案</span><span class="sh-dd-desc" data-sh-zh="乔布斯全栈闭环、巴菲特、芒格、段永平深度专论" data-sh-en="Jobs monograph, Buffett, Munger &amp; Duan Yongping">乔布斯全栈闭环、巴菲特、芒格、段永平深度专论</span></span>' +
-            '</a>' +
-          '</div>' +
-        '</div>' +
-
-        '<a href="' + base + 'blocks.html" class="sh-nav-link' + activeBlocks + '" data-sh-zh="研报库" data-sh-en="Blocks">研报库</a>' +
-        '<a href="' + base + 'index.html#coverage" class="sh-nav-link" data-sh-zh="研究覆盖" data-sh-en="Coverage">研究覆盖</a>' +
-        '<a href="' + base + 'index.html#principles" class="sh-nav-link" data-sh-zh="公司档案" data-sh-en="Companies">公司档案</a>' +
-
-        '<div class="sh-nav-item">' +
-          '<button type="button" class="sh-nav-link" data-sh-dd>' +
-            '<span data-sh-zh="更多档案" data-sh-en="Resources">更多档案</span>' + CHEV_SVG +
-          '</button>' +
-          '<div class="sh-dropdown">' +
-            '<a href="' + base + 'reports/drv_google_09.html" class="sh-dd-item">' +
-              '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="Google 12 大产品中枢" data-sh-en="Google 12 Products Hub">Google 12 大产品中枢</span><span class="sh-dd-desc" data-sh-zh="Search · YouTube · Cloud · Gemini 全景商业拆解" data-sh-en="Search, YouTube, Cloud &amp; Gemini interactive hub">Search · YouTube · Cloud · Gemini 全景商业拆解</span></span>' +
-            '</a>' +
-            '<a href="' + base + 'blocks.html?cat=fin" class="sh-dd-item">' +
-              '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="财报分析深度全集" data-sh-en="Financial Analysis Hub">财报分析深度全集</span><span class="sh-dd-desc" data-sh-zh="直达 149 份财报拆解与自由现金流估值页面" data-sh-en="149 uploaded financial &amp; FCF valuation breakdowns">直达 149 份财报拆解与自由现金流估值页面</span></span>' +
-            '</a>' +
-            '<a href="' + base + 'reports/drv_cost_01.html" class="sh-dd-item">' +
-              '<span class="sh-dd-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/></svg></span>' +
-              '<span class="sh-dd-text"><span class="sh-dd-title" data-sh-zh="Costco FY2026 财报拆解" data-sh-en="Costco FY2026 Deep Dive">Costco FY2026 财报拆解</span><span class="sh-dd-desc" data-sh-zh="$303.15B 全产品与服务 12 大板块深度研报中枢" data-sh-en="$303.15B 12-segment financial &amp; product hub">$303.15B 全产品与服务 12 大板块深度研报中枢</span></span>' +
-            '</a>' +
-          '</div>' +
-        '</div>' +
+        NAV_ITEMS.map(function (item) {
+          var cls = 'sh-nav-link' + (item.id === activePage ? ' is-active' : '');
+          return '<a href="' + item.href + '" class="' + cls + '" data-sh-zh="' + item.zh + '" data-sh-en="' + item.en + '">' + item.zh + '</a>';
+        }).join('') +
       '</nav>' +
 
       '<div class="sh-actions">' +
-        searchHtml +
-        langHtml +
-        '<button type="button" class="sh-mobile-btn" id="sh-mobile-search" aria-label="搜索研报">' + SEARCH_SVG + '</button>' +
-        '<button type="button" class="sh-mobile-btn" id="sh-menu-open" aria-label="打开导航菜单">' + MENU_SVG + '</button>' +
+        '<button type="button" class="sh-mobile-search-btn" id="sh-mobile-search" aria-label="搜索研报">' + SEARCH_SVG + '</button>' +
+        '<button type="button" class="sh-search-pill" id="sh-open-search">' +
+          '<span class="sh-search-pill-left">' + SEARCH_SVG + '<span data-sh-zh="搜索研报 / 公司…" data-sh-en="Search reports...">搜索研报 / 公司…</span></span>' +
+          '<span class="sh-kbd">⌘K</span>' +
+        '</button>' +
+        '<button type="button" class="sh-lang-btn" id="sh-lang-toggle" aria-label="切换语言">' +
+          '<span class="sh-lang-ico">' + TRANSLATE_SVG + '</span>' +
+          '<span id="sh-lang-label">EN</span>' +
+        '</button>' +
+        '<button type="button" class="sh-theme-btn" id="sh-theme-toggle" aria-label="切换浅色/深色模式" title="切换深色模式">' +
+          (isDark() ? LIGHT_SVG : DARK_SVG) +
+        '</button>' +
       '</div>' +
     '</div>' +
     compatStubs;
 
   function mountOverlays() {
-    var rows = [
-      [base + 'index.html', '首页', 'Home', '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/>'],
-      [base + 'blocks.html', '研报库', 'Blocks', '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M9 12h12"/>'],
-      [base + 'reports/drv_google_09.html', '谷歌 12 款核心产品中枢', 'Google 12 Products Hub', '<rect x="3" y="4" width="18" height="16" rx="2"/><line x1="12" y1="4" x2="12" y2="20"/>'],
-      [base + 'reports/Google_20_Senior_Executives.single.html', '谷歌 20 大高管图谱', 'Google 20 Executives', '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>'],
-      [base + 'reports/On_11_Blockbuster_Products.html', '昂跑 11 大爆款拆解', 'On Holding 11 Products', '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>'],
-      [base + 'reports/Altria_Corporate_Culture_Analysis.html', '奥驰亚企业文化', 'Altria Culture', '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>'],
-      [base + 'reports/steve_jobs_1955_2011_15.html', '史蒂夫·乔布斯专论', 'Steve Jobs Monograph', '<path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/>'],
-      [base + 'reports/drv_cost_01.html', 'Costco FY2026 财报', 'Costco FY2026 Report', '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>'],
-      [base + 'reports/drv_buffett_10.html', '巴菲特财报洞察', 'Buffett Financials', '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>']
-    ];
-    var fsMenu = document.createElement('div');
-    fsMenu.className = 'sh-fs-menu';
-    fsMenu.id = 'sh-fs-menu';
-    fsMenu.setAttribute('role', 'dialog');
-    fsMenu.setAttribute('aria-modal', 'true');
-    fsMenu.setAttribute('aria-hidden', 'true');
-    fsMenu.innerHTML = '' +
-      '<div class="sh-fs-top">' +
-        '<a href="' + base + 'index.html" class="sh-brand">' +
-          '<span class="sh-brand-mark" aria-hidden="true">' + LOGO_SVG + '</span>' +
-          '<span class="sh-brand-name brand-name" data-sh-zh="王安安" data-sh-en="Anan">王安安</span>' +
-        '</a>' +
-        '<div class="sh-fs-top-right">' +
-          '<button type="button" class="sh-lang-btn" id="sh-fs-lang-toggle">EN</button>' +
-          '<button type="button" class="sh-fs-close" id="sh-menu-close" aria-label="关闭导航菜单">' +
-            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>' +
-          '</button>' +
+    var hasSidebar = !!(isReport && document.getElementById('muiSidebar'));
+    var drawerBack = document.createElement('div');
+    drawerBack.className = 'sh-drawer-backdrop';
+    drawerBack.id = 'sh-drawer-backdrop';
+    drawerBack.setAttribute('aria-hidden', 'true');
+    drawerBack.innerHTML = '' +
+      '<div class="sh-drawer" role="dialog" aria-modal="true" aria-label="导航菜单">' +
+        '<div class="sh-drawer-head">' +
+          '<span class="sh-drawer-title" data-sh-zh="王安安数据中心" data-sh-en="Anan Research">王安安数据中心</span>' +
+          '<button type="button" class="sh-drawer-close" id="sh-menu-close" aria-label="关闭导航菜单">' + CLOSE_SVG + '</button>' +
         '</div>' +
-      '</div>' +
-      '<div class="sh-fs-body">' +
-        rows.map(function (r) {
-          return '<a href="' + r[0] + '" class="sh-fs-row">' +
-            '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + r[3] + '</svg>' +
-            '<span data-sh-zh="' + r[1] + '" data-sh-en="' + r[2] + '">' + r[1] + '</span>' +
-            ARROW_NE +
-          '</a>';
-        }).join('') +
-      '</div>' +
-      '<div class="sh-fs-foot">' +
-        '<a href="https://github.com/antuotuo3000/Anan" target="_blank" rel="noopener" aria-label="GitHub" class="sh-fs-gh">' +
-          '<svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1-.07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z" fill="currentColor"/></svg>' +
-        '</a>' +
-        '<p class="sh-fs-copy">© 2026 王安安数据中心.<br>All rights reserved.</p>' +
+        '<hr class="sh-drawer-divider" />' +
+        '<div class="sh-drawer-list">' +
+          NAV_ITEMS.map(function (item) {
+            var cls = 'sh-drawer-item' + (item.id === activePage ? ' is-active' : '');
+            return '<a href="' + item.href + '" class="' + cls + '">' +
+              item.icon +
+              '<span data-sh-zh="' + item.zh + '" data-sh-en="' + item.en + '">' + item.zh + '</span>' +
+            '</a>';
+          }).join('') +
+        '</div>' +
+        (hasSidebar
+          ? '<div class="sh-drawer-toc-wrap">' +
+              '<button type="button" id="sidebarToggleBtn" class="sh-drawer-item">' +
+                NAV_ICONS.toc +
+                '<span data-sh-zh="本报告章节目录与系列" data-sh-en="Report Chapters &amp; Series">本报告章节目录与系列</span>' +
+              '</button>' +
+            '</div>'
+          : '') +
       '</div>';
-    document.body.appendChild(fsMenu);
+    document.body.appendChild(drawerBack);
 
     var FALLBACK_ITEMS = [
-      { zh: '史蒂夫·乔布斯 (1955–2011) 深度商业研究报告', en: 'Steve Jobs (1955–2011) Strategic Monograph', sub: 'Apple · steve_jobs_1955_2011_15.html', kw: 'apple aapl jobs 苹果 乔布斯', href: base + 'reports/steve_jobs_1955_2011_15.html' },
-      { zh: 'Alphabet & Google 20 大核心高管全景研报', en: 'Alphabet & Google 20 Senior Executives', sub: 'Google · Google_20_Senior_Executives.single.html', kw: 'google googl alphabet 谷歌 高管', href: base + 'reports/Google_20_Senior_Executives.single.html' },
-      { zh: '昂跑 On Holding 11 大核心爆款产品研报', en: 'On Holding 11 Blockbuster Products', sub: 'On Holding · On_11_Blockbuster_Products.html', kw: 'on onon 昂跑 产品 爆款', href: base + 'reports/On_11_Blockbuster_Products.html' },
-      { zh: '奥驰亚 Altria 企业文化与组织架构研报', en: 'Altria Corporate Culture & Organization', sub: 'Altria · Altria_Corporate_Culture_Analysis.html', kw: 'altria mo 奥驰亚 文化 股息', href: base + 'reports/Altria_Corporate_Culture_Analysis.html' },
-      { zh: '研报库 · 全部研究分类与公司/名人模块', en: 'Research Blocks · All Categories & Entities', sub: 'blocks.html', kw: 'blocks 研报库 分类 公司 巴菲特 芒格 格雷厄姆 段永平 李录 林奇 马斯克', href: base + 'blocks.html' }
+      { zh: '史蒂夫·乔布斯 (1955–2011) 深度商业研究报告', en: 'Steve Jobs (1955–2011) Strategic Monograph', sub: 'Apple · steve_jobs_1955_2011_15.html', kw: 'apple aapl jobs 苹果 乔布斯', href: base + 'reports/steve_jobs_1955_2011_15.html', is10Y: false },
+      { zh: 'Alphabet & Google 20 大核心高管全景研报', en: 'Alphabet & Google 20 Senior Executives', sub: 'Google · Google_20_Senior_Executives.single.html', kw: 'google googl alphabet 谷歌 高管', href: base + 'reports/Google_20_Senior_Executives.single.html', is10Y: false },
+      { zh: '昂跑 On Holding 11 大核心爆款产品研报', en: 'On Holding 11 Blockbuster Products', sub: 'On Holding · On_11_Blockbuster_Products.html', kw: 'on onon 昂跑 产品 爆款', href: base + 'reports/On_11_Blockbuster_Products.html', is10Y: false },
+      { zh: '奥驰亚 Altria 企业文化与组织架构研报', en: 'Altria Corporate Culture & Organization', sub: 'Altria · Altria_Corporate_Culture_Analysis.html', kw: 'altria mo 奥驰亚 文化 股息', href: base + 'reports/Altria_Corporate_Culture_Analysis.html', is10Y: false },
+      { zh: '研报库 · 全部研究分类与公司/名人模块', en: 'Research Blocks · All Categories & Entities', sub: 'blocks.html', kw: 'blocks 研报库 分类 公司 巴菲特 芒格 格雷厄姆 段永平 李录 林奇 马斯克', href: base + 'blocks.html', is10Y: false }
     ];
 
-    var TEN_YEAR_FILES = {
-      'drv_aapl_08.html':1,'drv_abt_07.html':1,'drv_adea_05.html':1,'drv_amat_07.html':1,'drv_amgn_05.html':1,
-      'drv_ant_08.html':1,'drv_arm_07.html':1,'drv_asml_07.html':1,'drv_asx_03.html':1,'drv_avgo_06.html':1,
-      'drv_birk_08.html':1,'drv_bit_03.html':1,'drv_brk_03.html':1,'drv_cbrs_03.html':1,'drv_ccoey_02.html':1,
-      'drv_cdns_03.html':1,'drv_chubb_03.html':1,'drv_chwy_06.html':1,'drv_cost_03.html':1,'drv_crcl_06.html':1,
-      'drv_crdo_02.html':1,'drv_crox_02.html':1,'drv_crwv_03.html':1,'drv_csco_03.html':1,'drv_cvs_03.html':1,
-      'drv_deck_02.html':1,'drv_google_12.html':1,'drv_grvy_03.html':1,'drv_ibm_02.html':1,'drv_intel_03.html':1,
-      'drv_jnj_03.html':1,'drv_klac_03.html':1,'drv_ko_02.html':1,'drv_len_03.html':1,'drv_lite_03.html':1,
-      'drv_lrcx_02.html':1,'drv_mcd_03.html':1,'drv_mchp_03.html':1,'drv_meituan_19.html':1,'drv_meta_13.html':1,
-      'drv_moutai_07.html':1,'drv_mrvl_03.html':1,'drv_msft_11.html':1,'drv_msft_12.html':1,'drv_nflx_11.html':1,
-      'drv_ntdoy_04.html':1,'drv_nvda_05.html':1,'drv_nxpi_02.html':1,'drv_on_06.html':1,'drv_onsemi_02.html':1,
-      'drv_orcl_06.html':1,'drv_pg_02.html':1,'drv_pm_03.html':1,'drv_rblx_09.html':1,'drv_rklb_13.html':1,
-      'drv_skhy_02.html':1,'drv_smfg_03.html':1,'drv_sndk_03.html':1,'drv_snps_03.html':1,'drv_sony_03.html':1,
-      'drv_stx_02.html':1,'drv_telwy_03.html':1,'drv_tem_03.html':1,'drv_ter_02.html':1,'drv_tsla_07.html':1,
-      'drv_tsmc_03.html':1,'drv_ttwo_16.html':1,'drv_txn_02.html':1,'drv_ui_07.html':1,'drv_vrsn_07.html':1,
-      'drv_wdc_07.html':1
-    };
-
-    function getSearchItems() {
+    function getSearchCatalog() {
       var cat = window.ANAN_REPORTS_CATALOG;
       if (cat && Array.isArray(cat.reports) && cat.reports.length) {
         var entityMap = {};
+        var entitiesWith10Y = {};
         (cat.entities || []).forEach(function (e) { entityMap[e.id] = e; });
-        var list = cat.reports.map(function (r) {
+        var reports = cat.reports.map(function (r) {
           var ent = entityMap[r.entity] || {};
           var is10Y = !!TEN_YEAR_FILES[r.file];
+          if (is10Y) entitiesWith10Y[r.entity] = true;
           return {
             zh: r.zhTitle,
-            en: r.enTitle,
+            en: r.enTitle || r.zhTitle,
             sub: (ent.ticker ? ent.ticker + ' · ' : '') + (ent.zh || r.entity) + ' · ' + r.file,
             kw: (ent.zh || '') + ' ' + (ent.en || '') + ' ' + (ent.ticker || '') + ' ' + r.entity + ' ' + r.file + (is10Y ? ' 十年财报 10年财报 10y financials' : ''),
             href: base + 'reports/' + r.file,
             is10Y: is10Y
           };
         });
-        list.push({ zh: '研报库 · 全部研究分类与公司/名人模块', en: 'Research Blocks · All Categories & Entities', sub: 'blocks.html', kw: 'blocks 研报库', href: base + 'blocks.html', is10Y: false });
-        return list;
+        var entities = (cat.entities || []).map(function (e) {
+          var has10Y = !!entitiesWith10Y[e.id];
+          return {
+            id: e.id,
+            ticker: e.ticker || e.id.toUpperCase(),
+            zh: e.zh || e.id,
+            en: e.en || e.zh || e.id,
+            sub: e.sub || '',
+            has10Y: has10Y,
+            href: base + 'google-executives.html?company=' + encodeURIComponent(e.id),
+            kw: (e.id + ' ' + (e.ticker || '') + ' ' + (e.zh || '') + ' ' + (e.en || '') + ' ' + (e.sub || '') + (has10Y ? ' 十年财报 10年财报 10y financials' : '')).toLowerCase()
+          };
+        });
+        return { reports: reports, entities: entities };
       }
-      return FALLBACK_ITEMS;
+      return { reports: FALLBACK_ITEMS, entities: [] };
     }
 
+    var quickFilter = 'all';
     var cmdBack = document.createElement('div');
     cmdBack.className = 'sh-cmd-backdrop';
     cmdBack.id = 'sh-cmd-backdrop';
     cmdBack.innerHTML = '' +
-      '<div class="sh-cmd-dialog">' +
+      '<div class="sh-cmd-dialog" role="dialog" aria-modal="true" aria-label="站内搜索">' +
         '<div class="sh-cmd-bar">' +
-          SEARCH_SVG +
-          '<input type="search" id="sh-cmd-input" class="sh-cmd-input" placeholder="搜索研报、公司、投资大师…" autocomplete="off" />' +
+          '<span class="sh-cmd-bar-ico">' + SEARCH_SVG + '</span>' +
+          '<input type="search" id="sh-cmd-input" class="sh-cmd-input" placeholder="搜索研报、代码或投资大师…" autocomplete="off" />' +
+          '<button type="button" class="sh-cmd-clear" id="sh-cmd-clear" aria-label="清空搜索词">' + CLOSE_SVG + '</button>' +
           '<button type="button" class="sh-cmd-close" id="sh-cmd-close">取消</button>' +
+        '</div>' +
+        '<div class="sh-cmd-filters" id="sh-cmd-filters">' +
+          '<button type="button" class="sh-cmd-filter-chip is-active" data-filter="all" data-sh-zh="综合匹配" data-sh-en="All Results">综合匹配</button>' +
+          '<button type="button" class="sh-cmd-filter-chip" data-filter="10y" data-sh-zh="十年财报中枢 (71)" data-sh-en="10Y Financial Hubs (71)">十年财报中枢 (71)</button>' +
+          '<button type="button" class="sh-cmd-filter-chip" data-filter="entity" data-sh-zh="公司与人物档案" data-sh-en="Companies &amp; Investors">公司与人物档案</button>' +
         '</div>' +
         '<div class="sh-cmd-list" id="sh-cmd-list"></div>' +
       '</div>';
@@ -834,37 +814,68 @@
       var en = isEn();
       var term = (q || '').trim().toLowerCase();
       var listEl = document.getElementById('sh-cmd-list');
+      var clearBtn = document.getElementById('sh-cmd-clear');
+      if (clearBtn) clearBtn.classList.toggle('is-visible', Boolean(q));
       if (!listEl) return;
 
       var html = '';
-      var chapters = collectPageChapters().filter(function (c) {
-        return !term || c.text.toLowerCase().indexOf(term) !== -1;
-      });
-      if (chapters.length) {
-        html += '<div class="sh-cmd-group">' + (en ? 'Current Report Chapters' : '本报告章节目录') + '</div>';
-        html += chapters.map(function (c) {
-          return '<a class="sh-cmd-item" data-sh-anchor="1" href="' + c.href + '"><span>' + c.text + '</span>' + ARROW_NE + '</a>';
-        }).join('');
+      if (quickFilter === 'all') {
+        var chapters = collectPageChapters().filter(function (c) {
+          return !term || c.text.toLowerCase().indexOf(term) !== -1;
+        });
+        if (chapters.length) {
+          html += '<div class="sh-cmd-group">' + (en ? 'Current Report Chapters' : '本报告章节目录') + '</div>';
+          html += chapters.map(function (c) {
+            return '<a class="sh-cmd-item" data-sh-anchor="1" href="' + c.href + '"><span class="sh-cmd-main"><span class="sh-cmd-title">' + c.text + '</span></span><span class="sh-cmd-right">' + OPEN_NEW_SVG + '</span></a>';
+          }).join('');
+          html += '<div class="sh-cmd-divider"></div>';
+        }
       }
 
-      var items = getSearchItems();
-      var hits = items.filter(function (it) {
-        if (!term) return it.is10Y;
-        return (it.zh + ' ' + it.en + ' ' + it.kw + ' ' + it.sub).toLowerCase().indexOf(term) !== -1;
-      }).sort(function (a, b) {
-        return (b.is10Y ? 1 : 0) - (a.is10Y ? 1 : 0);
-      }).slice(0, term ? 30 : 12);
+      var data = getSearchCatalog();
+      var matchedEntities = [];
+      if (quickFilter !== '10y' && data.entities.length) {
+        matchedEntities = data.entities.filter(function (e) {
+          return !term || e.kw.indexOf(term) !== -1;
+        }).sort(function (a, b) {
+          return (b.has10Y ? 1 : 0) - (a.has10Y ? 1 : 0);
+        }).slice(0, quickFilter === 'entity' ? 24 : 8);
+      }
+
+      if (matchedEntities.length) {
+        html += '<div class="sh-cmd-group">' + (en ? 'Companies & Masters' : '公司与投资人档案') + '</div>';
+        html += '<div class="sh-cmd-entities">' + matchedEntities.map(function (e) {
+          var badge = e.has10Y ? '<span class="sh-cmd-entity-badge">' + (en ? '10Y' : '十年财报') + '</span>' : '';
+          return '<a class="sh-cmd-entity-chip' + (e.has10Y ? ' is-10y' : '') + '" href="' + e.href + '"><span>' + e.ticker + ' · ' + (en ? e.en : e.zh) + '</span>' + badge + '</a>';
+        }).join('') + '</div>';
+      }
+
+      var hits = [];
+      if (quickFilter !== 'entity') {
+        hits = data.reports.filter(function (it) {
+          if (quickFilter === '10y' && !it.is10Y) return false;
+          if (!term) return it.is10Y;
+          return (it.zh + ' ' + it.en + ' ' + it.kw + ' ' + it.sub).toLowerCase().indexOf(term) !== -1;
+        }).sort(function (a, b) {
+          return (b.is10Y ? 1 : 0) - (a.is10Y ? 1 : 0);
+        }).slice(0, 24);
+      }
+
+      if (matchedEntities.length && hits.length) {
+        html += '<div class="sh-cmd-divider"></div>';
+      }
+
       if (hits.length) {
-        html += '<div class="sh-cmd-group">' + (term ? (en ? 'Matching Reports' : '匹配研报与导航') : (en ? '10-Year Financial Monographs' : '十年财报全景中枢')) + '</div>';
+        html += '<div class="sh-cmd-group">' + (term ? (en ? 'Matching Reports (' + hits.length + ')' : '匹配研报（' + hits.length + '）') : (en ? 'Featured 10-Year Financial Monographs' : '精选十年财报全景中枢')) + '</div>';
         html += hits.map(function (it) {
-          var badge = it.is10Y ? '<span class="sh-tag-10y">' + (en ? '10Y Fin' : '十年财报') + '</span>' : '';
+          var badge = it.is10Y ? '<span class="sh-tag-10y">' + (en ? '10Y Financials' : '十年财报') + '</span>' : '';
           var cls = it.is10Y ? 'sh-cmd-item sh-cmd-item-10y' : 'sh-cmd-item';
-          return '<a class="' + cls + '" href="' + it.href + '"><span class="sh-cmd-main">' + (en ? it.en : it.zh) + '<small>' + it.sub + '</small></span><span class="sh-cmd-right">' + badge + ARROW_NE + '</span></a>';
+          return '<a class="' + cls + '" href="' + it.href + '"><span class="sh-cmd-main"><span class="sh-cmd-title">' + (en ? it.en : it.zh) + '</span><small>' + it.sub + '</small></span><span class="sh-cmd-right">' + badge + OPEN_NEW_SVG + '</span></a>';
         }).join('');
       }
 
       if (!html) {
-        html = '<div style="padding:18px;text-align:center;color:var(--sh-text-soft);font-size:.85rem;">' + (en ? 'No matching reports.' : '未找到匹配研报或章节') + '</div>';
+        html = '<div style="padding:36px 16px;text-align:center;color:var(--sh-text-soft);font-size:.875rem;">' + (en ? 'No matching reports found.' : '未找到匹配的研报或公司，换个关键词试试。') + '</div>';
       }
       listEl.innerHTML = html;
     }
@@ -873,26 +884,41 @@
       cmdBack.classList.toggle('is-open', open);
       document.body.style.overflow = open ? 'hidden' : '';
       if (open) {
+        quickFilter = 'all';
+        cmdBack.querySelectorAll('.sh-cmd-filter-chip').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-filter') === 'all');
+        });
         var inp = document.getElementById('sh-cmd-input');
         if (inp) {
-          inp.placeholder = isEn() ? 'Search reports, companies, investors…' : '搜索研报、公司、投资大师…';
+          var isMob = window.innerWidth < 600;
+          inp.placeholder = isMob
+            ? (isEn() ? 'Search reports, tickers, masters…' : '搜索研报、代码或投资大师…')
+            : (isEn() ? 'Search 614 reports, tickers (AAPL, NVDA, TSMC), or investors...' : '搜索 614 篇研报、代码（AAPL / MSFT / NVDA / TSMC）或投资大师…');
           inp.value = '';
           renderSearch('');
-          setTimeout(function () { inp.focus(); }, 40);
+          setTimeout(function () { inp.focus(); }, 60);
         }
         var cls = document.getElementById('sh-cmd-close');
-        if (cls) cls.textContent = isEn() ? 'Close' : '取消';
+        if (cls) {
+          if (window.innerWidth < 600) {
+            cls.textContent = isEn() ? 'Cancel' : '取消';
+          } else {
+            cls.innerHTML = CLOSE_SVG;
+          }
+          cls.setAttribute('aria-label', isEn() ? 'Close search' : '关闭搜索');
+        }
       }
     }
 
     function setMenu(open) {
-      fsMenu.classList.toggle('is-open', open);
-      fsMenu.setAttribute('aria-hidden', String(!open));
+      drawerBack.classList.toggle('is-open', open);
+      drawerBack.setAttribute('aria-hidden', String(!open));
       document.body.style.overflow = open ? 'hidden' : '';
     }
 
     function syncUI() {
       var en = isEn();
+      var dark = isDark();
       document.querySelectorAll('[data-sh-zh]').forEach(function (el) {
         el.textContent = en ? el.getAttribute('data-sh-en') : el.getAttribute('data-sh-zh');
       });
@@ -907,11 +933,16 @@
         enB.classList.toggle('active', en);
       }
 
-      var label = en ? '中' : 'EN';
+      var lLbl = document.getElementById('sh-lang-label');
+      if (lLbl) lLbl.textContent = en ? '中文' : 'EN';
       var lBtn = document.getElementById('sh-lang-toggle');
-      var fsLBtn = document.getElementById('sh-fs-lang-toggle');
-      if (lBtn) lBtn.textContent = label;
-      if (fsLBtn) fsLBtn.textContent = label;
+      if (lBtn) lBtn.setAttribute('title', en ? '切换中文' : 'Switch to English');
+
+      var tBtn = document.getElementById('sh-theme-toggle');
+      if (tBtn) {
+        tBtn.innerHTML = dark ? LIGHT_SVG : DARK_SVG;
+        tBtn.setAttribute('title', dark ? '切换浅色模式' : '切换深色模式');
+      }
     }
 
     var userInteracted = false;
@@ -981,7 +1012,7 @@
       });
     }
 
-    function applyThemeState(next) {
+    function applyThemeState(next, persist) {
       if (next !== 'dark' && next !== 'light' && next !== 'paper') return;
       var muiScheme = next === 'dark' ? 'dark' : 'light';
       var lightB = document.getElementById('sideThemeLightBtn') || document.getElementById('sideLightBtn');
@@ -996,7 +1027,7 @@
       }
       document.documentElement.setAttribute('data-theme', next);
       document.documentElement.setAttribute('data-mui-color-scheme', muiScheme);
-      if (!isPreview) {
+      if (persist !== false && !isPreview) {
         safeSet('anan_theme', muiScheme);
         safeSet('mui-mode', muiScheme);
       }
@@ -1011,10 +1042,9 @@
       }, 20);
     }
 
-    // Unified Sidebar Toggle: handles Template B natively + desktop collapse fallback for templates that only toggle mobile .open
+    // Report TOC Sidebar Toggle (mounted inside mobile Drawer so navbar stays 1:1 with homepage)
     var sideToggleBtn = document.getElementById('sidebarToggleBtn');
     if (sideToggleBtn) {
-      var isTemplateB = !!(document.getElementById('btnToggleSidebar') || document.getElementById('sidebarToggle'));
       var bd = document.getElementById('portalDetailBackdrop') || document.getElementById('drawerBackdrop');
       if (!bd) {
         bd = document.createElement('div');
@@ -1027,41 +1057,25 @@
         if (sb) sb.classList.remove('open');
       });
       sideToggleBtn.addEventListener('click', function () {
-        var beforeAttr = document.documentElement.getAttribute('data-sidebar-collapsed');
-        var beforeBody = document.body.classList.contains('sidebar-collapsed');
-        if (window.innerWidth <= 1080) {
-          var willOpen = !document.body.classList.contains('portal-detail-drawer');
-          document.body.classList.toggle('portal-detail-drawer', willOpen);
-          document.body.classList.toggle('drawer-open', willOpen);
-          var sb = document.getElementById('muiSidebar');
-          if (sb) sb.classList.toggle('open', willOpen);
-          return;
-        }
-        if (isTemplateB) {
-          var c = beforeAttr === '1';
-          if (c) { document.documentElement.removeAttribute('data-sidebar-collapsed'); document.body.classList.remove('sidebar-collapsed'); }
-          else { document.documentElement.setAttribute('data-sidebar-collapsed', '1'); document.body.classList.add('sidebar-collapsed'); }
-          setTimeout(syncReportWidth, 40);
-          return;
-        }
-        // Fallback for Template A pages whose own click handler only toggles mobile drawer
-        setTimeout(function () {
-          var afterAttr = document.documentElement.getAttribute('data-sidebar-collapsed');
-          var afterBody = document.body.classList.contains('sidebar-collapsed');
-          if (afterAttr === beforeAttr && afterBody === beforeBody) {
-            var c = afterAttr === '1';
-            if (c) { document.documentElement.removeAttribute('data-sidebar-collapsed'); document.body.classList.remove('sidebar-collapsed'); }
-            else { document.documentElement.setAttribute('data-sidebar-collapsed', '1'); document.body.classList.add('sidebar-collapsed'); }
-            setTimeout(syncReportWidth, 40);
-          }
-        }, 0);
+        setMenu(false);
+        var willOpen = !document.body.classList.contains('portal-detail-drawer');
+        document.body.classList.toggle('portal-detail-drawer', willOpen);
+        document.body.classList.toggle('drawer-open', willOpen);
+        var sb = document.getElementById('muiSidebar');
+        if (sb) sb.classList.toggle('open', willOpen);
       });
     }
 
     var lBtn = document.getElementById('sh-lang-toggle');
     if (lBtn) lBtn.addEventListener('click', toggleLang);
-    var fsLBtn = document.getElementById('sh-fs-lang-toggle');
-    if (fsLBtn) fsLBtn.addEventListener('click', toggleLang);
+
+    var tBtn = document.getElementById('sh-theme-toggle');
+    if (tBtn) {
+      tBtn.addEventListener('click', function () {
+        userInteracted = true;
+        applyThemeState(isDark() ? 'light' : 'dark', true);
+      });
+    }
 
     var openSearch = document.getElementById('sh-open-search');
     if (openSearch) openSearch.addEventListener('click', function () { setSearch(true); });
@@ -1069,6 +1083,30 @@
     if (mobSearch) mobSearch.addEventListener('click', function () { setSearch(true); });
     var closeSearch = document.getElementById('sh-cmd-close');
     if (closeSearch) closeSearch.addEventListener('click', function () { setSearch(false); });
+    var clearSearch = document.getElementById('sh-cmd-clear');
+    if (clearSearch) {
+      clearSearch.addEventListener('click', function () {
+        var inp = document.getElementById('sh-cmd-input');
+        if (inp) {
+          inp.value = '';
+          renderSearch('');
+          inp.focus();
+        }
+      });
+    }
+    var filterBar = document.getElementById('sh-cmd-filters');
+    if (filterBar) {
+      filterBar.addEventListener('click', function (e) {
+        var chip = e.target.closest('[data-filter]');
+        if (!chip) return;
+        quickFilter = chip.getAttribute('data-filter') || 'all';
+        filterBar.querySelectorAll('[data-filter]').forEach(function (b) {
+          b.classList.toggle('is-active', b === chip);
+        });
+        var inp = document.getElementById('sh-cmd-input');
+        renderSearch(inp ? inp.value : '');
+      });
+    }
     cmdBack.addEventListener('click', function (e) {
       if (e.target === cmdBack) { setSearch(false); return; }
       if (e.target.closest('[data-sh-anchor]')) setSearch(false);
@@ -1080,29 +1118,16 @@
     var closeBtn = document.getElementById('sh-menu-close');
     if (openBtn) openBtn.addEventListener('click', function () { setMenu(true); });
     if (closeBtn) closeBtn.addEventListener('click', function () { setMenu(false); });
+    drawerBack.addEventListener('click', function (e) {
+      if (e.target === drawerBack) setMenu(false);
+    });
 
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { setMenu(false); setSearch(false); document.body.classList.remove('portal-detail-drawer'); }
+      if (e.key === 'Escape') { setMenu(false); setSearch(false); document.body.classList.remove('portal-detail-drawer', 'drawer-open'); }
       if ((e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) &&
           !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')) {
         e.preventDefault();
         setSearch(true);
-      }
-    });
-
-    host.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-sh-dd]');
-      if (btn) {
-        e.preventDefault();
-        var item = btn.closest('.sh-nav-item');
-        var wasOpen = item.classList.contains('is-open');
-        host.querySelectorAll('.sh-nav-item.is-open').forEach(function (n) { n.classList.remove('is-open'); });
-        if (!wasOpen) item.classList.add('is-open');
-      }
-    });
-    document.addEventListener('click', function (e) {
-      if (!e.target.closest('#anan-site-header .sh-nav-item')) {
-        host.querySelectorAll('.sh-nav-item.is-open').forEach(function (n) { n.classList.remove('is-open'); });
       }
     });
 
@@ -1129,17 +1154,8 @@
     }
 
     function syncReportWidth() {
-      if (!isReport || window.innerWidth <= 720) {
-        host.style.removeProperty('--sh-max-w');
-        return;
-      }
-      var shell = document.querySelector('.layout-shell, .shell');
-      if (!shell) return;
-      var cs = window.getComputedStyle(shell);
-      var padL = parseFloat(cs.paddingLeft) || 0;
-      var padR = parseFloat(cs.paddingRight) || 0;
-      var w = Math.round(shell.getBoundingClientRect().width - padL - padR);
-      if (w > 400) host.style.setProperty('--sh-max-w', w + 'px');
+      // Keep navbar container width fixed at 1200px (1:1 with homepage Container maxWidth="lg")
+      host.style.removeProperty('--sh-max-w');
     }
 
     // 5-Column Numbered Series Collection Widget inside #muiSidebar (#companySubfolderHub)
@@ -1569,15 +1585,16 @@
         }
         syncReportWidth();
       }
+      if (userInteracted) return;
+      var persistedTheme = safeGet('anan_theme', '') || safeGet('mui-mode', '');
       var targetTheme = (isPreview && (qTheme === 'dark' || qTheme === 'light' || qTheme === 'paper'))
         ? qTheme
-        : getSystemTheme();
+        : ((persistedTheme === 'dark' || persistedTheme === 'light') ? persistedTheme : getSystemTheme());
       desiredTheme = targetTheme;
       var curTheme = document.documentElement.getAttribute('data-theme') || 'light';
       if (curTheme !== targetTheme || (isReport && phase === 'tick0')) {
-        applyThemeState(targetTheme);
+        applyThemeState(targetTheme, false);
       }
-      if (userInteracted) return;
       var curLang = isEn() ? 'en' : 'zh';
       var enB = document.getElementById('langEnBtn');
       var zhB = document.getElementById('langZhBtn');
@@ -1594,8 +1611,10 @@
 
     function handleSystemThemeChange() {
       if (isPreview && (qTheme === 'dark' || qTheme === 'light' || qTheme === 'paper')) return;
+      var persistedTheme = safeGet('anan_theme', '') || safeGet('mui-mode', '');
+      if (persistedTheme === 'dark' || persistedTheme === 'light') return;
       desiredTheme = getSystemTheme();
-      applyThemeState(desiredTheme);
+      applyThemeState(desiredTheme, false);
     }
     if (darkMql) {
       if (typeof darkMql.addEventListener === 'function') {
@@ -1609,6 +1628,9 @@
       if (!ev || isPreview) return;
       if (ev.key === 'anan_lang' && (ev.newValue === 'en' || ev.newValue === 'zh')) {
         applyLangState(ev.newValue, false);
+      }
+      if ((ev.key === 'anan_theme' || ev.key === 'mui-mode') && (ev.newValue === 'dark' || ev.newValue === 'light')) {
+        applyThemeState(ev.newValue, false);
       }
     });
 

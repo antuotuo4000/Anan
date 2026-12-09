@@ -4,6 +4,7 @@ import DialogContent from '@mui/material/DialogContent';
 import Box from '@mui/material/Box';
 import InputBase from '@mui/material/InputBase';
 import IconButton from '@mui/material/IconButton';
+import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 import List from '@mui/material/List';
@@ -11,6 +12,8 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
 import Divider from '@mui/material/Divider';
 import Stack from '@mui/material/Stack';
+import { useTheme } from '@mui/material/styles';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import SearchIcon from '@mui/icons-material/Search';
 import CloseIcon from '@mui/icons-material/Close';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
@@ -24,6 +27,8 @@ import { FONT_MONO } from '../theme';
 
 export const CommandSearchDialog: React.FC = () => {
   const { searchOpen, setSearchOpen, lang } = useAppState();
+  const theme = useTheme();
+  const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
   const [query, setQuery] = useState('');
   const [quickFilter, setQuickFilter] = useState<'all' | '10y' | 'entity'>('all');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -90,17 +95,30 @@ export const CommandSearchDialog: React.FC = () => {
     <Dialog
       open={searchOpen}
       onClose={() => setSearchOpen(false)}
+      fullScreen={isMobile}
       maxWidth="sm"
       fullWidth
       slotProps={{
         paper: {
-          sx: {
-            borderRadius: '16px',
-            overflow: 'hidden',
-            mt: { xs: 2, sm: 8 },
-            verticalAlign: 'top',
-            backgroundImage: 'none',
-          },
+          sx: isMobile
+            ? {
+                borderRadius: 0,
+                m: 0,
+                width: '100%',
+                height: ['100vh', '100dvh'],
+                maxHeight: '100dvh',
+                display: 'flex',
+                flexDirection: 'column',
+                overflow: 'hidden',
+                backgroundImage: 'none',
+              }
+            : {
+                borderRadius: '16px',
+                overflow: 'hidden',
+                mt: 8,
+                verticalAlign: 'top',
+                backgroundImage: 'none',
+              },
         },
       }}
     >
@@ -108,9 +126,11 @@ export const CommandSearchDialog: React.FC = () => {
         sx={{
           display: 'flex',
           alignItems: 'center',
-          gap: 1.25,
+          gap: 1,
           px: 2,
-          py: 1.5,
+          pt: isMobile ? 'calc(env(safe-area-inset-top, 0px) + 12px)' : 1.5,
+          pb: 1.5,
+          flexShrink: 0,
           borderBottom: '1px solid',
           borderColor: 'divider',
         }}
@@ -121,19 +141,64 @@ export const CommandSearchDialog: React.FC = () => {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={
-            isEn
-              ? 'Search 614 reports, tickers (AAPL, NVDA, TSMC), or investors...'
-              : '搜索 614 篇研报、代码（AAPL / MSFT / NVDA / TSMC）或投资大师…'
+            isMobile
+              ? isEn
+                ? 'Search reports, tickers, masters…'
+                : '搜索研报、代码或投资大师…'
+              : isEn
+                ? 'Search 614 reports, tickers (AAPL, NVDA, TSMC), or investors...'
+                : '搜索 614 篇研报、代码（AAPL / MSFT / NVDA / TSMC）或投资大师…'
           }
           fullWidth
-          sx={{ fontSize: '0.95rem', fontWeight: 500 }}
+          inputProps={{ type: 'search', autoComplete: 'off' }}
+          sx={{
+            fontSize: isMobile ? '1rem' : '0.95rem',
+            fontWeight: 500,
+            '& input::-webkit-search-cancel-button': { display: 'none' },
+          }}
         />
-        <IconButton size="small" onClick={() => setSearchOpen(false)} aria-label="Close search">
-          <CloseIcon fontSize="small" />
-        </IconButton>
+        {query && (
+          <IconButton
+            size="small"
+            onClick={() => {
+              setQuery('');
+              inputRef.current?.focus();
+            }}
+            aria-label={isEn ? 'Clear query' : '清空搜索词'}
+            sx={{ color: 'text.secondary' }}
+          >
+            <CloseIcon sx={{ fontSize: 18 }} />
+          </IconButton>
+        )}
+        {isMobile ? (
+          <Button
+            size="small"
+            onClick={() => setSearchOpen(false)}
+            aria-label={isEn ? 'Close search' : '关闭搜索'}
+            sx={{
+              minWidth: 'auto',
+              px: 1.25,
+              py: 0.75,
+              color: 'text.primary',
+              fontSize: '0.92rem',
+              fontWeight: 600,
+              flexShrink: 0,
+            }}
+          >
+            {isEn ? 'Cancel' : '取消'}
+          </Button>
+        ) : (
+          <IconButton
+            size="small"
+            onClick={() => setSearchOpen(false)}
+            aria-label={isEn ? 'Close search' : '关闭搜索'}
+          >
+            <CloseIcon fontSize="small" />
+          </IconButton>
+        )}
       </Box>
 
-      <Box sx={{ px: 2, py: 1.2, borderBottom: '1px solid', borderColor: 'divider' }}>
+      <Box sx={{ px: 2, py: 1.2, flexShrink: 0, borderBottom: '1px solid', borderColor: 'divider' }}>
         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
           <Chip
             label={isEn ? 'All Results' : '综合匹配'}
@@ -161,7 +226,16 @@ export const CommandSearchDialog: React.FC = () => {
         </Stack>
       </Box>
 
-      <DialogContent sx={{ p: 0, maxHeight: 460 }}>
+      <DialogContent
+        sx={{
+          p: 0,
+          pb: isMobile ? 'calc(env(safe-area-inset-bottom, 0px) + 20px)' : 0,
+          maxHeight: isMobile ? 'none' : 460,
+          flex: isMobile ? 1 : undefined,
+          overflowY: 'auto',
+          WebkitOverflowScrolling: 'touch',
+        }}
+      >
         {matchedEntities.length > 0 && quickFilter !== '10y' && (
           <Box sx={{ p: 1.5 }}>
             <Typography
