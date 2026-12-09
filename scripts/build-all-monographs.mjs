@@ -1033,8 +1033,16 @@ ${sidebarKpisHtml}
 
   <main class="page-shell">
     <div class="masthead">
-      <div><span class="masthead-strong">${esc(cfg.exchange)}</span> · 期刊专论双栏研究台 · 官方全量财报审计</div>
-      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;"><span>周期：<span class="masthead-strong">${esc(cfg.periodLabel)}</span>（${cfg.quarters.length} 期 · ${cfg.annuals.length} 年度视角）</span><button class="btn-text" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景</button></div>
+      <div class="masthead-group">
+        <span class="masthead-chip masthead-chip-primary">${esc(cfg.exchange)}</span>
+        <span class="masthead-chip masthead-chip-neutral">期刊专论双栏研究台</span>
+        <span class="masthead-chip masthead-chip-success">官方全量财报审计</span>
+      </div>
+      <div class="masthead-group">
+        <span class="masthead-chip masthead-chip-period"><span class="masthead-chip-label">周期</span>${esc(cfg.periodLabel)}</span>
+        <span class="masthead-chip masthead-chip-neutral">${cfg.quarters.length} 期 · ${cfg.annuals.length} 年度视角</span>
+        <button class="btn-text" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景</button>
+      </div>
     </div>
 
     <!-- Chapter 00: Hero 7:5 + Audited Ledger -->
