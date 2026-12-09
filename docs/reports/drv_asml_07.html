@@ -1,2408 +1,448 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-mui-color-scheme="light" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ASML Holding N.V. (NASDAQ: ASML) · 十年39季财报全周期深度分析中心 | 2017–2026 Q3</title>
-<style>
-/* ==========================================================================
-   WARM ARCHIVAL EDITORIAL MONOGRAPH OVER MUI DESIGN SYSTEM (1:1 REPLICA)
-   Zero External CDN · Self-Contained · Light/Dark & ZH/EN Bilingual
-   ========================================================================== */
-:root, [data-theme="light"] {
-  --bg-canvas: #F5F2EB;
-  --bg-paper: #FDFCF9;
-  --bg-elevated: #FAF8F4;
-  --bg-subtle: #EDE8DE;
-  --bg-hover: #E6E0D3;
-  --ink-primary: #171614;
-  --ink-secondary: #434039;
-  --ink-muted: #767166;
-  --border-hairline: rgba(23, 22, 20, 0.11);
-  --border-strong: rgba(23, 22, 20, 0.22);
-  --accent-primary: #8B1E2E;
-  --accent-primary-soft: rgba(139, 30, 46, 0.09);
-  --accent-primary-border: rgba(139, 30, 46, 0.28);
-  --accent-success: #1E5641;
-  --accent-success-soft: rgba(30, 86, 65, 0.10);
-  --accent-warning: #9A6721;
-  --accent-warning-soft: rgba(154, 103, 33, 0.11);
-  --accent-error: #A62626;
-  --accent-error-soft: rgba(166, 38, 38, 0.10);
-  --accent-slate: #354F63;
-  --accent-slate-soft: rgba(53, 79, 99, 0.11);
-  --shadow-card: 0 1px 2px rgba(23, 22, 20, 0.04), 0 4px 14px rgba(23, 22, 20, 0.03);
-  --shadow-float: 0 6px 24px rgba(23, 22, 20, 0.09);
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --font-serif: Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", serif;
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
-}
-
-[data-theme="dark"] {
-  --bg-canvas: #121110;
-  --bg-paper: #1B1A17;
-  --bg-elevated: #23211D;
-  --bg-subtle: #2A2722;
-  --bg-hover: #332F29;
-  --ink-primary: #F2EEE6;
-  --ink-secondary: #C7C0B3;
-  --ink-muted: #938C7F;
-  --border-hairline: rgba(242, 238, 230, 0.11);
-  --border-strong: rgba(242, 238, 230, 0.24);
-  --accent-primary: #DE6876;
-  --accent-primary-soft: rgba(222, 104, 118, 0.14);
-  --accent-primary-border: rgba(222, 104, 118, 0.36);
-  --accent-success: #52B18B;
-  --accent-success-soft: rgba(82, 177, 139, 0.14);
-  --accent-warning: #D8A452;
-  --accent-warning-soft: rgba(216, 164, 82, 0.14);
-  --accent-error: #E57373;
-  --accent-error-soft: rgba(229, 115, 115, 0.14);
-  --accent-slate: #7FA5C2;
-  --accent-slate-soft: rgba(127, 165, 194, 0.15);
-  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.32);
-  --shadow-float: 0 10px 32px rgba(0, 0, 0, 0.50);
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; font-size: 15px; }
-body {
-  margin: 0;
-  background: var(--bg-canvas);
-  color: var(--ink-primary);
-  font-family: var(--font-sans);
-  line-height: 1.62;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-
-/* Reading Progress Bar */
-#readingProgressBar {
-  position: fixed;
-  top: 0; left: 0;
-  width: 0%; height: 2.5px;
-  background: var(--accent-primary);
-  z-index: 1200;
-  transition: width 80ms linear;
-}
-
-/* Sticky Floating Site Header */
-#anan-site-header {
-  position: sticky;
-  top: 10px;
-  z-index: 1000;
-  max-width: 1520px;
-  margin: 10px auto 0;
-  padding: 0 16px;
-}
-.header-inner {
-  height: 58px;
-  background: color-mix(in srgb, var(--bg-paper) 92%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  padding: 0 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.header-left, .header-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.brand-link {
-  display: flex; align-items: center; gap: 10px;
-  text-decoration: none; color: var(--ink-primary);
-  font-weight: 700; letter-spacing: -0.01em;
-}
-.brand-badge {
-  width: 30px; height: 30px; border-radius: 7px;
-  background: var(--accent-primary); color: #FDFCF9;
-  display: grid; place-items: center;
-  font-family: var(--font-serif); font-size: 15px; font-weight: 700;
-  flex-shrink: 0;
-}
-.brand-title { font-family: var(--font-serif); font-size: 15px; white-space: nowrap; }
-.brand-sub {
-  font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);
-  border-left: 1px solid var(--border-strong); padding-left: 10px; white-space: nowrap;
-}
-.header-nav { display: flex; align-items: center; gap: 4px; }
-.header-nav a {
-  text-decoration: none; color: var(--ink-secondary);
-  font-size: 13px; font-weight: 500;
-  padding: 6px 10px; border-radius: var(--radius-sm);
-  transition: background 140ms, color 140ms; white-space: nowrap;
-}
-.header-nav a:hover { background: var(--bg-subtle); color: var(--ink-primary); }
-
-/* MUI-style Buttons & Chips */
-.mui-icon-btn, .mui-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-elevated); color: var(--ink-primary);
-  border-radius: var(--radius-sm);
-  cursor: pointer; font-family: var(--font-sans); font-size: 12.5px; font-weight: 600;
-  padding: 6px 11px; transition: all 140ms ease; white-space: nowrap;
-}
-.mui-icon-btn { width: 34px; height: 34px; padding: 0; }
-.mui-icon-btn:hover, .mui-btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
-.mui-btn-primary {
-  background: var(--accent-primary); color: #FDFCF9; border-color: var(--accent-primary);
-}
-.mui-btn-primary:hover { filter: brightness(1.08); background: var(--accent-primary); }
-.mui-btn-sm { padding: 4px 9px; font-size: 12px; }
-
-.mui-chip {
-  display: inline-flex; align-items: center; gap: 5px;
-  padding: 3px 9px; border-radius: 999px;
-  font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-  border: 1px solid var(--border-hairline);
-  background: var(--bg-subtle); color: var(--ink-secondary);
-  white-space: nowrap;
-}
-.mui-chip.accent { background: var(--accent-primary-soft); color: var(--accent-primary); border-color: var(--accent-primary-border); }
-.mui-chip.success { background: var(--accent-success-soft); color: var(--accent-success); border-color: color-mix(in srgb, var(--accent-success) 30%, transparent); }
-.mui-chip.warning { background: var(--accent-warning-soft); color: var(--accent-warning); border-color: color-mix(in srgb, var(--accent-warning) 30%, transparent); }
-.mui-chip.slate { background: var(--accent-slate-soft); color: var(--accent-slate); border-color: color-mix(in srgb, var(--accent-slate) 30%, transparent); }
-
-/* Layout Shell */
-.layout-shell {
-  max-width: 1560px;
-  margin: 18px auto 64px;
-  padding: 0 16px;
-  display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: 28px;
-  align-items: start;
-}
-.layout-shell.sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
-.layout-shell.sidebar-collapsed #muiSidebar { display: none; }
-
-/* Left Sticky Sidebar */
-#muiSidebar {
-  position: sticky;
-  top: 82px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  max-height: calc(100vh - 96px);
-  overflow-y: auto;
-  padding-right: 2px;
-}
-.mui-card {
-  background: var(--bg-paper);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  padding: 18px 20px;
-}
-.sidebar-card { padding: 15px 16px; }
-.sidebar-overline {
-  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
-  letter-spacing: 0.08em; text-transform: uppercase;
-  color: var(--accent-primary); margin-bottom: 6px;
-}
-.sidebar-title {
-  font-family: var(--font-serif); font-size: 17px; font-weight: 700;
-  line-height: 1.25; margin: 0 0 4px;
-}
-.sidebar-sub { font-size: 12px; color: var(--ink-muted); margin: 0 0 12px; }
-.sidebar-kpi-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-  padding-top: 10px; border-top: 1px solid var(--border-hairline);
-}
-.sidebar-kpi-item .k-lbl { font-size: 10.5px; color: var(--ink-muted); display: block; }
-.sidebar-kpi-item .k-val {
-  font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink-primary);
-}
-
-.toc-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
-.toc-link {
-  display: flex; align-items: center; gap: 9px;
-  padding: 7px 10px; border-radius: var(--radius-sm);
-  text-decoration: none; color: var(--ink-secondary); font-size: 12.8px; font-weight: 500;
-  border-left: 2.5px solid transparent; transition: all 140ms;
-}
-.toc-link .toc-num { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); width: 20px; }
-.toc-link:hover { background: var(--bg-subtle); color: var(--ink-primary); }
-.toc-link.active {
-  background: var(--accent-primary-soft); color: var(--accent-primary);
-  border-left-color: var(--accent-primary); font-weight: 700;
-}
-.toc-link.active .toc-num { color: var(--accent-primary); }
-.tool-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
-.tool-stack .mui-btn { justify-content: flex-start; width: 100%; }
-
-/* Main Content Stack */
-.main-content { display: flex; flex-direction: column; gap: 26px; min-width: 0; }
-
-/* Quarter / Year Hub Switcher Banner */
-.ip-hub-banner {
-  background: var(--bg-paper);
-  border: 1px solid var(--border-hairline);
-  border-top: 3px solid var(--accent-primary);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  padding: 16px 20px;
-}
-.hub-top-row {
-  display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
-}
-.hub-left-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.hub-hint { font-size: 12.5px; color: var(--ink-muted); }
-.hub-nav-controls { display: flex; align-items: center; gap: 6px; }
-
-.q-matrix-grid-10 {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 8px;
-}
-.fy-col {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  padding: 6px;
-  display: flex; flex-direction: column; gap: 5px;
-}
-.fy-head-btn {
-  width: 100%; border: 1px solid transparent; background: var(--bg-subtle);
-  color: var(--ink-primary); border-radius: 4px; padding: 4px 2px;
-  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
-  cursor: pointer; transition: all 130ms; text-align: center;
-}
-.fy-head-btn:hover { background: var(--bg-hover); }
-.fy-head-btn.active { background: var(--accent-primary); color: #FDFCF9; }
-.q-pills-2x2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
-.q-pill {
-  border: 1px solid var(--border-hairline); background: var(--bg-paper);
-  color: var(--ink-secondary); border-radius: 4px; padding: 3px 0;
-  font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
-  cursor: pointer; transition: all 130ms; text-align: center;
-}
-.q-pill:hover:not(:disabled) { border-color: var(--accent-primary); color: var(--accent-primary); }
-.q-pill.active { background: var(--accent-primary); color: #FDFCF9; border-color: var(--accent-primary); }
-.q-pill:disabled {
-  opacity: 0.45; cursor: not-allowed; background: var(--bg-subtle);
-  border-style: dashed; color: var(--ink-muted);
-}
-
-/* Hero Card */
-.hero-card { padding: 26px 28px; position: relative; }
-.hero-status-strip { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.mono-overline {
-  font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
-  letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-primary);
-  margin-bottom: 8px;
-}
-.hero-h1 {
-  font-family: var(--font-serif); font-size: clamp(25px, 2.7vw, 35px);
-  line-height: 1.22; letter-spacing: -0.015em; margin: 0 0 12px; font-weight: 700;
-}
-.gradient-accent { color: var(--accent-primary); }
-.hero-lead {
-  font-size: 14.8px; color: var(--ink-secondary); max-width: 96ch; margin: 0 0 22px;
-}
-.cite-link {
-  color: var(--accent-primary); text-decoration: none;
-  border-bottom: 1px dotted var(--accent-primary-border); font-weight: 600;
-}
-.cite-link:hover { border-bottom-style: solid; }
-
-/* Grids */
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-
-.thesis-card {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  padding: 15px 16px;
-}
-.thesis-card h4 {
-  margin: 0 0 6px; font-family: var(--font-serif); font-size: 15px; color: var(--ink-primary);
-}
-.thesis-card p { margin: 0; font-size: 13px; color: var(--ink-secondary); line-height: 1.55; }
-
-.hero-kpi-strip {
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 2px solid var(--ink-primary);
-}
-.kpi-cell {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  padding: 13px 15px;
-}
-.kpi-label {
-  font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);
-  text-transform: uppercase; letter-spacing: 0.04em;
-}
-.kpi-value {
-  font-family: var(--font-mono); font-size: 24px; font-weight: 800;
-  color: var(--ink-primary); margin: 4px 0 3px; letter-spacing: -0.02em;
-}
-.kpi-delta { font-size: 12px; font-weight: 600; color: var(--accent-success); }
-.kpi-delta.warn { color: var(--accent-warning); }
-.kpi-delta.neg { color: var(--accent-error); }
-
-/* Chapter Header */
-.chapter-card { padding: 24px 26px; }
-.chapter-header {
-  display: flex; align-items: flex-end; justify-content: space-between;
-  flex-wrap: wrap; gap: 12px;
-  padding-bottom: 14px; margin-bottom: 18px;
-  border-bottom: 1px solid var(--border-hairline);
-}
-.chapter-num {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-  color: var(--accent-primary); letter-spacing: 0.1em; text-transform: uppercase;
-}
-.chapter-title {
-  font-family: var(--font-serif); font-size: 22px; font-weight: 700;
-  margin: 3px 0 0; line-height: 1.25;
-}
-.chapter-sub { font-size: 13px; color: var(--ink-muted); margin: 4px 0 0; }
-
-/* Chart Toolbar & Canvas Container */
-.chart-box {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  padding: 14px 16px;
-}
-.chart-toolbar {
-  display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
-}
-.seg-tabs {
-  display: inline-flex; background: var(--bg-subtle);
-  padding: 3px; border-radius: var(--radius-sm); gap: 3px;
-}
-.seg-tab {
-  border: none; background: transparent; color: var(--ink-secondary);
-  padding: 5px 11px; border-radius: 4px; font-size: 12px; font-weight: 600;
-  cursor: pointer; transition: all 130ms;
-}
-.seg-tab.active {
-  background: var(--bg-paper); color: var(--ink-primary);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-}
-.chart-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-.legend-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  border: 1px solid var(--border-hairline); background: var(--bg-paper);
-  color: var(--ink-secondary); border-radius: 999px;
-  padding: 3px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer;
-}
-.legend-btn.off { opacity: 0.42; text-decoration: line-through; }
-.legend-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
-
-.canvas-wrap { position: relative; width: 100%; height: 320px; }
-.canvas-wrap.sm { height: 250px; }
-.canvas-wrap.radar { height: 340px; }
-.canvas-wrap.bars { height: 310px; }
-canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
-
-.chart-tooltip {
-  position: absolute; pointer-events: none; z-index: 20;
-  background: var(--bg-paper); color: var(--ink-primary);
-  border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-float); padding: 9px 12px;
-  font-size: 12px; min-width: 180px; display: none;
-}
-.tt-title { font-family: var(--font-mono); font-weight: 700; margin-bottom: 5px; border-bottom: 1px solid var(--border-hairline); padding-bottom: 4px; }
-.tt-row { display: flex; justify-content: space-between; gap: 14px; margin: 2px 0; font-family: var(--font-mono); font-size: 11.5px; }
-
-/* Insight Cards */
-.insight-card {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  padding: 15px 17px;
-}
-.insight-card h4 { margin: 0 0 6px; font-family: var(--font-serif); font-size: 15.5px; }
-.insight-card p { margin: 0; font-size: 13.2px; color: var(--ink-secondary); }
-.insight-stat { font-family: var(--font-mono); font-size: 12px; color: var(--accent-primary); font-weight: 700; margin-bottom: 6px; }
-
-/* Radar Split (Chapter 02) */
-.grid-radar { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 20px; align-items: start; }
-.pillar-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.pillar-card {
-  text-align: left; width: 100%;
-  background: var(--bg-elevated); border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm); padding: 14px 15px; cursor: pointer;
-  transition: all 140ms; font-family: var(--font-sans);
-}
-.pillar-card:hover { border-color: var(--border-strong); background: var(--bg-subtle); }
-.pillar-card.active {
-  border-color: var(--accent-primary); background: var(--accent-primary-soft);
-}
-.pillar-score {
-  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-  color: var(--accent-primary); margin-bottom: 4px;
-}
-.pillar-card h4 { margin: 0 0 5px; font-family: var(--font-serif); font-size: 14.5px; color: var(--ink-primary); }
-.pillar-card p { margin: 0; font-size: 12.5px; color: var(--ink-secondary); line-height: 1.5; }
-
-.mui-alert {
-  margin-top: 14px;
-  background: var(--accent-slate-soft);
-  border: 1px solid color-mix(in srgb, var(--accent-slate) 28%, transparent);
-  border-left: 3.5px solid var(--accent-slate);
-  border-radius: var(--radius-sm);
-  padding: 12px 15px;
-  font-size: 13px; color: var(--ink-primary);
-}
-.mui-alert.burgundy {
-  background: var(--accent-primary-soft);
-  border-color: var(--accent-primary-border);
-  border-left-color: var(--accent-primary);
-}
-
-/* Chapter 03: Annual Summary & Linked DataGrid Split */
-.annual-collapse-wrap { margin-bottom: 18px; }
-.table-scroll { width: 100%; overflow-x: auto; border: 1px solid var(--border-hairline); border-radius: var(--radius-sm); }
-table.mui-table {
-  width: 100%; border-collapse: collapse; font-size: 12.5px;
-  background: var(--bg-paper);
-}
-table.mui-table th {
-  position: sticky; top: 0; z-index: 2;
-  background: var(--bg-subtle); color: var(--ink-secondary);
-  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
-  text-align: right; padding: 9px 10px;
-  border-bottom: 1px solid var(--border-strong); white-space: nowrap;
-}
-table.mui-table th:first-child, table.mui-table td:first-child { text-align: left; }
-table.mui-table td {
-  padding: 8px 10px; text-align: right;
-  font-family: var(--font-mono); font-size: 12px;
-  border-bottom: 1px solid var(--border-hairline); white-space: nowrap;
-}
-table.mui-table tbody tr { cursor: pointer; transition: background 110ms; }
-table.mui-table tbody tr:hover { background: var(--bg-subtle); }
-table.mui-table tbody tr.selected { background: var(--accent-primary-soft); font-weight: 700; }
-.num-pos { color: var(--accent-success); }
-.num-neg { color: var(--accent-error); }
-
-.datagrid-toolbar {
-  display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
-}
-.mui-input {
-  background: var(--bg-elevated); color: var(--ink-primary);
-  border: 1px solid var(--border-hairline); border-radius: var(--radius-sm);
-  padding: 6px 11px; font-size: 12.8px; min-width: 220px; outline: none;
-}
-.mui-input:focus { border-color: var(--accent-primary); }
-
-.q-linked-split {
-  display: grid;
-  grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.38fr);
-  gap: 18px;
-  align-items: start;
-}
-.q-linked-chart-card {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  padding: 15px 16px;
-}
-.q-linked-meta-strip {
-  display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-  margin: 10px 0 12px;
-}
-.meta-mini {
-  background: var(--bg-paper); border: 1px solid var(--border-hairline);
-  border-radius: 5px; padding: 7px 10px;
-}
-.meta-mini .m-k { font-size: 10.5px; color: var(--ink-muted); display: block; }
-.meta-mini .m-v { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; }
-.q-linked-table-wrap {
-  max-height: 495px; overflow: auto;
-  border: 1px solid var(--border-hairline); border-radius: var(--radius-sm);
-}
-
-/* Chapter 04: Simulator */
-.sim-panel {
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm);
-  padding: 16px 18px;
-}
-.sim-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-.slider-row { margin-bottom: 11px; }
-.slider-head { display: flex; justify-content: space-between; font-size: 12.2px; margin-bottom: 4px; }
-.slider-head span:last-child { font-family: var(--font-mono); font-weight: 700; color: var(--accent-primary); }
-input[type="range"] { width: 100%; accent-color: var(--accent-primary); cursor: pointer; }
-.sim-switch-row {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 8px 10px; background: var(--bg-paper);
-  border: 1px solid var(--border-hairline); border-radius: 6px;
-  font-size: 12.2px; margin-bottom: 12px;
-}
-.sim-readouts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
-.sim-box {
-  background: var(--bg-paper); border: 1px solid var(--border-hairline);
-  border-radius: 5px; padding: 8px 10px; text-align: center;
-}
-.sim-box .s-k { font-size: 10.5px; color: var(--ink-muted); display: block; }
-.sim-box .s-v { font-family: var(--font-mono); font-size: 15px; font-weight: 800; color: var(--ink-primary); }
-
-/* Chapter 05: Era Cards */
-.era-card {
-  text-align: left; width: 100%;
-  background: var(--bg-elevated); border: 1px solid var(--border-hairline);
-  border-top: 3px solid var(--accent-slate);
-  border-radius: var(--radius-sm); padding: 14px 15px; cursor: pointer;
-  transition: transform 140ms, border-color 140ms; font-family: var(--font-sans);
-}
-.era-card:hover { transform: translateY(-2px); border-top-color: var(--accent-primary); }
-.era-period { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-primary); }
-.era-card h4 { margin: 5px 0 6px; font-family: var(--font-serif); font-size: 15px; color: var(--ink-primary); }
-.era-card p { margin: 0 0 8px; font-size: 12.5px; color: var(--ink-secondary); }
-.era-jump { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-slate); }
-
-/* Chapter 06: Checklist */
-.progress-track {
-  width: 100%; height: 8px; border-radius: 999px;
-  background: var(--bg-subtle); overflow: hidden; margin-bottom: 16px;
-}
-.progress-fill {
-  height: 100%; width: 0%; background: var(--accent-success);
-  transition: width 220ms ease;
-}
-.checklist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.check-item {
-  display: flex; align-items: flex-start; gap: 10px;
-  background: var(--bg-elevated); border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm); padding: 12px 14px; cursor: pointer;
-}
-.check-item input { margin-top: 3px; accent-color: var(--accent-success); width: 16px; height: 16px; flex-shrink: 0; }
-.check-item strong { display: block; font-size: 13.2px; margin-bottom: 3px; }
-.check-item span { display: block; font-size: 12px; color: var(--ink-secondary); }
-
-/* Chapter 07: SEC Filings Grid */
-.sec-grid-2 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
-.sec-card {
-  display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-  background: var(--bg-elevated); border: 1px solid var(--border-hairline);
-  border-radius: var(--radius-sm); padding: 13px 14px;
-  text-decoration: none; color: var(--ink-primary); transition: border-color 140ms;
-}
-.sec-card:hover { border-color: var(--accent-primary); }
-.sec-form { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-primary); }
-.sec-name { font-weight: 700; font-size: 13px; line-height: 1.35; }
-.sec-date { font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted); }
-
-/* Search Modal */
-.modal-backdrop {
-  position: fixed; inset: 0; z-index: 1500;
-  background: rgba(18, 17, 16, 0.56);
-  display: none; align-items: flex-start; justify-content: center;
-  padding: 80px 16px 24px;
-}
-.modal-backdrop.open { display: flex; }
-.modal-dialog {
-  width: 100%; max-width: 560px;
-  background: var(--bg-paper); border: 1px solid var(--border-strong);
-  border-radius: var(--radius-md); box-shadow: var(--shadow-float); overflow: hidden;
-}
-.modal-head {
-  display: flex; align-items: center; gap: 10px; padding: 12px 14px;
-  border-bottom: 1px solid var(--border-hairline);
-}
-.modal-head input { flex: 1; border: none; background: transparent; color: var(--ink-primary); font-size: 14px; outline: none; }
-.modal-results { max-height: 360px; overflow-y: auto; padding: 8px; }
-.modal-item {
-  width: 100%; text-align: left; border: none; background: transparent;
-  color: var(--ink-primary); padding: 9px 11px; border-radius: 6px;
-  display: flex; justify-content: space-between; align-items: center;
-  cursor: pointer; font-size: 13px;
-}
-.modal-item:hover { background: var(--bg-subtle); }
-
-footer.site-footer {
-  max-width: 1560px; margin: 0 auto 48px; padding: 18px 20px;
-  border-top: 1px solid var(--border-hairline);
-  font-size: 12px; color: var(--ink-muted);
-  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-}
-
-/* Responsive */
-@media (max-width: 1220px) {
-  .q-matrix-grid-10 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .q-linked-split, .grid-radar { grid-template-columns: 1fr; }
-  .sec-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 960px) {
-  .layout-shell { grid-template-columns: 1fr; }
-  #muiSidebar { position: static; max-height: none; }
-  .header-nav, .brand-sub { display: none; }
-  .grid-2, .grid-3, .grid-4, .checklist-grid, .pillar-grid { grid-template-columns: 1fr; }
-}
-@media print {
-  #anan-site-header, #muiSidebar, #ipHubSwitcher, #readingProgressBar { display: none !important; }
-  .layout-shell { display: block; max-width: 100%; margin: 0; padding: 0; }
-  .mui-card { box-shadow: none; break-inside: avoid; margin-bottom: 16px; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>阿斯麦 (ASML) 十年财报全景深度研究 · FY17–FY26 | 王安安研究</title>
+  <meta name="description" content="阿斯麦 (ASML) 2017Q1 — 2026Q3 全量财报全景深度分析与复利模型" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/site-header.css" />
   <link rel="stylesheet" href="../assets/report-sidebar.css" />
+  <link rel="stylesheet" href="../assets/mui-monograph.css" />
   <script src="../assets/reports-catalog.js"></script>
-  <style id="ananAdaptGuard">
-    header#anan-site-header { display: block !important; max-width: none !important; }
-    #muiSidebar.mui-sidebar .sb-card,
-    #muiSidebar.mui-sidebar .sb-brand-card {
-      background: var(--rs-bg) !important;
-      border: 1px solid var(--rs-border) !important;
-      border-radius: var(--radius-lg, 8px) !important;
-      padding: 16px !important;
-      box-shadow: var(--rs-shadow) !important;
-    }
-    #muiSidebar.mui-sidebar .nav-divider {
-      height: 1px;
-      background: var(--rs-divider, var(--divider));
-      margin: 12px 0;
-    }
-    #muiSidebar.mui-sidebar #tocNavList {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    #muiSidebar.mui-sidebar #tocNavList a {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 9px;
-      border-radius: 5px;
-      font-size: 0.8rem;
-      color: var(--rs-text-sub, var(--text-secondary));
-      text-decoration: none;
-      transition: background-color 0.14s ease, color 0.14s ease;
-    }
-    #muiSidebar.mui-sidebar #tocNavList a:hover {
-      background: var(--rs-bg-hover);
-      color: var(--rs-text);
-    }
-    #muiSidebar.mui-sidebar #tocNavList a.active {
-      background: var(--rs-blue-bg);
-      color: var(--rs-blue-dark);
-      font-weight: 700;
-    }
-    @media (max-width: 1023px) {
-      .layout-shell { grid-template-columns: minmax(0, 1fr) !important; }
-    }
-  </style>
 </head>
 <body>
-  <div id="portalDetailBackdrop" aria-hidden="true"></div>
-<div id="readingProgressBar"></div>
+<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
 
-<!-- Sticky Floating Header -->
-  <header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
-  <script src="../assets/site-header.js"></script>
+<header id="anan-site-header" class="mui-appbar" data-page-type="report"></header>
+<script src="../assets/site-header.js"></script>
 
-<div class="layout-shell" id="layoutShell">
-  <!-- Left Sticky Sidebar -->
-  <aside id="muiSidebar" aria-label="Report Navigation and KPIs" class="mui-sidebar">
-    <div class="mui-card sidebar-card">
-      <div class="sidebar-overline">ASML · 10Y / 39Q HUB</div>
-      <h2 class="sidebar-title" id="sbTitle">十年全景 (FY17–FY26 Q3)</h2>
-      <p class="sidebar-sub" id="sbSubtitle">US GAAP · 欧元百万 (€M) · 截至 2026-09-27</p>
-      <div class="sidebar-kpi-grid">
-        <div class="sidebar-kpi-item">
-          <span class="k-lbl" data-zh="净销售额" data-en="Net Sales">净销售额</span>
-          <span class="k-val" id="sbRev">€32.67B</span>
-        </div>
-        <div class="sidebar-kpi-item">
-          <span class="k-lbl" data-zh="毛利率" data-en="Gross Mgn">毛利率</span>
-          <span class="k-val" id="sbGm">52.8%</span>
-        </div>
-        <div class="sidebar-kpi-item">
-          <span class="k-lbl" data-zh="净利润" data-en="Net Income">净利润</span>
-          <span class="k-val" id="sbNi">€9.61B</span>
-        </div>
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<div class="docs-shell">
+  <aside class="mui-sidebar" id="muiSidebar" aria-label="研报导航侧边栏">
+    <div class="sidebar-series-card">
+      <div class="co-side-nav" id="companySubfolderHub"></div>
+    </div>
+
+    <div class="sidebar-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <div class="sidebar-title">ASML 阿斯麦</div>
+        <span class="era-tag" style="font-size:10.5px; padding:2px 8px;">官方核验</span>
+      </div>
+      <div class="sidebar-sub">FY17–FY26 · 39 期财报全景研究台</div>
+      <div class="sidebar-kpis">
+        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">10年累计营收</span><span class="sidebar-kpi-v">€203.73B</span></div>
+        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 毛利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-primary-main);">55.0%</span></div>
+        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 营利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-secondary-main);">39.6%</span></div>
+        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">巴菲特 24 条核查</span><span class="sidebar-kpi-v" id="sideWbCount">23 / 24</span></div>
       </div>
     </div>
 
-    <div class="mui-card sidebar-card">
-      
-      <div class="co-side-nav" id="companySubfolderHub"></div>
-      <div class="nav-divider"></div>
-<div class="sidebar-overline" data-zh="章节导航" data-en="CHAPTER INDEX">章节导航</div>
-      <ul class="toc-list" id="tocNavList">
-        <li><a class="toc-link active" href="#sec-00"><span class="toc-num">00</span><span data-zh="核心论点与关键指标" data-en="Executive Thesis & KPIs">核心论点与关键指标</span></a></li>
-        <li><a class="toc-link" href="#sec-01"><span class="toc-num">01</span><span data-zh="营收结构与盈利轨迹" data-en="Revenue & Margin Trajectory">营收结构与盈利轨迹</span></a></li>
-        <li><a class="toc-link" href="#sec-02"><span class="toc-num">02</span><span data-zh="物理垄断护城河雷达" data-en="Moat & 5-Axis Radar">物理垄断护城河雷达</span></a></li>
-        <li><a class="toc-link" href="#sec-03"><span class="toc-num">03</span><span data-zh="10年39季完整财务库" data-en="10Y / 39Q Full DataGrid">10年39季完整财务库</span></a></li>
-        <li><a class="toc-link" href="#sec-04"><span class="toc-num">04</span><span data-zh="经营杠杆与回购复利" data-en="Leverage & Buyback Sim">经营杠杆与回购复利</span></a></li>
-        <li><a class="toc-link" href="#sec-05"><span class="toc-num">05</span><span data-zh="四大周期与标志季度" data-en="4 Eras & Case Studies">四大周期与标志季度</span></a></li>
-        <li><a class="toc-link" href="#sec-06"><span class="toc-num">06</span><span data-zh="机构尽调六项核查" data-en="6-Point DD Checklist">机构尽调六项核查</span></a></li>
-        <li><a class="toc-link" href="#sec-07"><span class="toc-num">07</span><span data-zh="会计口径与SEC档案" data-en="Methodology & SEC Filings">会计口径与SEC档案</span></a></li>
+    <div class="sidebar-card">
+      <div class="nav-group-label">章节目录 · ON THIS PAGE</div>
+      <ul class="side-nav-list" id="sideNavList">
+        <li><button class="side-nav-btn active" onclick="jumpTo('sec-00', this)" type="button"><span class="side-nav-idx">00</span>核心摘要与审计总账</button></li>
+        <li><button class="side-nav-btn" onclick="jumpTo('sec-01', this)" type="button"><span class="side-nav-idx">01</span>营收盈利曲线与桑基图</button></li>
+        <li><button class="side-nav-btn" onclick="jumpTo('sec-02', this)" type="button"><span class="side-nav-idx">02</span>五维质量评分与支柱</button></li>
+        <li><button class="side-nav-btn" onclick="jumpTo('sec-03', this)" type="button"><span class="side-nav-idx">03</span>多年年度财报总账</button></li>
+        <li><button class="side-nav-btn" onclick="jumpTo('sec-04', this)" type="button"><span class="side-nav-idx">04</span>复利推演与多空博弈</button></li>
+        <li><button class="side-nav-btn" onclick="jumpTo('sec-05', this)" type="button"><span class="side-nav-idx">05</span>十年四纪元演进史</button></li>
+        <li><button class="side-nav-btn" onclick="jumpTo('sec-06', this)" type="button"><span class="side-nav-idx">06</span>巴菲特 24 条核查清单</button></li>
+        <li><button class="side-nav-btn" onclick="jumpTo('sec-07', this)" type="button"><span class="side-nav-idx">07</span>官方原始财报索引</button></li>
       </ul>
     </div>
 
-    <div class="mui-card sidebar-card sidebar-actions">
-      <div class="sidebar-overline" data-zh="阅读与导出工具" data-en="TOOLS & EXPORT">阅读与导出工具</div>
-      <div class="tool-stack">
-        <button class="mui-btn" id="btnSidebarTheme">◐ <span data-zh="切换日间 / 夜间模式" data-en="Toggle Light / Dark">切换日间 / 夜间模式</span></button>
-        <button class="mui-btn" id="btnExportHtml">⬇ <span data-zh="导出单文件 HTML 快照" data-en="Export HTML Snapshot">导出单文件 HTML 快照</span></button>
-        <button class="mui-btn" id="btnPrintPdf">⎙ <span data-zh="打印 / 另存为 PDF" data-en="Print / Save PDF">打印 / 另存为 PDF</span></button>
+    <div class="sidebar-card">
+      <div class="nav-group-label">外观与导出 · TOOLS</div>
+      <div class="side-theme-group" id="sideThemeGroup">
+        <button class="side-theme-opt active" data-theme-set="light" type="button">☀ 浅色</button>
+        <button class="side-theme-opt" data-theme-set="dark" type="button">☾ 深色</button>
+      </div>
+      <div class="side-tool-grid">
+        <button class="side-tool-btn" id="sideBtnPrint" type="button">打印 / PDF</button>
+        <button class="side-tool-btn" id="sideBtnBrief" type="button">导出摘要</button>
       </div>
     </div>
   </aside>
 
-  <!-- Main Content -->
-  <main class="main-content">
-    <!-- Top 10-Year 39-Quarter Matrix Switcher -->
-    <section id="ipHubSwitcher" class="ip-hub-banner" aria-label="Fiscal Year and Quarter Switcher">
-      <div class="hub-top-row">
-        <div class="hub-left-meta">
-          <span class="mui-chip accent" id="hubModeChip">十年全景 · 10Y OVERVIEW</span>
-          <span class="hub-hint" id="hubHintText">点击下方任意财年或季度胶囊，实时切换顶部核心指标、侧栏与图表聚焦（2026 Q4 预计 2027-01 发布，已标注官方指引）</span>
+  <main class="page-shell">
+    <div class="monograph-toolbar">
+      <div class="monograph-toolbar-left">
+        <span class="brand-mark">ASML</span>
+        <div class="mui-crumbs">
+          <span class="mui-crumbs-sub">MUI 数据中心 /</span>
+          <strong>10Y Monograph</strong>
         </div>
-        <div class="hub-nav-controls">
-          <button class="mui-btn mui-btn-sm" id="btnPrevQ">← <span data-zh="上一季" data-en="Prev Q">上一季</span></button>
-          <button class="mui-btn mui-btn-sm mui-btn-primary" id="btnOverviewMode" data-zh="十年全景" data-en="10Y Overview">十年全景</button>
-          <button class="mui-btn mui-btn-sm" id="btnNextQ"><span data-zh="下一季" data-en="Next Q">下一季</span> →</button>
-        </div>
+        <span class="brand-pill" id="topActivePill">跨周期全景 · FY17–FY26</span>
+        <button class="btn-text" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景</button>
       </div>
-      <div class="q-matrix-grid-10" id="qMatrixGrid"></div>
-    </section>
-
-    <!-- Chapter 00: Hero Card -->
-    <section id="sec-00" class="mui-card hero-card">
-      <div class="hero-status-strip">
-        <span class="mui-chip accent">NASDAQ: ASML · EURONEXT: ASML</span>
-        <span class="mui-chip success">SEC CIK 0000937966 · US GAAP (€M)</span>
-        <span class="mui-chip slate" id="heroPeriodBadge">FY2017 Q1 – FY2026 Q3 (39 实报季)</span>
-        <span class="mui-chip warning">2026 Q4 指引 €14.2–15.2B · 全年指引 €44–45B</span>
+      <div class="monograph-toolbar-right">
+        <div class="quick-search-wrap">
+          <span class="quick-search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+          <input class="quick-search-input" id="quickJumpInput" type="text" placeholder="快速跳转章节或财年…" autocomplete="off" />
+          <span class="quick-search-kbd">/</span>
+          <div class="quick-jump-popover" id="quickJumpPopover"></div>
+        </div>
+        <button class="btn-outline" id="btnPrint" type="button">打印 / PDF</button>
+        <button class="btn-accent" id="btnOpenBrief" type="button">导出晨报摘要</button>
       </div>
-      <div class="mono-overline" id="heroOverline">ARCHIVAL EQUITY MONOGRAPH · SEMICONDUCTOR LITHOGRAPHY MONOPOLY</div>
-      <h1 class="hero-h1" id="heroTitle">
-        阿斯麦（ASML）十年全周期财报解析：<span class="gradient-accent">从 DUV 领跑者到 High-NA EUV 物理垄断</span>
-      </h1>
-      <p class="hero-lead" id="heroLead">
-        2017–2025 财年间，ASML 年度净销售额由 €89.63 亿跃升至 €326.67 亿（8 年复合增速 17.5%），US GAAP 毛利率从 44.9% 阶梯式扩张至 52.8%；进入 2026 财年前三季度（9M YTD），在 AI 算力基建与 2nm/HBM 扩产浪潮驱动下，营收已达 €297.55 亿、Q3 单季营收突破 €116.62 亿、毛利率创历史新高 57.5%、净利润 €49.60 亿。数据全部溯源至 <a class="cite-link" href="https://investor.asml.com/static-files/d310262b-d037-485d-83b5-92c93cc462f0" target="_blank" rel="noopener">ASML Q3 2026 US GAAP 财报</a> 与 <a class="cite-link" href="https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm" target="_blank" rel="noopener">SEC Form 20-F</a>。
-      </p>
+    </div>
 
-      <div class="grid-3">
-        <div class="thesis-card">
-          <h4 data-zh="01 · EUV 100% 物理垄断与 High-NA 放量" data-en="01 · 100% EUV Monopoly & High-NA Ramp">01 · EUV 100% 物理垄断与 High-NA 放量</h4>
-          <p data-zh="全球唯一量产 13.5nm EUV 与 0.55 NA High-NA（EXE:5200）光刻系统的企业。2025 年 EUV 营收达 €116.0 亿（48 台，含 4 台 High-NA），2026 TTM 进一步升至 €136.3 亿，单台 High-NA 均价超 €3.5 亿。" data-en="Sole global producer of 13.5nm EUV and 0.55 NA High-NA (EXE:5200) lithography systems. FY25 EUV sales hit €11.60B (48 units incl. 4 EXE), climbing to €13.63B TTM in 2026.">全球唯一量产 13.5nm EUV 与 0.55 NA High-NA（EXE:5200）光刻系统的企业。2025 年 EUV 营收达 €116.0 亿（48 台，含 4 台 High-NA），2026 TTM 进一步升至 €136.3 亿，单台 High-NA 均价超 €3.5 亿。</p>
-        </div>
-        <div class="thesis-card">
-          <h4 data-zh="02 · 装机管理服务（IBM）高毛利飞轮" data-en="02 · Installed Base Management Flywheel">02 · 装机管理服务（IBM）高毛利飞轮</h4>
-          <p data-zh="装机服务与现场升级收入（IBM）由 2017 年 €25.38 亿增至 2025 年 €81.93 亿，2026 9M 已达 €85.38 亿（Q3 单季 €32.89 亿，占比 28.2%），高毛利软件/产率升级平滑了设备资本开支周期。" data-en="Installed Base Management (IBM) expanded from €2.54B in FY17 to €8.19B in FY25, and €8.54B in 9M 2026 alone (Q3 €3.29B, 28.2% share), cushioning cyclical system demand.">装机服务与现场升级收入（IBM）由 2017 年 €25.38 亿增至 2025 年 €81.93 亿，2026 9M 已达 €85.38 亿（Q3 单季 €32.89 亿，占比 28.2%），高毛利软件/产率升级平滑了设备资本开支周期。</p>
-        </div>
-        <div class="thesis-card">
-          <h4 data-zh="03 · 负营运资本与持续注销式回购" data-en="03 · Advance Deposits & Share Cancellation">03 · 负营运资本与持续注销式回购</h4>
-          <p data-zh="依托 €388 亿在手订单与客户预付款（2026 Q3 经营现金流单季 €117.98 亿），ASML 十年间将稀释股本从 4.30 亿股缩减至 3.835 亿股，并在 2026 年初启动新一轮 €120 亿回购计划（至 2028 年底）。" data-en="Backed by €38.8B year-end backlog and customer prepayments (Q3 2026 OCF €11.80B), ASML shrank diluted shares from 430M to 383.5M and launched a new €12B buyback program through 2028.">依托 €388 亿在手订单与客户预付款（2026 Q3 经营现金流单季 €117.98 亿），ASML 十年间将稀释股本从 4.30 亿股缩减至 3.835 亿股，并在 2026 年初启动新一轮 €120 亿回购计划（至 2028 年底）。</p>
-        </div>
-      </div>
+    <div class="masthead">
+      <div><span class="masthead-strong">NASDAQ: ASML</span> · 期刊专论双栏研究台 · 官方全量财报审计</div>
+      <div>周期：<span class="masthead-strong">2017Q1 — 2026Q3</span>（39 期 · 10 年度视角）</div>
+    </div>
 
-      <div class="grid-4 hero-kpi-strip" id="heroKpiStrip">
-        <div class="kpi-cell">
-          <div class="kpi-label" id="kpi1Lbl">FY2025 净销售额 / 26 9M</div>
-          <div class="kpi-value" id="kpi1Val">€32.67B</div>
-          <div class="kpi-delta" id="kpi1Sub">2026 9M YTD €29.76B (+29.7% YoY)</div>
+    <!-- Chapter 00: Hero 7:5 + Audited Ledger -->
+    <section class="section" id="sec-00">
+      <div class="hero-grid">
+        <div class="card">
+          <div class="eyebrow">
+            <span>MONOGRAPH · ASML</span>
+            <span class="era-tag" id="heroEraTag">跨周期四纪元 · FY17–FY26</span>
+            <span id="heroEndDate">39 期全量审计 · 截止 —</span>
+          </div>
+          <h1 class="hero-title" id="heroTitle">阿斯麦（ASML）十年全周期财报解析： 从 DUV 领跑者到 High-NA EUV 物理垄断</h1>
+          <p class="hero-prose" id="heroProse">2017–2025 财年间，ASML 年度净销售额由 €89.63 亿跃升至 €326.67 亿（8 年复合增速 17.5%），US GAAP 毛利率从 44.9% 阶梯式扩张至 52.8%；进入 2026 财年前三季度（9M YTD），在 AI 算力基建与 2nm/HBM 扩产浪潮驱动下，营收已达 €297.55 亿、Q3 单季营收突破 €116.62 亿、毛利率创历史新高 57.5%、净利润 €49.60 亿。数据全部溯源至 ASML Q3 2026 US GAAP 财报 与 SEC Form 20-F 。</p>
+          <div class="thesis-inline">
+            <div class="thesis-head">核心投资论点 · THREE COMPOUNDING ENGINES</div>
+          <div class="thesis-item">
+            <div class="thesis-idx">01</div>
+            <div><strong>10 年营收跨周期复利：</strong>由 FY2017 的 €8.96B 演进至 FY2026 的 €29.75B（+14.26% CAGR），累计创收 €203.73B。</div>
+          </div>
+          <div class="thesis-item">
+            <div class="thesis-idx">02</div>
+            <div><strong>装机基数服务 (IBM)结构驱动：</strong>最新财期贡献 €8.54B，综合毛利率 55.00%、营业利润率 39.60%。</div>
+          </div>
+          <div class="thesis-item">
+            <div class="thesis-idx">03</div>
+            <div><strong>现金流与股东复利回报：</strong>最新归母净利 €10.63B，自由现金流 €10.06B，累计净利 €57.97B。</div>
+          </div>
+          </div>
         </div>
-        <div class="kpi-cell">
-          <div class="kpi-label" id="kpi2Lbl">US GAAP 毛利率</div>
-          <div class="kpi-value" id="kpi2Val">52.8%</div>
-          <div class="kpi-delta" id="kpi2Sub">2026 Q3 达 57.5% (+5.9pp YoY)</div>
-        </div>
-        <div class="kpi-cell">
-          <div class="kpi-label" id="kpi3Lbl">归母净利润 / 基本 EPS</div>
-          <div class="kpi-value" id="kpi3Val">€9.61B</div>
-          <div class="kpi-delta" id="kpi3Sub">FY25 EPS €24.73 · 26 9M €27.67</div>
-        </div>
-        <div class="kpi-cell">
-          <div class="kpi-label" id="kpi4Lbl">自由现金流 / 现金储备</div>
-          <div class="kpi-value" id="kpi4Val">€11.08B</div>
-          <div class="kpi-delta" id="kpi4Sub">26 Q3 现金及短投 €12.74B</div>
+
+        <div class="ledger-card">
+          <div class="ledger-head">
+            <span id="ledgerHeadLeft">AUDITED LEDGER</span>
+            <span id="ledgerHeadRight">FY17–FY26 (39Q)</span>
+          </div>
+          <div id="ledgerBody"></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 01: Revenue Structure & Profitability Trajectory -->
-    <section id="sec-01" class="mui-card chapter-card">
-      <div class="chapter-header">
-        <div>
-          <div class="chapter-num">CHAPTER 01 · REVENUE & PROFITABILITY</div>
-          <h2 class="chapter-title" data-zh="营收结构演进与盈利能力轨迹（FY2017–FY2026 Q3）" data-en="Revenue Mix & Profitability Trajectory (FY2017–FY2026 Q3)">营收结构演进与盈利能力轨迹（FY2017–FY2026 Q3）</h2>
-          <p class="chapter-sub" data-zh="双视图高分 Canvas 图表：点击柱体或曲线节点可直接下钻对应财年/季度，点击图例可隐藏或显示系列" data-en="Dual-view HiDPI Canvas chart: click any bar or point to drill into that period; click legend chips to toggle series">双视图高分 Canvas 图表：点击柱体或曲线节点可直接下钻对应财年/季度，点击图例可隐藏或显示系列</p>
+    <!-- Chapter 01: Revenue & Margin Trajectory + 4 Breakdowns + Sankey -->
+    <section class="section" id="sec-01">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">01</span>
+          <h2 class="sec-title">39 期营收结构与盈利跃迁曲线</h2>
         </div>
-        <div class="seg-tabs" id="ch1Granularity">
-          <button class="seg-tab active" data-gran="annual" data-zh="年度 10Y" data-en="Annual 10Y">年度 10Y</button>
-          <button class="seg-tab" data-gran="quarterly" data-zh="季度 39Q" data-en="Quarterly 39Q">季度 39Q</button>
-        </div>
+        <div class="sec-sub">点击柱体或曲线节点即可切换该财期全景明细</div>
       </div>
 
-      <div class="chart-box">
-        <div class="chart-toolbar">
-          <div class="seg-tabs" id="ch1MetricTabs">
-            <button class="seg-tab active" data-tab="rev" data-zh="系统销售 vs 装机服务 (IBM)" data-en="System Sales vs IBM">系统销售 vs 装机服务 (IBM)</button>
-            <button class="seg-tab" data-tab="margin" data-zh="毛利率 & 营业利润率 (%)" data-en="Gross & Operating Margin (%)">毛利率 & 营业利润率 (%)</button>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title" id="ch1Title">营收结构与盈利曲线</h3>
+            <div class="chart-note" id="ch1Note">悬停或点击节点切换财期</div>
           </div>
-          <div class="chart-legend" id="ch1Legend"></div>
-        </div>
-        <div class="canvas-wrap">
-          <canvas id="chartCh1"></canvas>
-          <div class="chart-tooltip" id="ttCh1"></div>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top:18px;">
-        <div class="insight-card">
-          <div class="insight-stat">NET SYSTEM SALES · €6.42B → €24.47B (FY25) · 26 9M €21.22B</div>
-          <h4 data-zh="光刻系统销售：EUV 与 ArFi 双引擎驱动" data-en="System Sales: EUV & ArFi Dual Engine">光刻系统销售：EUV 与 ArFi 双引擎驱动</h4>
-          <p data-zh="系统销售占总营收约 71%–79%。2017 年 EUV 刚跨过 €11 亿门槛，至 2025 年 EUV 营收已达 €116.0 亿（占系统收入 47.4%），ArFi 浸没式 DUV 仍贡献 €103.1 亿；2026 Q3 单季系统收入飙升至 €83.73 亿（121 台光刻机交付）。" data-en="System sales represent 71%–79% of revenue. EUV scaled from €1.1B in 2017 to €11.60B in 2025 (47.4% of systems), while ArFi DUV added €10.31B; Q3 2026 system revenue surged to €8.37B (121 litho units).">系统销售占总营收约 71%–79%。2017 年 EUV 刚跨过 €11 亿门槛，至 2025 年 EUV 营收已达 €116.0 亿（占系统收入 47.4%），ArFi 浸没式 DUV 仍贡献 €103.1 亿；2026 Q3 单季系统收入飙升至 €83.73 亿（121 台光刻机交付）。</p>
-        </div>
-        <div class="insight-card">
-          <div class="insight-stat">INSTALLED BASE MANAGEMENT · €2.54B → €8.19B (FY25) · 26 9M €8.54B</div>
-          <h4 data-zh="装机管理（IBM）：软件升级拉动毛利率跃升" data-en="IBM Recurring Flywheel: Margin Accretive">装机管理（IBM）：软件升级拉动毛利率跃升</h4>
-          <p data-zh="随着全球 EUV 与 DUV 存量机台持续扩张，ASML 通过产率升级包、计算光刻软件与维护合同锁定高频现金流。2026 年前三季度 IBM 收入已超 2025 全年（€85.38 亿 vs €81.93 亿），直接助推 Q3 毛利率触及 57.5%。" data-en="Expanding EUV/DUV installed base fuels high-margin productivity upgrades and service contracts. 9M 2026 IBM sales (€8.54B) already surpassed full-year 2025 (€8.19B), lifting Q3 gross margin to 57.5%.">随着全球 EUV 与 DUV 存量机台持续扩张，ASML 通过产率升级包、计算光刻软件与维护合同锁定高频现金流。2026 年前三季度 IBM 收入已超 2025 全年（€85.38 亿 vs €81.93 亿），直接助推 Q3 毛利率触及 57.5%。</p>
-        </div>
-        <div class="insight-card">
-          <div class="insight-stat">R&D INTENSITY · €1.26B → €4.70B (14.4% OF SALES IN FY25)</div>
-          <h4 data-zh="研发护城河与经营杠杆释放" data-en="R&D Intensity & Operating Leverage">研发护城河与经营杠杆释放</h4>
-          <p data-zh="研发费用十年近乎翻四倍，但占营收比重始终锚定在 13%–16% 区间（2026 Q3 营收放量使研发费用率降至 10.1%），叠加 SG&A 费用率严控在 3.0%–4.5%，营业利润率由 2019 年低谷 23.6% 跃升至 2026 Q3 的 44.4%。" data-en="R&D nearly quadrupled over the decade while staying disciplined at 13%–16% of sales (10.1% in Q3 2026 on volume leverage). With SG&A at 3%–4.5%, operating margin jumped from 23.6% in 2019 to 44.4% in Q3 2026.">研发费用十年近乎翻四倍，但占营收比重始终锚定在 13%–16% 区间（2026 Q3 营收放量使研发费用率降至 10.1%），叠加 SG&A 费用率严控在 3.0%–4.5%，营业利润率由 2019 年低谷 23.6% 跃升至 2026 Q3 的 44.4%。</p>
-        </div>
-        <div class="insight-card">
-          <div class="insight-stat">STRATEGIC AI & METROLOGY · €1.3B MISTRAL AI LEAD INVESTOR</div>
-          <h4 data-zh="全息光刻、3D 先进封装与 AI 战略协同" data-en="Holistic Lithography, 3D Packaging & AI">全息光刻、3D 先进封装与 AI 战略协同</h4>
-          <p data-zh="2025 年 9 月 ASML 领投 Mistral AI C 轮（投资 €13 亿、持股约 11%），并于 2026 Q3 录得 €5.10 亿股权投资公允价值收益；同时推出面向先进封装的 TWINSCAN XT:260 与新一代 YieldStar 550 套刻量测系统。" data-en="In Sep 2025 ASML led Mistral AI's Series C (€1.3B, ~11% stake), booking a €509.7M equity gain in Q3 2026, while launching TWINSCAN XT:260 for 3D advanced packaging and YieldStar 550 metrology.">2025 年 9 月 ASML 领投 Mistral AI C 轮（投资 €13 亿、持股约 11%），并于 2026 Q3 录得 €5.10 亿股权投资公允价值收益；同时推出面向先进封装的 TWINSCAN XT:260 与新一代 YieldStar 550 套刻量测系统。</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Chapter 02: Competitive Moat & 5-Axis Radar -->
-    <section id="sec-02" class="mui-card chapter-card">
-      <div class="chapter-header">
-        <div>
-          <div class="chapter-num">CHAPTER 02 · COMPETITIVE MOAT & RADAR</div>
-          <h2 class="chapter-title" data-zh="五大定量护城河维度与三代周期能力雷达" data-en="Five-Axis Quantitative Moat & Era Radar">五大定量护城河维度与三代周期能力雷达</h2>
-          <p class="chapter-sub" data-zh="点击左侧四大核心支柱卡片查看深度拆解，右侧五维雷达支持点击图例对比三大发展阶段" data-en="Select any strategic pillar to inspect evidence; toggle era overlays on the 5-axis radar chart">点击左侧四大核心支柱卡片查看深度拆解，右侧五维雷达支持点击图例对比三大发展阶段</p>
-        </div>
-      </div>
-
-      <div class="grid-radar">
-        <div>
-          <div class="pillar-grid" id="pillarGrid">
-            <button class="pillar-card active" data-pillar="0">
-              <div class="pillar-score">PILLAR 01 · SCORE 98/100</div>
-              <h4 data-zh="物理级 EUV 独家垄断" data-en="Monopolistic EUV Physics">物理级 EUV 独家垄断</h4>
-              <p data-zh="与蔡司（Carl Zeiss SMT）深度绑定反射镜光学与 Cymer 激光锡滴光源，全球 100% 先进节点（≤7nm、2nm、14A）光刻机唯一供应商。" data-en="Exclusive Zeiss SMT optics & Cymer LPP tin-droplet light source; 100% monopoly in sub-7nm, 2nm, and 14A lithography.">与蔡司（Carl Zeiss SMT）深度绑定反射镜光学与 Cymer 激光锡滴光源，全球 100% 先进节点（≤7nm、2nm、14A）光刻机唯一供应商。</p>
-            </button>
-            <button class="pillar-card" data-pillar="1">
-              <div class="pillar-score">PILLAR 02 · SCORE 93/100</div>
-              <h4 data-zh="全息光刻与 IBM 飞轮" data-en="Holistic Litho & IBM">全息光刻与 IBM 飞轮</h4>
-              <p data-zh="将光刻机、Brion 计算光刻与 HMI 电子束量测闭环集成；IBM 装机收入 2026 Q3 达 €32.89 亿，成为高粘性经常性利润引擎。" data-en="Closed-loop integration of scanners, Brion computational litho & HMI e-beam metrology; IBM hit €3.29B in Q3 2026.">将光刻机、Brion 计算光刻与 HMI 电子束量测闭环集成；IBM 装机收入 2026 Q3 达 €32.89 亿，成为高粘性经常性利润引擎。</p>
-            </button>
-            <button class="pillar-card" data-pillar="2">
-              <div class="pillar-score">PILLAR 03 · SCORE 91/100</div>
-              <h4 data-zh="资本效率与预付款护盾" data-en="ROIC & Advance Deposits">资本效率与预付款护盾</h4>
-              <p data-zh="轻装配+高外协网络模式（蔡司/特朗普夫），结合客户合同负债（2026 Q3 非流动合同负债 €93.0 亿）大幅降低营运资金占用。" data-en="Asset-light final assembly paired with deep supplier co-investment and €9.3B non-current contract liabilities.">轻装配+高外协网络模式（蔡司/特朗普夫），结合客户合同负债（2026 Q3 非流动合同负债 €93.0 亿）大幅降低营运资金占用。</p>
-            </button>
-            <button class="pillar-card" data-pillar="3">
-              <div class="pillar-score">PILLAR 04 · SCORE 89/100</div>
-              <h4 data-zh="股东回报与产能定力" data-en="Capital Return Discipline">股东回报与产能定力</h4>
-              <p data-zh="年度股息由 2017 年 €1.40 稳步增至 2025 年 €7.50（CAGR +23.3%），叠加累计超 €280 亿股票回购注销，构筑复利底座。" data-en="Annual dividend grew from €1.40 (FY17) to €7.50 (FY25, +23.3% CAGR) alongside >€28B cumulative share buybacks.">年度股息由 2017 年 €1.40 稳步增至 2025 年 €7.50（CAGR +23.3%），叠加累计超 €280 亿股票回购注销，构筑复利底座。</p>
-            </button>
-          </div>
-          <div class="mui-alert burgundy" id="pillarFocusNote">
-            <strong>支柱拆解 · 物理级 EUV 独家垄断：</strong>ASML 在 2018 年完成 EUV 商业量产首年交付（18 台），2024 Q4 首次确认 2 台 High-NA（EXE:5000）收入，2025 年确认 4 台 High-NA 收入（€11.6 亿），2026 年 10 月与台积电联合启动 12 英寸光罩生态计划，锁定 2033 年前技术路线图。
-          </div>
-        </div>
-
-        <div class="chart-box">
-          <div class="chart-toolbar">
-            <span class="mono-overline" style="margin:0;">5-AXIS QUANTITATIVE RADAR</span>
-            <div class="chart-legend" id="radarLegend"></div>
-          </div>
-          <div class="canvas-wrap radar">
-            <canvas id="chartRadar"></canvas>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Chapter 03: Full 10-Year & 39-Quarter Financial DataGrid + Linked Mix Breakdown -->
-    <section id="sec-03" class="mui-card chapter-card">
-      <div class="chapter-header">
-        <div>
-          <div class="chapter-num">CHAPTER 03 · 10-YEAR & 39-QUARTER FINANCIAL LEDGER</div>
-          <h2 class="chapter-title" data-zh="十年年度汇总表与 39 季度联动明细矩阵（US GAAP, €M）" data-en="10-Year Annual Summary & 39-Quarter Linked DataGrid (US GAAP, €M)">十年年度汇总表与 39 季度联动明细矩阵（US GAAP, €M）</h2>
-          <p class="chapter-sub" data-zh="点击任意季度行，左侧实时联动呈现该期系统/服务拆分、技术节点（EUV/DUV）与终端/区域占比" data-en="Click any quarterly row to dynamically update the left structural mix bar chart without leaving this section">点击任意季度行，左侧实时联动呈现该期系统/服务拆分、技术节点（EUV/DUV）与终端/区域占比</p>
-        </div>
-        <button class="mui-btn mui-btn-sm" id="btnToggleAnnualTable" data-zh="折叠年度总表 ▲" data-en="Collapse Annual Table ▲">折叠年度总表 ▲</button>
-      </div>
-
-      <!-- Collapsible 10-Year Annual Summary Table -->
-      <div class="annual-collapse-wrap" id="annualSummaryBlock">
-        <div class="table-scroll">
-          <table class="mui-table" id="annualTable">
-            <thead>
-              <tr>
-                <th data-zh="财年" data-en="FY">财年</th>
-                <th data-zh="净销售额 (€M)" data-en="Net Sales (€M)">净销售额 (€M)</th>
-                <th data-zh="同比 YoY" data-en="YoY">同比 YoY</th>
-                <th data-zh="系统销售 (€M)" data-en="Systems (€M)">系统销售 (€M)</th>
-                <th data-zh="装机服务 IBM" data-en="IBM (€M)">装机服务 IBM</th>
-                <th data-zh="毛利率" data-en="GM%">毛利率</th>
-                <th data-zh="研发 R&D" data-en="R&D (€M)">研发 R&D</th>
-                <th data-zh="营业利润 (€M)" data-en="OpInc (€M)">营业利润 (€M)</th>
-                <th data-zh="净利润 (€M)" data-en="Net Inc (€M)">净利润 (€M)</th>
-                <th data-zh="基本 EPS (€)" data-en="Basic EPS">基本 EPS (€)</th>
-                <th data-zh="自由现金流" data-en="FCF (€M)">自由现金流</th>
-                <th data-zh="光刻机台数" data-en="Litho Units">光刻机台数</th>
-              </tr>
-            </thead>
-            <tbody id="annualTbody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Filter Toolbar -->
-      <div class="datagrid-toolbar">
-        <input type="text" class="mui-input" id="qSearchInput" placeholder="检索季度（如 2026Q3、2024、High-NA、EUV）...">
-        <div class="seg-tabs" id="qFilterTabs">
-          <button class="seg-tab active" data-filter="all" data-zh="全部 39 季" data-en="All 39Q">全部 39 季</button>
-          <button class="seg-tab" data-filter="Q1">Q1</button>
-          <button class="seg-tab" data-filter="Q2">Q2</button>
-          <button class="seg-tab" data-filter="Q3">Q3</button>
-          <button class="seg-tab" data-filter="Q4">Q4</button>
-          <button class="seg-tab" data-filter="recent" data-zh="近五年 (22–26)" data-en="2022–26">近五年 (22–26)</button>
-          <button class="seg-tab" data-filter="early" data-zh="前五年 (17–21)" data-en="2017–21">前五年 (17–21)</button>
-        </div>
-      </div>
-
-      <!-- Linked Split: Left Mix Chart + Right Scrollable 39Q DataGrid -->
-      <div class="q-linked-split">
-        <div class="q-linked-chart-card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-            <div>
-              <div class="mono-overline" style="margin:0;" id="linkedOverline">SELECTED QUARTER MIX</div>
-              <h3 style="margin:2px 0 0;font-family:var(--font-serif);font-size:18px;" id="linkedTitle">2026 Q3 · 单季结构拆解</h3>
+          <div class="chart-controls">
+            <div class="tab-group" id="ch1GranGroup" role="tablist" aria-label="图表周期切换">
+              <button class="tab-btn active" data-gran="annual" type="button">年度 (10期)</button>
+              <button class="tab-btn" data-gran="q-recent" type="button">近20季</button>
+              <button class="tab-btn" data-gran="q-early" type="button">前20季</button>
             </div>
-            <span class="mui-chip accent" id="linkedBadge">GM 57.5%</span>
+            <div class="tab-group">
+              <button class="tab-btn" id="ch1TabRev" type="button">营收结构（光刻机系统销售 vs 装机基数服务 (IBM)）</button>
+              <button class="tab-btn active" id="ch1TabMargin" type="button">盈利曲线（毛利 / 营利 / 净利率）</button>
+            </div>
           </div>
-          <div class="q-linked-meta-strip">
-            <div class="meta-mini"><span class="m-k" data-zh="总营收 / 系统" data-en="Rev / Sys">总营收 / 系统</span><span class="m-v" id="lmRev">€11,662M</span></div>
-            <div class="meta-mini"><span class="m-k" data-zh="净利润 / EPS" data-en="NI / EPS">净利润 / EPS</span><span class="m-v" id="lmNi">€4,960M · €12.95</span></div>
-            <div class="meta-mini"><span class="m-k" data-zh="经营现金流 / FCF" data-en="OCF / FCF">经营现金流 / FCF</span><span class="m-v" id="lmFcf">€11,350M</span></div>
-            <div class="meta-mini"><span class="m-k" data-zh="新增订单 / 机台" data-en="Bookings / Units">新增订单 / 机台</span><span class="m-v" id="lmUnits">121 台</span></div>
-          </div>
-          <div class="canvas-wrap bars">
-            <canvas id="chartBars"></canvas>
-          </div>
-          <p id="linkedNote" style="margin:10px 0 0;font-size:12px;color:var(--ink-muted);line-height:1.5;"></p>
         </div>
+        <div class="mobile-scroll-hint">← 左右滑动查看完整图表 · 点击节点切换财期 →</div>
+        <div class="svg-box" id="ch1Chart"></div>
+      </div>
 
-        <div class="q-linked-table-wrap">
-          <table class="mui-table" id="quarterTable">
-            <thead>
-              <tr>
-                <th data-zh="季度" data-en="Quarter">季度</th>
-                <th data-zh="总营收" data-en="Rev">总营收</th>
-                <th data-zh="系统销售" data-en="Sys">系统销售</th>
-                <th data-zh="IBM服务" data-en="IBM">IBM服务</th>
-                <th data-zh="毛利率" data-en="GM%">毛利率</th>
-                <th data-zh="营业利润" data-en="OpInc">营业利润</th>
-                <th data-zh="净利润" data-en="NetInc">净利润</th>
-                <th data-zh="基本EPS" data-en="EPS">基本EPS</th>
-                <th data-zh="FCF" data-en="FCF">FCF</th>
-                <th data-zh="光刻台数" data-en="Units">光刻台数</th>
-                <th data-zh="新增订单" data-en="Bookings">新增订单</th>
-              </tr>
-            </thead>
-            <tbody id="quarterTbody"></tbody>
-          </table>
+      <div class="breakdowns-grid" id="ch1Breakdowns">
+        <div class="card" id="bdPnl"></div>
+        <div class="card" id="bdProducts"></div>
+        <div class="card" id="bdRegions"></div>
+        <div class="card" id="bdCash"></div>
+      </div>
+
+      <!-- Full-Width 5-Stage Income Statement Sankey Dashboard -->
+      <div class="sankey-panel" style="margin-top:16px;">
+        <div class="sankey-panel-hd">
+          <h2 class="sankey-panel-title" id="sankeyTitle">收入细分与利润流向拆解</h2>
+          <span class="sankey-panel-hint">悬停流向或节点聚焦高亮并查看拆解 · 点击锁定底部焦点</span>
+        </div>
+        <div class="sankey-panel-body">
+          <div class="sankey-legend-bar">
+            <div class="sankey-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#1976d2;"></span>收入来源</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#00897b;"></span>毛利 / 营业 / 归母净利润</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#d32f2f;"></span>成本、费用与税项</span>
+            </div>
+            <span class="rev-pill" id="sankeyRevPill">总营收</span>
+          </div>
+          <div class="mobile-scroll-hint">← 左右滑动查看 5 阶段利润流向 · 点击节点查看拆解 →</div>
+          <div class="svg-box" id="sankeyContainer"></div>
+        </div>
+        <div class="sankey-panel-ft">
+          <div id="sankeyHint">悬停任意节点查看细分流向拆解。</div>
+          <div class="sankey-ft-meta" id="sankeyBadges"></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 04: Operating Leverage, Buyback Compounding & Risks -->
-    <section id="sec-04" class="mui-card chapter-card">
-      <div class="chapter-header">
-        <div>
-          <div class="chapter-num">CHAPTER 04 · LEVERAGE, BUYBACKS & VALUATION SIMULATOR</div>
-          <h2 class="chapter-title" data-zh="营业利润与 EPS 剪刀差及回购复利模拟器" data-en="Operating Income vs EPS & Buyback Compounding Simulator">营业利润与 EPS 剪刀差及回购复利模拟器</h2>
-          <p class="chapter-sub" data-zh="量化拆解利润增长与股本缩减（4.30 亿 → 3.835 亿股）的复利共振效应，支持情景参数实时交互" data-en="Quantifying profit growth + share count reduction (430M → 383.5M) compounding with interactive scenario sliders">量化拆解利润增长与股本缩减（4.30 亿 → 3.835 亿股）的复利共振效应，支持情景参数实时交互</p>
+    <!-- Chapter 02: Five-Dimension Rating, Filterable Sub-Scores, Pillars & Radar -->
+    <section class="section" id="sec-02">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">02</span>
+          <h2 class="sec-title">五维质量评分、分项明细筛选与四大复利支柱</h2>
+        </div>
+        <div class="filter-pills" id="subscoreFilters">
+          <button class="pill-btn active" data-sf="all" type="button">全部 6 项</button>
+          <button class="pill-btn" data-sf="A" type="button">仅看 A 级优势</button>
+          <button class="pill-btn" data-sf="BC" type="button">关注 B / C 风险项</button>
+        </div>
+      </div>
+
+      <div class="split-7-5" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="grade-summary-box">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--color-muted);">ASML 跨周期基本面综合评级 · 最新财年基准</div>
+              <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
+                <span class="grade-big">A+</span>
+                <span class="delta-pos" style="font-size:12.5px;">▲ 顶级复利引擎 · 护城河极宽</span>
+              </div>
+            </div>
+            <div style="font-size:12.5px; color:var(--color-muted); max-width:340px;">基于 FY2017–FY2026 真实审计财报量化评分：营收 9 年复合增速 +14.3%，最新毛利率 55.0%、营业利润率 39.6%，综合质量评级 A+。</div>
+          </div>
+          <div class="table-wrap" style="max-height:none;">
+            <table class="ed-table" id="subscoreTable"></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="chart-header" style="margin-bottom:6px;">
+            <div>
+              <h3 class="chart-title">五维商业质量演进雷达</h3>
+              <div class="chart-note">MUI 蓝 FY26 · 翡翠青 FY22 · 灰蓝 FY17</div>
+            </div>
+          </div>
+          <div class="svg-box" id="radarChart"></div>
+          <div class="card-muted" style="margin-top:10px; font-size:12.5px; color:var(--color-muted); line-height:1.58;"><strong>跨周期形态演进：</strong>对比 FY17、FY22 与 FY26 五维经营剖面，直观追踪毛利定价权、装机基数服务 (IBM)占比与自由现金流质量的长期变化。</div>
+        </div>
+      </div>
+
+      <div class="pillar-tabs" id="pillarTabs"></div>
+      <div class="pillar-proof" id="pillarProof"></div>
+    </section>
+
+    <!-- Chapter 03: Annual Table -->
+    <section class="section" id="sec-03">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">03</span>
+          <h2 class="sec-title">跨周期年度财报总账</h2>
+        </div>
+        <div class="sec-sub">点击任意行同步切换全页财期视角</div>
+      </div>
+
+      <div class="card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">2017Q1 — 2026Q3 年度汇总总账</h3>
+            <div class="chart-note">单位：€B / M · 全部数据核验自官方原始财报披露</div>
+          </div>
+          <button class="btn-outline" id="btnToggleAnnual" type="button">收起年度表</button>
+        </div>
+        <div class="table-wrap" id="annualTableWrap" style="max-height:none;">
+          <table class="ed-table clickable" id="annualTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 04: Cash Flow, Compounding Simulator & Bull/Risk -->
+    <section class="section" id="sec-04">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">04</span>
+          <h2 class="sec-title">现金流引擎、长期复利模拟与多空博弈</h2>
+        </div>
+        <div class="sec-sub">累计营收 €203.73B · 最新 FCF €10.06B</div>
+      </div>
+
+      <div class="split-7-5" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">盈利与资本回报复利推演曲线</h3>
+              <div class="chart-note">实线（MUI 蓝）= 含回购/派息再投资增益 (+2%/年) · 虚线（翡翠青）= 仅净利润内生</div>
+            </div>
+            <div class="tab-group" id="simPresets">
+              <button class="tab-btn" data-preset="cons" type="button">保守 9.4%</button>
+              <button class="tab-btn active" data-preset="base" type="button">基准 14.5%</button>
+              <button class="tab-btn" data-preset="bull" type="button">乐观 19.6%</button>
+            </div>
+          </div>
+          <div class="svg-box" id="simChart"></div>
+          <div class="sim-kpis" id="simKpis"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="bd-title">参数控制台 <span>交互推演</span></h3>
+          <div class="sim-controls">
+            <div class="slider-group">
+              <label>初始投入本金 <span id="lblPrincipal">$100,000</span></label>
+              <input id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" />
+            </div>
+            <div class="slider-group">
+              <label>复利持有年限 <span id="lblYears">10 年</span></label>
+              <input id="rngYears" type="range" min="3" max="20" step="1" value="10" />
+            </div>
+            <div class="slider-group">
+              <label>净利润年化增速 (CAGR) <span id="lblCagr">14.5%</span></label>
+              <input id="rngCagr" type="range" min="4" max="24" step="0.5" value="14.5" />
+            </div>
+            <label style="display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--color-ink); cursor:pointer;">
+              <input id="chkBoost" type="checkbox" checked style="accent-color:var(--color-accent); width:14px; height:14px;" />
+              叠加年均 2% 回购注销 / 股息再投资增益
+            </label>
+            <div class="card-muted" style="font-size:12px; color:var(--color-muted); line-height:1.58;"><strong>历史锚点：</strong>FY2017 至 FY2026 营收复合增速 <strong>+14.26%</strong>，最新营业利润率 <strong>39.6%</strong>。</div>
+          </div>
         </div>
       </div>
 
       <div class="grid-2">
-        <div class="chart-box">
-          <div class="chart-toolbar">
-            <span class="mono-overline" style="margin:0;">OPERATING INCOME (€B) vs BASIC EPS (€)</span>
-            <div class="chart-legend">
-              <span class="mui-chip slate">■ 营业利润 (€B)</span>
-              <span class="mui-chip accent">● 基本 EPS (€)</span>
-            </div>
-          </div>
-          <div class="canvas-wrap sm" style="height:315px;">
-            <canvas id="chartEps"></canvas>
-            <div class="chart-tooltip" id="ttEps"></div>
-          </div>
+        <div class="card">
+          <h3 class="bd-title" style="color:var(--color-pos);">多头核心论点 · BULL CASE <span>护城河与期权</span></h3>
+        <div class="kv-row"><span class="kv-k">01 · 长期复利增长</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">+14.26% 跨周期 CAGR</span></div>
+        <div class="kv-row"><span class="kv-k">02 · 装机基数服务 (IBM)</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新贡献 €8.54B</span></div>
+        <div class="kv-row"><span class="kv-k">03 · 盈利能力壁垒</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">GM 55.0% · OpM 39.6%</span></div>
+        <div class="kv-row"><span class="kv-k">04 · 现金流底盘</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新 FCF €10.06B</span></div>
         </div>
-
-        <div class="sim-panel">
-          <div class="mono-overline" style="margin-bottom:8px;">INTERACTIVE EPS & BUYBACK COMPOUNDING SIMULATOR</div>
-          <div class="sim-presets" id="simPresets">
-            <button class="mui-btn mui-btn-sm" data-preset="bear" data-zh="保守周期 (8% CAGR)" data-en="Conservative (8%)">保守周期 (8% CAGR)</button>
-            <button class="mui-btn mui-btn-sm mui-btn-primary" data-preset="base" data-zh="基准 2030 指引 (13%)" data-en="Base 2030 (13%)">基准 2030 指引 (13%)</button>
-            <button class="mui-btn mui-btn-sm" data-preset="bull" data-zh="AI High-NA 超级周期 (18%)" data-en="AI High-NA Bull (18%)">AI High-NA 超级周期 (18%)</button>
-          </div>
-          <div class="slider-row">
-            <div class="slider-head"><span data-zh="初始投入本金 (€)" data-en="Initial Capital (€)">初始投入本金 (€)</span><span id="valCap">€100,000</span></div>
-            <input type="range" id="rngCap" min="10000" max="500000" step="10000" value="100000">
-          </div>
-          <div class="slider-row">
-            <div class="slider-head"><span data-zh="持有年限 (年)" data-en="Horizon (Years)">持有年限 (年)</span><span id="valYrs">10 年</span></div>
-            <input type="range" id="rngYrs" min="3" max="15" step="1" value="10">
-          </div>
-          <div class="slider-row">
-            <div class="slider-head"><span data-zh="内生净利润年化增速 (CAGR)" data-en="Organic Net Income CAGR">内生净利润年化增速 (CAGR)</span><span id="valCagr">13.0%</span></div>
-            <input type="range" id="rngCagr" min="4" max="22" step="0.5" value="13">
-          </div>
-          <div class="sim-switch-row">
-            <label for="chkBuyback" style="cursor:pointer;" data-zh="开启注销式回购与股息再投增厚 (+2.6%/年，参考近十年股本年均缩减 ~1.3% + 股息率)" data-en="Include Buyback Cancellation + Dividend Boost (+2.6%/yr)">开启注销式回购与股息再投增厚 (+2.6%/年，参考近十年股本年均缩减 ~1.3% + 股息率)</label>
-            <input type="checkbox" id="chkBuyback" checked style="width:17px;height:17px;accent-color:var(--accent-primary);">
-          </div>
-          <div class="sim-readouts">
-            <div class="sim-box"><span class="s-k" data-zh="期末组合价值" data-en="Terminal Value">期末组合价值</span><span class="s-v" id="simEndVal">€426.1K</span></div>
-            <div class="sim-box"><span class="s-k" data-zh="综合年化回报" data-en="Total CAGR">综合年化回报</span><span class="s-v" id="simTotCagr" style="color:var(--accent-success);">15.6%</span></div>
-            <div class="sim-box"><span class="s-k" data-zh="回购/分红增量" data-en="Capital Return Lift">回购/分红增量</span><span class="s-v" id="simLift" style="color:var(--accent-primary);">+€86.6K</span></div>
-          </div>
-          <div class="canvas-wrap sm" style="height:145px;">
-            <canvas id="chartSim"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid-2" style="margin-top:18px;">
-        <div class="insight-card" style="border-left:3.5px solid var(--accent-success);">
-          <div class="insight-stat" style="color:var(--accent-success);">STRUCTURAL BULL CASE · 2030 REVENUE €44B–€60B, GM 56%–60%</div>
-          <h4 data-zh="长期结构性多头逻辑" data-en="Structural Bull Case">长期结构性多头逻辑</h4>
-          <p data-zh="1) AI 加速器由 4nm 向 3nm/2nm 迁移，单晶圆 EUV 曝光层数持续增加；2) DRAM 1b/1c 及 4F² 节点加速导入 EUV 替代多重曝光 DUV；3) High-NA EXE:5200B 于 2026–2027 年进入量产验证期，推动 2030 年毛利率目标指向 56%–60%。" data-en="1) AI accelerators shifting from 4nm to 3nm/2nm raise EUV layer count; 2) DRAM 1b/1c & 4F² nodes adopt EUV over multi-patterning DUV; 3) High-NA EXE:5200B enters volume insertion, supporting 56%–60% 2030 GM target.">1) AI 加速器由 4nm 向 3nm/2nm 迁移，单晶圆 EUV 曝光层数持续增加；2) DRAM 1b/1c 及 4F² 节点加速导入 EUV 替代多重曝光 DUV；3) High-NA EXE:5200B 于 2026–2027 年进入量产验证期，推动 2030 年毛利率目标指向 56%–60%。</p>
-        </div>
-        <div class="insight-card" style="border-left:3.5px solid var(--accent-error);">
-          <div class="insight-stat" style="color:var(--accent-error);">CRITICAL RISKS · EXPORT CONTROLS & CUSTOMER CONCENTRATION</div>
-          <h4 data-zh="核心风险与下行情景监控" data-en="Critical Risks & Downside Triggers">核心风险与下行情景监控</h4>
-          <p data-zh="1) 地缘出口管制深化：中国大陆营收占比在 2024 年达 36.1%（€102.0 亿）高位，2025 年回落至 29.1%（€95.2 亿），管理层预期 2026 年进一步常态化至 ~20%；2) 头部客户高度集中（台积电、三星、英特尔、SK 海力士），晶圆厂资本开支节奏波动直接引发季度订单（Bookings）剧烈起伏。" data-en="1) Export control tightening: China peaked at 36.1% (€10.20B) in FY24 and normalized to 29.1% (€9.52B) in FY25, with management guiding ~20% in FY26; 2) Customer concentration (TSMC, Samsung, Intel, SK hynix) creates sharp quarterly bookings volatility.">1) 地缘出口管制深化：中国大陆营收占比在 2024 年达 36.1%（€102.0 亿）高位，2025 年回落至 29.1%（€95.2 亿），管理层预期 2026 年进一步常态化至 ~20%；2) 头部客户高度集中（台积电、三星、英特尔、SK 海力士），晶圆厂资本开支节奏波动直接引发季度订单（Bookings）剧烈起伏。</p>
+        <div class="card">
+          <h3 class="bd-title" style="color:var(--color-neg);">关键风险监控 · CRITICAL RISKS <span>下行因子</span></h3>
+        <div class="kv-row"><span class="kv-k">01 · 行业与需求周期</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">宏观景气与库存波动</span></div>
+        <div class="kv-row"><span class="kv-k">02 · 竞争格局演进</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">份额争夺与定价权考验</span></div>
+        <div class="kv-row"><span class="kv-k">03 · 资本开支与投入</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">阶段性压制 FCF 转化</span></div>
+        <div class="kv-row"><span class="kv-k">04 · 估值安全边际</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">防范高预期倍数回撤</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 05: Four Structural Eras & Case Studies -->
-    <section id="sec-05" class="mui-card chapter-card">
-      <div class="chapter-header">
-        <div>
-          <div class="chapter-num">CHAPTER 05 · FOUR STRUCTURAL ERAS & LANDMARK QUARTERS</div>
-          <h2 class="chapter-title" data-zh="阿斯麦十年四大跃迁周期与标志性财季复盘" data-en="Four Structural Eras & Landmark Quarter Case Studies">阿斯麦十年四大跃迁周期与标志性财季复盘</h2>
-          <p class="chapter-sub" data-zh="点击任意时代卡片，页面将直接跳转并锁定该标志性季度财报视图" data-en="Click any era card to jump straight to its landmark quarterly report">点击任意时代卡片，页面将直接跳转并锁定该标志性季度财报视图</p>
+    <!-- Chapter 05: 4 Eras & 2 Case Studies -->
+    <section class="section" id="sec-05">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">05</span>
+          <h2 class="sec-title">十年四纪元演进与两大财务案例深度复盘</h2>
         </div>
+        <div class="sec-sub">点击纪元卡片跳转标志性财期</div>
       </div>
 
-      <div class="grid-4">
-        <button class="era-card" data-jump="2017Q4">
-          <div class="era-period">ERA I · 2017–2019</div>
-          <h4 data-zh="EUV 商业化破晓" data-en="EUV Commercial Dawn">EUV 商业化破晓</h4>
-          <p data-zh="2017 年 EUV 营收首破 €11 亿、2018 年交付 18 台量产机，毛利率站稳 45% 平台。" data-en="EUV crossed €1.1B in 2017 and reached 18 volume shipments in 2018, anchoring 45% GM.">2017 年 EUV 营收首破 €11 亿、2018 年交付 18 台量产机，毛利率站稳 45% 平台。</p>
-          <div class="era-jump">→ 跳转 2017 Q4 (€2.56B)</div>
-        </button>
-        <button class="era-card" data-jump="2021Q3">
-          <div class="era-period">ERA II · 2020–2022</div>
-          <h4 data-zh="缺芯浪潮与快速发货" data-en="Chip Shortage & Fast Shipments">缺芯浪潮与快速发货</h4>
-          <p data-zh="NXE:3600D 放量且第 1000 台 ArFi 交付，2021 年营收飙升 33% 至 €186 亿，2022 年订单创 €307 亿。" data-en="NXE:3600D ramp & 1000th ArFi shipped; FY21 sales +33% to €18.6B, FY22 bookings €30.7B.">NXE:3600D 放量且第 1000 台 ArFi 交付，2021 年营收飙升 33% 至 €186 亿，2022 年订单创 €307 亿。</p>
-          <div class="era-jump">→ 跳转 2021 Q3 (GM 51.7%)</div>
-        </button>
-        <button class="era-card" data-jump="2024Q4">
-          <div class="era-period">ERA III · 2023–2025</div>
-          <h4 data-zh="High-NA 首认与中国正常化" data-en="High-NA Recognition & Normalization">High-NA 首认与中国正常化</h4>
-          <p data-zh="2024 Q4 首次确认 2 台 High-NA EXE:5000 收入，2025 Q4 新增订单飙至 €131.6 亿，年终积压 €388 亿。" data-en="First 2 High-NA EXE:5000 units recognized in Q4 2024; Q4 2025 bookings hit €13.2B, backlog €38.8B.">2024 Q4 首次确认 2 台 High-NA EXE:5000 收入，2025 Q4 新增订单飙至 €131.6 亿，年终积压 €388 亿。</p>
-          <div class="era-jump">→ 跳转 2024 Q4 (€9.26B)</div>
-        </button>
-        <button class="era-card" data-jump="2026Q3">
-          <div class="era-period">ERA IV · 2026–PRESENT</div>
-          <h4 data-zh="AI 超级周期与 57.5% 毛利巅峰" data-en="AI Supercycle & 57.5% GM Peak">AI 超级周期与 57.5% 毛利巅峰</h4>
-          <p data-zh="2026 Q3 营收 €116.62 亿、毛利率 57.5%、经营现金流 €117.98 亿，单季回购 €40.71 亿。" data-en="Q3 2026 sales €11.66B, 57.5% GM, €11.80B OCF, and €4.07B single-quarter buybacks.">2026 Q3 营收 €116.62 亿、毛利率 57.5%、经营现金流 €117.98 亿，单季回购 €40.71 亿。</p>
-          <div class="era-jump">→ 跳转 2026 Q3 (€11.66B)</div>
-        </button>
-      </div>
+      <div class="grid-4" style="margin-bottom:16px;" id="eraCards"></div>
 
-      <div class="grid-2" style="margin-top:18px;">
-        <div class="insight-card">
-          <div class="insight-stat">CASE STUDY A · Q3 2024 BOOKINGS SHOCK vs Q4 2025 REBOUND</div>
-          <h4 data-zh="订单脉冲剖析：为何单季 Bookings 波动不改长期趋势？" data-en="Bookings Volatility: Why Single-Quarter Noise Masks Secular Trend">订单脉冲剖析：为何单季 Bookings 波动不改长期趋势？</h4>
-          <p data-zh="2024 Q3 ASML 新增订单骤降至 €26.33 亿引发市场剧烈回调，但核心原因在于晶圆厂扩产节奏错配而非技术替代。随后 2024 Q4 订单反弹至 €70.88 亿，2025 Q4 更创下 €131.58 亿历史纪录（其中 EUV €74 亿），印证了 AI 算力与 HBM 需求爆发下的刚性补单属性。" data-en="Q3 2024 net bookings dipped to €2.63B due to fab timing pushouts rather than demand destruction. Bookings rebounded to €7.09B in Q4 2024 and hit an all-time record €13.16B (€7.4B EUV) in Q4 2025 as AI/HBM capacity plans accelerated.">2024 Q3 ASML 新增订单骤降至 €26.33 亿引发市场剧烈回调，但核心原因在于晶圆厂扩产节奏错配而非技术替代。随后 2024 Q4 订单反弹至 €70.88 亿，2025 Q4 更创下 €131.58 亿历史纪录（其中 EUV €74 亿），印证了 AI 算力与 HBM 需求爆发下的刚性补单属性。</p>
-        </div>
-        <div class="insight-card">
-          <div class="insight-stat">CASE STUDY B · Q3 2026 MARGIN BREAKOUT (57.5% GM / 44.4% OPM)</div>
-          <h4 data-zh="盈利质变：2026 Q3 毛利率跃升至 57.5% 的三大推手" data-en="Margin Breakout: Three Drivers Behind Q3 2026's 57.5% GM">盈利质变：2026 Q3 毛利率跃升至 57.5% 的三大推手</h4>
-          <p data-zh="2026 Q3 毛利率同比暴增 +5.9pp 至 57.5%：其一，IBM 装机升级收入同比大增 67.6% 至 €32.89 亿；其二，EUV 与高端浸没式机台交付放量（121 台）摊薄固定制造与 High-NA 导入成本；其三，叠加 Q3 经营现金流 €117.98 亿，ASML 单季斥资 €40.71 亿加速回购。" data-en="Q3 2026 GM jumped +5.9pp YoY to 57.5% on: (1) IBM revenue surging +67.6% YoY to €3.29B; (2) 121-unit volume leverage absorbing High-NA NPI costs; and (3) €11.80B OCF enabling €4.07B in Q3 share repurchases.">2026 Q3 毛利率同比暴增 +5.9pp 至 57.5%：其一，IBM 装机升级收入同比大增 67.6% 至 €32.89 亿；其二，EUV 与高端浸没式机台交付放量（121 台）摊薄固定制造与 High-NA 导入成本；其三，叠加 Q3 经营现金流 €117.98 亿，ASML 单季斥资 €40.71 亿加速回购。</p>
-        </div>
+      <div class="grid-2">
+      <div class="card">
+        <div class="eyebrow"><span class="era-tag">CASE 01</span><span>PROFITABILITY PEAK</span></div>
+        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">经营巅峰检验：FY2026 盈利质量与规模跃迁</h3>
+        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>营收与利润峰值：</strong>FY2026 录得总营收 <strong>€29.75B</strong>，营业利润 <strong>€11.79B</strong>（营利率 39.6%），归母净利润 <strong>€10.63B</strong>；单季营收峰值出现在 <strong>2026Q3</strong>（€11.66B）。</p>
+        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">跨周期验证：对比起点 FY2017（营收 €8.96B），核心盈利中枢完成系统性抬升。</div>
+      </div>
+      <div class="card">
+        <div class="eyebrow"><span class="era-tag">CASE 02</span><span>MARGIN &amp; CASH DISCIPLINE</span></div>
+        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">利润率护城河与现金流转化：2026Q3 结构复盘</h3>
+        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>利润率标杆：</strong>2026Q3 录得周期高点毛利率 <strong>57.5%</strong>；最新财期 FY2026 核心引擎 装机基数服务 (IBM) 贡献 <strong>€8.54B</strong>，自由现金流 <strong>€10.06B</strong>。</p>
+        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
+      </div>
       </div>
     </section>
 
-    <!-- Chapter 06: 6-Item Institutional Checklist -->
-    <section id="sec-06" class="mui-card chapter-card">
-      <div class="chapter-header">
-        <div>
-          <div class="chapter-num">CHAPTER 06 · INSTITUTIONAL DUE DILIGENCE CHECKLIST</div>
-          <h2 class="chapter-title" data-zh="ASML 机构级季度跟踪六项核查清单" data-en="6-Point Institutional Quarterly Tracking Checklist">ASML 机构级季度跟踪六项核查清单</h2>
-          <p class="chapter-sub" data-zh="勾选状态自动本地保存，用于每次财报发布后快速核验核心逻辑是否受损" data-en="Persistent checklist for post-earnings thesis verification">勾选状态自动本地保存，用于每次财报发布后快速核验核心逻辑是否受损</p>
+    <!-- Chapter 06: Warren Buffett 24-Point Investment Checklist -->
+    <section class="section" id="sec-06">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">06</span>
+          <h2 class="sec-title">沃伦·巴菲特的投资检查清单（24 条交互核查表）</h2>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="mui-chip success" id="chkScoreBadge">0 / 6 已核验</span>
-          <button class="mui-btn mui-btn-sm" id="btnCheckAll" data-zh="全选" data-en="Check All">全选</button>
-          <button class="mui-btn mui-btn-sm" id="btnCheckReset" data-zh="重置" data-en="Reset">重置</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <a class="btn-outline" href="./buffett_checklist.html" style="display:inline-flex; align-items:center; gap:4px; text-decoration:none;">原版清单 ↗</a>
+          <button class="btn-outline" id="btnCheckReset" type="button">ASML 预置 (23/24)</button>
+          <button class="btn-outline" id="btnCheckAll" type="button">全部勾选</button>
+          <button class="btn-outline" id="btnCheckClear" type="button">清空勾选</button>
         </div>
       </div>
-      <div class="progress-track"><div class="progress-fill" id="chkProgressFill"></div></div>
-      <div class="checklist-grid" id="checklistGrid">
-        <label class="check-item"><input type="checkbox" data-id="c1"><div><strong>1. High-NA EUV（EXE:5200B）量产导入进度</strong><span>核查 Intel、TSMC、SK hynix 在 2026–2027 年 Phase 2 产线导入及收入确认台数是否符合预期。</span></div></label>
-        <label class="check-item"><input type="checkbox" data-id="c2"><div><strong>2. US GAAP 毛利率中枢（54%–57%+）</strong><span>跟踪 IBM 现场升级占比与 High-NA 成本摊薄，确认毛利率稳步向 2030 年 56%–60% 区间靠拢。</span></div></label>
-        <label class="check-item"><input type="checkbox" data-id="c3"><div><strong>3. 在手积压订单（Backlog）与产能利用率</strong><span>评估年末积压订单（2025 年末 €388 亿）与客户 2nm/HBM 扩产指引，过滤单季订单噪声。</span></div></label>
-        <label class="check-item"><input type="checkbox" data-id="c4"><div><strong>4. 中国大陆营收占比与出口许可证风险</strong><span>监控中国大陆营收占比向 ~20% 常态化过渡期间，DUV 维护服务与出口管制政策的边际变化。</span></div></label>
-        <label class="check-item"><input type="checkbox" data-id="c5"><div><strong>5. 自由现金流转化率与客户预付款节奏</strong><span>验证全年 FCF（FY25 €110.8 亿，26 9M €100.6 亿）对净利润的覆盖率及合同负债变动趋势。</span></div></label>
-        <label class="check-item"><input type="checkbox" data-id="c6"><div><strong>6. €120 亿新回购计划执行与股本缩减</strong><span>跟踪 2026–2028 年 €120 亿回购计划（2026 9M 已执行 €61.5 亿）及年度股息增长连续性。</span></div></label>
+      <div class="card">
+        <div class="wb-summary-banner">
+          <div><strong>ASML 阿斯麦 · 巴菲特清单评估：</strong>阿斯麦（ASML）跨周期基本面核验：顶级复利引擎 · 护城河极宽，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</div>
+          <span class="era-tag" id="wbVerdictChip">23 / 24 已通过 · 1 项红旗警示</span>
+        </div>
+        <div class="check-bar-wrap" style="margin-bottom:14px;">
+          <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--color-ink);" id="checkScore">23 / 24 已通过</div>
+          <div class="check-track"><div class="check-fill" id="checkFill" style="width:95.8%;"></div></div>
+        </div>
+        <div class="wb-band-stats">
+          <div class="wb-band-chips" id="wbBandFilters">
+            <button class="pill-btn active" data-band="unchecked" type="button">未勾选</button>
+            <button class="pill-btn" data-band="all" type="button">全部 24 条</button>
+            <button class="pill-btn" data-band="business" type="button">商业模式 (1–9)</button>
+            <button class="pill-btn" data-band="management" type="button">管理层 (10–18)</button>
+            <button class="pill-btn" data-band="financials" type="button">财务状况 (19–24)</button>
+            <button class="pill-btn" data-band="flagged" type="button">红旗警示</button>
+          </div>
+          <div style="font-size:11.5px; color:var(--mui-palette-text-secondary);">点击左侧勾选通过 · 点击 ⚑ 标记红旗 · 点击条目展开巴菲特原意</div>
+        </div>
+        <div id="checkList"></div>
       </div>
     </section>
 
-    <!-- Chapter 07: Accounting Methodology & SEC Filings Archive -->
-    <section id="sec-07" class="mui-card chapter-card">
-      <div class="chapter-header">
-        <div>
-          <div class="chapter-num">CHAPTER 07 · METHODOLOGY & SEC EDGAR / IR ARCHIVE</div>
-          <h2 class="chapter-title" data-zh="会计口径说明与 SEC / ASML 官方原始档案" data-en="Accounting Basis & Verified SEC / ASML IR Archive">会计口径说明与 SEC / ASML 官方原始档案</h2>
+    <!-- Chapter 07: SEC EDGAR / Official Filings -->
+    <section class="section" id="sec-07">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">07</span>
+          <h2 class="sec-title">官方原始财报核验索引与会计口径说明</h2>
         </div>
+        <div class="sec-sub">8 份官方原始财报直链</div>
       </div>
-
-      <div class="mui-alert">
-        <strong>口径与对账说明（US GAAP vs IFRS）：</strong>ASML 同时按美国公认会计准则（US GAAP，用于 SEC Form 20-F / 6-K 及季度业绩发布）与国际财务报告准则（IFRS，用于荷兰法定年报）编报。两者在研发资本化与股权激励确认上存在差异（例如 FY2025 US GAAP 毛利率 52.8%，IFRS 毛利率 51.8%）。本报告全周期 10 年 / 39 季数据<strong>100% 统一采用 US GAAP 口径（单位：欧元百万 €M）</strong>，自由现金流（FCF）按 ASML 官方定义 = 经营活动现金流净额 − 购置不动产/厂房/设备及无形资产支出。2018 年起采用 ASC 606 准则，2017 年年度采用重述后 US GAAP（€8,963M），2017 Q1–Q4 季度保留当期实报值。截至 2026 年 12 月 7 日，ASML 最新实报财季为 <strong>2026 Q3（截至 2026-09-27）</strong>，2026 Q4 仅标注官方业绩指引（€14.2B–€15.2B），严禁虚构实报数。
-      </div>
-
-      <div class="sec-grid-2">
-        <a class="sec-card" href="https://investor.asml.com/static-files/d310262b-d037-485d-83b5-92c93cc462f0" target="_blank" rel="noopener">
-          <div class="sec-form">US GAAP · Q3 2026</div>
-          <div class="sec-name">ASML Financial Statements US GAAP Q3 2026 (PDF)</div>
-          <div class="sec-date">2026-10-14 · Q3'25–Q3'26 五季全表 ↗</div>
-        </a>
-        <a class="sec-card" href="https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/pressreleasefinancialresul.htm" target="_blank" rel="noopener">
-          <div class="sec-form">SEC 6-K · EX-99.1</div>
-          <div class="sec-name">Q3 2026 Earnings Release & Full-Year Guidance</div>
-          <div class="sec-date">2026-10-14 · CIK 0000937966 ↗</div>
-        </a>
-        <a class="sec-card" href="https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm" target="_blank" rel="noopener">
-          <div class="sec-form">SEC FORM 20-F · FY25</div>
-          <div class="sec-name">ASML 2025 Annual Report on Form 20-F (US GAAP)</div>
-          <div class="sec-date">2026-02 · 经审计年度报告 ↗</div>
-        </a>
-        <a class="sec-card" href="https://investor.asml.com/static-files/b6b2ba4b-d895-4c49-9d6a-10e8de3b2247" target="_blank" rel="noopener">
-          <div class="sec-form">US GAAP · Q4 2025</div>
-          <div class="sec-name">Quarterly Summary US GAAP Q4 2025 (Excel)</div>
-          <div class="sec-date">2026-01-28 · Q4'24–Q4'25 五季全表 ↗</div>
-        </a>
-        <a class="sec-card" href="https://investor.asml.com/static-files/929eb65a-fdef-45af-b63d-72e4fadc3503" target="_blank" rel="noopener">
-          <div class="sec-form">US GAAP · Q4 2024</div>
-          <div class="sec-name">Quarterly Summary US GAAP Q4 2024 (Excel)</div>
-          <div class="sec-date">2025-01-29 · Q4'23–Q4'24 五季全表 ↗</div>
-        </a>
-        <a class="sec-card" href="https://investor.asml.com/static-files/c13ecf86-f3cc-4319-980e-685676ad5542" target="_blank" rel="noopener">
-          <div class="sec-form">US GAAP · Q4 2023</div>
-          <div class="sec-name">Quarterly Summary US GAAP Q4 2023 (Excel)</div>
-          <div class="sec-date">2024-01-24 · Q4'22–Q4'23 五季全表 ↗</div>
-        </a>
-        <a class="sec-card" href="https://investor.asml.com/static-files/817e50d3-7654-46fa-a401-6667d3142acb" target="_blank" rel="noopener">
-          <div class="sec-form">US GAAP · Q4 2022</div>
-          <div class="sec-name">Quarterly Summary US GAAP Q4 2022 (Excel)</div>
-          <div class="sec-date">2023-01-25 · Q4'21–Q4'22 五季全表 ↗</div>
-        </a>
-        <a class="sec-card" href="https://www.sec.gov/Archives/edgar/data/937966/000093796619000003/asml20190123presentation.htm" target="_blank" rel="noopener">
-          <div class="sec-form">SEC 6-K · FY17–FY18</div>
-          <div class="sec-name">ASML Q4 2018 & Historical 5Y Financial Presentation</div>
-          <div class="sec-date">2019-01-23 · 2014–2018 历史对账 ↗</div>
-        </a>
-      </div>
+      <div class="card-muted" style="margin-bottom:14px; font-size:12.5px; color:var(--color-muted); line-height:1.64;"><strong>会计口径与核验说明：</strong>口径与对账说明（US GAAP vs IFRS）： ASML 同时按美国公认会计准则（US GAAP，用于 SEC Form 20-F / 6-K 及季度业绩发布）与国际财务报告准则（IFRS，用于荷兰法定年报）编报。两者在研发资本化与股权激励确认上存在差异（例如 FY2025 US GAAP 毛利率 52.8%，IFRS 毛利率 51.8%）。本报告全周期 10 年 / 39 季数据 100% 统一采用 US GAAP 口径（单位：欧元百万 €M） ，自由现金流（FCF）按 ASML 官方定义 = 经营活动现金流净额 − 购置不动产/厂房/设备及无形资产支出。2018 年起采用 ASC 606 准则，2017 年年度采用重述后 US GAAP（€8,963M），2017 Q1–Q4 季度保留当期实报值。截至 2026 年 12 月 7 日，ASML</div>
+      <div class="sec-grid" id="secGrid"></div>
     </section>
   </main>
 </div>
 
-<footer class="site-footer">
-  <div>ASML Holding N.V. (NASDAQ: ASML / Euronext: ASML) · 10-Year 39-Quarter Financial Monograph Hub · US GAAP (EUR Millions)</div>
-  <div>数据来源：ASML Investor Relations &amp; SEC EDGAR (CIK 0000937966) · 仅作公开财报研究与教学演示，不构成投资建议。</div>
-</footer>
-
-<!-- Quick Search Modal (/) -->
-<div class="modal-backdrop" id="searchModal" role="dialog" aria-modal="true" aria-label="Quick Search">
+<!-- Export Markdown Brief Modal -->
+<div class="modal-backdrop" id="exportModal" onclick="if(event.target===this)closeExportDialog()">
   <div class="modal-dialog">
-    <div class="modal-head">
-      <span style="color:var(--ink-muted);">⌕</span>
-      <input type="text" id="modalSearchInput" placeholder="输入季度 (2026Q3)、财年 (FY25) 或章节关键词...">
-      <button class="mui-btn mui-btn-sm" id="btnCloseModal">ESC</button>
+    <div class="modal-hd">
+      <strong style="font-size:14px;">导出投研晨报摘要（Markdown）</strong>
+      <button class="btn-text" onclick="closeExportDialog()" type="button">关闭</button>
     </div>
-    <div class="modal-results" id="modalResults"></div>
+    <div class="modal-bd">
+      <pre class="export-pre" id="exportContent"></pre>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-outline" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
+      <button class="btn-accent" onclick="copyExport()" type="button">一键复制晨报</button>
+    </div>
   </div>
 </div>
 
+<div class="chart-tooltip" id="chartTooltip"></div>
+<div class="sankey-hover-card" id="sankeyHoverCard" aria-hidden="true"></div>
+<div class="toast" id="toast"></div>
 
-  <div id="ananCompatStubs" hidden aria-hidden="true"><button id="btnOpenSearch" type="button"></button><button id="btnToggleLang" type="button"></button><button id="btnToggleSidebar" type="button"></button><button id="btnToggleTheme" type="button"></button><button id="themeLabel" type="button"></button></div>
 <script>
-(function() {
-  'use strict';
-
-  /* ========================================================================
-     1. VERIFIED ASML 10-YEAR ANNUAL & 39-QUARTER US GAAP DATASET (€M)
-     Source: ASML Official US GAAP Quarterly Summaries & SEC EDGAR 20-F / 6-K
-     ======================================================================== */
-  const ANNUAL_DATA = [
-    { fy: 'FY17', year: 2017, rev: 8963, sys: 6424, ibm: 2538, gp: 4020, gm: 44.9, rd: 1260, sga: 417, op: 2440, opm: 27.2, ni: 2067, nim: 23.1, eps: 4.81, ocf: 1818, fcf: 1460, units: 197, bookings: 9358, euvPct: 17, duvPct: 83, cnPct: 10, twPct: 23, krPct: 34, usPct: 16 },
-    { fy: 'FY18', year: 2018, rev: 10944, sys: 8259, ibm: 2685, gp: 5029, gm: 46.0, rd: 1576, sga: 488, op: 2965, opm: 27.1, ni: 2592, nim: 23.7, eps: 6.10, ocf: 3073, fcf: 2463, units: 224, bookings: 8181, euvPct: 23, duvPct: 77, cnPct: 17, twPct: 18, krPct: 34, usPct: 18 },
-    { fy: 'FY19', year: 2019, rev: 11820, sys: 8996, ibm: 2824, gp: 5280, gm: 44.7, rd: 1968, sga: 521, op: 2791, opm: 23.6, ni: 2592, nim: 21.9, eps: 6.16, ocf: 3276, fcf: 2510, units: 229, bookings: 11741, euvPct: 31, duvPct: 69, cnPct: 12, twPct: 45, krPct: 19, usPct: 17 },
-    { fy: 'FY20', year: 2020, rev: 13979, sys: 10317, ibm: 3662, gp: 6798, gm: 48.6, rd: 2201, sga: 545, op: 4051, opm: 29.0, ni: 3554, nim: 25.4, eps: 8.49, ocf: 4628, fcf: 3666, units: 258, bookings: 11292, euvPct: 43, duvPct: 57, cnPct: 17, twPct: 34, krPct: 30, usPct: 12 },
-    { fy: 'FY21', year: 2021, rev: 18611, sys: 13653, ibm: 4958, gp: 9809, gm: 52.7, rd: 2547, sga: 726, op: 6750, opm: 36.3, ni: 5883, nim: 31.6, eps: 14.36, ocf: 10846, fcf: 9945, units: 309, bookings: 26240, euvPct: 46, duvPct: 54, cnPct: 15, twPct: 39, krPct: 33, usPct: 8 },
-    { fy: 'FY22', year: 2022, rev: 21173, sys: 15430, ibm: 5743, gp: 10700, gm: 50.5, rd: 3254, sga: 946, op: 6501, opm: 30.7, ni: 5624, nim: 26.6, eps: 14.14, ocf: 8487, fcf: 7205, units: 345, bookings: 30674, euvPct: 46, duvPct: 54, cnPct: 14, twPct: 38, krPct: 29, usPct: 9 },
-    { fy: 'FY23', year: 2023, rev: 27559, sys: 21939, ibm: 5620, gp: 14136, gm: 51.3, rd: 3981, sga: 1113, op: 9042, opm: 32.8, ni: 7839, nim: 28.4, eps: 19.91, ocf: 5443, fcf: 3247, units: 449, bookings: 20040, euvPct: 42, duvPct: 58, cnPct: 26, twPct: 29, krPct: 25, usPct: 11 },
-    { fy: 'FY24', year: 2024, rev: 28263, sys: 21769, ibm: 6494, gp: 14492, gm: 51.3, rd: 4304, sga: 1166, op: 9023, opm: 31.9, ni: 7572, nim: 26.8, eps: 19.25, ocf: 11166, fcf: 9083, units: 418, bookings: 18899, euvPct: 38, duvPct: 62, cnPct: 36, twPct: 15, krPct: 23, usPct: 16 },
-    { fy: 'FY25', year: 2025, rev: 32667, sys: 24474, ibm: 8193, gp: 17258, gm: 52.8, rd: 4699, sga: 1258, op: 11301, opm: 34.6, ni: 9609, nim: 29.4, eps: 24.73, ocf: 12659, fcf: 11085, units: 327, bookings: 28035, euvPct: 47, duvPct: 53, cnPct: 29, twPct: 26, krPct: 25, usPct: 13 },
-    { fy: 'FY26*', year: 2026, rev: 29755, sys: 21217, ibm: 8538, gp: 16380, gm: 55.0, rd: 3636, sga: 958, op: 11787, opm: 39.6, ni: 10635, nim: 35.7, eps: 27.67, ocf: 11315, fcf: 10060, units: 291, bookings: null, euvPct: 51, duvPct: 49, cnPct: 18, twPct: 29, krPct: 31, usPct: 12, isYtd: true }
-  ];
-
-  // All 39 Reported Quarters (FY2017 Q1 – FY2026 Q3), chronological order
-  const QUARTERS = [
-    // FY2017 (Pre-ASC606 as reported quarterly; FY17 annual above is restated post-ASC606)
-    { id: '2017Q1', fy: 'FY17', q: 'Q1', rev: 1944, sys: 1216, ibm: 728, gp: 925, gm: 47.6, rd: 306, sga: 98, op: 545, opm: 28.0, ni: 452, eps: 1.05, ocf: 145, fcf: 65, units: 42, bookings: 1894, euvShare: 14, logicShare: 52, note: '2017 Q1 浸没式升级需求强劲，毛利率达 47.6%，EUV 积压增至 21 台（€23 亿）。' },
-    { id: '2017Q2', fy: 'FY17', q: 'Q2', rev: 2101, sys: 1505, ibm: 596, gp: 945, gm: 45.0, rd: 315, sga: 102, op: 552, opm: 26.3, ni: 466, eps: 1.08, ocf: 246, fcf: 162, units: 44, bookings: 2380, euvShare: 16, logicShare: 50, note: '2017 Q2 新增 8 台 EUV 订单，内存 DRAM 客户扩产拉动 DUV 与服务收入，恢复股份回购。' },
-    { id: '2017Q3', fy: 'FY17', q: 'Q3', rev: 2447, sys: 1819, ibm: 628, gp: 1050, gm: 42.9, rd: 322, sga: 104, op: 648, opm: 26.5, ni: 557, eps: 1.30, ocf: 370, fcf: 332, units: 54, bookings: 2149, euvShare: 18, logicShare: 48, note: '2017 Q3 营收突破 €24.5 亿，EUV 交付爬坡初期服务基础设施前置投入令毛利率阶段性回落至 42.9%。' },
-    { id: '2017Q4', fy: 'FY17', q: 'Q4', rev: 2561, sys: 1955, ibm: 606, gp: 1156, gm: 45.2, rd: 317, sga: 113, op: 750, opm: 29.3, ni: 644, eps: 1.50, ocf: 1057, fcf: 901, units: 57, bookings: 2935, euvShare: 21, logicShare: 49, note: '2017 Q4 两台 EUV 提前确认收入，全年 EUV 收入首破 €11 亿，单季新增订单 €29.35 亿。' },
-
-    // FY2018 (Exact from SEC 6-K asml20190123presentation)
-    { id: '2018Q1', fy: 'FY18', q: 'Q1', rev: 2285, sys: 1665, ibm: 620, gp: 1113, gm: 48.7, rd: 357, sga: 114, op: 642, opm: 28.1, ni: 540, eps: 1.26, ocf: 185, fcf: 50, units: 49, bookings: 2442, euvShare: 20, logicShare: 46, note: '2018 Q1 正式执行 ASC 606，高阶浸没式与升级组合推动毛利率跳升至 48.7%。' },
-    { id: '2018Q2', fy: 'FY18', q: 'Q2', rev: 2740, sys: 2089, ibm: 651, gp: 1187, gm: 43.3, rd: 380, sga: 117, op: 690, opm: 25.2, ni: 584, eps: 1.37, ocf: 754, fcf: 619, units: 58, bookings: 1952, euvShare: 24, logicShare: 44, note: '2018 Q2 存储客户（DRAM/NAND）拉货强劲，单季光刻机交付 58 台。' },
-    { id: '2018Q3', fy: 'FY18', q: 'Q3', rev: 2776, sys: 2081, ibm: 695, gp: 1336, gm: 48.1, rd: 397, sga: 122, op: 817, opm: 29.5, ni: 680, eps: 1.60, ocf: 487, fcf: 352, units: 53, bookings: 2200, euvShare: 22, logicShare: 52, note: '2018 Q3 营业利润率升至 29.5%，签订多客户 High-NA 商业合作协议约 €15 亿。' },
-    { id: '2018Q4', fy: 'FY18', q: 'Q4', rev: 3143, sys: 2424, ibm: 719, gp: 1393, gm: 44.3, rd: 442, sga: 135, op: 816, opm: 26.0, ni: 788, eps: 1.87, ocf: 1646, fcf: 1442, units: 64, bookings: 1587, euvShare: 24, logicShare: 60, note: '2018 Q4 单季营收首破 €30 亿，含与尼康专利和解一次性费用（剔除后毛利率 48.5%）。' },
-
-    // FY2019 (Verified from SEC 6-K, GlobeNewswire & AFM press releases)
-    { id: '2019Q1', fy: 'FY19', q: 'Q1', rev: 2229, sys: 1689, ibm: 540, gp: 928, gm: 41.6, rd: 472, sga: 121, op: 335, opm: 15.0, ni: 355, eps: 0.84, ocf: 210, fcf: 35, units: 48, bookings: 1400, euvShare: 25, logicShare: 68, note: '2019 Q1 受供应商火灾影响延后约 €3 亿收入，为十年毛利率低谷（41.6%）。' },
-    { id: '2019Q2', fy: 'FY19', q: 'Q2', rev: 2568, sys: 1851, ibm: 717, gp: 1105, gm: 43.0, rd: 485, sga: 124, op: 496, opm: 19.3, ni: 476, eps: 1.13, ocf: 490, fcf: 310, units: 48, bookings: 2828, euvShare: 32, logicShare: 72, note: '2019 Q2 逻辑客户 7nm/5nm EUV 量产启动，订单回升至 €28.28 亿。' },
-    { id: '2019Q3', fy: 'FY19', q: 'Q3', rev: 2987, sys: 2326, ibm: 661, gp: 1307, gm: 43.7, rd: 495, sga: 128, op: 684, opm: 22.9, ni: 627, eps: 1.49, ocf: 516, fcf: 325, units: 57, bookings: 5111, euvShare: 34, logicShare: 75, note: '2019 Q3 单季斩获 23 台 EUV 订单、总订单 €51.11 亿，高产率 NXE:3400C 开始交付。' },
-    { id: '2019Q4', fy: 'FY19', q: 'Q4', rev: 4036, sys: 3130, ibm: 906, gp: 1940, gm: 48.1, rd: 516, sga: 148, op: 1276, opm: 31.6, ni: 1134, eps: 2.70, ocf: 2060, fcf: 1840, units: 76, bookings: 2402, euvShare: 30, logicShare: 79, note: '2019 Q4 营收首破 €40 亿，净利润 €11.34 亿，毛利率强势修复至 48.1%。' },
-
-    // FY2020 (Exact from Official ASML US GAAP Q1 2021 PDF)
-    { id: '2020Q1', fy: 'FY20', q: 'Q1', rev: 2441, sys: 1584, ibm: 857, gp: 1101, gm: 45.1, rd: 544, sga: 131, op: 427, opm: 17.5, ni: 391, eps: 0.93, ocf: -606, fcf: -848, units: 57, bookings: 3085, euvShare: 36, logicShare: 66, note: '2020 Q1 疫情爆发致物流延迟确认，但新增订单仍达 €30.85 亿，彰显晶圆厂需求韧性。' },
-    { id: '2020Q2', fy: 'FY20', q: 'Q2', rev: 3326, sys: 2439, ibm: 887, gp: 1603, gm: 48.2, rd: 567, sga: 131, op: 905, opm: 27.2, ni: 751, eps: 1.79, ocf: 372, fcf: 140, units: 61, bookings: 1101, euvShare: 44, logicShare: 64, note: '2020 Q2 疫情交付迅速恢复，EUV 盈利能力显著改善，毛利率跃升至 48.2%。' },
-    { id: '2020Q3', fy: 'FY20', q: 'Q3', rev: 3958, sys: 3096, ibm: 862, gp: 1881, gm: 47.5, rd: 534, sga: 132, op: 1216, opm: 30.7, ni: 1062, eps: 2.54, ocf: 191, fcf: -31, units: 60, bookings: 2868, euvShare: 46, logicShare: 65, note: '2020 Q3 营业利润率首破 30%（30.7%），EUV 系统毛利率跨过 40% 大关。' },
-    { id: '2020Q4', fy: 'FY20', q: 'Q4', rev: 4254, sys: 3198, ibm: 1056, gp: 2211, gm: 52.0, rd: 556, sga: 152, op: 1504, opm: 35.3, ni: 1351, eps: 3.23, ocf: 4670, fcf: 4365, units: 80, bookings: 4238, euvShare: 45, logicShare: 62, note: '2020 Q4 毛利率历史性首破 50%（52.0%），单季经营现金流 €46.70 亿，重启回购。' },
-
-    // FY2021 (Exact from Official ASML US GAAP Q3 2021 & Q4 2022 Excels)
-    { id: '2021Q1', fy: 'FY21', q: 'Q1', rev: 4364, sys: 3129, ibm: 1235, gp: 2352, gm: 53.9, rd: 623, sga: 168, op: 1561, opm: 35.8, ni: 1331, eps: 3.21, ocf: -942, fcf: -1139, units: 76, bookings: 4740, euvShare: 44, logicShare: 68, note: '2021 Q1 全球缺芯催生海量软件产率升级需求，IBM 跳增至 €12.35 亿，毛利率 53.9%。' },
-    { id: '2021Q2', fy: 'FY21', q: 'Q2', rev: 4020, sys: 2950, ibm: 1071, gp: 2045, gm: 50.9, rd: 634, sga: 172, op: 1239, opm: 30.8, ni: 1038, eps: 2.52, ocf: 3569, fcf: 3322, units: 72, bookings: 8271, euvShare: 45, logicShare: 72, note: '2021 Q2 订单井喷至 €82.71 亿（167 台光刻机），单季回购 €19.84 亿。' },
-    { id: '2021Q3', fy: 'FY21', q: 'Q3', rev: 5241, sys: 4111, ibm: 1130, gp: 2711, gm: 51.7, rd: 609, sga: 183, op: 1919, opm: 36.6, ni: 1740, eps: 4.27, ocf: 1802, fcf: 1597, units: 79, bookings: 6179, euvShare: 48, logicShare: 70, note: '2021 Q3 营收首破 €50 亿，第 1000 台 ArFi 浸没式系统交付，NXE:3600D 创 160 wph 纪录。' },
-    { id: '2021Q4', fy: 'FY21', q: 'Q4', rev: 4986, sys: 3463, ibm: 1522, gp: 2701, gm: 54.2, rd: 681, sga: 203, op: 2031, opm: 40.7, ni: 1773, eps: 4.39, ocf: 6417, fcf: 6126, units: 82, bookings: 7050, euvShare: 46, logicShare: 70, note: '2021 Q4 毛利率 54.2%，含剥离 Berliner Glas 非半导体业务 €2.14 亿收益，单季 FCF €61.26 亿。' },
-
-    // FY2022 (Exact from Official ASML US GAAP Q4 2022 Excel)
-    { id: '2022Q1', fy: 'FY22', q: 'Q1', rev: 3534, sys: 2287, ibm: 1247, gp: 1731, gm: 49.0, rd: 739, sga: 208, op: 785, opm: 22.2, ni: 695, eps: 1.73, ocf: -586, fcf: -838, units: 62, bookings: 6977, euvShare: 43, logicShare: 71, note: '2022 Q1 启动快速发货（Fast Shipments）跳过出厂终测，导致 €20 亿营收递延至后续季度确认。' },
-    { id: '2022Q2', fy: 'FY22', q: 'Q2', rev: 5431, sys: 4141, ibm: 1290, gp: 2665, gm: 49.1, rd: 789, sga: 222, op: 1653, opm: 30.4, ni: 1411, eps: 3.54, ocf: 2553, fcf: 2315, units: 91, bookings: 8461, euvShare: 48, logicShare: 68, note: '2022 Q2 订单再攀高峰至 €84.61 亿，系统交付达 91 台。' },
-    { id: '2022Q3', fy: 'FY22', q: 'Q3', rev: 5778, sys: 4255, ibm: 1524, gp: 2994, gm: 51.8, rd: 819, sga: 236, op: 1939, opm: 33.5, ni: 1702, eps: 4.29, ocf: 1170, fcf: 805, units: 86, bookings: 8920, euvShare: 47, logicShare: 69, note: '2022 Q3 新增订单 €89.20 亿创当时历史新高，毛利率重回 51.8%。' },
-    { id: '2022Q4', fy: 'FY22', q: 'Q4', rev: 6430, sys: 4748, ibm: 1682, gp: 3311, gm: 51.5, rd: 906, sga: 280, op: 2124, opm: 33.0, ni: 1817, eps: 4.60, ocf: 5351, fcf: 4885, units: 106, bookings: 6316, euvShare: 46, logicShare: 66, note: '2022 Q4 单季营收破 €64 亿、交付首破百台（106 台），年末仍有 €31 亿快速发货递延至 2023 年。' },
-
-    // FY2023 (Exact from Official ASML US GAAP Q4 2023 Excel)
-    { id: '2023Q1', fy: 'FY23', q: 'Q1', rev: 6746, sys: 5342, ibm: 1404, gp: 3413, gm: 50.6, rd: 948, sga: 260, op: 2205, opm: 32.7, ni: 1956, eps: 4.96, ocf: 734, fcf: 194, units: 100, bookings: 3752, euvShare: 44, logicShare: 70, note: '2023 Q1 递延收入集中确认，单季营收跳至 €67.46 亿，全年开启 +30% 高增周期。' },
-    { id: '2023Q2', fy: 'FY23', q: 'Q2', rev: 6902, sys: 5606, ibm: 1296, gp: 3544, gm: 51.3, rd: 1000, sga: 281, op: 2263, opm: 32.8, ni: 1942, eps: 4.93, ocf: 385, fcf: -160, units: 113, bookings: 4500, euvShare: 43, logicShare: 68, note: '2023 Q2 单季研发首次触及 €10 亿，DUV 浸没式出货创高，中国区拉货加速。' },
-    { id: '2023Q3', fy: 'FY23', q: 'Q3', rev: 6673, sys: 5308, ibm: 1365, gp: 3462, gm: 51.9, rd: 991, sga: 288, op: 2182, opm: 32.7, ni: 1893, eps: 4.81, ocf: 1128, fcf: 618, units: 112, bookings: 2602, euvShare: 38, logicShare: 65, note: '2023 Q3 行业去库存压制订单至 €26.02 亿，但毛利率坚守 51.9%。' },
-    { id: '2023Q4', fy: 'FY23', q: 'Q4', rev: 7237, sys: 5683, ibm: 1555, gp: 3717, gm: 51.4, rd: 1041, sga: 284, op: 2392, opm: 33.1, ni: 2048, eps: 5.21, ocf: 3197, fcf: 2595, units: 124, bookings: 9186, euvShare: 42, logicShare: 63, note: '2023 Q4 营收首破 €72 亿、净利润首破 €20 亿，新增订单 €91.86 亿（EUV €56 亿）大超预期。' },
-
-    // FY2024 (Exact from Official ASML US GAAP Q4 2024 Excel)
-    { id: '2024Q1', fy: 'FY24', q: 'Q1', rev: 5290, sys: 3966, ibm: 1324, gp: 2697, gm: 51.0, rd: 1032, sga: 273, op: 1391, opm: 26.3, ni: 1224, eps: 3.11, ocf: -252, fcf: -676, units: 70, bookings: 3611, euvShare: 36, logicShare: 63, note: '2024 Q1 过渡年低点，光刻机交付回落至 70 台，中国区 DUV 交付托底营收。' },
-    { id: '2024Q2', fy: 'FY24', q: 'Q2', rev: 6243, sys: 4761, ibm: 1482, gp: 3212, gm: 51.5, rd: 1101, sga: 277, op: 1835, opm: 29.4, ni: 1578, eps: 4.01, ocf: 923, fcf: 385, units: 100, bookings: 5567, euvShare: 35, logicShare: 54, note: '2024 Q2 浸没式 DUV 交付回升至 100 台，新增订单修复至 €55.67 亿，Christophe Fouquet 接任 CEO。' },
-    { id: '2024Q3', fy: 'FY24', q: 'Q3', rev: 7467, sys: 5926, ibm: 1541, gp: 3793, gm: 50.8, rd: 1055, sga: 297, op: 2441, opm: 32.7, ni: 2077, eps: 5.28, ocf: 950, fcf: 534, units: 116, bookings: 2633, euvShare: 38, logicShare: 64, note: '2024 Q3 营收 €74.67 亿强劲，但订单 €26.33 亿不及预期并下修 2025 指引中枢引发剧震。' },
-    { id: '2024Q4', fy: 'FY24', q: 'Q4', rev: 9263, sys: 7116, ibm: 2147, gp: 4790, gm: 51.7, rd: 1116, sga: 318, op: 3355, opm: 36.2, ni: 2693, eps: 6.85, ocf: 9545, fcf: 8839, units: 132, bookings: 7088, euvShare: 41, logicShare: 61, note: '2024 Q4 首次确认 2 台 High-NA EUV 收入，单季营收 €92.63 亿、FCF €88.39 亿，订单大反弹至 €70.88 亿。' },
-
-    // FY2025 (Exact from Official ASML US GAAP Q4 2025 Excel)
-    { id: '2025Q1', fy: 'FY25', q: 'Q1', rev: 7742, sys: 5740, ibm: 2001, gp: 4180, gm: 54.0, rd: 1161, sga: 281, op: 2738, opm: 35.4, ni: 2355, eps: 6.00, ocf: -59, fcf: -475, units: 77, bookings: 3936, euvShare: 47, logicShare: 60, note: '2025 Q1 交付第 5 台 High-NA 系统（覆盖三家客户），有利 EUV 组合推动毛利率达 54.0%，单季回购 €25.93 亿。' },
-    { id: '2025Q2', fy: 'FY25', q: 'Q2', rev: 7692, sys: 5596, ibm: 2096, gp: 4130, gm: 53.7, rd: 1167, sga: 299, op: 2664, opm: 34.6, ni: 2290, eps: 5.90, ocf: 748, fcf: 319, units: 76, bookings: 5541, euvShare: 46, logicShare: 66, note: '2025 Q2 装机升级超预期支撑 53.7% 毛利率，订单回升至 €55.41 亿，回购 €14.85 亿。' },
-    { id: '2025Q3', fy: 'FY25', q: 'Q3', rev: 7516, sys: 5554, ibm: 1962, gp: 3880, gm: 51.6, rd: 1109, sga: 303, op: 2468, opm: 32.8, ni: 2125, eps: 5.49, ocf: 559, fcf: 244, units: 72, bookings: 5399, euvShare: 45, logicShare: 64, note: '2025 Q3 领投 Mistral AI €13 亿（持股 ~11%），推出先进封装 XT:260，SK 海力士启动 EXE:5200 产线安装。' },
-    { id: '2025Q4', fy: 'FY25', q: 'Q4', rev: 9718, sys: 7584, ibm: 2134, gp: 5069, gm: 52.2, rd: 1262, sga: 375, op: 3431, opm: 35.3, ni: 2840, eps: 7.35, ocf: 11410, fcf: 10940, units: 102, bookings: 13158, euvShare: 50, logicShare: 68, note: '2025 Q4 新增订单飙升至 €131.58 亿（EUV €74 亿）创历史纪录，宣布新一轮 €120 亿回购计划。' },
-
-    // FY2026 Q1–Q3 (Exact from Official ASML US GAAP Q3 2026 PDF)
-    { id: '2026Q1', fy: 'FY26*', q: 'Q1', rev: 8767, sys: 6279, ibm: 2488, gp: 4645, gm: 53.0, rd: 1185, sga: 302, op: 3158, opm: 36.0, ni: 2757, eps: 7.15, ocf: -2186, fcf: -2608, units: 79, bookings: null, euvShare: 51, logicShare: 60, note: '2026 Q1 交付 16 台 EUV 与 63 台 DUV，IBM 跳升至 €24.88 亿，营业利润率达 36.0%，上调全年指引。' },
-    { id: '2026Q2', fy: 'FY26*', q: 'Q2', rev: 9327, sys: 6565, ibm: 2762, gp: 5035, gm: 54.0, rd: 1277, sga: 303, op: 3456, opm: 37.1, ni: 2918, eps: 7.59, ocf: 1703, fcf: 1317, units: 91, bookings: null, euvShare: 57, logicShare: 59, note: '2026 Q2 EUV 占系统收入高达 57%，IBM 再创 €27.62 亿新高，营业利润率攀升至 37.1%。' },
-    { id: '2026Q3', fy: 'FY26*', q: 'Q3', rev: 11662, sys: 8373, ibm: 3289, gp: 6700, gm: 57.5, rd: 1174, sga: 353, op: 5173, opm: 44.4, ni: 4960, eps: 12.95, ocf: 11798, fcf: 11350, units: 121, bookings: null, euvShare: 49, logicShare: 61, note: '2026 Q3 史诗级业绩：营收 €116.62 亿、毛利率 57.5%、营业利润率 44.4%、FCF €113.50 亿，单季回购 €40.71 亿；上调 Q4 指引至 €14.2–15.2B。' }
-  ];
-
-  const PILLAR_NOTES = [
-    '<strong>支柱拆解 · 物理级 EUV 独家垄断：</strong>ASML 在 2018 年完成 EUV 商业量产首年交付（18 台），2024 Q4 首次确认 2 台 High-NA（EXE:5000）收入，2025 年确认 4 台 High-NA 收入（€11.6 亿），2026 年 10 月与台积电联合启动 12 英寸光罩生态计划，锁定 2033 年前技术路线图。',
-    '<strong>支柱拆解 · 全息光刻与 IBM 飞轮：</strong>装机服务收入（IBM）由 FY2017 的 €25.38 亿增长至 2026 9M 的 €85.38 亿（年化超 €115 亿）。2026 Q3 IBM 单季 €32.89 亿、占比 28.2%，叠加 YieldStar 550 套刻量测与 Brion 计算光刻，构建“硬件+软件+升级”终身价值模型。',
-    '<strong>支柱拆解 · 资本效率与预付款护盾：</strong>2026 Q3 期末现金及短期投资达 €127.35 亿，非流动合同负债激增至 €93.01 亿，单季经营现金流高达 €117.98 亿；在客户预付款与深度供应链共研支撑下，十年累计自由现金流超 €617 亿。',
-    '<strong>支柱拆解 · 股东回报与产能定力：</strong>ASML 2025 财年拟派息 €7.50/股（较 2024 年 +17%），2026 前三季度已派息 €23.77 亿并回购 €61.48 亿（其中 Q3 单季回购 €40.71 亿），稀释总股本已从 2017 年 4.30 亿股持续压降至 3.835 亿股。'
-  ];
-
-  /* ========================================================================
-     2. STATE & HELPERS
-     ======================================================================== */
-  const state = {
-    lang: 'zh',
-    theme: 'light',
-    viewMode: 'overview', // 'overview' | 'annual' | 'quarter'
-    activeId: 'overview', // e.g., 'FY25' or '2026Q3'
-    ch1Gran: 'annual',    // 'annual' | 'quarterly'
-    ch1Tab: 'rev',        // 'rev' | 'margin'
-    ch1Hidden: {},
-    radarHidden: {},
-    selectedQId: '2026Q3',
-    qFilter: 'all',
-    qSearch: ''
-  };
-
-  const fmtM = v => v == null ? '—' : '€' + Math.round(v).toLocaleString('en-US') + 'M';
-  const fmtB = v => v == null ? '—' : '€' + (v / 1000).toFixed(2) + 'B';
-  const fmtPct = v => v == null ? '—' : v.toFixed(1) + '%';
-
-  function getCss(varName) {
-    return getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
-  }
-
-  function safeStorageGet(key, fallback) {
-    try { const v = localStorage.getItem(key); return v !== null ? v : fallback; }
-    catch (e) { return fallback; }
-  }
-  function safeStorageSet(key, val) {
-    try { localStorage.setItem(key, val); } catch (e) {}
-  }
-
-  function setupCanvas(canvas) {
-    const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = Math.max(260, Math.floor(rect.width));
-    const h = Math.max(140, Math.floor(rect.height));
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    const ctx = canvas.getContext('2d');
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return { ctx, w, h };
-  }
-
-  /* ========================================================================
-     3. BUILD 10-YEAR 39-QUARTER MATRIX SWITCHER
-     ======================================================================== */
-  function buildMatrixSwitcher() {
-    const grid = document.getElementById('qMatrixGrid');
-    const yearsDesc = [...ANNUAL_DATA].reverse(); // FY26* down to FY17
-    grid.innerHTML = yearsDesc.map(a => {
-      const qs = ['Q1', 'Q2', 'Q3', 'Q4'].map(q => {
-        const qid = a.year + q;
-        const exists = QUARTERS.find(x => x.id === qid);
-        if (!exists) {
-          return `<button class="q-pill" disabled title="2026 Q4 预计 2027-01 发布 · 官方指引 €14.2B–€15.2B">Q4E</button>`;
-        }
-        const active = (state.viewMode === 'quarter' && state.activeId === qid) ? ' active' : '';
-        return `<button class="q-pill${active}" data-qid="${qid}">${q}</button>`;
-      }).join('');
-      const fyActive = (state.viewMode === 'annual' && state.activeId === a.fy) ? ' active' : '';
-      return `
-        <div class="fy-col">
-          <button class="fy-head-btn${fyActive}" data-fy="${a.fy}" title="${a.isYtd ? '2026 前三季度 YTD 实报汇总' : a.fy + ' 全年 US GAAP'}">${a.fy}</button>
-          <div class="q-pills-2x2">${qs}</div>
-        </div>`;
-    }).join('');
-
-    grid.querySelectorAll('.fy-head-btn').forEach(btn => {
-      btn.addEventListener('click', () => setActiveView('annual', btn.dataset.fy));
-    });
-    grid.querySelectorAll('.q-pill[data-qid]').forEach(btn => {
-      btn.addEventListener('click', () => setActiveView('quarter', btn.dataset.qid));
-    });
-  }
-
-  /* ========================================================================
-     4. UPDATE HERO, SIDEBAR & SWITCHER STATE
-     ======================================================================== */
-  function setActiveView(mode, id) {
-    state.viewMode = mode;
-    state.activeId = id;
-
-    const chip = document.getElementById('hubModeChip');
-    const sbTitle = document.getElementById('sbTitle');
-    const sbSub = document.getElementById('sbSubtitle');
-    const sbRev = document.getElementById('sbRev');
-    const sbGm = document.getElementById('sbGm');
-    const sbNi = document.getElementById('sbNi');
-    const badge = document.getElementById('heroPeriodBadge');
-
-    if (mode === 'overview') {
-      chip.textContent = state.lang === 'zh' ? '十年全景 · 10Y OVERVIEW' : '10Y OVERVIEW · ALL PERIODS';
-      sbTitle.textContent = state.lang === 'zh' ? '十年全景 (FY17–FY26 Q3)' : '10Y Overview (FY17–FY26 Q3)';
-      sbSub.textContent = 'US GAAP · €M · 截至 2026-09-27';
-      sbRev.textContent = '€32.67B';
-      sbGm.textContent = '52.8%';
-      sbNi.textContent = '€9.61B';
-      badge.textContent = 'FY2017 Q1 – FY2026 Q3 (39 实报季)';
-      setHeroKpis(
-        'FY2025 净销售额 / 26 9M', '€32.67B', '2026 9M YTD €29.76B (+29.7% YoY)',
-        'US GAAP 毛利率', '52.8%', '2026 Q3 达 57.5% (+5.9pp YoY)',
-        '归母净利润 / 基本 EPS', '€9.61B', 'FY25 EPS €24.73 · 26 9M €27.67',
-        '自由现金流 / 现金储备', '€11.08B', '26 Q3 现金及短投 €12.74B'
-      );
-    } else if (mode === 'annual') {
-      const a = ANNUAL_DATA.find(x => x.fy === id) || ANNUAL_DATA[ANNUAL_DATA.length - 2];
-      const idx = ANNUAL_DATA.indexOf(a);
-      const prev = idx > 0 ? ANNUAL_DATA[idx - 1] : null;
-      const yoy = prev && !a.isYtd ? (((a.rev - prev.rev) / prev.rev) * 100).toFixed(1) : null;
-      chip.textContent = a.isYtd ? 'FY2026 9M YTD 实报汇总' : `财年深潜 · ${a.fy} FULL YEAR`;
-      sbTitle.textContent = a.isYtd ? 'FY2026 前三季度 (9M)' : `${a.fy} 财年全貌`;
-      sbSub.textContent = `US GAAP · 交付光刻机 ${a.units} 台`;
-      sbRev.textContent = fmtB(a.rev);
-      sbGm.textContent = fmtPct(a.gm);
-      sbNi.textContent = fmtB(a.ni);
-      badge.textContent = a.isYtd ? 'FY2026 9M YTD (Q1–Q3 Actuals)' : `${a.fy} Audited US GAAP Annual`;
-      setHeroKpis(
-        `${a.fy} 净销售额`, fmtB(a.rev), a.isYtd ? '全年指引 €44B–€45B · 系统 ' + fmtB(a.sys) : (yoy ? `YoY ${yoy > 0 ? '+' : ''}${yoy}% · 系统 ${fmtB(a.sys)}` : `系统 ${fmtB(a.sys)}`),
-        `${a.fy} 毛利率 / 营业利润率`, fmtPct(a.gm), `OpM ${fmtPct(a.opm)} · IBM ${fmtB(a.ibm)}`,
-        `${a.fy} 净利润 / 基本 EPS`, fmtB(a.ni), `基本 EPS €${a.eps.toFixed(2)} · 净利率 ${fmtPct(a.nim)}`,
-        `${a.fy} 自由现金流 / 订单`, fmtB(a.fcf), a.bookings ? `全年新增订单 ${fmtB(a.bookings)}` : `9M OCF ${fmtB(a.ocf)} · 291 台交付`
-      );
-    } else if (mode === 'quarter') {
-      const q = QUARTERS.find(x => x.id === id) || QUARTERS[QUARTERS.length - 1];
-      const prevY = QUARTERS.find(x => x.id === (parseInt(q.id.slice(0, 4)) - 1) + q.q);
-      const yoy = prevY ? (((q.rev - prevY.rev) / prevY.rev) * 100).toFixed(1) : null;
-      chip.textContent = `单季深潜 · ${q.id.slice(0,4)} ${q.q}`;
-      sbTitle.textContent = `${q.id.slice(0,4)} ${q.q} 单季财报`;
-      sbSub.textContent = `US GAAP · 交付光刻机 ${q.units} 台`;
-      sbRev.textContent = fmtM(q.rev);
-      sbGm.textContent = fmtPct(q.gm);
-      sbNi.textContent = fmtM(q.ni);
-      badge.textContent = `${q.id.slice(0,4)} ${q.q} US GAAP Reported Quarter`;
-      setHeroKpis(
-        `${q.id} 净销售额`, fmtM(q.rev), yoy ? `YoY ${yoy > 0 ? '+' : ''}${yoy}% · 系统 ${fmtM(q.sys)}` : `系统 ${fmtM(q.sys)} · IBM ${fmtM(q.ibm)}`,
-        `${q.id} 毛利率 / 营业利润率`, fmtPct(q.gm), `OpM ${fmtPct(q.opm)} · 营业利润 ${fmtM(q.op)}`,
-        `${q.id} 净利润 / 基本 EPS`, fmtM(q.ni), `基本 EPS €${q.eps.toFixed(2)} · 研发 ${fmtM(q.rd)}`,
-        `${q.id} 自由现金流 / 交付`, fmtM(q.fcf), q.bookings ? `单季订单 ${fmtM(q.bookings)} · ${q.units} 台` : `OCF ${fmtM(q.ocf)} · 交付 ${q.units} 台`
-      );
-      state.selectedQId = q.id;
-      renderLinkedQuarterPanel();
-      renderQuarterTable();
-    }
-
-    document.getElementById('btnOverviewMode').classList.toggle('mui-btn-primary', mode === 'overview');
-    buildMatrixSwitcher();
-    drawCh1Chart();
-  }
-
-  function setHeroKpis(l1, v1, s1, l2, v2, s2, l3, v3, s3, l4, v4, s4) {
-    document.getElementById('kpi1Lbl').textContent = l1;
-    document.getElementById('kpi1Val').textContent = v1;
-    document.getElementById('kpi1Sub').textContent = s1;
-    document.getElementById('kpi2Lbl').textContent = l2;
-    document.getElementById('kpi2Val').textContent = v2;
-    document.getElementById('kpi2Sub').textContent = s2;
-    document.getElementById('kpi3Lbl').textContent = l3;
-    document.getElementById('kpi3Val').textContent = v3;
-    document.getElementById('kpi3Sub').textContent = s3;
-    document.getElementById('kpi4Lbl').textContent = l4;
-    document.getElementById('kpi4Val').textContent = v4;
-    document.getElementById('kpi4Sub').textContent = s4;
-  }
-
-  /* ========================================================================
-     5. CHART 1: DUAL-VIEW REVENUE & MARGIN CANVAS (#chartCh1)
-     ======================================================================== */
-  let ch1Points = [];
-  function renderCh1Legend() {
-    const leg = document.getElementById('ch1Legend');
-    const items = state.ch1Tab === 'rev'
-      ? [
-          { key: 'sys', label: state.lang === 'zh' ? '光刻系统销售 (Systems)' : 'Net System Sales', color: getCss('--accent-primary') },
-          { key: 'ibm', label: state.lang === 'zh' ? '装机管理服务 (IBM)' : 'Installed Base (IBM)', color: getCss('--accent-slate') }
-        ]
-      : [
-          { key: 'gm', label: state.lang === 'zh' ? '毛利率 (Gross Margin %)' : 'Gross Margin %', color: getCss('--accent-primary') },
-          { key: 'opm', label: state.lang === 'zh' ? '营业利润率 (Op Margin %)' : 'Operating Margin %', color: getCss('--accent-success') }
-        ];
-    leg.innerHTML = items.map(it => {
-      const off = state.ch1Hidden[it.key] ? ' off' : '';
-      return `<button class="legend-btn${off}" data-key="${it.key}"><span class="legend-dot" style="background:${it.color}"></span>${it.label}</button>`;
-    }).join('');
-    leg.querySelectorAll('.legend-btn').forEach(b => {
-      b.addEventListener('click', () => {
-        state.ch1Hidden[b.dataset.key] = !state.ch1Hidden[b.dataset.key];
-        renderCh1Legend();
-        drawCh1Chart();
-      });
-    });
-  }
-
-  function drawCh1Chart() {
-    const canvas = document.getElementById('chartCh1');
-    const { ctx, w, h } = setupCanvas(canvas);
-    const data = state.ch1Gran === 'annual' ? ANNUAL_DATA : QUARTERS;
-    const pad = { top: 22, right: 20, bottom: 38, left: 56 };
-    const cw = w - pad.left - pad.right;
-    const ch = h - pad.top - pad.bottom;
-
-    ctx.clearRect(0, 0, w, h);
-    const inkMuted = getCss('--ink-muted');
-    const borderCol = getCss('--border-hairline');
-    const colPrimary = getCss('--accent-primary');
-    const colSlate = getCss('--accent-slate');
-    const colSuccess = getCss('--accent-success');
-
-    ch1Points = [];
-
-    if (state.ch1Tab === 'rev') {
-      const maxVal = state.ch1Gran === 'annual' ? 36000 : 13000;
-      const ticks = 4;
-      ctx.font = '11px ' + getCss('--font-mono');
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'middle';
-      for (let i = 0; i <= ticks; i++) {
-        const y = pad.top + ch - (ch * i / ticks);
-        const val = (maxVal * i / ticks) / 1000;
-        ctx.strokeStyle = borderCol;
-        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
-        ctx.fillStyle = inkMuted;
-        ctx.fillText('€' + val.toFixed(0) + 'B', pad.left - 8, y);
-      }
-
-      const step = cw / data.length;
-      const bw = Math.max(6, Math.min(36, step * 0.62));
-      data.forEach((d, idx) => {
-        const cx = pad.left + step * idx + step / 2;
-        const sysVal = state.ch1Hidden.sys ? 0 : d.sys;
-        const ibmVal = state.ch1Hidden.ibm ? 0 : d.ibm;
-        const sysH = (sysVal / maxVal) * ch;
-        const ibmH = (ibmVal / maxVal) * ch;
-        const isSel = (state.ch1Gran === 'annual' && state.activeId === d.fy) || (state.ch1Gran === 'quarterly' && state.activeId === d.id);
-
-        if (sysH > 0) {
-          ctx.fillStyle = isSel ? colPrimary : colPrimary + 'D9';
-          ctx.fillRect(cx - bw / 2, pad.top + ch - sysH, bw, sysH);
-        }
-        if (ibmH > 0) {
-          ctx.fillStyle = isSel ? colSlate : colSlate + 'CC';
-          ctx.fillRect(cx - bw / 2, pad.top + ch - sysH - ibmH, bw, ibmH);
-        }
-        if (isSel) {
-          ctx.strokeStyle = getCss('--ink-primary');
-          ctx.lineWidth = 1.6;
-          ctx.strokeRect(cx - bw / 2 - 1, pad.top + ch - sysH - ibmH - 1, bw + 2, sysH + ibmH + 2);
-          ctx.lineWidth = 1;
-        }
-
-        // X Labels
-        const showLbl = state.ch1Gran === 'annual' || idx % 4 === 0 || idx === data.length - 1;
-        if (showLbl) {
-          ctx.fillStyle = isSel ? colPrimary : inkMuted;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'top';
-          ctx.fillText(state.ch1Gran === 'annual' ? d.fy : d.id.slice(2), cx, pad.top + ch + 10);
-        }
-        ch1Points.push({ x: cx, bw: Math.max(step, 14), data: d });
-      });
-    } else {
-      const minPct = 10, maxPct = 65;
-      const ticks = [15, 25, 35, 45, 55, 65];
-      ctx.font = '11px ' + getCss('--font-mono');
-      ctx.textAlign = 'right';
-      ctx.textBaseline = 'middle';
-      ticks.forEach(t => {
-        const y = pad.top + ch - ((t - minPct) / (maxPct - minPct)) * ch;
-        ctx.strokeStyle = borderCol;
-        ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
-        ctx.fillStyle = inkMuted;
-        ctx.fillText(t + '%', pad.left - 8, y);
-      });
-
-      const step = cw / Math.max(1, data.length - 1);
-      const drawSeries = (key, color) => {
-        if (state.ch1Hidden[key]) return;
-        ctx.beginPath();
-        data.forEach((d, idx) => {
-          const x = pad.left + idx * step;
-          const y = pad.top + ch - ((d[key] - minPct) / (maxPct - minPct)) * ch;
-          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        });
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2.4;
-        ctx.stroke();
-
-        // Soft fill
-        ctx.lineTo(pad.left + (data.length - 1) * step, pad.top + ch);
-        ctx.lineTo(pad.left, pad.top + ch);
-        ctx.closePath();
-        ctx.fillStyle = color + '18';
-        ctx.fill();
-
-        // Dots
-        data.forEach((d, idx) => {
-          const x = pad.left + idx * step;
-          const y = pad.top + ch - ((d[key] - minPct) / (maxPct - minPct)) * ch;
-          ctx.beginPath();
-          ctx.arc(x, y, state.ch1Gran === 'annual' ? 3.8 : 2.5, 0, Math.PI * 2);
-          ctx.fillStyle = color;
-          ctx.fill();
-        });
-      };
-
-      drawSeries('gm', colPrimary);
-      drawSeries('opm', colSuccess);
-
-      data.forEach((d, idx) => {
-        const x = pad.left + idx * step;
-        const showLbl = state.ch1Gran === 'annual' || idx % 4 === 0 || idx === data.length - 1;
-        if (showLbl) {
-          ctx.fillStyle = inkMuted;
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'top';
-          ctx.fillText(state.ch1Gran === 'annual' ? d.fy : d.id.slice(2), x, pad.top + ch + 10);
-        }
-        ch1Points.push({ x, bw: Math.max(step, 14), data: d });
-      });
-    }
-  }
-
-  function bindCh1Events() {
-    const canvas = document.getElementById('chartCh1');
-    const tt = document.getElementById('ttCh1');
-    canvas.addEventListener('mousemove', e => {
-      const r = canvas.getBoundingClientRect();
-      const mx = e.clientX - r.left;
-      const my = e.clientY - r.top;
-      let hit = null, best = 9999;
-      ch1Points.forEach(p => {
-        const dist = Math.abs(mx - p.x);
-        if (dist < best && dist <= p.bw * 0.7) { best = dist; hit = p; }
-      });
-      if (!hit) { tt.style.display = 'none'; return; }
-      const d = hit.data;
-      const label = state.ch1Gran === 'annual' ? (d.isYtd ? 'FY2026 9M YTD' : d.fy + ' Full Year') : d.id;
-      tt.innerHTML = `
-        <div class="tt-title">${label} (US GAAP)</div>
-        <div class="tt-row"><span>净销售额</span><strong>${fmtM(d.rev)}</strong></div>
-        <div class="tt-row"><span>系统销售</span><span>${fmtM(d.sys)}</span></div>
-        <div class="tt-row"><span>装机服务 IBM</span><span>${fmtM(d.ibm)}</span></div>
-        <div class="tt-row"><span>毛利率 / 营业利润率</span><span>${fmtPct(d.gm)} / ${fmtPct(d.opm)}</span></div>
-        <div class="tt-row"><span>净利润 / EPS</span><span>${fmtM(d.ni)} (€${d.eps.toFixed(2)})</span></div>
-      `;
-      tt.style.display = 'block';
-      const leftPos = Math.min(r.width - 215, Math.max(8, mx + 14));
-      const topPos = Math.max(8, Math.min(r.height - 135, my - 20));
-      tt.style.left = leftPos + 'px';
-      tt.style.top = topPos + 'px';
-    });
-    canvas.addEventListener('mouseleave', () => { tt.style.display = 'none'; });
-    canvas.addEventListener('click', e => {
-      const r = canvas.getBoundingClientRect();
-      const mx = e.clientX - r.left;
-      let hit = null, best = 9999;
-      ch1Points.forEach(p => {
-        const dist = Math.abs(mx - p.x);
-        if (dist < best && dist <= p.bw * 0.7) { best = dist; hit = p; }
-      });
-      if (hit) {
-        if (state.ch1Gran === 'annual') setActiveView('annual', hit.data.fy);
-        else setActiveView('quarter', hit.data.id);
-      }
-    });
-  }
-
-  /* ========================================================================
-     6. CHART 2: 5-AXIS MOAT RADAR (#chartRadar)
-     ======================================================================== */
-  const RADAR_AXES = ['EUV 物理垄断', '毛利率阶跃', 'IBM 经常性飞轮', '现金流与预付款', '股东回报强度'];
-  const RADAR_SERIES = [
-    { key: 'era3', label: '2025–26 High-NA 时代', values: [98, 95, 94, 96, 95], colorVar: '--accent-primary' },
-    { key: 'era2', label: '2021–22 EUV 放量期', values: [92, 86, 82, 90, 88], colorVar: '--accent-success' },
-    { key: 'era1', label: '2017–19 DUV 过渡期', values: [70, 72, 66, 68, 65], colorVar: '--accent-slate' }
-  ];
-
-  function renderRadarLegend() {
-    const el = document.getElementById('radarLegend');
-    el.innerHTML = RADAR_SERIES.map(s => {
-      const off = state.radarHidden[s.key] ? ' off' : '';
-      return `<button class="legend-btn${off}" data-key="${s.key}"><span class="legend-dot" style="background:${getCss(s.colorVar)}"></span>${s.label}</button>`;
-    }).join('');
-    el.querySelectorAll('.legend-btn').forEach(b => {
-      b.addEventListener('click', () => {
-        state.radarHidden[b.dataset.key] = !state.radarHidden[b.dataset.key];
-        renderRadarLegend();
-        drawRadarChart();
-      });
-    });
-  }
-
-  function drawRadarChart() {
-    const canvas = document.getElementById('chartRadar');
-    const { ctx, w, h } = setupCanvas(canvas);
-    ctx.clearRect(0, 0, w, h);
-    const cx = w / 2, cy = h / 2 + 10;
-    const radius = Math.min(w, h) * 0.34;
-    const n = RADAR_AXES.length;
-    const borderCol = getCss('--border-hairline');
-    const inkSec = getCss('--ink-secondary');
-
-    // Rings
-    for (let ring = 1; ring <= 4; ring++) {
-      const r = radius * (ring / 4);
-      ctx.beginPath();
-      for (let i = 0; i < n; i++) {
-        const ang = -Math.PI / 2 + (Math.PI * 2 * i / n);
-        const x = cx + Math.cos(ang) * r;
-        const y = cy + Math.sin(ang) * r;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.strokeStyle = borderCol;
-      ctx.stroke();
-    }
-
-    // Spokes & Labels
-    ctx.font = '600 11.5px ' + getCss('--font-sans');
-    ctx.fillStyle = inkSec;
-    for (let i = 0; i < n; i++) {
-      const ang = -Math.PI / 2 + (Math.PI * 2 * i / n);
-      ctx.beginPath();
-      ctx.moveTo(cx, cy);
-      ctx.lineTo(cx + Math.cos(ang) * radius, cy + Math.sin(ang) * radius);
-      ctx.strokeStyle = borderCol;
-      ctx.stroke();
-
-      const lx = cx + Math.cos(ang) * (radius + 22);
-      const ly = cy + Math.sin(ang) * (radius + 18);
-      ctx.textAlign = Math.cos(ang) > 0.2 ? 'left' : (Math.cos(ang) < -0.2 ? 'right' : 'center');
-      ctx.textBaseline = 'middle';
-      ctx.fillText(RADAR_AXES[i], lx, ly);
-    }
-
-    // Series Polygons
-    RADAR_SERIES.forEach(s => {
-      if (state.radarHidden[s.key]) return;
-      const col = getCss(s.colorVar);
-      ctx.beginPath();
-      s.values.forEach((v, i) => {
-        const ang = -Math.PI / 2 + (Math.PI * 2 * i / n);
-        const r = radius * (v / 100);
-        const x = cx + Math.cos(ang) * r;
-        const y = cy + Math.sin(ang) * r;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      });
-      ctx.closePath();
-      ctx.fillStyle = col + '26';
-      ctx.fill();
-      ctx.strokeStyle = col;
-      ctx.lineWidth = 2.2;
-      ctx.stroke();
-    });
-  }
-
-  /* ========================================================================
-     7. CHAPTER 03: ANNUAL TABLE + 39Q LINKED DATAGRID & MIX BARS (#chartBars)
-     ======================================================================== */
-  function renderAnnualTable() {
-    const tbody = document.getElementById('annualTbody');
-    tbody.innerHTML = [...ANNUAL_DATA].reverse().map((a, i, arr) => {
-      const prev = arr[i + 1];
-      const yoy = prev && !a.isYtd ? ((a.rev - prev.rev) / prev.rev * 100) : null;
-      const yoyStr = a.isYtd ? '+29.7% (9M)' : (yoy == null ? '—' : `${yoy >= 0 ? '+' : ''}${yoy.toFixed(1)}%`);
-      const yoyCls = (a.isYtd || (yoy != null && yoy >= 0)) ? 'num-pos' : 'num-neg';
-      return `<tr data-fy="${a.fy}">
-        <td><strong>${a.isYtd ? 'FY26 9M*' : a.fy}</strong></td>
-        <td><strong>${a.rev.toLocaleString()}</strong></td>
-        <td class="${yoyCls}">${yoyStr}</td>
-        <td>${a.sys.toLocaleString()}</td>
-        <td>${a.ibm.toLocaleString()}</td>
-        <td>${a.gm.toFixed(1)}%</td>
-        <td>${a.rd.toLocaleString()}</td>
-        <td>${a.op.toLocaleString()}</td>
-        <td><strong>${a.ni.toLocaleString()}</strong></td>
-        <td>€${a.eps.toFixed(2)}</td>
-        <td>${a.fcf.toLocaleString()}</td>
-        <td>${a.units}</td>
-      </tr>`;
-    }).join('');
-    tbody.querySelectorAll('tr').forEach(tr => {
-      tr.addEventListener('click', () => {
-        setActiveView('annual', tr.dataset.fy);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
-  }
-
-  function renderQuarterTable() {
-    const tbody = document.getElementById('quarterTbody');
-    const q = state.qSearch.trim().toLowerCase();
-    const filtered = [...QUARTERS].reverse().filter(item => {
-      if (state.qFilter === 'Q1' || state.qFilter === 'Q2' || state.qFilter === 'Q3' || state.qFilter === 'Q4') {
-        if (item.q !== state.qFilter) return false;
-      } else if (state.qFilter === 'recent') {
-        if (parseInt(item.id.slice(0, 4)) < 2022) return false;
-      } else if (state.qFilter === 'early') {
-        if (parseInt(item.id.slice(0, 4)) > 2021) return false;
-      }
-      if (q && !(item.id.toLowerCase().includes(q) || item.note.toLowerCase().includes(q))) return false;
-      return true;
-    });
-
-    tbody.innerHTML = filtered.map(r => {
-      const sel = r.id === state.selectedQId ? ' class="selected"' : '';
-      return `<tr data-qid="${r.id}"${sel}>
-        <td><strong>${r.id}</strong></td>
-        <td><strong>${r.rev.toLocaleString()}</strong></td>
-        <td>${r.sys.toLocaleString()}</td>
-        <td>${r.ibm.toLocaleString()}</td>
-        <td>${r.gm.toFixed(1)}%</td>
-        <td>${r.op.toLocaleString()}</td>
-        <td>${r.ni.toLocaleString()}</td>
-        <td>€${r.eps.toFixed(2)}</td>
-        <td class="${r.fcf >= 0 ? 'num-pos' : 'num-neg'}">${r.fcf.toLocaleString()}</td>
-        <td>${r.units}</td>
-        <td>${r.bookings != null ? r.bookings.toLocaleString() : '—'}</td>
-      </tr>`;
-    }).join('');
-
-    tbody.querySelectorAll('tr').forEach(tr => {
-      tr.addEventListener('click', () => {
-        state.selectedQId = tr.dataset.qid;
-        renderQuarterTable();
-        renderLinkedQuarterPanel();
-      });
-    });
-  }
-
-  function renderLinkedQuarterPanel() {
-    const q = QUARTERS.find(x => x.id === state.selectedQId) || QUARTERS[QUARTERS.length - 1];
-    const yr = parseInt(q.id.slice(0, 4));
-    const ann = ANNUAL_DATA.find(x => x.year === yr) || ANNUAL_DATA[ANNUAL_DATA.length - 1];
-    document.getElementById('linkedTitle').textContent = `${q.id.slice(0,4)} ${q.q} · 单季结构拆解`;
-    document.getElementById('linkedBadge').textContent = `GM ${q.gm.toFixed(1)}% · OpM ${q.opm.toFixed(1)}%`;
-    document.getElementById('lmRev').textContent = `${fmtM(q.rev)} / ${fmtM(q.sys)}`;
-    document.getElementById('lmNi').textContent = `${fmtM(q.ni)} · €${q.eps.toFixed(2)}`;
-    document.getElementById('lmFcf').textContent = `${fmtM(q.ocf)} / ${fmtM(q.fcf)}`;
-    document.getElementById('lmUnits').textContent = q.bookings ? `${fmtM(q.bookings)} · ${q.units} 台` : `${q.units} 台交付`;
-    document.getElementById('linkedNote').textContent = q.note;
-
-    // Horizontal mix bar chart (#chartBars)
-    const canvas = document.getElementById('chartBars');
-    const { ctx, w, h } = setupCanvas(canvas);
-    ctx.clearRect(0, 0, w, h);
-
-    const sysPct = (q.sys / q.rev) * 100;
-    const ibmPct = (q.ibm / q.rev) * 100;
-    const bars = [
-      { label: '光刻系统销售 (Systems)', pct: sysPct, color: getCss('--accent-primary') },
-      { label: '装机管理服务 (IBM)', pct: ibmPct, color: getCss('--accent-slate') },
-      { label: 'EUV 占系统收入比', pct: q.euvShare, color: getCss('--accent-success') },
-      { label: '逻辑端占系统比 (Logic)', pct: q.logicShare, color: getCss('--accent-warning') },
-      { label: `中国台湾占比 (${yr}年度)`, pct: ann.twPct, color: getCss('--accent-slate') },
-      { label: `韩国占比 (${yr}年度)`, pct: ann.krPct, color: getCss('--accent-success') },
-      { label: `中国大陆占比 (${yr}年度)`, pct: ann.cnPct, color: getCss('--accent-primary') },
-      { label: `美国占比 (${yr}年度)`, pct: ann.usPct, color: getCss('--ink-muted') }
-    ];
-
-    const rowH = (h - 16) / bars.length;
-    const barLeft = 148;
-    const barMaxW = Math.max(80, w - barLeft - 48);
-    ctx.font = '500 11.5px ' + getCss('--font-sans');
-    ctx.textBaseline = 'middle';
-
-    bars.forEach((b, i) => {
-      const y = 10 + i * rowH + rowH / 2;
-      ctx.fillStyle = getCss('--ink-secondary');
-      ctx.textAlign = 'left';
-      ctx.fillText(b.label, 4, y);
-
-      // Track
-      ctx.fillStyle = getCss('--bg-subtle');
-      ctx.fillRect(barLeft, y - 6, barMaxW, 12);
-
-      // Fill
-      const fw = Math.min(100, Math.max(0, b.pct)) / 100 * barMaxW;
-      ctx.fillStyle = b.color;
-      ctx.fillRect(barLeft, y - 6, fw, 12);
-
-      // Value
-      ctx.fillStyle = getCss('--ink-primary');
-      ctx.font = '700 11px ' + getCss('--font-mono');
-      ctx.textAlign = 'right';
-      ctx.fillText(b.pct.toFixed(1) + '%', w - 4, y);
-      ctx.font = '500 11.5px ' + getCss('--font-sans');
-    });
-  }
-
-  /* ========================================================================
-     8. CHART 4: OPERATING INCOME vs EPS COMBO (#chartEps)
-     ======================================================================== */
-  let epsPts = [];
-  function drawEpsChart() {
-    const canvas = document.getElementById('chartEps');
-    const { ctx, w, h } = setupCanvas(canvas);
-    ctx.clearRect(0, 0, w, h);
-    const pad = { top: 22, right: 44, bottom: 34, left: 48 };
-    const cw = w - pad.left - pad.right;
-    const ch = h - pad.top - pad.bottom;
-
-    const maxOp = 14000;
-    const maxEps = 32;
-    const inkMuted = getCss('--ink-muted');
-    const borderCol = getCss('--border-hairline');
-    const colSlate = getCss('--accent-slate');
-    const colPrimary = getCss('--accent-primary');
-
-    ctx.font = '11px ' + getCss('--font-mono');
-    for (let i = 0; i <= 4; i++) {
-      const y = pad.top + ch - (ch * i / 4);
-      ctx.strokeStyle = borderCol;
-      ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
-      ctx.fillStyle = inkMuted;
-      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-      ctx.fillText('€' + (maxOp * i / 4 / 1000).toFixed(0) + 'B', pad.left - 7, y);
-      ctx.textAlign = 'left';
-      ctx.fillText('€' + (maxEps * i / 4).toFixed(0), w - pad.right + 7, y);
-    }
-
-    const step = cw / ANNUAL_DATA.length;
-    const bw = Math.min(28, step * 0.56);
-    epsPts = [];
-
-    // Bars (Operating Income)
-    ANNUAL_DATA.forEach((d, idx) => {
-      const cx = pad.left + idx * step + step / 2;
-      const bh = (d.op / maxOp) * ch;
-      ctx.fillStyle = colSlate + 'BF';
-      ctx.fillRect(cx - bw / 2, pad.top + ch - bh, bw, bh);
-      ctx.fillStyle = inkMuted;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-      ctx.fillText(d.fy, cx, pad.top + ch + 9);
-      epsPts.push({ x: cx, bw: step, d });
-    });
-
-    // Line (Basic EPS)
-    ctx.beginPath();
-    ANNUAL_DATA.forEach((d, idx) => {
-      const cx = pad.left + idx * step + step / 2;
-      const y = pad.top + ch - (d.eps / maxEps) * ch;
-      if (idx === 0) ctx.moveTo(cx, y); else ctx.lineTo(cx, y);
-    });
-    ctx.strokeStyle = colPrimary;
-    ctx.lineWidth = 2.4;
-    ctx.stroke();
-
-    ANNUAL_DATA.forEach((d, idx) => {
-      const cx = pad.left + idx * step + step / 2;
-      const y = pad.top + ch - (d.eps / maxEps) * ch;
-      ctx.beginPath(); ctx.arc(cx, y, 4, 0, Math.PI * 2);
-      ctx.fillStyle = colPrimary; ctx.fill();
-    });
-  }
-
-  function bindEpsEvents() {
-    const canvas = document.getElementById('chartEps');
-    const tt = document.getElementById('ttEps');
-    canvas.addEventListener('mousemove', e => {
-      const r = canvas.getBoundingClientRect();
-      const mx = e.clientX - r.left;
-      const my = e.clientY - r.top;
-      let hit = null, best = 9999;
-      epsPts.forEach(p => {
-        const dist = Math.abs(mx - p.x);
-        if (dist < best && dist <= p.bw * 0.65) { best = dist; hit = p; }
-      });
-      if (!hit) { tt.style.display = 'none'; return; }
-      const d = hit.d;
-      tt.innerHTML = `
-        <div class="tt-title">${d.isYtd ? 'FY2026 9M YTD' : d.fy}</div>
-        <div class="tt-row"><span>营业利润</span><strong>${fmtM(d.op)}</strong></div>
-        <div class="tt-row"><span>营业利润率</span><span>${fmtPct(d.opm)}</span></div>
-        <div class="tt-row"><span>基本 EPS</span><strong>€${d.eps.toFixed(2)}</strong></div>
-        <div class="tt-row"><span>净利润</span><span>${fmtM(d.ni)}</span></div>
-      `;
-      tt.style.display = 'block';
-      tt.style.left = Math.min(r.width - 195, Math.max(8, mx + 12)) + 'px';
-      tt.style.top = Math.max(8, Math.min(r.height - 115, my - 15)) + 'px';
-    });
-    canvas.addEventListener('mouseleave', () => { tt.style.display = 'none'; });
-  }
-
-  /* ========================================================================
-     9. CHART 5: INTERACTIVE BUYBACK COMPOUNDING SIMULATOR (#chartSim)
-     ======================================================================== */
-  function updateSimulator() {
-    const cap = parseFloat(document.getElementById('rngCap').value);
-    const yrs = parseInt(document.getElementById('rngYrs').value, 10);
-    const cagr = parseFloat(document.getElementById('rngCagr').value);
-    const boost = document.getElementById('chkBuyback').checked ? 2.6 : 0;
-
-    document.getElementById('valCap').textContent = '€' + cap.toLocaleString('en-US');
-    document.getElementById('valYrs').textContent = yrs + ' 年';
-    document.getElementById('valCagr').textContent = cagr.toFixed(1) + '%';
-
-    const orgSeries = [], totSeries = [];
-    for (let y = 0; y <= yrs; y++) {
-      orgSeries.push(cap * Math.pow(1 + cagr / 100, y));
-      totSeries.push(cap * Math.pow(1 + (cagr + boost) / 100, y));
-    }
-    const endOrg = orgSeries[yrs];
-    const endTot = totSeries[yrs];
-    const lift = endTot - endOrg;
-
-    document.getElementById('simEndVal').textContent = '€' + (endTot / 1000).toFixed(1) + 'K';
-    document.getElementById('simTotCagr').textContent = (cagr + boost).toFixed(1) + '%';
-    document.getElementById('simLift').textContent = '+€' + (lift / 1000).toFixed(1) + 'K';
-
-    const canvas = document.getElementById('chartSim');
-    const { ctx, w, h } = setupCanvas(canvas);
-    ctx.clearRect(0, 0, w, h);
-    const pad = { top: 12, right: 12, bottom: 22, left: 48 };
-    const cw = w - pad.left - pad.right;
-    const ch = h - pad.top - pad.bottom;
-    const maxV = endTot * 1.12;
-    const colPrimary = getCss('--accent-primary');
-    const colSlate = getCss('--accent-slate');
-    const inkMuted = getCss('--ink-muted');
-
-    ctx.font = '10.5px ' + getCss('--font-mono');
-    ctx.fillStyle = inkMuted;
-    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-    ctx.fillText('€' + Math.round(maxV / 1000) + 'K', pad.left - 6, pad.top + 4);
-    ctx.fillText('€' + Math.round(cap / 1000) + 'K', pad.left - 6, pad.top + ch - (cap / maxV) * ch);
-
-    const drawCurve = (arr, col, fill) => {
-      ctx.beginPath();
-      arr.forEach((v, i) => {
-        const x = pad.left + (cw * i / yrs);
-        const y = pad.top + ch - (v / maxV) * ch;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      });
-      ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
-      if (fill) {
-        ctx.lineTo(pad.left + cw, pad.top + ch);
-        ctx.lineTo(pad.left, pad.top + ch);
-        ctx.closePath();
-        ctx.fillStyle = col + '22'; ctx.fill();
-      }
-    };
-    drawCurve(totSeries, colPrimary, true);
-    drawCurve(orgSeries, colSlate, false);
-
-    ctx.fillStyle = inkMuted;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    ctx.fillText('Y0', pad.left, pad.top + ch + 6);
-    ctx.fillText('Y' + yrs, pad.left + cw, pad.top + ch + 6);
-  }
-
-  /* ========================================================================
-     10. CHECKLIST, LANGUAGE, THEME, SEARCH MODAL & SCROLL-SPY
-     ======================================================================== */
-  function initChecklist() {
-    const boxes = document.querySelectorAll('#checklistGrid input[type="checkbox"]');
-    const saved = JSON.parse(safeStorageGet('asml_hub_checks', '{}'));
-    const refresh = () => {
-      let done = 0;
-      const obj = {};
-      boxes.forEach(b => { if (b.checked) done++; obj[b.dataset.id] = b.checked; });
-      safeStorageSet('asml_hub_checks', JSON.stringify(obj));
-      document.getElementById('chkScoreBadge').textContent = `${done} / ${boxes.length} 已核验`;
-      document.getElementById('chkProgressFill').style.width = `${(done / boxes.length) * 100}%`;
-    };
-    boxes.forEach(b => {
-      b.checked = !!saved[b.dataset.id];
-      b.addEventListener('change', refresh);
-    });
-    document.getElementById('btnCheckAll').addEventListener('click', () => { boxes.forEach(b => b.checked = true); refresh(); });
-    document.getElementById('btnCheckReset').addEventListener('click', () => { boxes.forEach(b => b.checked = false); refresh(); });
-    refresh();
-  }
-
-  function applyTheme(t) {
-    state.theme = t;
-    document.documentElement.setAttribute('data-theme', t);
-    document.getElementById('themeLabel').textContent = t === 'dark' ? '浅色' : '深色';
-    safeStorageSet('asml_hub_theme', t);
-    redrawAllCharts();
-  }
-
-  function applyLang(l) {
-    state.lang = l;
-    document.getElementById('btnToggleLang').textContent = l === 'zh' ? 'EN' : '中文';
-    document.querySelectorAll('[data-zh][data-en]').forEach(el => {
-      el.textContent = el.getAttribute(l === 'zh' ? 'data-zh' : 'data-en');
-    });
-    renderCh1Legend();
-    setActiveView(state.viewMode, state.activeId);
-  }
-
-  function redrawAllCharts() {
-    renderCh1Legend();
-    renderRadarLegend();
-    drawCh1Chart();
-    drawRadarChart();
-    renderLinkedQuarterPanel();
-    drawEpsChart();
-    updateSimulator();
-  }
-
-  function initSearchModal() {
-    const modal = document.getElementById('searchModal');
-    const input = document.getElementById('modalSearchInput');
-    const res = document.getElementById('modalResults');
-
-    const renderRes = (kw) => {
-      const k = kw.trim().toLowerCase();
-      const items = [];
-      QUARTERS.slice().reverse().forEach(q => {
-        if (!k || q.id.toLowerCase().includes(k) || q.note.toLowerCase().includes(k)) {
-          items.push({ title: `${q.id} · 营收 ${fmtM(q.rev)} · GM ${fmtPct(q.gm)}`, sub: '单季财报', action: () => { setActiveView('quarter', q.id); close(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
-        }
-      });
-      ANNUAL_DATA.slice().reverse().forEach(a => {
-        if (!k || a.fy.toLowerCase().includes(k) || String(a.year).includes(k)) {
-          items.push({ title: `${a.fy} · 营收 ${fmtB(a.rev)} · 净利 ${fmtB(a.ni)}`, sub: '年度汇总', action: () => { setActiveView('annual', a.fy); close(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
-        }
-      });
-      res.innerHTML = items.slice(0, 14).map((it, idx) => `<button class="modal-item" data-idx="${idx}"><span>${it.title}</span><span class="mui-chip">${it.sub}</span></button>`).join('');
-      res.querySelectorAll('.modal-item').forEach(btn => {
-        btn.addEventListener('click', () => items[parseInt(btn.dataset.idx, 10)].action());
-      });
-    };
-
-    const open = () => { modal.classList.add('open'); input.value = ''; renderRes(''); input.focus(); };
-    const close = () => modal.classList.remove('open');
-
-    document.getElementById('btnOpenSearch').addEventListener('click', open);
-    document.getElementById('btnCloseModal').addEventListener('click', close);
-    modal.addEventListener('click', e => { if (e.target === modal) close(); });
-    input.addEventListener('input', e => renderRes(e.target.value));
-    document.addEventListener('keydown', e => {
-      if (e.key === '__disabled_slash__' && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); open(); }
-      if (e.key === 'Escape' && modal.classList.contains('open')) close();
-    });
-  }
-
-  /* ========================================================================
-     11. BOOTSTRAP
-     ======================================================================== */
-  function init() {
-    const savedTheme = safeStorageGet('asml_hub_theme', 'light');
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    state.theme = savedTheme;
-    document.getElementById('themeLabel').textContent = savedTheme === 'dark' ? '浅色' : '深色';
-
-    buildMatrixSwitcher();
-    renderAnnualTable();
-    renderQuarterTable();
-    renderCh1Legend();
-    renderRadarLegend();
-    initChecklist();
-    initSearchModal();
-    bindCh1Events();
-    bindEpsEvents();
-
-    // Header & Sidebar controls
-    document.getElementById('btnToggleSidebar').addEventListener('click', () => {
-      document.getElementById('layoutShell').classList.toggle('sidebar-collapsed');
-      setTimeout(redrawAllCharts, 60);
-    });
-    document.getElementById('btnToggleTheme').addEventListener('click', () => applyTheme(state.theme === 'light' ? 'dark' : 'light'));
-    document.getElementById('btnSidebarTheme').addEventListener('click', () => applyTheme(state.theme === 'light' ? 'dark' : 'light'));
-    document.getElementById('btnToggleLang').addEventListener('click', () => applyLang(state.lang === 'zh' ? 'en' : 'zh'));
-    document.getElementById('btnPrintPdf').addEventListener('click', () => window.print());
-    document.getElementById('btnExportHtml').addEventListener('click', () => {
-      const blob = new Blob(['<!DOCTYPE html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'ASML_10Y_Financial_Hub.html';
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    });
-
-    // Switcher Prev / Overview / Next
-    document.getElementById('btnOverviewMode').addEventListener('click', () => setActiveView('overview', 'overview'));
-    document.getElementById('btnPrevQ').addEventListener('click', () => {
-      const idx = state.viewMode === 'quarter' ? QUARTERS.findIndex(x => x.id === state.activeId) : QUARTERS.length - 1;
-      const nextIdx = Math.max(0, idx - 1);
-      setActiveView('quarter', QUARTERS[nextIdx].id);
-    });
-    document.getElementById('btnNextQ').addEventListener('click', () => {
-      const idx = state.viewMode === 'quarter' ? QUARTERS.findIndex(x => x.id === state.activeId) : QUARTERS.length - 2;
-      const nextIdx = Math.min(QUARTERS.length - 1, idx + 1);
-      setActiveView('quarter', QUARTERS[nextIdx].id);
-    });
-
-    // Chapter 01 Tabs
-    document.querySelectorAll('#ch1Granularity .seg-tab').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('#ch1Granularity .seg-tab').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        state.ch1Gran = b.dataset.gran;
-        drawCh1Chart();
-      });
-    });
-    document.querySelectorAll('#ch1MetricTabs .seg-tab').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('#ch1MetricTabs .seg-tab').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        state.ch1Tab = b.dataset.tab;
-        renderCh1Legend();
-        drawCh1Chart();
-      });
-    });
-
-    // Chapter 02 Pillars
-    document.querySelectorAll('#pillarGrid .pillar-card').forEach(card => {
-      card.addEventListener('click', () => {
-        document.querySelectorAll('#pillarGrid .pillar-card').forEach(x => x.classList.remove('active'));
-        card.classList.add('active');
-        document.getElementById('pillarFocusNote').innerHTML = PILLAR_NOTES[parseInt(card.dataset.pillar, 10)];
-      });
-    });
-
-    // Chapter 03 Annual Collapse & Filter
-    document.getElementById('btnToggleAnnualTable').addEventListener('click', e => {
-      const blk = document.getElementById('annualSummaryBlock');
-      const hidden = blk.style.display === 'none';
-      blk.style.display = hidden ? 'block' : 'none';
-      e.target.textContent = hidden ? '折叠年度总表 ▲' : '展开年度总表 ▼';
-    });
-    document.querySelectorAll('#qFilterTabs .seg-tab').forEach(b => {
-      b.addEventListener('click', () => {
-        document.querySelectorAll('#qFilterTabs .seg-tab').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-        state.qFilter = b.dataset.filter;
-        renderQuarterTable();
-      });
-    });
-    document.getElementById('qSearchInput').addEventListener('input', e => {
-      state.qSearch = e.target.value;
-      renderQuarterTable();
-    });
-
-    // Chapter 04 Simulator
-    ['rngCap', 'rngYrs', 'rngCagr', 'chkBuyback'].forEach(id => {
-      document.getElementById(id).addEventListener('input', updateSimulator);
-      document.getElementById(id).addEventListener('change', updateSimulator);
-    });
-    document.querySelectorAll('#simPresets button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('#simPresets button').forEach(x => x.classList.remove('mui-btn-primary'));
-        btn.classList.add('mui-btn-primary');
-        const map = { bear: 8, base: 13, bull: 18 };
-        document.getElementById('rngCagr').value = map[btn.dataset.preset];
-        updateSimulator();
-      });
-    });
-
-    // Chapter 05 Era Jump Cards
-    document.querySelectorAll('.era-card[data-jump]').forEach(card => {
-      card.addEventListener('click', () => {
-        setActiveView('quarter', card.dataset.jump);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    });
-
-    // Reading Progress & TOC Scroll-Spy
-    const sections = Array.from(document.querySelectorAll('section[id^="sec-"]'));
-    const tocLinks = Array.from(document.querySelectorAll('#tocList .toc-link'));
-    window.addEventListener('scroll', () => {
-      const docH = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-      document.getElementById('readingProgressBar').style.width = pct + '%';
-
-      let current = 'sec-00';
-      sections.forEach(s => { if (s.getBoundingClientRect().top <= 130) current = s.id; });
-      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
-    }, { passive: true });
-
-    window.addEventListener('resize', () => redrawAllCharts());
-    setActiveView('overview', 'overview');
-    redrawAllCharts();
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-})();
+window.MONOGRAPH_CONFIG = {"ticker":"ASML","exchange":"NASDAQ: ASML","companyZh":"阿斯麦","companyEn":"ASML Holding N.V.","pageTitle":"阿斯麦 (ASML) 十年财报全景深度研究 · FY17–FY26 | 王安安研究","metaDesc":"阿斯麦 (ASML) 2017Q1 — 2026Q3 全量财报全景深度分析与复利模型","sidebarTitle":"ASML 阿斯麦","sidebarSub":"FY17–FY26 · 39 期财报全景研究台","sourceBadge":"官方核验","periodLabel":"2017Q1 — 2026Q3","shortSpan":"FY17–FY26","currencySymbol":"€","epsSymbol":"€","unitLabel":"€B / M","seg1Label":"光刻机系统销售","seg2Label":"装机基数服务 (IBM)","marginMilestone":60,"bd2Title":"核心业务板块拆解","bd3Title":"关键盈利比率指标","sidebarKpis":[{"k":"10年累计营收","v":"€203.73B"},{"k":"FY26 毛利率","v":"55.0%","color":"var(--mui-palette-primary-main)"},{"k":"FY26 营利率","v":"39.6%","color":"var(--mui-palette-secondary-main)"}],"hero":{"eraTag":"跨周期四纪元 · FY17–FY26","endDate":"39 期全量审计 · 截止 —","title":"阿斯麦（ASML）十年全周期财报解析： 从 DUV 领跑者到 High-NA EUV 物理垄断","prose":"2017–2025 财年间，ASML 年度净销售额由 €89.63 亿跃升至 €326.67 亿（8 年复合增速 17.5%），US GAAP 毛利率从 44.9% 阶梯式扩张至 52.8%；进入 2026 财年前三季度（9M YTD），在 AI 算力基建与 2nm/HBM 扩产浪潮驱动下，营收已达 €297.55 亿、Q3 单季营收突破 €116.62 亿、毛利率创历史新高 57.5%、净利润 €49.60 亿。数据全部溯源至 ASML Q3 2026 US GAAP 财报 与 SEC Form 20-F 。","theses":[{"lead":"10 年营收跨周期复利：","body":"由 FY2017 的 €8.96B 演进至 FY2026 的 €29.75B（+14.26% CAGR），累计创收 €203.73B。"},{"lead":"装机基数服务 (IBM)结构驱动：","body":"最新财期贡献 €8.54B，综合毛利率 55.00%、营业利润率 39.60%。"},{"lead":"现金流与股东复利回报：","body":"最新归母净利 €10.63B，自由现金流 €10.06B，累计净利 €57.97B。"}]},"overviewLedger":[{"label":"跨周期累计总营收 (10Y)","sub":"FY2017 €8.96B → FY2026 €29.75B","val":"€203.73B","delta":"+14.26% CAGR","deltaType":"pos","focal":true},{"label":"最新财期营收 (FY2026)","sub":"装机基数服务 (IBM) €8.54B","val":"€29.75B","delta":"毛利率 55.0%","deltaType":"pos"},{"label":"营业利润与营利率 (FY2026)","sub":"累计归母净利 €57.97B","val":"€11.79B","delta":"OpM 39.6%","deltaType":"pos"},{"label":"归母净利润 (FY2026)","sub":"稀释 EPS €27.67","val":"€10.63B","delta":"NIM 35.7%","deltaType":"pos"},{"label":"自由现金流 (FY2026)","sub":"累计 FCF €60.72B","val":"€10.06B","delta":"转化率 95%","deltaType":"pos"}],"segmentKeys":[{"key":"sys","label":"光刻系统","color":"#1976d2"},{"key":"ibm","label":"装机服务 IBM","color":"#00897b"}],"regionKeys":[],"grade":"A+","gradeDelta":"▲ 顶级复利引擎 · 护城河极宽","gradeSummary":"基于 FY2017–FY2026 真实审计财报量化评分：营收 9 年复合增速 +14.3%，最新毛利率 55.0%、营业利润率 39.6%，综合质量评级 A+。","subscores":[{"dim":"营收复利","name":"9 年营收 CAGR","val":"+14.3% (€8.96B→€29.75B)","g":"A"},{"dim":"毛利定价","name":"FY2026 综合毛利率","val":"55.00%","g":"A"},{"dim":"经营杠杆","name":"FY2026 营业利润率","val":"39.60% (€11.79B)","g":"A"},{"dim":"归母盈利","name":"FY2026 归母净利率","val":"35.70% (€10.63B)","g":"A"},{"dim":"现金质量","name":"自由现金流 FCF","val":"€10.06B (95% NI)","g":"A"},{"dim":"结构升级","name":"装机基数服务 (IBM)占比","val":"28.7% (€8.54B)","g":"B"}],"radar":{"axes":["毛利定价","结构占比","营业利润率","FCF 质量","净利转化"],"legend":"MUI 蓝 FY26 · 翡翠青 FY22 · 灰蓝 FY17","series":[{"name":"FY17","vals":[52,33,69,64,68],"color":"#64748b","fillOp":0.12,"sw":1.5},{"name":"FY22","vals":[58,31,75,98,75],"color":"#00897b","fillOp":0.15,"sw":2},{"name":"FY26","vals":[63,33,91,98,93],"color":"#0073E6","fillOp":0.22,"sw":2.4}],"noteHtml":"<strong>跨周期形态演进：</strong>对比 FY17、FY22 与 FY26 五维经营剖面，直观追踪毛利定价权、装机基数服务 (IBM)占比与自由现金流质量的长期变化。"},"pillars":[{"k":"01 · 规模与增长引擎","t":"装机基数服务 (IBM)驱动跨周期扩张","m":"€8.96B → €29.75B","body":"<strong>01 · 规模与增长引擎：</strong>跨周期累计创造总营收 €203.73B，由 FY2017 的 €8.96B 增长至 FY2026 的 €29.75B；核心引擎 装机基数服务 (IBM) 最新贡献 €8.54B。"},{"k":"02 · 毛利与定价壁垒","t":"综合毛利率韧性与产品组合升级","m":"44.9% → 55.0%","body":"<strong>02 · 毛利与定价壁垒：</strong>最新财期综合毛利率录得 55.00%（对比起点 FY2017 的 44.90%），印证定价权与成本结构壁垒。"},{"k":"03 · 经营杠杆效率","t":"营业利润率中枢与费用纪律","m":"OpM 39.6% · 净利 €10.63B","body":"<strong>03 · 经营杠杆效率：</strong>最新财期实现营业利润 €11.79B（营业利润率 39.60%），累计归母净利润达 €57.97B。"},{"k":"04 · 现金流与资本配置","t":"自由现金流创造力与股东回报","m":"累计 FCF €60.72B","body":"<strong>04 · 现金流与资本配置：</strong>最新财期自由现金流 €10.06B（累计 €60.72B），持续支撑高回报研发投入、派息与回购复利。"}],"ch4Sub":"累计营收 €203.73B · 最新 FCF €10.06B","simDefaults":{"principal":100000,"years":10,"cagr":14.5,"boost":true,"boostRate":2},"simPresets":{"cons":9.4,"base":14.5,"bull":19.6},"simAnchorHtml":"<strong>历史锚点：</strong>FY2017 至 FY2026 营收复合增速 <strong>+14.26%</strong>，最新营业利润率 <strong>39.6%</strong>。","bullPoints":[{"k":"01 · 长期复利增长","v":"+14.26% 跨周期 CAGR"},{"k":"02 · 装机基数服务 (IBM)","v":"最新贡献 €8.54B"},{"k":"03 · 盈利能力壁垒","v":"GM 55.0% · OpM 39.6%"},{"k":"04 · 现金流底盘","v":"最新 FCF €10.06B"}],"riskPoints":[{"k":"01 · 行业与需求周期","v":"宏观景气与库存波动"},{"k":"02 · 竞争格局演进","v":"份额争夺与定价权考验"},{"k":"03 · 资本开支与投入","v":"阶段性压制 FCF 转化"},{"k":"04 · 估值安全边际","v":"防范高预期倍数回撤"}],"eras":[{"id":"era1","qJump":"2019Q1","badge":"ERA 01 · FY17–FY18","title":"筑底与结构定型期","desc":"营收由 €8.96B 演进至 €10.94B，毛利率 46.0%、营业利润率 27.1%，归母净利 €2.59B。","foot":"代表季：2019Q1 →"},{"id":"era2","qJump":"2021Q3","badge":"ERA 02 · FY19–FY21","title":"规模扩张与提效期","desc":"营收由 €11.82B 演进至 €18.61B，毛利率 52.7%、营业利润率 36.3%，归母净利 €5.88B。","foot":"代表季：2021Q3 →"},{"id":"era3","qJump":"2024Q1","badge":"ERA 03 · FY22–FY23","title":"周期波动与韧性考验","desc":"营收由 €21.17B 演进至 €27.56B，毛利率 51.3%、营业利润率 32.8%，归母净利 €7.84B。","foot":"代表季：2024Q1 →"},{"id":"era4","qJump":"2026Q3","badge":"ERA 04 · FY24–FY26","title":"新范式跃迁与价值兑现","desc":"营收由 €28.26B 演进至 €29.75B，毛利率 55.0%、营业利润率 39.6%，归母净利 €10.63B。","foot":"代表季：2026Q3 →"}],"cases":[{"tag":"PROFITABILITY PEAK","title":"经营巅峰检验：FY2026 盈利质量与规模跃迁","bodyHtml":"<strong>营收与利润峰值：</strong>FY2026 录得总营收 <strong>€29.75B</strong>，营业利润 <strong>€11.79B</strong>（营利率 39.6%），归母净利润 <strong>€10.63B</strong>；单季营收峰值出现在 <strong>2026Q3</strong>（€11.66B）。","footHtml":"跨周期验证：对比起点 FY2017（营收 €8.96B），核心盈利中枢完成系统性抬升。"},{"tag":"MARGIN & CASH DISCIPLINE","title":"利润率护城河与现金流转化：2026Q3 结构复盘","bodyHtml":"<strong>利润率标杆：</strong>2026Q3 录得周期高点毛利率 <strong>57.5%</strong>；最新财期 FY2026 核心引擎 装机基数服务 (IBM) 贡献 <strong>€8.54B</strong>，自由现金流 <strong>€10.06B</strong>。","footHtml":"投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。"}],"wbSummary":"阿斯麦（ASML）跨周期基本面核验：顶级复利引擎 · 护城河极宽，建议结合 24 项定性清单逐项复核护城河与估值安全边际。","wbPresetChecked":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,21,22,23,24],"wbPresetFlagged":[18],"wbNotes":{"2":"最新财期 FY2026 营收 €29.75B，核心引擎 装机基数服务 (IBM) 贡献 €8.54B（占比 28.7%）。","21":"最新财期 OCF €11.31B、FCF €10.06B，跨周期财务底座与现金流转化需结合资本开支节奏审视。","23":"FY2026 综合毛利率 55.00%、营业利润率 39.60%、净利率 35.70%。"},"secMethodologyHtml":"<strong>会计口径与核验说明：</strong>口径与对账说明（US GAAP vs IFRS）： ASML 同时按美国公认会计准则（US GAAP，用于 SEC Form 20-F / 6-K 及季度业绩发布）与国际财务报告准则（IFRS，用于荷兰法定年报）编报。两者在研发资本化与股权激励确认上存在差异（例如 FY2025 US GAAP 毛利率 52.8%，IFRS 毛利率 51.8%）。本报告全周期 10 年 / 39 季数据 100% 统一采用 US GAAP 口径（单位：欧元百万 €M） ，自由现金流（FCF）按 ASML 官方定义 = 经营活动现金流净额 − 购置不动产/厂房/设备及无形资产支出。2018 年起采用 ASC 606 准则，2017 年年度采用重述后 US GAAP（€8,963M），2017 Q1–Q4 季度保留当期实报值。截至 2026 年 12 月 7 日，ASML","secFilings":[{"form":"官方披露","period":"2026","desc":"US GAAP · Q3 2026 ASML Financial Statements US GAAP Q3 2026 (PDF) 2026-10-14 · Q3'25–Q3'26 五季全表 ","url":"https://investor.asml.com/static-files/d310262b-d037-485d-83b5-92c93cc462f0"},{"form":"6-K","period":"2026","desc":"SEC 6-K · EX-99.1 Q3 2026 Earnings Release & Full-Year Guidance 2026-10-14 · CIK 0000937966 ↗","url":"https://www.sec.gov/Archives/edgar/data/937966/000162828026065813/pressreleasefinancialresul.htm"},{"form":"20-F","period":"FY25","desc":"SEC FORM 20-F · FY25 ASML 2025 Annual Report on Form 20-F (US GAAP) 2026-02 · 经审计年度报告 ↗","url":"https://www.sec.gov/Archives/edgar/data/937966/000162828026011378/asml-20251231.htm"},{"form":"官方披露","period":"2025","desc":"US GAAP · Q4 2025 Quarterly Summary US GAAP Q4 2025 (Excel) 2026-01-28 · Q4'24–Q4'25 五季全表 ↗","url":"https://investor.asml.com/static-files/b6b2ba4b-d895-4c49-9d6a-10e8de3b2247"},{"form":"官方披露","period":"2024","desc":"US GAAP · Q4 2024 Quarterly Summary US GAAP Q4 2024 (Excel) 2025-01-29 · Q4'23–Q4'24 五季全表 ↗","url":"https://investor.asml.com/static-files/929eb65a-fdef-45af-b63d-72e4fadc3503"},{"form":"官方披露","period":"2023","desc":"US GAAP · Q4 2023 Quarterly Summary US GAAP Q4 2023 (Excel) 2024-01-24 · Q4'22–Q4'23 五季全表 ↗","url":"https://investor.asml.com/static-files/c13ecf86-f3cc-4319-980e-685676ad5542"},{"form":"官方披露","period":"2022","desc":"US GAAP · Q4 2022 Quarterly Summary US GAAP Q4 2022 (Excel) 2023-01-25 · Q4'21–Q4'22 五季全表 ↗","url":"https://investor.asml.com/static-files/817e50d3-7654-46fa-a401-6667d3142acb"},{"form":"6-K","period":"FY17","desc":"SEC 6-K · FY17–FY18 ASML Q4 2018 & Historical 5Y Financial Presentation 2019-01-23 · 2014–2018 历","url":"https://www.sec.gov/Archives/edgar/data/937966/000093796619000003/asml20190123presentation.htm"}],"quarters":[{"id":"2017Q1","fy":2017,"q":1,"end":"","rev":1944,"cos":1019,"gm":925,"rd":306,"sga":98,"op_inc":545,"ni":452,"eps":1.05,"ocf":145,"capex":null,"fcf":65,"buy":null,"div":null,"gm_pct":47.6,"opm_pct":28,"nim_pct":23.25,"yoy_rev":null,"tag_zh":"","hl_zh":"2017 Q1 浸没式升级需求强劲，毛利率达 47.6%，EUV 积压增至 21 台（€23 亿）。","sys":1216,"ibm":728,"seg1":1216,"seg2":728},{"id":"2017Q2","fy":2017,"q":2,"end":"","rev":2101,"cos":1156,"gm":945,"rd":315,"sga":102,"op_inc":552,"ni":466,"eps":1.08,"ocf":246,"capex":null,"fcf":162,"buy":null,"div":null,"gm_pct":45,"opm_pct":26.3,"nim_pct":22.18,"yoy_rev":null,"tag_zh":"","hl_zh":"2017 Q2 新增 8 台 EUV 订单，内存 DRAM 客户扩产拉动 DUV 与服务收入，恢复股份回购。","sys":1505,"ibm":596,"seg1":1505,"seg2":596},{"id":"2017Q3","fy":2017,"q":3,"end":"","rev":2447,"cos":1397,"gm":1050,"rd":322,"sga":104,"op_inc":648,"ni":557,"eps":1.3,"ocf":370,"capex":null,"fcf":332,"buy":null,"div":null,"gm_pct":42.9,"opm_pct":26.5,"nim_pct":22.76,"yoy_rev":null,"tag_zh":"","hl_zh":"2017 Q3 营收突破 €24.5 亿，EUV 交付爬坡初期服务基础设施前置投入令毛利率阶段性回落至 42.9%。","sys":1819,"ibm":628,"seg1":1819,"seg2":628},{"id":"2017Q4","fy":2017,"q":4,"end":"","rev":2561,"cos":1405,"gm":1156,"rd":317,"sga":113,"op_inc":750,"ni":644,"eps":1.5,"ocf":1057,"capex":null,"fcf":901,"buy":null,"div":null,"gm_pct":45.2,"opm_pct":29.3,"nim_pct":25.15,"yoy_rev":null,"tag_zh":"","hl_zh":"2017 Q4 两台 EUV 提前确认收入，全年 EUV 收入首破 €11 亿，单季新增订单 €29.35 亿。","sys":1955,"ibm":606,"seg1":1955,"seg2":606},{"id":"2018Q1","fy":2018,"q":1,"end":"","rev":2285,"cos":1172,"gm":1113,"rd":357,"sga":114,"op_inc":642,"ni":540,"eps":1.26,"ocf":185,"capex":null,"fcf":50,"buy":null,"div":null,"gm_pct":48.7,"opm_pct":28.1,"nim_pct":23.63,"yoy_rev":null,"tag_zh":"","hl_zh":"2018 Q1 正式执行 ASC 606，高阶浸没式与升级组合推动毛利率跳升至 48.7%。","sys":1665,"ibm":620,"seg1":1665,"seg2":620},{"id":"2018Q2","fy":2018,"q":2,"end":"","rev":2740,"cos":1553,"gm":1187,"rd":380,"sga":117,"op_inc":690,"ni":584,"eps":1.37,"ocf":754,"capex":null,"fcf":619,"buy":null,"div":null,"gm_pct":43.3,"opm_pct":25.2,"nim_pct":21.31,"yoy_rev":null,"tag_zh":"","hl_zh":"2018 Q2 存储客户（DRAM/NAND）拉货强劲，单季光刻机交付 58 台。","sys":2089,"ibm":651,"seg1":2089,"seg2":651},{"id":"2018Q3","fy":2018,"q":3,"end":"","rev":2776,"cos":1440,"gm":1336,"rd":397,"sga":122,"op_inc":817,"ni":680,"eps":1.6,"ocf":487,"capex":null,"fcf":352,"buy":null,"div":null,"gm_pct":48.1,"opm_pct":29.5,"nim_pct":24.5,"yoy_rev":null,"tag_zh":"","hl_zh":"2018 Q3 营业利润率升至 29.5%，签订多客户 High-NA 商业合作协议约 €15 亿。","sys":2081,"ibm":695,"seg1":2081,"seg2":695},{"id":"2018Q4","fy":2018,"q":4,"end":"","rev":3143,"cos":1750,"gm":1393,"rd":442,"sga":135,"op_inc":816,"ni":788,"eps":1.87,"ocf":1646,"capex":null,"fcf":1442,"buy":null,"div":null,"gm_pct":44.3,"opm_pct":26,"nim_pct":25.07,"yoy_rev":null,"tag_zh":"","hl_zh":"2018 Q4 单季营收首破 €30 亿，含与尼康专利和解一次性费用（剔除后毛利率 48.5%）。","sys":2424,"ibm":719,"seg1":2424,"seg2":719},{"id":"2019Q1","fy":2019,"q":1,"end":"","rev":2229,"cos":1301,"gm":928,"rd":472,"sga":121,"op_inc":335,"ni":355,"eps":0.84,"ocf":210,"capex":null,"fcf":35,"buy":null,"div":null,"gm_pct":41.6,"opm_pct":15,"nim_pct":15.93,"yoy_rev":null,"tag_zh":"","hl_zh":"2019 Q1 受供应商火灾影响延后约 €3 亿收入，为十年毛利率低谷（41.6%）。","sys":1689,"ibm":540,"seg1":1689,"seg2":540},{"id":"2019Q2","fy":2019,"q":2,"end":"","rev":2568,"cos":1463,"gm":1105,"rd":485,"sga":124,"op_inc":496,"ni":476,"eps":1.13,"ocf":490,"capex":null,"fcf":310,"buy":null,"div":null,"gm_pct":43,"opm_pct":19.3,"nim_pct":18.54,"yoy_rev":null,"tag_zh":"","hl_zh":"2019 Q2 逻辑客户 7nm/5nm EUV 量产启动，订单回升至 €28.28 亿。","sys":1851,"ibm":717,"seg1":1851,"seg2":717},{"id":"2019Q3","fy":2019,"q":3,"end":"","rev":2987,"cos":1680,"gm":1307,"rd":495,"sga":128,"op_inc":684,"ni":627,"eps":1.49,"ocf":516,"capex":null,"fcf":325,"buy":null,"div":null,"gm_pct":43.7,"opm_pct":22.9,"nim_pct":20.99,"yoy_rev":null,"tag_zh":"","hl_zh":"2019 Q3 单季斩获 23 台 EUV 订单、总订单 €51.11 亿，高产率 NXE:3400C 开始交付。","sys":2326,"ibm":661,"seg1":2326,"seg2":661},{"id":"2019Q4","fy":2019,"q":4,"end":"","rev":4036,"cos":2096,"gm":1940,"rd":516,"sga":148,"op_inc":1276,"ni":1134,"eps":2.7,"ocf":2060,"capex":null,"fcf":1840,"buy":null,"div":null,"gm_pct":48.1,"opm_pct":31.6,"nim_pct":28.1,"yoy_rev":null,"tag_zh":"","hl_zh":"2019 Q4 营收首破 €40 亿，净利润 €11.34 亿，毛利率强势修复至 48.1%。","sys":3130,"ibm":906,"seg1":3130,"seg2":906},{"id":"2020Q1","fy":2020,"q":1,"end":"","rev":2441,"cos":1340,"gm":1101,"rd":544,"sga":131,"op_inc":427,"ni":391,"eps":0.93,"ocf":-606,"capex":null,"fcf":-848,"buy":null,"div":null,"gm_pct":45.1,"opm_pct":17.5,"nim_pct":16.02,"yoy_rev":null,"tag_zh":"","hl_zh":"2020 Q1 疫情爆发致物流延迟确认，但新增订单仍达 €30.85 亿，彰显晶圆厂需求韧性。","sys":1584,"ibm":857,"seg1":1584,"seg2":857},{"id":"2020Q2","fy":2020,"q":2,"end":"","rev":3326,"cos":1723,"gm":1603,"rd":567,"sga":131,"op_inc":905,"ni":751,"eps":1.79,"ocf":372,"capex":null,"fcf":140,"buy":null,"div":null,"gm_pct":48.2,"opm_pct":27.2,"nim_pct":22.58,"yoy_rev":null,"tag_zh":"","hl_zh":"2020 Q2 疫情交付迅速恢复，EUV 盈利能力显著改善，毛利率跃升至 48.2%。","sys":2439,"ibm":887,"seg1":2439,"seg2":887},{"id":"2020Q3","fy":2020,"q":3,"end":"","rev":3958,"cos":2077,"gm":1881,"rd":534,"sga":132,"op_inc":1216,"ni":1062,"eps":2.54,"ocf":191,"capex":null,"fcf":-31,"buy":null,"div":null,"gm_pct":47.5,"opm_pct":30.7,"nim_pct":26.83,"yoy_rev":null,"tag_zh":"","hl_zh":"2020 Q3 营业利润率首破 30%（30.7%），EUV 系统毛利率跨过 40% 大关。","sys":3096,"ibm":862,"seg1":3096,"seg2":862},{"id":"2020Q4","fy":2020,"q":4,"end":"","rev":4254,"cos":2043,"gm":2211,"rd":556,"sga":152,"op_inc":1504,"ni":1351,"eps":3.23,"ocf":4670,"capex":null,"fcf":4365,"buy":null,"div":null,"gm_pct":52,"opm_pct":35.3,"nim_pct":31.76,"yoy_rev":null,"tag_zh":"","hl_zh":"2020 Q4 毛利率历史性首破 50%（52.0%），单季经营现金流 €46.70 亿，重启回购。","sys":3198,"ibm":1056,"seg1":3198,"seg2":1056},{"id":"2021Q1","fy":2021,"q":1,"end":"","rev":4364,"cos":2012,"gm":2352,"rd":623,"sga":168,"op_inc":1561,"ni":1331,"eps":3.21,"ocf":-942,"capex":null,"fcf":-1139,"buy":null,"div":null,"gm_pct":53.9,"opm_pct":35.8,"nim_pct":30.5,"yoy_rev":null,"tag_zh":"","hl_zh":"2021 Q1 全球缺芯催生海量软件产率升级需求，IBM 跳增至 €12.35 亿，毛利率 53.9%。","sys":3129,"ibm":1235,"seg1":3129,"seg2":1235},{"id":"2021Q2","fy":2021,"q":2,"end":"","rev":4020,"cos":1975,"gm":2045,"rd":634,"sga":172,"op_inc":1239,"ni":1038,"eps":2.52,"ocf":3569,"capex":null,"fcf":3322,"buy":null,"div":null,"gm_pct":50.9,"opm_pct":30.8,"nim_pct":25.82,"yoy_rev":null,"tag_zh":"","hl_zh":"2021 Q2 订单井喷至 €82.71 亿（167 台光刻机），单季回购 €19.84 亿。","sys":2950,"ibm":1071,"seg1":2950,"seg2":1071},{"id":"2021Q3","fy":2021,"q":3,"end":"","rev":5241,"cos":2530,"gm":2711,"rd":609,"sga":183,"op_inc":1919,"ni":1740,"eps":4.27,"ocf":1802,"capex":null,"fcf":1597,"buy":null,"div":null,"gm_pct":51.7,"opm_pct":36.6,"nim_pct":33.2,"yoy_rev":null,"tag_zh":"","hl_zh":"2021 Q3 营收首破 €50 亿，第 1000 台 ArFi 浸没式系统交付，NXE:3600D 创 160 wph 纪录。","sys":4111,"ibm":1130,"seg1":4111,"seg2":1130},{"id":"2021Q4","fy":2021,"q":4,"end":"","rev":4986,"cos":2285,"gm":2701,"rd":681,"sga":203,"op_inc":2031,"ni":1773,"eps":4.39,"ocf":6417,"capex":null,"fcf":6126,"buy":null,"div":null,"gm_pct":54.2,"opm_pct":40.7,"nim_pct":35.56,"yoy_rev":null,"tag_zh":"","hl_zh":"2021 Q4 毛利率 54.2%，含剥离 Berliner Glas 非半导体业务 €2.14 亿收益，单季 FCF €61.26 亿。","sys":3463,"ibm":1522,"seg1":3463,"seg2":1522},{"id":"2022Q1","fy":2022,"q":1,"end":"","rev":3534,"cos":1803,"gm":1731,"rd":739,"sga":208,"op_inc":785,"ni":695,"eps":1.73,"ocf":-586,"capex":null,"fcf":-838,"buy":null,"div":null,"gm_pct":49,"opm_pct":22.2,"nim_pct":19.67,"yoy_rev":null,"tag_zh":"","hl_zh":"2022 Q1 启动快速发货（Fast Shipments）跳过出厂终测，导致 €20 亿营收递延至后续季度确认。","sys":2287,"ibm":1247,"seg1":2287,"seg2":1247},{"id":"2022Q2","fy":2022,"q":2,"end":"","rev":5431,"cos":2766,"gm":2665,"rd":789,"sga":222,"op_inc":1653,"ni":1411,"eps":3.54,"ocf":2553,"capex":null,"fcf":2315,"buy":null,"div":null,"gm_pct":49.1,"opm_pct":30.4,"nim_pct":25.98,"yoy_rev":null,"tag_zh":"","hl_zh":"2022 Q2 订单再攀高峰至 €84.61 亿，系统交付达 91 台。","sys":4141,"ibm":1290,"seg1":4141,"seg2":1290},{"id":"2022Q3","fy":2022,"q":3,"end":"","rev":5778,"cos":2784,"gm":2994,"rd":819,"sga":236,"op_inc":1939,"ni":1702,"eps":4.29,"ocf":1170,"capex":null,"fcf":805,"buy":null,"div":null,"gm_pct":51.8,"opm_pct":33.5,"nim_pct":29.46,"yoy_rev":null,"tag_zh":"","hl_zh":"2022 Q3 新增订单 €89.20 亿创当时历史新高，毛利率重回 51.8%。","sys":4255,"ibm":1524,"seg1":4255,"seg2":1524},{"id":"2022Q4","fy":2022,"q":4,"end":"","rev":6430,"cos":3119,"gm":3311,"rd":906,"sga":280,"op_inc":2124,"ni":1817,"eps":4.6,"ocf":5351,"capex":null,"fcf":4885,"buy":null,"div":null,"gm_pct":51.5,"opm_pct":33,"nim_pct":28.26,"yoy_rev":null,"tag_zh":"","hl_zh":"2022 Q4 单季营收破 €64 亿、交付首破百台（106 台），年末仍有 €31 亿快速发货递延至 2023 年。","sys":4748,"ibm":1682,"seg1":4748,"seg2":1682},{"id":"2023Q1","fy":2023,"q":1,"end":"","rev":6746,"cos":3333,"gm":3413,"rd":948,"sga":260,"op_inc":2205,"ni":1956,"eps":4.96,"ocf":734,"capex":null,"fcf":194,"buy":null,"div":null,"gm_pct":50.6,"opm_pct":32.7,"nim_pct":28.99,"yoy_rev":null,"tag_zh":"","hl_zh":"2023 Q1 递延收入集中确认，单季营收跳至 €67.46 亿，全年开启 +30% 高增周期。","sys":5342,"ibm":1404,"seg1":5342,"seg2":1404},{"id":"2023Q2","fy":2023,"q":2,"end":"","rev":6902,"cos":3358,"gm":3544,"rd":1000,"sga":281,"op_inc":2263,"ni":1942,"eps":4.93,"ocf":385,"capex":null,"fcf":-160,"buy":null,"div":null,"gm_pct":51.3,"opm_pct":32.8,"nim_pct":28.14,"yoy_rev":null,"tag_zh":"","hl_zh":"2023 Q2 单季研发首次触及 €10 亿，DUV 浸没式出货创高，中国区拉货加速。","sys":5606,"ibm":1296,"seg1":5606,"seg2":1296},{"id":"2023Q3","fy":2023,"q":3,"end":"","rev":6673,"cos":3211,"gm":3462,"rd":991,"sga":288,"op_inc":2182,"ni":1893,"eps":4.81,"ocf":1128,"capex":null,"fcf":618,"buy":null,"div":null,"gm_pct":51.9,"opm_pct":32.7,"nim_pct":28.37,"yoy_rev":null,"tag_zh":"","hl_zh":"2023 Q3 行业去库存压制订单至 €26.02 亿，但毛利率坚守 51.9%。","sys":5308,"ibm":1365,"seg1":5308,"seg2":1365},{"id":"2023Q4","fy":2023,"q":4,"end":"","rev":7237,"cos":3520,"gm":3717,"rd":1041,"sga":284,"op_inc":2392,"ni":2048,"eps":5.21,"ocf":3197,"capex":null,"fcf":2595,"buy":null,"div":null,"gm_pct":51.4,"opm_pct":33.1,"nim_pct":28.3,"yoy_rev":null,"tag_zh":"","hl_zh":"2023 Q4 营收首破 €72 亿、净利润首破 €20 亿，新增订单 €91.86 亿（EUV €56 亿）大超预期。","sys":5683,"ibm":1555,"seg1":5683,"seg2":1555},{"id":"2024Q1","fy":2024,"q":1,"end":"","rev":5290,"cos":2593,"gm":2697,"rd":1032,"sga":273,"op_inc":1391,"ni":1224,"eps":3.11,"ocf":-252,"capex":null,"fcf":-676,"buy":null,"div":null,"gm_pct":51,"opm_pct":26.3,"nim_pct":23.14,"yoy_rev":null,"tag_zh":"","hl_zh":"2024 Q1 过渡年低点，光刻机交付回落至 70 台，中国区 DUV 交付托底营收。","sys":3966,"ibm":1324,"seg1":3966,"seg2":1324},{"id":"2024Q2","fy":2024,"q":2,"end":"","rev":6243,"cos":3031,"gm":3212,"rd":1101,"sga":277,"op_inc":1835,"ni":1578,"eps":4.01,"ocf":923,"capex":null,"fcf":385,"buy":null,"div":null,"gm_pct":51.5,"opm_pct":29.4,"nim_pct":25.28,"yoy_rev":null,"tag_zh":"","hl_zh":"2024 Q2 浸没式 DUV 交付回升至 100 台，新增订单修复至 €55.67 亿，Christophe Fouquet 接任 CEO。","sys":4761,"ibm":1482,"seg1":4761,"seg2":1482},{"id":"2024Q3","fy":2024,"q":3,"end":"","rev":7467,"cos":3674,"gm":3793,"rd":1055,"sga":297,"op_inc":2441,"ni":2077,"eps":5.28,"ocf":950,"capex":null,"fcf":534,"buy":null,"div":null,"gm_pct":50.8,"opm_pct":32.7,"nim_pct":27.82,"yoy_rev":null,"tag_zh":"","hl_zh":"2024 Q3 营收 €74.67 亿强劲，但订单 €26.33 亿不及预期并下修 2025 指引中枢引发剧震。","sys":5926,"ibm":1541,"seg1":5926,"seg2":1541},{"id":"2024Q4","fy":2024,"q":4,"end":"","rev":9263,"cos":4473,"gm":4790,"rd":1116,"sga":318,"op_inc":3355,"ni":2693,"eps":6.85,"ocf":9545,"capex":null,"fcf":8839,"buy":null,"div":null,"gm_pct":51.7,"opm_pct":36.2,"nim_pct":29.07,"yoy_rev":null,"tag_zh":"","hl_zh":"2024 Q4 首次确认 2 台 High-NA EUV 收入，单季营收 €92.63 亿、FCF €88.39 亿，订单大反弹至 €70.88 亿。","sys":7116,"ibm":2147,"seg1":7116,"seg2":2147},{"id":"2025Q1","fy":2025,"q":1,"end":"","rev":7742,"cos":3562,"gm":4180,"rd":1161,"sga":281,"op_inc":2738,"ni":2355,"eps":6,"ocf":-59,"capex":null,"fcf":-475,"buy":null,"div":null,"gm_pct":54,"opm_pct":35.4,"nim_pct":30.42,"yoy_rev":null,"tag_zh":"","hl_zh":"2025 Q1 交付第 5 台 High-NA 系统（覆盖三家客户），有利 EUV 组合推动毛利率达 54.0%，单季回购 €25.93 亿。","sys":5740,"ibm":2001,"seg1":5740,"seg2":2001},{"id":"2025Q2","fy":2025,"q":2,"end":"","rev":7692,"cos":3562,"gm":4130,"rd":1167,"sga":299,"op_inc":2664,"ni":2290,"eps":5.9,"ocf":748,"capex":null,"fcf":319,"buy":null,"div":null,"gm_pct":53.7,"opm_pct":34.6,"nim_pct":29.77,"yoy_rev":null,"tag_zh":"","hl_zh":"2025 Q2 装机升级超预期支撑 53.7% 毛利率，订单回升至 €55.41 亿，回购 €14.85 亿。","sys":5596,"ibm":2096,"seg1":5596,"seg2":2096},{"id":"2025Q3","fy":2025,"q":3,"end":"","rev":7516,"cos":3636,"gm":3880,"rd":1109,"sga":303,"op_inc":2468,"ni":2125,"eps":5.49,"ocf":559,"capex":null,"fcf":244,"buy":null,"div":null,"gm_pct":51.6,"opm_pct":32.8,"nim_pct":28.27,"yoy_rev":null,"tag_zh":"","hl_zh":"2025 Q3 领投 Mistral AI €13 亿（持股 ~11%），推出先进封装 XT:260，SK 海力士启动 EXE:5200 产线安装。","sys":5554,"ibm":1962,"seg1":5554,"seg2":1962},{"id":"2025Q4","fy":2025,"q":4,"end":"","rev":9718,"cos":4649,"gm":5069,"rd":1262,"sga":375,"op_inc":3431,"ni":2840,"eps":7.35,"ocf":11410,"capex":null,"fcf":10940,"buy":null,"div":null,"gm_pct":52.2,"opm_pct":35.3,"nim_pct":29.22,"yoy_rev":null,"tag_zh":"","hl_zh":"2025 Q4 新增订单飙升至 €131.58 亿（EUV €74 亿）创历史纪录，宣布新一轮 €120 亿回购计划。","sys":7584,"ibm":2134,"seg1":7584,"seg2":2134},{"id":"2026Q1","fy":2026,"q":1,"end":"","rev":8767,"cos":4122,"gm":4645,"rd":1185,"sga":302,"op_inc":3158,"ni":2757,"eps":7.15,"ocf":-2186,"capex":null,"fcf":-2608,"buy":null,"div":null,"gm_pct":53,"opm_pct":36,"nim_pct":31.45,"yoy_rev":null,"tag_zh":"","hl_zh":"2026 Q1 交付 16 台 EUV 与 63 台 DUV，IBM 跳升至 €24.88 亿，营业利润率达 36.0%，上调全年指引。","sys":6279,"ibm":2488,"seg1":6279,"seg2":2488},{"id":"2026Q2","fy":2026,"q":2,"end":"","rev":9327,"cos":4292,"gm":5035,"rd":1277,"sga":303,"op_inc":3456,"ni":2918,"eps":7.59,"ocf":1703,"capex":null,"fcf":1317,"buy":null,"div":null,"gm_pct":54,"opm_pct":37.1,"nim_pct":31.29,"yoy_rev":null,"tag_zh":"","hl_zh":"2026 Q2 EUV 占系统收入高达 57%，IBM 再创 €27.62 亿新高，营业利润率攀升至 37.1%。","sys":6565,"ibm":2762,"seg1":6565,"seg2":2762},{"id":"2026Q3","fy":2026,"q":3,"end":"","rev":11662,"cos":4962,"gm":6700,"rd":1174,"sga":353,"op_inc":5173,"ni":4960,"eps":12.95,"ocf":11798,"capex":null,"fcf":11350,"buy":null,"div":null,"gm_pct":57.5,"opm_pct":44.4,"nim_pct":42.53,"yoy_rev":null,"tag_zh":"","hl_zh":"2026 Q3 史诗级业绩：营收 €116.62 亿、毛利率 57.5%、营业利润率 44.4%、FCF €113.50 亿，单季回购 €40.71 亿；上调 Q4 指引至 €14.2–15.2B。","sys":8373,"ibm":3289,"seg1":8373,"seg2":3289}],"annuals":[{"id":"FY2017","fy":2017,"short":"FY17","is_ttm":false,"end":"","rev":8963,"cos":4943,"gm":4020,"rd":1260,"sga":417,"op_inc":2440,"ni":2067,"eps":4.81,"ocf":1818,"capex":null,"fcf":1460,"buy":null,"div":null,"gm_pct":44.9,"opm_pct":27.2,"nim_pct":23.1,"yoy_rev":null,"tag_zh":"","hl_zh":"","sys":6424,"ibm":2538,"seg1":6424,"seg2":2538},{"id":"FY2018","fy":2018,"short":"FY18","is_ttm":false,"end":"","rev":10944,"cos":5915,"gm":5029,"rd":1576,"sga":488,"op_inc":2965,"ni":2592,"eps":6.1,"ocf":3073,"capex":null,"fcf":2463,"buy":null,"div":null,"gm_pct":46,"opm_pct":27.1,"nim_pct":23.7,"yoy_rev":null,"tag_zh":"","hl_zh":"","sys":8259,"ibm":2685,"seg1":8259,"seg2":2685},{"id":"FY2019","fy":2019,"short":"FY19","is_ttm":false,"end":"","rev":11820,"cos":6540,"gm":5280,"rd":1968,"sga":521,"op_inc":2791,"ni":2592,"eps":6.16,"ocf":3276,"capex":null,"fcf":2510,"buy":null,"div":null,"gm_pct":44.7,"opm_pct":23.6,"nim_pct":21.9,"yoy_rev":null,"tag_zh":"","hl_zh":"","sys":8996,"ibm":2824,"seg1":8996,"seg2":2824},{"id":"FY2020","fy":2020,"short":"FY20","is_ttm":false,"end":"","rev":13979,"cos":7181,"gm":6798,"rd":2201,"sga":545,"op_inc":4051,"ni":3554,"eps":8.49,"ocf":4628,"capex":null,"fcf":3666,"buy":null,"div":null,"gm_pct":48.6,"opm_pct":29,"nim_pct":25.4,"yoy_rev":null,"tag_zh":"","hl_zh":"","sys":10317,"ibm":3662,"seg1":10317,"seg2":3662},{"id":"FY2021","fy":2021,"short":"FY21","is_ttm":false,"end":"","rev":18611,"cos":8802,"gm":9809,"rd":2547,"sga":726,"op_inc":6750,"ni":5883,"eps":14.36,"ocf":10846,"capex":null,"fcf":9945,"buy":null,"div":null,"gm_pct":52.7,"opm_pct":36.3,"nim_pct":31.6,"yoy_rev":null,"tag_zh":"","hl_zh":"","sys":13653,"ibm":4958,"seg1":13653,"seg2":4958},{"id":"FY2022","fy":2022,"short":"FY22","is_ttm":false,"end":"","rev":21173,"cos":10473,"gm":10700,"rd":3254,"sga":946,"op_inc":6501,"ni":5624,"eps":14.14,"ocf":8487,"capex":null,"fcf":7205,"buy":null,"div":null,"gm_pct":50.5,"opm_pct":30.7,"nim_pct":26.6,"yoy_rev":null,"tag_zh":"","hl_zh":"","sys":15430,"ibm":5743,"seg1":15430,"seg2":5743},{"id":"FY2023","fy":2023,"short":"FY23","is_ttm":false,"end":"","rev":27559,"cos":13423,"gm":14136,"rd":3981,"sga":1113,"op_inc":9042,"ni":7839,"eps":19.91,"ocf":5443,"capex":null,"fcf":3247,"buy":null,"div":null,"gm_pct":51.3,"opm_pct":32.8,"nim_pct":28.4,"yoy_rev":null,"tag_zh":"","hl_zh":"","sys":21939,"ibm":5620,"seg1":21939,"seg2":5620},{"id":"FY2024","fy":2024,"short":"FY24","is_ttm":false,"end":"","rev":28263,"cos":13771,"gm":14492,"rd":4304,"sga":1166,"op_inc":9023,"ni":7572,"eps":19.25,"ocf":11166,"capex":null,"fcf":9083,"buy":null,"div":null,"gm_pct":51.3,"opm_pct":31.9,"nim_pct":26.8,"yoy_rev":null,"tag_zh":"","hl_zh":"","sys":21769,"ibm":6494,"seg1":21769,"seg2":6494},{"id":"FY2025","fy":2025,"short":"FY25","is_ttm":false,"end":"","rev":32667,"cos":15409,"gm":17258,"rd":4699,"sga":1258,"op_inc":11301,"ni":9609,"eps":24.73,"ocf":12659,"capex":null,"fcf":11085,"buy":null,"div":null,"gm_pct":52.8,"opm_pct":34.6,"nim_pct":29.4,"yoy_rev":null,"tag_zh":"","hl_zh":"","sys":24474,"ibm":8193,"seg1":24474,"seg2":8193},{"id":"FY2026","fy":2026,"short":"FY26","is_ttm":false,"end":"","rev":29755,"cos":13375,"gm":16380,"rd":3636,"sga":958,"op_inc":11787,"ni":10635,"eps":27.67,"ocf":11315,"capex":null,"fcf":10060,"buy":null,"div":null,"gm_pct":55,"opm_pct":39.6,"nim_pct":35.7,"yoy_rev":null,"tag_zh":"","hl_zh":"","sys":21217,"ibm":8538,"seg1":21217,"seg2":8538}]};
 </script>
-<script id="ananUiBridge">
-(function () {
-  'use strict';
-  var singleLangIds = ['btnLangToggle', 'btnToggleLang', 'btnLang'];
-  var singleThemeIds = ['btnThemeToggle', 'btnToggleTheme', 'btnTheme', 'headerThemeBtn', 'topThemeToggleBtn', 'themeToggleBtn', 'appbarThemeBtn'];
-
-  function findFirst(ids) {
-    for (var i = 0; i < ids.length; i++) {
-      var el = document.getElementById(ids[i]);
-      if (el) return el;
-    }
-    return null;
-  }
-
-  function currentPageLang() {
-    var dl = (document.documentElement.getAttribute('data-lang') || '').toLowerCase();
-    if (dl === 'en' || dl === 'zh') return dl;
-    var l = (document.documentElement.getAttribute('lang') || '').toLowerCase();
-    return l.indexOf('en') === 0 ? 'en' : 'zh';
-  }
-
-  // Track internal language state for single-button toggle pages
-  var lastSyncedLang = currentPageLang();
-  window.addEventListener('anan:langchange', function (ev) {
-    var next = ev && ev.detail && ev.detail.lang;
-    if (next !== 'en' && next !== 'zh') return;
-    if (next === lastSyncedLang) return;
-    lastSyncedLang = next;
-    // Only click single-button toggles; pages using #langZhBtn/#langEnBtn are already clicked by site-header.js
-    var btn = findFirst(singleLangIds);
-    if (btn) {
-      try { btn.click(); } catch (e) {}
-    }
-  });
-
-  // Ensure canvases re-render cleanly whenever site-header.js changes data-theme
-  var lastSyncedTheme = document.documentElement.getAttribute('data-theme') || 'light';
-  window.addEventListener('anan:themechange', function (ev) {
-    var next = ev && ev.detail && ev.detail.theme;
-    if (!next) return;
-    var changed = next !== lastSyncedTheme;
-    lastSyncedTheme = next;
-    if (changed) {
-      var lightB = document.getElementById('sideThemeLightBtn') || document.getElementById('btnThemeLight');
-      var darkB = document.getElementById('sideThemeDarkBtn') || document.getElementById('btnThemeDark');
-      if (lightB && darkB && !document.getElementById('sideThemeLightBtn')) {
-        try { (next === 'dark' ? darkB : lightB).click(); } catch (e) {}
-      } else if (!lightB && !darkB) {
-        // Trigger canvas redraw without flipping data-theme back
-        var before = document.documentElement.getAttribute('data-theme');
-        try { window.dispatchEvent(new Event('resize')); } catch (e) {}
-        if (before) document.documentElement.setAttribute('data-theme', next);
-      }
-    }
-    setTimeout(function () {
-      try { window.dispatchEvent(new Event('resize')); } catch (e) {}
-    }, 40);
-  });
-
-  // Re-sync canvases after sidebar collapse/expand changes main content width
-  var sideBtn = document.getElementById('sidebarToggleBtn');
-  if (sideBtn) {
-    sideBtn.addEventListener('click', function () {
-      setTimeout(function () {
-        try { window.dispatchEvent(new Event('resize')); } catch (e) {}
-      }, 60);
-    });
-  }
-})();
-</script>
+<script src="../assets/mui-monograph-engine.js"></script>
 </body>
 </html>

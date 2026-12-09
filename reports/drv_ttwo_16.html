@@ -1,2806 +1,448 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-mui-color-scheme="light" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Take-Two Interactive (NASDAQ: TTWO) 十年财报深度分析 · FY2017–FY2026 (40个季度)</title>
-<style>
-:root {
-  --bg-canvas: #F5F2EB;
-  --bg-canvas-elevated: #FAF8F4;
-  --bg-paper: #FDFCF9;
-  --bg-paper-solid: #FFFFFF;
-  --bg-subtle: #EDE8DE;
-  --border-subtle: #E2DCD0;
-  --border-default: #CFC7B8;
-  --text-primary: #171614;
-  --text-secondary: #434039;
-  --text-muted: #767166;
-  --accent-primary: #8B1E2E;
-  --accent-primary-soft: rgba(139, 30, 46, 0.10);
-  --accent-success: #1E5641;
-  --accent-success-soft: rgba(30, 86, 65, 0.10);
-  --accent-warning: #9A6721;
-  --accent-warning-soft: rgba(154, 103, 33, 0.11);
-  --accent-error: #A62626;
-  --accent-error-soft: rgba(166, 38, 38, 0.10);
-  --accent-slate: #354F63;
-  --accent-slate-soft: rgba(53, 79, 99, 0.10);
-  --chart-c1: #8B1E2E;
-  --chart-c2: #1E5641;
-  --chart-c3: #9A6721;
-  --chart-c4: #354F63;
-  --shadow-paper: 0 1px 2px rgba(23, 22, 20, 0.04), 0 4px 14px rgba(23, 22, 20, 0.03);
-  --shadow-elevated: 0 4px 16px rgba(23, 22, 20, 0.08);
-  --header-bg: rgba(245, 242, 235, 0.88);
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --sidebar-w: 272px;
-  --header-h: 58px;
-  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace;
-}
-
-[data-theme="dark"] {
-  --bg-canvas: #121110;
-  --bg-canvas-elevated: #181715;
-  --bg-paper: #1B1A17;
-  --bg-paper-solid: #211F1C;
-  --bg-subtle: #25231F;
-  --border-subtle: #2E2B26;
-  --border-default: #3F3B34;
-  --text-primary: #F2EEE6;
-  --text-secondary: #BBB4A7;
-  --text-muted: #868075;
-  --accent-primary: #DE6876;
-  --accent-primary-soft: rgba(222, 104, 118, 0.14);
-  --accent-success: #52B18B;
-  --accent-success-soft: rgba(82, 177, 139, 0.14);
-  --accent-warning: #D8A452;
-  --accent-warning-soft: rgba(216, 164, 82, 0.14);
-  --accent-error: #E56B6F;
-  --accent-error-soft: rgba(229, 107, 111, 0.14);
-  --accent-slate: #7FA5C2;
-  --accent-slate-soft: rgba(127, 165, 194, 0.14);
-  --chart-c1: #DE6876;
-  --chart-c2: #52B18B;
-  --chart-c3: #D8A452;
-  --chart-c4: #7FA5C2;
-  --shadow-paper: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.2);
-  --shadow-elevated: 0 6px 24px rgba(0, 0, 0, 0.35);
-  --header-bg: rgba(18, 17, 16, 0.88);
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; font-size: 15px; }
-body {
-  margin: 0;
-  background: var(--bg-canvas);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  line-height: 1.62;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-}
-.mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Sticky Frosted MUI AppBar */
-#anan-site-header {
-  position: sticky;
-  top: 0;
-  z-index: 120;
-  height: var(--header-h);
-  background: var(--header-bg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-  gap: 12px;
-}
-.header-left, .header-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-}
-.icon-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-paper);
-  color: var(--text-primary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s, transform 0.1s;
-  font-size: 14px;
-}
-.icon-btn:hover { background: var(--bg-subtle); border-color: var(--border-default); }
-.brand-lockup {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: var(--text-primary);
-  min-width: 0;
-}
-.brand-monogram {
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-primary);
-  color: #FDFCF9;
-  font-family: var(--font-mono);
-  font-weight: 700;
-  font-size: 13px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  letter-spacing: -0.02em;
-  flex-shrink: 0;
-}
-.brand-title {
-  font-weight: 700;
-  font-size: 14px;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.brand-sub {
-  font-size: 11px;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  display: block;
-  line-height: 1.1;
-}
-.scope-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--accent-primary-soft);
-  color: var(--accent-primary);
-  border: 1px solid rgba(139, 30, 46, 0.22);
-  font-size: 12px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.scope-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-primary);
-}
-.mui-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-default);
-  background: var(--bg-paper);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  white-space: nowrap;
-}
-.mui-btn:hover { background: var(--bg-subtle); border-color: var(--text-muted); }
-.mui-btn-primary {
-  background: var(--accent-primary);
-  color: #FDFCF9;
-  border-color: var(--accent-primary);
-}
-.mui-btn-primary:hover { opacity: 0.92; background: var(--accent-primary); border-color: var(--accent-primary); }
-
-/* App Shell */
-.app-shell {
-  display: flex;
-  min-height: calc(100vh - var(--header-h));
-}
-
-/* Collapsible Left MUI Drawer (#muiSidebar) */
-#muiSidebar {
-  width: var(--sidebar-w);
-  flex-shrink: 0;
-  background: var(--bg-canvas-elevated);
-  border-right: 1px solid var(--border-subtle);
-  position: sticky;
-  top: var(--header-h);
-  height: calc(100vh - var(--header-h));
-  overflow-y: auto;
-  padding: 18px 14px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  transition: margin-left 0.22s ease, transform 0.22s ease;
-}
-body.sidebar-collapsed #muiSidebar {
-  margin-left: calc(var(--sidebar-w) * -1);
-}
-.sidebar-section-label {
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--text-muted);
-  margin: 0 0 8px 4px;
-}
-.mini-kpi-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.mini-kpi {
-  background: var(--bg-paper);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 9px 10px;
-}
-.mini-kpi-label {
-  font-size: 10.5px;
-  color: var(--text-muted);
-  display: block;
-  margin-bottom: 2px;
-}
-.mini-kpi-val {
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--text-primary);
-  display: block;
-}
-.mini-kpi-sub {
-  font-size: 10px;
-  color: var(--accent-success);
-  font-family: var(--font-mono);
-}
-.mini-kpi-sub.neg { color: var(--accent-error); }
-.toc-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-.toc-link {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 7px 10px;
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  color: var(--text-secondary);
-  font-size: 12.5px;
-  font-weight: 500;
-  transition: background 0.14s, color 0.14s;
-}
-.toc-link:hover { background: var(--bg-subtle); color: var(--text-primary); }
-.toc-link.active {
-  background: var(--accent-primary-soft);
-  color: var(--accent-primary);
-  font-weight: 700;
-}
-.toc-num {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  opacity: 0.72;
-  width: 20px;
-}
-.sidebar-tools {
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-.sidebar-tool-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-}
-
-/* Main Content */
-.main-content {
-  flex: 1;
-  min-width: 0;
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 22px 28px 72px;
-}
-
-/* 10-Column 40-Quarter Switcher (#ipHubSwitcher) */
-#ipHubSwitcher {
-  background: var(--bg-paper);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-paper);
-  padding: 14px 16px 16px;
-  margin-bottom: 24px;
-}
-.switcher-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-.switcher-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.switcher-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent-primary);
-}
-.switcher-active-desc {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-.switcher-nav {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.fy-matrix {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(84px, 1fr));
-  gap: 7px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-}
-.fy-col {
-  background: var(--bg-canvas-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  transition: border-color 0.15s;
-}
-.fy-col.col-active {
-  border-color: var(--accent-primary);
-  background: var(--accent-primary-soft);
-}
-.fy-btn {
-  width: 100%;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-paper);
-  color: var(--text-primary);
-  border-radius: 5px;
-  padding: 5px 4px;
-  cursor: pointer;
-  text-align: center;
-  transition: all 0.14s;
-  font-family: var(--font-mono);
-}
-.fy-btn:hover { border-color: var(--accent-primary); }
-.fy-btn.active {
-  background: var(--accent-primary);
-  color: #FDFCF9;
-  border-color: var(--accent-primary);
-}
-.fy-btn-yr { display: block; font-size: 11.5px; font-weight: 700; line-height: 1.15; }
-.fy-btn-rev { display: block; font-size: 9.5px; opacity: 0.78; margin-top: 1px; }
-.q-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px;
-}
-.q-pill {
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-paper-solid);
-  color: var(--text-secondary);
-  border-radius: 4px;
-  padding: 3px 2px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.12s;
-  text-align: center;
-}
-.q-pill:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
-.q-pill.active {
-  background: var(--accent-primary);
-  color: #FDFCF9;
-  border-color: var(--accent-primary);
-}
-
-/* Chapter Sections */
-.chapter-sec {
-  margin-bottom: 34px;
-  scroll-margin-top: 74px;
-}
-.chapter-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border-default);
-}
-.chapter-kicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-primary);
-  margin-right: 10px;
-}
-.chapter-title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-}
-.chapter-meta {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-
-/* MUI Paper Card */
-.paper {
-  background: var(--bg-paper);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-paper);
-  padding: 20px 22px;
-}
-
-/* Hero (#sec-00) */
-.hero-paper {
-  padding: 26px 28px 22px;
-  position: relative;
-  overflow: hidden;
-}
-.hero-eyebrow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-subtle);
-  color: var(--text-secondary);
-}
-.chip-primary { background: var(--accent-primary-soft); color: var(--accent-primary); border-color: rgba(139,30,46,0.22); }
-.chip-success { background: var(--accent-success-soft); color: var(--accent-success); border-color: rgba(30,86,65,0.22); }
-.chip-warning { background: var(--accent-warning-soft); color: var(--accent-warning); border-color: rgba(154,103,33,0.25); }
-.hero-h1 {
-  margin: 0 0 10px;
-  font-size: 27px;
-  line-height: 1.24;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  color: var(--text-primary);
-}
-.hero-lead {
-  margin: 0 0 18px;
-  font-size: 14.5px;
-  color: var(--text-secondary);
-  max-width: 920px;
-}
-.grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
-  margin-bottom: 20px;
-}
-.thesis-card {
-  background: var(--bg-canvas-elevated);
-  border: 1px solid var(--border-subtle);
-  border-left: 3px solid var(--accent-primary);
-  border-radius: var(--radius-md);
-  padding: 13px 15px;
-}
-.thesis-card.c-success { border-left-color: var(--accent-success); }
-.thesis-card.c-warning { border-left-color: var(--accent-warning); }
-.thesis-title {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0 0 5px;
-}
-.thesis-body {
-  font-size: 12.5px;
-  color: var(--text-secondary);
-  margin: 0;
-  line-height: 1.55;
-}
-
-/* 4-Col Hairline KPI Strip */
-.kpi-strip {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border-top: 1px solid var(--border-default);
-  border-bottom: 1px solid var(--border-default);
-  background: var(--bg-paper-solid);
-  border-radius: var(--radius-sm);
-}
-.kpi-cell {
-  padding: 14px 16px;
-  border-right: 1px solid var(--border-subtle);
-}
-.kpi-cell:last-child { border-right: none; }
-.kpi-label {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-.kpi-value {
-  font-family: var(--font-mono);
-  font-size: 19px;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-.kpi-delta {
-  margin-top: 4px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--accent-success);
-}
-.kpi-delta.neg { color: var(--accent-error); }
-.kpi-delta.muted { color: var(--text-muted); }
-
-/* Chart Controls & Canvas */
-.chart-toolbar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
-}
-.seg-tabs {
-  display: inline-flex;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 3px;
-  gap: 3px;
-}
-.seg-tab {
-  border: none;
-  background: transparent;
-  color: var(--text-secondary);
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 5px 11px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: all 0.14s;
-}
-.seg-tab.active {
-  background: var(--bg-paper-solid);
-  color: var(--accent-primary);
-  box-shadow: 0 1px 2px rgba(0,0,0,0.06);
-}
-.chart-legend {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px;
-  font-size: 11.5px;
-  color: var(--text-secondary);
-}
-.legend-item { display: inline-flex; align-items: center; gap: 6px; }
-.legend-swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
-.canvas-wrap {
-  position: relative;
-  width: 100%;
-  height: 310px;
-}
-.canvas-wrap.tall { height: 340px; }
-.canvas-wrap.med { height: 270px; }
-canvas.chart-canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.chart-tooltip {
-  position: absolute;
-  pointer-events: none;
-  background: var(--bg-paper-solid);
-  border: 1px solid var(--border-default);
-  box-shadow: var(--shadow-elevated);
-  border-radius: var(--radius-sm);
-  padding: 8px 11px;
-  font-size: 11.5px;
-  color: var(--text-primary);
-  z-index: 20;
-  opacity: 0;
-  transition: opacity 0.12s;
-  min-width: 170px;
-}
-.chart-tooltip.visible { opacity: 1; }
-.tt-head { font-weight: 700; margin-bottom: 4px; font-family: var(--font-mono); color: var(--accent-primary); }
-.tt-row { display: flex; justify-content: space-between; gap: 12px; font-family: var(--font-mono); line-height: 1.5; }
-
-/* 4-Col Breakdown Cards */
-.grid-4 {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-top: 16px;
-}
-.stat-card {
-  background: var(--bg-canvas-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 13px 14px;
-}
-.stat-card-k { font-size: 11px; color: var(--text-muted); font-weight: 600; margin-bottom: 4px; }
-.stat-card-v { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--text-primary); }
-.stat-card-d { font-size: 11.5px; color: var(--text-secondary); margin-top: 5px; line-height: 1.45; }
-
-/* Section 02: Pillars + Radar */
-.moat-grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 18px;
-  align-items: stretch;
-}
-.pillars-stack {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.pillar-card {
-  background: var(--bg-canvas-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 14px 15px;
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s, transform 0.12s;
-  text-align: left;
-}
-.pillar-card:hover { border-color: var(--accent-primary); transform: translateY(-1px); }
-.pillar-card.active {
-  border-color: var(--accent-primary);
-  background: var(--accent-primary-soft);
-}
-.pillar-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 6px;
-}
-.pillar-score {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--accent-primary);
-}
-.pillar-name { font-size: 13.5px; font-weight: 700; color: var(--text-primary); margin: 0 0 5px; }
-.pillar-desc { font-size: 12px; color: var(--text-secondary); margin: 0; line-height: 1.5; }
-.radar-panel {
-  background: var(--bg-canvas-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Section 03: Annual Collapsible + 40Q Linked DataGrid */
-.annual-collapse-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  color: var(--text-primary);
-  font-weight: 700;
-  font-size: 13px;
-  cursor: pointer;
-  margin-bottom: 12px;
-}
-.table-scroll {
-  overflow-x: auto;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  background: var(--bg-paper-solid);
-}
-.data-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 12px;
-}
-.data-table th {
-  position: sticky;
-  top: 0;
-  background: var(--bg-subtle);
-  color: var(--text-secondary);
-  font-weight: 700;
-  text-align: right;
-  padding: 9px 10px;
-  border-bottom: 1px solid var(--border-default);
-  white-space: nowrap;
-  font-size: 11px;
-  z-index: 2;
-}
-.data-table th:first-child, .data-table td:first-child { text-align: left; }
-.data-table td {
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--border-subtle);
-  text-align: right;
-  font-family: var(--font-mono);
-  white-space: nowrap;
-}
-.data-table tbody tr { cursor: pointer; transition: background 0.12s; }
-.data-table tbody tr:hover { background: var(--bg-subtle); }
-.data-table tbody tr.row-selected {
-  background: var(--accent-primary-soft);
-  font-weight: 700;
-}
-.data-table td.pos { color: var(--accent-success); }
-.data-table td.neg { color: var(--accent-error); }
-
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 14px 0 12px;
-}
-.search-input {
-  padding: 7px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-default);
-  background: var(--bg-paper-solid);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: 12.5px;
-  min-width: 230px;
-}
-.filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.filter-pill {
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-canvas-elevated);
-  color: var(--text-secondary);
-  border-radius: 999px;
-  padding: 4px 11px;
-  font-size: 11.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-.filter-pill.active {
-  background: var(--accent-primary);
-  color: #FDFCF9;
-  border-color: var(--accent-primary);
-}
-.q-linked-split {
-  display: grid;
-  grid-template-columns: 0.92fr 1.48fr;
-  gap: 16px;
-  align-items: start;
-}
-.mix-panel {
-  background: var(--bg-canvas-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-}
-.q-table-scroll {
-  max-height: 410px;
-  overflow-y: auto;
-  overflow-x: auto;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  background: var(--bg-paper-solid);
-}
-
-/* Section 04: Simulator & Bull/Bear */
-.sim-grid {
-  display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
-  gap: 18px;
-  margin-top: 18px;
-}
-.sim-controls {
-  background: var(--bg-canvas-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 16px 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.preset-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.slider-group label {
-  display: flex;
-  justify-content: space-between;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: 5px;
-}
-.slider-group input[type="range"] {
-  width: 100%;
-  accent-color: var(--accent-primary);
-  cursor: pointer;
-}
-.sim-output-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.sim-out-box {
-  background: var(--bg-paper-solid);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 10px;
-  text-align: center;
-}
-.sim-out-k { font-size: 10.5px; color: var(--text-muted); display: block; }
-.sim-out-v { font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--accent-primary); }
-.grid-2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 14px;
-  margin-top: 16px;
-}
-.bull-bear-card {
-  background: var(--bg-canvas-elevated);
-  border: 1px solid var(--border-subtle);
-  border-top: 3px solid var(--accent-success);
-  border-radius: var(--radius-md);
-  padding: 15px 17px;
-}
-.bull-bear-card.risk { border-top-color: var(--accent-error); }
-.bull-bear-card h4 { margin: 0 0 8px; font-size: 14px; }
-.bull-bear-card ul { margin: 0; padding-left: 18px; font-size: 12.5px; color: var(--text-secondary); }
-.bull-bear-card li { margin-bottom: 6px; }
-
-/* Section 05: Strategic Eras & Case Studies */
-.era-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  margin-bottom: 16px;
-}
-.era-card {
-  background: var(--bg-canvas-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 14px;
-  cursor: pointer;
-  transition: all 0.14s;
-  text-align: left;
-}
-.era-card:hover { border-color: var(--accent-primary); }
-.era-card.active {
-  border-color: var(--accent-primary);
-  background: var(--accent-primary-soft);
-}
-.era-yrs { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--accent-primary); }
-.era-title { font-size: 13.5px; font-weight: 700; margin: 4px 0 6px; color: var(--text-primary); }
-.era-sum { font-size: 12px; color: var(--text-secondary); margin: 0; line-height: 1.5; }
-.case-card {
-  background: var(--bg-paper-solid);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 16px 18px;
-}
-.case-card h4 { margin: 0 0 8px; font-size: 14px; color: var(--accent-primary); }
-.case-card p { margin: 0 0 8px; font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
-
-/* Section 06: Checklist */
-.checklist-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-.progress-track {
-  flex: 1;
-  max-width: 280px;
-  height: 7px;
-  background: var(--bg-subtle);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.progress-fill {
-  height: 100%;
-  background: var(--accent-success);
-  width: 0%;
-  transition: width 0.2s ease;
-}
-.check-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-}
-.check-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  background: var(--bg-canvas-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 12px 14px;
-  cursor: pointer;
-  transition: border-color 0.14s, opacity 0.14s;
-}
-.check-item.checked {
-  border-color: var(--accent-success);
-  background: var(--accent-success-soft);
-}
-.check-item input[type="checkbox"] {
-  margin-top: 3px;
-  width: 16px;
-  height: 16px;
-  accent-color: var(--accent-success);
-  flex-shrink: 0;
-}
-.check-title { font-size: 13px; font-weight: 700; color: var(--text-primary); display: block; margin-bottom: 2px; }
-.check-desc { font-size: 12px; color: var(--text-secondary); display: block; line-height: 1.48; }
-
-/* Section 07: Methodology & SEC Filings */
-.mui-alert {
-  background: var(--accent-slate-soft);
-  border: 1px solid rgba(53, 79, 99, 0.25);
-  border-left: 4px solid var(--accent-slate);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-  font-size: 12.5px;
-  color: var(--text-secondary);
-  margin-bottom: 16px;
-  line-height: 1.6;
-}
-.sec-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-}
-.sec-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
-  padding: 12px 13px;
-  background: var(--bg-canvas-elevated);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  text-decoration: none;
-  color: var(--text-primary);
-  transition: border-color 0.14s, transform 0.12s;
-}
-.sec-card:hover { border-color: var(--accent-primary); transform: translateY(-1px); }
-.sec-type { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--accent-primary); }
-.sec-name { font-size: 12.5px; font-weight: 700; line-height: 1.35; }
-.sec-date { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); }
-
-/* Responsive */
-@media (max-width: 1120px) {
-  .moat-grid, .q-linked-split, .sim-grid { grid-template-columns: 1fr; }
-  .grid-4, .era-grid, .sec-grid { grid-template-columns: repeat(2, 1fr); }
-  .kpi-strip { grid-template-columns: repeat(2, 1fr); }
-  .kpi-cell { border-bottom: 1px solid var(--border-subtle); }
-}
-@media (max-width: 860px) {
-  #muiSidebar { position: fixed; left: 0; top: var(--header-h); z-index: 110; box-shadow: var(--shadow-elevated); }
-  body:not(.sidebar-open-mobile) #muiSidebar { transform: translateX(-100%); margin-left: 0; }
-  .main-content { padding: 16px 14px 56px; }
-  .grid-3, .grid-2, .pillars-stack, .check-grid { grid-template-columns: 1fr; }
-  .scope-pill { display: none; }
-}
-@media print {
-  #anan-site-header, #muiSidebar, #ipHubSwitcher, .chart-toolbar, .filter-bar { display: none !important; }
-  .main-content { max-width: 100%; padding: 0; }
-  .paper { box-shadow: none; break-inside: avoid; }
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Take-Two (TTWO) 十年财报全景深度研究 · FY17–FY26 | 王安安研究</title>
+  <meta name="description" content="Take-Two (TTWO) FY17-Q1 — FY26-Q4 全量财报全景深度分析与复利模型" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/site-header.css" />
   <link rel="stylesheet" href="../assets/report-sidebar.css" />
+  <link rel="stylesheet" href="../assets/mui-monograph.css" />
   <script src="../assets/reports-catalog.js"></script>
-  <style id="ananAdaptGuard">
-    header#anan-site-header { display: block !important; max-width: none !important; }
-    #muiSidebar.mui-sidebar .sb-card,
-    #muiSidebar.mui-sidebar .sb-brand-card {
-      background: var(--rs-bg) !important;
-      border: 1px solid var(--rs-border) !important;
-      border-radius: var(--radius-lg, 8px) !important;
-      padding: 16px !important;
-      box-shadow: var(--rs-shadow) !important;
-    }
-    #muiSidebar.mui-sidebar .nav-divider {
-      height: 1px;
-      background: var(--rs-divider, var(--divider));
-      margin: 12px 0;
-    }
-    #muiSidebar.mui-sidebar #tocNavList {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    #muiSidebar.mui-sidebar #tocNavList a {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 9px;
-      border-radius: 5px;
-      font-size: 0.8rem;
-      color: var(--rs-text-sub, var(--text-secondary));
-      text-decoration: none;
-      transition: background-color 0.14s ease, color 0.14s ease;
-    }
-    #muiSidebar.mui-sidebar #tocNavList a:hover {
-      background: var(--rs-bg-hover);
-      color: var(--rs-text);
-    }
-    #muiSidebar.mui-sidebar #tocNavList a.active {
-      background: var(--rs-blue-bg);
-      color: var(--rs-blue-dark);
-      font-weight: 700;
-    }
-    @media (max-width: 1023px) {
-      .layout-shell { grid-template-columns: minmax(0, 1fr) !important; }
-    }
-  </style>
 </head>
 <body>
-  <div id="portalDetailBackdrop" aria-hidden="true"></div>
-  <div id="readingProgressBar"></div>
+<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
 
-<!-- Sticky Frosted MUI AppBar -->
-  <header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
-  <script src="../assets/site-header.js"></script>
+<header id="anan-site-header" class="mui-appbar" data-page-type="report"></header>
+<script src="../assets/site-header.js"></script>
 
-<div class="app-shell layout-shell">
-  <!-- Collapsible Left MUI Drawer -->
-  <aside id="muiSidebar" aria-label="Navigation Drawer" class="mui-sidebar">
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<div class="docs-shell">
+  <aside class="mui-sidebar" id="muiSidebar" aria-label="研报导航侧边栏">
+    <div class="sidebar-series-card">
+      <div class="co-side-nav" id="companySubfolderHub"></div>
+    </div>
+
     <div class="sidebar-card">
-      <div class="sidebar-section-label" data-i18n="sbScopeKpis">当前视图核心指标</div>
-      <div class="mini-kpi-grid">
-        <div class="mini-kpi">
-          <span class="mini-kpi-label" data-i18n="kpiRevShort">GAAP 营收</span>
-          <span class="mini-kpi-val" id="sbRev">$6,656M</span>
-          <span class="mini-kpi-sub" id="sbRevSub">FY26 +18.2%</span>
-        </div>
-        <div class="mini-kpi">
-          <span class="mini-kpi-label" data-i18n="kpiNbShort">净预订量 NB</span>
-          <span class="mini-kpi-val" id="sbNb">$6,721M</span>
-          <span class="mini-kpi-sub" id="sbNbSub">+19.0% YoY</span>
-        </div>
-        <div class="mini-kpi">
-          <span class="mini-kpi-label" data-i18n="kpiGmShort">毛利率 GM</span>
-          <span class="mini-kpi-val" id="sbGm">57.2%</span>
-          <span class="mini-kpi-sub" id="sbGmSub">10Y 峰值附近</span>
-        </div>
-        <div class="mini-kpi">
-          <span class="mini-kpi-label" data-i18n="kpiRcsShort">经常性消费 RCS</span>
-          <span class="mini-kpi-val" id="sbRcs">78%</span>
-          <span class="mini-kpi-sub" id="sbRcsSub">Digital 97%</span>
-        </div>
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <div class="sidebar-title">TTWO Take-Two</div>
+        <span class="era-tag" style="font-size:10.5px; padding:2px 8px;">SEC 核验</span>
+      </div>
+      <div class="sidebar-sub">FY17–FY26 · 40 期财报全景研究台</div>
+      <div class="sidebar-kpis">
+        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">10年累计营收</span><span class="sidebar-kpi-v">$39.20B</span></div>
+        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 毛利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-primary-main);">57.2%</span></div>
+        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 营利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-secondary-main);">-1.6%</span></div>
+        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">巴菲特 24 条核查</span><span class="sidebar-kpi-v" id="sideWbCount">20 / 24</span></div>
       </div>
     </div>
 
     <div class="sidebar-card">
-      <div class="co-side-nav" id="companySubfolderHub"></div>
-      <div class="nav-divider"></div>
-
-      <div class="sidebar-section-label" data-i18n="sbChapters">研究章节目录</div>
-      <ul class="toc-list" id="tocNavList">
-        <li><a class="toc-link active" href="#sec-00"><span class="toc-num">00</span><span data-i18n="nav00">核心论点与全景概览</span></a></li>
-        <li><a class="toc-link" href="#sec-01"><span class="toc-num">01</span><span data-i18n="nav01">营收结构与利润率轨迹</span></a></li>
-        <li><a class="toc-link" href="#sec-02"><span class="toc-num">02</span><span data-i18n="nav02">护城河支柱与五维雷达</span></a></li>
-        <li><a class="toc-link" href="#sec-03"><span class="toc-num">03</span><span data-i18n="nav03">40个季度全量明细与拆解</span></a></li>
-        <li><a class="toc-link" href="#sec-04"><span class="toc-num">04</span><span data-i18n="nav04">盈利周期与复利模拟器</span></a></li>
-        <li><a class="toc-link" href="#sec-05"><span class="toc-num">05</span><span data-i18n="nav05">十年战略演进与深度案例</span></a></li>
-        <li><a class="toc-link" href="#sec-06"><span class="toc-num">06</span><span data-i18n="nav06">投资者季度追踪清单</span></a></li>
-        <li><a class="toc-link" href="#sec-07"><span class="toc-num">07</span><span data-i18n="nav07">口径说明与 SEC 原始索引</span></a></li>
+      <div class="nav-group-label">章节目录 · ON THIS PAGE</div>
+      <ul class="side-nav-list" id="sideNavList">
+        <li><button class="side-nav-btn active" onclick="jumpTo('sec-00', this)" type="button"><span class="side-nav-idx">00</span>核心摘要与审计总账</button></li>
+        <li><button class="side-nav-btn" onclick="jumpTo('sec-01', this)" type="button"><span class="side-nav-idx">01</span>营收盈利曲线与桑基图</button></li>
+        <li><button class="side-nav-btn" onclick="jumpTo('sec-02', this)" type="button"><span class="side-nav-idx">02</span>五维质量评分与支柱</button></li>
+        <li><button class="side-nav-btn" onclick="jumpTo('sec-03', this)" type="button"><span class="side-nav-idx">03</span>多年年度财报总账</button></li>
+        <li><button class="side-nav-btn" onclick="jumpTo('sec-04', this)" type="button"><span class="side-nav-idx">04</span>复利推演与多空博弈</button></li>
+        <li><button class="side-nav-btn" onclick="jumpTo('sec-05', this)" type="button"><span class="side-nav-idx">05</span>十年四纪元演进史</button></li>
+        <li><button class="side-nav-btn" onclick="jumpTo('sec-06', this)" type="button"><span class="side-nav-idx">06</span>巴菲特 24 条核查清单</button></li>
+        <li><button class="side-nav-btn" onclick="jumpTo('sec-07', this)" type="button"><span class="side-nav-idx">07</span>官方原始财报索引</button></li>
       </ul>
     </div>
 
-    <div class="sidebar-tools">
-      <div class="sidebar-section-label" data-i18n="sbQuickTools">快捷控制台</div>
-      <button class="mui-btn" id="sbBtnReset10Y" style="justify-content:center;" data-i18n="btn10YOverview">↺ 回到十年全景视图</button>
-      <div class="sidebar-tool-row">
-        <button class="mui-btn" id="sbBtnPrevQ" style="justify-content:center;">← Q</button>
-        <button class="mui-btn" id="sbBtnNextQ" style="justify-content:center;">Q →</button>
+    <div class="sidebar-card">
+      <div class="nav-group-label">外观与导出 · TOOLS</div>
+      <div class="side-theme-group" id="sideThemeGroup">
+        <button class="side-theme-opt active" data-theme-set="light" type="button">☀ 浅色</button>
+        <button class="side-theme-opt" data-theme-set="dark" type="button">☾ 深色</button>
       </div>
-      <div style="font-size:11px; color:var(--text-muted); line-height:1.45; margin-top:4px;" data-i18n="sbFooterNote">
-        数据全部核验自 SEC EDGAR 10-K / 10-Q / 8-K（财年截至每年 3 月 31 日）。
+      <div class="side-tool-grid">
+        <button class="side-tool-btn" id="sideBtnPrint" type="button">打印 / PDF</button>
+        <button class="side-tool-btn" id="sideBtnBrief" type="button">导出摘要</button>
       </div>
     </div>
   </aside>
 
-  <!-- Main Content -->
-  <main class="main-content">
-
-    <!-- 10-Column 40-Quarter Interactive Switcher (#ipHubSwitcher) -->
-    <section id="ipHubSwitcher" aria-label="Fiscal Year and Quarter Switcher">
-      <div class="switcher-top">
-        <div class="switcher-title-wrap">
-          <span class="switcher-kicker" data-i18n="swKicker">TIME MACHINE · 40 QUARTERS</span>
-          <span class="switcher-active-desc" id="switcherActiveDesc">十年全景视图（FY2017 Q1 – FY2026 Q4，共 40 个季度）</span>
+  <main class="page-shell">
+    <div class="monograph-toolbar">
+      <div class="monograph-toolbar-left">
+        <span class="brand-mark">TTWO</span>
+        <div class="mui-crumbs">
+          <span class="mui-crumbs-sub">MUI 数据中心 /</span>
+          <strong>10Y Monograph</strong>
         </div>
-        <div class="switcher-nav">
-          <button class="mui-btn" id="btnPrevQ" data-i18n="btnPrevQ">← 上一季</button>
-          <button class="mui-btn mui-btn-primary" id="btnAll10Y" data-i18n="btnAll10Y">十年全景</button>
-          <button class="mui-btn" id="btnNextQ" data-i18n="btnNextQ">下一季 →</button>
-        </div>
+        <span class="brand-pill" id="topActivePill">跨周期全景 · FY17–FY26</span>
+        <button class="btn-text" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景</button>
       </div>
-      <div class="fy-matrix" id="fyMatrix"></div>
-    </section>
-
-    <!-- 00: Hero & Executive Overview -->
-    <section id="sec-00" class="chapter-sec">
-      <div class="paper hero-paper">
-        <div class="hero-eyebrow">
-          <span class="chip chip-primary mono" id="heroPeriodChip">FY2017 – FY2026 · 10Y MONOGRAPH</span>
-          <span class="chip chip-success" data-i18n="heroTag1">40/40 季度 SEC 财报核验</span>
-          <span class="chip chip-warning" data-i18n="heroTag2">财年截至 3 月 31 日 · FY27 GTA VI 周期</span>
+      <div class="monograph-toolbar-right">
+        <div class="quick-search-wrap">
+          <span class="quick-search-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+          <input class="quick-search-input" id="quickJumpInput" type="text" placeholder="快速跳转章节或财年…" autocomplete="off" />
+          <span class="quick-search-kbd">/</span>
+          <div class="quick-jump-popover" id="quickJumpPopover"></div>
         </div>
-        <h1 class="hero-h1" id="heroTitle">Take-Two Interactive 十年财务演进：从主机大作脉冲到「移动+经常性消费」双轮帝国</h1>
-        <p class="hero-lead" id="heroLead">
-          过去十年（FY2017–FY2026），Take-Two 的 GAAP 净营收从 $17.80 亿跃升至 $66.56 亿（3.74×，10 年 CAGR +15.8%），净预订量（Net Bookings）从 $19.04 亿扩张至 $67.21 亿。2022 年 5 月完成 Zynga 并购后，移动端占比跃升至 50%、经常性消费（RCS）稳定在 78%–80%、数字化率高达 97%。经历 FY2024–FY2025 累计 $58.9 亿非现金商誉减值出清后，FY2026 经营现金流强势转正至 $6.24 亿，全面蓄势迎接 2026 年 11 月 19 日《GTA VI》发售驱动的 FY2027 $80–$82 亿净预订量超级周期。
-        </p>
+        <button class="btn-outline" id="btnPrint" type="button">打印 / PDF</button>
+        <button class="btn-accent" id="btnOpenBrief" type="button">导出晨报摘要</button>
+      </div>
+    </div>
 
-        <div class="grid-3">
-          <div class="thesis-card">
-            <h3 class="thesis-title" data-i18n="t1Title">1. 结构重塑：RCS 经常性消费占比 28% → 78%</h3>
-            <p class="thesis-body" data-i18n="t1Body">Zynga 并购叠加 NBA 2K 与 GTA Online 长线运营，将传统“3–5 年靠一部大作脉冲”的商业模式重构为高粘性订阅式经常性消费底座，数字渠道占比从 FY17 的 52% 升至 FY26 的 97%。</p>
+    <div class="masthead">
+      <div><span class="masthead-strong">NASDAQ: TTWO</span> · 期刊专论双栏研究台 · 官方全量财报审计</div>
+      <div>周期：<span class="masthead-strong">FY17-Q1 — FY26-Q4</span>（40 期 · 10 年度视角）</div>
+    </div>
+
+    <!-- Chapter 00: Hero 7:5 + Audited Ledger -->
+    <section class="section" id="sec-00">
+      <div class="hero-grid">
+        <div class="card">
+          <div class="eyebrow">
+            <span>MONOGRAPH · TTWO</span>
+            <span class="era-tag" id="heroEraTag">跨周期四纪元 · FY17–FY26</span>
+            <span id="heroEndDate">40 期全量审计 · 截止 2026-03-31</span>
           </div>
-          <div class="thesis-card c-success">
-            <h3 class="thesis-title" data-i18n="t2Title">2. 商誉出清与现金流拐点：FY26 FCF 重回 +$4.62 亿</h3>
-            <p class="thesis-body" data-i18n="t2Body">FY24（-$23.4 亿）与 FY25（-$35.5 亿）巨额非现金商誉减值导致 GAAP 账面深亏，但 FY26 毛利率回升至 57.2%、Adjusted EBITDA 达 $7.61 亿、经营现金流反弹至 $6.24 亿。</p>
+          <h1 class="hero-title" id="heroTitle">Take-Two Interactive 十年财务演进：从主机大作脉冲到「移动+经常性消费」双轮帝国</h1>
+          <p class="hero-prose" id="heroProse">过去十年（FY2017–FY2026），Take-Two 的 GAAP 净营收从 $17.80 亿跃升至 $66.56 亿（3.74×，10 年 CAGR +15.8%），净预订量（Net Bookings）从 $19.04 亿扩张至 $67.21 亿。2022 年 5 月完成 Zynga 并购后，移动端占比跃升至 50%、经常性消费（RCS）稳定在 78%–80%、数字化率高达 97%。经历 FY2024–FY2025 累计 $58.9 亿非现金商誉减值出清后，FY2026 经营现金流强势转正至 $6.24 亿，全面蓄势迎接 2026 年 11 月 19 日《GTA VI》发售驱动的 FY2027 $80–$82 亿净预订量超级周期。</p>
+          <div class="thesis-inline">
+            <div class="thesis-head">核心投资论点 · THREE COMPOUNDING ENGINES</div>
+          <div class="thesis-item">
+            <div class="thesis-idx">01</div>
+            <div><strong>10 年营收跨周期复利：</strong>由 FY2017 的 $1.78B 演进至 FY2026 的 $6.66B（+15.79% CAGR），累计创收 $39.20B。</div>
           </div>
-          <div class="thesis-card c-warning">
-            <h3 class="thesis-title" data-i18n="t3Title">3. GTA VI 超级周期：FY27 净预订量指引 $80–$82 亿</h3>
-            <p class="thesis-body" data-i18n="t3Body">随着《Grand Theft Auto VI》定档 2026 年 11 月 19 日，公司已将 FY2027 净预订量指引抬升至 $80–$82 亿区间，高毛利自有 IP 放量有望触发利润与现金流剪刀差爆发。</p>
+          <div class="thesis-item">
+            <div class="thesis-idx">02</div>
+            <div><strong>经常性消费 (RCS)结构驱动：</strong>最新财期贡献 $5.19B，综合毛利率 57.23%、营业利润率 -1.57%。</div>
+          </div>
+          <div class="thesis-item">
+            <div class="thesis-idx">03</div>
+            <div><strong>现金流与股东复利回报：</strong>最新归母净利 -$298M，自由现金流 $462M，累计净利 -$7.66B。</div>
+          </div>
           </div>
         </div>
 
-        <div class="kpi-strip">
-          <div class="kpi-cell">
-            <div class="kpi-label" id="kpi1Label">FY26 GAAP 净营收</div>
-            <div class="kpi-value" id="kpi1Val">$6,656.4M</div>
-            <div class="kpi-delta" id="kpi1Delta">+18.2% YoY · 10Y 3.74×</div>
+        <div class="ledger-card">
+          <div class="ledger-head">
+            <span id="ledgerHeadLeft">AUDITED LEDGER</span>
+            <span id="ledgerHeadRight">FY17–FY26 (40Q)</span>
           </div>
-          <div class="kpi-cell">
-            <div class="kpi-label" id="kpi2Label">FY26 净预订量 (Net Bookings)</div>
-            <div class="kpi-value" id="kpi2Val">$6,721.0M</div>
-            <div class="kpi-delta" id="kpi2Delta">+19.0% YoY · 历史新高</div>
-          </div>
-          <div class="kpi-cell">
-            <div class="kpi-label" id="kpi3Label">毛利率 / RCS 经常性占比</div>
-            <div class="kpi-value" id="kpi3Val">57.2% / 78%</div>
-            <div class="kpi-delta" id="kpi3Delta">Digital 97% · Mobile 50%</div>
-          </div>
-          <div class="kpi-cell">
-            <div class="kpi-label" id="kpi4Label">GAAP 净利润 / 自由现金流</div>
-            <div class="kpi-value" id="kpi4Val">-$298M / +$462M</div>
-            <div class="kpi-delta" id="kpi4Delta">OCF $624.3M · EBITDA $760.6M</div>
-          </div>
+          <div id="ledgerBody"></div>
         </div>
       </div>
     </section>
 
-    <!-- 01: Revenue Architecture & Profitability -->
-    <section id="sec-01" class="chapter-sec">
-      <div class="chapter-head">
-        <div>
-          <span class="chapter-kicker">CHAPTER 01</span>
-          <h2 class="chapter-title" data-i18n="ch1Title">营收结构与利润率演进轨迹</h2>
+    <!-- Chapter 01: Revenue & Margin Trajectory + 4 Breakdowns + Sankey -->
+    <section class="section" id="sec-01">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">01</span>
+          <h2 class="sec-title">40 期营收结构与盈利跃迁曲线</h2>
         </div>
-        <span class="chapter-meta mono" id="ch1Meta">VIEW: 10-YEAR ANNUAL (FY17–FY26) · $ IN MILLIONS</span>
+        <div class="sec-sub">点击柱体或曲线节点即可切换该财期全景明细</div>
       </div>
-      <div class="paper">
-        <div class="chart-toolbar">
-          <div class="seg-tabs" id="ch1Tabs">
-            <button class="seg-tab active" data-mode="stack" data-i18n="ch1TabStack">营收结构（RCS 经常性 vs 完整游戏）</button>
-            <button class="seg-tab" data-mode="margins" data-i18n="ch1TabMargin">利润率与数字化曲线（GM% / OpM% / RCS%）</button>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title" id="ch1Title">营收结构与盈利曲线</h3>
+            <div class="chart-note" id="ch1Note">悬停或点击节点切换财期</div>
           </div>
-          <div class="chart-legend" id="ch1Legend"></div>
+          <div class="chart-controls">
+            <div class="tab-group" id="ch1GranGroup" role="tablist" aria-label="图表周期切换">
+              <button class="tab-btn active" data-gran="annual" type="button">年度 (10期)</button>
+              <button class="tab-btn" data-gran="q-recent" type="button">近20季</button>
+              <button class="tab-btn" data-gran="q-early" type="button">前20季</button>
+            </div>
+            <div class="tab-group">
+              <button class="tab-btn" id="ch1TabRev" type="button">营收结构（主机与 PC 游戏 vs 经常性消费 (RCS)）</button>
+              <button class="tab-btn active" id="ch1TabMargin" type="button">盈利曲线（毛利 / 营利 / 净利率）</button>
+            </div>
+          </div>
         </div>
-        <div class="canvas-wrap tall">
-          <canvas id="chartCh1" class="chart-canvas"></canvas>
-          <div id="ttCh1" class="chart-tooltip"></div>
+        <div class="mobile-scroll-hint">← 左右滑动查看完整图表 · 点击节点切换财期 →</div>
+        <div class="svg-box" id="ch1Chart"></div>
+      </div>
+
+      <div class="breakdowns-grid" id="ch1Breakdowns">
+        <div class="card" id="bdPnl"></div>
+        <div class="card" id="bdProducts"></div>
+        <div class="card" id="bdRegions"></div>
+        <div class="card" id="bdCash"></div>
+      </div>
+
+      <!-- Full-Width 5-Stage Income Statement Sankey Dashboard -->
+      <div class="sankey-panel" style="margin-top:16px;">
+        <div class="sankey-panel-hd">
+          <h2 class="sankey-panel-title" id="sankeyTitle">收入细分与利润流向拆解</h2>
+          <span class="sankey-panel-hint">悬停流向或节点聚焦高亮并查看拆解 · 点击锁定底部焦点</span>
         </div>
-        <div class="grid-4" id="ch1Cards">
-          <div class="stat-card">
-            <div class="stat-card-k" data-i18n="c1k1">10 年营收复合增速</div>
-            <div class="stat-card-v" id="c1v1">+15.8%</div>
-            <div class="stat-card-d" id="c1d1">FY17 $1.78B 扩张至 FY26 $6.66B，并购与内生双轮驱动。</div>
+        <div class="sankey-panel-body">
+          <div class="sankey-legend-bar">
+            <div class="sankey-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#1976d2;"></span>收入来源</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#00897b;"></span>毛利 / 营业 / 归母净利润</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#d32f2f;"></span>成本、费用与税项</span>
+            </div>
+            <span class="rev-pill" id="sankeyRevPill">总营收</span>
           </div>
-          <div class="stat-card">
-            <div class="stat-card-k" data-i18n="c1k2">数字渠道渗透率</div>
-            <div class="stat-card-v" id="c1v2">52% → 97%</div>
-            <div class="stat-card-d" id="c1d2">实体光盘零售占比萎缩至 3%，显著压缩分销与物流成本。</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-k" data-i18n="c1k3">移动端平台占比</div>
-            <div class="stat-card-v" id="c1v3">2% → 50%</div>
-            <div class="stat-card-d" id="c1d3">Zynga 并表后移动端贡献半壁江山，FY26 广告营收达 $494.3M。</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-card-k" data-i18n="c1k4">毛利率中枢抬升</div>
-            <div class="stat-card-v" id="c1v4">57.2%</div>
-            <div class="stat-card-d" id="c1d4">摆脱 FY23–24 收购无形资产摊销拖累后，FY26 创近十年年度新高。</div>
-          </div>
+          <div class="mobile-scroll-hint">← 左右滑动查看 5 阶段利润流向 · 点击节点查看拆解 →</div>
+          <div class="svg-box" id="sankeyContainer"></div>
+        </div>
+        <div class="sankey-panel-ft">
+          <div id="sankeyHint">悬停任意节点查看细分流向拆解。</div>
+          <div class="sankey-ft-meta" id="sankeyBadges"></div>
         </div>
       </div>
     </section>
 
-    <!-- 02: Competitive Moat & 5-Axis Radar -->
-    <section id="sec-02" class="chapter-sec">
-      <div class="chapter-head">
-        <div>
-          <span class="chapter-kicker">CHAPTER 02</span>
-          <h2 class="chapter-title" data-i18n="ch2Title">商业护城河支柱与五维财务体检</h2>
+    <!-- Chapter 02: Five-Dimension Rating, Filterable Sub-Scores, Pillars & Radar -->
+    <section class="section" id="sec-02">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">02</span>
+          <h2 class="sec-title">五维质量评分、分项明细筛选与四大复利支柱</h2>
         </div>
-        <span class="chapter-meta mono">5-AXIS BENCHMARK · FY26 vs FY21 PEAK vs FY19</span>
+        <div class="filter-pills" id="subscoreFilters">
+          <button class="pill-btn active" data-sf="all" type="button">全部 6 项</button>
+          <button class="pill-btn" data-sf="A" type="button">仅看 A 级优势</button>
+          <button class="pill-btn" data-sf="BC" type="button">关注 B / C 风险项</button>
+        </div>
       </div>
-      <div class="paper">
-        <div class="moat-grid">
-          <div class="pillars-stack" id="pillarStack">
-            <button class="pillar-card active" data-pillar="0">
-              <div class="pillar-top">
-                <span class="chip chip-primary">PILLAR 01</span>
-                <span class="pillar-score">9.6 / 10</span>
+
+      <div class="split-7-5" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="grade-summary-box">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--color-muted);">TTWO 跨周期基本面综合评级 · 最新财年基准</div>
+              <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
+                <span class="grade-big">A-</span>
+                <span class="delta-pos" style="font-size:12.5px;">● 稳健成长型 · 持续跟踪效率</span>
               </div>
-              <h3 class="pillar-name" data-i18n="p1Name">顶级自有 IP 矩阵壁垒</h3>
-              <p class="pillar-desc" data-i18n="p1Desc">Rockstar（GTA、荒野大镖客）、2K（NBA 2K、文明、无主之地）构成全球稀缺的超长生命周期 3A 内容护城河，单作开发周期长达 6–8 年且难以复制。</p>
-            </button>
-            <button class="pillar-card" data-pillar="1">
-              <div class="pillar-top">
-                <span class="chip chip-success">PILLAR 02</span>
-                <span class="pillar-score">9.1 / 10</span>
-              </div>
-              <h3 class="pillar-name" data-i18n="p2Name">高频经常性消费（RCS）引擎</h3>
-              <p class="pillar-desc" data-i18n="p2Desc">内购、虚拟货币与在线服务占总净预订量 78%（FY26），大幅平抑主机大作空窗期波动，为研发管线提供稳定现金底座。</p>
-            </button>
-            <button class="pillar-card" data-pillar="2">
-              <div class="pillar-top">
-                <span class="chip chip-warning">PILLAR 03</span>
-                <span class="pillar-score">8.4 / 10</span>
-              </div>
-              <h3 class="pillar-name" data-i18n="p3Name">全平台触达：移动 50% + 主机 39% + PC 11%</h3>
-              <p class="pillar-desc" data-i18n="p3Desc">Zynga 补齐免费手游与广告变现能力（Toon Blast、Match Factory 等），同时保留核心主机与 PC 端高 ARPU 用户群，实现跨终端覆盖。</p>
-            </button>
-            <button class="pillar-card" data-pillar="3">
-              <div class="pillar-top">
-                <span class="chip">PILLAR 04</span>
-                <span class="pillar-score">7.5 / 10</span>
-              </div>
-              <h3 class="pillar-name" data-i18n="p4Name">资产负债表修复与现金流拐点</h3>
-              <p class="pillar-desc" data-i18n="p4Desc">FY26 末账面现金及短期投资 $19.89 亿、总债务 $25.18 亿，净负债仅 $5.29 亿；经营现金流回正至 $6.24 亿，研发资本化峰值已过。</p>
-            </button>
+            </div>
+            <div style="font-size:12.5px; color:var(--color-muted); max-width:340px;">基于 FY2017–FY2026 真实审计财报量化评分：营收 9 年复合增速 +15.8%，最新毛利率 57.2%、营业利润率 -1.6%，综合质量评级 A-。</div>
           </div>
-          <div class="radar-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-              <strong style="font-size:13px;" data-i18n="radarTitle">五维财务质量雷达对比</strong>
-              <span class="mono" style="font-size:11px; color:var(--text-muted);" id="radarNote">点击左侧支柱高亮维度</span>
-            </div>
-            <div class="canvas-wrap med">
-              <canvas id="chartRadar" class="chart-canvas"></canvas>
-            </div>
-            <div class="chart-legend" style="justify-content:center; margin-top:6px;">
-              <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-c1)"></span>FY26 (Zynga成熟期)</span>
-              <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-c2)"></span>FY21 (疫情盈利峰值)</span>
-              <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-c4)"></span>FY19 (RDR2单核期)</span>
+          <div class="table-wrap" style="max-height:none;">
+            <table class="ed-table" id="subscoreTable"></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="chart-header" style="margin-bottom:6px;">
+            <div>
+              <h3 class="chart-title">五维商业质量演进雷达</h3>
+              <div class="chart-note">MUI 蓝 FY26 · 翡翠青 FY22 · 灰蓝 FY17</div>
             </div>
           </div>
+          <div class="svg-box" id="radarChart"></div>
+          <div class="card-muted" style="margin-top:10px; font-size:12.5px; color:var(--color-muted); line-height:1.58;"><strong>跨周期形态演进：</strong>对比 FY17、FY22 与 FY26 五维经营剖面，直观追踪毛利定价权、经常性消费 (RCS)占比与自由现金流质量的长期变化。</div>
+        </div>
+      </div>
+
+      <div class="pillar-tabs" id="pillarTabs"></div>
+      <div class="pillar-proof" id="pillarProof"></div>
+    </section>
+
+    <!-- Chapter 03: Annual Table -->
+    <section class="section" id="sec-03">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">03</span>
+          <h2 class="sec-title">跨周期年度财报总账</h2>
+        </div>
+        <div class="sec-sub">点击任意行同步切换全页财期视角</div>
+      </div>
+
+      <div class="card">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">FY17-Q1 — FY26-Q4 年度汇总总账</h3>
+            <div class="chart-note">单位：$B / M · 全部数据核验自官方原始财报披露</div>
+          </div>
+          <button class="btn-outline" id="btnToggleAnnual" type="button">收起年度表</button>
+        </div>
+        <div class="table-wrap" id="annualTableWrap" style="max-height:none;">
+          <table class="ed-table clickable" id="annualTable"></table>
         </div>
       </div>
     </section>
 
-    <!-- 03: 40-Quarter Granular DataGrid & Mix Breakdown -->
-    <section id="sec-03" class="chapter-sec">
-      <div class="chapter-head">
-        <div>
-          <span class="chapter-kicker">CHAPTER 03</span>
-          <h2 class="chapter-title" data-i18n="ch3Title">40 个季度全量财务明细与平台/渠道拆解</h2>
+    <!-- Chapter 04: Cash Flow, Compounding Simulator & Bull/Risk -->
+    <section class="section" id="sec-04">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">04</span>
+          <h2 class="sec-title">现金流引擎、长期复利模拟与多空博弈</h2>
         </div>
-        <span class="chapter-meta mono">Q1 FY2017 – Q4 FY2026 · CLICK ANY ROW TO SYNC HUB</span>
+        <div class="sec-sub">累计营收 $39.20B · 最新 FCF $462M</div>
       </div>
-      <div class="paper">
-        <button class="annual-collapse-btn" id="btnToggleAnnual">
-          <span data-i18n="annualSummaryToggle">▸ 展开/折叠 10 年年度财务总表（FY2017–FY2026，含 OCF / CapEx / FCF）</span>
-          <span class="mono" style="font-size:11px; color:var(--text-muted);" id="annualToggleState">已折叠</span>
-        </button>
-        <div id="annualTableWrap" style="display:none; margin-bottom:16px;">
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>财年 FY</th>
-                  <th>GAAP 营收 ($M)</th>
-                  <th>净预订量 ($M)</th>
-                  <th>毛利 ($M)</th>
-                  <th>毛利率</th>
-                  <th>营业利润 ($M)</th>
-                  <th>净利润 ($M)</th>
-                  <th>摊薄 EPS</th>
-                  <th>OCF ($M)</th>
-                  <th>FCF ($M)</th>
-                  <th>RCS%</th>
-                  <th>Digital%</th>
-                </tr>
-              </thead>
-              <tbody id="annualTableBody"></tbody>
-            </table>
-          </div>
-        </div>
 
-        <div class="filter-bar">
-          <input type="text" id="qSearchInput" class="search-input" placeholder="搜索季度或事件（如 FY26、RDR2、Zynga、减值）...">
-          <div class="filter-pills" id="qFilterPills">
-            <button class="filter-pill active" data-filter="all" data-i18n="fAll">全部 40 季</button>
-            <button class="filter-pill" data-filter="postzynga" data-i18n="fZynga">Zynga 并购后 (FY23–26)</button>
-            <button class="filter-pill" data-filter="prezynga" data-i18n="fPreZynga">主机时代 (FY17–22)</button>
-            <button class="filter-pill" data-filter="profitable" data-i18n="fProfit">GAAP 盈利季</button>
-            <button class="filter-pill" data-filter="impairment" data-i18n="fImpair">商誉减值季</button>
-          </div>
-        </div>
-
-        <div class="q-linked-split">
-          <div class="mix-panel">
-            <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
-              <strong style="font-size:13.5px;" id="mixPanelTitle">结构拆解：FY26 全年</strong>
-              <span class="mono" style="font-size:11px; color:var(--accent-primary);" id="mixPanelSub">Platform · Channel · Geo · RCS</span>
+      <div class="split-7-5" style="margin-bottom:16px;">
+        <div class="card">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">盈利与资本回报复利推演曲线</h3>
+              <div class="chart-note">实线（MUI 蓝）= 含回购/派息再投资增益 (+2%/年) · 虚线（翡翠青）= 仅净利润内生</div>
             </div>
-            <p style="font-size:11.5px; color:var(--text-muted); margin:0 0 10px;" id="mixPanelNote">
-              点击右侧任意季度行或顶部 40 季矩阵，实时联动刷新平台、渠道、地区与经常性消费占比。
-            </p>
-            <div class="canvas-wrap med">
-              <canvas id="chartBars" class="chart-canvas"></canvas>
+            <div class="tab-group" id="simPresets">
+              <button class="tab-btn" data-preset="cons" type="button">保守 10.4%</button>
+              <button class="tab-btn active" data-preset="base" type="button">基准 16%</button>
+              <button class="tab-btn" data-preset="bull" type="button">乐观 21.6%</button>
             </div>
           </div>
-
-          <div class="q-table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>季度 (期末)</th>
-                  <th>GAAP 营收</th>
-                  <th>净预订量</th>
-                  <th>毛利</th>
-                  <th>毛利率</th>
-                  <th>营业利润</th>
-                  <th>净利润</th>
-                  <th>摊薄 EPS</th>
-                  <th>RCS%</th>
-                  <th>数字%</th>
-                </tr>
-              </thead>
-              <tbody id="peerTableBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04: Earnings Cycle, Simulator & Bull/Bear -->
-    <section id="sec-04" class="chapter-sec">
-      <div class="chapter-head">
-        <div>
-          <span class="chapter-kicker">CHAPTER 04</span>
-          <h2 class="chapter-title" data-i18n="ch4Title">盈利周期、GTA VI 估值复利模拟器与多空博弈</h2>
-        </div>
-        <span class="chapter-meta mono">NET BOOKINGS vs DILUTED EPS · INTERACTIVE SCENARIO MODEL</span>
-      </div>
-      <div class="paper">
-        <div class="chart-toolbar">
-          <strong style="font-size:13.5px;" data-i18n="ch4ChartTitle">十年净预订量（柱）与摊薄 EPS（折线）分化轨迹</strong>
-          <div class="chart-legend">
-            <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-c4)"></span>净预订量 Net Bookings ($M)</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:var(--chart-c1)"></span>GAAP 摊薄 EPS ($)</span>
-          </div>
-        </div>
-        <div class="canvas-wrap">
-          <canvas id="chartEps" class="chart-canvas"></canvas>
-          <div id="ttEps" class="chart-tooltip"></div>
+          <div class="svg-box" id="simChart"></div>
+          <div class="sim-kpis" id="simKpis"></div>
         </div>
 
-        <div class="sim-grid">
+        <div class="card">
+          <h3 class="bd-title">参数控制台 <span>交互推演</span></h3>
           <div class="sim-controls">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <strong style="font-size:14px;" data-i18n="simTitle">GTA VI 周期自由现金流与市值推演器</strong>
-              <span class="chip chip-primary mono">FY27–FY31</span>
-            </div>
-            <div class="preset-row" id="simPresets">
-              <button class="mui-btn" data-preset="bear" data-i18n="preBear">保守情景</button>
-              <button class="mui-btn mui-btn-primary" data-preset="base" data-i18n="preBase">基准指引 ($8.1B)</button>
-              <button class="mui-btn" data-preset="bull" data-i18n="preBull">超级周期 ($9.5B)</button>
+            <div class="slider-group">
+              <label>初始投入本金 <span id="lblPrincipal">$100,000</span></label>
+              <input id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" />
             </div>
             <div class="slider-group">
-              <label><span data-i18n="slNb">FY27 峰值净预订量 ($B)</span><span class="mono" id="valSimNb">$8.1B</span></label>
-              <input type="range" id="slSimNb" min="6.8" max="10.5" step="0.1" value="8.1">
+              <label>复利持有年限 <span id="lblYears">10 年</span></label>
+              <input id="rngYears" type="range" min="3" max="20" step="1" value="10" />
             </div>
             <div class="slider-group">
-              <label><span data-i18n="slFcf">稳态自由现金流利润率 (FCF Margin %)</span><span class="mono" id="valSimFcf">24%</span></label>
-              <input type="range" id="slSimFcf" min="12" max="34" step="1" value="24">
+              <label>净利润年化增速 (CAGR) <span id="lblCagr">16%</span></label>
+              <input id="rngCagr" type="range" min="4" max="24" step="0.5" value="16" />
             </div>
-            <div class="slider-group">
-              <label><span data-i18n="slMult">远期估值倍数 (EV / FCF)</span><span class="mono" id="valSimMult">22×</span></label>
-              <input type="range" id="slSimMult" min="14" max="32" step="1" value="22">
-            </div>
-            <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-secondary); cursor:pointer;">
-              <input type="checkbox" id="chkBuyback" checked style="accent-color:var(--accent-primary);">
-              <span data-i18n="chkBuyback">假设 FY28–31 每年将 50% FCF 用于去杠杆与股票回购（股本年降 1.5%）</span>
+            <label style="display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--color-ink); cursor:pointer;">
+              <input id="chkBoost" type="checkbox" checked style="accent-color:var(--color-accent); width:14px; height:14px;" />
+              叠加年均 2% 回购注销 / 股息再投资增益
             </label>
-          </div>
-
-          <div style="display:flex; flex-direction:column;">
-            <div class="sim-output-strip">
-              <div class="sim-out-box">
-                <span class="sim-out-k" data-i18n="outFcf">FY27 估算 FCF</span>
-                <span class="sim-out-v" id="outSimFcf">$1.94B</span>
-              </div>
-              <div class="sim-out-box">
-                <span class="sim-out-k" data-i18n="outEv">隐含企业价值 EV</span>
-                <span class="sim-out-v" id="outSimEv">$42.8B</span>
-              </div>
-              <div class="sim-out-box">
-                <span class="sim-out-k" data-i18n="outPs">FY31 隐含每股价值</span>
-                <span class="sim-out-v" id="outSimPs">$242</span>
-              </div>
-            </div>
-            <div class="canvas-wrap" style="height:215px;">
-              <canvas id="chartSim" class="chart-canvas"></canvas>
-            </div>
+            <div class="card-muted" style="font-size:12px; color:var(--color-muted); line-height:1.58;"><strong>历史锚点：</strong>FY2017 至 FY2026 营收复合增速 <strong>+15.79%</strong>，最新营业利润率 <strong>-1.6%</strong>。</div>
           </div>
         </div>
+      </div>
 
-        <div class="grid-2">
-          <div class="bull-bear-card">
-            <h4 data-i18n="bullHead">▲ 看多核心逻辑（Bull Case）</h4>
-            <ul>
-              <li data-i18n="bull1"><strong>史诗级单品弹性</strong>：《GTA V》累计销量超 2 亿份；《GTA VI》定档 2026 年 11 月 19 日，公司已给出 FY27 $80–$82 亿净预订量指引。</li>
-              <li data-i18n="bull2"><strong>经营杠杆释放</strong>：FY26 毛利率已修复至 57.2%，研发费用资本化高点已过，增量数字发行毛利率极高。</li>
-              <li data-i18n="bull3"><strong>Zynga 协同稳定</strong>：移动端贡献 50% 营收且广告业务达 $4.94 亿，有效平滑主机周期波谷。</li>
-            </ul>
-          </div>
-          <div class="bull-bear-card risk">
-            <h4 data-i18n="bearHead">▼ 核心风险与压制因素（Key Risks）</h4>
-            <ul>
-              <li data-i18n="bear1"><strong>商誉与无形资产历史教训</strong>：FY24–FY25 累计计提 $58.9 亿商誉减值，显示手游买量成本上升与并购溢价消化风险。</li>
-              <li data-i18n="bear2"><strong>发售延期敏感性</strong>：估值高度锚定《GTA VI》发售节点与首年在线模式（GTA Online）留存率，任何跳票均将引发业绩后移。</li>
-              <li data-i18n="bear3"><strong>有息负债与股本稀释</strong>：并购后总债务达 $25.18 亿（FY26 末），且摊薄股本由 FY22 的 1.17 亿股扩张至约 1.84 亿股。</li>
-            </ul>
-          </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="bd-title" style="color:var(--color-pos);">多头核心论点 · BULL CASE <span>护城河与期权</span></h3>
+        <div class="kv-row"><span class="kv-k">01 · 长期复利增长</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">+15.79% 跨周期 CAGR</span></div>
+        <div class="kv-row"><span class="kv-k">02 · 经常性消费 (RCS)</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新贡献 $5.19B</span></div>
+        <div class="kv-row"><span class="kv-k">03 · 盈利能力壁垒</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">GM 57.2% · OpM -1.6%</span></div>
+        <div class="kv-row"><span class="kv-k">04 · 现金流底盘</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新 FCF $462M</span></div>
+        </div>
+        <div class="card">
+          <h3 class="bd-title" style="color:var(--color-neg);">关键风险监控 · CRITICAL RISKS <span>下行因子</span></h3>
+        <div class="kv-row"><span class="kv-k">01 · 行业与需求周期</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">宏观景气与库存波动</span></div>
+        <div class="kv-row"><span class="kv-k">02 · 竞争格局演进</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">份额争夺与定价权考验</span></div>
+        <div class="kv-row"><span class="kv-k">03 · 资本开支与投入</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">阶段性压制 FCF 转化</span></div>
+        <div class="kv-row"><span class="kv-k">04 · 估值安全边际</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">防范高预期倍数回撤</span></div>
         </div>
       </div>
     </section>
 
-    <!-- 05: Strategic Eras & Deep Case Studies -->
-    <section id="sec-05" class="chapter-sec">
-      <div class="chapter-head">
-        <div>
-          <span class="chapter-kicker">CHAPTER 05</span>
-          <h2 class="chapter-title" data-i18n="ch5Title">十年战略演进四阶段与核心财务案例</h2>
+    <!-- Chapter 05: 4 Eras & 2 Case Studies -->
+    <section class="section" id="sec-05">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">05</span>
+          <h2 class="sec-title">十年四纪元演进与两大财务案例深度复盘</h2>
         </div>
-        <span class="chapter-meta mono">STRATEGIC TIMELINE · FY2017 – FY2027E</span>
+        <div class="sec-sub">点击纪元卡片跳转标志性财期</div>
       </div>
-      <div class="paper">
-        <div class="era-grid" id="eraGrid">
-          <button class="era-card active" data-era="0">
-            <div class="era-yrs">FY2017 – FY2018</div>
-            <div class="era-title" data-i18n="era1T">GTA V 长尾与数字化起步</div>
-            <p class="era-sum" data-i18n="era1S">年营收稳定在 $17.8–$17.9 亿，主机占比 81%–82%，数字发行从 52% 升至 63%，自由现金流稳定超过 $3 亿。</p>
-          </button>
-          <button class="era-card" data-era="1">
-            <div class="era-yrs">FY2019 – FY2021</div>
-            <div class="era-title" data-i18n="era2T">RDR2 爆发与疫情红利峰值</div>
-            <p class="era-sum" data-i18n="era2S">FY19 Q3《荒野大镖客 2》单季引爆 $15.69 亿净预订量；FY21 居家红利推升净利润至 $5.89 亿、FCF 达 $8.43 亿历史高峰。</p>
-          </button>
-          <button class="era-card" data-era="2">
-            <div class="era-yrs">FY2022 – FY2025</div>
-            <div class="era-title" data-i18n="era3T">Zynga 并购扩张与商誉出清</div>
-            <p class="era-sum" data-i18n="era3S">2022 年 5 月并表 Zynga 使营收跨越 $53 亿门槛、RCS 升至 78%–80%，但 FY24–25 累计 $58.9 亿商誉减值深度洗礼 GAAP 报表。</p>
-          </button>
-          <button class="era-card" data-era="3">
-            <div class="era-yrs">FY2026 – FY2027E</div>
-            <div class="era-title" data-i18n="era4T">现金流拐点与 GTA VI 超级周期</div>
-            <p class="era-sum" data-i18n="era4S">FY26 营收创 $66.56 亿新高、OCF 转正至 $6.24 亿；FY27 迎来《GTA VI》发售，净预订量剑指 $80–$82 亿。</p>
-          </button>
-        </div>
 
-        <div class="grid-2">
-          <div class="case-card">
-            <h4 data-i18n="case1H">案例剖析 I：Zynga 127 亿美元并购的财务双刃剑</h4>
-            <p data-i18n="case1P1">2022 年 5 月 23 日完成 Zynga 并购后，Take-Two 的营收体量在 FY23 瞬间从 $35.05 亿跃升至 $53.50 亿（+52.6%），移动端占比由 12% 跳升至 47%–52%，经常性消费（RCS）占比由 65% 跃升至 78%–80%，彻底改写了公司过度依赖单一 3A 发售窗口的脆弱结构。</p>
-            <p data-i18n="case1P2">但代价同样沉重：收购产生的巨额商誉与无形资产摊销大幅压低了 FY23–FY24 毛利率（降至 41.9%–42.7%），并在 FY24 Q4（$21.8 亿）与 FY25 Q4（$35.5 亿）触发两次巨额非现金商誉减值，导致 GAAP 净利润分别亏损 -$37.44 亿与 -$44.79 亿。所幸至 FY26，摊销高峰与减值包袱已基本消化，毛利率强力反弹至 57.2%。</p>
-          </div>
-          <div class="case-card">
-            <h4 data-i18n="case2H">案例剖析 II：从 RDR2 (FY19 Q3) 到 GTA VI (FY27) 的大作杠杆</h4>
-            <p data-i18n="case2P1">回溯 40 个季度历史，FY19 Q3（2018 年 10 月 26 日发售《荒野大镖客 2》）是经典的 3A 脉冲样本：单季净预订量飙升至 $15.69 亿（环比增长近 3 倍），推动当年经营现金流暴增至 $8.44 亿；随后在 FY20–FY21 期间，《GTA Online》与《NBA 2K》的在线长尾让公司在无超级新作的年份仍保持 $33.7 亿营收与 18.7% 营业利润率。</p>
-            <p data-i18n="case2P2">与 FY19 相比，FY26 的 Take-Two 已具备 97% 数字化发行率（FY19 仅 63%）和 $67.2 亿的常态化底座。2026 年 11 月 19 日《GTA VI》发售叠加 FY27 $80–$82 亿净预订量指引，意味着更高比例的高毛利全价数字下载与次世代在线货币化将直接转化为自由现金流。</p>
-          </div>
-        </div>
+      <div class="grid-4" style="margin-bottom:16px;" id="eraCards"></div>
+
+      <div class="grid-2">
+      <div class="card">
+        <div class="eyebrow"><span class="era-tag">CASE 01</span><span>PROFITABILITY PEAK</span></div>
+        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">经营巅峰检验：FY2021 盈利质量与规模跃迁</h3>
+        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>营收与利润峰值：</strong>FY2021 录得总营收 <strong>$3.37B</strong>，营业利润 <strong>$629M</strong>（营利率 18.7%），归母净利润 <strong>$589M</strong>；单季营收峰值出现在 <strong>FY26-Q2</strong>（$1.77B）。</p>
+        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">跨周期验证：对比起点 FY2017（营收 $1.78B），核心盈利中枢完成系统性抬升。</div>
+      </div>
+      <div class="card">
+        <div class="eyebrow"><span class="era-tag">CASE 02</span><span>MARGIN &amp; CASH DISCIPLINE</span></div>
+        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">利润率护城河与现金流转化：FY21-Q4 结构复盘</h3>
+        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>利润率标杆：</strong>FY21-Q4 录得周期高点毛利率 <strong>66.7%</strong>；最新财期 FY2026 核心引擎 经常性消费 (RCS) 贡献 <strong>$5.19B</strong>，自由现金流 <strong>$462M</strong>。</p>
+        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
+      </div>
       </div>
     </section>
 
-    <!-- 06: Investor Due-Diligence Checklist -->
-    <section id="sec-06" class="chapter-sec">
-      <div class="chapter-head">
-        <div>
-          <span class="chapter-kicker">CHAPTER 06</span>
-          <h2 class="chapter-title" data-i18n="ch6Title">投资者季度财报追踪清单（本地自动保存）</h2>
+    <!-- Chapter 06: Warren Buffett 24-Point Investment Checklist -->
+    <section class="section" id="sec-06">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">06</span>
+          <h2 class="sec-title">沃伦·巴菲特的投资检查清单（24 条交互核查表）</h2>
         </div>
-        <span class="chapter-meta mono" id="checkProgressText">已完成 0 / 6</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+          <a class="btn-outline" href="./buffett_checklist.html" style="display:inline-flex; align-items:center; gap:4px; text-decoration:none;">原版清单 ↗</a>
+          <button class="btn-outline" id="btnCheckReset" type="button">TTWO 预置 (20/24)</button>
+          <button class="btn-outline" id="btnCheckAll" type="button">全部勾选</button>
+          <button class="btn-outline" id="btnCheckClear" type="button">清空勾选</button>
+        </div>
       </div>
-      <div class="paper">
-        <div class="checklist-head">
-          <div style="display:flex; align-items:center; gap:12px; flex:1;">
-            <strong style="font-size:13px;" data-i18n="chkTrackLabel">核验进度</strong>
-            <div class="progress-track"><div class="progress-fill" id="checkProgressBar"></div></div>
+      <div class="card">
+        <div class="wb-summary-banner">
+          <div><strong>TTWO Take-Two · 巴菲特清单评估：</strong>Take-Two（TTWO）跨周期基本面核验：稳健成长型 · 持续跟踪效率，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</div>
+          <span class="era-tag" id="wbVerdictChip">20 / 24 已通过 · 2 项红旗警示</span>
+        </div>
+        <div class="check-bar-wrap" style="margin-bottom:14px;">
+          <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--color-ink);" id="checkScore">20 / 24 已通过</div>
+          <div class="check-track"><div class="check-fill" id="checkFill" style="width:83.3%;"></div></div>
+        </div>
+        <div class="wb-band-stats">
+          <div class="wb-band-chips" id="wbBandFilters">
+            <button class="pill-btn active" data-band="unchecked" type="button">未勾选</button>
+            <button class="pill-btn" data-band="all" type="button">全部 24 条</button>
+            <button class="pill-btn" data-band="business" type="button">商业模式 (1–9)</button>
+            <button class="pill-btn" data-band="management" type="button">管理层 (10–18)</button>
+            <button class="pill-btn" data-band="financials" type="button">财务状况 (19–24)</button>
+            <button class="pill-btn" data-band="flagged" type="button">红旗警示</button>
           </div>
-          <button class="mui-btn" id="btnResetChecks" data-i18n="btnResetChecks">重置清单</button>
+          <div style="font-size:11.5px; color:var(--mui-palette-text-secondary);">点击左侧勾选通过 · 点击 ⚑ 标记红旗 · 点击条目展开巴菲特原意</div>
         </div>
-        <div class="check-grid" id="checklistGrid"></div>
+        <div id="checkList"></div>
       </div>
     </section>
 
-    <!-- 07: Methodology & SEC EDGAR Filings Index -->
-    <section id="sec-07" class="chapter-sec">
-      <div class="chapter-head">
-        <div>
-          <span class="chapter-kicker">CHAPTER 07</span>
-          <h2 class="chapter-title" data-i18n="ch7Title">会计口径说明与 SEC EDGAR 原始披露索引</h2>
+    <!-- Chapter 07: SEC EDGAR / Official Filings -->
+    <section class="section" id="sec-07">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">07</span>
+          <h2 class="sec-title">官方原始财报核验索引与会计口径说明</h2>
         </div>
-        <span class="chapter-meta mono">PRIMARY SOURCES · SEC.GOV EDGAR CIK 0000946581</span>
+        <div class="sec-sub">12 份官方原始财报直链</div>
       </div>
-      <div class="paper">
-        <div class="mui-alert" data-i18n="methodAlert">
-          <strong>口径与核验说明：</strong>Take-Two Interactive 财年截至每年 <strong>3 月 31 日</strong>（如 FY2026 对应 2025 年 4 月 1 日至 2026 年 3 月 31 日）。<strong>GAAP 净营收（Net Revenue）</strong>受在线游戏递延收入（Deferred Revenue）跨期确认影响，而管理层核心运营指标 <strong>净预订量（Net Bookings）</strong>反映当期实际售出的数字/实体产品、虚拟货币、内购及广告金额，更贴近现金流入节奏。本页全部 10 个财年与 40 个季度数据均核验自 SEC EDGAR 原始 10-K、10-Q 与 8-K 财报披露；FY24 与 FY25 的 GAAP 巨额亏损主要由非现金商誉减值（分别达 $23.42 亿与 $35.45 亿）所致。
-        </div>
-        <div class="sec-grid" id="secGrid"></div>
-      </div>
+      <div class="card-muted" style="margin-bottom:14px; font-size:12.5px; color:var(--color-muted); line-height:1.64;"><strong>会计口径与核验说明：</strong>口径与核验说明： Take-Two Interactive 财年截至每年 3 月 31 日 （如 FY2026 对应 2025 年 4 月 1 日至 2026 年 3 月 31 日）。 GAAP 净营收（Net Revenue） 受在线游戏递延收入（Deferred Revenue）跨期确认影响，而管理层核心运营指标 净预订量（Net Bookings） 反映当期实际售出的数字/实体产品、虚拟货币、内购及广告金额，更贴近现金流入节奏。本页全部 10 个财年与 40 个季度数据均核验自 SEC EDGAR 原始 10-K、10-Q 与 8-K 财报披露；FY24 与 FY25 的 GAAP 巨额亏损主要由非现金商誉减值（分别达 $23.42 亿与 $35.45 亿）所致。</div>
+      <div class="sec-grid" id="secGrid"></div>
     </section>
-
   </main>
 </div>
 
+<!-- Export Markdown Brief Modal -->
+<div class="modal-backdrop" id="exportModal" onclick="if(event.target===this)closeExportDialog()">
+  <div class="modal-dialog">
+    <div class="modal-hd">
+      <strong style="font-size:14px;">导出投研晨报摘要（Markdown）</strong>
+      <button class="btn-text" onclick="closeExportDialog()" type="button">关闭</button>
+    </div>
+    <div class="modal-bd">
+      <pre class="export-pre" id="exportContent"></pre>
+    </div>
+    <div class="modal-ft">
+      <button class="btn-outline" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
+      <button class="btn-accent" onclick="copyExport()" type="button">一键复制晨报</button>
+    </div>
+  </div>
+</div>
 
-  <div id="ananCompatStubs" hidden aria-hidden="true"><button id="btnExportCsv" type="button"></button><button id="btnLang" type="button"></button><button id="btnPrint" type="button"></button><button id="btnTheme" type="button"></button><button id="btnToggleSidebar" type="button"></button><button id="headerScopeText" type="button"></button></div>
+<div class="chart-tooltip" id="chartTooltip"></div>
+<div class="sankey-hover-card" id="sankeyHoverCard" aria-hidden="true"></div>
+<div class="toast" id="toast"></div>
+
 <script>
-// =========================================================================
-// 1. COMPLETE 10-YEAR & 40-QUARTER SEC-VERIFIED DATASET ($ in millions)
-// =========================================================================
-const ANNUAL_DATA = [
-  { fy: 'FY17', end: '2017-03-31', rev: 1779.7, nb: 1903.9, gp: 756.8, opInc: 91.3, ni: 67.3, eps: 0.72, ocf: 331.4, capex: 21.2, fcf: 310.3, rcs: 28, dig: 52, us: 56, mob: 2, con: 81, pc: 17, tag: 'GTA V 长尾稳健' },
-  { fy: 'FY18', end: '2018-03-31', rev: 1792.9, nb: 1990.6, gp: 894.6, opInc: 135.6, ni: 173.5, eps: 1.54, ocf: 393.9, capex: 61.6, fcf: 332.4, rcs: 42, dig: 63, us: 59, mob: 3, con: 82, pc: 15, tag: '数字渗透跃升至63%' },
-  { fy: 'FY19', end: '2019-03-31', rev: 2668.4, nb: 2928.7, gp: 1144.8, opInc: 206.7, ni: 333.8, eps: 2.90, ocf: 843.5, capex: 60.5, fcf: 783.0, rcs: 40, dig: 63, us: 54, mob: 4, con: 84, pc: 12, tag: 'RDR2 发售爆发' },
-  { fy: 'FY20', end: '2020-03-31', rev: 3089.0, nb: 2990.4, gp: 1546.5, opInc: 425.3, ni: 404.5, eps: 3.54, ocf: 685.6, capex: 62.6, fcf: 623.0, rcs: 45, dig: 77, us: 58, mob: 5, con: 75, pc: 20, tag: '无主之地3 + 长尾' },
-  { fy: 'FY21', end: '2021-03-31', rev: 3372.8, nb: 3552.6, gp: 1837.7, opInc: 629.4, ni: 588.9, eps: 5.09, ocf: 912.3, capex: 68.9, fcf: 843.4, rcs: 63, dig: 88, us: 60, mob: 8, con: 75, pc: 17, tag: '疫情居家盈利峰值' },
-  { fy: 'FY22', end: '2022-03-31', rev: 3504.8, nb: 3408.2, gp: 1969.4, opInc: 473.6, ni: 418.0, eps: 3.58, ocf: 258.0, capex: 158.6, fcf: 99.4, rcs: 65, dig: 90, us: 60, mob: 12, con: 72, pc: 16, tag: '并购前高基数' },
-  { fy: 'FY23', end: '2023-03-31', rev: 5349.9, nb: 5283.6, gp: 2285.3, opInc: -1165.2, ni: -1124.7, eps: -7.03, ocf: 1.1, capex: 204.2, fcf: -203.1, rcs: 78, dig: 95, us: 63, mob: 47, con: 43, pc: 10, tag: 'Zynga 并表首年' },
-  { fy: 'FY24', end: '2024-03-31', rev: 5349.6, nb: 5333.0, gp: 2241.8, opInc: -3590.6, ni: -3744.2, eps: -22.01, ocf: -16.1, capex: 141.7, fcf: -157.8, rcs: 79, dig: 96, us: 61, mob: 51, con: 41, pc: 8, tag: '商誉减值 $23.4亿' },
-  { fy: 'FY25', end: '2025-03-31', rev: 5633.6, nb: 5648.0, gp: 3062.2, opInc: -4391.1, ni: -4478.9, eps: -25.58, ocf: -45.2, capex: 169.4, fcf: -214.6, rcs: 80, dig: 96, us: 60, mob: 52, con: 37, pc: 11, tag: '商誉减值 $35.5亿' },
-  { fy: 'FY26', end: '2026-03-31', rev: 6656.4, nb: 6721.0, gp: 3809.7, opInc: -104.2, ni: -298.2, eps: -1.62, ocf: 624.3, capex: 162.8, fcf: 461.5, rcs: 78, dig: 97, us: 59, mob: 50, con: 39, pc: 11, tag: 'OCF/FCF 强势转正' }
-];
-
-const QUARTERLY_DATA = [
-  // FY17
-  { id: 'FY17-Q1', fy: 'FY17', q: 'Q1', end: '2016-06-30', rev: 311.6, nb: 272.6, gp: 120.2, opInc: -39.0, ni: -38.6, eps: -0.46, rcs: 31, dig: 55, us: 62, mob: 2, con: 83, pc: 15, note: 'Battleborn 发售季' },
-  { id: 'FY17-Q2', fy: 'FY17', q: 'Q2', end: '2016-09-30', rev: 420.2, nb: 479.4, gp: 214.6, opInc: 47.2, ni: 36.4, eps: 0.39, rcs: 34, dig: 55, us: 60, mob: 2, con: 83, pc: 15, note: 'NBA 2K17 强劲发售' },
-  { id: 'FY17-Q3', fy: 'FY17', q: 'Q3', end: '2016-12-31', rev: 476.5, nb: 744.8, gp: 165.4, opInc: -28.4, ni: -29.8, eps: -0.33, rcs: 20, dig: 50, us: 54, mob: 2, con: 74, pc: 24, note: 'Mafia III / Civ VI 圣诞季' },
-  { id: 'FY17-Q4', fy: 'FY17', q: 'Q4', end: '2017-03-31', rev: 571.6, nb: 407.1, gp: 256.7, opInc: 111.5, ni: 99.3, eps: 0.89, rcs: 30, dig: 49, us: 52, mob: 2, con: 84, pc: 14, note: 'GTA Online 递延集中确认' },
-  // FY18
-  { id: 'FY18-Q1', fy: 'FY18', q: 'Q1', end: '2017-06-30', rev: 418.2, nb: 348.3, gp: 223.6, opInc: 50.2, ni: 60.3, eps: 0.56, rcs: 45, dig: 64, us: 62, mob: 3, con: 82, pc: 15, note: 'GTA Online 创 Q1 纪录' },
-  { id: 'FY18-Q2', fy: 'FY18', q: 'Q2', end: '2017-09-30', rev: 443.6, nb: 577.0, gp: 197.0, opInc: -11.3, ni: -2.7, eps: -0.03, rcs: 48, dig: 68, us: 62, mob: 3, con: 81, pc: 16, note: 'NBA 2K18 与 RCS 达 48%' },
-  { id: 'FY18-Q3', fy: 'FY18', q: 'Q3', end: '2017-12-31', rev: 480.8, nb: 653.9, gp: 212.9, opInc: 8.9, ni: 25.1, eps: 0.21, rcs: 32, dig: 54, us: 55, mob: 3, con: 82, pc: 15, note: '圣诞旺季 GTA V 热销' },
-  { id: 'FY18-Q4', fy: 'FY18', q: 'Q4', end: '2018-03-31', rev: 450.3, nb: 411.4, gp: 261.1, opInc: 87.8, ni: 90.9, eps: 0.77, rcs: 44, dig: 67, us: 57, mob: 3, con: 81, pc: 16, note: '毛利率升至 58.0%' },
-  // FY19
-  { id: 'FY19-Q1', fy: 'FY19', q: 'Q1', end: '2018-06-30', rev: 388.0, nb: 288.3, gp: 256.6, opInc: 70.8, ni: 71.7, eps: 0.62, rcs: 56, dig: 81, us: 57, mob: 4, con: 76, pc: 20, note: 'RDR2 前夕高毛利淡季' },
-  { id: 'FY19-Q2', fy: 'FY19', q: 'Q2', end: '2018-09-30', rev: 492.7, nb: 583.4, gp: 257.8, opInc: 26.0, ni: 25.4, eps: 0.22, rcs: 49, dig: 73, us: 57, mob: 4, con: 76, pc: 20, note: 'NBA 2K19 发售季' },
-  { id: 'FY19-Q3', fy: 'FY19', q: 'Q3', end: '2018-12-31', rev: 1248.7, nb: 1568.6, gp: 350.3, opInc: 51.8, ni: 179.9, eps: 1.57, rcs: 24, dig: 48, us: 52, mob: 2, con: 92, pc: 6, note: 'RDR2 史诗发售（NB $15.7亿）' },
-  { id: 'FY19-Q4', fy: 'FY19', q: 'Q4', end: '2019-03-31', rev: 539.0, nb: 488.4, gp: 280.1, opInc: 58.1, ni: 56.8, eps: 0.50, rcs: 54, dig: 77, us: 51, mob: 4, con: 78, pc: 18, note: 'RDR Online 测试与长尾' },
-  // FY20
-  { id: 'FY20-Q1', fy: 'FY20', q: 'Q1', end: '2019-06-30', rev: 540.5, nb: 422.2, gp: 299.0, opInc: 51.7, ni: 46.3, eps: 0.41, rcs: 58, dig: 79, us: 61, mob: 5, con: 80, pc: 15, note: 'GTA Online + NBA 2K19' },
-  { id: 'FY20-Q2', fy: 'FY20', q: 'Q2', end: '2019-09-30', rev: 857.8, nb: 950.5, gp: 389.6, opInc: 74.8, ni: 71.8, eps: 0.63, rcs: 37, dig: 72, us: 58, mob: 5, con: 76, pc: 19, note: 'Borderlands 3 首季热卖' },
-  { id: 'FY20-Q3', fy: 'FY20', q: 'Q3', end: '2019-12-31', rev: 930.1, nb: 888.2, gp: 493.0, opInc: 176.8, ni: 163.6, eps: 1.43, rcs: 37, dig: 75, us: 58, mob: 5, con: 73, pc: 22, note: 'The Outer Worlds + 圣诞季' },
-  { id: 'FY20-Q4', fy: 'FY20', q: 'Q4', end: '2020-03-31', rev: 760.5, nb: 729.4, gp: 364.9, opInc: 121.9, ni: 122.7, eps: 1.07, rcs: 54, dig: 84, us: 54, mob: 6, con: 71, pc: 23, note: '疫情居家需求初现' },
-  // FY21
-  { id: 'FY21-Q1', fy: 'FY21', q: 'Q1', end: '2020-06-30', rev: 831.3, nb: 996.3, gp: 354.6, opInc: 82.1, ni: 88.5, eps: 0.77, rcs: 58, dig: 88, us: 57, mob: 6, con: 74, pc: 20, note: '居家红利 NB 飙升至 $9.96亿' },
-  { id: 'FY21-Q2', fy: 'FY21', q: 'Q2', end: '2020-09-30', rev: 841.1, nb: 957.5, gp: 408.6, opInc: 115.4, ni: 99.3, eps: 0.86, rcs: 62, dig: 86, us: 60, mob: 7, con: 76, pc: 17, note: 'NBA 2K21 + Playdots 收购' },
-  { id: 'FY21-Q3', fy: 'FY21', q: 'Q3', end: '2020-12-31', rev: 860.9, nb: 814.3, gp: 514.6, opInc: 176.1, ni: 182.2, eps: 1.57, rcs: 65, dig: 86, us: 61, mob: 8, con: 76, pc: 16, note: '次世代主机 PS5/XSX 发售' },
-  { id: 'FY21-Q4', fy: 'FY21', q: 'Q4', end: '2021-03-31', rev: 839.4, nb: 784.5, gp: 559.8, opInc: 255.8, ni: 218.8, eps: 1.88, rcs: 67, dig: 91, us: 61, mob: 11, con: 72, pc: 17, note: '毛利率 66.7% 历史峰值' },
-  // FY22
-  { id: 'FY22-Q1', fy: 'FY22', q: 'Q1', end: '2021-06-30', rev: 813.3, nb: 711.4, gp: 483.6, opInc: 170.5, ni: 152.3, eps: 1.30, rcs: 70, dig: 91, us: 61, mob: 10, con: 74, pc: 16, note: '数字化率稳破 90%' },
-  { id: 'FY22-Q2', fy: 'FY22', q: 'Q2', end: '2021-09-30', rev: 858.2, nb: 984.9, gp: 401.5, opInc: 20.2, ni: 10.3, eps: 0.09, rcs: 66, dig: 91, us: 60, mob: 13, con: 70, pc: 17, note: '计提 $53M 取消项目减值' },
-  { id: 'FY22-Q3', fy: 'FY22', q: 'Q3', end: '2021-12-31', rev: 903.3, nb: 866.1, gp: 552.9, opInc: 154.1, ni: 144.5, eps: 1.24, rcs: 61, dig: 88, us: 59, mob: 10, con: 75, pc: 15, note: '宣布收购 Zynga 交易' },
-  { id: 'FY22-Q4', fy: 'FY22', q: 'Q4', end: '2022-03-31', rev: 930.0, nb: 845.8, gp: 531.4, opInc: 128.9, ni: 111.0, eps: 0.95, rcs: 63, dig: 90, us: 60, mob: 10, con: 72, pc: 18, note: 'Tiny Tina 发售与并购前夜' },
-  // FY23
-  { id: 'FY23-Q1', fy: 'FY23', q: 'Q1', end: '2022-06-30', rev: 1102.4, nb: 1002.5, gp: 666.7, opInc: -37.4, ni: -104.0, eps: -0.76, rcs: 73, dig: 94, us: 62, mob: 34, con: 55, pc: 11, note: 'Zynga 5/23 正式并表' },
-  { id: 'FY23-Q2', fy: 'FY23', q: 'Q2', end: '2022-09-30', rev: 1393.5, nb: 1504.9, gp: 679.5, opInc: -252.5, ni: -257.0, eps: -1.54, rcs: 76, dig: 95, us: 60, mob: 52, con: 40, pc: 8, note: 'Zynga 首个完整季度' },
-  { id: 'FY23-Q3', fy: 'FY23', q: 'Q3', end: '2022-12-31', rev: 1407.8, nb: 1382.6, gp: 715.9, opInc: -172.9, ni: -153.4, eps: -0.91, rcs: 78, dig: 95, us: 63, mob: 51, con: 40, pc: 9, note: '移动端稳居半壁江山' },
-  { id: 'FY23-Q4', fy: 'FY23', q: 'Q4', end: '2023-03-31', rev: 1446.2, nb: 1393.4, gp: 223.2, opInc: -702.4, ni: -610.3, eps: -3.62, rcs: 79, dig: 96, us: 66, mob: 50, con: 40, pc: 10, note: '收购无形资产减值压低毛利' },
-  // FY24
-  { id: 'FY24-Q1', fy: 'FY24', q: 'Q1', end: '2023-06-30', rev: 1284.7, nb: 1201.5, gp: 679.2, opInc: -204.3, ni: -206.0, eps: -1.22, rcs: 83, dig: 97, us: 63, mob: 53, con: 39, pc: 8, note: 'RCS 达 83% 历史高位' },
-  { id: 'FY24-Q2', fy: 'FY24', q: 'Q2', end: '2023-09-30', rev: 1299.2, nb: 1444.9, gp: 415.4, opInc: -543.7, ni: -543.6, eps: -3.20, rcs: 78, dig: 95, us: 61, mob: 50, con: 42, pc: 8, note: '含 $165M 商誉减值' },
-  { id: 'FY24-Q3', fy: 'FY24', q: 'Q3', end: '2023-12-31', rev: 1366.3, nb: 1337.8, gp: 678.1, opInc: -129.5, ni: -91.6, eps: -0.54, rcs: 76, dig: 95, us: 60, mob: 52, con: 40, pc: 8, note: 'GTA VI 首支预告片引爆全球' },
-  { id: 'FY24-Q4', fy: 'FY24', q: 'Q4', end: '2024-03-31', rev: 1399.4, nb: 1348.8, gp: 469.1, opInc: -2713.1, ni: -2903.0, eps: -17.02, rcs: 79, dig: 95, us: 62, mob: 51, con: 41, pc: 8, note: '大额商誉减值 $21.8亿' },
-  // FY25
-  { id: 'FY25-Q1', fy: 'FY25', q: 'Q1', end: '2024-06-30', rev: 1338.2, nb: 1218.2, gp: 771.1, opInc: -184.9, ni: -262.0, eps: -1.52, rcs: 83, dig: 97, us: 61, mob: 54, con: 38, pc: 8, note: '毛利率回升至 57.6%' },
-  { id: 'FY25-Q2', fy: 'FY25', q: 'Q2', end: '2024-09-30', rev: 1353.1, nb: 1474.9, gp: 727.9, opInc: -297.2, ni: -365.5, eps: -2.08, rcs: 81, dig: 96, us: 60, mob: 55, con: 36, pc: 9, note: 'NBA 2K25 + Match Factory 放量' },
-  { id: 'FY25-Q3', fy: 'FY25', q: 'Q3', end: '2024-12-31', rev: 1359.8, nb: 1373.4, gp: 759.9, opInc: -132.1, ni: -125.2, eps: -0.71, rcs: 79, dig: 96, us: 61, mob: 54, con: 37, pc: 9, note: '运营亏损大幅收窄' },
-  { id: 'FY25-Q4', fy: 'FY25', q: 'Q4', end: '2025-03-31', rev: 1582.5, nb: 1581.5, gp: 803.3, opInc: -3776.9, ni: -3726.2, eps: -21.08, rcs: 76, dig: 96, us: 60, mob: 48, con: 37, pc: 15, note: '商誉减值 $35.5亿 + 文明7发售' },
-  // FY26
-  { id: 'FY26-Q1', fy: 'FY26', q: 'Q1', end: '2025-06-30', rev: 1503.8, nb: 1423.1, gp: 945.0, opInc: 21.6, ni: -11.9, eps: -0.07, rcs: 84, dig: 98, us: 60, mob: 53, con: 37, pc: 10, note: '营业利润转正 + RCS 84%' },
-  { id: 'FY26-Q2', fy: 'FY26', q: 'Q2', end: '2025-09-30', rev: 1773.8, nb: 1960.5, gp: 980.5, opInc: -98.0, ni: -133.9, eps: -0.73, rcs: 72, dig: 95, us: 58, mob: 46, con: 41, pc: 13, note: 'NBA 2K26 + 无主之地4 创单季纪录' },
-  { id: 'FY26-Q3', fy: 'FY26', q: 'Q3', end: '2025-12-31', rev: 1699.0, nb: 1757.1, gp: 945.5, opInc: -38.7, ni: -92.9, eps: -0.50, rcs: 77, dig: 97, us: 60, mob: 51, con: 38, pc: 11, note: '圣诞旺季稳健增长' },
-  { id: 'FY26-Q4', fy: 'FY26', q: 'Q4', end: '2026-03-31', rev: 1679.8, nb: 1580.3, gp: 938.7, opInc: 10.9, ni: -59.5, eps: -0.32, rcs: 81, dig: 97, us: 59, mob: 50, con: 40, pc: 10, note: '全年 OCF $6.24亿完美收官' }
-];
-
-const SEC_FILINGS = [
-  { type: 'EDGAR HUB', name: 'Take-Two SEC EDGAR 公司主页 (CIK 0000946581)', date: 'All Filings', url: 'https://www.sec.gov/edgar/browse/?CIK=0000946581' },
-  { type: '10-K FY26', name: 'FY2026 年度报告 (Ended Mar 31, 2026)', date: '2026-05', url: 'https://www.sec.gov/Archives/edgar/data/946581/000162828026037434/ttwo-20260331.htm' },
-  { type: '8-K Q2 FY27', name: 'Q2 FY2027 财报与 FY27 $8.0–8.2B 指引', date: '2026-11', url: 'https://www.sec.gov/Archives/edgar/data/946581/000162828026072175/ttwo2q27earningsrelease.htm' },
-  { type: '8-K Q4 FY26', name: 'Q4 & 全年 FY2026 业绩发布 (Exhibit 99.1)', date: '2026-05', url: 'https://www.sec.gov/Archives/edgar/data/946581/000162828026037260/ttwo4q26earningsrelease.htm' },
-  { type: '10-K FY25', name: 'FY2025 年度报告 (含 $35.5亿商誉减值明细)', date: '2025-05', url: 'https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ttwo-20250331.htm' },
-  { type: '10-K FY24', name: 'FY2024 年度报告 (含 $23.4亿商誉减值明细)', date: '2024-05', url: 'https://www.sec.gov/Archives/edgar/data/946581/000162828024024623/ttwo-20240331.htm' },
-  { type: '8-K Q4 FY23', name: 'Q4 & 全年 FY2023 业绩发布 (Zynga 并表首年)', date: '2023-05', url: 'https://www.sec.gov/Archives/edgar/data/946581/000162828023018699/ttwo4q23earningsrelease.htm' },
-  { type: '10-K FY22', name: 'FY2022 年度报告 (Zynga 并购前基准年)', date: '2022-05', url: 'https://www.sec.gov/Archives/edgar/data/946581/000162828022014580/ttwo-20220331.htm' },
-  { type: '10-K FY21', name: 'FY2021 年度报告 (疫情红利盈利峰值)', date: '2021-05', url: 'https://www.sec.gov/Archives/edgar/data/946581/000162828021010627/ttwo-20210331.htm' },
-  { type: '10-K FY20', name: 'FY2020 年度报告 (含 FY18–FY20 对比)', date: '2020-05', url: 'https://www.sec.gov/Archives/edgar/data/946581/000162828020008291/ttwo-20200331.htm' },
-  { type: '10-Q Q3 FY20', name: 'Q3 FY2020 季报 (含 Q3 FY19 RDR2 对比)', date: '2020-02', url: 'https://www.sec.gov/Archives/edgar/data/946581/000162828020001155/ttwo-20191231.htm' },
-  { type: '8-K Q4 FY18', name: 'Q4 & 全年 FY2018 业绩发布 (含 FY17 对比)', date: '2018-05', url: 'https://www.sec.gov/Archives/edgar/data/946581/000110465918033811/a18-13622_1ex99d1.htm' }
-];
-
-const CHECKLIST_ITEMS = [
-  { id: 'c1', zhT: '核对 Net Bookings 与 GAAP 营收剪刀差', enT: 'Track Net Bookings vs GAAP Revenue Deferral Gap', zhD: '大作发售首季 Net Bookings 常大幅高于 GAAP 营收（如 FY19 Q3 高出 $3.2 亿），需结合递延收入余额判断真实动销。', enD: 'Launch quarters see Net Bookings surge above GAAP revenue due to deferred online recognition; always cross-check deferred revenue balance.' },
-  { id: 'c2', zhT: '跟踪 RCS 经常性消费占比是否守住 75%+', enT: 'Monitor RCS Mix Resilience Above 75%', zhD: 'FY23–FY26 期间 RCS 稳定在 78%–80%；《GTA VI》发售首季因全价本体激增会短暂稀释 RCS%，但次季起在线模式需迅速接棒。', enD: 'RCS held 78%–80% across FY23–26. Full-game GTA VI launch will temporarily dilute RCS%, after which online monetization must re-accelerate.' },
-  { id: 'c3', zhT: '拆解 Zynga 移动端毛利与买量回报（UA）', enT: 'Audit Zynga Mobile Margins & UA Efficiency', zhD: '关注 Match Factory、Toon Blast 等核心手游的净预订增速，以及 $4.94 亿广告营收能否持续提升移动端利润率。', enD: 'Watch net bookings growth in Toon Blast / Match Factory and whether $494M mobile ad revenue drives higher segment contribution.' },
-  { id: 'c4', zhT: '验证 GAAP 商誉减值是否彻底出清', enT: 'Verify Goodwill Impairment Overhang is Behind', zhD: 'FY24–FY25 累计减值 $58.9 亿后，FY26 财年未再发生大规模商誉减值，需继续监控商誉账面余额与无形资产摊销坡度。', enD: 'Following $5.89B cumulative impairments in FY24–25, FY26 saw clean gross margin recovery (57.2%); monitor remaining intangibles.' },
-  { id: 'c5', zhT: '追踪经营现金流（OCF）与研发资本化拐点', enT: 'Check OCF Inflection & Software Dev Capitalization', zhD: 'FY26 OCF 强势回正至 $6.24 亿、FCF 达 $4.62 亿；随着《GTA VI》进入收获期，重点观察自由现金流转化率是否跃升至 20%+。', enD: 'FY26 OCF inflected to $624M ($462M FCF). As GTA VI enters harvest phase, verify FCF margin expansion toward 20%+.' },
-  { id: 'c6', zhT: '监控 $25.18 亿债务到期结构与去杠杆节奏', enT: 'Monitor $2.52B Debt Maturity & Deleveraging', zhD: 'FY26 末账面现金及短投 $19.89 亿、净负债 $5.29 亿，跟踪 FY27 巨额现金流是否优先偿还高息票据并重启回购。', enD: 'With $1.99B cash+ST investments vs $2.52B debt ($529M net debt), track FY27 cash deployment toward debt paydown and buybacks.' }
-];
-
-// =========================================================================
-// 2. BILINGUAL I18N DICTIONARY
-// =========================================================================
-const I18N = {
-  zh: {
-    brandTitle: 'Take-Two Interactive 十年财报档案',
-    themeBtn: '深色', themeBtnLight: '浅色', printBtn: '打印 / PDF',
-    sbScopeKpis: '当前视图核心指标', kpiRevShort: 'GAAP 营收', kpiNbShort: '净预订量 NB', kpiGmShort: '毛利率 GM', kpiRcsShort: '经常性消费 RCS',
-    sbChapters: '研究章节目录', nav00: '核心论点与全景概览', nav01: '营收结构与利润率轨迹', nav02: '护城河支柱与五维雷达', nav03: '40个季度全量明细与拆解',
-    nav04: '盈利周期与复利模拟器', nav05: '十年战略演进与深度案例', nav06: '投资者季度追踪清单', nav07: '口径说明与 SEC 原始索引',
-    sbQuickTools: '快捷控制台', btn10YOverview: '↺ 回到十年全景视图', sbFooterNote: '数据全部核验自 SEC EDGAR 10-K / 10-Q / 8-K（财年截至每年 3 月 31 日）。',
-    swKicker: 'TIME MACHINE · 40 QUARTERS', btnPrevQ: '← 上一季', btnAll10Y: '十年全景', btnNextQ: '下一季 →',
-    heroTag1: '40/40 季度 SEC 财报核验', heroTag2: '财年截至 3 月 31 日 · FY27 GTA VI 周期',
-    t1Title: '1. 结构重塑：RCS 经常性消费占比 28% → 78%',
-    t1Body: 'Zynga 并购叠加 NBA 2K 与 GTA Online 长线运营，将传统“3–5 年靠一部大作脉冲”的商业模式重构为高粘性订阅式经常性消费底座，数字渠道占比从 FY17 的 52% 升至 FY26 的 97%。',
-    t2Title: '2. 商誉出清与现金流拐点：FY26 FCF 重回 +$4.62 亿',
-    t2Body: 'FY24（-$23.4 亿）与 FY25（-$35.5 亿）巨额非现金商誉减值导致 GAAP 账面深亏，但 FY26 毛利率回升至 57.2%、Adjusted EBITDA 达 $7.61 亿、经营现金流反弹至 $6.24 亿。',
-    t3Title: '3. GTA VI 超级周期：FY27 净预订量指引 $80–$82 亿',
-    t3Body: '随着《Grand Theft Auto VI》定档 2026 年 11 月 19 日，公司已将 FY2027 净预订量指引抬升至 $80–$82 亿区间，高毛利自有 IP 放量有望触发利润与现金流剪刀差爆发。',
-    ch1Title: '营收结构与利润率演进轨迹', ch1TabStack: '营收结构（RCS 经常性 vs 完整游戏）', ch1TabMargin: '利润率与数字化曲线（GM% / OpM% / RCS%）',
-    c1k1: '10 年营收复合增速', c1k2: '数字渠道渗透率', c1k3: '移动端平台占比', c1k4: '毛利率中枢抬升',
-    ch2Title: '商业护城河支柱与五维财务体检', radarTitle: '五维财务质量雷达对比',
-    p1Name: '顶级自有 IP 矩阵壁垒', p1Desc: 'Rockstar（GTA、荒野大镖客）、2K（NBA 2K、文明、无主之地）构成全球稀缺的超长生命周期 3A 内容护城河，单作开发周期长达 6–8 年且难以复制。',
-    p2Name: '高频经常性消费（RCS）引擎', p2Desc: '内购、虚拟货币与在线服务占总净预订量 78%（FY26），大幅平抑主机大作空窗期波动，为研发管线提供稳定现金底座。',
-    p3Name: '全平台触达：移动 50% + 主机 39% + PC 11%', p3Desc: 'Zynga 补齐免费手游与广告变现能力（Toon Blast、Match Factory 等），同时保留核心主机与 PC 端高 ARPU 用户群，实现跨终端覆盖。',
-    p4Name: '资产负债表修复与现金流拐点', p4Desc: 'FY26 末账面现金及短期投资 $19.89 亿、总债务 $25.18 亿，净负债仅 $5.29 亿；经营现金流回正至 $6.24 亿，研发资本化峰值已过。',
-    ch3Title: '40 个季度全量财务明细与平台/渠道拆解', annualSummaryToggle: '▸ 展开/折叠 10 年年度财务总表（FY2017–FY2026，含 OCF / CapEx / FCF）',
-    fAll: '全部 40 季', fZynga: 'Zynga 并购后 (FY23–26)', fPreZynga: '主机时代 (FY17–22)', fProfit: 'GAAP 盈利季', fImpair: '商誉减值季',
-    ch4Title: '盈利周期、GTA VI 估值复利模拟器与多空博弈', ch4ChartTitle: '十年净预订量（柱）与摊薄 EPS（折线）分化轨迹',
-    simTitle: 'GTA VI 周期自由现金流与市值推演器', preBear: '保守情景', preBase: '基准指引 ($8.1B)', preBull: '超级周期 ($9.5B)',
-    slNb: 'FY27 峰值净预订量 ($B)', slFcf: '稳态自由现金流利润率 (FCF Margin %)', slMult: '远期估值倍数 (EV / FCF)',
-    chkBuyback: '假设 FY28–31 每年将 50% FCF 用于去杠杆与股票回购（股本年降 1.5%）',
-    outFcf: 'FY27 估算 FCF', outEv: '隐含企业价值 EV', outPs: 'FY31 隐含每股价值',
-    bullHead: '▲ 看多核心逻辑（Bull Case）', bearHead: '▼ 核心风险与压制因素（Key Risks）',
-    ch5Title: '十年战略演进四阶段与核心财务案例', ch6Title: '投资者季度财报追踪清单（本地自动保存）',
-    chkTrackLabel: '核验进度', btnResetChecks: '重置清单', ch7Title: '会计口径说明与 SEC EDGAR 原始披露索引'
-  },
-  en: {
-    brandTitle: 'Take-Two Interactive 10Y Financial Monograph',
-    themeBtn: 'Dark', themeBtnLight: 'Light', printBtn: 'Print / PDF',
-    sbScopeKpis: 'Active Scope Metrics', kpiRevShort: 'GAAP Revenue', kpiNbShort: 'Net Bookings', kpiGmShort: 'Gross Margin', kpiRcsShort: 'RCS Mix',
-    sbChapters: 'Research Chapters', nav00: 'Thesis & Executive Overview', nav01: 'Revenue & Margin Trajectory', nav02: 'Moat Pillars & 5-Axis Radar', nav03: '40-Quarter DataGrid & Mix',
-    nav04: 'Earnings Cycle & Simulator', nav05: 'Strategic Eras & Case Studies', nav06: 'Quarterly Diligence Checklist', nav07: 'Methodology & SEC EDGAR',
-    sbQuickTools: 'Quick Controls', btn10YOverview: '↺ Reset to 10Y Overview', sbFooterNote: '100% verified against SEC EDGAR 10-K / 10-Q / 8-K filings (Fiscal Year ends March 31).',
-    swKicker: 'TIME MACHINE · 40 QUARTERS', btnPrevQ: '← Prev Q', btnAll10Y: '10Y Overview', btnNextQ: 'Next Q →',
-    heroTag1: '40/40 Quarters SEC Verified', heroTag2: 'FY Ends Mar 31 · FY27 GTA VI Cycle',
-    t1Title: '1. Structural Shift: RCS Mix 28% → 78%',
-    t1Body: 'Zynga M&A combined with NBA 2K and GTA Online transformed a lumpy hit-driven publisher into a recurring live-service engine, with Digital rising from 52% (FY17) to 97% (FY26).',
-    t2Title: '2. Goodwill Cleared & FCF Inflection: FY26 FCF +$462M',
-    t2Body: 'Non-cash goodwill impairments in FY24 ($2.34B) and FY25 ($3.55B) drove deep GAAP losses, yet FY26 gross margin rebounded to 57.2% with $624M OCF and $761M Adj. EBITDA.',
-    t3Title: '3. GTA VI Supercycle: FY27 Bookings Guidance $8.0B–$8.2B',
-    t3Body: 'Anchored by Grand Theft Auto VI (Nov 19, 2026), management guided FY27 Net Bookings to $8.0B–$8.2B, unlocking high-margin digital operating leverage.',
-    ch1Title: 'Revenue Architecture & Margin Trajectory', ch1TabStack: 'Revenue Mix (RCS vs Full Game)', ch1TabMargin: 'Margins & Digital Curve (GM% / OpM% / RCS%)',
-    c1k1: '10Y Revenue CAGR', c1k2: 'Digital Channel Share', c1k3: 'Mobile Platform Share', c1k4: 'Gross Margin Recovery',
-    ch2Title: 'Competitive Moat & 5-Axis Financial Radar', radarTitle: '5-Axis Financial Quality Benchmark',
-    p1Name: 'Irreplaceable Owned IP Portfolio', p1Desc: 'Rockstar (GTA, Red Dead) and 2K (NBA 2K, Civilization, Borderlands) form a multi-decade AAA franchise moat with 6–8 year development barriers.',
-    p2Name: 'Recurrent Consumer Spending (RCS) Engine', p2Desc: 'In-game purchases, virtual currency, and online services account for 78% of FY26 Net Bookings, smoothing console release troughs.',
-    p3Name: 'Omnichannel Reach: Mobile 50% / Console 39% / PC 11%', p3Desc: 'Zynga added free-to-play mobile scale and $494M advertising revenue alongside high-ARPU console and PC ecosystems.',
-    p4Name: 'Balance Sheet Repair & Cash Inflection', p4Desc: 'Ended FY26 with $1.99B cash & ST investments vs $2.52B debt ($529M net debt) and $624M operating cash flow.',
-    ch3Title: '40-Quarter Granular DataGrid & Mix Breakdown', annualSummaryToggle: '▸ Expand / Collapse 10-Year Annual Summary Table (FY17–FY26, incl. OCF / FCF)',
-    fAll: 'All 40 Quarters', fZynga: 'Post-Zynga (FY23–26)', fPreZynga: 'Console Era (FY17–22)', fProfit: 'GAAP Profitable', fImpair: 'Impairment Qtrs',
-    ch4Title: 'Earnings Cycle, GTA VI Valuation Simulator & Bull/Bear', ch4ChartTitle: '10-Year Net Bookings (Bars) vs GAAP Diluted EPS (Line)',
-    simTitle: 'GTA VI Cycle FCF & Enterprise Value Simulator', preBear: 'Conservative', preBase: 'Base Guidance ($8.1B)', preBull: 'Supercycle ($9.5B)',
-    slNb: 'FY27 Peak Net Bookings ($B)', slFcf: 'Steady-State FCF Margin (%)', slMult: 'Forward EV / FCF Multiple',
-    chkBuyback: 'Assume 50% FCF to deleveraging & buybacks in FY28–31 (-1.5% annual shares)',
-    outFcf: 'FY27 Est. FCF', outEv: 'Implied EV', outPs: 'FY31 Implied / Share',
-    bullHead: '▲ Bull Case Catalysts', bearHead: '▼ Key Structural Risks',
-    ch5Title: 'Four Strategic Eras & Deep Financial Case Studies', ch6Title: 'Quarterly Investor Due-Diligence Checklist (Auto-Saved)',
-    chkTrackLabel: 'Progress', btnResetChecks: 'Reset Checklist', ch7Title: 'Accounting Methodology & SEC EDGAR Filings Index'
-  }
-};
-
-// =========================================================================
-// 3. APPLICATION STATE
-// =========================================================================
-const STATE = {
-  scopeType: '10Y', // '10Y' | 'FY' | 'Q'
-  scopeId: '10Y',   // '10Y' | 'FY26' | 'FY26-Q4'
-  ch1Mode: 'stack', // 'stack' | 'margins'
-  activePillar: 0,
-  activeEra: 0,
-  filterMode: 'all',
-  searchQuery: '',
-  lang: 'zh',
-  theme: 'light',
-  checks: {}
-};
-
-function safeStorageGet(k, fallback) {
-  try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; }
-}
-function safeStorageSet(k, v) {
-  try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
-}
-
-function getCssVar(name) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-}
-function fmtM(v) {
-  const sign = v < 0 ? '-' : '';
-  const abs = Math.abs(v);
-  return abs >= 1000 ? `${sign}$${(abs / 1000).toFixed(2)}B` : `${sign}$${abs.toFixed(1)}M`;
-}
-function fmtMFull(v) {
-  const sign = v < 0 ? '-' : '';
-  return `${sign}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}M`;
-}
-function fmtEps(v) {
-  return v < 0 ? `-$${Math.abs(v).toFixed(2)}` : `$${v.toFixed(2)}`;
-}
-function pct(num, den) { return den ? ((num / den) * 100).toFixed(1) + '%' : '0.0%'; }
-
-// =========================================================================
-// 4. RENDER SWITCHER MATRIX (10 COLUMNS: FY26 -> FY17, 40 QUARTERS)
-// =========================================================================
-function renderSwitcher() {
-  const matrix = document.getElementById('fyMatrix');
-  matrix.innerHTML = '';
-  const reversedFYs = [...ANNUAL_DATA].reverse(); // FY26 down to FY17
-  reversedFYs.forEach(a => {
-    const col = document.createElement('div');
-    const isColActive = (STATE.scopeType === 'FY' && STATE.scopeId === a.fy) ||
-                        (STATE.scopeType === 'Q' && STATE.scopeId.startsWith(a.fy + '-'));
-    col.className = 'fy-col' + (isColActive ? ' col-active' : '');
-
-    const fyBtn = document.createElement('button');
-    fyBtn.className = 'fy-btn' + (STATE.scopeType === 'FY' && STATE.scopeId === a.fy ? ' active' : '');
-    fyBtn.innerHTML = `<span class="fy-btn-yr">${a.fy}</span><span class="fy-btn-rev">$${(a.rev/1000).toFixed(2)}B</span>`;
-    fyBtn.onclick = () => selectScope('FY', a.fy);
-    col.appendChild(fyBtn);
-
-    const qGrid = document.createElement('div');
-    qGrid.className = 'q-grid';
-    ['Q1', 'Q2', 'Q3', 'Q4'].forEach(q => {
-      const qid = `${a.fy}-${q}`;
-      const qb = document.createElement('button');
-      qb.className = 'q-pill' + (STATE.scopeType === 'Q' && STATE.scopeId === qid ? ' active' : '');
-      qb.textContent = q;
-      qb.onclick = () => selectScope('Q', qid);
-      qGrid.appendChild(qb);
-    });
-    col.appendChild(qGrid);
-    matrix.appendChild(col);
-  });
-
-  document.getElementById('btnAll10Y').classList.toggle('mui-btn-primary', STATE.scopeType === '10Y');
-}
-
-function selectScope(type, id) {
-  STATE.scopeType = type;
-  STATE.scopeId = id;
-  renderSwitcher();
-  updateDynamicContent();
-  renderAllCharts();
-  renderQuarterlyTable();
-}
-
-function stepQuarter(dir) {
-  let idx;
-  if (STATE.scopeType === 'Q') {
-    idx = QUARTERLY_DATA.findIndex(q => q.id === STATE.scopeId) + dir;
-  } else if (STATE.scopeType === 'FY') {
-    const first = QUARTERLY_DATA.findIndex(q => q.fy === STATE.scopeId);
-    idx = dir > 0 ? first + 3 : first;
-  } else {
-    idx = dir > 0 ? 0 : QUARTERLY_DATA.length - 1;
-  }
-  idx = Math.max(0, Math.min(QUARTERLY_DATA.length - 1, idx));
-  selectScope('Q', QUARTERLY_DATA[idx].id);
-}
-
-// =========================================================================
-// 5. DYNAMIC KPIs, HERO & SIDEBAR SYNC
-// =========================================================================
-function updateDynamicContent() {
-  const isZh = STATE.lang === 'zh';
-  const fy26 = ANNUAL_DATA[ANNUAL_DATA.length - 1];
-  const fy25 = ANNUAL_DATA[ANNUAL_DATA.length - 2];
-
-  if (STATE.scopeType === '10Y') {
-    document.getElementById('headerScopeText').textContent = isZh ? '十年全景 · FY17–FY26' : '10Y Overview · FY17–FY26';
-    document.getElementById('switcherActiveDesc').textContent = isZh
-      ? '十年全景视图（FY2017 Q1 – FY2026 Q4，共 40 个季度 SEC 核验）'
-      : '10-Year Monograph View (FY2017 Q1 – FY2026 Q4 · 40 SEC-Verified Quarters)';
-    document.getElementById('heroPeriodChip').textContent = 'FY2017 – FY2026 · 10Y MONOGRAPH';
-    document.getElementById('ch1Meta').textContent = 'VIEW: 10-YEAR ANNUAL (FY17–FY26) · $ IN MILLIONS';
-    setKpis(
-      isZh ? 'FY26 GAAP 净营收' : 'FY26 GAAP Revenue', fmtMFull(fy26.rev), '+18.2% YoY · 10Y 3.74×', false,
-      isZh ? 'FY26 净预订量 (Net Bookings)' : 'FY26 Net Bookings', fmtMFull(fy26.nb), '+19.0% YoY · 10Y High', false,
-      isZh ? '毛利率 / RCS 经常性占比' : 'Gross Margin / RCS Mix', `${pct(fy26.gp, fy26.rev)} / ${fy26.rcs}%`, `Digital ${fy26.dig}% · Mobile ${fy26.mob}%`, false,
-      isZh ? 'GAAP 净利润 / 自由现金流' : 'GAAP Net Income / FCF', `${fmtM(fy26.ni)} / +${fmtM(fy26.fcf)}`, `OCF ${fmtM(fy26.ocf)} · EBITDA $760.6M`, false
-    );
-    setSidebarKpis(fmtM(fy26.rev), 'FY26 +18.2%', fmtM(fy26.nb), '+19.0% YoY', pct(fy26.gp, fy26.rev), 'FY26 GM', `${fy26.rcs}%`, `Digital ${fy26.dig}%`);
-    document.getElementById('mixPanelTitle').textContent = isZh ? '结构拆解：FY26 全年' : 'Mix Breakdown: FY26 Full Year';
-  } else if (STATE.scopeType === 'FY') {
-    const idx = ANNUAL_DATA.findIndex(a => a.fy === STATE.scopeId);
-    const a = ANNUAL_DATA[idx];
-    const prev = idx > 0 ? ANNUAL_DATA[idx - 1] : null;
-    const revYoy = prev ? (((a.rev - prev.rev) / prev.rev) * 100).toFixed(1) + '% YoY' : 'Base Year';
-    const nbYoy = prev ? (((a.nb - prev.nb) / prev.nb) * 100).toFixed(1) + '% YoY' : 'Base Year';
-    document.getElementById('headerScopeText').textContent = `${a.fy} ${isZh ? '全财年' : 'Full Year'} · ${a.end}`;
-    document.getElementById('switcherActiveDesc').textContent = `${a.fy}（截至 ${a.end}）· ${a.tag} · 点击下方 Q1–Q4 可下钻单季`;
-    document.getElementById('heroPeriodChip').textContent = `${a.fy} ANNUAL · ENDED ${a.end}`;
-    document.getElementById('ch1Meta').textContent = `VIEW: ${a.fy} QUARTERLY BREAKDOWN (Q1–Q4) · $ IN MILLIONS`;
-    setKpis(
-      `${a.fy} GAAP 净营收`, fmtMFull(a.rev), `${revYoy} · ${a.tag}`, prev && a.rev < prev.rev,
-      `${a.fy} 净预订量 (NB)`, fmtMFull(a.nb), `${nbYoy} · US ${a.us}%`, prev && a.nb < prev.nb,
-      `${a.fy} 毛利率 / RCS%`, `${pct(a.gp, a.rev)} / ${a.rcs}%`, `Digital ${a.dig}% · Mobile ${a.mob}%`, false,
-      `${a.fy} 净利润 / FCF`, `${fmtM(a.ni)} / ${fmtM(a.fcf)}`, `EPS ${fmtEps(a.eps)} · OCF ${fmtM(a.ocf)}`, a.ni < 0
-    );
-    setSidebarKpis(fmtM(a.rev), revYoy, fmtM(a.nb), nbYoy, pct(a.gp, a.rev), `OpM ${pct(a.opInc, a.rev)}`, `${a.rcs}%`, `Digital ${a.dig}%`);
-    document.getElementById('mixPanelTitle').textContent = isZh ? `结构拆解：${a.fy} 全年` : `Mix Breakdown: ${a.fy} Full Year`;
-  } else {
-    const idx = QUARTERLY_DATA.findIndex(q => q.id === STATE.scopeId);
-    const q = QUARTERLY_DATA[idx];
-    const yoyObj = idx >= 4 ? QUARTERLY_DATA[idx - 4] : null;
-    const revYoy = yoyObj ? (((q.rev - yoyObj.rev) / yoyObj.rev) * 100).toFixed(1) + '% YoY' : 'FY17 Base';
-    const nbYoy = yoyObj ? (((q.nb - yoyObj.nb) / yoyObj.nb) * 100).toFixed(1) + '% YoY' : 'FY17 Base';
-    document.getElementById('headerScopeText').textContent = `${q.fy} ${q.q} · ${q.end}`;
-    document.getElementById('switcherActiveDesc').textContent = `${q.fy} ${q.q}（截至 ${q.end}）· ${q.note}`;
-    document.getElementById('heroPeriodChip').textContent = `${q.fy} ${q.q} · ENDED ${q.end}`;
-    document.getElementById('ch1Meta').textContent = `VIEW: ${q.fy} QUARTERLY CONTEXT (HIGHLIGHT: ${q.q}) · $ IN MILLIONS`;
-    setKpis(
-      `${q.fy} ${q.q} GAAP 营收`, fmtMFull(q.rev), `${revYoy} · ${q.note}`, yoyObj && q.rev < yoyObj.rev,
-      `${q.fy} ${q.q} 净预订量`, fmtMFull(q.nb), `${nbYoy} · US ${q.us}%`, yoyObj && q.nb < yoyObj.nb,
-      `${q.fy} ${q.q} 毛利率 / RCS%`, `${pct(q.gp, q.rev)} / ${q.rcs}%`, `Digital ${q.dig}% · Mobile ${q.mob}%`, false,
-      `${q.fy} ${q.q} 净利润 / EPS`, `${fmtM(q.ni)} / ${fmtEps(q.eps)}`, `OpInc ${fmtM(q.opInc)} (${pct(q.opInc, q.rev)})`, q.ni < 0
-    );
-    setSidebarKpis(fmtM(q.rev), revYoy, fmtM(q.nb), nbYoy, pct(q.gp, q.rev), `EPS ${fmtEps(q.eps)}`, `${q.rcs}%`, `Digital ${q.dig}%`);
-    document.getElementById('mixPanelTitle').textContent = isZh ? `结构拆解：${q.fy} ${q.q} (${q.end})` : `Mix Breakdown: ${q.fy} ${q.q}`;
-  }
-}
-
-function setKpis(l1, v1, d1, n1, l2, v2, d2, n2, l3, v3, d3, n3, l4, v4, d4, n4) {
-  [[1,l1,v1,d1,n1],[2,l2,v2,d2,n2],[3,l3,v3,d3,n3],[4,l4,v4,d4,n4]].forEach(([i,l,v,d,n]) => {
-    document.getElementById(`kpi${i}Label`).textContent = l;
-    document.getElementById(`kpi${i}Val`).textContent = v;
-    const el = document.getElementById(`kpi${i}Delta`);
-    el.textContent = d;
-    el.className = 'kpi-delta' + (n ? ' neg' : '');
-  });
-}
-
-function setSidebarKpis(r, rs, n, ns, g, gs, rc, rcs) {
-  document.getElementById('sbRev').textContent = r;
-  document.getElementById('sbRevSub').textContent = rs;
-  document.getElementById('sbNb').textContent = n;
-  document.getElementById('sbNbSub').textContent = ns;
-  document.getElementById('sbGm').textContent = g;
-  document.getElementById('sbGmSub').textContent = gs;
-  document.getElementById('sbRcs').textContent = rc;
-  document.getElementById('sbRcsSub').textContent = rcs;
-}
-
-// =========================================================================
-// 6. HIGH-DPI CANVAS HELPER & 5 INTERACTIVE CHARTS
-// =========================================================================
-function setupCanvas(canvas) {
-  const rect = canvas.parentElement.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  const w = Math.max(260, Math.floor(rect.width));
-  const h = Math.max(180, Math.floor(rect.height));
-  canvas.width = w * dpr;
-  canvas.height = h * dpr;
-  const ctx = canvas.getContext('2d');
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return { ctx, w, h };
-}
-
-// --- CHART 1: Revenue Mix Stacked Bars / Margins Line ---
-let ch1Hitboxes = [];
-function drawChartCh1() {
-  const canvas = document.getElementById('chartCh1');
-  const { ctx, w, h } = setupCanvas(canvas);
-  ctx.clearRect(0, 0, w, h);
-
-  const c1 = getCssVar('--chart-c1');
-  const c2 = getCssVar('--chart-c2');
-  const c3 = getCssVar('--chart-c3');
-  const c4 = getCssVar('--chart-c4');
-  const txt = getCssVar('--text-muted');
-  const grid = getCssVar('--border-subtle');
-
-  // Decide series: 10Y annual OR 4 quarters of active FY
-  let rows, highlightIdx = -1;
-  if (STATE.scopeType === '10Y') {
-    rows = ANNUAL_DATA.map(a => ({ label: a.fy, rev: a.rev, nb: a.nb, gp: a.gp, opInc: a.opInc, rcs: a.rcs, dig: a.dig }));
-  } else {
-    const targetFY = STATE.scopeType === 'FY' ? STATE.scopeId : STATE.scopeId.split('-')[0];
-    rows = QUARTERLY_DATA.filter(q => q.fy === targetFY).map(q => ({ label: `${q.fy} ${q.q}`, rev: q.rev, nb: q.nb, gp: q.gp, opInc: q.opInc, rcs: q.rcs, dig: q.dig }));
-    if (STATE.scopeType === 'Q') {
-      const qLabel = STATE.scopeId.replace('-', ' ');
-      highlightIdx = rows.findIndex(r => r.label === qLabel);
-    }
-  }
-
-  const pad = { top: 24, right: 20, bottom: 34, left: 54 };
-  const plotW = w - pad.left - pad.right;
-  const plotH = h - pad.top - pad.bottom;
-  ch1Hitboxes = [];
-
-  const legendEl = document.getElementById('ch1Legend');
-
-  if (STATE.ch1Mode === 'stack') {
-    legendEl.innerHTML = `
-      <span class="legend-item"><span class="legend-swatch" style="background:${c1}"></span>经常性消费 RCS 估算 ($M)</span>
-      <span class="legend-item"><span class="legend-swatch" style="background:${c4}"></span>完整游戏及其他 ($M)</span>
-      <span class="legend-item"><span class="legend-swatch" style="background:${c2}"></span>净预订量 Net Bookings 轮廓</span>`;
-    const maxVal = Math.max(...rows.map(r => Math.max(r.rev, r.nb))) * 1.15;
-
-    // Gridlines
-    ctx.font = '11px "IBM Plex Mono", monospace';
-    ctx.fillStyle = txt;
-    ctx.strokeStyle = grid;
-    ctx.lineWidth = 1;
-    for (let i = 0; i <= 4; i++) {
-      const y = pad.top + (plotH * i) / 4;
-      const val = maxVal * (1 - i / 4);
-      ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
-      ctx.textAlign = 'right';
-      ctx.fillText(val >= 1000 ? `$${(val/1000).toFixed(1)}B` : `$${Math.round(val)}M`, pad.left - 8, y + 4);
-    }
-
-    const step = plotW / rows.length;
-    const barW = Math.min(48, step * 0.56);
-
-    rows.forEach((r, i) => {
-      const cx = pad.left + step * i + step / 2;
-      const x = cx - barW / 2;
-      const totalH = (r.rev / maxVal) * plotH;
-      const rcsRev = r.rev * (r.rcs / 100);
-      const rcsH = (rcsRev / maxVal) * plotH;
-      const fullH = totalH - rcsH;
-
-      ctx.globalAlpha = (highlightIdx !== -1 && highlightIdx !== i) ? 0.45 : 1;
-      // Full game top segment
-      ctx.fillStyle = c4;
-      ctx.fillRect(x, pad.top + plotH - totalH, barW, fullH);
-      // RCS bottom segment
-      ctx.fillStyle = c1;
-      ctx.fillRect(x, pad.top + plotH - rcsH, barW, rcsH);
-
-      // Net Bookings marker line
-      const nbY = pad.top + plotH - (r.nb / maxVal) * plotH;
-      ctx.strokeStyle = c2;
-      ctx.lineWidth = 2.2;
-      ctx.beginPath();
-      ctx.moveTo(x - 3, nbY);
-      ctx.lineTo(x + barW + 3, nbY);
-      ctx.stroke();
-
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = txt;
-      ctx.textAlign = 'center';
-      ctx.fillText(r.label, cx, h - 12);
-
-      ch1Hitboxes.push({
-        x: x - 6, y: pad.top, w: barW + 12, h: plotH,
-        title: r.label,
-        lines: [
-          ['GAAP 营收', fmtMFull(r.rev)],
-          ['净预订量 NB', fmtMFull(r.nb)],
-          ['RCS 占比', r.rcs + '%'],
-          ['毛利率 GM%', pct(r.gp, r.rev)]
-        ]
-      });
-    });
-  } else {
-    legendEl.innerHTML = `
-      <span class="legend-item"><span class="legend-swatch" style="background:${c2}"></span>毛利率 Gross Margin %</span>
-      <span class="legend-item"><span class="legend-swatch" style="background:${c1}"></span>经常性消费 RCS %</span>
-      <span class="legend-item"><span class="legend-swatch" style="background:${c3}"></span>数字渠道 Digital %</span>`;
-    const minP = 0, maxP = 100;
-    ctx.font = '11px "IBM Plex Mono", monospace';
-    ctx.fillStyle = txt;
-    ctx.strokeStyle = grid;
-    for (let i = 0; i <= 4; i++) {
-      const y = pad.top + (plotH * i) / 4;
-      const val = maxP - i * 25;
-      ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
-      ctx.textAlign = 'right';
-      ctx.fillText(val + '%', pad.left - 8, y + 4);
-    }
-    const step = plotW / Math.max(1, rows.length - 1);
-    const getX = i => rows.length === 1 ? pad.left + plotW / 2 : pad.left + step * i;
-    const getY = v => pad.top + plotH - ((Math.max(minP, Math.min(maxP, v)) - minP) / (maxP - minP)) * plotH;
-
-    const series = [
-      { key: 'gm', color: c2, vals: rows.map(r => (r.gp / r.rev) * 100) },
-      { key: 'rcs', color: c1, vals: rows.map(r => r.rcs) },
-      { key: 'dig', color: c3, vals: rows.map(r => r.dig) }
-    ];
-    series.forEach(s => {
-      ctx.strokeStyle = s.color;
-      ctx.lineWidth = 2.4;
-      ctx.beginPath();
-      s.vals.forEach((v, i) => {
-        const x = getX(i), y = getY(v);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      });
-      ctx.stroke();
-      s.vals.forEach((v, i) => {
-        ctx.fillStyle = s.color;
-        ctx.beginPath();
-        ctx.arc(getX(i), getY(v), highlightIdx === i ? 5.5 : 3.5, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    });
-    rows.forEach((r, i) => {
-      const cx = getX(i);
-      ctx.fillStyle = txt;
-      ctx.textAlign = 'center';
-      ctx.fillText(r.label, cx, h - 12);
-      ch1Hitboxes.push({
-        x: cx - 22, y: pad.top, w: 44, h: plotH,
-        title: r.label,
-        lines: [
-          ['毛利率 GM%', pct(r.gp, r.rev)],
-          ['营业利润率', pct(r.opInc, r.rev)],
-          ['RCS 占比', r.rcs + '%'],
-          ['数字渠道', r.dig + '%']
-        ]
-      });
-    });
-  }
-}
-
-// --- CHART 2: 5-Axis Radar ---
-function drawChartRadar() {
-  const canvas = document.getElementById('chartRadar');
-  const { ctx, w, h } = setupCanvas(canvas);
-  ctx.clearRect(0, 0, w, h);
-
-  const cx = w / 2, cy = h / 2 + 6;
-  const radius = Math.min(w, h) * 0.36;
-  const axes = ['营收规模', '经常性 RCS', '毛利率 GM', '数字/全平台', '现金流韧性'];
-  const c1 = getCssVar('--chart-c1');
-  const c2 = getCssVar('--chart-c2');
-  const c4 = getCssVar('--chart-c4');
-  const grid = getCssVar('--border-default');
-  const txt = getCssVar('--text-secondary');
-
-  // Rings
-  for (let ring = 1; ring <= 4; ring++) {
-    const r = (radius * ring) / 4;
-    ctx.strokeStyle = grid;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    for (let i = 0; i < 5; i++) {
-      const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
-      const x = cx + Math.cos(ang) * r;
-      const y = cy + Math.sin(ang) * r;
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-    ctx.stroke();
-  }
-
-  // Axis lines & labels
-  ctx.font = '11px "Plus Jakarta Sans", sans-serif';
-  axes.forEach((lbl, i) => {
-    const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
-    const x = cx + Math.cos(ang) * radius;
-    const y = cy + Math.sin(ang) * radius;
-    ctx.strokeStyle = grid;
-    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y); ctx.stroke();
-    ctx.fillStyle = txt;
-    ctx.textAlign = Math.cos(ang) > 0.2 ? 'left' : (Math.cos(ang) < -0.2 ? 'right' : 'center');
-    ctx.fillText(lbl, cx + Math.cos(ang) * (radius + 16), cy + Math.sin(ang) * (radius + 14) + 4);
-  });
-
-  const polygons = [
-    { vals: [0.42, 0.45, 0.64, 0.56, 0.85], color: c4, fill: 'rgba(53,79,99,0.12)' },   // FY19
-    { vals: [0.55, 0.72, 0.82, 0.78, 0.96], color: c2, fill: 'rgba(30,86,65,0.14)' },   // FY21
-    { vals: [0.96, 0.92, 0.88, 0.97, 0.76], color: c1, fill: 'rgba(139,30,46,0.18)' }   // FY26
-  ];
-  polygons.forEach(p => {
-    ctx.beginPath();
-    p.vals.forEach((v, i) => {
-      const ang = -Math.PI / 2 + (i * Math.PI * 2) / 5;
-      const x = cx + Math.cos(ang) * radius * v;
-      const y = cy + Math.sin(ang) * radius * v;
-      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-    });
-    ctx.closePath();
-    ctx.fillStyle = p.fill;
-    ctx.fill();
-    ctx.strokeStyle = p.color;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-  });
-}
-
-// --- CHART 3: Horizontal Mix Breakdown (#chartBars) ---
-function drawChartBars() {
-  const canvas = document.getElementById('chartBars');
-  const { ctx, w, h } = setupCanvas(canvas);
-  ctx.clearRect(0, 0, w, h);
-
-  let obj;
-  if (STATE.scopeType === 'Q') obj = QUARTERLY_DATA.find(q => q.id === STATE.scopeId);
-  else if (STATE.scopeType === 'FY') obj = ANNUAL_DATA.find(a => a.fy === STATE.scopeId);
-  else obj = ANNUAL_DATA[ANNUAL_DATA.length - 1];
-
-  const c1 = getCssVar('--chart-c1');
-  const c2 = getCssVar('--chart-c2');
-  const c3 = getCssVar('--chart-c3');
-  const c4 = getCssVar('--chart-c4');
-  const txt = getCssVar('--text-primary');
-  const muted = getCssVar('--text-muted');
-  const track = getCssVar('--bg-subtle');
-
-  const bars = [
-    { label: '经常性消费 RCS', val: obj.rcs, color: c1 },
-    { label: '数字发行 Digital', val: obj.dig, color: c2 },
-    { label: '移动端 Mobile', val: obj.mob, color: c3 },
-    { label: '主机端 Console', val: obj.con, color: c4 },
-    { label: 'PC 及其他', val: obj.pc, color: muted },
-    { label: '美国本土 US', val: obj.us, color: c1 }
-  ];
-
-  const padL = 112, padR = 46, padT = 14;
-  const rowH = (h - padT * 2) / bars.length;
-  const barW = w - padL - padR;
-
-  bars.forEach((b, i) => {
-    const y = padT + i * rowH + rowH * 0.25;
-    const bh = Math.min(18, rowH * 0.48);
-
-    ctx.font = '12px "Plus Jakarta Sans", sans-serif';
-    ctx.fillStyle = txt;
-    ctx.textAlign = 'right';
-    ctx.fillText(b.label, padL - 10, y + bh * 0.78);
-
-    ctx.fillStyle = track;
-    ctx.fillRect(padL, y, barW, bh);
-
-    ctx.fillStyle = b.color;
-    ctx.fillRect(padL, y, barW * (b.val / 100), bh);
-
-    ctx.font = '700 11.5px "IBM Plex Mono", monospace';
-    ctx.fillStyle = txt;
-    ctx.textAlign = 'left';
-    ctx.fillText(b.val + '%', padL + barW + 8, y + bh * 0.78);
-  });
-}
-
-// --- CHART 4: Net Bookings (Bars) vs Diluted EPS (Line) ---
-let epsHitboxes = [];
-function drawChartEps() {
-  const canvas = document.getElementById('chartEps');
-  const { ctx, w, h } = setupCanvas(canvas);
-  ctx.clearRect(0, 0, w, h);
-
-  const c1 = getCssVar('--chart-c1');
-  const c4 = getCssVar('--chart-c4');
-  const txt = getCssVar('--text-muted');
-  const grid = getCssVar('--border-subtle');
-
-  const pad = { top: 24, right: 52, bottom: 32, left: 52 };
-  const plotW = w - pad.left - pad.right;
-  const plotH = h - pad.top - pad.bottom;
-
-  const maxNb = 7500;
-  const minEps = -28, maxEps = 8;
-
-  ctx.font = '10.5px "IBM Plex Mono", monospace';
-  ctx.fillStyle = txt;
-  ctx.strokeStyle = grid;
-  for (let i = 0; i <= 4; i++) {
-    const y = pad.top + (plotH * i) / 4;
-    ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
-    ctx.textAlign = 'right';
-    ctx.fillText(`$${((maxNb * (1 - i / 4)) / 1000).toFixed(1)}B`, pad.left - 8, y + 4);
-    ctx.textAlign = 'left';
-    const ev = maxEps - ((maxEps - minEps) * i) / 4;
-    ctx.fillText(`${ev < 0 ? '-' : ''}$${Math.abs(ev).toFixed(0)}`, w - pad.right + 8, y + 4);
-  }
-
-  // Zero EPS reference line
-  const zeroY = pad.top + ((maxEps - 0) / (maxEps - minEps)) * plotH;
-  ctx.save();
-  ctx.setLineDash([4, 4]);
-  ctx.strokeStyle = c1;
-  ctx.globalAlpha = 0.4;
-  ctx.beginPath(); ctx.moveTo(pad.left, zeroY); ctx.lineTo(w - pad.right, zeroY); ctx.stroke();
-  ctx.restore();
-
-  const step = plotW / ANNUAL_DATA.length;
-  const barW = Math.min(34, step * 0.48);
-  epsHitboxes = [];
-
-  // Bars
-  ANNUAL_DATA.forEach((a, i) => {
-    const cx = pad.left + step * i + step / 2;
-    const bh = (a.nb / maxNb) * plotH;
-    ctx.fillStyle = c4;
-    ctx.globalAlpha = (STATE.scopeId.startsWith(a.fy)) ? 1 : 0.72;
-    ctx.fillRect(cx - barW / 2, pad.top + plotH - bh, barW, bh);
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = txt;
-    ctx.textAlign = 'center';
-    ctx.fillText(a.fy, cx, h - 10);
-
-    epsHitboxes.push({
-      x: cx - step / 2, y: pad.top, w: step, h: plotH,
-      title: `${a.fy} (${a.tag})`,
-      lines: [
-        ['净预订量 NB', fmtMFull(a.nb)],
-        ['GAAP 摊薄 EPS', fmtEps(a.eps)],
-        ['经营现金流 OCF', fmtMFull(a.ocf)],
-        ['自由现金流 FCF', fmtMFull(a.fcf)]
-      ]
-    });
-  });
-
-  // EPS Line
-  ctx.strokeStyle = c1;
-  ctx.lineWidth = 2.5;
-  ctx.beginPath();
-  ANNUAL_DATA.forEach((a, i) => {
-    const cx = pad.left + step * i + step / 2;
-    const ey = pad.top + ((maxEps - a.eps) / (maxEps - minEps)) * plotH;
-    if (i === 0) ctx.moveTo(cx, ey); else ctx.lineTo(cx, ey);
-  });
-  ctx.stroke();
-
-  ANNUAL_DATA.forEach((a, i) => {
-    const cx = pad.left + step * i + step / 2;
-    const ey = pad.top + ((maxEps - a.eps) / (maxEps - minEps)) * plotH;
-    ctx.fillStyle = c1;
-    ctx.beginPath(); ctx.arc(cx, ey, 4, 0, Math.PI * 2); ctx.fill();
-  });
-}
-
-// --- CHART 5: Simulator Projection Curve (#chartSim) ---
-function updateSimulator() {
-  const nb27 = parseFloat(document.getElementById('slSimNb').value);
-  const fcfMargin = parseFloat(document.getElementById('slSimFcf').value) / 100;
-  const mult = parseFloat(document.getElementById('slSimMult').value);
-  const buyback = document.getElementById('chkBuyback').checked;
-
-  document.getElementById('valSimNb').textContent = `$${nb27.toFixed(1)}B`;
-  document.getElementById('valSimFcf').textContent = `${Math.round(fcfMargin * 100)}%`;
-  document.getElementById('valSimMult').textContent = `${mult}×`;
-
-  // 5-year trajectory: FY27 (GTA VI launch), FY28 (online tail +5%), FY29 (+6%), FY30 (+7%), FY31 (+7%)
-  const years = ['FY27E', 'FY28E', 'FY29E', 'FY30E', 'FY31E'];
-  const nbPath = [nb27, nb27 * 0.96, nb27 * 1.02, nb27 * 1.09, nb27 * 1.16];
-  const fcfPath = nbPath.map(v => v * fcfMargin);
-  const evPath = fcfPath.map(f => f * mult);
-  const netDebt26 = 0.529; // $529M
-  let shares = 184.0; // million diluted
-  const psPath = evPath.map((ev, i) => {
-    if (i > 0 && buyback) shares *= 0.985;
-    const eq = Math.max(1, ev - Math.max(0, netDebt26 - i * 0.25));
-    return (eq * 1000) / shares;
-  });
-
-  document.getElementById('outSimFcf').textContent = `$${fcfPath[0].toFixed(2)}B`;
-  document.getElementById('outSimEv').textContent = `$${evPath[0].toFixed(1)}B`;
-  document.getElementById('outSimPs').textContent = `$${Math.round(psPath[4])}`;
-
-  const canvas = document.getElementById('chartSim');
-  const { ctx, w, h } = setupCanvas(canvas);
-  ctx.clearRect(0, 0, w, h);
-
-  const c1 = getCssVar('--chart-c1');
-  const c2 = getCssVar('--chart-c2');
-  const txt = getCssVar('--text-muted');
-  const grid = getCssVar('--border-subtle');
-  const pad = { top: 20, right: 18, bottom: 26, left: 46 };
-  const plotW = w - pad.left - pad.right;
-  const plotH = h - pad.top - pad.bottom;
-  const maxEv = Math.max(...evPath) * 1.18;
-
-  ctx.font = '10.5px "IBM Plex Mono", monospace';
-  ctx.fillStyle = txt;
-  ctx.strokeStyle = grid;
-  for (let i = 0; i <= 3; i++) {
-    const y = pad.top + (plotH * i) / 3;
-    ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(w - pad.right, y); ctx.stroke();
-    ctx.textAlign = 'right';
-    ctx.fillText(`$${(maxEv * (1 - i / 3)).toFixed(0)}B`, pad.left - 6, y + 4);
-  }
-
-  const step = plotW / (years.length - 1);
-  // Area fill
-  ctx.beginPath();
-  evPath.forEach((v, i) => {
-    const x = pad.left + step * i;
-    const y = pad.top + plotH - (v / maxEv) * plotH;
-    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-  });
-  ctx.lineTo(pad.left + plotW, pad.top + plotH);
-  ctx.lineTo(pad.left, pad.top + plotH);
-  ctx.closePath();
-  ctx.fillStyle = 'rgba(30, 86, 65, 0.14)';
-  ctx.fill();
-
-  // Line & dots
-  ctx.strokeStyle = c2;
-  ctx.lineWidth = 2.4;
-  ctx.beginPath();
-  evPath.forEach((v, i) => {
-    const x = pad.left + step * i;
-    const y = pad.top + plotH - (v / maxEv) * plotH;
-    if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-  });
-  ctx.stroke();
-
-  years.forEach((yr, i) => {
-    const x = pad.left + step * i;
-    const y = pad.top + plotH - (evPath[i] / maxEv) * plotH;
-    ctx.fillStyle = c1;
-    ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = txt;
-    ctx.textAlign = 'center';
-    ctx.fillText(yr, x, h - 8);
-    ctx.fillStyle = c2;
-    ctx.fillText(`$${evPath[i].toFixed(1)}B`, x, y - 8);
-  });
-}
-
-function bindCanvasTooltip(canvasId, ttId, getBoxes) {
-  const canvas = document.getElementById(canvasId);
-  const tt = document.getElementById(ttId);
-  canvas.addEventListener('mousemove', e => {
-    const rect = canvas.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
-    const hit = getBoxes().find(b => mx >= b.x && mx <= b.x + b.w && my >= b.y && my <= b.y + b.h);
-    if (hit) {
-      tt.innerHTML = `<div class="tt-head">${hit.title}</div>` +
-        hit.lines.map(([k, v]) => `<div class="tt-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
-      const left = Math.min(rect.width - 185, Math.max(8, mx + 12));
-      const top = Math.max(8, my - 24);
-      tt.style.left = left + 'px';
-      tt.style.top = top + 'px';
-      tt.classList.add('visible');
-    } else {
-      tt.classList.remove('visible');
-    }
-  });
-  canvas.addEventListener('mouseleave', () => tt.classList.remove('visible'));
-}
-
-function renderAllCharts() {
-  drawChartCh1();
-  drawChartRadar();
-  drawChartBars();
-  drawChartEps();
-  updateSimulator();
-}
-
-// =========================================================================
-// 7. TABLES, CHECKLIST & SEC CARDS
-// =========================================================================
-function renderAnnualTable() {
-  const tbody = document.getElementById('annualTableBody');
-  tbody.innerHTML = [...ANNUAL_DATA].reverse().map(a => `
-    <tr data-fy="${a.fy}">
-      <td><strong>${a.fy}</strong> <span style="color:var(--text-muted); font-size:10.5px;">${a.end}</span></td>
-      <td>${a.rev.toFixed(1)}</td>
-      <td>${a.nb.toFixed(1)}</td>
-      <td>${a.gp.toFixed(1)}</td>
-      <td>${pct(a.gp, a.rev)}</td>
-      <td class="${a.opInc < 0 ? 'neg' : 'pos'}">${a.opInc.toFixed(1)}</td>
-      <td class="${a.ni < 0 ? 'neg' : 'pos'}">${a.ni.toFixed(1)}</td>
-      <td class="${a.eps < 0 ? 'neg' : 'pos'}">${fmtEps(a.eps)}</td>
-      <td class="${a.ocf < 0 ? 'neg' : 'pos'}">${a.ocf.toFixed(1)}</td>
-      <td class="${a.fcf < 0 ? 'neg' : 'pos'}">${a.fcf.toFixed(1)}</td>
-      <td>${a.rcs}%</td>
-      <td>${a.dig}%</td>
-    </tr>
-  `).join('');
-  tbody.querySelectorAll('tr').forEach(tr => {
-    tr.onclick = () => selectScope('FY', tr.dataset.fy);
-  });
-}
-
-function renderQuarterlyTable() {
-  const tbody = document.getElementById('peerTableBody');
-  const qStr = STATE.searchQuery.trim().toLowerCase();
-  const filtered = [...QUARTERLY_DATA].reverse().filter(q => {
-    if (STATE.filterMode === 'postzynga' && !['FY23','FY24','FY25','FY26'].includes(q.fy)) return false;
-    if (STATE.filterMode === 'prezynga' && ['FY23','FY24','FY25','FY26'].includes(q.fy)) return false;
-    if (STATE.filterMode === 'profitable' && q.ni <= 0) return false;
-    if (STATE.filterMode === 'impairment' && !q.note.includes('减值')) return false;
-    if (qStr) {
-      const hay = `${q.id} ${q.fy} ${q.q} ${q.end} ${q.note}`.toLowerCase();
-      if (!hay.includes(qStr)) return false;
-    }
-    return true;
-  });
-
-  tbody.innerHTML = filtered.map(q => {
-    const sel = (STATE.scopeType === 'Q' && STATE.scopeId === q.id) || (STATE.scopeType === 'FY' && STATE.scopeId === q.fy);
-    return `
-      <tr class="${sel ? 'row-selected' : ''}" data-qid="${q.id}" title="${q.note}">
-        <td><strong>${q.fy} ${q.q}</strong> <span style="color:var(--text-muted); font-size:10px;">${q.end.slice(0,7)}</span></td>
-        <td>${q.rev.toFixed(1)}</td>
-        <td>${q.nb.toFixed(1)}</td>
-        <td>${q.gp.toFixed(1)}</td>
-        <td>${pct(q.gp, q.rev)}</td>
-        <td class="${q.opInc < 0 ? 'neg' : 'pos'}">${q.opInc.toFixed(1)}</td>
-        <td class="${q.ni < 0 ? 'neg' : 'pos'}">${q.ni.toFixed(1)}</td>
-        <td class="${q.eps < 0 ? 'neg' : 'pos'}">${fmtEps(q.eps)}</td>
-        <td>${q.rcs}%</td>
-        <td>${q.dig}%</td>
-      </tr>
-    `;
-  }).join('');
-
-  tbody.querySelectorAll('tr').forEach(tr => {
-    tr.onclick = () => selectScope('Q', tr.dataset.qid);
-  });
-}
-
-function renderChecklist() {
-  const grid = document.getElementById('checklistGrid');
-  const isZh = STATE.lang === 'zh';
-  let done = 0;
-  grid.innerHTML = CHECKLIST_ITEMS.map(item => {
-    const checked = !!STATE.checks[item.id];
-    if (checked) done++;
-    return `
-      <label class="check-item ${checked ? 'checked' : ''}">
-        <input type="checkbox" data-cid="${item.id}" ${checked ? 'checked' : ''}>
-        <span>
-          <span class="check-title">${isZh ? item.zhT : item.enT}</span>
-          <span class="check-desc">${isZh ? item.zhD : item.enD}</span>
-        </span>
-      </label>
-    `;
-  }).join('');
-  document.getElementById('checkProgressText').textContent = isZh ? `已完成 ${done} / ${CHECKLIST_ITEMS.length}` : `Completed ${done} / ${CHECKLIST_ITEMS.length}`;
-  document.getElementById('checkProgressBar').style.width = `${(done / CHECKLIST_ITEMS.length) * 100}%`;
-
-  grid.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-    cb.onchange = () => {
-      STATE.checks[cb.dataset.cid] = cb.checked;
-      safeStorageSet('ttwo_10y_checks', STATE.checks);
-      renderChecklist();
-    };
-  });
-}
-
-function renderSecFilings() {
-  document.getElementById('secGrid').innerHTML = SEC_FILINGS.map(f => `
-    <a class="sec-card" href="${f.url}" target="_blank" rel="noopener noreferrer">
-      <div>
-        <span class="sec-type">${f.type}</span>
-        <div class="sec-name">${f.name}</div>
-      </div>
-      <span class="sec-date">${f.date} ↗</span>
-    </a>
-  `).join('');
-}
-
-// =========================================================================
-// 8. EXPORT CSV, LANGUAGE, THEME & EVENT BINDINGS
-// =========================================================================
-function exportCsv() {
-  const header = ['Period','FY','Quarter','Period_End','GAAP_Rev_M','Net_Bookings_M','Gross_Profit_M','GM_Pct','Op_Income_M','Net_Income_M','Diluted_EPS','RCS_Pct','Digital_Pct','US_Pct','Mobile_Pct','Console_Pct','PC_Pct','Note'];
-  const rows = QUARTERLY_DATA.map(q => [
-    q.id, q.fy, q.q, q.end, q.rev, q.nb, q.gp, ((q.gp/q.rev)*100).toFixed(1),
-    q.opInc, q.ni, q.eps, q.rcs, q.dig, q.us, q.mob, q.con, q.pc, `"${q.note}"`
-  ].join(','));
-  const blob = new Blob(['\uFEFF' + header.join(',') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'TTWO_10Y_40Q_Financials_FY17_FY26.csv';
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-}
-
-function applyLanguage() {
-  const dict = I18N[STATE.lang];
-  document.documentElement.lang = STATE.lang === 'zh' ? 'zh-CN' : 'en';
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const k = el.dataset.i18n;
-    if (dict[k]) el.textContent = dict[k];
-  });
-  const themeLbl = document.querySelector('#btnTheme [data-i18n="themeBtn"]');
-  if (themeLbl) themeLbl.textContent = STATE.theme === 'dark' ? dict.themeBtnLight : dict.themeBtn;
-  updateDynamicContent();
-  renderChecklist();
-}
-
-function applyTheme(t) {
-  STATE.theme = t;
-  document.documentElement.setAttribute('data-theme', t);
-  safeStorageSet('ttwo_10y_theme', t);
-  const dict = I18N[STATE.lang];
-  const themeLbl = document.querySelector('#btnTheme [data-i18n="themeBtn"]');
-  if (themeLbl) themeLbl.textContent = t === 'dark' ? dict.themeBtnLight : dict.themeBtn;
-  renderAllCharts();
-}
-
-function init() {
-  STATE.checks = safeStorageGet('ttwo_10y_checks', {});
-  STATE.theme = safeStorageGet('ttwo_10y_theme', 'light');
-  document.documentElement.setAttribute('data-theme', STATE.theme);
-
-  renderSwitcher();
-  renderAnnualTable();
-  renderQuarterlyTable();
-  renderChecklist();
-  renderSecFilings();
-  applyLanguage();
-
-  // Sidebar toggle
-  document.getElementById('btnToggleSidebar').onclick = () => {
-    if (window.innerWidth <= 860) document.body.classList.toggle('sidebar-open-mobile');
-    else document.body.classList.toggle('sidebar-collapsed');
-    setTimeout(renderAllCharts, 240);
-  };
-
-  // Switcher & sidebar nav
-  document.getElementById('btnAll10Y').onclick = () => selectScope('10Y', '10Y');
-  document.getElementById('sbBtnReset10Y').onclick = () => selectScope('10Y', '10Y');
-  document.getElementById('btnPrevQ').onclick = () => stepQuarter(-1);
-  document.getElementById('btnNextQ').onclick = () => stepQuarter(1);
-  document.getElementById('sbBtnPrevQ').onclick = () => stepQuarter(-1);
-  document.getElementById('sbBtnNextQ').onclick = () => stepQuarter(1);
-
-  // Language, Theme, Export, Print
-  document.getElementById('btnLang').onclick = () => { STATE.lang = STATE.lang === 'zh' ? 'en' : 'zh'; applyLanguage(); };
-  document.getElementById('btnTheme').onclick = () => applyTheme(STATE.theme === 'light' ? 'dark' : 'light');
-  document.getElementById('btnExportCsv').onclick = exportCsv;
-  document.getElementById('btnPrint').onclick = () => window.print();
-
-  // Ch1 tabs
-  document.querySelectorAll('#ch1Tabs .seg-tab').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('#ch1Tabs .seg-tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      STATE.ch1Mode = btn.dataset.mode;
-      drawChartCh1();
-    };
-  });
-
-  // Pillars
-  document.querySelectorAll('#pillarStack .pillar-card').forEach(card => {
-    card.onclick = () => {
-      document.querySelectorAll('#pillarStack .pillar-card').forEach(c => c.classList.remove('active'));
-      card.classList.add('active');
-      STATE.activePillar = parseInt(card.dataset.pillar, 10);
-      drawChartRadar();
-    };
-  });
-
-  // Eras
-  document.querySelectorAll('#eraGrid .era-card').forEach(card => {
-    card.onclick = () => {
-      document.querySelectorAll('#eraGrid .era-card').forEach(c => c.classList.remove('active'));
-      card.classList.add('active');
-      const mapFY = ['FY18', 'FY21', 'FY25', 'FY26'];
-      selectScope('FY', mapFY[parseInt(card.dataset.era, 10)]);
-    };
-  });
-
-  // Annual collapsible
-  document.getElementById('btnToggleAnnual').onclick = () => {
-    const wrap = document.getElementById('annualTableWrap');
-    const open = wrap.style.display === 'none';
-    wrap.style.display = open ? 'block' : 'none';
-    document.getElementById('annualToggleState').textContent = open ? '已展开' : '已折叠';
-  };
-
-  // Quarterly search & filters
-  document.getElementById('qSearchInput').oninput = e => { STATE.searchQuery = e.target.value; renderQuarterlyTable(); };
-  document.querySelectorAll('#qFilterPills .filter-pill').forEach(p => {
-    p.onclick = () => {
-      document.querySelectorAll('#qFilterPills .filter-pill').forEach(x => x.classList.remove('active'));
-      p.classList.add('active');
-      STATE.filterMode = p.dataset.filter;
-      renderQuarterlyTable();
-    };
-  });
-
-  // Simulator controls
-  ['slSimNb', 'slSimFcf', 'slSimMult', 'chkBuyback'].forEach(id => {
-    document.getElementById(id).oninput = updateSimulator;
-  });
-  const presets = { bear: [7.2, 18, 18], base: [8.1, 24, 22], bull: [9.5, 29, 26] };
-  document.querySelectorAll('#simPresets button').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('#simPresets button').forEach(b => b.classList.remove('mui-btn-primary'));
-      btn.classList.add('mui-btn-primary');
-      const [nb, fcf, m] = presets[btn.dataset.preset];
-      document.getElementById('slSimNb').value = nb;
-      document.getElementById('slSimFcf').value = fcf;
-      document.getElementById('slSimMult').value = m;
-      updateSimulator();
-    };
-  });
-
-  // Checklist reset
-  document.getElementById('btnResetChecks').onclick = () => {
-    STATE.checks = {};
-    safeStorageSet('ttwo_10y_checks', {});
-    renderChecklist();
-  };
-
-  // Scroll spy for TOC
-  const sections = Array.from(document.querySelectorAll('.chapter-sec'));
-  const tocLinks = Array.from(document.querySelectorAll('.toc-link'));
-  window.addEventListener('scroll', () => {
-    let cur = sections[0].id;
-    sections.forEach(s => { if (s.getBoundingClientRect().top <= 130) cur = s.id; });
-    tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
-  }, { passive: true });
-
-  // Tooltips & resize
-  bindCanvasTooltip('chartCh1', 'ttCh1', () => ch1Hitboxes);
-  bindCanvasTooltip('chartEps', 'ttEps', () => epsHitboxes);
-  window.addEventListener('resize', renderAllCharts);
-
-  renderAllCharts();
-}
-
-window.addEventListener('DOMContentLoaded', init);
+window.MONOGRAPH_CONFIG = {"ticker":"TTWO","exchange":"NASDAQ: TTWO","companyZh":"Take-Two","companyEn":"Take-Two Interactive","pageTitle":"Take-Two (TTWO) 十年财报全景深度研究 · FY17–FY26 | 王安安研究","metaDesc":"Take-Two (TTWO) FY17-Q1 — FY26-Q4 全量财报全景深度分析与复利模型","sidebarTitle":"TTWO Take-Two","sidebarSub":"FY17–FY26 · 40 期财报全景研究台","sourceBadge":"SEC 核验","periodLabel":"FY17-Q1 — FY26-Q4","shortSpan":"FY17–FY26","currencySymbol":"$","epsSymbol":"$","unitLabel":"$B / M","seg1Label":"主机与 PC 游戏","seg2Label":"经常性消费 (RCS)","marginMilestone":60,"bd2Title":"核心业务板块拆解","bd3Title":"关键盈利比率指标","sidebarKpis":[{"k":"10年累计营收","v":"$39.20B"},{"k":"FY26 毛利率","v":"57.2%","color":"var(--mui-palette-primary-main)"},{"k":"FY26 营利率","v":"-1.6%","color":"var(--mui-palette-secondary-main)"}],"hero":{"eraTag":"跨周期四纪元 · FY17–FY26","endDate":"40 期全量审计 · 截止 2026-03-31","title":"Take-Two Interactive 十年财务演进：从主机大作脉冲到「移动+经常性消费」双轮帝国","prose":"过去十年（FY2017–FY2026），Take-Two 的 GAAP 净营收从 $17.80 亿跃升至 $66.56 亿（3.74×，10 年 CAGR +15.8%），净预订量（Net Bookings）从 $19.04 亿扩张至 $67.21 亿。2022 年 5 月完成 Zynga 并购后，移动端占比跃升至 50%、经常性消费（RCS）稳定在 78%–80%、数字化率高达 97%。经历 FY2024–FY2025 累计 $58.9 亿非现金商誉减值出清后，FY2026 经营现金流强势转正至 $6.24 亿，全面蓄势迎接 2026 年 11 月 19 日《GTA VI》发售驱动的 FY2027 $80–$82 亿净预订量超级周期。","theses":[{"lead":"10 年营收跨周期复利：","body":"由 FY2017 的 $1.78B 演进至 FY2026 的 $6.66B（+15.79% CAGR），累计创收 $39.20B。"},{"lead":"经常性消费 (RCS)结构驱动：","body":"最新财期贡献 $5.19B，综合毛利率 57.23%、营业利润率 -1.57%。"},{"lead":"现金流与股东复利回报：","body":"最新归母净利 -$298M，自由现金流 $462M，累计净利 -$7.66B。"}]},"overviewLedger":[{"label":"跨周期累计总营收 (10Y)","sub":"FY2017 $1.78B → FY2026 $6.66B","val":"$39.20B","delta":"+15.79% CAGR","deltaType":"pos","focal":true},{"label":"最新财期营收 (FY2026)","sub":"经常性消费 (RCS) $5.19B","val":"$6.66B","delta":"毛利率 57.2%","deltaType":"pos"},{"label":"营业利润与营利率 (FY2026)","sub":"累计归母净利 -$7.66B","val":"-$104M","delta":"OpM -1.6%","deltaType":"neg"},{"label":"归母净利润 (FY2026)","sub":"稀释 EPS $-1.62","val":"-$298M","delta":"NIM -4.5%","deltaType":"neg"},{"label":"自由现金流 (FY2026)","sub":"累计 FCF $2.88B","val":"$462M","delta":"现金流追踪","deltaType":"pos"}],"segmentKeys":[],"regionKeys":[],"grade":"A-","gradeDelta":"● 稳健成长型 · 持续跟踪效率","gradeSummary":"基于 FY2017–FY2026 真实审计财报量化评分：营收 9 年复合增速 +15.8%，最新毛利率 57.2%、营业利润率 -1.6%，综合质量评级 A-。","subscores":[{"dim":"营收复利","name":"9 年营收 CAGR","val":"+15.8% ($1.78B→$6.66B)","g":"A"},{"dim":"毛利定价","name":"FY2026 综合毛利率","val":"57.23%","g":"A"},{"dim":"经营杠杆","name":"FY2026 营业利润率","val":"-1.57% (-$104M)","g":"C"},{"dim":"归母盈利","name":"FY2026 归母净利率","val":"-4.48% (-$298M)","g":"C"},{"dim":"现金质量","name":"自由现金流 FCF","val":"$462M","g":"A"},{"dim":"结构升级","name":"经常性消费 (RCS)占比","val":"78.0% ($5.19B)","g":"A"}],"radar":{"axes":["毛利定价","结构占比","营业利润率","FCF 质量","净利转化"],"legend":"MUI 蓝 FY26 · 翡翠青 FY22 · 灰蓝 FY17","series":[{"name":"FY17","vals":[49,32,29,67,30],"color":"#64748b","fillOp":0.12,"sw":1.5},{"name":"FY22","vals":[65,75,44,32,46],"color":"#00897b","fillOp":0.15,"sw":2},{"name":"FY26","vals":[66,90,17,42,15],"color":"#0073E6","fillOp":0.22,"sw":2.4}],"noteHtml":"<strong>跨周期形态演进：</strong>对比 FY17、FY22 与 FY26 五维经营剖面，直观追踪毛利定价权、经常性消费 (RCS)占比与自由现金流质量的长期变化。"},"pillars":[{"k":"01 · 规模与增长引擎","t":"经常性消费 (RCS)驱动跨周期扩张","m":"$1.78B → $6.66B","body":"<strong>01 · 规模与增长引擎：</strong>跨周期累计创造总营收 $39.20B，由 FY2017 的 $1.78B 增长至 FY2026 的 $6.66B；核心引擎 经常性消费 (RCS) 最新贡献 $5.19B。"},{"k":"02 · 毛利与定价壁垒","t":"综合毛利率韧性与产品组合升级","m":"42.5% → 57.2%","body":"<strong>02 · 毛利与定价壁垒：</strong>最新财期综合毛利率录得 57.23%（对比起点 FY2017 的 42.52%），印证定价权与成本结构壁垒。"},{"k":"03 · 经营杠杆效率","t":"营业利润率中枢与费用纪律","m":"OpM -1.6% · 净利 -$298M","body":"<strong>03 · 经营杠杆效率：</strong>最新财期实现营业利润 -$104M（营业利润率 -1.57%），累计归母净利润达 -$7.66B。"},{"k":"04 · 现金流与资本配置","t":"自由现金流创造力与股东回报","m":"累计 FCF $2.88B","body":"<strong>04 · 现金流与资本配置：</strong>最新财期自由现金流 $462M（累计 $2.88B），持续支撑高回报研发投入、派息与回购复利。"}],"ch4Sub":"累计营收 $39.20B · 最新 FCF $462M","simDefaults":{"principal":100000,"years":10,"cagr":16,"boost":true,"boostRate":2},"simPresets":{"cons":10.4,"base":16,"bull":21.6},"simAnchorHtml":"<strong>历史锚点：</strong>FY2017 至 FY2026 营收复合增速 <strong>+15.79%</strong>，最新营业利润率 <strong>-1.6%</strong>。","bullPoints":[{"k":"01 · 长期复利增长","v":"+15.79% 跨周期 CAGR"},{"k":"02 · 经常性消费 (RCS)","v":"最新贡献 $5.19B"},{"k":"03 · 盈利能力壁垒","v":"GM 57.2% · OpM -1.6%"},{"k":"04 · 现金流底盘","v":"最新 FCF $462M"}],"riskPoints":[{"k":"01 · 行业与需求周期","v":"宏观景气与库存波动"},{"k":"02 · 竞争格局演进","v":"份额争夺与定价权考验"},{"k":"03 · 资本开支与投入","v":"阶段性压制 FCF 转化"},{"k":"04 · 估值安全边际","v":"防范高预期倍数回撤"}],"eras":[{"id":"era1","qJump":"FY19-Q2","badge":"ERA 01 · FY17–FY18","title":"筑底与结构定型期","desc":"营收由 $1.78B 演进至 $1.79B，毛利率 49.9%、营业利润率 7.6%，归母净利 $174M。","foot":"代表季：FY19-Q2 →"},{"id":"era2","qJump":"FY21-Q4","badge":"ERA 02 · FY19–FY21","title":"规模扩张与提效期","desc":"营收由 $2.67B 演进至 $3.37B，毛利率 54.5%、营业利润率 18.7%，归母净利 $589M。","foot":"代表季：FY21-Q4 →"},{"id":"era3","qJump":"FY24-Q2","badge":"ERA 03 · FY22–FY23","title":"周期波动与韧性考验","desc":"营收由 $3.50B 演进至 $5.35B，毛利率 42.7%、营业利润率 -21.8%，归母净利 -$1.12B。","foot":"代表季：FY24-Q2 →"},{"id":"era4","qJump":"FY26-Q4","badge":"ERA 04 · FY24–FY26","title":"新范式跃迁与价值兑现","desc":"营收由 $5.35B 演进至 $6.66B，毛利率 57.2%、营业利润率 -1.6%，归母净利 -$298M。","foot":"代表季：FY26-Q4 →"}],"cases":[{"tag":"PROFITABILITY PEAK","title":"经营巅峰检验：FY2021 盈利质量与规模跃迁","bodyHtml":"<strong>营收与利润峰值：</strong>FY2021 录得总营收 <strong>$3.37B</strong>，营业利润 <strong>$629M</strong>（营利率 18.7%），归母净利润 <strong>$589M</strong>；单季营收峰值出现在 <strong>FY26-Q2</strong>（$1.77B）。","footHtml":"跨周期验证：对比起点 FY2017（营收 $1.78B），核心盈利中枢完成系统性抬升。"},{"tag":"MARGIN & CASH DISCIPLINE","title":"利润率护城河与现金流转化：FY21-Q4 结构复盘","bodyHtml":"<strong>利润率标杆：</strong>FY21-Q4 录得周期高点毛利率 <strong>66.7%</strong>；最新财期 FY2026 核心引擎 经常性消费 (RCS) 贡献 <strong>$5.19B</strong>，自由现金流 <strong>$462M</strong>。","footHtml":"投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。"}],"wbSummary":"Take-Two（TTWO）跨周期基本面核验：稳健成长型 · 持续跟踪效率，建议结合 24 项定性清单逐项复核护城河与估值安全边际。","wbPresetChecked":[1,2,3,4,5,7,8,9,10,11,12,13,14,15,16,17,19,21,22,23],"wbPresetFlagged":[18,20],"wbNotes":{"2":"最新财期 FY2026 营收 $6.66B，核心引擎 经常性消费 (RCS) 贡献 $5.19B（占比 78.0%）。","21":"最新财期 OCF $624M、FCF $462M，跨周期财务底座与现金流转化需结合资本开支节奏审视。","23":"FY2026 综合毛利率 57.23%、营业利润率 -1.57%、净利率 -4.48%。"},"secMethodologyHtml":"<strong>会计口径与核验说明：</strong>口径与核验说明： Take-Two Interactive 财年截至每年 3 月 31 日 （如 FY2026 对应 2025 年 4 月 1 日至 2026 年 3 月 31 日）。 GAAP 净营收（Net Revenue） 受在线游戏递延收入（Deferred Revenue）跨期确认影响，而管理层核心运营指标 净预订量（Net Bookings） 反映当期实际售出的数字/实体产品、虚拟货币、内购及广告金额，更贴近现金流入节奏。本页全部 10 个财年与 40 个季度数据均核验自 SEC EDGAR 原始 10-K、10-Q 与 8-K 财报披露；FY24 与 FY25 的 GAAP 巨额亏损主要由非现金商誉减值（分别达 $23.42 亿与 $35.45 亿）所致。","secFilings":[{"form":"EDGAR HUB","period":"All Filings","desc":"TTWO 官方财报与原始披露档案","url":"https://www.sec.gov/edgar/browse/?CIK=0000946581"},{"form":"10-K FY26","period":"2026-05","desc":"TTWO 官方财报与原始披露档案","url":"https://www.sec.gov/Archives/edgar/data/946581/000162828026037434/ttwo-20260331.htm"},{"form":"8-K Q2 FY27","period":"2026-11","desc":"TTWO 官方财报与原始披露档案","url":"https://www.sec.gov/Archives/edgar/data/946581/000162828026072175/ttwo2q27earningsrelease.htm"},{"form":"8-K Q4 FY26","period":"2026-05","desc":"TTWO 官方财报与原始披露档案","url":"https://www.sec.gov/Archives/edgar/data/946581/000162828026037260/ttwo4q26earningsrelease.htm"},{"form":"10-K FY25","period":"2025-05","desc":"TTWO 官方财报与原始披露档案","url":"https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ttwo-20250331.htm"},{"form":"10-K FY24","period":"2024-05","desc":"TTWO 官方财报与原始披露档案","url":"https://www.sec.gov/Archives/edgar/data/946581/000162828024024623/ttwo-20240331.htm"},{"form":"8-K Q4 FY23","period":"2023-05","desc":"TTWO 官方财报与原始披露档案","url":"https://www.sec.gov/Archives/edgar/data/946581/000162828023018699/ttwo4q23earningsrelease.htm"},{"form":"10-K FY22","period":"2022-05","desc":"TTWO 官方财报与原始披露档案","url":"https://www.sec.gov/Archives/edgar/data/946581/000162828022014580/ttwo-20220331.htm"},{"form":"10-K FY21","period":"2021-05","desc":"TTWO 官方财报与原始披露档案","url":"https://www.sec.gov/Archives/edgar/data/946581/000162828021010627/ttwo-20210331.htm"},{"form":"10-K FY20","period":"2020-05","desc":"TTWO 官方财报与原始披露档案","url":"https://www.sec.gov/Archives/edgar/data/946581/000162828020008291/ttwo-20200331.htm"},{"form":"10-Q Q3 FY20","period":"2020-02","desc":"TTWO 官方财报与原始披露档案","url":"https://www.sec.gov/Archives/edgar/data/946581/000162828020001155/ttwo-20191231.htm"},{"form":"8-K Q4 FY18","period":"2018-05","desc":"TTWO 官方财报与原始披露档案","url":"https://www.sec.gov/Archives/edgar/data/946581/000110465918033811/a18-13622_1ex99d1.htm"}],"quarters":[{"id":"FY17-Q1","fy":2017,"q":1,"end":"2016-06-30","rev":311.6,"cos":191.4,"gm":120.2,"rd":null,"sga":null,"op_inc":-39,"ni":-38.6,"eps":-0.46,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":38.58,"opm_pct":-12.52,"nim_pct":-12.39,"yoy_rev":null,"tag_zh":"","hl_zh":"Battleborn 发售季","rcs_val":96.6,"non_rcs":215,"seg1":215,"seg2":96.6},{"id":"FY17-Q2","fy":2017,"q":2,"end":"2016-09-30","rev":420.2,"cos":205.6,"gm":214.6,"rd":null,"sga":null,"op_inc":47.2,"ni":36.4,"eps":0.39,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":51.07,"opm_pct":11.23,"nim_pct":8.66,"yoy_rev":null,"tag_zh":"","hl_zh":"NBA 2K17 强劲发售","rcs_val":142.87,"non_rcs":277.33,"seg1":277.33,"seg2":142.87},{"id":"FY17-Q3","fy":2017,"q":3,"end":"2016-12-31","rev":476.5,"cos":311.1,"gm":165.4,"rd":null,"sga":null,"op_inc":-28.4,"ni":-29.8,"eps":-0.33,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":34.71,"opm_pct":-5.96,"nim_pct":-6.25,"yoy_rev":null,"tag_zh":"","hl_zh":"Mafia III / Civ VI 圣诞季","rcs_val":95.3,"non_rcs":381.2,"seg1":381.2,"seg2":95.3},{"id":"FY17-Q4","fy":2017,"q":4,"end":"2017-03-31","rev":571.6,"cos":314.9,"gm":256.7,"rd":null,"sga":null,"op_inc":111.5,"ni":99.3,"eps":0.89,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":44.91,"opm_pct":19.51,"nim_pct":17.37,"yoy_rev":null,"tag_zh":"","hl_zh":"GTA Online 递延集中确认","rcs_val":171.48,"non_rcs":400.12,"seg1":400.12,"seg2":171.48},{"id":"FY18-Q1","fy":2018,"q":1,"end":"2017-06-30","rev":418.2,"cos":194.6,"gm":223.6,"rd":null,"sga":null,"op_inc":50.2,"ni":60.3,"eps":0.56,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":53.47,"opm_pct":12,"nim_pct":14.42,"yoy_rev":null,"tag_zh":"","hl_zh":"GTA Online 创 Q1 纪录","rcs_val":188.19,"non_rcs":230.01,"seg1":230.01,"seg2":188.19},{"id":"FY18-Q2","fy":2018,"q":2,"end":"2017-09-30","rev":443.6,"cos":246.6,"gm":197,"rd":null,"sga":null,"op_inc":-11.3,"ni":-2.7,"eps":-0.03,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":44.41,"opm_pct":-2.55,"nim_pct":-0.61,"yoy_rev":null,"tag_zh":"","hl_zh":"NBA 2K18 与 RCS 达 48%","rcs_val":212.93,"non_rcs":230.67,"seg1":230.67,"seg2":212.93},{"id":"FY18-Q3","fy":2018,"q":3,"end":"2017-12-31","rev":480.8,"cos":267.9,"gm":212.9,"rd":null,"sga":null,"op_inc":8.9,"ni":25.1,"eps":0.21,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":44.28,"opm_pct":1.85,"nim_pct":5.22,"yoy_rev":null,"tag_zh":"","hl_zh":"圣诞旺季 GTA V 热销","rcs_val":153.86,"non_rcs":326.94,"seg1":326.94,"seg2":153.86},{"id":"FY18-Q4","fy":2018,"q":4,"end":"2018-03-31","rev":450.3,"cos":189.2,"gm":261.1,"rd":null,"sga":null,"op_inc":87.8,"ni":90.9,"eps":0.77,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":57.98,"opm_pct":19.5,"nim_pct":20.19,"yoy_rev":null,"tag_zh":"","hl_zh":"毛利率升至 58.0%","rcs_val":198.13,"non_rcs":252.17,"seg1":252.17,"seg2":198.13},{"id":"FY19-Q1","fy":2019,"q":1,"end":"2018-06-30","rev":388,"cos":131.4,"gm":256.6,"rd":null,"sga":null,"op_inc":70.8,"ni":71.7,"eps":0.62,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":66.13,"opm_pct":18.25,"nim_pct":18.48,"yoy_rev":null,"tag_zh":"","hl_zh":"RDR2 前夕高毛利淡季","rcs_val":217.28,"non_rcs":170.72,"seg1":170.72,"seg2":217.28},{"id":"FY19-Q2","fy":2019,"q":2,"end":"2018-09-30","rev":492.7,"cos":234.9,"gm":257.8,"rd":null,"sga":null,"op_inc":26,"ni":25.4,"eps":0.22,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":52.32,"opm_pct":5.28,"nim_pct":5.16,"yoy_rev":null,"tag_zh":"","hl_zh":"NBA 2K19 发售季","rcs_val":241.42,"non_rcs":251.28,"seg1":251.28,"seg2":241.42},{"id":"FY19-Q3","fy":2019,"q":3,"end":"2018-12-31","rev":1248.7,"cos":898.4,"gm":350.3,"rd":null,"sga":null,"op_inc":51.8,"ni":179.9,"eps":1.57,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":28.05,"opm_pct":4.15,"nim_pct":14.41,"yoy_rev":null,"tag_zh":"","hl_zh":"RDR2 史诗发售（NB $15.7亿）","rcs_val":299.69,"non_rcs":949.01,"seg1":949.01,"seg2":299.69},{"id":"FY19-Q4","fy":2019,"q":4,"end":"2019-03-31","rev":539,"cos":258.9,"gm":280.1,"rd":null,"sga":null,"op_inc":58.1,"ni":56.8,"eps":0.5,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":51.97,"opm_pct":10.78,"nim_pct":10.54,"yoy_rev":null,"tag_zh":"","hl_zh":"RDR Online 测试与长尾","rcs_val":291.06,"non_rcs":247.94,"seg1":247.94,"seg2":291.06},{"id":"FY20-Q1","fy":2020,"q":1,"end":"2019-06-30","rev":540.5,"cos":241.5,"gm":299,"rd":null,"sga":null,"op_inc":51.7,"ni":46.3,"eps":0.41,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":55.32,"opm_pct":9.57,"nim_pct":8.57,"yoy_rev":null,"tag_zh":"","hl_zh":"GTA Online + NBA 2K19","rcs_val":313.49,"non_rcs":227.01,"seg1":227.01,"seg2":313.49},{"id":"FY20-Q2","fy":2020,"q":2,"end":"2019-09-30","rev":857.8,"cos":468.2,"gm":389.6,"rd":null,"sga":null,"op_inc":74.8,"ni":71.8,"eps":0.63,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":45.42,"opm_pct":8.72,"nim_pct":8.37,"yoy_rev":null,"tag_zh":"","hl_zh":"Borderlands 3 首季热卖","rcs_val":317.39,"non_rcs":540.41,"seg1":540.41,"seg2":317.39},{"id":"FY20-Q3","fy":2020,"q":3,"end":"2019-12-31","rev":930.1,"cos":437.1,"gm":493,"rd":null,"sga":null,"op_inc":176.8,"ni":163.6,"eps":1.43,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":53.01,"opm_pct":19.01,"nim_pct":17.59,"yoy_rev":null,"tag_zh":"","hl_zh":"The Outer Worlds + 圣诞季","rcs_val":344.14,"non_rcs":585.96,"seg1":585.96,"seg2":344.14},{"id":"FY20-Q4","fy":2020,"q":4,"end":"2020-03-31","rev":760.5,"cos":395.6,"gm":364.9,"rd":null,"sga":null,"op_inc":121.9,"ni":122.7,"eps":1.07,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":47.98,"opm_pct":16.03,"nim_pct":16.13,"yoy_rev":null,"tag_zh":"","hl_zh":"疫情居家需求初现","rcs_val":410.67,"non_rcs":349.83,"seg1":349.83,"seg2":410.67},{"id":"FY21-Q1","fy":2021,"q":1,"end":"2020-06-30","rev":831.3,"cos":476.7,"gm":354.6,"rd":null,"sga":null,"op_inc":82.1,"ni":88.5,"eps":0.77,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":42.66,"opm_pct":9.88,"nim_pct":10.65,"yoy_rev":null,"tag_zh":"","hl_zh":"居家红利 NB 飙升至 $9.96亿","rcs_val":482.15,"non_rcs":349.15,"seg1":349.15,"seg2":482.15},{"id":"FY21-Q2","fy":2021,"q":2,"end":"2020-09-30","rev":841.1,"cos":432.5,"gm":408.6,"rd":null,"sga":null,"op_inc":115.4,"ni":99.3,"eps":0.86,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":48.58,"opm_pct":13.72,"nim_pct":11.81,"yoy_rev":null,"tag_zh":"","hl_zh":"NBA 2K21 + Playdots 收购","rcs_val":521.48,"non_rcs":319.62,"seg1":319.62,"seg2":521.48},{"id":"FY21-Q3","fy":2021,"q":3,"end":"2020-12-31","rev":860.9,"cos":346.3,"gm":514.6,"rd":null,"sga":null,"op_inc":176.1,"ni":182.2,"eps":1.57,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":59.77,"opm_pct":20.46,"nim_pct":21.16,"yoy_rev":null,"tag_zh":"","hl_zh":"次世代主机 PS5/XSX 发售","rcs_val":559.59,"non_rcs":301.31,"seg1":301.31,"seg2":559.59},{"id":"FY21-Q4","fy":2021,"q":4,"end":"2021-03-31","rev":839.4,"cos":279.6,"gm":559.8,"rd":null,"sga":null,"op_inc":255.8,"ni":218.8,"eps":1.88,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":66.69,"opm_pct":30.47,"nim_pct":26.07,"yoy_rev":null,"tag_zh":"","hl_zh":"毛利率 66.7% 历史峰值","rcs_val":562.4,"non_rcs":277,"seg1":277,"seg2":562.4},{"id":"FY22-Q1","fy":2022,"q":1,"end":"2021-06-30","rev":813.3,"cos":329.7,"gm":483.6,"rd":null,"sga":null,"op_inc":170.5,"ni":152.3,"eps":1.3,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":59.46,"opm_pct":20.96,"nim_pct":18.73,"yoy_rev":null,"tag_zh":"","hl_zh":"数字化率稳破 90%","rcs_val":569.31,"non_rcs":243.99,"seg1":243.99,"seg2":569.31},{"id":"FY22-Q2","fy":2022,"q":2,"end":"2021-09-30","rev":858.2,"cos":456.7,"gm":401.5,"rd":null,"sga":null,"op_inc":20.2,"ni":10.3,"eps":0.09,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":46.78,"opm_pct":2.35,"nim_pct":1.2,"yoy_rev":null,"tag_zh":"","hl_zh":"计提 $53M 取消项目减值","rcs_val":566.41,"non_rcs":291.79,"seg1":291.79,"seg2":566.41},{"id":"FY22-Q3","fy":2022,"q":3,"end":"2021-12-31","rev":903.3,"cos":350.4,"gm":552.9,"rd":null,"sga":null,"op_inc":154.1,"ni":144.5,"eps":1.24,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":61.21,"opm_pct":17.06,"nim_pct":16,"yoy_rev":null,"tag_zh":"","hl_zh":"宣布收购 Zynga 交易","rcs_val":551.01,"non_rcs":352.29,"seg1":352.29,"seg2":551.01},{"id":"FY22-Q4","fy":2022,"q":4,"end":"2022-03-31","rev":930,"cos":398.6,"gm":531.4,"rd":null,"sga":null,"op_inc":128.9,"ni":111,"eps":0.95,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":57.14,"opm_pct":13.86,"nim_pct":11.94,"yoy_rev":null,"tag_zh":"","hl_zh":"Tiny Tina 发售与并购前夜","rcs_val":585.9,"non_rcs":344.1,"seg1":344.1,"seg2":585.9},{"id":"FY23-Q1","fy":2023,"q":1,"end":"2022-06-30","rev":1102.4,"cos":435.7,"gm":666.7,"rd":null,"sga":null,"op_inc":-37.4,"ni":-104,"eps":-0.76,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":60.48,"opm_pct":-3.39,"nim_pct":-9.43,"yoy_rev":null,"tag_zh":"","hl_zh":"Zynga 5/23 正式并表","rcs_val":804.75,"non_rcs":297.65,"seg1":297.65,"seg2":804.75},{"id":"FY23-Q2","fy":2023,"q":2,"end":"2022-09-30","rev":1393.5,"cos":714,"gm":679.5,"rd":null,"sga":null,"op_inc":-252.5,"ni":-257,"eps":-1.54,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":48.76,"opm_pct":-18.12,"nim_pct":-18.44,"yoy_rev":null,"tag_zh":"","hl_zh":"Zynga 首个完整季度","rcs_val":1059.06,"non_rcs":334.44,"seg1":334.44,"seg2":1059.06},{"id":"FY23-Q3","fy":2023,"q":3,"end":"2022-12-31","rev":1407.8,"cos":691.9,"gm":715.9,"rd":null,"sga":null,"op_inc":-172.9,"ni":-153.4,"eps":-0.91,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":50.85,"opm_pct":-12.28,"nim_pct":-10.9,"yoy_rev":null,"tag_zh":"","hl_zh":"移动端稳居半壁江山","rcs_val":1098.08,"non_rcs":309.72,"seg1":309.72,"seg2":1098.08},{"id":"FY23-Q4","fy":2023,"q":4,"end":"2023-03-31","rev":1446.2,"cos":1223,"gm":223.2,"rd":null,"sga":null,"op_inc":-702.4,"ni":-610.3,"eps":-3.62,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":15.43,"opm_pct":-48.57,"nim_pct":-42.2,"yoy_rev":null,"tag_zh":"","hl_zh":"收购无形资产减值压低毛利","rcs_val":1142.5,"non_rcs":303.7,"seg1":303.7,"seg2":1142.5},{"id":"FY24-Q1","fy":2024,"q":1,"end":"2023-06-30","rev":1284.7,"cos":605.5,"gm":679.2,"rd":null,"sga":null,"op_inc":-204.3,"ni":-206,"eps":-1.22,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":52.87,"opm_pct":-15.9,"nim_pct":-16.03,"yoy_rev":null,"tag_zh":"","hl_zh":"RCS 达 83% 历史高位","rcs_val":1066.3,"non_rcs":218.4,"seg1":218.4,"seg2":1066.3},{"id":"FY24-Q2","fy":2024,"q":2,"end":"2023-09-30","rev":1299.2,"cos":883.8,"gm":415.4,"rd":null,"sga":null,"op_inc":-543.7,"ni":-543.6,"eps":-3.2,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":31.97,"opm_pct":-41.85,"nim_pct":-41.84,"yoy_rev":null,"tag_zh":"","hl_zh":"含 $165M 商誉减值","rcs_val":1013.38,"non_rcs":285.82,"seg1":285.82,"seg2":1013.38},{"id":"FY24-Q3","fy":2024,"q":3,"end":"2023-12-31","rev":1366.3,"cos":688.2,"gm":678.1,"rd":null,"sga":null,"op_inc":-129.5,"ni":-91.6,"eps":-0.54,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":49.63,"opm_pct":-9.48,"nim_pct":-6.7,"yoy_rev":null,"tag_zh":"","hl_zh":"GTA VI 首支预告片引爆全球","rcs_val":1038.39,"non_rcs":327.91,"seg1":327.91,"seg2":1038.39},{"id":"FY24-Q4","fy":2024,"q":4,"end":"2024-03-31","rev":1399.4,"cos":930.3,"gm":469.1,"rd":null,"sga":null,"op_inc":-2713.1,"ni":-2903,"eps":-17.02,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":33.52,"opm_pct":-193.88,"nim_pct":-207.45,"yoy_rev":null,"tag_zh":"","hl_zh":"大额商誉减值 $21.8亿","rcs_val":1105.53,"non_rcs":293.87,"seg1":293.87,"seg2":1105.53},{"id":"FY25-Q1","fy":2025,"q":1,"end":"2024-06-30","rev":1338.2,"cos":567.1,"gm":771.1,"rd":null,"sga":null,"op_inc":-184.9,"ni":-262,"eps":-1.52,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":57.62,"opm_pct":-13.82,"nim_pct":-19.58,"yoy_rev":null,"tag_zh":"","hl_zh":"毛利率回升至 57.6%","rcs_val":1110.71,"non_rcs":227.49,"seg1":227.49,"seg2":1110.71},{"id":"FY25-Q2","fy":2025,"q":2,"end":"2024-09-30","rev":1353.1,"cos":625.2,"gm":727.9,"rd":null,"sga":null,"op_inc":-297.2,"ni":-365.5,"eps":-2.08,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":53.79,"opm_pct":-21.96,"nim_pct":-27.01,"yoy_rev":null,"tag_zh":"","hl_zh":"NBA 2K25 + Match Factory 放量","rcs_val":1096.01,"non_rcs":257.09,"seg1":257.09,"seg2":1096.01},{"id":"FY25-Q3","fy":2025,"q":3,"end":"2024-12-31","rev":1359.8,"cos":599.9,"gm":759.9,"rd":null,"sga":null,"op_inc":-132.1,"ni":-125.2,"eps":-0.71,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":55.88,"opm_pct":-9.71,"nim_pct":-9.21,"yoy_rev":null,"tag_zh":"","hl_zh":"运营亏损大幅收窄","rcs_val":1074.24,"non_rcs":285.56,"seg1":285.56,"seg2":1074.24},{"id":"FY25-Q4","fy":2025,"q":4,"end":"2025-03-31","rev":1582.5,"cos":779.2,"gm":803.3,"rd":null,"sga":null,"op_inc":-3776.9,"ni":-3726.2,"eps":-21.08,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":50.76,"opm_pct":-238.67,"nim_pct":-235.46,"yoy_rev":null,"tag_zh":"","hl_zh":"商誉减值 $35.5亿 + 文明7发售","rcs_val":1202.7,"non_rcs":379.8,"seg1":379.8,"seg2":1202.7},{"id":"FY26-Q1","fy":2026,"q":1,"end":"2025-06-30","rev":1503.8,"cos":558.8,"gm":945,"rd":null,"sga":null,"op_inc":21.6,"ni":-11.9,"eps":-0.07,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":62.84,"opm_pct":1.44,"nim_pct":-0.79,"yoy_rev":null,"tag_zh":"","hl_zh":"营业利润转正 + RCS 84%","rcs_val":1263.19,"non_rcs":240.61,"seg1":240.61,"seg2":1263.19},{"id":"FY26-Q2","fy":2026,"q":2,"end":"2025-09-30","rev":1773.8,"cos":793.3,"gm":980.5,"rd":null,"sga":null,"op_inc":-98,"ni":-133.9,"eps":-0.73,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":55.28,"opm_pct":-5.52,"nim_pct":-7.55,"yoy_rev":null,"tag_zh":"","hl_zh":"NBA 2K26 + 无主之地4 创单季纪录","rcs_val":1277.14,"non_rcs":496.66,"seg1":496.66,"seg2":1277.14},{"id":"FY26-Q3","fy":2026,"q":3,"end":"2025-12-31","rev":1699,"cos":753.5,"gm":945.5,"rd":null,"sga":null,"op_inc":-38.7,"ni":-92.9,"eps":-0.5,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":55.65,"opm_pct":-2.28,"nim_pct":-5.47,"yoy_rev":null,"tag_zh":"","hl_zh":"圣诞旺季稳健增长","rcs_val":1308.23,"non_rcs":390.77,"seg1":390.77,"seg2":1308.23},{"id":"FY26-Q4","fy":2026,"q":4,"end":"2026-03-31","rev":1679.8,"cos":741.1,"gm":938.7,"rd":null,"sga":null,"op_inc":10.9,"ni":-59.5,"eps":-0.32,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":55.88,"opm_pct":0.65,"nim_pct":-3.54,"yoy_rev":null,"tag_zh":"","hl_zh":"全年 OCF $6.24亿完美收官","rcs_val":1360.64,"non_rcs":319.16,"seg1":319.16,"seg2":1360.64}],"annuals":[{"id":"FY2017","fy":2017,"short":"FY17","is_ttm":false,"end":"2017-03-31","rev":1779.7,"cos":1022.9,"gm":756.8,"rd":null,"sga":null,"op_inc":91.3,"ni":67.3,"eps":0.72,"ocf":331.4,"capex":21.2,"fcf":310.3,"buy":null,"div":null,"gm_pct":42.52,"opm_pct":5.13,"nim_pct":3.78,"yoy_rev":null,"tag_zh":"","hl_zh":"","rcs_val":498.32,"non_rcs":1281.38,"seg1":1281.38,"seg2":498.32},{"id":"FY2018","fy":2018,"short":"FY18","is_ttm":false,"end":"2018-03-31","rev":1792.9,"cos":898.3,"gm":894.6,"rd":null,"sga":null,"op_inc":135.6,"ni":173.5,"eps":1.54,"ocf":393.9,"capex":61.6,"fcf":332.4,"buy":null,"div":null,"gm_pct":49.9,"opm_pct":7.56,"nim_pct":9.68,"yoy_rev":null,"tag_zh":"","hl_zh":"","rcs_val":753.02,"non_rcs":1039.88,"seg1":1039.88,"seg2":753.02},{"id":"FY2019","fy":2019,"short":"FY19","is_ttm":false,"end":"2019-03-31","rev":2668.4,"cos":1523.6,"gm":1144.8,"rd":null,"sga":null,"op_inc":206.7,"ni":333.8,"eps":2.9,"ocf":843.5,"capex":60.5,"fcf":783,"buy":null,"div":null,"gm_pct":42.9,"opm_pct":7.75,"nim_pct":12.51,"yoy_rev":null,"tag_zh":"","hl_zh":"","rcs_val":1067.36,"non_rcs":1601.04,"seg1":1601.04,"seg2":1067.36},{"id":"FY2020","fy":2020,"short":"FY20","is_ttm":false,"end":"2020-03-31","rev":3089,"cos":1542.5,"gm":1546.5,"rd":null,"sga":null,"op_inc":425.3,"ni":404.5,"eps":3.54,"ocf":685.6,"capex":62.6,"fcf":623,"buy":null,"div":null,"gm_pct":50.06,"opm_pct":13.77,"nim_pct":13.09,"yoy_rev":null,"tag_zh":"","hl_zh":"","rcs_val":1390.05,"non_rcs":1698.95,"seg1":1698.95,"seg2":1390.05},{"id":"FY2021","fy":2021,"short":"FY21","is_ttm":false,"end":"2021-03-31","rev":3372.8,"cos":1535.1,"gm":1837.7,"rd":null,"sga":null,"op_inc":629.4,"ni":588.9,"eps":5.09,"ocf":912.3,"capex":68.9,"fcf":843.4,"buy":null,"div":null,"gm_pct":54.49,"opm_pct":18.66,"nim_pct":17.46,"yoy_rev":null,"tag_zh":"","hl_zh":"","rcs_val":2124.86,"non_rcs":1247.94,"seg1":1247.94,"seg2":2124.86},{"id":"FY2022","fy":2022,"short":"FY22","is_ttm":false,"end":"2022-03-31","rev":3504.8,"cos":1535.4,"gm":1969.4,"rd":null,"sga":null,"op_inc":473.6,"ni":418,"eps":3.58,"ocf":258,"capex":158.6,"fcf":99.4,"buy":null,"div":null,"gm_pct":56.19,"opm_pct":13.51,"nim_pct":11.93,"yoy_rev":null,"tag_zh":"","hl_zh":"","rcs_val":2278.12,"non_rcs":1226.68,"seg1":1226.68,"seg2":2278.12},{"id":"FY2023","fy":2023,"short":"FY23","is_ttm":false,"end":"2023-03-31","rev":5349.9,"cos":3064.6,"gm":2285.3,"rd":null,"sga":null,"op_inc":-1165.2,"ni":-1124.7,"eps":-7.03,"ocf":1.1,"capex":204.2,"fcf":-203.1,"buy":null,"div":null,"gm_pct":42.72,"opm_pct":-21.78,"nim_pct":-21.02,"yoy_rev":null,"tag_zh":"","hl_zh":"","rcs_val":4172.92,"non_rcs":1176.98,"seg1":1176.98,"seg2":4172.92},{"id":"FY2024","fy":2024,"short":"FY24","is_ttm":false,"end":"2024-03-31","rev":5349.6,"cos":3107.8,"gm":2241.8,"rd":null,"sga":null,"op_inc":-3590.6,"ni":-3744.2,"eps":-22.01,"ocf":-16.1,"capex":141.7,"fcf":-157.8,"buy":null,"div":null,"gm_pct":41.91,"opm_pct":-67.12,"nim_pct":-69.99,"yoy_rev":null,"tag_zh":"","hl_zh":"","rcs_val":4226.18,"non_rcs":1123.42,"seg1":1123.42,"seg2":4226.18},{"id":"FY2025","fy":2025,"short":"FY25","is_ttm":false,"end":"2025-03-31","rev":5633.6,"cos":2571.4,"gm":3062.2,"rd":null,"sga":null,"op_inc":-4391.1,"ni":-4478.9,"eps":-25.58,"ocf":-45.2,"capex":169.4,"fcf":-214.6,"buy":null,"div":null,"gm_pct":54.36,"opm_pct":-77.94,"nim_pct":-79.5,"yoy_rev":null,"tag_zh":"","hl_zh":"","rcs_val":4506.88,"non_rcs":1126.72,"seg1":1126.72,"seg2":4506.88},{"id":"FY2026","fy":2026,"short":"FY26","is_ttm":false,"end":"2026-03-31","rev":6656.4,"cos":2846.7,"gm":3809.7,"rd":null,"sga":null,"op_inc":-104.2,"ni":-298.2,"eps":-1.62,"ocf":624.3,"capex":162.8,"fcf":461.5,"buy":null,"div":null,"gm_pct":57.23,"opm_pct":-1.57,"nim_pct":-4.48,"yoy_rev":null,"tag_zh":"","hl_zh":"","rcs_val":5191.99,"non_rcs":1464.41,"seg1":1464.41,"seg2":5191.99}]};
 </script>
-<script id="ananUiBridge">
-(function () {
-  'use strict';
-  var singleLangIds = ['btnLangToggle', 'btnToggleLang', 'btnLang'];
-  var singleThemeIds = ['btnThemeToggle', 'btnToggleTheme', 'btnTheme', 'headerThemeBtn', 'topThemeToggleBtn', 'themeToggleBtn', 'appbarThemeBtn'];
-
-  function findFirst(ids) {
-    for (var i = 0; i < ids.length; i++) {
-      var el = document.getElementById(ids[i]);
-      if (el) return el;
-    }
-    return null;
-  }
-
-  function currentPageLang() {
-    var dl = (document.documentElement.getAttribute('data-lang') || '').toLowerCase();
-    if (dl === 'en' || dl === 'zh') return dl;
-    var l = (document.documentElement.getAttribute('lang') || '').toLowerCase();
-    return l.indexOf('en') === 0 ? 'en' : 'zh';
-  }
-
-  // Track internal language state for single-button toggle pages
-  var lastSyncedLang = currentPageLang();
-  window.addEventListener('anan:langchange', function (ev) {
-    var next = ev && ev.detail && ev.detail.lang;
-    if (next !== 'en' && next !== 'zh') return;
-    if (next === lastSyncedLang) return;
-    lastSyncedLang = next;
-    // Only click single-button toggles; pages using #langZhBtn/#langEnBtn are already clicked by site-header.js
-    var btn = findFirst(singleLangIds);
-    if (btn) {
-      try { btn.click(); } catch (e) {}
-    }
-  });
-
-  // Ensure canvases re-render cleanly whenever site-header.js changes data-theme
-  var lastSyncedTheme = document.documentElement.getAttribute('data-theme') || 'light';
-  window.addEventListener('anan:themechange', function (ev) {
-    var next = ev && ev.detail && ev.detail.theme;
-    if (!next) return;
-    var changed = next !== lastSyncedTheme;
-    lastSyncedTheme = next;
-    if (changed) {
-      var lightB = document.getElementById('sideThemeLightBtn') || document.getElementById('btnThemeLight');
-      var darkB = document.getElementById('sideThemeDarkBtn') || document.getElementById('btnThemeDark');
-      if (lightB && darkB && !document.getElementById('sideThemeLightBtn')) {
-        try { (next === 'dark' ? darkB : lightB).click(); } catch (e) {}
-      } else if (!lightB && !darkB) {
-        // Trigger canvas redraw without flipping data-theme back
-        var before = document.documentElement.getAttribute('data-theme');
-        try { window.dispatchEvent(new Event('resize')); } catch (e) {}
-        if (before) document.documentElement.setAttribute('data-theme', next);
-      }
-    }
-    setTimeout(function () {
-      try { window.dispatchEvent(new Event('resize')); } catch (e) {}
-    }, 40);
-  });
-
-  // Re-sync canvases after sidebar collapse/expand changes main content width
-  var sideBtn = document.getElementById('sidebarToggleBtn');
-  if (sideBtn) {
-    sideBtn.addEventListener('click', function () {
-      setTimeout(function () {
-        try { window.dispatchEvent(new Event('resize')); } catch (e) {}
-      }, 60);
-    });
-  }
-})();
-</script>
+<script src="../assets/mui-monograph-engine.js"></script>
 </body>
 </html>

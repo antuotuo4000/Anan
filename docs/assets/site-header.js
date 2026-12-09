@@ -89,31 +89,7 @@
       var RGB_LIGHT = { p: '139, 30, 46', s: '30, 86, 65', w: '154, 103, 33', v: '53, 79, 99', e: '166, 38, 38' };
       var RGB_DARK  = { p: '222, 104, 118', s: '82, 177, 139', w: '216, 164, 82', v: '127, 165, 194', e: '229, 107, 111' };
 
-      function remapColor(val, isStop) {
-        if (typeof val !== 'string') return val;
-        var s = val.trim();
-        if (!s) return val;
-        var dark = (document.documentElement.getAttribute('data-theme') || 'light') === 'dark';
-        if (s.charAt(0) === '#') {
-          var u = s.toUpperCase();
-          if (isStop) {
-            var sm = dark ? STOP_DARK[u] : STOP_LIGHT[u];
-            if (sm) return sm;
-          }
-          var m = dark ? SOLID_DARK[u] : SOLID_LIGHT[u];
-          return m || val;
-        }
-        if (s.indexOf('rgb') === 0) {
-          var rx = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)(?:\s*,\s*([0-9.]+))?\s*\)$/i.exec(s);
-          if (rx) {
-            var key = rx[1] + ',' + rx[2] + ',' + rx[3];
-            var grp = RGB_GROUP[key];
-            if (grp) {
-              var rgb = dark ? RGB_DARK[grp] : RGB_LIGHT[grp];
-              return rx[4] !== undefined ? ('rgba(' + rgb + ', ' + rx[4] + ')') : ('rgb(' + rgb + ')');
-            }
-          }
-        }
+      function remapColor(val) {
         return val;
       }
 
@@ -594,17 +570,18 @@
   function getSystemTheme() {
     return (darkMql && darkMql.matches) ? 'dark' : 'light';
   }
-  try { window.localStorage.removeItem('anan_theme'); } catch (e) {}
+  var savedTheme = safeGet('anan_theme', '') || safeGet('mui-mode', '');
   var qTheme = urlParams ? urlParams.get('theme') : null;
   var qLang = urlParams ? urlParams.get('lang') : null;
   var desiredTheme = (isPreview && (qTheme === 'dark' || qTheme === 'light' || qTheme === 'paper'))
     ? qTheme
-    : getSystemTheme();
+    : ((savedTheme === 'dark' || savedTheme === 'light') ? savedTheme : getSystemTheme());
   var desiredLang = (qLang === 'en' || qLang === 'zh')
     ? qLang
     : safeGet('anan_lang', '');
 
   document.documentElement.setAttribute('data-theme', desiredTheme);
+  document.documentElement.setAttribute('data-mui-color-scheme', desiredTheme === 'dark' ? 'dark' : 'light');
   if (desiredLang === 'en' || desiredLang === 'zh') {
     document.documentElement.setAttribute('lang', desiredLang === 'en' ? 'en' : 'zh-CN');
     document.documentElement.setAttribute('data-lang', desiredLang);
@@ -982,6 +959,7 @@
 
     function applyThemeState(next) {
       if (next !== 'dark' && next !== 'light' && next !== 'paper') return;
+      var muiScheme = next === 'dark' ? 'dark' : 'light';
       var lightB = document.getElementById('sideThemeLightBtn') || document.getElementById('sideLightBtn');
       var darkB = document.getElementById('sideThemeDarkBtn') || document.getElementById('sideDarkBtn');
       var singleB = document.getElementById('btnTheme') || document.getElementById('themeToggle') || document.getElementById('themeToggleBtn') || document.getElementById('appbarThemeBtn');
@@ -993,10 +971,16 @@
         }
       }
       document.documentElement.setAttribute('data-theme', next);
+      document.documentElement.setAttribute('data-mui-color-scheme', muiScheme);
+      if (!isPreview) {
+        safeSet('anan_theme', muiScheme);
+        safeSet('mui-mode', muiScheme);
+      }
       setTimeout(function () {
         if ((document.documentElement.getAttribute('data-theme') || 'light') !== next) {
           document.documentElement.setAttribute('data-theme', next);
         }
+        document.documentElement.setAttribute('data-mui-color-scheme', muiScheme);
         window.dispatchEvent(new CustomEvent('anan:themechange', { detail: { theme: next } }));
         syncUI();
         syncUnifiedFooter();

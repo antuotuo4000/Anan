@@ -1,0 +1,319 @@
+import React, { useMemo, useState, useEffect } from 'react';
+import Container from '@mui/material/Container';
+import Box from '@mui/material/Box';
+import Typography from '@mui/material/Typography';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import CardActionArea from '@mui/material/CardActionArea';
+import Grid from '@mui/material/Grid';
+import Chip from '@mui/material/Chip';
+import Stack from '@mui/material/Stack';
+import TextField from '@mui/material/TextField';
+import InputAdornment from '@mui/material/InputAdornment';
+import IconButton from '@mui/material/IconButton';
+import Button from '@mui/material/Button';
+import SearchIcon from '@mui/icons-material/Search';
+import ClearIcon from '@mui/icons-material/Clear';
+import AssessmentOutlinedIcon from '@mui/icons-material/AssessmentOutlined';
+import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
+import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
+import { getCatalog, isTenYearFinancialHub, FLAGSHIP_FINANCIAL_HUBS } from '../catalog';
+import { useAppState } from '../context/AppStateContext';
+import { FONT_MONO } from '../theme';
+
+const REFACTORED_FILES = new Set(FLAGSHIP_FINANCIAL_HUBS.map((h) => h.file));
+
+export const BlocksPage: React.FC = () => {
+  const { lang } = useAppState();
+  const isEn = lang === 'en';
+  const catalog = useMemo(() => getCatalog(), []);
+
+  const initialCat = useMemo(() => {
+    const p = new URLSearchParams(window.location.search).get('cat');
+    return p || 'all';
+  }, []);
+
+  const [selectedCat, setSelectedCat] = useState<string>(initialCat);
+  const [onlyTenYear, setOnlyTenYear] = useState<boolean>(false);
+  const [query, setQuery] = useState<string>('');
+  const [visibleCount, setVisibleCount] = useState<number>(48);
+
+  useEffect(() => {
+    setVisibleCount(48);
+    const url = new URL(window.location.href);
+    if (selectedCat === 'all') {
+      url.searchParams.delete('cat');
+    } else {
+      url.searchParams.set('cat', selectedCat);
+    }
+    window.history.replaceState({}, '', url.toString());
+  }, [selectedCat]);
+
+  const entityMap = useMemo(() => {
+    const m = new Map<string, (typeof catalog.entities)[number]>();
+    catalog.entities.forEach((e) => m.set(e.id, e));
+    return m;
+  }, [catalog.entities]);
+
+  const catMap = useMemo(() => {
+    const m = new Map<string, (typeof catalog.cats)[number]>();
+    catalog.cats.forEach((c) => m.set(c.id, c));
+    return m;
+  }, [catalog.cats]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = catalog.reports.filter((r) => {
+      if (selectedCat !== 'all' && !r.cats.includes(selectedCat)) return false;
+      if (onlyTenYear && !isTenYearFinancialHub(r)) return false;
+      if (!q) return true;
+      const ent = entityMap.get(r.entity);
+      const hay = `${r.zhTitle} ${r.enTitle} ${r.file} ${ent?.zh ?? ''} ${ent?.en ?? ''} ${ent?.ticker ?? ''}`.toLowerCase();
+      return hay.includes(q);
+    });
+    // Sort flagship refactored hubs first when browsing fin/10y
+    return list.sort((a, b) => {
+      const aFlag = REFACTORED_FILES.has(a.file) ? 1 : 0;
+      const bFlag = REFACTORED_FILES.has(b.file) ? 1 : 0;
+      if (aFlag !== bFlag) return bFlag - aFlag;
+      const a10 = isTenYearFinancialHub(a) ? 1 : 0;
+      const b10 = isTenYearFinancialHub(b) ? 1 : 0;
+      return b10 - a10;
+    });
+  }, [catalog.reports, selectedCat, onlyTenYear, query, entityMap]);
+
+  const tenYearTotal = useMemo(
+    () => catalog.reports.filter(isTenYearFinancialHub).length,
+    [catalog.reports]
+  );
+
+  return (
+    <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
+      {/* Hero Masthead */}
+      <Card
+        sx={(theme) => ({
+          mb: 3.5,
+          p: { xs: 3, sm: 4 },
+          backgroundImage:
+            'linear-gradient(rgba(0, 115, 230, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 115, 230, 0.045) 1px, transparent 1px)',
+          backgroundSize: '26px 26px',
+          ...theme.applyStyles('dark', {
+            backgroundImage:
+              'linear-gradient(rgba(51, 153, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(51, 153, 255, 0.06) 1px, transparent 1px)',
+          }),
+        })}
+      >
+        <Stack spacing={2} sx={{ alignItems: { xs: 'flex-start', md: 'center' }, textAlign: { xs: 'left', md: 'center' } }}>
+          <Chip
+            label={`ANAN RESEARCH LIBRARY · ${catalog.reports.length} REPORTS`}
+            size="small"
+            color="primary"
+            variant="outlined"
+            sx={{ fontFamily: FONT_MONO, fontSize: '0.72rem', borderRadius: '999px' }}
+          />
+          <Typography variant="h1" sx={{ fontSize: { xs: '1.8rem', md: '2.5rem' } }}>
+            {isEn ? 'Research Reports & Financial Hubs' : '研报与十年财报模块库'}
+          </Typography>
+          <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 680 }}>
+            {isEn
+              ? 'Filter across 6 research dimensions, 70+ ten-year quarterly SEC financial hubs, and 90+ companies & investors.'
+              : '按 6 大研究维度与十年财报全景中枢即时检索全站研报，支持代码、公司与专题关键词筛选。'}
+          </Typography>
+
+          <TextField
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={
+              isEn
+                ? 'Search ticker (AAPL, NVDA, TSMC), company, or topic...'
+                : '搜索代码（AAPL / NVDA / TSMC）、公司名或关键词…'
+            }
+            size="medium"
+            sx={{ width: '100%', maxWidth: 560 }}
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <SearchIcon color="primary" />
+                  </InputAdornment>
+                ),
+                endAdornment: query ? (
+                  <InputAdornment position="end">
+                    <IconButton size="small" onClick={() => setQuery('')} aria-label="Clear search">
+                      <ClearIcon fontSize="small" />
+                    </IconButton>
+                  </InputAdornment>
+                ) : (
+                  <InputAdornment position="end">
+                    <Chip
+                      label={`${filtered.length}`}
+                      size="small"
+                      color="primary"
+                      sx={{ fontFamily: FONT_MONO, fontSize: '0.72rem', height: 22 }}
+                    />
+                  </InputAdornment>
+                ),
+                sx: { borderRadius: '12px', backgroundColor: 'background.paper' },
+              },
+            }}
+          />
+        </Stack>
+      </Card>
+
+      {/* Filter Bar */}
+      <Card sx={{ mb: 3.5, p: 2 }}>
+        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+          <Chip
+            label={`${isEn ? 'All' : '全部'} (${catalog.reports.length})`}
+            color={selectedCat === 'all' && !onlyTenYear ? 'primary' : 'default'}
+            variant={selectedCat === 'all' && !onlyTenYear ? 'filled' : 'outlined'}
+            onClick={() => {
+              setSelectedCat('all');
+              setOnlyTenYear(false);
+            }}
+          />
+          <Chip
+            icon={<AssessmentOutlinedIcon sx={{ fontSize: 16 }} />}
+            label={`${isEn ? '10Y Financial Hubs' : '十年财报全景中枢'} (${tenYearTotal})`}
+            color={onlyTenYear ? 'secondary' : 'default'}
+            variant={onlyTenYear ? 'filled' : 'outlined'}
+            onClick={() => setOnlyTenYear((prev) => !prev)}
+          />
+          {catalog.cats.map((c) => {
+            const cnt = catalog.reports.filter((r) => r.cats.includes(c.id)).length;
+            const active = selectedCat === c.id;
+            return (
+              <Chip
+                key={c.id}
+                label={`${isEn ? c.en : c.zh} (${cnt})`}
+                color={active ? 'primary' : 'default'}
+                variant={active ? 'filled' : 'outlined'}
+                onClick={() => setSelectedCat(active ? 'all' : c.id)}
+              />
+            );
+          })}
+        </Stack>
+      </Card>
+
+      {/* Results Grid */}
+      <Grid container spacing={2.25}>
+        {filtered.slice(0, visibleCount).map((rep) => {
+          const ent = entityMap.get(rep.entity);
+          const is10Y = isTenYearFinancialHub(rep);
+          const isRefactored = REFACTORED_FILES.has(rep.file);
+          return (
+            <Grid key={rep.file} size={{ xs: 12, sm: 6, md: 4 }}>
+              <Card
+                sx={{
+                  height: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  borderColor: isRefactored ? 'primary.main' : undefined,
+                  '&:hover': {
+                    borderColor: 'primary.main',
+                    transform: 'translateY(-2px)',
+                    boxShadow: '0 10px 24px rgba(0, 115, 230, 0.12)',
+                  },
+                }}
+              >
+                <CardActionArea
+                  component="a"
+                  href={`./reports/${rep.file}`}
+                  sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}
+                >
+                  <CardContent sx={{ p: 2.25, flex: 1, display: 'flex', flexDirection: 'column', gap: 1.25 }}>
+                    <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
+                      <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
+                        <Box sx={{ color: is10Y ? 'primary.main' : 'text.secondary', display: 'flex' }}>
+                          {is10Y ? <AssessmentOutlinedIcon fontSize="small" /> : <ArticleOutlinedIcon fontSize="small" />}
+                        </Box>
+                        <Typography variant="caption" sx={{ fontFamily: FONT_MONO, fontWeight: 700, color: 'primary.main' }}>
+                          {ent?.ticker ?? rep.entity.toUpperCase()}
+                        </Typography>
+                        <Typography variant="caption" color="text.secondary" noWrap>
+                          {isEn ? ent?.en : ent?.zh}
+                        </Typography>
+                      </Stack>
+                      {isRefactored && (
+                        <Chip
+                          icon={<AutoAwesomeOutlinedIcon sx={{ fontSize: 13 }} />}
+                          label="MUI 新版"
+                          size="small"
+                          color="primary"
+                          sx={{ height: 20, fontSize: '0.66rem', fontFamily: FONT_MONO, borderRadius: '6px' }}
+                        />
+                      )}
+                    </Stack>
+
+                    <Typography
+                      variant="subtitle2"
+                      sx={{
+                        fontWeight: 700,
+                        lineHeight: 1.5,
+                        flex: 1,
+                        display: '-webkit-box',
+                        WebkitLineClamp: 3,
+                        WebkitBoxOrient: 'vertical',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      {isEn && rep.enTitle ? rep.enTitle : rep.zhTitle}
+                    </Typography>
+
+                    <Stack direction="row" spacing={0.6} useFlexGap sx={{ flexWrap: 'wrap' }}>
+                      {rep.cats.slice(0, 3).map((cid) => {
+                        const cObj = catMap.get(cid);
+                        return (
+                          <Chip
+                            key={cid}
+                            label={cObj ? (isEn ? cObj.en : cObj.zh) : cid}
+                            size="small"
+                            variant="outlined"
+                            sx={{ height: 20, fontSize: '0.67rem', borderRadius: '6px' }}
+                          />
+                        );
+                      })}
+                    </Stack>
+                  </CardContent>
+                </CardActionArea>
+              </Card>
+            </Grid>
+          );
+        })}
+      </Grid>
+
+      {filtered.length === 0 && (
+        <Card sx={{ p: 6, textAlign: 'center' }}>
+          <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
+            {isEn ? 'No reports matched your filter.' : '未找到匹配的研报。'}
+          </Typography>
+          <Button
+            variant="outlined"
+            onClick={() => {
+              setQuery('');
+              setSelectedCat('all');
+              setOnlyTenYear(false);
+            }}
+          >
+            {isEn ? 'Reset Filters' : '重置全部筛选条件'}
+          </Button>
+        </Card>
+      )}
+
+      {visibleCount < filtered.length && (
+        <Box sx={{ mt: 4, textAlign: 'center' }}>
+          <Button
+            variant="outlined"
+            size="large"
+            onClick={() => setVisibleCount((c) => c + 48)}
+            sx={{ px: 4 }}
+          >
+            {isEn
+              ? `Load More (${filtered.length - visibleCount} remaining)`
+              : `加载更多（剩余 ${filtered.length - visibleCount} 篇）`}
+          </Button>
+        </Box>
+      )}
+    </Container>
+  );
+};
