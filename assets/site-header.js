@@ -998,37 +998,39 @@
         document.body.appendChild(bd);
       }
       bd.addEventListener('click', function () {
-        document.body.classList.remove('portal-detail-drawer');
+        document.body.classList.remove('portal-detail-drawer', 'drawer-open');
         var sb = document.getElementById('muiSidebar');
         if (sb) sb.classList.remove('open');
       });
       sideToggleBtn.addEventListener('click', function () {
         var beforeAttr = document.documentElement.getAttribute('data-sidebar-collapsed');
         var beforeBody = document.body.classList.contains('sidebar-collapsed');
+        if (window.innerWidth <= 1080) {
+          var willOpen = !document.body.classList.contains('portal-detail-drawer');
+          document.body.classList.toggle('portal-detail-drawer', willOpen);
+          document.body.classList.toggle('drawer-open', willOpen);
+          var sb = document.getElementById('muiSidebar');
+          if (sb) sb.classList.toggle('open', willOpen);
+          return;
+        }
         if (isTemplateB) {
-          if (window.innerWidth <= 1023) {
-            document.body.classList.toggle('portal-detail-drawer');
-          } else {
-            var c = beforeAttr === '1';
+          var c = beforeAttr === '1';
+          if (c) { document.documentElement.removeAttribute('data-sidebar-collapsed'); document.body.classList.remove('sidebar-collapsed'); }
+          else { document.documentElement.setAttribute('data-sidebar-collapsed', '1'); document.body.classList.add('sidebar-collapsed'); }
+          setTimeout(syncReportWidth, 40);
+          return;
+        }
+        // Fallback for Template A pages whose own click handler only toggles mobile drawer
+        setTimeout(function () {
+          var afterAttr = document.documentElement.getAttribute('data-sidebar-collapsed');
+          var afterBody = document.body.classList.contains('sidebar-collapsed');
+          if (afterAttr === beforeAttr && afterBody === beforeBody) {
+            var c = afterAttr === '1';
             if (c) { document.documentElement.removeAttribute('data-sidebar-collapsed'); document.body.classList.remove('sidebar-collapsed'); }
             else { document.documentElement.setAttribute('data-sidebar-collapsed', '1'); document.body.classList.add('sidebar-collapsed'); }
             setTimeout(syncReportWidth, 40);
           }
-          return;
-        }
-        // Fallback for Template A pages whose own click handler only toggles mobile drawer
-        if (window.innerWidth > 1023) {
-          setTimeout(function () {
-            var afterAttr = document.documentElement.getAttribute('data-sidebar-collapsed');
-            var afterBody = document.body.classList.contains('sidebar-collapsed');
-            if (afterAttr === beforeAttr && afterBody === beforeBody) {
-              var c = afterAttr === '1';
-              if (c) { document.documentElement.removeAttribute('data-sidebar-collapsed'); document.body.classList.remove('sidebar-collapsed'); }
-              else { document.documentElement.setAttribute('data-sidebar-collapsed', '1'); document.body.classList.add('sidebar-collapsed'); }
-              setTimeout(syncReportWidth, 40);
-            }
-          }, 0);
-        }
+        }, 0);
       });
     }
 

@@ -74,16 +74,17 @@ export const SiteAppBar: React.FC<SiteAppBarProps> = ({ activePage }) => {
 
   return (
     <>
-      <AppBar position="sticky" sx={{ zIndex: (t) => t.zIndex.drawer + 1 }}>
-        <Container maxWidth="lg" disableGutters sx={{ px: { xs: 1.5, sm: 2.5 } }}>
-          <Toolbar disableGutters sx={{ minHeight: { xs: 58, sm: 64 }, gap: 1.5 }}>
+      <AppBar position="sticky" sx={{ zIndex: (t) => t.zIndex.appBar }}>
+        <Container maxWidth="lg" disableGutters sx={{ px: { xs: 1, sm: 2.5 } }}>
+          <Toolbar disableGutters sx={{ minHeight: { xs: 56, sm: 64 }, gap: { xs: 0.75, sm: 1.5 } }}>
             {/* Mobile Menu Button */}
             <IconButton
               aria-label="Open navigation menu"
               onClick={() => setDrawerOpen(true)}
-              sx={{ display: { xs: 'inline-flex', md: 'none' }, color: 'text.primary' }}
+              size="small"
+              sx={{ display: { xs: 'inline-flex', md: 'none' }, color: 'text.primary', p: 0.75 }}
             >
-              <MenuIcon />
+              <MenuIcon fontSize="small" />
             </IconButton>
 
             {/* Brand Mark */}
@@ -93,17 +94,18 @@ export const SiteAppBar: React.FC<SiteAppBarProps> = ({ activePage }) => {
               sx={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: 1.25,
+                gap: { xs: 0.85, sm: 1.25 },
                 textDecoration: 'none',
                 color: 'text.primary',
-                flexShrink: 0,
+                minWidth: 0,
+                flexShrink: 1,
               }}
             >
               <Box
                 sx={{
-                  px: 1.1,
-                  height: 32,
-                  borderRadius: '9px',
+                  px: { xs: 0.85, sm: 1.1 },
+                  height: { xs: 28, sm: 32 },
+                  borderRadius: '8px',
                   display: 'inline-flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -111,18 +113,20 @@ export const SiteAppBar: React.FC<SiteAppBarProps> = ({ activePage }) => {
                   color: '#FFFFFF',
                   fontFamily: FONT_MONO,
                   fontWeight: 800,
-                  fontSize: '0.75rem',
+                  fontSize: { xs: '0.68rem', sm: '0.75rem' },
                   letterSpacing: '0.06em',
+                  flexShrink: 0,
                   boxShadow:
                     'inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px rgba(0, 115, 230, 0.30)',
                 }}
               >
                 ANAN
               </Box>
-              <Box sx={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15 }}>
+              <Box sx={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15, minWidth: 0 }}>
                 <Typography
                   variant="subtitle2"
-                  sx={{ fontWeight: 800, letterSpacing: '-0.02em', fontSize: '0.94rem' }}
+                  noWrap
+                  sx={{ fontWeight: 800, letterSpacing: '-0.02em', fontSize: { xs: '0.86rem', sm: '0.94rem' } }}
                 >
                   {isEn ? 'Anan Research' : '王安安数据中心'}
                 </Typography>
@@ -187,22 +191,40 @@ export const SiteAppBar: React.FC<SiteAppBarProps> = ({ activePage }) => {
             </Box>
 
             {/* Right Controls */}
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, ml: 'auto' }}>
-              {/* Search Pill */}
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: { xs: 0.6, sm: 1 }, ml: 'auto', flexShrink: 0 }}>
+              {/* Mobile compact search icon */}
+              <IconButton
+                onClick={() => setSearchOpen(true)}
+                aria-label={isEn ? 'Search reports' : '搜索研报'}
+                sx={{
+                  display: { xs: 'inline-flex', sm: 'none' },
+                  width: 34,
+                  height: 34,
+                  borderRadius: '9px',
+                  border: '1px solid',
+                  borderColor: 'divider',
+                  color: 'text.primary',
+                }}
+              >
+                <SearchIcon fontSize="small" />
+              </IconButton>
+
+              {/* Desktop / Tablet Search Pill */}
               <Button
                 onClick={() => setSearchOpen(true)}
                 variant="outlined"
                 size="small"
                 startIcon={<SearchIcon sx={{ fontSize: 17 }} />}
                 sx={(theme) => ({
+                  display: { xs: 'none', sm: 'inline-flex' },
                   height: 36,
-                  px: { xs: 1.2, sm: 1.5 },
+                  px: 1.5,
                   borderRadius: '10px',
                   borderColor: 'divider',
                   color: 'text.secondary',
                   backgroundColor: 'background.paper',
                   justifyContent: 'space-between',
-                  minWidth: { xs: 'auto', sm: 190 },
+                  minWidth: 190,
                   '&:hover': {
                     borderColor: 'primary.main',
                     backgroundColor: 'rgba(0, 115, 230, 0.05)',
@@ -215,7 +237,6 @@ export const SiteAppBar: React.FC<SiteAppBarProps> = ({ activePage }) => {
                 <Box
                   component="span"
                   sx={{
-                    display: { xs: 'none', sm: 'inline' },
                     fontSize: '0.8rem',
                     fontWeight: 500,
                     mr: 1.5,
@@ -227,7 +248,6 @@ export const SiteAppBar: React.FC<SiteAppBarProps> = ({ activePage }) => {
                   label="⌘K"
                   size="small"
                   sx={{
-                    display: { xs: 'none', sm: 'inline-flex' },
                     height: 20,
                     fontSize: '0.68rem',
                     fontFamily: FONT_MONO,
@@ -243,18 +263,19 @@ export const SiteAppBar: React.FC<SiteAppBarProps> = ({ activePage }) => {
                   onClick={toggleLang}
                   size="small"
                   variant="outlined"
-                  startIcon={<TranslateIcon sx={{ fontSize: 15 }} />}
                   sx={{
-                    height: 36,
-                    minWidth: 0,
-                    px: 1.2,
-                    borderRadius: '10px',
+                    height: { xs: 34, sm: 36 },
+                    minWidth: { xs: 36, sm: 0 },
+                    px: { xs: 0.9, sm: 1.2 },
+                    borderRadius: { xs: '9px', sm: '10px' },
                     borderColor: 'divider',
                     color: 'text.primary',
                     fontFamily: FONT_MONO,
-                    fontSize: '0.75rem',
+                    fontSize: '0.74rem',
+                    gap: 0.5,
                   }}
                 >
+                  <TranslateIcon sx={{ fontSize: 15, display: { xs: 'none', sm: 'inline-flex' } }} />
                   {isEn ? '中文' : 'EN'}
                 </Button>
               </Tooltip>
@@ -265,9 +286,9 @@ export const SiteAppBar: React.FC<SiteAppBarProps> = ({ activePage }) => {
                   onClick={toggleColorMode}
                   aria-label="Toggle light and dark theme"
                   sx={{
-                    width: 36,
-                    height: 36,
-                    borderRadius: '10px',
+                    width: { xs: 34, sm: 36 },
+                    height: { xs: 34, sm: 36 },
+                    borderRadius: { xs: '9px', sm: '10px' },
                     border: '1px solid',
                     borderColor: 'divider',
                     color: 'text.primary',
@@ -294,6 +315,7 @@ export const SiteAppBar: React.FC<SiteAppBarProps> = ({ activePage }) => {
         anchor="left"
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
+        sx={{ zIndex: (t) => t.zIndex.modal + 10 }}
         slotProps={{
           paper: {
             sx: {

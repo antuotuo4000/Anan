@@ -220,7 +220,7 @@
     var card = document.getElementById('sankeyHoverCard');
     if (!card || !meta) return;
     card.innerHTML =
-      '<div class="shc-head"><span class="shc-title">' + escHtml(meta.title) + '</span>' +
+      '<div class="shc-top"><span class="shc-title">' + escHtml(meta.title) + '</span>' +
       (meta.badge ? '<span class="shc-badge" style="color:' + (meta.color || '#0073E6') + '; border-color:' + (meta.color || '#0073E6') + '44; background:' + (meta.color || '#0073E6') + '14;">' + escHtml(meta.badge) + '</span>' : '') + '</div>' +
       '<div class="shc-val" style="color:' + (meta.color || 'var(--mui-palette-primary-main)') + ';">' + escHtml(meta.val) + '</div>' +
       (meta.sub ? '<div class="shc-sub">' + escHtml(meta.sub) + '</div>' : '') +
@@ -1007,10 +1007,10 @@
     var list = CFG.pillars || [];
     if (!tabs || !proof || !list.length) return;
     tabs.innerHTML = list.map(function (p, i) {
-      return '<button class="pillar-tab' + (i === state.pillar ? ' active' : '') + '" data-p="' + i + '" type="button">' +
-        '<div class="pillar-k">' + escHtml(p.k) + '</div>' +
-        '<div class="pillar-t">' + escHtml(p.t) + '</div>' +
-        '<div class="pillar-m">' + escHtml(p.m) + '</div>' +
+      return '<button class="pillar-btn' + (i === state.pillar ? ' active' : '') + '" data-p="' + i + '" type="button">' +
+        '<div class="pillar-btn-k">' + escHtml(p.k) + '</div>' +
+        '<div class="pillar-btn-t">' + escHtml(p.t) + '</div>' +
+        '<div class="pillar-btn-m">' + escHtml(p.m) + '</div>' +
       '</button>';
     }).join('');
     proof.innerHTML = list[state.pillar].body;
@@ -1053,7 +1053,7 @@
       '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.ni) + '</td>' +
       '<td style="text-align:right; font-family:var(--font-mono);">' + fmtPct(CUM_TOTAL.nim_pct, 1) + '</td>' +
       '<td style="text-align:right; font-family:var(--font-mono);">—</td>' +
-      '<td style="text-align:right; font-family:var(--font-mono);">' + (CUM_TOTAL.fcf ? fmtB(CUM_TOTAL.fcf) : '—') + '</td>' +
+      '<td style="text-align:right; font-family:var(--font-mono);">' + (CUM_TOTAL.fcf != null ? fmtB(CUM_TOTAL.fcf) : '—') + '</td>' +
     '</tr></tbody>';
     tbl.innerHTML = html;
   }
@@ -1103,9 +1103,9 @@
     var sk = document.getElementById('simKpis');
     if (sk) {
       sk.innerHTML =
-        '<div class="sim-kpi"><div class="sim-kpi-k">期末含回购总值</div><div class="sim-kpi-v" style="color:var(--mui-palette-primary-main);">$' + Math.round(endBoost).toLocaleString('en-US') + '</div></div>' +
-        '<div class="sim-kpi"><div class="sim-kpi-k">纯内生盈利终值</div><div class="sim-kpi-v" style="color:var(--mui-palette-secondary-main);">$' + Math.round(endBase).toLocaleString('en-US') + '</div></div>' +
-        '<div class="sim-kpi"><div class="sim-kpi-k">回购缩股超额增益</div><div class="sim-kpi-v">+$' + Math.round(extra).toLocaleString('en-US') + ' (' + (endBoost / P).toFixed(2) + '×)</div></div>';
+        '<div class="sim-kpi focal"><div class="sim-kpi-l">期末含回购总值</div><div class="sim-kpi-v">$' + Math.round(endBoost).toLocaleString('en-US') + '</div></div>' +
+        '<div class="sim-kpi"><div class="sim-kpi-l">纯内生盈利终值</div><div class="sim-kpi-v" style="color:var(--mui-palette-secondary-main);">$' + Math.round(endBase).toLocaleString('en-US') + '</div></div>' +
+        '<div class="sim-kpi"><div class="sim-kpi-l">回购缩股超额增益</div><div class="sim-kpi-v">+$' + Math.round(extra).toLocaleString('en-US') + ' (' + (endBoost / P).toFixed(2) + '×)</div></div>';
     }
   }
 
@@ -1279,6 +1279,8 @@
       btn.classList.add('active');
     }
     document.body.classList.remove('drawer-open', 'portal-detail-drawer');
+    var sb = document.getElementById('muiSidebar');
+    if (sb) sb.classList.remove('open');
     var bd = document.getElementById('drawerBackdrop');
     if (bd) bd.classList.remove('open');
   };

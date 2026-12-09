@@ -2597,16 +2597,126 @@ html[data-theme="dark"] #sec-00 .hero-title {
   -webkit-text-fill-color: transparent;
 }
 
-/* Offset sticky sidebar & scroll targets beneath unified #anan-site-header */
+/* Offset sticky sidebar & scroll targets beneath unified #anan-site-header (desktop only) */
 .docs-shell {
   padding-top: 18px !important;
 }
-.mui-sidebar {
-  top: 84px !important;
-  max-height: calc(100vh - 100px) !important;
+@media (min-width: 1081px) {
+  .mui-sidebar {
+    top: 84px !important;
+    max-height: calc(100vh - 100px) !important;
+  }
 }
 .section {
   scroll-margin-top: 90px;
+}
+
+/* Polished Material UI Pillar Cards (Ch02) */
+.pillar-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.pillar-btn,
+.pillar-tab {
+  appearance: none;
+  -webkit-appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 4px;
+  text-align: left;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  background: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+.pillar-btn:hover,
+.pillar-tab:hover {
+  border-color: var(--mui-palette-primary-border);
+  transform: translateY(-1px);
+  box-shadow: var(--mui-shadows-4);
+}
+.pillar-btn.active,
+.pillar-tab.active {
+  border-color: var(--mui-palette-primary-main);
+  background: var(--mui-palette-primary-tint);
+  box-shadow: 0 0 0 1px var(--mui-palette-primary-border), var(--shadow-card);
+}
+.pillar-btn-k,
+.pillar-k {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--mui-palette-primary-main);
+  line-height: 1.3;
+}
+.pillar-btn-t,
+.pillar-t {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--mui-palette-text-primary);
+  line-height: 1.4;
+}
+.pillar-btn-m,
+.pillar-m {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--mui-palette-text-secondary);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+.pillar-proof {
+  background: var(--bg-paper);
+  border: 1px solid var(--border-subtle);
+  border-left: 3.5px solid var(--mui-palette-primary-main);
+  border-radius: 12px;
+  padding: 15px 18px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--mui-palette-text-primary);
+  box-shadow: var(--shadow-card);
+}
+
+/* Prevent CSS Grid children & tables/SVGs from blowing out mobile cards */
+.page-shell,
+.hero-grid > *,
+.split-7-5 > *,
+.grid-2 > *,
+.grid-4 > *,
+.breakdowns-grid > *,
+.sec-grid > *,
+.pillar-tabs > *,
+.era-grid > *,
+.sim-kpis > * {
+  min-width: 0;
+}
+.card,
+.ledger-card,
+.sankey-panel,
+.table-wrap,
+.svg-box {
+  min-width: 0;
+  max-width: 100%;
+}
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+#radarChart svg {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
 }
 
 /* Monograph inline utility strip (Active Period + Quick Jump + Print/Export) */
@@ -2702,11 +2812,48 @@ html[data-mui-color-scheme="dark"] .mui-sidebar #companySubfolderHub a.active {
   color: #0b1120 !important;
 }
 
-/* Mobile drawer compatibility with site-header.js sidebarToggleBtn */
+/* Mobile & Tablet Responsive Overrides (<= 1080px / <= 720px) */
 @media (max-width: 1080px) {
-  body.portal-detail-drawer .mui-sidebar,
-  .mui-sidebar.open {
+  .hero-grid,
+  .split-7-5 {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .grid-4,
+  .breakdowns-grid,
+  .sec-grid,
+  .pillar-tabs,
+  .era-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+  #muiSidebar.mui-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: min(312px, 86vw) !important;
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow-y: auto !important;
+    z-index: 1400 !important;
+    padding: 16px 14px 32px !important;
+    background: var(--bg-canvas) !important;
+    border-right: 1px solid var(--border-subtle) !important;
+    transform: translateX(-108%) !important;
+    visibility: hidden !important;
+    transition: transform 0.24s ease, visibility 0.24s ease !important;
+  }
+  body.portal-detail-drawer #muiSidebar.mui-sidebar,
+  body.drawer-open #muiSidebar.mui-sidebar,
+  #muiSidebar.mui-sidebar.open {
     transform: translateX(0) !important;
+    visibility: visible !important;
+  }
+  body.portal-detail-drawer #drawerBackdrop,
+  body.drawer-open #drawerBackdrop {
+    display: block !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    z-index: 1350 !important;
   }
   .monograph-toolbar .quick-search-wrap {
     width: 100%;
@@ -2714,12 +2861,79 @@ html[data-mui-color-scheme="dark"] .mui-sidebar #companySubfolderHub a.active {
   }
 }
 @media (max-width: 720px) {
+  .docs-shell {
+    padding: 12px 10px calc(48px + env(safe-area-inset-bottom)) !important;
+  }
+  .page-shell {
+    padding: 0 !important;
+    width: 100% !important;
+  }
+  .card {
+    padding: 14px 13px !important;
+  }
+  .hero-grid,
+  .split-7-5,
+  .grid-2,
+  .grid-4,
+  .breakdowns-grid,
+  .sec-grid,
+  .pillar-tabs,
+  .sim-kpis,
+  .era-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .grade-summary-box {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+  .grade-summary-box > div {
+    max-width: none !important;
+  }
+  .sec-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .chart-controls {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .tab-group {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .tab-btn {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 7px 9px;
+    font-size: 11.5px;
+    line-height: 1.3;
+    white-space: normal;
+    text-align: center;
+  }
+  #simChart svg {
+    min-width: 0 !important;
+    width: 100% !important;
+    height: auto;
+  }
+  #subscoreTable {
+    min-width: 440px;
+  }
   .monograph-toolbar {
     padding: 10px 12px;
   }
+  .monograph-toolbar-right {
+    width: 100%;
+  }
   .monograph-toolbar .quick-search-wrap {
     display: block !important;
-    width: 100%;
+    flex: 1 1 160px;
+    width: auto;
     max-width: none;
   }
 }
