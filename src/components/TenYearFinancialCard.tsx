@@ -56,18 +56,33 @@ export const TenYearFinancialCard: React.FC<TenYearFinancialCardProps> = ({ hub,
                 {isEn ? hub.enName : hub.zhName}
               </Typography>
             </Stack>
-            <Chip
-              label={`${isEn ? 'Grade' : '评级'} ${hub.grade}`}
-              size="small"
-              color="secondary"
-              sx={{
-                fontFamily: FONT_MONO,
-                fontSize: '0.7rem',
-                height: 22,
-                borderRadius: '6px',
-                flexShrink: 0,
-              }}
-            />
+            <Stack direction="row" spacing={0.6} sx={{ alignItems: 'center', flexShrink: 0 }}>
+              <Chip
+                label={isEn ? '10Y Fin' : '十年财报'}
+                size="small"
+                color="primary"
+                variant="outlined"
+                sx={{
+                  fontFamily: FONT_MONO,
+                  fontSize: '0.67rem',
+                  fontWeight: 700,
+                  height: 22,
+                  borderRadius: '6px',
+                  bgcolor: 'rgba(0, 115, 230, 0.08)',
+                }}
+              />
+              <Chip
+                label={`${isEn ? 'Grade' : '评级'} ${hub.grade}`}
+                size="small"
+                color="secondary"
+                sx={{
+                  fontFamily: FONT_MONO,
+                  fontSize: '0.7rem',
+                  height: 22,
+                  borderRadius: '6px',
+                }}
+              />
+            </Stack>
           </Box>
 
           <Typography variant="caption" color="text.secondary" sx={{ fontFamily: FONT_MONO }}>

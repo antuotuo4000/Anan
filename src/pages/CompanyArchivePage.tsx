@@ -24,6 +24,7 @@ import { FONT_MONO } from '../theme';
 
 interface EntityOption extends CatalogEntity {
   reportCount: number;
+  hasTenYear: boolean;
 }
 
 function readCompanyFromUrl(): string {
@@ -46,10 +47,19 @@ export const CompanyArchivePage: React.FC = () => {
 
   const entityOptions = useMemo<EntityOption[]>(() => {
     const counts = new Map<string, number>();
-    catalog.reports.forEach((r) => counts.set(r.entity, (counts.get(r.entity) ?? 0) + 1));
+    const has10Y = new Set<string>();
+    catalog.reports.forEach((r) => {
+      counts.set(r.entity, (counts.get(r.entity) ?? 0) + 1);
+      if (MONOGRAPH_CARDS_BY_FILE[r.file]) has10Y.add(r.entity);
+    });
     return catalog.entities
-      .map((e) => ({ ...e, reportCount: counts.get(e.id) ?? 0 }))
-      .filter((e) => e.reportCount > 0);
+      .map((e) => ({
+        ...e,
+        reportCount: counts.get(e.id) ?? 0,
+        hasTenYear: has10Y.has(e.id),
+      }))
+      .filter((e) => e.reportCount > 0)
+      .sort((a, b) => Number(b.hasTenYear) - Number(a.hasTenYear));
   }, [catalog]);
 
   const currentEntity = useMemo(
@@ -140,9 +150,10 @@ export const CompanyArchivePage: React.FC = () => {
             filterOptions={(options, state) => {
               const q = state.inputValue.trim().toLowerCase();
               if (!q) return options;
-              return options.filter((o) =>
-                `${o.ticker} ${o.zh} ${o.en} ${o.sub} ${o.id}`.toLowerCase().includes(q)
-              );
+              return options.filter((o) => {
+                const tagKw = o.hasTenYear ? ' 十年财报 10年财报 10y financials' : '';
+                return `${o.ticker} ${o.zh} ${o.en} ${o.sub} ${o.id}${tagKw}`.toLowerCase().includes(q);
+              });
             }}
             renderOption={(props, option) => {
               const { key, ...rest } = props;
@@ -155,7 +166,7 @@ export const CompanyArchivePage: React.FC = () => {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    gap: 1.5,
+                    gap: 1,
                     py: 0.9,
                   }}
                 >
@@ -185,13 +196,34 @@ export const CompanyArchivePage: React.FC = () => {
                       </Typography>
                     </Box>
                   </Stack>
-                  <Typography
-                    variant="caption"
-                    color="text.disabled"
-                    sx={{ fontFamily: FONT_MONO, fontWeight: 600, flexShrink: 0 }}
-                  >
-                    {option.reportCount} {isEn ? 'docs' : '篇'}
-                  </Typography>
+                  <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center', flexShrink: 0 }}>
+                    {option.hasTenYear && (
+                      <Box
+                        component="span"
+                        sx={{
+                          px: 0.65,
+                          py: 0.15,
+                          borderRadius: '5px',
+                          bgcolor: 'rgba(0, 115, 230, 0.12)',
+                          border: '1px solid rgba(0, 115, 230, 0.28)',
+                          color: 'primary.main',
+                          fontFamily: FONT_MONO,
+                          fontWeight: 700,
+                          fontSize: '0.64rem',
+                          lineHeight: 1.35,
+                        }}
+                      >
+                        {isEn ? '10Y Fin' : '十年财报'}
+                      </Box>
+                    )}
+                    <Typography
+                      variant="caption"
+                      color="text.disabled"
+                      sx={{ fontFamily: FONT_MONO, fontWeight: 600 }}
+                    >
+                      {option.reportCount} {isEn ? 'docs' : '篇'}
+                    </Typography>
+                  </Stack>
                 </Box>
               );
             }}

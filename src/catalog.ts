@@ -47,7 +47,8 @@ export function getCatalog(): ReportsCatalog {
 
 export function isTenYearFinancialHub(report: CatalogReport): boolean {
   if (!report.cats.includes('fin')) return false;
-  return /近十年|十年.*季度|10年.*季度|财报全景|财务专论|财务中枢|年度财报深度分析.*中枢/i.test(
+  if (/2026\s*Q3\s*财报全景/i.test(report.zhTitle)) return false;
+  return /近十年|十年.*季|10年.*季|财报全景|财务专论|财务中枢|年度财报深度分析.*中枢/i.test(
     report.zhTitle
   );
 }

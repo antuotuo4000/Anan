@@ -65,11 +65,13 @@ export const BlocksPage: React.FC = () => {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = catalog.reports.filter((r) => {
+      const is10Y = Boolean(MONOGRAPH_CARDS_BY_FILE[r.file]);
       if (selectedCat !== 'all' && !r.cats.includes(selectedCat)) return false;
-      if (onlyTenYear && !MONOGRAPH_CARDS_BY_FILE[r.file] && !isTenYearFinancialHub(r)) return false;
+      if (onlyTenYear && !is10Y) return false;
       if (!q) return true;
       const ent = entityMap.get(r.entity);
-      const hay = `${r.zhTitle} ${r.enTitle} ${r.file} ${ent?.zh ?? ''} ${ent?.en ?? ''} ${ent?.ticker ?? ''}`.toLowerCase();
+      const tagKw = is10Y ? ' 十年财报 10年财报 10y financials monograph' : '';
+      const hay = `${r.zhTitle} ${r.enTitle} ${r.file} ${ent?.zh ?? ''} ${ent?.en ?? ''} ${ent?.ticker ?? ''}${tagKw}`.toLowerCase();
       return hay.includes(q);
     });
     // Sort flagship hubs first, then all remaining 71 ten-year monographs, then other reports
@@ -87,7 +89,7 @@ export const BlocksPage: React.FC = () => {
   }, [catalog.reports, selectedCat, onlyTenYear, query, entityMap]);
 
   const tenYearTotal = useMemo(
-    () => catalog.reports.filter((r) => Boolean(MONOGRAPH_CARDS_BY_FILE[r.file]) || isTenYearFinancialHub(r)).length,
+    () => catalog.reports.filter((r) => Boolean(MONOGRAPH_CARDS_BY_FILE[r.file])).length,
     [catalog.reports]
   );
 

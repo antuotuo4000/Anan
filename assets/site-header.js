@@ -764,6 +764,24 @@
       { zh: '研报库 · 全部研究分类与公司/名人模块', en: 'Research Blocks · All Categories & Entities', sub: 'blocks.html', kw: 'blocks 研报库 分类 公司 巴菲特 芒格 格雷厄姆 段永平 李录 林奇 马斯克', href: base + 'blocks.html' }
     ];
 
+    var TEN_YEAR_FILES = {
+      'drv_aapl_08.html':1,'drv_abt_07.html':1,'drv_adea_05.html':1,'drv_amat_07.html':1,'drv_amgn_05.html':1,
+      'drv_ant_08.html':1,'drv_arm_07.html':1,'drv_asml_07.html':1,'drv_asx_03.html':1,'drv_avgo_06.html':1,
+      'drv_birk_08.html':1,'drv_bit_03.html':1,'drv_brk_03.html':1,'drv_cbrs_03.html':1,'drv_ccoey_02.html':1,
+      'drv_cdns_03.html':1,'drv_chubb_03.html':1,'drv_chwy_06.html':1,'drv_cost_03.html':1,'drv_crcl_06.html':1,
+      'drv_crdo_02.html':1,'drv_crox_02.html':1,'drv_crwv_03.html':1,'drv_csco_03.html':1,'drv_cvs_03.html':1,
+      'drv_deck_02.html':1,'drv_google_12.html':1,'drv_grvy_03.html':1,'drv_ibm_02.html':1,'drv_intel_03.html':1,
+      'drv_jnj_03.html':1,'drv_klac_03.html':1,'drv_ko_02.html':1,'drv_len_03.html':1,'drv_lite_03.html':1,
+      'drv_lrcx_02.html':1,'drv_mcd_03.html':1,'drv_mchp_03.html':1,'drv_meituan_19.html':1,'drv_meta_13.html':1,
+      'drv_moutai_07.html':1,'drv_mrvl_03.html':1,'drv_msft_11.html':1,'drv_msft_12.html':1,'drv_nflx_11.html':1,
+      'drv_ntdoy_04.html':1,'drv_nvda_05.html':1,'drv_nxpi_02.html':1,'drv_on_06.html':1,'drv_onsemi_02.html':1,
+      'drv_orcl_06.html':1,'drv_pg_02.html':1,'drv_pm_03.html':1,'drv_rblx_09.html':1,'drv_rklb_13.html':1,
+      'drv_skhy_02.html':1,'drv_smfg_03.html':1,'drv_sndk_03.html':1,'drv_snps_03.html':1,'drv_sony_03.html':1,
+      'drv_stx_02.html':1,'drv_telwy_03.html':1,'drv_tem_03.html':1,'drv_ter_02.html':1,'drv_tsla_07.html':1,
+      'drv_tsmc_03.html':1,'drv_ttwo_16.html':1,'drv_txn_02.html':1,'drv_ui_07.html':1,'drv_vrsn_07.html':1,
+      'drv_wdc_07.html':1
+    };
+
     function getSearchItems() {
       var cat = window.ANAN_REPORTS_CATALOG;
       if (cat && Array.isArray(cat.reports) && cat.reports.length) {
@@ -771,15 +789,17 @@
         (cat.entities || []).forEach(function (e) { entityMap[e.id] = e; });
         var list = cat.reports.map(function (r) {
           var ent = entityMap[r.entity] || {};
+          var is10Y = !!TEN_YEAR_FILES[r.file];
           return {
             zh: r.zhTitle,
             en: r.enTitle,
-            sub: (ent.zh || r.entity) + ' · ' + r.file,
-            kw: (ent.zh || '') + ' ' + (ent.en || '') + ' ' + (ent.ticker || '') + ' ' + r.entity + ' ' + r.file,
-            href: base + 'reports/' + r.file
+            sub: (ent.ticker ? ent.ticker + ' · ' : '') + (ent.zh || r.entity) + ' · ' + r.file,
+            kw: (ent.zh || '') + ' ' + (ent.en || '') + ' ' + (ent.ticker || '') + ' ' + r.entity + ' ' + r.file + (is10Y ? ' 十年财报 10年财报 10y financials' : ''),
+            href: base + 'reports/' + r.file,
+            is10Y: is10Y
           };
         });
-        list.push({ zh: '研报库 · 全部研究分类与公司/名人模块', en: 'Research Blocks · All Categories & Entities', sub: 'blocks.html', kw: 'blocks 研报库', href: base + 'blocks.html' });
+        list.push({ zh: '研报库 · 全部研究分类与公司/名人模块', en: 'Research Blocks · All Categories & Entities', sub: 'blocks.html', kw: 'blocks 研报库', href: base + 'blocks.html', is10Y: false });
         return list;
       }
       return FALLBACK_ITEMS;
@@ -829,13 +849,17 @@
 
       var items = getSearchItems();
       var hits = items.filter(function (it) {
-        if (!term) return true;
+        if (!term) return it.is10Y;
         return (it.zh + ' ' + it.en + ' ' + it.kw + ' ' + it.sub).toLowerCase().indexOf(term) !== -1;
+      }).sort(function (a, b) {
+        return (b.is10Y ? 1 : 0) - (a.is10Y ? 1 : 0);
       }).slice(0, term ? 30 : 12);
       if (hits.length) {
-        html += '<div class="sh-cmd-group">' + (en ? 'Uploaded Reports' : '已上传研报与导航') + '</div>';
+        html += '<div class="sh-cmd-group">' + (term ? (en ? 'Matching Reports' : '匹配研报与导航') : (en ? '10-Year Financial Monographs' : '十年财报全景中枢')) + '</div>';
         html += hits.map(function (it) {
-          return '<a class="sh-cmd-item" href="' + it.href + '"><span>' + (en ? it.en : it.zh) + '<small>' + it.sub + '</small></span>' + ARROW_NE + '</a>';
+          var badge = it.is10Y ? '<span class="sh-tag-10y">' + (en ? '10Y Fin' : '十年财报') + '</span>' : '';
+          var cls = it.is10Y ? 'sh-cmd-item sh-cmd-item-10y' : 'sh-cmd-item';
+          return '<a class="' + cls + '" href="' + it.href + '"><span class="sh-cmd-main">' + (en ? it.en : it.zh) + '<small>' + it.sub + '</small></span><span class="sh-cmd-right">' + badge + ARROW_NE + '</span></a>';
         }).join('');
       }
 

@@ -17,8 +17,9 @@ import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import AssessmentOutlinedIcon from '@mui/icons-material/AssessmentOutlined';
 import BusinessOutlinedIcon from '@mui/icons-material/BusinessOutlined';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
-import { getCatalog, isTenYearFinancialHub } from '../catalog';
+import { getCatalog } from '../catalog';
 import { useAppState } from '../context/AppStateContext';
+import { MONOGRAPH_CARDS_BY_FILE } from '../monographCardsData';
 import { FONT_MONO } from '../theme';
 
 export const CommandSearchDialog: React.FC = () => {
@@ -44,28 +45,46 @@ export const CommandSearchDialog: React.FC = () => {
     return m;
   }, [catalog.entities]);
 
+  const entitiesWithTenYear = useMemo(() => {
+    const s = new Set<string>();
+    catalog.reports.forEach((r) => {
+      if (MONOGRAPH_CARDS_BY_FILE[r.file]) s.add(r.entity);
+    });
+    return s;
+  }, [catalog.reports]);
+
+  const tenYearCount = useMemo(
+    () => catalog.reports.filter((r) => Boolean(MONOGRAPH_CARDS_BY_FILE[r.file])).length,
+    [catalog.reports]
+  );
+
   const { matchedEntities, matchedReports } = useMemo(() => {
     const q = query.trim().toLowerCase();
     const ents = catalog.entities
       .filter((e) => {
         if (!q) return true;
-        return `${e.id} ${e.ticker} ${e.zh} ${e.en} ${e.sub}`.toLowerCase().includes(q);
+        const tagKw = entitiesWithTenYear.has(e.id) ? ' 十年财报 10年财报 10y financials' : '';
+        return `${e.id} ${e.ticker} ${e.zh} ${e.en} ${e.sub}${tagKw}`.toLowerCase().includes(q);
       })
+      .sort((a, b) => Number(entitiesWithTenYear.has(b.id)) - Number(entitiesWithTenYear.has(a.id)))
       .slice(0, quickFilter === 'entity' ? 24 : 8);
 
     const reps = catalog.reports
       .filter((r) => {
-        if (quickFilter === '10y' && !isTenYearFinancialHub(r)) return false;
+        const is10Y = Boolean(MONOGRAPH_CARDS_BY_FILE[r.file]);
+        if (quickFilter === '10y' && !is10Y) return false;
         if (quickFilter === 'entity') return false;
-        if (!q) return isTenYearFinancialHub(r);
+        if (!q) return is10Y;
         const ent = entityMap.get(r.entity);
-        const hay = `${r.zhTitle} ${r.enTitle} ${r.file} ${ent?.zh ?? ''} ${ent?.en ?? ''} ${ent?.ticker ?? ''}`.toLowerCase();
+        const tagKw = is10Y ? ' 十年财报 10年财报 10y financials monograph' : '';
+        const hay = `${r.zhTitle} ${r.enTitle} ${r.file} ${ent?.zh ?? ''} ${ent?.en ?? ''} ${ent?.ticker ?? ''}${tagKw}`.toLowerCase();
         return hay.includes(q);
       })
+      .sort((a, b) => Number(Boolean(MONOGRAPH_CARDS_BY_FILE[b.file])) - Number(Boolean(MONOGRAPH_CARDS_BY_FILE[a.file])))
       .slice(0, 24);
 
     return { matchedEntities: ents, matchedReports: reps };
-  }, [catalog, entityMap, query, quickFilter]);
+  }, [catalog, entityMap, entitiesWithTenYear, query, quickFilter]);
 
   return (
     <Dialog
@@ -125,7 +144,7 @@ export const CommandSearchDialog: React.FC = () => {
           />
           <Chip
             icon={<AssessmentOutlinedIcon />}
-            label={isEn ? '10Y Financial Hubs' : '十年财报中枢'}
+            label={isEn ? `10Y Financial Hubs (${tenYearCount})` : `十年财报中枢 (${tenYearCount})`}
             size="small"
             color={quickFilter === '10y' ? 'primary' : 'default'}
             variant={quickFilter === '10y' ? 'filled' : 'outlined'}
@@ -159,18 +178,43 @@ export const CommandSearchDialog: React.FC = () => {
               {isEn ? 'Companies & Masters' : '公司与投资人档案'}
             </Typography>
             <Stack direction="row" spacing={0.8} useFlexGap sx={{ mt: 1, px: 0.5, flexWrap: 'wrap' }}>
-              {matchedEntities.map((ent) => (
-                <Chip
-                  key={ent.id}
-                  component="a"
-                  clickable
-                  href={`./google-executives.html?company=${encodeURIComponent(ent.id)}`}
-                  label={`${ent.ticker} · ${isEn ? ent.en : ent.zh}`}
-                  size="small"
-                  variant="outlined"
-                  sx={{ borderRadius: '8px', fontFamily: FONT_MONO, fontSize: '0.75rem' }}
-                />
-              ))}
+              {matchedEntities.map((ent) => {
+                const has10Y = entitiesWithTenYear.has(ent.id);
+                return (
+                  <Chip
+                    key={ent.id}
+                    component="a"
+                    clickable
+                    href={`./google-executives.html?company=${encodeURIComponent(ent.id)}`}
+                    label={
+                      <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.6 }}>
+                        <span>{`${ent.ticker} · ${isEn ? ent.en : ent.zh}`}</span>
+                        {has10Y && (
+                          <Box
+                            component="span"
+                            sx={{
+                              px: 0.55,
+                              py: 0.05,
+                              borderRadius: '4px',
+                              bgcolor: 'rgba(0, 115, 230, 0.12)',
+                              color: 'primary.main',
+                              fontSize: '0.62rem',
+                              fontWeight: 700,
+                              lineHeight: 1.35,
+                            }}
+                          >
+                            {isEn ? '10Y' : '十年财报'}
+                          </Box>
+                        )}
+                      </Box>
+                    }
+                    size="small"
+                    color={has10Y ? 'primary' : 'default'}
+                    variant="outlined"
+                    sx={{ borderRadius: '8px', fontFamily: FONT_MONO, fontSize: '0.75rem' }}
+                  />
+                );
+              })}
             </Stack>
           </Box>
         )}
@@ -202,26 +246,55 @@ export const CommandSearchDialog: React.FC = () => {
             </Typography>
             {matchedReports.map((rep) => {
               const ent = entityMap.get(rep.entity);
-              const is10Y = isTenYearFinancialHub(rep);
+              const monoHub = MONOGRAPH_CARDS_BY_FILE[rep.file];
+              const is10Y = Boolean(monoHub);
               return (
                 <ListItemButton
                   key={rep.file}
                   component="a"
                   href={`./reports/${rep.file}`}
-                  sx={{ borderRadius: '10px', mb: 0.4 }}
+                  sx={(theme) => ({
+                    borderRadius: '10px',
+                    mb: 0.5,
+                    ...(is10Y
+                      ? {
+                          bgcolor: 'rgba(0, 115, 230, 0.045)',
+                          border: '1px solid rgba(0, 115, 230, 0.16)',
+                          ...theme.applyStyles('dark', {
+                            bgcolor: 'rgba(51, 153, 255, 0.08)',
+                            borderColor: 'rgba(51, 153, 255, 0.24)',
+                          }),
+                        }
+                      : {}),
+                  })}
                 >
                   <Box sx={{ mr: 1.5, color: is10Y ? 'primary.main' : 'text.secondary', display: 'flex' }}>
                     {is10Y ? <AssessmentOutlinedIcon fontSize="small" /> : <ArticleOutlinedIcon fontSize="small" />}
                   </Box>
                   <ListItemText
                     primary={isEn && rep.enTitle ? rep.enTitle : rep.zhTitle}
-                    secondary={`${ent?.ticker ?? rep.entity.toUpperCase()} · ${isEn ? ent?.en ?? '' : ent?.zh ?? ''}`}
+                    secondary={`${ent?.ticker ?? rep.entity.toUpperCase()} · ${isEn ? ent?.en ?? '' : ent?.zh ?? ''}${monoHub ? ` · ${monoHub.period}` : ''}`}
                     slotProps={{
-                      primary: { sx: { fontSize: '0.86rem', fontWeight: 600 }, noWrap: true },
-                      secondary: { sx: { fontSize: '0.74rem', fontFamily: FONT_MONO } },
+                      primary: { sx: { fontSize: '0.86rem', fontWeight: is10Y ? 700 : 600 }, noWrap: true },
+                      secondary: { sx: { fontSize: '0.74rem', fontFamily: FONT_MONO }, noWrap: true },
                     }}
                   />
-                  <OpenInNewIcon sx={{ fontSize: 15, color: 'text.disabled', ml: 1 }} />
+                  {is10Y && (
+                    <Chip
+                      label={isEn ? '10Y Financials' : '十年财报'}
+                      size="small"
+                      color="primary"
+                      sx={{
+                        ml: 1,
+                        height: 20,
+                        fontSize: '0.67rem',
+                        fontWeight: 700,
+                        borderRadius: '6px',
+                        flexShrink: 0,
+                      }}
+                    />
+                  )}
+                  <OpenInNewIcon sx={{ fontSize: 15, color: 'text.disabled', ml: 0.75, flexShrink: 0 }} />
                 </ListItemButton>
               );
             })}
