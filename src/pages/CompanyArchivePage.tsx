@@ -6,16 +6,16 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardActionArea from '@mui/material/CardActionArea';
 import Grid from '@mui/material/Grid';
-import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Breadcrumbs from '@mui/material/Breadcrumbs';
 import Link from '@mui/material/Link';
 import Button from '@mui/material/Button';
 import AssessmentOutlinedIcon from '@mui/icons-material/AssessmentOutlined';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
-import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import { getCatalog, isTenYearFinancialHub } from '../catalog';
 import { useAppState } from '../context/AppStateContext';
+import { TenYearFinancialCard } from '../components/TenYearFinancialCard';
+import { MONOGRAPH_CARDS_BY_FILE } from '../monographCardsData';
 import { FONT_MONO } from '../theme';
 
 export const CompanyArchivePage: React.FC = () => {
@@ -39,7 +39,7 @@ export const CompanyArchivePage: React.FC = () => {
   }, [catalog.reports, currentEntity]);
 
   const tenYearHub = useMemo(
-    () => entityReports.find(isTenYearFinancialHub),
+    () => entityReports.find((r) => Boolean(MONOGRAPH_CARDS_BY_FILE[r.file]) || isTenYearFinancialHub(r)),
     [entityReports]
   );
 
@@ -118,9 +118,17 @@ export const CompanyArchivePage: React.FC = () => {
       </Card>
 
       {/* Reports Grid */}
-      <Grid container spacing={2.25}>
+      <Grid container spacing={2.5}>
         {entityReports.map((rep, idx) => {
-          const is10Y = isTenYearFinancialHub(rep);
+          const monoHub = MONOGRAPH_CARDS_BY_FILE[rep.file];
+          if (monoHub) {
+            return (
+              <Grid key={rep.file} size={{ xs: 12, sm: 6, md: 4 }}>
+                <TenYearFinancialCard hub={monoHub} isEn={isEn} />
+              </Grid>
+            );
+          }
+
           return (
             <Grid key={rep.file} size={{ xs: 12, sm: 6, md: 4 }}>
               <Card
@@ -128,7 +136,6 @@ export const CompanyArchivePage: React.FC = () => {
                   height: '100%',
                   display: 'flex',
                   flexDirection: 'column',
-                  borderColor: is10Y ? 'primary.main' : undefined,
                   '&:hover': {
                     borderColor: 'primary.main',
                     transform: 'translateY(-2px)',
@@ -142,20 +149,9 @@ export const CompanyArchivePage: React.FC = () => {
                   sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}
                 >
                   <CardContent sx={{ p: 2.25, flex: 1, display: 'flex', flexDirection: 'column', gap: 1.25 }}>
-                    <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
-                      <Typography variant="caption" sx={{ fontFamily: FONT_MONO, fontWeight: 700, color: 'text.disabled' }}>
-                        #{String(idx + 1).padStart(2, '0')}
-                      </Typography>
-                      {is10Y && (
-                        <Chip
-                          icon={<AutoAwesomeOutlinedIcon sx={{ fontSize: 13 }} />}
-                          label="MUI 新版"
-                          size="small"
-                          color="primary"
-                          sx={{ height: 20, fontSize: '0.66rem', fontFamily: FONT_MONO }}
-                        />
-                      )}
-                    </Stack>
+                    <Typography variant="caption" sx={{ fontFamily: FONT_MONO, fontWeight: 700, color: 'text.disabled' }}>
+                      #{String(idx + 1).padStart(2, '0')}
+                    </Typography>
 
                     <Typography
                       variant="subtitle2"

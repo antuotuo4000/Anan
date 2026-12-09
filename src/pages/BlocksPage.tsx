@@ -16,12 +16,13 @@ import SearchIcon from '@mui/icons-material/Search';
 import ClearIcon from '@mui/icons-material/Clear';
 import AssessmentOutlinedIcon from '@mui/icons-material/AssessmentOutlined';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
-import AutoAwesomeOutlinedIcon from '@mui/icons-material/AutoAwesomeOutlined';
 import { getCatalog, isTenYearFinancialHub, FLAGSHIP_FINANCIAL_HUBS } from '../catalog';
 import { useAppState } from '../context/AppStateContext';
+import { TenYearFinancialCard } from '../components/TenYearFinancialCard';
+import { MONOGRAPH_CARDS_BY_FILE } from '../monographCardsData';
 import { FONT_MONO } from '../theme';
 
-const REFACTORED_FILES = new Set(FLAGSHIP_FINANCIAL_HUBS.map((h) => h.file));
+const FLAGSHIP_ORDER = new Map(FLAGSHIP_FINANCIAL_HUBS.map((h, i) => [h.file, i]));
 
 export const BlocksPage: React.FC = () => {
   const { lang } = useAppState();
@@ -36,10 +37,10 @@ export const BlocksPage: React.FC = () => {
   const [selectedCat, setSelectedCat] = useState<string>(initialCat);
   const [onlyTenYear, setOnlyTenYear] = useState<boolean>(false);
   const [query, setQuery] = useState<string>('');
-  const [visibleCount, setVisibleCount] = useState<number>(48);
+  const [visibleCount, setVisibleCount] = useState<number>(initialCat === 'fin' ? 72 : 48);
 
   useEffect(() => {
-    setVisibleCount(48);
+    setVisibleCount(selectedCat === 'fin' || onlyTenYear ? 72 : 48);
     const url = new URL(window.location.href);
     if (selectedCat === 'all') {
       url.searchParams.delete('cat');
@@ -47,7 +48,7 @@ export const BlocksPage: React.FC = () => {
       url.searchParams.set('cat', selectedCat);
     }
     window.history.replaceState({}, '', url.toString());
-  }, [selectedCat]);
+  }, [selectedCat, onlyTenYear]);
 
   const entityMap = useMemo(() => {
     const m = new Map<string, (typeof catalog.entities)[number]>();
@@ -65,17 +66,20 @@ export const BlocksPage: React.FC = () => {
     const q = query.trim().toLowerCase();
     const list = catalog.reports.filter((r) => {
       if (selectedCat !== 'all' && !r.cats.includes(selectedCat)) return false;
-      if (onlyTenYear && !isTenYearFinancialHub(r)) return false;
+      if (onlyTenYear && !MONOGRAPH_CARDS_BY_FILE[r.file] && !isTenYearFinancialHub(r)) return false;
       if (!q) return true;
       const ent = entityMap.get(r.entity);
       const hay = `${r.zhTitle} ${r.enTitle} ${r.file} ${ent?.zh ?? ''} ${ent?.en ?? ''} ${ent?.ticker ?? ''}`.toLowerCase();
       return hay.includes(q);
     });
-    // Sort flagship refactored hubs first when browsing fin/10y
+    // Sort flagship hubs first, then all remaining 71 ten-year monographs, then other reports
     return list.sort((a, b) => {
-      const aFlag = REFACTORED_FILES.has(a.file) ? 1 : 0;
-      const bFlag = REFACTORED_FILES.has(b.file) ? 1 : 0;
-      if (aFlag !== bFlag) return bFlag - aFlag;
+      const aF = FLAGSHIP_ORDER.has(a.file) ? FLAGSHIP_ORDER.get(a.file)! : 999;
+      const bF = FLAGSHIP_ORDER.has(b.file) ? FLAGSHIP_ORDER.get(b.file)! : 999;
+      if (aF !== bF) return aF - bF;
+      const aMono = MONOGRAPH_CARDS_BY_FILE[a.file] ? 1 : 0;
+      const bMono = MONOGRAPH_CARDS_BY_FILE[b.file] ? 1 : 0;
+      if (aMono !== bMono) return bMono - aMono;
       const a10 = isTenYearFinancialHub(a) ? 1 : 0;
       const b10 = isTenYearFinancialHub(b) ? 1 : 0;
       return b10 - a10;
@@ -83,7 +87,7 @@ export const BlocksPage: React.FC = () => {
   }, [catalog.reports, selectedCat, onlyTenYear, query, entityMap]);
 
   const tenYearTotal = useMemo(
-    () => catalog.reports.filter(isTenYearFinancialHub).length,
+    () => catalog.reports.filter((r) => Boolean(MONOGRAPH_CARDS_BY_FILE[r.file]) || isTenYearFinancialHub(r)).length,
     [catalog.reports]
   );
 
@@ -116,7 +120,7 @@ export const BlocksPage: React.FC = () => {
           </Typography>
           <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 680 }}>
             {isEn
-              ? 'Filter across 6 research dimensions, 70+ ten-year quarterly SEC financial hubs, and 90+ companies & investors.'
+              ? 'Filter across 6 research dimensions, 71 ten-year quarterly SEC financial hubs, and 90+ companies & investors.'
               : '按 6 大研究维度与十年财报全景中枢即时检索全站研报，支持代码、公司与专题关键词筛选。'}
           </Typography>
 
@@ -196,11 +200,19 @@ export const BlocksPage: React.FC = () => {
       </Card>
 
       {/* Results Grid */}
-      <Grid container spacing={2.25}>
+      <Grid container spacing={2.5}>
         {filtered.slice(0, visibleCount).map((rep) => {
+          const monoHub = MONOGRAPH_CARDS_BY_FILE[rep.file];
+          if (monoHub) {
+            return (
+              <Grid key={rep.file} size={{ xs: 12, sm: 6, md: 4 }}>
+                <TenYearFinancialCard hub={monoHub} isEn={isEn} />
+              </Grid>
+            );
+          }
+
           const ent = entityMap.get(rep.entity);
           const is10Y = isTenYearFinancialHub(rep);
-          const isRefactored = REFACTORED_FILES.has(rep.file);
           return (
             <Grid key={rep.file} size={{ xs: 12, sm: 6, md: 4 }}>
               <Card
@@ -208,7 +220,6 @@ export const BlocksPage: React.FC = () => {
                   height: '100%',
                   display: 'flex',
                   flexDirection: 'column',
-                  borderColor: isRefactored ? 'primary.main' : undefined,
                   '&:hover': {
                     borderColor: 'primary.main',
                     transform: 'translateY(-2px)',
@@ -234,15 +245,6 @@ export const BlocksPage: React.FC = () => {
                           {isEn ? ent?.en : ent?.zh}
                         </Typography>
                       </Stack>
-                      {isRefactored && (
-                        <Chip
-                          icon={<AutoAwesomeOutlinedIcon sx={{ fontSize: 13 }} />}
-                          label="MUI 新版"
-                          size="small"
-                          color="primary"
-                          sx={{ height: 20, fontSize: '0.66rem', fontFamily: FONT_MONO, borderRadius: '6px' }}
-                        />
-                      )}
                     </Stack>
 
                     <Typography

@@ -4,14 +4,12 @@ import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import Card from '@mui/material/Card';
-import CardContent from '@mui/material/CardContent';
 import CardActionArea from '@mui/material/CardActionArea';
 import Grid from '@mui/material/Grid';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
-import Divider from '@mui/material/Divider';
 import Paper from '@mui/material/Paper';
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import AssessmentOutlinedIcon from '@mui/icons-material/AssessmentOutlined';
@@ -30,6 +28,8 @@ import {
   INVESTOR_ENTITY_IDS,
 } from '../catalog';
 import { useAppState } from '../context/AppStateContext';
+import { TenYearFinancialCard } from '../components/TenYearFinancialCard';
+import { MONOGRAPH_CARDS_BY_FILE } from '../monographCardsData';
 import { FONT_MONO } from '../theme';
 
 const HERO_PHRASES = {
@@ -93,7 +93,9 @@ export const HomePage: React.FC = () => {
   }, [catalog.entities]);
 
   const stats = useMemo(() => {
-    const tenYearCount = catalog.reports.filter(isTenYearFinancialHub).length;
+    const tenYearCount = catalog.reports.filter(
+      (r) => Boolean(MONOGRAPH_CARDS_BY_FILE[r.file]) || isTenYearFinancialHub(r)
+    ).length;
     return {
       totalReports: catalog.reports.length,
       totalEntities: catalog.entities.length,
@@ -106,7 +108,9 @@ export const HomePage: React.FC = () => {
     const matched = catalog.reports.filter((r) => r.cats.includes(activeCat));
     // Prioritize 10Y hubs when viewing fin
     if (activeCat === 'fin') {
-      const hubs = matched.filter(isTenYearFinancialHub);
+      const hubs = matched.filter(
+        (r) => Boolean(MONOGRAPH_CARDS_BY_FILE[r.file]) || isTenYearFinancialHub(r)
+      );
       return hubs.slice(0, 9);
     }
     return matched.slice(0, 9);
@@ -307,7 +311,7 @@ export const HomePage: React.FC = () => {
                 sx={{ fontFamily: FONT_MONO, fontSize: '0.68rem', height: 22, borderRadius: '6px' }}
               />
               <Typography variant="caption" color="text.secondary" sx={{ fontFamily: FONT_MONO }}>
-                6 FLAGSHIP SAMPLES READY
+                71 TEN-YEAR MONOGRAPHS LIVE
               </Typography>
             </Stack>
             <Typography variant="h2" sx={{ fontSize: { xs: '1.45rem', md: '1.8rem' } }}>
@@ -322,99 +326,14 @@ export const HomePage: React.FC = () => {
             endIcon={<ArrowForwardIcon />}
             size="small"
           >
-            {isEn ? 'All 70+ Financial Hubs' : '查看全部财报分析'}
+            {isEn ? 'All 71 Financial Hubs' : '查看全部 71 家财报分析'}
           </Button>
         </Box>
 
         <Grid container spacing={2.5}>
           {FLAGSHIP_FINANCIAL_HUBS.map((hub) => (
             <Grid key={hub.file} size={{ xs: 12, sm: 6, md: 4 }}>
-              <Card
-                sx={{
-                  height: '100%',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  '&:hover': {
-                    borderColor: 'primary.main',
-                    transform: 'translateY(-3px)',
-                    boxShadow: '0 12px 28px rgba(0, 115, 230, 0.14)',
-                  },
-                }}
-              >
-                <CardActionArea
-                  component="a"
-                  href={`./reports/${hub.file}`}
-                  sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'stretch', p: 0 }}
-                >
-                  <CardContent sx={{ p: 2.5, flex: 1, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
-                    <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
-                      <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
-                        <Box
-                          sx={{
-                            px: 1,
-                            py: 0.35,
-                            borderRadius: '7px',
-                            background: 'linear-gradient(135deg, #0073E6 0%, #0059B2 100%)',
-                            color: '#fff',
-                            fontFamily: FONT_MONO,
-                            fontWeight: 700,
-                            fontSize: '0.75rem',
-                          }}
-                        >
-                          {hub.ticker}
-                        </Box>
-                        <Typography variant="subtitle1" sx={{ fontWeight: 800 }}>
-                          {isEn ? hub.enName : hub.zhName}
-                        </Typography>
-                      </Stack>
-                      <Chip
-                        label={`评级 ${hub.grade}`}
-                        size="small"
-                        color="secondary"
-                        sx={{
-                          fontFamily: FONT_MONO,
-                          fontSize: '0.7rem',
-                          height: 22,
-                          borderRadius: '6px',
-                        }}
-                      />
-                    </Box>
-
-                    <Typography variant="caption" color="text.secondary" sx={{ fontFamily: FONT_MONO }}>
-                      {hub.period} · {hub.quartersLabel}
-                    </Typography>
-
-                    <Typography variant="body2" color="text.secondary" sx={{ lineHeight: 1.62, flex: 1 }}>
-                      {isEn ? hub.thesisEn : hub.thesisZh}
-                    </Typography>
-
-                    <Divider />
-
-                    <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap' }}>
-                      <Chip
-                        label={hub.rev10Y}
-                        size="small"
-                        variant="outlined"
-                        sx={{ fontFamily: FONT_MONO, fontSize: '0.7rem', height: 22, borderRadius: '6px' }}
-                      />
-                      <Chip
-                        label={hub.marginLabel}
-                        size="small"
-                        color="primary"
-                        variant="outlined"
-                        sx={{ fontFamily: FONT_MONO, fontSize: '0.7rem', height: 22, borderRadius: '6px' }}
-                      />
-                      <Chip
-                        label={hub.fcfLabel}
-                        size="small"
-                        color="secondary"
-                        variant="outlined"
-                        sx={{ fontFamily: FONT_MONO, fontSize: '0.7rem', height: 22, borderRadius: '6px' }}
-                      />
-                    </Stack>
-                  </CardContent>
-                </CardActionArea>
-              </Card>
+              <TenYearFinancialCard hub={MONOGRAPH_CARDS_BY_FILE[hub.file] ?? hub} isEn={isEn} />
             </Grid>
           ))}
         </Grid>
@@ -489,6 +408,14 @@ export const HomePage: React.FC = () => {
         <Box sx={{ p: { xs: 2, sm: 3 } }}>
           <Grid container spacing={2}>
             {activeCatReports.map((rep) => {
+              const monoHub = MONOGRAPH_CARDS_BY_FILE[rep.file];
+              if (monoHub) {
+                return (
+                  <Grid key={rep.file} size={{ xs: 12, sm: 6, md: 4 }}>
+                    <TenYearFinancialCard hub={monoHub} isEn={isEn} />
+                  </Grid>
+                );
+              }
               const ent = entityMap.get(rep.entity);
               return (
                 <Grid key={rep.file} size={{ xs: 12, sm: 6, md: 4 }}>
