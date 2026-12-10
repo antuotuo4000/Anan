@@ -3275,3 +3275,197 @@ html[data-theme="dark"] #radarChart text[fill="#0f172a"],
 html[data-mui-color-scheme="dark"] #radarChart text[fill="#0f172a"] {
   fill: #f1f5f9;
 }
+
+/* =========================================================================
+   UPGRADED MONOGRAPH ENGINE COMPONENTS (Period Bar, Ch03 Explorer, YoY Tags)
+   ========================================================================= */
+.period-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: var(--bg-subtle, var(--mui-palette-bg-subtle));
+  border: 1px solid var(--border-subtle, var(--mui-palette-divider));
+}
+.period-strip-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.period-strip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+  text-transform: uppercase;
+}
+.period-strip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--mui-palette-primary-tint);
+  color: var(--mui-palette-primary-main);
+  border: 1px solid var(--mui-palette-primary-border);
+}
+.period-fy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+.period-q-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--mui-palette-divider);
+}
+.period-q-hint {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-right: 4px;
+}
+.ps-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid var(--mui-palette-divider-strong);
+  background: var(--mui-palette-bg-paper);
+  color: var(--color-ink);
+  transition: all 0.15s ease;
+  cursor: pointer;
+}
+.ps-pill:hover {
+  border-color: var(--mui-palette-primary-main);
+  color: var(--mui-palette-primary-main);
+  background: var(--mui-palette-primary-tint);
+}
+.ps-pill.active {
+  background: var(--mui-palette-primary-main);
+  border-color: var(--mui-palette-primary-main);
+  color: #ffffff;
+}
+html[data-theme="dark"] .ps-pill.active,
+html[data-mui-color-scheme="dark"] .ps-pill.active {
+  color: #0b1120;
+}
+.ps-pill.ps-q {
+  font-size: 10.5px;
+  padding: 3px 8px;
+}
+.ps-pill.ps-ov {
+  background: var(--mui-palette-secondary-tint);
+  border-color: rgba(0, 137, 123, 0.34);
+  color: var(--mui-palette-secondary-main);
+}
+.ps-pill.ps-ov.active {
+  background: var(--mui-palette-secondary-main);
+  border-color: var(--mui-palette-secondary-main);
+  color: #ffffff;
+}
+
+/* Inline YoY micro-tags inside breakdowns & tables */
+.yoy-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.yoy-pos {
+  color: var(--mui-palette-secondary-main);
+  background: var(--mui-palette-secondary-tint);
+}
+.yoy-neg {
+  color: var(--mui-palette-error-main);
+  background: var(--mui-palette-error-tint);
+}
+
+/* Ch03 Multi-Tab Financial Ledger Controls */
+.ch3-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.ch3-coverage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--mui-palette-secondary-tint);
+  color: var(--mui-palette-secondary-main);
+  border: 1px solid rgba(0, 137, 123, 0.28);
+}
+.ed-table.is-quarterly {
+  font-size: 11.5px;
+}
+.ed-table.is-quarterly th,
+.ed-table.is-quarterly td {
+  padding: 6.5px 6px;
+  white-space: nowrap;
+}
+/* Spacious 2x2 layout for the 4 financial breakdown cards inside the 900px monograph shell so labels + YoY tags never clip */
+.page-shell .breakdowns-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.page-shell .breakdowns-grid .card {
+  padding: 15px 16px;
+}
+.page-shell .breakdowns-grid .kv-row {
+  font-size: 12px;
+  padding: 5.5px 0;
+}
+.page-shell .breakdowns-grid .kv-v {
+  font-size: 11.5px;
+}
+#annualTableWrap.is-scrollable {
+  max-height: 540px !important;
+  overflow: auto;
+}
+#annualTableWrap.is-scrollable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--mui-palette-bg-subtle);
+  box-shadow: inset 0 -1px 0 var(--mui-palette-divider-strong);
+}
+
+/* Dark mode Sankey hover card readability */
+html[data-theme="dark"] .sankey-hover-card,
+html[data-mui-color-scheme="dark"] .sankey-hover-card {
+  background: #141e30;
+  border-color: rgba(102, 178, 255, 0.28);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+}
+html[data-theme="dark"] .shc-desc,
+html[data-mui-color-scheme="dark"] .shc-desc {
+  color: #cbd5e1;
+}
+

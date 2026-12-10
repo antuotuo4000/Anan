@@ -81,13 +81,25 @@
     var div = sumOpt('div');
     var seg1 = sumOpt('seg1');
     var seg2 = sumOpt('seg2');
+    function sumRevWhere(k) {
+      var total = 0;
+      CUM_ANNUALS.forEach(function (r) {
+        if (typeof r[k] === 'number' && !isNaN(r[k]) && typeof r.rev === 'number' && !isNaN(r.rev)) {
+          total += r.rev;
+        }
+      });
+      return total;
+    }
+    var revGm = sumRevWhere('gm');
+    var revOp = sumRevWhere('op_inc');
+    var revNi = sumRevWhere('ni');
     return {
       id: 'overview',
       rev: rev, cos: cos, gm: gm, rd: rd, sga: sga, opex: (rd != null || sga != null) ? ((rd || 0) + (sga || 0)) : null, op_inc: op_inc, ni: ni,
       ocf: ocf, capex: capex, fcf: fcf, buy: buy, div: div, seg1: seg1, seg2: seg2,
-      gm_pct: (rev && gm != null) ? +((gm / rev) * 100).toFixed(2) : null,
-      opm_pct: (rev && op_inc != null) ? +((op_inc / rev) * 100).toFixed(2) : null,
-      nim_pct: (rev && ni != null) ? +((ni / rev) * 100).toFixed(2) : null
+      gm_pct: (revGm && gm != null) ? +((gm / revGm) * 100).toFixed(2) : null,
+      opm_pct: (revOp && op_inc != null) ? +((op_inc / revOp) * 100).toFixed(2) : null,
+      nim_pct: (revNi && ni != null) ? +((ni / revNi) * 100).toFixed(2) : null
     };
   })();
 
@@ -140,6 +152,7 @@
     mode: 'overview',
     ch1Gran: 'annual',
     ch1View: 'margin',
+    ch3Tab: 'annual',
     sf: 'all',
     pillar: 0,
     annualOpen: true,
@@ -169,7 +182,8 @@
     }
     if (Q_BY_ID[rec.id]) {
       var qi = rec._idx;
-      return qi >= 4 ? QUARTERS[qi - 4] : null;
+      var step = (QUARTERS.length <= 24 && String(rec.q || rec.id).indexOf('H') !== -1) ? 2 : 4;
+      return qi >= step ? QUARTERS[qi - step] : null;
     }
     return null;
   }
@@ -177,6 +191,12 @@
   function calcYoY(cur, prev) {
     if (cur === null || cur === undefined || prev === null || prev === undefined || !prev) return null;
     return +(((cur - prev) / Math.abs(prev)) * 100).toFixed(1);
+  }
+
+  function yoyBadgeHtml(v) {
+    if (v === null || v === undefined || isNaN(v)) return '';
+    var cls = v >= 0 ? 'yoy-pos' : 'yoy-neg';
+    return '<span class="yoy-tag ' + cls + '">' + (v >= 0 ? '+' : '') + Number(v).toFixed(1) + '%</span>';
   }
 
   function fmtYoYArrow(v) {
@@ -292,13 +312,30 @@
       var yoyRev = rec.yoy_rev !== undefined && rec.yoy_rev !== null ? rec.yoy_rev : calcYoY(rec.rev, prev && prev.rev);
       var yoyNi = calcYoY(rec.ni, prev && prev.ni);
       var yoyOp = calcYoY(rec.op_inc, prev && prev.op_inc);
+      var segSub = (rec.seg2 != null && rec.seg2 > 0 && rec.rev)
+        ? (CFG.seg2Label + ' ' + fmtB(rec.seg2) + '（占 ' + fmtPct((rec.seg2 / rec.rev) * 100, 1) + '）')
+        : (rec.end ? ('截止 ' + rec.end) : '合并口径总营收');
+      var opSubParts = [];
+      if (rec.rd != null && rec.rd > 0) opSubParts.push('R&D ' + fmtB(rec.rd));
+      if (rec.sga != null && rec.sga > 0) opSubParts.push('SG&A ' + fmtB(rec.sga));
+      var opSub = opSubParts.length ? opSubParts.join(' · ') : '主营核心盈利表现';
+      var cashSubParts = [];
+      if (rec.ocf != null) cashSubParts.push('OCF ' + fmtB(rec.ocf));
+      if (rec.capex != null) cashSubParts.push('CapEx ' + fmtB(rec.capex));
+      if (!cashSubParts.length && (rec.buy != null || rec.div != null)) {
+        cashSubParts.push('回报 ' + fmtB((rec.buy || 0) + (rec.div || 0)));
+      }
       var rows = [
-        { label: isA ? '财年总营收 (Revenue)' : '单季总营收 (Revenue)', sub: CFG.seg2Label + ' ' + fmtB(rec.seg2) + '（占 ' + fmtPct(rec.rev ? (rec.seg2 / rec.rev) * 100 : 0, 1) + '）', val: fmtB(rec.rev), delta: yoyRev !== null ? fmtSignedPct(yoyRev) + ' YoY' : '', deltaType: yoyRev !== null && yoyRev < 0 ? 'neg' : 'pos', focal: true },
-        { label: '综合毛利润与毛利率', sub: '成本 ' + fmtB(rec.cos), val: fmtPct(rec.gm_pct), delta: fmtB(rec.gm), deltaType: 'pos' },
-        { label: '营业利润 (Operating Inc)', sub: 'R&D ' + fmtB(rec.rd) + ' · SG&A ' + fmtB(rec.sga), val: fmtB(rec.op_inc), delta: 'OpM ' + fmtPct(rec.opm_pct) + (yoyOp !== null ? ' · ' + fmtSignedPct(yoyOp) : ''), deltaType: yoyOp !== null && yoyOp < 0 ? 'neg' : 'pos' },
-        { label: '归母净利润 (Net Income)', sub: rec.eps != null ? ('稀释 EPS ' + fmtEps(rec.eps)) : 'GAAP 口径', val: fmtB(rec.ni), delta: 'NIM ' + fmtPct(rec.nim_pct) + (yoyNi !== null ? ' · ' + fmtSignedPct(yoyNi) : ''), deltaType: yoyNi !== null && yoyNi < 0 ? 'neg' : 'pos' },
-        { label: '自由现金流 (FCF)', sub: (rec.ocf != null ? ('OCF ' + fmtB(rec.ocf)) : '') + (rec.capex != null ? (' · CapEx ' + fmtB(rec.capex)) : ''), val: rec.fcf != null ? fmtB(rec.fcf) : '—', delta: (rec.fcf != null && rec.ni > 0) ? ('转化率 ' + ((rec.fcf / rec.ni) * 100).toFixed(0) + '%') : '', deltaType: rec.fcf != null && rec.fcf < 0 ? 'neg' : 'pos' }
+        { label: isA ? '财年总营收 (Revenue)' : '单季总营收 (Revenue)', sub: segSub, val: fmtB(rec.rev), delta: yoyRev !== null ? fmtSignedPct(yoyRev) + ' YoY' : '', deltaType: yoyRev !== null && yoyRev < 0 ? 'neg' : 'pos', focal: true }
       ];
+      if (rec.gm_pct != null || rec.gm != null) {
+        rows.push({ label: '综合毛利润与毛利率', sub: rec.cos != null ? ('营业成本 ' + fmtB(rec.cos)) : '综合毛利口径', val: fmtPct(rec.gm_pct), delta: rec.gm != null ? fmtB(rec.gm) : '', deltaType: 'pos' });
+      }
+      rows.push(
+        { label: '营业利润 (Operating Inc)', sub: opSub, val: fmtB(rec.op_inc), delta: 'OpM ' + fmtPct(rec.opm_pct) + (yoyOp !== null ? ' · ' + fmtSignedPct(yoyOp) : ''), deltaType: yoyOp !== null && yoyOp < 0 ? 'neg' : 'pos' },
+        { label: '归母净利润 (Net Income)', sub: rec.eps != null ? ('稀释 EPS ' + fmtEps(rec.eps)) : 'GAAP / IFRS 口径', val: fmtB(rec.ni), delta: 'NIM ' + fmtPct(rec.nim_pct) + (yoyNi !== null ? ' · ' + fmtSignedPct(yoyNi) : ''), deltaType: yoyNi !== null && yoyNi < 0 ? 'neg' : 'pos' },
+        { label: '自由现金流 (FCF)', sub: cashSubParts.join(' · ') || '经营现金流扣除资本开支', val: rec.fcf != null ? fmtB(rec.fcf) : (rec.ocf != null ? fmtB(rec.ocf) : '—'), delta: (rec.fcf != null && rec.ni > 0) ? ('转化率 ' + ((rec.fcf / rec.ni) * 100).toFixed(0) + '%') : (rec.ocf != null && rec.fcf == null ? 'OCF 口径' : ''), deltaType: rec.fcf != null && rec.fcf < 0 ? 'neg' : 'pos' }
+      );
       if (body) {
         body.innerHTML = rows.map(function (r) {
           var dCls = r.deltaType === 'neg' ? 'delta-neg' : 'delta-pos';
@@ -310,6 +347,64 @@
         }).join('');
       }
     }
+  }
+
+  /* ========================== CH01: PERIOD QUICK-SWITCHER ========================== */
+  function renderPeriodStrip() {
+    var sec1 = document.getElementById('sec-01');
+    if (!sec1 || !ANNUALS.length) return;
+    var strip = document.getElementById('monographPeriodStrip');
+    if (!strip) {
+      strip = document.createElement('div');
+      strip.id = 'monographPeriodStrip';
+      strip.className = 'period-strip';
+      var secHead = sec1.querySelector('.sec-head');
+      if (secHead && secHead.nextSibling) {
+        sec1.insertBefore(strip, secHead.nextSibling);
+      } else {
+        sec1.insertBefore(strip, sec1.firstChild);
+      }
+    }
+
+    var activeRec = getActiveRecord();
+    var activeFy = state.mode === 'overview'
+      ? (LATEST_ANNUAL.fy || (QUARTERS.length ? QUARTERS[QUARTERS.length - 1].fy : null))
+      : (activeRec.fy || null);
+    var fyQuarters = QUARTERS.filter(function (q) { return q.fy === activeFy; });
+    if (!fyQuarters.length && QUARTERS.length) {
+      var fallbackFy = QUARTERS[QUARTERS.length - 1].fy;
+      fyQuarters = QUARTERS.filter(function (q) { return q.fy === fallbackFy; });
+      activeFy = fallbackFy;
+    }
+
+    var activeText = state.mode === 'overview'
+      ? ('当前：十年全景 (' + CFG.shortSpan + ')')
+      : ('当前：' + activeRec.id + (activeRec.end ? ' · 截止 ' + activeRec.end : ''));
+
+    var fyHtml = '<button class="ps-pill ps-ov' + (state.mode === 'overview' ? ' active' : '') + '" data-ps-mode="overview" type="button">十年全景</button>';
+    ANNUALS.forEach(function (a) {
+      var isAct = state.mode === a.id || (Q_BY_ID[state.mode] && Q_BY_ID[state.mode].fy === a.fy && !a.is_ttm);
+      fyHtml += '<button class="ps-pill' + (isAct ? ' active' : '') + '" data-ps-mode="' + escHtml(a.id) + '" type="button">' + escHtml(a.short || a.id) + '</button>';
+    });
+
+    var qHtml = '';
+    if (fyQuarters.length) {
+      qHtml = '<div class="period-q-row"><span class="period-q-hint">FY' + String(activeFy || '').slice(-2) + ' 财季穿透：</span>';
+      fyQuarters.forEach(function (q) {
+        var qLbl = q.half ? q.half : (String(q.q || '').charAt(0) === 'H' ? q.q : ('Q' + q.q));
+        var isAct = state.mode === q.id;
+        qHtml += '<button class="ps-pill ps-q' + (isAct ? ' active' : '') + '" data-ps-mode="' + escHtml(q.id) + '" type="button">' + escHtml(qLbl) + (q.rev != null ? ' · ' + fmtB1(q.rev) : '') + '</button>';
+      });
+      qHtml += '</div>';
+    }
+
+    strip.innerHTML =
+      '<div class="period-strip-top">' +
+        '<span class="period-strip-label">财期穿透导航 · PERIOD NAVIGATOR</span>' +
+        '<span class="period-strip-badge">' + escHtml(activeText) + '</span>' +
+      '</div>' +
+      '<div class="period-fy-row">' + fyHtml + '</div>' +
+      qHtml;
   }
 
   /* ========================== CH01: CHARTS ========================== */
@@ -334,16 +429,17 @@
   function showMarginPopover(e, rec, isAnnual) {
     var card = document.getElementById('sankeyHoverCard');
     if (!card || !rec) return;
-    var opexPct = (rec.gm_pct - rec.opm_pct).toFixed(2);
-    var s2Pct = rec.rev ? ((rec.seg2 / rec.rev) * 100).toFixed(1) : '—';
+    var hasOpexSpread = rec.gm_pct != null && rec.opm_pct != null;
+    var opexPct = hasOpexSpread ? (rec.gm_pct - rec.opm_pct).toFixed(2) + '%' : '—';
+    var s2Pct = (rec.rev && rec.seg2 != null && rec.seg2 > 0) ? ((rec.seg2 / rec.rev) * 100).toFixed(1) + '%' : null;
     card.innerHTML =
       '<div class="shc-title" style="font-family:var(--font-mono); font-size:13.5px;">' + escHtml(rec.id) + (rec.end ? (' (' + escHtml(rec.end) + ')') : '') + '</div>' +
       '<div class="shc-bullet-list">' +
-        '<div>• 综合毛利率：<strong style="color:#0073E6;">' + fmtPct(rec.gm_pct) + '</strong></div>' +
+        (rec.gm_pct != null ? '<div>• 综合毛利率：<strong style="color:#0073E6;">' + fmtPct(rec.gm_pct) + '</strong></div>' : '') +
         '<div>• 营业利润率：<strong style="color:#00897b;">' + fmtPct(rec.opm_pct) + '</strong></div>' +
         '<div>• 归母净利率：<strong style="color:#7C3AED;">' + fmtPct(rec.nim_pct) + '</strong></div>' +
-        '<div>• 费用率（毛利−营利）：<strong>' + opexPct + '%</strong></div>' +
-        '<div>• ' + escHtml(CFG.seg2Label) + '占比：<strong>' + s2Pct + '%</strong></div>' +
+        (hasOpexSpread ? '<div>• 费用率（毛利−营利）：<strong>' + opexPct + '</strong></div>' : '') +
+        (s2Pct ? '<div>• ' + escHtml(CFG.seg2Label) + '占比：<strong>' + s2Pct + '</strong></div>' : '') +
       '</div>' +
       '<div class="shc-foot-note">' + (isAnnual ? '点击节点切换至该财年完整年报' : '点击节点切换至该财季全景明细') + '</div>';
     card.classList.add('show');
@@ -652,28 +748,133 @@
         });
       });
     }
+    if (state.ch1View === 'cash') {
+      // Cash Flow & Shareholder Capital Return grouped bar + line chart
+      var Wc = isMobile
+        ? (isAnnual ? Math.max(680, items.length * 64 + 84) : Math.max(960, items.length * 52 + 84))
+        : 1100;
+      var Hc = isMobile ? 320 : 316;
+      var padc = isMobile ? { t: 32, r: 22, b: 44, l: 64 } : { t: 28, r: 24, b: 40, l: 64 };
+      var cwc = Wc - padc.l - padc.r, chc = Hc - padc.t - padc.b;
+      var svgStyleC = isMobile ? (' style="width:' + Wc + 'px;min-width:' + Wc + 'px;height:auto;"') : '';
+
+      var cashVals = [0];
+      items.forEach(function (it) {
+        if (it.ocf != null && isFinite(it.ocf)) cashVals.push(it.ocf);
+        if (it.fcf != null && isFinite(it.fcf)) cashVals.push(it.fcf);
+        var capRet = (it.buy || 0) + (it.div || 0);
+        if (capRet > 0) cashVals.push(capRet);
+      });
+      var rawMaxC = Math.max.apply(null, cashVals);
+      var rawMinC = Math.min.apply(null, cashVals);
+      var maxVc = niceMax(Math.max(10, rawMaxC * 1.15));
+      var minVc = rawMinC < 0 ? -niceMax(Math.abs(rawMinC) * 1.18) : 0;
+      var spanVc = Math.max(1, maxVc - minVc);
+      var zeroYc = padc.t + ((maxVc - 0) / spanVc) * chc;
+
+      document.getElementById('ch1Title').textContent = rangeLabel + '现金流与股东资本回报（OCF / FCF / 回购+派息）';
+      if (noteEl) noteEl.textContent = '浅蓝柱 = 经营现金流 (OCF) · 翡翠柱 = 自由现金流 (FCF) · 琥珀折线 = 回购+派息总回报 · 点击柱体切换财期';
+
+      var svgc = '<div class="ch1-svg-scroll"><svg viewBox="0 0 ' + Wc + ' ' + Hc + '"' + svgStyleC + ' role="img" aria-label="现金流与资本回报走势图">';
+      var cTicks = minVc < 0 ? [minVc, 0, maxVc * 0.33, maxVc * 0.67, maxVc] : [0, maxVc * 0.25, maxVc * 0.5, maxVc * 0.75, maxVc];
+      cTicks.forEach(function (v) {
+        var yy = padc.t + ((maxVc - v) / spanVc) * chc;
+        svgc += '<line x1="' + padc.l + '" y1="' + yy.toFixed(1) + '" x2="' + (Wc - padc.r) + '" y2="' + yy.toFixed(1) + '" stroke="' + (Math.abs(v) < 0.01 ? 'rgba(100,116,139,0.45)' : 'rgba(100,116,139,0.18)') + '" stroke-dasharray="' + (Math.abs(v) < 0.01 ? '' : '3,3') + '" />';
+        svgc += '<text x="' + (padc.l - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="11" font-family="IBM Plex Mono,ui-monospace,monospace" fill="#64748b">' + fmtB1(v) + '</text>';
+      });
+
+      var stepC = cwc / items.length;
+      var pairW = isAnnual ? Math.min(48, stepC * 0.64) : Math.min(28, Math.max(10, stepC * 0.72));
+      var singleW = Math.max(4, pairW * 0.46);
+      var retPts = [];
+      items.forEach(function (it, i) {
+        var cx = padc.l + i * stepC + stepC / 2;
+        var isSel = isAnnual
+          ? (state.mode === it.id || (activeFy === it.fy && !it.is_ttm))
+          : (activeQ === it.id || activeFy === it.fy);
+        var op = (!activeQ && !activeFy && state.mode === 'overview') ? 1 : (isSel ? 1 : 0.36);
+        if (isSel) svgc += '<rect x="' + (cx - pairW / 2 - 4).toFixed(1) + '" y="' + padc.t + '" width="' + (pairW + 8).toFixed(1) + '" height="' + chc + '" fill="rgba(25,118,210,0.08)" rx="4" />';
+        svgc += '<g class="q-bar cash-bar" data-id="' + escHtml(it.id) + '" data-kind="' + (isAnnual ? 'annual' : 'quarter') + '" style="cursor:pointer; opacity:' + op + ';">';
+        if (it.ocf != null && isFinite(it.ocf)) {
+          var yOcf = padc.t + ((maxVc - it.ocf) / spanVc) * chc;
+          var topO = Math.min(zeroYc, yOcf), hO = Math.max(2, Math.abs(zeroYc - yOcf));
+          svgc += '<rect x="' + (cx - singleW - 1).toFixed(1) + '" y="' + topO.toFixed(1) + '" width="' + singleW.toFixed(1) + '" height="' + hO.toFixed(1) + '" rx="2" fill="#42a5f5" />';
+        }
+        if (it.fcf != null && isFinite(it.fcf)) {
+          var yFcf = padc.t + ((maxVc - it.fcf) / spanVc) * chc;
+          var topF = Math.min(zeroYc, yFcf), hF = Math.max(2, Math.abs(zeroYc - yFcf));
+          var fClr = it.fcf < 0 ? '#d32f2f' : '#00897b';
+          svgc += '<rect x="' + (cx + 1).toFixed(1) + '" y="' + topF.toFixed(1) + '" width="' + singleW.toFixed(1) + '" height="' + hF.toFixed(1) + '" rx="2" fill="' + fClr + '" />';
+          if (isAnnual) {
+            svgc += '<text x="' + cx.toFixed(1) + '" y="' + (Math.min(topF, padc.t + ((maxVc - Math.max(it.ocf || 0, it.fcf)) / spanVc) * chc) - 6).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-family="IBM Plex Mono,ui-monospace,monospace" font-weight="600" fill="' + fClr + '">' + fmtB1(it.fcf) + '</text>';
+          }
+        }
+        var capRet = (it.buy != null || it.div != null) ? ((it.buy || 0) + (it.div || 0)) : null;
+        if (capRet != null && capRet > 0) {
+          retPts.push([cx, padc.t + ((maxVc - capRet) / spanVc) * chc, capRet]);
+        }
+        svgc += '<rect x="' + (cx - stepC / 2).toFixed(1) + '" y="' + padc.t + '" width="' + stepC.toFixed(1) + '" height="' + chc + '" fill="transparent" />';
+        svgc += '</g>';
+        var xLbl = fmtPeriodX(it, isAnnual);
+        svgc += '<text x="' + cx.toFixed(1) + '" y="' + (Hc - 12) + '" text-anchor="middle" font-size="' + (isAnnual ? '11.5' : '10.5') + '" font-family="IBM Plex Mono,ui-monospace,monospace" fill="' + (isAnnual || it.q === 1 ? '#1976d2' : '#64748b') + '" font-weight="' + (isAnnual || it.q === 1 ? '600' : '400') + '">' + escHtml(xLbl) + '</text>';
+      });
+
+      if (retPts.length >= 2) {
+        svgc += '<path d="' + buildSmoothSpline(retPts.map(function (p) { return [p[0], p[1]]; })) + '" fill="none" stroke="#d97706" stroke-width="2.4" stroke-dasharray="5,3" pointer-events="none" />';
+      }
+      retPts.forEach(function (p) {
+        svgc += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.6" fill="#fff" stroke="#d97706" stroke-width="2" pointer-events="none" />';
+      });
+
+      svgc += '</svg></div>';
+      svgc += '<div class="margin-legend-row">' +
+        '<span class="margin-legend-chip"><span class="margin-legend-dot" style="background:#42a5f5;"></span>经营现金流 (OCF)</span>' +
+        '<span class="margin-legend-chip"><span class="margin-legend-dot" style="background:#00897b;"></span>自由现金流 (FCF)</span>' +
+        '<span class="margin-legend-chip"><span class="margin-legend-dot" style="background:#d97706;"></span>回购+派息总回报</span>' +
+      '</div>';
+      el.innerHTML = svgc;
+      el.querySelectorAll('.cash-bar').forEach(function (node) {
+        var id = node.getAttribute('data-id');
+        var kind = node.getAttribute('data-kind');
+        var rec = kind === 'annual' ? A_BY_ID[id] : Q_BY_ID[id];
+        if (!rec) return;
+        var capRet = (rec.buy != null || rec.div != null) ? ((rec.buy || 0) + (rec.div || 0)) : null;
+        node.addEventListener('mousemove', function (e) {
+          showTip(e, '<strong>' + escHtml(rec.id) + '</strong>' + (rec.end ? (' (' + escHtml(rec.end) + ')') : '') +
+            '<br>OCF: ' + fmtB(rec.ocf) + ' · CapEx: ' + fmtB(rec.capex) +
+            '<br>FCF: ' + fmtB(rec.fcf) + (capRet != null ? (' · 回购+派息: ' + fmtB(capRet)) : ''));
+        });
+        node.addEventListener('mouseleave', hideTip);
+        node.addEventListener('click', function () { setMode(state.mode === rec.id ? 'overview' : rec.id); });
+      });
+    }
   }
 
   /* ========================== CH01: 4 BREAKDOWNS ========================== */
   function renderBreakdowns() {
     var rec = getActiveRecord();
+    var prev = getPrevRecord(rec);
     var label = state.mode === 'overview' ? LATEST_ANNUAL.id : rec.id;
 
     // 1. P&L
     var bdPnl = document.getElementById('bdPnl');
     if (bdPnl) {
+      var yoyRev = rec.yoy_rev != null ? rec.yoy_rev : calcYoY(rec.rev, prev && prev.rev);
+      var yoyGm = calcYoY(rec.gm, prev && prev.gm);
+      var yoyOp = calcYoY(rec.op_inc, prev && prev.op_inc);
+      var yoyNi = calcYoY(rec.ni, prev && prev.ni);
       var pnlRows = [
-        ['总营收', fmtB(rec.rev)],
-        ['营业成本', fmtB(rec.cos)],
-        ['综合毛利', fmtB(rec.gm) + ' (' + fmtPct(rec.gm_pct, 1) + ')'],
-        ['研发费用', rec.rd != null ? fmtB(rec.rd) : '—'],
-        ['销管费用', rec.sga != null ? fmtB(rec.sga) : '—'],
-        ['营业利润', fmtB(rec.op_inc) + ' (' + fmtPct(rec.opm_pct, 1) + ')'],
-        ['归母净利', fmtB(rec.ni) + ' (' + fmtPct(rec.nim_pct, 1) + ')']
+        ['总营收', escHtml(fmtB(rec.rev)) + yoyBadgeHtml(yoyRev)],
+        ['营业成本', escHtml(fmtB(rec.cos))],
+        ['综合毛利', escHtml(fmtB(rec.gm) + (rec.gm_pct != null ? ' (' + fmtPct(rec.gm_pct, 1) + ')' : '')) + yoyBadgeHtml(yoyGm)],
+        ['研发费用', rec.rd != null ? escHtml(fmtB(rec.rd) + (rec.rev ? ' (' + ((rec.rd / rec.rev) * 100).toFixed(1) + '%)' : '')) : '—'],
+        ['销管费用', rec.sga != null ? escHtml(fmtB(rec.sga) + (rec.rev ? ' (' + ((rec.sga / rec.rev) * 100).toFixed(1) + '%)' : '')) : '—'],
+        ['营业利润', escHtml(fmtB(rec.op_inc) + (rec.opm_pct != null ? ' (' + fmtPct(rec.opm_pct, 1) + ')' : '')) + yoyBadgeHtml(yoyOp)],
+        ['归母净利', escHtml(fmtB(rec.ni) + (rec.nim_pct != null ? ' (' + fmtPct(rec.nim_pct, 1) + ')' : '')) + yoyBadgeHtml(yoyNi)]
       ];
       bdPnl.innerHTML = '<h3 class="bd-title">利润表结构 <span>' + escHtml(label) + '</span></h3>' +
         pnlRows.map(function (r) {
-          return '<div class="kv-row"><span class="kv-k">' + escHtml(r[0]) + '</span><span class="kv-v">' + escHtml(r[1]) + '</span></div>';
+          return '<div class="kv-row"><span class="kv-k">' + escHtml(r[0]) + '</span><span class="kv-v">' + r[1] + '</span></div>';
         }).join('');
     }
 
@@ -768,7 +969,9 @@
           ['营利率 OpM%', fmtPct(rec.opm_pct)],
           ['净利率 NIM%', fmtPct(rec.nim_pct)],
           ['研发率 R&D%', rec.rev && rec.rd != null ? fmtPct((rec.rd / rec.rev) * 100) : '—'],
-          ['稀释 EPS', fmtEps(rec.eps)]
+          ['销管率 SG&A%', rec.rev && rec.sga != null ? fmtPct((rec.sga / rec.rev) * 100) : '—'],
+          ['稀释 EPS', fmtEps(rec.eps)],
+          ['资本强度 CapEx%', rec.rev && rec.capex != null ? fmtPct((rec.capex / rec.rev) * 100) : '—']
         ];
         var fallbackTitle = (CFG.bd3Title && !/地理|区域|渠道|市场/.test(CFG.bd3Title)) ? CFG.bd3Title : '关键盈利与效率指标';
         bdReg.innerHTML = '<h3 class="bd-title">' + escHtml(fallbackTitle) + ' <span>' + escHtml(label) + '</span></h3>' +
@@ -781,17 +984,21 @@
     // 4. Cash Flow & Capital Return
     var bdCash = document.getElementById('bdCash');
     if (bdCash) {
+      var yoyOcf = calcYoY(rec.ocf, prev && prev.ocf);
+      var yoyFcf = calcYoY(rec.fcf, prev && prev.fcf);
+      var totalReturn = (rec.buy != null || rec.div != null) ? ((rec.buy || 0) + (rec.div || 0)) : null;
       var cashRows = [
-        ['经营现金流 OCF', rec.ocf != null ? fmtB(rec.ocf) : '—'],
-        ['资本开支 CapEx', rec.capex != null ? fmtB(rec.capex) : '—'],
-        ['自由现金流 FCF', rec.fcf != null ? fmtB(rec.fcf) : '—'],
-        ['FCF 转化率', (rec.fcf != null && rec.ni > 0) ? ((rec.fcf / rec.ni) * 100).toFixed(1) + '%' : '—'],
-        ['股票回购', rec.buy != null ? fmtB(rec.buy) : '—'],
-        ['现金派息', rec.div != null ? fmtB(rec.div) : '—']
+        ['经营现金流 OCF', escHtml(rec.ocf != null ? fmtB(rec.ocf) : '—') + yoyBadgeHtml(yoyOcf)],
+        ['资本开支 CapEx', escHtml(rec.capex != null ? fmtB(rec.capex) : '—')],
+        ['自由现金流 FCF', escHtml(rec.fcf != null ? fmtB(rec.fcf) : '—') + yoyBadgeHtml(yoyFcf)],
+        ['FCF 转化率', escHtml((rec.fcf != null && rec.ni > 0) ? ((rec.fcf / rec.ni) * 100).toFixed(1) + '%' : '—')],
+        ['股票回购', escHtml(rec.buy != null ? fmtB(rec.buy) : '—')],
+        ['现金派息', escHtml(rec.div != null ? fmtB(rec.div) : '—')],
+        ['股东总回报', escHtml(totalReturn != null ? fmtB(totalReturn) : '—')]
       ];
       bdCash.innerHTML = '<h3 class="bd-title">现金流与资本配置 <span>' + escHtml(label) + '</span></h3>' +
         cashRows.map(function (r) {
-          return '<div class="kv-row"><span class="kv-k">' + escHtml(r[0]) + '</span><span class="kv-v">' + escHtml(r[1]) + '</span></div>';
+          return '<div class="kv-row"><span class="kv-k">' + escHtml(r[0]) + '</span><span class="kv-v">' + r[1] + '</span></div>';
         }).join('');
     }
   }
@@ -811,7 +1018,7 @@
 
     if (titleEl) titleEl.textContent = '收入细分与利润流向拆解（' + label + '）';
     if (revPill) revPill.textContent = '总营收 ' + fmtB(d.rev);
-    if (badgesEl) badgesEl.textContent = '毛利率 ' + fmtPct(d.gm_pct) + ' · 营利率 ' + fmtPct(d.opm_pct) + ' · 净利率 ' + fmtPct(d.nim_pct);
+    if (badgesEl) badgesEl.textContent = (d.gm_pct != null ? ('毛利率 ' + fmtPct(d.gm_pct) + ' · ') : '') + '营利率 ' + fmtPct(d.opm_pct) + ' · 净利率 ' + fmtPct(d.nim_pct);
 
     var hasNegElim = (CFG.segmentKeys || []).some(function (sk) { return typeof d[sk.key] === 'number' && d[sk.key] < 0; });
     var streams = (CFG.segmentKeys || []).map(function (sk) {
@@ -832,17 +1039,20 @@
     }
     sumStreams = sumStreams || d.rev || 1;
     var rev = Math.max(1, d.rev || sumStreams);
-    var rawGm = d.gm != null ? d.gm : (d.gm_pct != null ? (rev * d.gm_pct / 100) : (d.op_inc != null ? Math.max(0, d.op_inc) + Math.max(0, (d.rd || 0) + (d.sga || 0)) : rev * 0.5));
+    var hasDisclosedGm = d.gm != null || d.gm_pct != null || d.cos != null;
+    var rawGm = d.gm != null ? d.gm : (d.gm_pct != null ? (rev * d.gm_pct / 100) : (d.cos != null ? Math.max(0, rev - d.cos) : (d.op_inc != null ? Math.max(0, d.op_inc) + Math.max(0, (d.rd || 0) + (d.sga || 0)) : rev * 0.5)));
     var gm = Math.max(0, Math.min(rev, rawGm));
     var gmPctDisp = d.gm_pct != null ? d.gm_pct : +((gm / rev) * 100).toFixed(1);
     var cos = Math.max(0, d.cos != null ? d.cos : Math.max(0, rev - gm));
     var cosPctDisp = Math.max(0, 100 - gmPctDisp);
     var rawOp = d.op_inc != null ? d.op_inc : 0;
     var opInc = Math.max(0, rawOp);
-    var rd = Math.max(0, d.rd || 0);
-    var sga = Math.max(0, d.sga || 0);
-    var opex = Math.max(0, (rd + sga) > 0 ? (rd + sga) : Math.max(0, gm - opInc));
-    if (rd + sga === 0 && opex > 0) { rd = opex * 0.45; sga = opex * 0.55; }
+    var hasRd = d.rd != null && d.rd > 0;
+    var hasSga = d.sga != null && d.sga > 0;
+    var rd = hasRd ? d.rd : 0;
+    var sga = hasSga ? d.sga : 0;
+    var opex = Math.max(0, (rd + sga) > 0 ? Math.max(rd + sga, Math.max(0, gm - opInc)) : Math.max(0, gm - opInc));
+    var otherOpex = Math.max(0, opex - rd - sga);
     var rawNi = d.ni != null ? d.ni : 0;
     var ni = Math.max(0, rawNi);
     var taxOther = Math.max(0, opInc - ni);
@@ -901,7 +1111,9 @@
       curRevOff += dstH;
     });
 
-    // Stage 3: Gross Profit & Cost of Revenue
+    // Stage 3: Gross Profit & Cost of Revenue (or Financial Net Operating Margin when COGS is N/A)
+    var gmLabel = hasDisclosedGm ? '毛利' : '经营盈余';
+    var cosLabel = hasDisclosedGm ? '营业成本' : '直接赔付/成本';
     var gmRatio = Math.max(0.05, Math.min(0.95, gm / rev));
     var gmH = Math.max(36, revH * gmRatio);
     var cosH = Math.max(24, revH - gmH);
@@ -910,17 +1122,17 @@
     var cosY = gmY + gmH + gap3;
     var gmSplitH = revH * gmRatio;
 
-    paths += addRibbon('rev', 'gm', x2 + w2, revY, gmSplitH, x3, gmY, gmH, '#00897b', 0.25, { title: '总营收 → 综合毛利', badge: fmtPct(gmPctDisp, 1), val: fmtB(gm), sub: '毛利率 ' + fmtPct(gmPctDisp), color: '#00897b', desc: '扣除营业成本后留存的综合毛利额。' });
-    paths += addRibbon('rev', 'cos', x2 + w2, revY + gmSplitH, Math.max(4, revH - gmSplitH), x3, cosY, cosH, '#d32f2f', 0.20, { title: '总营收 → 营业成本 (COGS)', badge: fmtPct(cosPctDisp, 1), val: fmtB(cos), sub: '成本占比 ' + fmtPct(cosPctDisp), color: '#d32f2f', desc: '直接生产、采购与服务交付成本。' });
+    paths += addRibbon('rev', 'gm', x2 + w2, revY, gmSplitH, x3, gmY, gmH, '#00897b', 0.25, { title: '总营收 → ' + gmLabel, badge: fmtPct(gmPctDisp, 1), val: fmtB(gm), sub: (hasDisclosedGm ? '毛利率 ' : '留存占比 ') + fmtPct(gmPctDisp), color: '#00897b', desc: hasDisclosedGm ? '扣除营业成本后留存的综合毛利额。' : '金融/保险口径下扣除直接赔付及成本后的核心盈余池。' });
+    paths += addRibbon('rev', 'cos', x2 + w2, revY + gmSplitH, Math.max(4, revH - gmSplitH), x3, cosY, cosH, '#d32f2f', 0.20, { title: '总营收 → ' + cosLabel, badge: fmtPct(cosPctDisp, 1), val: fmtB(cos), sub: '占营收 ' + fmtPct(cosPctDisp), color: '#d32f2f', desc: hasDisclosedGm ? '直接生产、采购与服务交付成本。' : '保险赔付、利息支出及直接业务成本。' });
 
-    nodeMeta.gm = { title: '综合毛利 (Gross Profit)', badge: fmtPct(gmPctDisp, 1), val: fmtB(gm), sub: '综合毛利率 ' + fmtPct(gmPctDisp), color: '#00897b', desc: '营业收入减去营业成本后的核心盈利池。' };
-    nodeMeta.cos = { title: '营业成本 (Cost of Revenue)', badge: fmtPct(cosPctDisp, 1), val: fmtB(cos), sub: '占营收 ' + fmtPct(cosPctDisp), color: '#d32f2f', desc: '直接生产与交付成本总额。' };
+    nodeMeta.gm = { title: hasDisclosedGm ? '综合毛利 (Gross Profit)' : '核心经营盈余', badge: fmtPct(gmPctDisp, 1), val: fmtB(gm), sub: (hasDisclosedGm ? '综合毛利率 ' : '占营收 ') + fmtPct(gmPctDisp), color: '#00897b', desc: hasDisclosedGm ? '营业收入减去营业成本后的核心盈利池。' : '扣除直接成本与赔付后的经营盈余。' };
+    nodeMeta.cos = { title: hasDisclosedGm ? '营业成本 (Cost of Revenue)' : '直接赔付及成本', badge: fmtPct(cosPctDisp, 1), val: fmtB(cos), sub: '占营收 ' + fmtPct(cosPctDisp), color: '#d32f2f', desc: hasDisclosedGm ? '直接生产与交付成本总额。' : '直接业务支出与赔付总额。' };
     nodes += '<g class="sankey-node" data-node="gm">' +
       '<rect x="' + x3 + '" y="' + gmY.toFixed(1) + '" width="' + w3 + '" height="' + gmH.toFixed(1) + '" rx="3" fill="#00897b" />' +
-      '<text x="' + (x3 + w3 / 2) + '" y="' + (gmY - 10).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#00897b">毛利 ' + fmtB(gm) + ' (' + fmtPct(gmPctDisp, 1) + ')</text></g>';
+      '<text x="' + (x3 + w3 / 2) + '" y="' + (gmY - 10).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#00897b">' + gmLabel + ' ' + fmtB(gm) + ' (' + fmtPct(gmPctDisp, 1) + ')</text></g>';
     nodes += '<g class="sankey-node" data-node="cos">' +
       '<rect x="' + x3 + '" y="' + cosY.toFixed(1) + '" width="' + w3 + '" height="' + cosH.toFixed(1) + '" rx="3" fill="#d32f2f" />' +
-      '<text x="' + (x3 + w3 / 2) + '" y="' + (cosY + cosH + 17).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#d32f2f">营业成本 ' + fmtB(cos) + '</text></g>';
+      '<text x="' + (x3 + w3 / 2) + '" y="' + (cosY + cosH + 17).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#d32f2f">' + cosLabel + ' ' + fmtB(cos) + '</text></g>';
 
     // Stage 4: Operating Income & OpEx
     var gmDenom = Math.max(1, opInc + opex);
@@ -932,12 +1144,13 @@
     var opexY = opY + opH + gap4;
     var gmSplitOp = gmH * opRatio;
     var opColor = rawOp < 0 ? '#d32f2f' : '#00897b';
+    var opexSubStr = (hasRd ? ('R&D ' + fmtB(rd)) : '') + (hasRd && hasSga ? ' + ' : '') + (hasSga ? ('SG&A ' + fmtB(sga)) : (!hasRd ? '营业费用合计' : ''));
 
-    paths += addRibbon('gm', 'op_inc', x3 + w3, gmY, gmSplitOp, x4, opY, opH, opColor, 0.28, { title: rawOp < 0 ? '毛利 → 营业亏损 (Operating Loss)' : '毛利 → 营业利润 (Operating Income)', badge: fmtPct(d.opm_pct, 1), val: fmtB(rawOp), sub: '营业利润率 ' + fmtPct(d.opm_pct), color: opColor, desc: '扣除研发与销管费用后的主营核心盈亏。' });
-    paths += addRibbon('gm', 'opex', x3 + w3, gmY + gmSplitOp, Math.max(4, gmH - gmSplitOp), x4, opexY, opexH, '#ef6c00', 0.22, { title: '毛利 → 营业费用 (OpEx)', badge: fmtPct((opex / rev) * 100, 1), val: fmtB(opex), sub: 'R&D ' + fmtB(rd) + ' + SG&A ' + fmtB(sga), color: '#ef6c00', desc: '研发投入与销售管理费用合计。' });
+    paths += addRibbon('gm', 'op_inc', x3 + w3, gmY, gmSplitOp, x4, opY, opH, opColor, 0.28, { title: rawOp < 0 ? '盈余 → 营业亏损 (Operating Loss)' : '盈余 → 营业利润 (Operating Income)', badge: fmtPct(d.opm_pct, 1), val: fmtB(rawOp), sub: '营业利润率 ' + fmtPct(d.opm_pct), color: opColor, desc: '扣除期间费用后的主营核心盈亏。' });
+    paths += addRibbon('gm', 'opex', x3 + w3, gmY + gmSplitOp, Math.max(4, gmH - gmSplitOp), x4, opexY, opexH, '#ef6c00', 0.22, { title: '盈余 → 营业费用 (OpEx)', badge: fmtPct((opex / rev) * 100, 1), val: fmtB(opex), sub: opexSubStr, color: '#ef6c00', desc: '期间费用与营业开支合计。' });
 
     nodeMeta.op_inc = { title: rawOp < 0 ? '营业亏损 (Operating Loss)' : '营业利润 (Operating Income)', badge: fmtPct(d.opm_pct, 1), val: fmtB(rawOp), sub: '营业利润率 ' + fmtPct(d.opm_pct), color: opColor, desc: '剔除非经营损益的核心盈利能力标尺。' };
-    nodeMeta.opex = { title: '营业费用 (Operating Expenses)', badge: fmtPct((opex / rev) * 100, 1), val: fmtB(opex), sub: '占营收 ' + fmtPct((opex / rev) * 100), color: '#ef6c00', desc: '包含研发费用与销管费用。' };
+    nodeMeta.opex = { title: '营业费用 (Operating Expenses)', badge: fmtPct((opex / rev) * 100, 1), val: fmtB(opex), sub: '占营收 ' + fmtPct((opex / rev) * 100), color: '#ef6c00', desc: opexSubStr + '。' };
     nodes += '<g class="sankey-node" data-node="op_inc">' +
       '<rect x="' + x4 + '" y="' + opY.toFixed(1) + '" width="' + w4 + '" height="' + opH.toFixed(1) + '" rx="3" fill="' + opColor + '" />' +
       '<text x="' + (x4 + w4 / 2) + '" y="' + (opY - 10).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + opColor + '">' + (rawOp < 0 ? '营亏 ' : '营利 ') + fmtB(rawOp) + '</text></g>';
@@ -945,49 +1158,59 @@
       '<rect x="' + x4 + '" y="' + opexY.toFixed(1) + '" width="' + w4 + '" height="' + opexH.toFixed(1) + '" rx="3" fill="#ef6c00" />' +
       '<text x="' + (x4 + w4 / 2) + '" y="' + (opexY + opexH + 17).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#ef6c00">营业费用 ' + fmtB(opex) + '</text></g>';
 
-    // Stage 5: Net Income, Tax/Other, SG&A, R&D
+    // Stage 5: Net Income, Tax/Other, and HONEST OpEx breakdown (never fabricating fake R&D)
     var opDenom = Math.max(1, ni + taxOther);
     var niRatio = Math.max(0.15, Math.min(0.85, ni / opDenom));
     var niH = Math.max(24, opH * niRatio);
     var taxH = Math.max(16, opH - niH);
-    var oxDenom = Math.max(1, rd + sga);
-    var sgaRatio = Math.max(0.15, Math.min(0.85, sga / oxDenom));
-    var sgaH = Math.max(18, opexH * sgaRatio);
-    var rdH = Math.max(20, opexH - sgaH);
 
     var niY = Math.max(32, opY - 8);
     var taxY = niY + niH + 16;
-    var sgaY = Math.max(taxY + taxH + 24, opexY - 4);
-    var rdY = sgaY + sgaH + 18;
     var niColor = rawNi < 0 ? '#d32f2f' : '#00897b';
-
     var yoyNi = calcYoY(d.ni, prev && prev.ni);
     var yoyRd = calcYoY(d.rd, prev && prev.rd);
 
     paths += addRibbon('op_inc', 'ni', x4 + w4, opY, opH * niRatio, x5, niY, niH, niColor, 0.30, { title: rawNi < 0 ? '营业利润 → 归母净亏损' : '营业利润 → 归母净利润', badge: fmtPct(d.nim_pct, 1), val: fmtB(rawNi), sub: '净利率 ' + fmtPct(d.nim_pct) + (yoyNi !== null ? ' · ' + fmtYoYArrow(yoyNi) : ''), color: niColor, desc: '最终归属于普通股股东的净利润。' });
     paths += addRibbon('op_inc', 'tax', x4 + w4, opY + opH * niRatio, Math.max(3, opH * (1 - niRatio)), x5, taxY, taxH, '#d32f2f', 0.20, { title: '营业利润 → 税项及其他净额', badge: fmtPct((taxOther / rev) * 100, 1), val: fmtB(taxOther), sub: '占营收 ' + fmtPct((taxOther / rev) * 100), color: '#d32f2f', desc: '所得税拨备及利息/投资净收支差额。' });
-    paths += addRibbon('opex', 'sga', x4 + w4, opexY, opexH * sgaRatio, x5, sgaY, sgaH, '#ef6c00', 0.20, { title: '营业费用 → 销管费用 (SG&A)', badge: fmtPct((sga / rev) * 100, 1), val: fmtB(sga), sub: '占营收 ' + fmtPct((sga / rev) * 100), color: '#ef6c00', desc: '销售、市场推广与行政管理费用。' });
-    paths += addRibbon('opex', 'rd', x4 + w4, opexY + opexH * sgaRatio, Math.max(4, opexH * (1 - sgaRatio)), x5, rdY, rdH, '#d32f2f', 0.26, { title: '营业费用 → 研发费用 (R&D)', badge: fmtPct((rd / rev) * 100, 1), val: fmtB(rd), sub: '占营收 ' + fmtPct((rd / rev) * 100) + (yoyRd !== null ? ' · ' + fmtYoYArrow(yoyRd) : ''), color: '#d32f2f', desc: '面向下一代产品与核心技术护城河的研发开支。' });
 
     nodeMeta.ni = { title: rawNi < 0 ? '归母净亏损 (Net Loss)' : '归母净利润 (Net Income)', badge: fmtPct(d.nim_pct, 1), val: fmtB(rawNi), sub: '净利率 ' + fmtPct(d.nim_pct), color: niColor, desc: '归母净利润，同步转化自由现金流 ' + (d.fcf != null ? fmtB(d.fcf) : '—') + '。' };
     nodeMeta.tax = { title: '所得税及其他净额', badge: fmtPct((taxOther / rev) * 100, 1), val: fmtB(taxOther), sub: '占营收 ' + fmtPct((taxOther / rev) * 100), color: '#d32f2f', desc: '营业利润与净利润之间的所得税及非营业净项。' };
-    nodeMeta.sga = { title: '销管费用 (SG&A)', badge: fmtPct((sga / rev) * 100, 1), val: fmtB(sga), sub: '占营收 ' + fmtPct((sga / rev) * 100), color: '#ef6c00', desc: '销售与行政管理支出。' };
-    nodeMeta.rd = { title: '研发费用 (R&D)', badge: fmtPct((rd / rev) * 100, 1), val: fmtB(rd), sub: '占营收 ' + fmtPct((rd / rev) * 100), color: '#d32f2f', desc: '长期技术护城河与产品创新核心投入。' };
 
     nodes += '<g class="sankey-node" data-node="ni"><rect x="' + x5 + '" y="' + niY.toFixed(1) + '" width="' + w5 + '" height="' + niH.toFixed(1) + '" rx="3" fill="' + niColor + '" />' +
       '<text x="' + (x5 + w5 + 10) + '" y="' + (niY + niH / 2 - 2).toFixed(1) + '" font-size="12.5" font-weight="700" fill="' + (rawNi < 0 ? '#d32f2f' : '#1976d2') + '">' + (rawNi < 0 ? '净亏损 ' : '净利润 ') + fmtB(rawNi) + '</text>' +
       '<text x="' + (x5 + w5 + 10) + '" y="' + (niY + niH / 2 + 13).toFixed(1) + '" font-size="11" font-family="IBM Plex Mono,ui-monospace,monospace" fill="' + niColor + '">净利率 ' + fmtPct(d.nim_pct, 1) + '</text></g>';
     nodes += '<g class="sankey-node" data-node="tax"><rect x="' + x5 + '" y="' + taxY.toFixed(1) + '" width="' + w5 + '" height="' + taxH.toFixed(1) + '" rx="3" fill="#d32f2f" />' +
       '<text x="' + (x5 + w5 + 10) + '" y="' + (taxY + taxH / 2 + 4).toFixed(1) + '" font-size="11.5" font-weight="600" fill="#1976d2">税项及其他 ' + fmtB(taxOther) + '</text></g>';
-    nodes += '<g class="sankey-node" data-node="sga"><rect x="' + x5 + '" y="' + sgaY.toFixed(1) + '" width="' + w5 + '" height="' + sgaH.toFixed(1) + '" rx="3" fill="#ef6c00" />' +
-      '<text x="' + (x5 + w5 + 10) + '" y="' + (sgaY + sgaH / 2 + 4).toFixed(1) + '" font-size="11.5" font-weight="600" fill="#1976d2">销管费用 ' + fmtB(sga) + '</text></g>';
-    nodes += '<g class="sankey-node" data-node="rd"><rect x="' + x5 + '" y="' + rdY.toFixed(1) + '" width="' + w5 + '" height="' + rdH.toFixed(1) + '" rx="3" fill="#d32f2f" />' +
-      '<text x="' + (x5 + w5 + 10) + '" y="' + (rdY + rdH / 2 - 1).toFixed(1) + '" font-size="12" font-weight="700" fill="#d32f2f">研发费用 ' + fmtB(rd) + '</text>' +
-      '<text x="' + (x5 + w5 + 10) + '" y="' + (rdY + rdH / 2 + 13).toFixed(1) + '" font-size="11" font-family="IBM Plex Mono,ui-monospace,monospace" fill="#d32f2f">占营收 ' + fmtPct((rd / rev) * 100, 1) + '</text></g>';
+
+    var opexStartY = Math.max(taxY + taxH + 22, opexY - 4);
+    var opexLeaves = [];
+    if (hasSga) opexLeaves.push({ id: 'sga', label: '销管费用', title: '销管费用 (SG&A)', val: sga, color: '#ef6c00', desc: '销售、市场推广与行政管理费用。' });
+    if (hasRd) opexLeaves.push({ id: 'rd', label: '研发费用', title: '研发费用 (R&D)', val: rd, color: '#d32f2f', desc: '面向下一代产品与核心技术护城河的研发开支。', yoy: yoyRd });
+    if (!opexLeaves.length) {
+      opexLeaves.push({ id: 'other_opex', label: '期间营业费用', title: '期间营业费用合计', val: opex, color: '#ef6c00', desc: '财报未单独拆分研发/销管的期间营业费用与税金及附加。' });
+    } else if (otherOpex > rev * 0.015 && opexLeaves.length < 2) {
+      opexLeaves.push({ id: 'other_opex', label: '其他营业费用', title: '其他营业费用及税金', val: otherOpex, color: '#d97706', desc: '除已单列费用外的其他营业支出、摊销或税金及附加。' });
+    }
+    var leafSum = Math.max(1, opexLeaves.reduce(function (a, b) { return a + b.val; }, 0));
+    var curLeafY = opexStartY;
+    var curOpexOff = opexY;
+    opexLeaves.forEach(function (lf) {
+      var ratio = lf.val / leafSum;
+      var lh = Math.max(20, opexH * ratio);
+      var srcH = Math.max(4, opexH * ratio);
+      var pctR = (lf.val / rev) * 100;
+      paths += addRibbon('opex', lf.id, x4 + w4, curOpexOff, srcH, x5, curLeafY, lh, lf.color, 0.24, { title: '营业费用 → ' + lf.title, badge: fmtPct(pctR, 1), val: fmtB(lf.val), sub: '占营收 ' + fmtPct(pctR) + (lf.yoy != null ? ' · ' + fmtYoYArrow(lf.yoy) : ''), color: lf.color, desc: lf.desc });
+      nodeMeta[lf.id] = { title: lf.title, badge: fmtPct(pctR, 1), val: fmtB(lf.val), sub: '占营收 ' + fmtPct(pctR), color: lf.color, desc: lf.desc };
+      nodes += '<g class="sankey-node" data-node="' + lf.id + '"><rect x="' + x5 + '" y="' + curLeafY.toFixed(1) + '" width="' + w5 + '" height="' + lh.toFixed(1) + '" rx="3" fill="' + lf.color + '" />' +
+        '<text x="' + (x5 + w5 + 10) + '" y="' + (curLeafY + lh / 2 - 1).toFixed(1) + '" font-size="11.8" font-weight="700" fill="' + lf.color + '">' + escHtml(lf.label) + ' ' + fmtB(lf.val) + '</text>' +
+        '<text x="' + (x5 + w5 + 10) + '" y="' + (curLeafY + lh / 2 + 13).toFixed(1) + '" font-size="10.5" font-family="IBM Plex Mono,ui-monospace,monospace" fill="#4f5d75">占营收 ' + fmtPct(pctR, 1) + '</text></g>';
+      curLeafY += lh + 16;
+      curOpexOff += srcH;
+    });
 
     container.innerHTML = '<svg class="sankey-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="收入细分与利润流向拆解">' + paths + nodes + '</svg>';
     if (hintEl) {
-      hintEl.innerHTML = '当前焦点：<strong>' + escHtml(label) + ' 总营收 ' + fmtB(rev) + '</strong>，综合毛利 <strong>' + fmtB(gm) + '（' + fmtPct(gmPctDisp, 1) + '）</strong>，最终沉淀归母' + (rawNi < 0 ? '净亏损' : '净利润') + ' <strong>' + fmtB(rawNi) + '（' + fmtPct(d.nim_pct, 1) + '）</strong>。';
+      hintEl.innerHTML = '当前焦点：<strong>' + escHtml(label) + ' 总营收 ' + fmtB(rev) + '</strong>，' + (hasDisclosedGm ? '综合毛利' : '核心经营盈余') + ' <strong>' + fmtB(gm) + '（' + fmtPct(gmPctDisp, 1) + '）</strong>，最终沉淀归母' + (rawNi < 0 ? '净亏损' : '净利润') + ' <strong>' + fmtB(rawNi) + '（' + fmtPct(d.nim_pct, 1) + '）</strong>。';
     }
 
     var svgEl = container.querySelector('.sankey-svg');
@@ -1106,45 +1329,198 @@
     proof.innerHTML = list[state.pillar].body;
   }
 
-  /* ========================== CH03: 10Y ANNUAL TABLE ========================== */
+  /* ========================== CH03: MULTI-TAB FINANCIAL LEDGER ========================== */
+  function ensureCh3Toolbar() {
+    var sec3 = document.getElementById('sec-03');
+    if (!sec3) return;
+    var hdr = sec3.querySelector('.chart-header');
+    if (!hdr || document.getElementById('ch3TabGroup')) return;
+    var toggleBtn = document.getElementById('btnToggleAnnual');
+    var ctrl = document.createElement('div');
+    ctrl.className = 'ch3-controls';
+    ctrl.innerHTML =
+      '<div class="tab-group" id="ch3TabGroup" role="tablist" aria-label="财务报表视图">' +
+        '<button class="tab-btn active" data-ch3tab="annual" type="button">年度利润表 (' + ANNUALS.length + 'Y)</button>' +
+        '<button class="tab-btn" data-ch3tab="quarterly" type="button">季度明细 (' + QUARTERS.length + 'Q)</button>' +
+        '<button class="tab-btn" data-ch3tab="cashflow" type="button">现金流与资本配置</button>' +
+      '</div>' +
+      '<button class="btn-outline" id="btnExportCsv" type="button">导出 CSV</button>';
+    if (toggleBtn && toggleBtn.parentNode === hdr) {
+      hdr.insertBefore(ctrl, toggleBtn);
+      ctrl.appendChild(toggleBtn);
+    } else {
+      hdr.appendChild(ctrl);
+    }
+  }
+
+  function exportActiveLedgerCsv() {
+    var rows = [];
+    var filename = (CFG.ticker || 'report').toLowerCase() + '_' + state.ch3Tab + '_financials.csv';
+    if (state.ch3Tab === 'cashflow') {
+      rows.push(['财年', '截止日', '总营收', '归母净利', '经营现金流OCF', '资本开支CapEx', '自由现金流FCF', 'FCF转化率%', '股票回购', '现金派息', '股东总回报']);
+      ANNUALS.forEach(function (a) {
+        var ret = (a.buy != null || a.div != null) ? ((a.buy || 0) + (a.div || 0)) : '';
+        var conv = (a.fcf != null && a.ni > 0) ? ((a.fcf / a.ni) * 100).toFixed(1) : '';
+        rows.push([a.id, a.end || '', a.rev ?? '', a.ni ?? '', a.ocf ?? '', a.capex ?? '', a.fcf ?? '', conv, a.buy ?? '', a.div ?? '', ret]);
+      });
+    } else {
+      var src = state.ch3Tab === 'quarterly' ? QUARTERS : ANNUALS;
+      rows.push(['财期', '截止日', '总营收', 'YoY%', '营业成本', '综合毛利', '毛利率%', '研发R&D', '销管SG&A', '营业利润', '营利率%', '归母净利', '净利率%', '稀释EPS', 'OCF', 'CapEx', 'FCF', '回购', '派息']);
+      src.forEach(function (r) {
+        rows.push([r.id, r.end || '', r.rev ?? '', r.yoy_rev ?? '', r.cos ?? '', r.gm ?? '', r.gm_pct ?? '', r.rd ?? '', r.sga ?? '', r.op_inc ?? '', r.opm_pct ?? '', r.ni ?? '', r.nim_pct ?? '', r.eps ?? '', r.ocf ?? '', r.capex ?? '', r.fcf ?? '', r.buy ?? '', r.div ?? '']);
+      });
+    }
+    var csv = '\uFEFF' + rows.map(function (cols) {
+      return cols.map(function (c) {
+        var s = String(c == null ? '' : c);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(',');
+    }).join('\n');
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+    showToast('已导出 ' + filename);
+  }
+
   function renderAnnualTable() {
+    ensureCh3Toolbar();
     var tbl = document.getElementById('annualTable');
+    var wrap = document.getElementById('annualTableWrap');
     if (!tbl) return;
-    var activeRec = getActiveRecord();
-    var html = '<thead><tr>' +
-      '<th>财年</th><th style="text-align:right;">总营收</th><th style="text-align:right;">' + escHtml(CFG.seg2Label) + '</th>' +
-      '<th style="text-align:right;">毛利率</th><th style="text-align:right;">营业利润</th><th style="text-align:right;">营利率</th>' +
-      '<th style="text-align:right;">归母净利</th><th style="text-align:right;">净利率</th><th style="text-align:right;">EPS</th><th style="text-align:right;">FCF</th>' +
-      '</tr></thead><tbody>';
 
-    ANNUALS.forEach(function (a) {
-      var isAct = state.mode === a.id || (Q_BY_ID[state.mode] && Q_BY_ID[state.mode].fy === a.fy && !a.is_ttm);
-      html += '<tr data-mode="' + escHtml(a.id) + '" class="' + (isAct ? 'active-row' : '') + '">' +
-        '<td style="font-family:var(--font-mono); font-weight:700; color:var(--mui-palette-primary-main);">' + escHtml(a.id) + '</td>' +
-        '<td style="text-align:right; font-family:var(--font-mono); font-weight:600;">' + fmtB(a.rev) + '</td>' +
-        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(a.seg2) + '</td>' +
-        '<td style="text-align:right; font-family:var(--font-mono); color:var(--mui-palette-primary-main); font-weight:600;">' + fmtPct(a.gm_pct, 1) + '</td>' +
-        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(a.op_inc) + '</td>' +
-        '<td style="text-align:right; font-family:var(--font-mono); color:var(--mui-palette-secondary-main);">' + fmtPct(a.opm_pct, 1) + '</td>' +
-        '<td style="text-align:right; font-family:var(--font-mono); font-weight:600;">' + fmtB(a.ni) + '</td>' +
-        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtPct(a.nim_pct, 1) + '</td>' +
-        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtEps(a.eps) + '</td>' +
-        '<td style="text-align:right; font-family:var(--font-mono);">' + (a.fcf != null ? fmtB(a.fcf) : '—') + '</td>' +
-      '</tr>';
-    });
+    var tabGrp = document.getElementById('ch3TabGroup');
+    if (tabGrp) {
+      tabGrp.querySelectorAll('[data-ch3tab]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-ch3tab') === state.ch3Tab);
+      });
+    }
 
-    html += '<tr class="total-row" data-mode="overview">' +
-      '<td style="font-family:var(--font-mono);">累计 (' + CUM_ANNUALS.length + 'Y)</td>' +
-      '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.rev) + '</td>' +
-      '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.seg2) + '</td>' +
-      '<td style="text-align:right; font-family:var(--font-mono);">' + fmtPct(CUM_TOTAL.gm_pct, 1) + '</td>' +
-      '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.op_inc) + '</td>' +
-      '<td style="text-align:right; font-family:var(--font-mono);">' + fmtPct(CUM_TOTAL.opm_pct, 1) + '</td>' +
-      '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.ni) + '</td>' +
-      '<td style="text-align:right; font-family:var(--font-mono);">' + fmtPct(CUM_TOTAL.nim_pct, 1) + '</td>' +
-      '<td style="text-align:right; font-family:var(--font-mono);">—</td>' +
-      '<td style="text-align:right; font-family:var(--font-mono);">' + (CUM_TOTAL.fcf != null ? fmtB(CUM_TOTAL.fcf) : '—') + '</td>' +
-    '</tr></tbody>';
+    var isQ = state.ch3Tab === 'quarterly';
+    var isCf = state.ch3Tab === 'cashflow';
+    tbl.classList.toggle('is-quarterly', isQ || isCf);
+    if (wrap) wrap.classList.toggle('is-scrollable', isQ);
+
+    var html = '';
+    if (isCf) {
+      html = '<thead><tr>' +
+        '<th>财年</th><th style="text-align:right;">总营收</th><th style="text-align:right;">归母净利</th>' +
+        '<th style="text-align:right;">OCF</th><th style="text-align:right;">CapEx</th>' +
+        '<th style="text-align:right;">FCF</th><th style="text-align:right;">FCF/净利</th>' +
+        '<th style="text-align:right;">回购</th><th style="text-align:right;">派息</th>' +
+        '<th style="text-align:right;">总回报</th><th style="text-align:right;">回报/FCF</th>' +
+        '</tr></thead><tbody>';
+      ANNUALS.forEach(function (a) {
+        var isAct = state.mode === a.id || (Q_BY_ID[state.mode] && Q_BY_ID[state.mode].fy === a.fy && !a.is_ttm);
+        var totRet = (a.buy != null || a.div != null) ? ((a.buy || 0) + (a.div || 0)) : null;
+        var conv = (a.fcf != null && a.ni > 0) ? ((a.fcf / a.ni) * 100).toFixed(0) + '%' : '—';
+        var retRatio = (totRet != null && a.fcf != null && a.fcf > 0) ? ((totRet / a.fcf) * 100).toFixed(0) + '%' : '—';
+        html += '<tr data-mode="' + escHtml(a.id) + '" class="' + (isAct ? 'active-row' : '') + '">' +
+          '<td style="font-family:var(--font-mono); font-weight:700; color:var(--mui-palette-primary-main);">' + escHtml(a.id) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono); font-weight:600;">' + fmtB(a.rev) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(a.ni) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono); color:var(--mui-palette-primary-main); font-weight:600;">' + fmtB(a.ocf) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(a.capex) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono); color:var(--mui-palette-secondary-main); font-weight:700;">' + fmtB(a.fcf) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + conv + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(a.buy) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(a.div) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono); font-weight:600;">' + fmtB(totRet) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + retRatio + '</td>' +
+        '</tr>';
+      });
+      var cumRet = (CUM_TOTAL.buy != null || CUM_TOTAL.div != null) ? ((CUM_TOTAL.buy || 0) + (CUM_TOTAL.div || 0)) : null;
+      var cumConv = (CUM_TOTAL.fcf != null && CUM_TOTAL.ni > 0) ? ((CUM_TOTAL.fcf / CUM_TOTAL.ni) * 100).toFixed(0) + '%' : '—';
+      var cumRetRatio = (cumRet != null && CUM_TOTAL.fcf > 0) ? ((cumRet / CUM_TOTAL.fcf) * 100).toFixed(0) + '%' : '—';
+      html += '<tr class="total-row" data-mode="overview">' +
+        '<td style="font-family:var(--font-mono);">累计 (' + CUM_ANNUALS.length + 'Y)</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.rev) + '</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.ni) + '</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.ocf) + '</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.capex) + '</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.fcf) + '</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + cumConv + '</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.buy) + '</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.div) + '</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(cumRet) + '</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + cumRetRatio + '</td>' +
+      '</tr></tbody>';
+    } else if (isQ) {
+      var hasRdQ = QUARTERS.some(function (q) { return q.rd != null && q.rd > 0; });
+      var hasGmQ = QUARTERS.some(function (q) { return q.gm_pct != null; });
+      html = '<thead><tr>' +
+        '<th>财季</th><th>截止日</th><th style="text-align:right;">总营收</th><th style="text-align:right;">YoY</th>' +
+        (hasGmQ ? '<th style="text-align:right;">毛利率</th>' : '') +
+        (hasRdQ ? '<th style="text-align:right;">研发 R&amp;D</th>' : '') +
+        '<th style="text-align:right;">销管 SG&amp;A</th><th style="text-align:right;">营业利润</th><th style="text-align:right;">营利率</th>' +
+        '<th style="text-align:right;">归母净利</th><th style="text-align:right;">净利率</th><th style="text-align:right;">EPS</th><th style="text-align:right;">FCF</th>' +
+        '</tr></thead><tbody>';
+      QUARTERS.slice().reverse().forEach(function (q) {
+        var isAct = state.mode === q.id;
+        var prevQ = getPrevRecord(q);
+        var yoy = q.yoy_rev != null ? q.yoy_rev : calcYoY(q.rev, prevQ && prevQ.rev);
+        html += '<tr data-mode="' + escHtml(q.id) + '" class="' + (isAct ? 'active-row' : '') + '">' +
+          '<td style="font-family:var(--font-mono); font-weight:700; color:var(--mui-palette-primary-main);">' + escHtml(q.id) + '</td>' +
+          '<td style="font-family:var(--font-mono); color:var(--color-muted); font-size:11px;">' + escHtml(q.end || '—') + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono); font-weight:600;">' + fmtB(q.rev) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + (yoy != null ? yoyBadgeHtml(yoy) : '—') + '</td>' +
+          (hasGmQ ? '<td style="text-align:right; font-family:var(--font-mono); color:var(--mui-palette-primary-main); font-weight:600;">' + fmtPct(q.gm_pct, 1) + '</td>' : '') +
+          (hasRdQ ? '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(q.rd) + '</td>' : '') +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(q.sga) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(q.op_inc) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono); color:var(--mui-palette-secondary-main);">' + fmtPct(q.opm_pct, 1) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono); font-weight:600;">' + fmtB(q.ni) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + fmtPct(q.nim_pct, 1) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + fmtEps(q.eps) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + (q.fcf != null ? fmtB(q.fcf) : '—') + '</td>' +
+        '</tr>';
+      });
+      html += '</tbody>';
+    } else {
+      var hasRdA = ANNUALS.some(function (a) { return a.rd != null && a.rd > 0; });
+      var hasGmA = ANNUALS.some(function (a) { return a.gm_pct != null; });
+      html = '<thead><tr>' +
+        '<th>财年</th><th style="text-align:right;">总营收</th><th style="text-align:right;">YoY</th>' +
+        (hasGmA ? '<th style="text-align:right;">毛利率</th>' : '') +
+        (hasRdA ? '<th style="text-align:right;">研发 R&amp;D</th>' : '') +
+        '<th style="text-align:right;">营业利润</th><th style="text-align:right;">营利率</th>' +
+        '<th style="text-align:right;">归母净利</th><th style="text-align:right;">净利率</th><th style="text-align:right;">EPS</th><th style="text-align:right;">FCF</th>' +
+        '</tr></thead><tbody>';
+
+      ANNUALS.forEach(function (a) {
+        var isAct = state.mode === a.id || (Q_BY_ID[state.mode] && Q_BY_ID[state.mode].fy === a.fy && !a.is_ttm);
+        var prevA = getPrevRecord(a);
+        var yoy = a.yoy_rev != null ? a.yoy_rev : calcYoY(a.rev, prevA && prevA.rev);
+        html += '<tr data-mode="' + escHtml(a.id) + '" class="' + (isAct ? 'active-row' : '') + '">' +
+          '<td style="font-family:var(--font-mono); font-weight:700; color:var(--mui-palette-primary-main);">' + escHtml(a.id) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono); font-weight:600;">' + fmtB(a.rev) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + (yoy != null ? yoyBadgeHtml(yoy) : '—') + '</td>' +
+          (hasGmA ? '<td style="text-align:right; font-family:var(--font-mono); color:var(--mui-palette-primary-main); font-weight:600;">' + fmtPct(a.gm_pct, 1) + '</td>' : '') +
+          (hasRdA ? '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(a.rd) + '</td>' : '') +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(a.op_inc) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono); color:var(--mui-palette-secondary-main);">' + fmtPct(a.opm_pct, 1) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono); font-weight:600;">' + fmtB(a.ni) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + fmtPct(a.nim_pct, 1) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + fmtEps(a.eps) + '</td>' +
+          '<td style="text-align:right; font-family:var(--font-mono);">' + (a.fcf != null ? fmtB(a.fcf) : '—') + '</td>' +
+        '</tr>';
+      });
+
+      html += '<tr class="total-row" data-mode="overview">' +
+        '<td style="font-family:var(--font-mono);">累计 (' + CUM_ANNUALS.length + 'Y)</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.rev) + '</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">—</td>' +
+        (hasGmA ? '<td style="text-align:right; font-family:var(--font-mono);">' + fmtPct(CUM_TOTAL.gm_pct, 1) + '</td>' : '') +
+        (hasRdA ? '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.rd) + '</td>' : '') +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.op_inc) + '</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtPct(CUM_TOTAL.opm_pct, 1) + '</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtB(CUM_TOTAL.ni) + '</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + fmtPct(CUM_TOTAL.nim_pct, 1) + '</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">—</td>' +
+        '<td style="text-align:right; font-family:var(--font-mono);">' + (CUM_TOTAL.fcf != null ? fmtB(CUM_TOTAL.fcf) : '—') + '</td>' +
+      '</tr></tbody>';
+    }
     tbl.innerHTML = html;
   }
 
@@ -1156,7 +1532,7 @@
     var lp = document.getElementById('lblPrincipal');
     var ly = document.getElementById('lblYears');
     var lc = document.getElementById('lblCagr');
-    if (lp) lp.textContent = '$' + P.toLocaleString('en-US');
+    if (lp) lp.textContent = CUR + P.toLocaleString('en-US');
     if (ly) ly.textContent = Y + ' 年';
     if (lc) lc.textContent = state.sim.cagr.toFixed(1) + '%';
 
@@ -1178,7 +1554,7 @@
     [0, 0.25, 0.5, 0.75, 1].forEach(function (f) {
       var yy = pad.t + ch - f * ch;
       svg += '<line x1="' + pad.l + '" y1="' + yy.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + yy.toFixed(1) + '" stroke="rgba(100,116,139,0.16)" stroke-dasharray="' + (f === 0 ? '' : '3,3') + '" />';
-      svg += '<text x="' + (pad.l - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="' + fsSim + '" font-family="IBM Plex Mono,ui-monospace,monospace" fill="#64748b">$' + Math.round((maxV * f) / 1000) + 'k</text>';
+      svg += '<text x="' + (pad.l - 8) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end" font-size="' + fsSim + '" font-family="IBM Plex Mono,ui-monospace,monospace" fill="#64748b">' + escHtml(CUR) + Math.round((maxV * f) / 1000) + 'k</text>';
     });
     var ptsBase = baseArr.map(function (v, i) { return [pad.l + (i / Y) * cw, pad.t + ch - (v / maxV) * ch]; });
     var ptsBoost = boostArr.map(function (v, i) { return [pad.l + (i / Y) * cw, pad.t + ch - (v / maxV) * ch]; });
@@ -1197,9 +1573,9 @@
     var sk = document.getElementById('simKpis');
     if (sk) {
       sk.innerHTML =
-        '<div class="sim-kpi focal"><div class="sim-kpi-l">期末含回购总值</div><div class="sim-kpi-v">$' + Math.round(endBoost).toLocaleString('en-US') + '</div></div>' +
-        '<div class="sim-kpi"><div class="sim-kpi-l">纯内生盈利终值</div><div class="sim-kpi-v" style="color:var(--mui-palette-secondary-main);">$' + Math.round(endBase).toLocaleString('en-US') + '</div></div>' +
-        '<div class="sim-kpi"><div class="sim-kpi-l">回购缩股超额增益</div><div class="sim-kpi-v">+$' + Math.round(extra).toLocaleString('en-US') + ' (' + (endBoost / P).toFixed(2) + '×)</div></div>';
+        '<div class="sim-kpi focal"><div class="sim-kpi-l">期末含回购总值</div><div class="sim-kpi-v">' + escHtml(CUR) + Math.round(endBoost).toLocaleString('en-US') + '</div></div>' +
+        '<div class="sim-kpi"><div class="sim-kpi-l">纯内生盈利终值</div><div class="sim-kpi-v" style="color:var(--mui-palette-secondary-main);">' + escHtml(CUR) + Math.round(endBase).toLocaleString('en-US') + '</div></div>' +
+        '<div class="sim-kpi"><div class="sim-kpi-l">回购缩股超额增益</div><div class="sim-kpi-v">+' + escHtml(CUR) + Math.round(extra).toLocaleString('en-US') + ' (' + (endBoost / P).toFixed(2) + '×)</div></div>';
     }
   }
 
@@ -1316,6 +1692,7 @@
       state.ch1Gran = 'annual';
     }
     renderHeroAndLedger();
+    renderPeriodStrip();
     renderCh1Chart();
     renderBreakdowns();
     renderSankey();
@@ -1404,17 +1781,34 @@
     });
     var tabRev = document.getElementById('ch1TabRev');
     var tabMargin = document.getElementById('ch1TabMargin');
-    if (tabRev) tabRev.addEventListener('click', function () {
-      state.ch1View = 'rev';
-      tabRev.classList.add('active');
-      if (tabMargin) tabMargin.classList.remove('active');
+    var tabCash = document.getElementById('ch1TabCash');
+    var hasCashSeries = ANNUALS.some(function (a) { return a.ocf != null || a.fcf != null; }) || QUARTERS.some(function (q) { return q.ocf != null || q.fcf != null; });
+    if (!tabCash && tabMargin && tabMargin.parentNode && hasCashSeries) {
+      tabCash = document.createElement('button');
+      tabCash.className = 'tab-btn';
+      tabCash.id = 'ch1TabCash';
+      tabCash.type = 'button';
+      tabCash.textContent = '现金流与回报（OCF / FCF）';
+      tabMargin.parentNode.appendChild(tabCash);
+    }
+    function syncCh1Tabs(view) {
+      state.ch1View = view;
+      if (tabRev) tabRev.classList.toggle('active', view === 'rev');
+      if (tabMargin) tabMargin.classList.toggle('active', view === 'margin');
+      if (tabCash) tabCash.classList.toggle('active', view === 'cash');
       renderCh1Chart();
-    });
-    if (tabMargin) tabMargin.addEventListener('click', function () {
-      state.ch1View = 'margin';
-      tabMargin.classList.add('active');
-      if (tabRev) tabRev.classList.remove('active');
-      renderCh1Chart();
+    }
+    if (tabRev) tabRev.addEventListener('click', function () { syncCh1Tabs('rev'); });
+    if (tabMargin) tabMargin.addEventListener('click', function () { syncCh1Tabs('margin'); });
+    if (tabCash) tabCash.addEventListener('click', function () { syncCh1Tabs('cash'); });
+
+    var pStrip = document.getElementById('monographPeriodStrip');
+    if (pStrip) pStrip.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ps-mode]');
+      if (!b) return;
+      var m = b.getAttribute('data-ps-mode');
+      setMode(m);
+      showToast(m === 'overview' ? '已切换回十年全景总账' : ('已切换至 ' + m + ' 财期视角'));
     });
 
     var sfGrp = document.getElementById('subscoreFilters');
@@ -1434,12 +1828,22 @@
       renderPillars();
     });
 
+    var ch3Grp = document.getElementById('ch3TabGroup');
+    if (ch3Grp) ch3Grp.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ch3tab]');
+      if (!b) return;
+      state.ch3Tab = b.getAttribute('data-ch3tab');
+      renderAnnualTable();
+    });
+    var btnCsv = document.getElementById('btnExportCsv');
+    if (btnCsv) btnCsv.addEventListener('click', exportActiveLedgerCsv);
+
     var toggleAnn = document.getElementById('btnToggleAnnual');
     if (toggleAnn) toggleAnn.addEventListener('click', function () {
       state.annualOpen = !state.annualOpen;
       var wrap = document.getElementById('annualTableWrap');
       if (wrap) wrap.classList.toggle('mui-collapsed', !state.annualOpen);
-      toggleAnn.textContent = state.annualOpen ? '收起年度表' : '展开年度表';
+      toggleAnn.textContent = state.annualOpen ? '收起报表' : '展开报表';
     });
 
     var annTbl = document.getElementById('annualTable');
@@ -1448,7 +1852,7 @@
       if (!tr) return;
       var m = tr.getAttribute('data-mode');
       setMode(m === state.mode ? 'overview' : m);
-      showToast(m === 'overview' ? '已切换回十年全景总账' : ('已切换至 ' + m + ' 财年视图'));
+      showToast(m === 'overview' ? '已切换回十年全景总账' : ('已切换至 ' + m + ' 财期视图'));
     });
 
     var simPre = document.getElementById('simPresets');
@@ -1684,6 +2088,7 @@
     var cur = document.documentElement.getAttribute('data-theme') || document.documentElement.getAttribute('data-mui-color-scheme') || 'light';
     applyMonographTheme(cur);
     renderHeroAndLedger();
+    renderPeriodStrip();
     renderCh1Chart();
     renderBreakdowns();
     renderSankey();

@@ -222,10 +222,10 @@ export const MONOGRAPH_CARDS_BY_FILE: Record<string, MonographCardMeta> = {
     "quartersLabel": "40 季度 · 10 财年",
     "grade": "A-",
     "rev10Y": "¥1.21T",
-    "marginLabel": "OpM 38.5%",
-    "fcfLabel": "NIM 27.9%",
+    "marginLabel": "GM 56.4%",
+    "fcfLabel": "FCF ¥170.3B",
     "thesisZh": "跨越 FY2017 至 FY2026 整整十个完整财年、四十个独立季度（截至 2026 年 3 月 31 日）。",
-    "thesisEn": "Capcom Co., Ltd. FY17Q1 – FY26Q4 audited financial monograph (40 periods · OpM 38.5%)."
+    "thesisEn": "Capcom Co., Ltd. FY17Q1 – FY26Q4 audited financial monograph (40 periods · GM 56.4%)."
   },
   "drv_cdns_03.html": {
     "file": "drv_cdns_03.html",
@@ -293,7 +293,7 @@ export const MONOGRAPH_CARDS_BY_FILE: Record<string, MonographCardMeta> = {
     "grade": "A-",
     "rev10Y": "$9.0B",
     "marginLabel": "OpM 12.7%",
-    "fcfLabel": "NIM 14.6%",
+    "fcfLabel": "FCF $1.3B",
     "thesisZh": "FY2019 至 FY2026 共 11 期全量财报穿透显示：Circle（CRCL）年度总营收由 $9.4M 演进至 $2.26B（239.95×）。",
     "thesisEn": "Circle Internet Group FY24Q1 – FY26Q3 audited financial monograph (11 periods · OpM 12.7%)."
   },
@@ -433,7 +433,7 @@ export const MONOGRAPH_CARDS_BY_FILE: Record<string, MonographCardMeta> = {
     "grade": "B",
     "rev10Y": "$631.9B",
     "marginLabel": "GM 41.0%",
-    "fcfLabel": "OpM 2.6%",
+    "fcfLabel": "FCF $32.5B",
     "thesisZh": "本档案完整收录英特尔（Intel Corporation, NASDAQ: INTC）自 FY2017 Q1 至 FY2026 Q3 共 39 个季度的 G…",
     "thesisEn": "Intel Corporation 2017-Q1 – 2026-Q3 audited financial monograph (39 periods · GM 41.0%)."
   },
@@ -530,10 +530,10 @@ export const MONOGRAPH_CARDS_BY_FILE: Record<string, MonographCardMeta> = {
     "quartersLabel": "39 季度 · 10 财年",
     "grade": "A",
     "rev10Y": "$230.1B",
-    "marginLabel": "OpM 47.6%",
+    "marginLabel": "GM 57.6%",
     "fcfLabel": "FCF $57.8B",
     "thesisZh": "FY2017 至 FY2026 共 39 期全量财报穿透显示：麦当劳（MCD）年度总营收由 $22.82B 演进至 $20.77B（0.91×）。",
-    "thesisEn": "McDonald's Corporation 2017Q1 – 2026Q3 audited financial monograph (39 periods · OpM 47.6%)."
+    "thesisEn": "McDonald's Corporation 2017Q1 – 2026Q3 audited financial monograph (39 periods · GM 57.6%)."
   },
   "drv_mchp_03.html": {
     "file": "drv_mchp_03.html",
@@ -726,10 +726,10 @@ export const MONOGRAPH_CARDS_BY_FILE: Record<string, MonographCardMeta> = {
     "quartersLabel": "41 季度 · 11 财年",
     "grade": "A-",
     "rev10Y": "$466.7B",
-    "marginLabel": "OpM 32.1%",
+    "marginLabel": "GM 64.0%",
     "fcfLabel": "FCF $65.2B",
     "thesisZh": "FY2017 至 FY2027 共 41 期全量财报穿透显示：甲骨文（ORCL）年度总营收由 $37.73B 演进至 $71.78B（1.90×）。",
-    "thesisEn": "Oracle Corporation FY17Q1 – FY27Q1 audited financial monograph (41 periods · OpM 32.1%)."
+    "thesisEn": "Oracle Corporation FY17Q1 – FY27Q1 audited financial monograph (41 periods · GM 64.0%)."
   },
   "drv_pg_02.html": {
     "file": "drv_pg_02.html",
@@ -811,7 +811,7 @@ export const MONOGRAPH_CARDS_BY_FILE: Record<string, MonographCardMeta> = {
     "grade": "A",
     "rev10Y": "¥33.15T",
     "marginLabel": "GM 100.0%",
-    "fcfLabel": "OpM 48.1%",
+    "fcfLabel": "FCF -¥13.93T",
     "thesisZh": "FY2017 至 FY2026 共 40 期全量财报穿透显示：三井住友金融集团（SMFG）年度总营收由 ¥2.92T 演进至 ¥4.84T（1.66×）。",
     "thesisEn": "Sumitomo Mitsui Financial Group FY17Q1 – FY26Q4 audited financial monograph (40 periods · GM 100.0%)."
   },
@@ -852,10 +852,10 @@ export const MONOGRAPH_CARDS_BY_FILE: Record<string, MonographCardMeta> = {
     "quartersLabel": "40 季度 · 10 财年",
     "grade": "B",
     "rev10Y": "¥100.50T",
-    "marginLabel": "OpM 11.6%",
-    "fcfLabel": "NIM 8.3%",
+    "marginLabel": "GM 31.2%",
+    "fcfLabel": "FCF ¥8.61T",
     "thesisZh": "FY2016 至 FY2025 共 40 期全量财报穿透显示：索尼集团（SONY）年度总营收由 ¥7.60T 演进至 ¥12.48T（1.64×）。",
-    "thesisEn": "Sony Group Corporation FY16Q1 – FY25Q4 audited financial monograph (40 periods · OpM 11.6%)."
+    "thesisEn": "Sony Group Corporation FY16Q1 – FY25Q4 audited financial monograph (40 periods · GM 31.2%)."
   },
   "drv_stx_02.html": {
     "file": "drv_stx_02.html",
