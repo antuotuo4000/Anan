@@ -1154,8 +1154,33 @@
     }
 
     function syncReportWidth() {
-      // Keep navbar container width fixed at 1200px (1:1 with homepage Container maxWidth="lg")
-      host.style.removeProperty('--sh-max-w');
+      if (!isReport || window.innerWidth < 600) {
+        host.style.removeProperty('--sh-max-w');
+        host.style.removeProperty('--sh-pad-l');
+        host.style.removeProperty('--sh-pad-r');
+        return;
+      }
+      var shell = document.querySelector('.docs-shell, .layout-shell, .mui-shell, .shell');
+      if (!shell) {
+        host.style.removeProperty('--sh-max-w');
+        host.style.removeProperty('--sh-pad-l');
+        host.style.removeProperty('--sh-pad-r');
+        return;
+      }
+      var cs = window.getComputedStyle(shell);
+      var padL = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.borderLeftWidth) || 0);
+      var padR = (parseFloat(cs.paddingRight) || 0) + (parseFloat(cs.borderRightWidth) || 0);
+      var mw = cs.maxWidth;
+      var mwNum = mw && /px$/i.test(mw) ? parseFloat(mw) : 0;
+      if (mwNum > 400) {
+        var targetW = cs.boxSizing === 'border-box' ? mwNum : (mwNum + padL + padR);
+        host.style.setProperty('--sh-max-w', Math.round(targetW) + 'px');
+      } else {
+        var rectW = Math.round(shell.getBoundingClientRect().width);
+        if (rectW > 400) host.style.setProperty('--sh-max-w', rectW + 'px');
+      }
+      host.style.setProperty('--sh-pad-l', Math.round(padL) + 'px');
+      host.style.setProperty('--sh-pad-r', Math.round(padR) + 'px');
     }
 
     // 5-Column Numbered Series Collection Widget inside #muiSidebar (#companySubfolderHub)
