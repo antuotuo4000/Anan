@@ -259,25 +259,24 @@ export const SiteAppBar: React.FC<SiteAppBarProps> = ({ activePage }) => {
 
               {/* Language Switch */}
               <Tooltip title={isEn ? '切换中文' : 'Switch to English'}>
-                <Button
+                <IconButton
                   onClick={toggleLang}
-                  size="small"
-                  variant="outlined"
+                  aria-label={isEn ? '切换中文' : 'Switch to English'}
                   sx={{
+                    width: { xs: 34, sm: 36 },
                     height: { xs: 34, sm: 36 },
-                    minWidth: { xs: 36, sm: 0 },
-                    px: { xs: 0.9, sm: 1.2 },
                     borderRadius: { xs: '9px', sm: '10px' },
+                    border: '1px solid',
                     borderColor: 'divider',
                     color: 'text.primary',
-                    fontFamily: FONT_MONO,
-                    fontSize: '0.74rem',
-                    gap: 0.5,
+                    '&:hover': {
+                      borderColor: 'primary.main',
+                      color: 'primary.main',
+                    },
                   }}
                 >
-                  <TranslateIcon sx={{ fontSize: 15, display: { xs: 'none', sm: 'inline-flex' } }} />
-                  {isEn ? '中文' : 'EN'}
-                </Button>
+                  <TranslateIcon fontSize="small" />
+                </IconButton>
               </Tooltip>
 
               {/* Color Mode Toggle */}
