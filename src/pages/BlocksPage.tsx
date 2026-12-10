@@ -6,7 +6,6 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import CardActionArea from '@mui/material/CardActionArea';
 import Grid from '@mui/material/Grid';
-import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
@@ -20,7 +19,7 @@ import { getCatalog, isTenYearFinancialHub, FLAGSHIP_FINANCIAL_HUBS } from '../c
 import { useAppState } from '../context/AppStateContext';
 import { TenYearFinancialCard } from '../components/TenYearFinancialCard';
 import { MONOGRAPH_CARDS_BY_FILE } from '../monographCardsData';
-import { FONT_MONO } from '../theme';
+import { APPLE_TOKENS, FONT_MONO } from '../theme';
 
 const FLAGSHIP_ORDER = new Map(FLAGSHIP_FINANCIAL_HUBS.map((h, i) => [h.file, i]));
 
@@ -74,7 +73,6 @@ export const BlocksPage: React.FC = () => {
       const hay = `${r.zhTitle} ${r.enTitle} ${r.file} ${ent?.zh ?? ''} ${ent?.en ?? ''} ${ent?.ticker ?? ''}${tagKw}`.toLowerCase();
       return hay.includes(q);
     });
-    // Sort flagship hubs first, then all remaining 71 ten-year monographs, then other reports
     return list.sort((a, b) => {
       const aF = FLAGSHIP_ORDER.has(a.file) ? FLAGSHIP_ORDER.get(a.file)! : 999;
       const bF = FLAGSHIP_ORDER.has(b.file) ? FLAGSHIP_ORDER.get(b.file)! : 999;
@@ -95,32 +93,20 @@ export const BlocksPage: React.FC = () => {
 
   return (
     <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
-      {/* Hero Masthead */}
-      <Card
-        sx={(theme) => ({
-          mb: 3.5,
-          p: { xs: 3, sm: 4 },
-          backgroundImage:
-            'linear-gradient(rgba(0, 115, 230, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 115, 230, 0.045) 1px, transparent 1px)',
-          backgroundSize: '26px 26px',
-          ...theme.applyStyles('dark', {
-            backgroundImage:
-              'linear-gradient(rgba(51, 153, 255, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(51, 153, 255, 0.06) 1px, transparent 1px)',
-          }),
-        })}
-      >
+      {/* Editorial Library Masthead */}
+      <Card sx={{ mb: 3, p: { xs: 3, sm: 4 }, borderRadius: '22px' }}>
         <Stack spacing={2} sx={{ alignItems: { xs: 'flex-start', md: 'center' }, textAlign: { xs: 'left', md: 'center' } }}>
-          <Chip
-            label={`ANAN RESEARCH LIBRARY · ${catalog.reports.length} REPORTS`}
-            size="small"
-            color="primary"
-            variant="outlined"
-            sx={{ fontFamily: FONT_MONO, fontSize: '0.72rem', borderRadius: '999px' }}
-          />
-          <Typography variant="h1" sx={{ fontSize: { xs: '1.8rem', md: '2.5rem' } }}>
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            sx={{ fontFamily: FONT_MONO, fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.06em' }}
+          >
+            {`ANAN RESEARCH LIBRARY · ${catalog.reports.length} REPORTS`}
+          </Typography>
+          <Typography variant="h1" sx={{ fontSize: { xs: '1.85rem', md: '2.5rem' } }}>
             {isEn ? 'Research Reports & Financial Hubs' : '研报与十年财报模块库'}
           </Typography>
-          <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 680 }}>
+          <Typography variant="body1" color="text.secondary" sx={{ maxWidth: 660 }}>
             {isEn
               ? 'Filter across 6 research dimensions, 71 ten-year quarterly SEC financial hubs, and 90+ companies & investors.'
               : '按 6 大研究维度与十年财报全景中枢即时检索全站研报，支持代码、公司与专题关键词筛选。'}
@@ -131,78 +117,166 @@ export const BlocksPage: React.FC = () => {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               isEn
-                ? 'Search ticker (AAPL, NVDA, TSMC), company, or topic...'
+                ? 'Search ticker (AAPL, NVDA, TSMC), company, or topic…'
                 : '搜索代码（AAPL / NVDA / TSMC）、公司名或关键词…'
             }
-            size="medium"
-            sx={{ width: '100%', maxWidth: 560 }}
+            sx={(theme) => ({
+              width: '100%',
+              maxWidth: 560,
+              '& .MuiOutlinedInput-root': {
+                minHeight: 46,
+                borderRadius: '12px',
+                backgroundColor: APPLE_TOKENS.light.fill2,
+                '& fieldset': { borderColor: 'transparent' },
+                '&:hover fieldset': { borderColor: APPLE_TOKENS.light.separatorSubtle },
+                '&.Mui-focused fieldset': { borderColor: APPLE_TOKENS.light.accent, borderWidth: '1.5px' },
+                ...theme.applyStyles('dark', {
+                  backgroundColor: APPLE_TOKENS.dark.fill2,
+                  '&:hover fieldset': { borderColor: APPLE_TOKENS.dark.separatorSubtle },
+                  '&.Mui-focused fieldset': { borderColor: APPLE_TOKENS.dark.accent },
+                }),
+              },
+            })}
             slotProps={{
               input: {
                 startAdornment: (
                   <InputAdornment position="start">
-                    <SearchIcon color="primary" />
+                    <SearchIcon sx={{ color: 'text.secondary' }} />
                   </InputAdornment>
                 ),
                 endAdornment: query ? (
                   <InputAdornment position="end">
-                    <IconButton size="small" onClick={() => setQuery('')} aria-label="Clear search">
+                    <IconButton
+                      onClick={() => setQuery('')}
+                      aria-label={isEn ? 'Clear search' : '清空搜索'}
+                      sx={{ width: 36, height: 36 }}
+                    >
                       <ClearIcon fontSize="small" />
                     </IconButton>
                   </InputAdornment>
                 ) : (
                   <InputAdornment position="end">
-                    <Chip
-                      label={`${filtered.length}`}
-                      size="small"
-                      color="primary"
-                      sx={{ fontFamily: FONT_MONO, fontSize: '0.72rem', height: 22 }}
-                    />
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        fontFamily: FONT_MONO,
+                        fontWeight: 600,
+                        color: 'text.secondary',
+                        px: 1,
+                      }}
+                    >
+                      {filtered.length}
+                    </Typography>
                   </InputAdornment>
                 ),
-                sx: { borderRadius: '12px', backgroundColor: 'background.paper' },
               },
             }}
           />
         </Stack>
       </Card>
 
-      {/* Filter Bar */}
-      <Card sx={{ mb: 3.5, p: 2 }}>
+      {/* Filter Bar — High-contrast Apple HIG filter pills with >= 38px/44px touch targets */}
+      <Card sx={{ mb: 3.5, p: 2, borderRadius: '16px' }}>
         <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
-          <Chip
-            label={`${isEn ? 'All' : '全部'} (${catalog.reports.length})`}
-            color={selectedCat === 'all' && !onlyTenYear ? 'primary' : 'default'}
-            variant={selectedCat === 'all' && !onlyTenYear ? 'filled' : 'outlined'}
+          <Box
+            component="button"
+            type="button"
+            aria-pressed={selectedCat === 'all' && !onlyTenYear}
             onClick={() => {
               setSelectedCat('all');
               setOnlyTenYear(false);
             }}
-          />
-          <Chip
-            icon={<AssessmentOutlinedIcon sx={{ fontSize: 16 }} />}
-            label={`${isEn ? '10Y Financial Hubs' : '十年财报全景中枢'} (${tenYearTotal})`}
-            color={onlyTenYear ? 'secondary' : 'default'}
-            variant={onlyTenYear ? 'filled' : 'outlined'}
+            sx={(theme) => {
+              const active = selectedCat === 'all' && !onlyTenYear;
+              return {
+                minHeight: 38,
+                px: 1.75,
+                border: 0,
+                borderRadius: '10px',
+                fontFamily: 'inherit',
+                fontSize: '0.84rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                backgroundColor: active ? APPLE_TOKENS.light.accentFill : APPLE_TOKENS.light.fill2,
+                color: active ? '#FFFFFF' : APPLE_TOKENS.light.label,
+                transition: 'background-color 140ms ease',
+                ...theme.applyStyles('dark', {
+                  backgroundColor: active ? APPLE_TOKENS.dark.accentFill : APPLE_TOKENS.dark.fill2,
+                  color: active ? '#FFFFFF' : APPLE_TOKENS.dark.label,
+                }),
+              };
+            }}
+          >
+            {`${isEn ? 'All' : '全部'} (${catalog.reports.length})`}
+          </Box>
+
+          <Box
+            component="button"
+            type="button"
+            aria-pressed={onlyTenYear}
             onClick={() => setOnlyTenYear((prev) => !prev)}
-          />
+            sx={(theme) => ({
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 0.75,
+              minHeight: 38,
+              px: 1.75,
+              border: 0,
+              borderRadius: '10px',
+              fontFamily: 'inherit',
+              fontSize: '0.84rem',
+              fontWeight: 600,
+              cursor: 'pointer',
+              backgroundColor: onlyTenYear ? APPLE_TOKENS.light.posText : APPLE_TOKENS.light.posBg,
+              color: onlyTenYear ? '#FFFFFF' : APPLE_TOKENS.light.posText,
+              transition: 'background-color 140ms ease',
+              ...theme.applyStyles('dark', {
+                backgroundColor: onlyTenYear ? APPLE_TOKENS.dark.posText : APPLE_TOKENS.dark.posBg,
+                color: onlyTenYear ? '#000000' : APPLE_TOKENS.dark.posText,
+              }),
+            })}
+          >
+            <AssessmentOutlinedIcon sx={{ fontSize: 16 }} />
+            <span>{`${isEn ? '10Y Hubs' : '十年财报中枢'} (${tenYearTotal})`}</span>
+          </Box>
+
           {catalog.cats.map((c) => {
             const cnt = catalog.reports.filter((r) => r.cats.includes(c.id)).length;
             const active = selectedCat === c.id;
             return (
-              <Chip
+              <Box
                 key={c.id}
-                label={`${isEn ? c.en : c.zh} (${cnt})`}
-                color={active ? 'primary' : 'default'}
-                variant={active ? 'filled' : 'outlined'}
+                component="button"
+                type="button"
+                aria-pressed={active}
                 onClick={() => setSelectedCat(active ? 'all' : c.id)}
-              />
+                sx={(theme) => ({
+                  minHeight: 38,
+                  px: 1.75,
+                  border: 0,
+                  borderRadius: '10px',
+                  fontFamily: 'inherit',
+                  fontSize: '0.84rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  backgroundColor: active ? APPLE_TOKENS.light.accentFill : APPLE_TOKENS.light.fill2,
+                  color: active ? '#FFFFFF' : APPLE_TOKENS.light.label,
+                  transition: 'background-color 140ms ease',
+                  ...theme.applyStyles('dark', {
+                    backgroundColor: active ? APPLE_TOKENS.dark.accentFill : APPLE_TOKENS.dark.fill2,
+                    color: active ? '#FFFFFF' : APPLE_TOKENS.dark.label,
+                  }),
+                })}
+              >
+                {`${isEn ? c.en : c.zh} (${cnt})`}
+              </Box>
             );
           })}
         </Stack>
       </Card>
 
       {/* Results Grid */}
-      <Grid container spacing={2.5}>
+      <Grid container spacing={2}>
         {filtered.slice(0, visibleCount).map((rep) => {
           const monoHub = MONOGRAPH_CARDS_BY_FILE[rep.file];
           if (monoHub) {
@@ -218,41 +292,44 @@ export const BlocksPage: React.FC = () => {
           return (
             <Grid key={rep.file} size={{ xs: 12, sm: 6, md: 4 }}>
               <Card
-                sx={{
+                sx={(theme) => ({
                   height: '100%',
                   display: 'flex',
                   flexDirection: 'column',
+                  borderRadius: '16px',
                   '&:hover': {
-                    borderColor: 'primary.main',
-                    transform: 'translateY(-2px)',
-                    boxShadow: '0 10px 24px rgba(0, 115, 230, 0.12)',
+                    borderColor: APPLE_TOKENS.light.separator,
+                    transform: 'translateY(-1px)',
                   },
-                }}
+                  ...theme.applyStyles('dark', {
+                    '&:hover': {
+                      borderColor: APPLE_TOKENS.dark.separator,
+                    },
+                  }),
+                })}
               >
                 <CardActionArea
                   component="a"
                   href={`./reports/${rep.file}`}
                   sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}
                 >
-                  <CardContent sx={{ p: 2.25, flex: 1, display: 'flex', flexDirection: 'column', gap: 1.25 }}>
-                    <Stack direction="row" spacing={1} sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
-                      <Stack direction="row" spacing={0.75} sx={{ alignItems: 'center' }}>
-                        <Box sx={{ color: is10Y ? 'primary.main' : 'text.secondary', display: 'flex' }}>
-                          {is10Y ? <AssessmentOutlinedIcon fontSize="small" /> : <ArticleOutlinedIcon fontSize="small" />}
-                        </Box>
-                        <Typography variant="caption" sx={{ fontFamily: FONT_MONO, fontWeight: 700, color: 'primary.main' }}>
-                          {ent?.ticker ?? rep.entity.toUpperCase()}
-                        </Typography>
-                        <Typography variant="caption" color="text.secondary" noWrap>
-                          {isEn ? ent?.en : ent?.zh}
-                        </Typography>
-                      </Stack>
+                  <CardContent sx={{ p: 2.5, flex: 1, display: 'flex', flexDirection: 'column', gap: 1.25 }}>
+                    <Stack direction="row" spacing={0.85} sx={{ alignItems: 'center' }}>
+                      <Box sx={{ color: is10Y ? 'primary.main' : 'text.secondary', display: 'flex' }}>
+                        {is10Y ? <AssessmentOutlinedIcon fontSize="small" /> : <ArticleOutlinedIcon fontSize="small" />}
+                      </Box>
+                      <Typography variant="caption" sx={{ fontFamily: FONT_MONO, fontWeight: 700, color: 'primary.main' }}>
+                        {ent?.ticker ?? rep.entity.toUpperCase()}
+                      </Typography>
+                      <Typography variant="caption" color="text.secondary" noWrap>
+                        {isEn ? ent?.en : ent?.zh}
+                      </Typography>
                     </Stack>
 
                     <Typography
                       variant="subtitle2"
                       sx={{
-                        fontWeight: 700,
+                        fontWeight: 600,
                         lineHeight: 1.5,
                         flex: 1,
                         display: '-webkit-box',
@@ -264,17 +341,28 @@ export const BlocksPage: React.FC = () => {
                       {isEn && rep.enTitle ? rep.enTitle : rep.zhTitle}
                     </Typography>
 
-                    <Stack direction="row" spacing={0.6} useFlexGap sx={{ flexWrap: 'wrap' }}>
+                    <Stack direction="row" spacing={0.75} useFlexGap sx={{ flexWrap: 'wrap' }}>
                       {rep.cats.slice(0, 3).map((cid) => {
                         const cObj = catMap.get(cid);
                         return (
-                          <Chip
+                          <Box
                             key={cid}
-                            label={cObj ? (isEn ? cObj.en : cObj.zh) : cid}
-                            size="small"
-                            variant="outlined"
-                            sx={{ height: 20, fontSize: '0.67rem', borderRadius: '6px' }}
-                          />
+                            component="span"
+                            sx={(theme) => ({
+                              px: 0.9,
+                              py: 0.2,
+                              borderRadius: '6px',
+                              fontSize: '0.72rem',
+                              fontWeight: 500,
+                              color: 'text.secondary',
+                              backgroundColor: APPLE_TOKENS.light.fill2,
+                              ...theme.applyStyles('dark', {
+                                backgroundColor: APPLE_TOKENS.dark.fill2,
+                              }),
+                            })}
+                          >
+                            {cObj ? (isEn ? cObj.en : cObj.zh) : cid}
+                          </Box>
                         );
                       })}
                     </Stack>
@@ -287,9 +375,9 @@ export const BlocksPage: React.FC = () => {
       </Grid>
 
       {filtered.length === 0 && (
-        <Card sx={{ p: 6, textAlign: 'center' }}>
+        <Card sx={{ p: 6, textAlign: 'center', borderRadius: '22px' }}>
           <Typography variant="body1" color="text.secondary" sx={{ mb: 2 }}>
-            {isEn ? 'No reports matched your filter.' : '未找到匹配的研报。'}
+            {isEn ? 'No reports matched your current filter.' : '未找到匹配的研报，可尝试清空关键词或切换分类。'}
           </Typography>
           <Button
             variant="outlined"

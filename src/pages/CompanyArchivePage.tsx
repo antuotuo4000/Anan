@@ -20,7 +20,7 @@ import { getCatalog, isTenYearFinancialHub, type CatalogEntity } from '../catalo
 import { useAppState } from '../context/AppStateContext';
 import { TenYearFinancialCard } from '../components/TenYearFinancialCard';
 import { MONOGRAPH_CARDS_BY_FILE } from '../monographCardsData';
-import { FONT_MONO } from '../theme';
+import { APPLE_TOKENS, FONT_MONO } from '../theme';
 
 interface EntityOption extends CatalogEntity {
   reportCount: number;
@@ -95,37 +95,25 @@ export const CompanyArchivePage: React.FC = () => {
 
   return (
     <Container maxWidth="lg" sx={{ py: { xs: 3, md: 5 } }}>
-      {/* Company Masthead */}
-      <Card
-        sx={(theme) => ({
-          mb: 3.5,
-          p: { xs: 2.5, sm: 4 },
-          backgroundImage:
-            'linear-gradient(rgba(0, 115, 230, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 115, 230, 0.05) 1px, transparent 1px)',
-          backgroundSize: '28px 28px',
-          ...theme.applyStyles('dark', {
-            backgroundImage:
-              'linear-gradient(rgba(51, 153, 255, 0.065) 1px, transparent 1px), linear-gradient(90deg, rgba(51, 153, 255, 0.065) 1px, transparent 1px)',
-          }),
-        })}
-      >
+      {/* Company Dossier Masthead (Opaque Content Card, Zero Blueprint Grid) */}
+      <Card sx={{ mb: 3.5, p: { xs: 2.5, sm: 4 }, borderRadius: '22px' }}>
         <Stack
           direction={{ xs: 'column', sm: 'row' }}
           spacing={1.5}
           sx={{
             alignItems: { xs: 'stretch', sm: 'center' },
             justifyContent: 'space-between',
-            mb: 2.25,
+            mb: 2.5,
           }}
         >
-          <Breadcrumbs sx={{ fontSize: '0.8rem', fontFamily: FONT_MONO }}>
+          <Breadcrumbs sx={{ fontSize: '0.82rem', fontFamily: FONT_MONO }}>
             <Link href="./index.html" underline="hover" color="text.secondary">
               {isEn ? 'Home' : '首页'}
             </Link>
             <Link href="./blocks.html" underline="hover" color="text.secondary">
               {isEn ? 'Library' : '研报库'}
             </Link>
-            <Typography color="primary.main" sx={{ fontSize: '0.8rem', fontFamily: FONT_MONO, fontWeight: 700 }}>
+            <Typography color="primary.main" sx={{ fontSize: '0.82rem', fontFamily: FONT_MONO, fontWeight: 700 }}>
               {currentEntity?.ticker ?? companyId.toUpperCase()}
             </Typography>
           </Breadcrumbs>
@@ -167,31 +155,35 @@ export const CompanyArchivePage: React.FC = () => {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     gap: 1,
-                    py: 0.9,
+                    minHeight: 44,
+                    py: 1,
                   }}
                 >
                   <Stack direction="row" spacing={1} sx={{ alignItems: 'center', minWidth: 0, flex: 1 }}>
                     <Box
                       component="span"
-                      sx={{
+                      sx={(theme) => ({
                         px: 0.75,
-                        py: 0.2,
-                        borderRadius: '5px',
-                        bgcolor: 'rgba(0, 115, 230, 0.1)',
+                        py: 0.25,
+                        borderRadius: '6px',
+                        backgroundColor: APPLE_TOKENS.light.fill2,
                         color: 'primary.main',
                         fontFamily: FONT_MONO,
                         fontWeight: 700,
-                        fontSize: '0.7rem',
+                        fontSize: '0.72rem',
                         flexShrink: 0,
-                      }}
+                        ...theme.applyStyles('dark', {
+                          backgroundColor: APPLE_TOKENS.dark.fill2,
+                        }),
+                      })}
                     >
                       {option.ticker}
                     </Box>
                     <Box sx={{ minWidth: 0 }}>
-                      <Typography variant="body2" noWrap sx={{ fontWeight: 700, lineHeight: 1.3 }}>
+                      <Typography variant="body2" noWrap sx={{ fontWeight: 600, lineHeight: 1.3 }}>
                         {isEn ? option.en : option.zh}
                       </Typography>
-                      <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block', lineHeight: 1.2 }}>
+                      <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block', lineHeight: 1.25 }}>
                         {option.sub}
                       </Typography>
                     </Box>
@@ -200,25 +192,27 @@ export const CompanyArchivePage: React.FC = () => {
                     {option.hasTenYear && (
                       <Box
                         component="span"
-                        sx={{
-                          px: 0.65,
+                        sx={(theme) => ({
+                          px: 0.75,
                           py: 0.15,
-                          borderRadius: '5px',
-                          bgcolor: 'rgba(0, 115, 230, 0.12)',
-                          border: '1px solid rgba(0, 115, 230, 0.28)',
-                          color: 'primary.main',
+                          borderRadius: '6px',
+                          backgroundColor: APPLE_TOKENS.light.posBg,
+                          color: APPLE_TOKENS.light.posText,
                           fontFamily: FONT_MONO,
-                          fontWeight: 700,
-                          fontSize: '0.64rem',
-                          lineHeight: 1.35,
-                        }}
+                          fontWeight: 600,
+                          fontSize: '0.68rem',
+                          ...theme.applyStyles('dark', {
+                            backgroundColor: APPLE_TOKENS.dark.posBg,
+                            color: APPLE_TOKENS.dark.posText,
+                          }),
+                        })}
                       >
                         {isEn ? '10Y Fin' : '十年财报'}
                       </Box>
                     )}
                     <Typography
                       variant="caption"
-                      color="text.disabled"
+                      color="text.secondary"
                       sx={{ fontFamily: FONT_MONO, fontWeight: 600 }}
                     >
                       {option.reportCount} {isEn ? 'docs' : '篇'}
@@ -233,8 +227,8 @@ export const CompanyArchivePage: React.FC = () => {
                 {...params}
                 placeholder={
                   isEn
-                    ? `Search ${entityOptions.length} companies / tickers...`
-                    : `搜索切换公司 / 代码（共 ${entityOptions.length} 家）...`
+                    ? `Switch company (${entityOptions.length} dossiers)…`
+                    : `搜索切换公司 / 代码（共 ${entityOptions.length} 家）…`
                 }
                 slotProps={{
                   ...params.slotProps,
@@ -242,18 +236,24 @@ export const CompanyArchivePage: React.FC = () => {
                     ...params.slotProps.input,
                     startAdornment: (
                       <InputAdornment position="start" sx={{ pl: 0.5 }}>
-                        <SearchIcon fontSize="small" color="action" />
+                        <SearchIcon fontSize="small" sx={{ color: 'text.secondary' }} />
                       </InputAdornment>
                     ),
                   },
                 }}
                 sx={(theme) => ({
                   '& .MuiOutlinedInput-root': {
+                    minHeight: 42,
                     borderRadius: '10px',
-                    backgroundColor: 'rgba(255, 255, 255, 0.92)',
-                    fontSize: '0.86rem',
+                    backgroundColor: APPLE_TOKENS.light.fill2,
+                    fontSize: '0.88rem',
+                    '& fieldset': { borderColor: 'transparent' },
+                    '&:hover fieldset': { borderColor: APPLE_TOKENS.light.separatorSubtle },
+                    '&.Mui-focused fieldset': { borderColor: APPLE_TOKENS.light.accent, borderWidth: '1.5px' },
                     ...theme.applyStyles('dark', {
-                      backgroundColor: 'rgba(15, 28, 46, 0.88)',
+                      backgroundColor: APPLE_TOKENS.dark.fill2,
+                      '&:hover fieldset': { borderColor: APPLE_TOKENS.dark.separatorSubtle },
+                      '&.Mui-focused fieldset': { borderColor: APPLE_TOKENS.dark.accent },
                     }),
                   },
                 })}
@@ -270,20 +270,23 @@ export const CompanyArchivePage: React.FC = () => {
           <Box>
             <Stack direction="row" spacing={1.25} sx={{ alignItems: 'center', mb: 1 }}>
               <Box
-                sx={{
+                sx={(theme) => ({
                   px: 1.25,
-                  py: 0.4,
+                  py: 0.45,
                   borderRadius: '8px',
-                  background: 'linear-gradient(135deg, #0073E6 0%, #0059B2 100%)',
-                  color: '#fff',
+                  backgroundColor: APPLE_TOKENS.light.fill2,
+                  color: 'text.primary',
                   fontFamily: FONT_MONO,
-                  fontWeight: 800,
+                  fontWeight: 700,
                   fontSize: '0.85rem',
-                }}
+                  ...theme.applyStyles('dark', {
+                    backgroundColor: APPLE_TOKENS.dark.fill2,
+                  }),
+                })}
               >
                 {currentEntity?.ticker}
               </Box>
-              <Typography variant="h1" sx={{ fontSize: { xs: '1.7rem', md: '2.35rem' } }}>
+              <Typography variant="h1" sx={{ fontSize: { xs: '1.7rem', md: '2.25rem' } }}>
                 {isEn ? currentEntity?.en : currentEntity?.zh}
               </Typography>
             </Stack>
@@ -302,14 +305,14 @@ export const CompanyArchivePage: React.FC = () => {
               endIcon={<ArrowForwardIcon />}
               sx={{ flexShrink: 0 }}
             >
-              {isEn ? 'Open 10Y Financial Monograph' : '打开十年财报全景中枢'}
+              {isEn ? 'Open 10Y Monograph' : '打开十年财报全景中枢'}
             </Button>
           )}
         </Stack>
       </Card>
 
       {/* Reports Grid */}
-      <Grid container spacing={2.5}>
+      <Grid container spacing={2}>
         {entityReports.map((rep, idx) => {
           const monoHub = MONOGRAPH_CARDS_BY_FILE[rep.file];
           if (monoHub) {
@@ -323,31 +326,36 @@ export const CompanyArchivePage: React.FC = () => {
           return (
             <Grid key={rep.file} size={{ xs: 12, sm: 6, md: 4 }}>
               <Card
-                sx={{
+                sx={(theme) => ({
                   height: '100%',
                   display: 'flex',
                   flexDirection: 'column',
+                  borderRadius: '16px',
                   '&:hover': {
-                    borderColor: 'primary.main',
-                    transform: 'translateY(-2px)',
-                    boxShadow: '0 10px 24px rgba(0, 115, 230, 0.12)',
+                    borderColor: APPLE_TOKENS.light.separator,
+                    transform: 'translateY(-1px)',
                   },
-                }}
+                  ...theme.applyStyles('dark', {
+                    '&:hover': {
+                      borderColor: APPLE_TOKENS.dark.separator,
+                    },
+                  }),
+                })}
               >
                 <CardActionArea
                   component="a"
                   href={`./reports/${rep.file}`}
                   sx={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'stretch' }}
                 >
-                  <CardContent sx={{ p: 2.25, flex: 1, display: 'flex', flexDirection: 'column', gap: 1.25 }}>
-                    <Typography variant="caption" sx={{ fontFamily: FONT_MONO, fontWeight: 700, color: 'text.disabled' }}>
-                      #{String(idx + 1).padStart(2, '0')}
+                  <CardContent sx={{ p: 2.5, flex: 1, display: 'flex', flexDirection: 'column', gap: 1 }}>
+                    <Typography variant="caption" color="text.secondary" sx={{ fontFamily: FONT_MONO, fontWeight: 600 }}>
+                      {`#${String(idx + 1).padStart(2, '0')}`}
                     </Typography>
 
                     <Typography
                       variant="subtitle2"
                       sx={{
-                        fontWeight: 700,
+                        fontWeight: 600,
                         lineHeight: 1.5,
                         flex: 1,
                         overflowWrap: 'anywhere',

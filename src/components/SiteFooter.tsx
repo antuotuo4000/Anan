@@ -8,7 +8,7 @@ import Paper from '@mui/material/Paper';
 import Divider from '@mui/material/Divider';
 import Stack from '@mui/material/Stack';
 import { useAppState } from '../context/AppStateContext';
-import { FONT_MONO } from '../theme';
+import { APPLE_TOKENS, FONT_MONO } from '../theme';
 
 const FOOTER_COLUMNS = [
   {
@@ -82,12 +82,12 @@ export const SiteFooter: React.FC = () => {
       sx={(theme) => ({
         mt: 8,
         pt: 6,
-        pb: 4,
-        borderTop: '1px solid',
-        borderColor: 'divider',
-        backgroundColor: 'rgba(255, 255, 255, 0.72)',
+        pb: 'calc(env(safe-area-inset-bottom, 0px) + 32px)',
+        borderTop: `0.5px solid ${APPLE_TOKENS.light.separatorSubtle}`,
+        backgroundColor: APPLE_TOKENS.light.bgCell,
         ...theme.applyStyles('dark', {
-          backgroundColor: 'rgba(12, 19, 32, 0.75)',
+          borderTopColor: APPLE_TOKENS.dark.separatorSubtle,
+          backgroundColor: APPLE_TOKENS.dark.bgCell,
         }),
       })}
     >
@@ -96,19 +96,18 @@ export const SiteFooter: React.FC = () => {
           {FOOTER_COLUMNS.map((col) => (
             <Grid key={col.zh} size={{ xs: 6, sm: 4, md: 2.4 }}>
               <Typography
-                variant="overline"
+                variant="caption"
                 sx={{
-                  fontFamily: FONT_MONO,
-                  fontWeight: 700,
-                  letterSpacing: '0.08em',
-                  color: 'primary.main',
+                  fontWeight: 600,
+                  letterSpacing: '0.02em',
+                  color: 'text.primary',
                   display: 'block',
-                  mb: 1.25,
+                  mb: 1.5,
                 }}
               >
                 {isEn ? col.en : col.zh}
               </Typography>
-              <Stack spacing={0.85}>
+              <Stack spacing={1}>
                 {col.links.map((lk) => (
                   <Link
                     key={lk.href}
@@ -117,7 +116,8 @@ export const SiteFooter: React.FC = () => {
                     color="text.secondary"
                     sx={{
                       fontSize: '0.84rem',
-                      fontWeight: 500,
+                      fontWeight: 400,
+                      lineHeight: 1.4,
                       transition: 'color 150ms ease',
                       '&:hover': { color: 'primary.main' },
                     }}
@@ -133,18 +133,18 @@ export const SiteFooter: React.FC = () => {
         <Divider sx={{ my: 4 }} />
 
         <Paper
-          variant="outlined"
           sx={(theme) => ({
             p: 2,
-            borderRadius: '10px',
-            backgroundColor: '#F1F5F9',
-            borderColor: 'divider',
+            borderRadius: '12px',
+            backgroundColor: APPLE_TOKENS.light.bgGrouped,
+            border: `0.5px solid ${APPLE_TOKENS.light.separatorSubtle}`,
             ...theme.applyStyles('dark', {
-              backgroundColor: 'rgba(19, 35, 55, 0.45)',
+              backgroundColor: APPLE_TOKENS.dark.bgGrouped,
+              borderColor: APPLE_TOKENS.dark.separatorSubtle,
             }),
           })}
         >
-          <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.7, display: 'block' }}>
+          <Typography variant="caption" color="text.secondary" sx={{ lineHeight: 1.65, display: 'block' }}>
             {isEn ? (
               <>
                 <strong>Disclaimer:</strong> All company analyses, executive dossiers, corporate culture studies, and 10-year financial monographs on this site are independent personal research notes compiled from public SEC disclosures for educational reflection only, and do not constitute investment advice.
@@ -168,12 +168,12 @@ export const SiteFooter: React.FC = () => {
             gap: 1,
           }}
         >
-          <Typography variant="caption" color="text.disabled" sx={{ fontFamily: FONT_MONO }}>
+          <Typography variant="caption" color="text.secondary" sx={{ fontFamily: FONT_MONO }}>
             {isEn
-              ? '© 2026 Anan Research · Powered by Material UI v9 & SEC EDGAR Data'
-              : '© 2026 王安安数据中心 · Anan Research · Material UI 价值研究台'}
+              ? '© 2026 Anan Research · Independent Value Investing Archive & SEC EDGAR Monographs'
+              : '© 2026 王安安数据中心 · Anan Research · 独立价值投资研究档案'}
           </Typography>
-          <Typography variant="caption" color="text.disabled" sx={{ fontFamily: FONT_MONO }}>
+          <Typography variant="caption" color="text.secondary" sx={{ fontFamily: FONT_MONO }}>
             LONG-TERM FUNDAMENTALS · MARGIN OF SAFETY
           </Typography>
         </Box>

@@ -15,10 +15,10 @@ interface PageShellProps {
 
 export const PageShell: React.FC<PageShellProps> = ({ activePage, children }) => {
   return (
-    <ThemeProvider theme={ananTheme} defaultMode="light" noSsr>
+    <ThemeProvider theme={ananTheme} defaultMode="system" noSsr>
       <CssBaseline />
       <AppStateProvider>
-        <Box sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+        <Box sx={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', bgcolor: 'background.default' }}>
           <SiteAppBar activePage={activePage} />
           <CommandSearchDialog />
           <Box component="main" sx={{ flex: 1 }}>

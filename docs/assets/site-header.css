@@ -1,48 +1,88 @@
 /* ==========================================================================
-   王安安数据中心 · 全站统一头部菜单 (1:1 复刻首页 Material UI SiteAppBar)
-   使用独立作用域 #anan-site-header，彻底隔离各页面原有 CSS
+   王安安数据中心 · 全站统一头部菜单 (Apple HIG & Liquid Glass Edition)
+   - 与首页 SiteAppBar.tsx 及 apple-monograph.css 1:1 对齐
+   - Liquid Glass 仅作用于功能层（顶栏、侧滑抽屉、命令搜索弹窗）
+   - 严格遵循 WCAG AA >= 4.5:1 对比度与 44x44px 移动端触控热区
    ========================================================================== */
 :root,
 html[data-mui-color-scheme="light"],
 html[data-theme="light"],
 html[data-theme="paper"] {
-  --sh-bg: rgba(255, 255, 255, 0.86);
-  --sh-surface: #FFFFFF;
-  --sh-bg-weak: #F8FAFC;
-  --sh-bg-weak-2: #F1F5F9;
-  --sh-stroke: #E2E8F0;
-  --sh-stroke-sub: #CBD5E1;
-  --sh-text: #0F1924;
-  --sh-text-sub: #334155;
-  --sh-text-soft: #5B6B7C;
-  --sh-logo: #0073E6;
-  --sh-logo-hover: rgba(0, 115, 230, 0.08);
-  --sh-logo-active: rgba(0, 115, 230, 0.09);
-  --sh-logo-shadow: rgba(0, 115, 230, 0.30);
-  --sh-kbd-bg: rgba(15, 25, 36, 0.08);
-  --sh-bar-shadow: none;
-  --sh-dd-shadow: 0 16px 38px rgba(15, 25, 36, 0.14), 0 1px 3px rgba(15, 25, 36, 0.06);
+  --sh-bg: rgba(255, 255, 255, 0.72);
+  --sh-surface: #ffffff;
+  --sh-bg-weak: #f2f2f7;
+  --sh-bg-weak-2: rgba(120, 120, 128, 0.12);
+  --sh-stroke: rgba(60, 60, 67, 0.29);
+  --sh-stroke-sub: rgba(60, 60, 67, 0.14);
+  --sh-glass-border: rgba(255, 255, 255, 0.56);
+  --sh-glass-highlight: rgba(255, 255, 255, 0.85);
+  --sh-text: #000000;
+  --sh-text-sub: rgba(60, 60, 67, 0.73);
+  --sh-text-soft: rgba(60, 60, 67, 0.73);
+  --sh-accent: #007aff;
+  --sh-accent-fill: #0071ec;
+  --sh-logo: #0062ce;
+  --sh-logo-hover: rgba(120, 120, 128, 0.12);
+  --sh-logo-active: rgba(120, 120, 128, 0.14);
+  --sh-brand-bg: #000000;
+  --sh-brand-fg: #ffffff;
+  --sh-kbd-bg: #ffffff;
+  --sh-bar-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --sh-dd-shadow: 0 24px 60px rgba(0, 0, 0, 0.16);
   --sh-max-w: 1200px;
+  --sh-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --sh-font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-mui-color-scheme="light"]) {
+    --sh-bg: rgba(30, 30, 32, 0.68);
+    --sh-surface: #1c1c1e;
+    --sh-bg-weak: #000000;
+    --sh-bg-weak-2: rgba(120, 120, 128, 0.24);
+    --sh-stroke: rgba(84, 84, 88, 0.60);
+    --sh-stroke-sub: rgba(84, 84, 88, 0.34);
+    --sh-glass-border: rgba(255, 255, 255, 0.14);
+    --sh-glass-highlight: rgba(255, 255, 255, 0.16);
+    --sh-text: #ffffff;
+    --sh-text-sub: rgba(235, 235, 245, 0.60);
+    --sh-text-soft: rgba(235, 235, 245, 0.60);
+    --sh-accent: #0a84ff;
+    --sh-accent-fill: #0974df;
+    --sh-logo: #3f9eff;
+    --sh-logo-hover: rgba(120, 120, 128, 0.24);
+    --sh-logo-active: rgba(120, 120, 128, 0.28);
+    --sh-brand-bg: #ffffff;
+    --sh-brand-fg: #000000;
+    --sh-kbd-bg: #1c1c1e;
+    --sh-bar-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 10px rgba(0, 0, 0, 0.36);
+    --sh-dd-shadow: 0 28px 68px rgba(0, 0, 0, 0.56);
+  }
 }
 
 html[data-theme="dark"],
 html[data-mui-color-scheme="dark"] {
-  --sh-bg: rgba(9, 13, 22, 0.82);
-  --sh-surface: #0F1924;
-  --sh-bg-weak: #0C1320;
-  --sh-bg-weak-2: #132337;
-  --sh-stroke: rgba(51, 153, 255, 0.16);
-  --sh-stroke-sub: rgba(148, 163, 184, 0.24);
-  --sh-text: #F3F6F9;
-  --sh-text-sub: #B2BAC2;
-  --sh-text-soft: #7E8C9A;
-  --sh-logo: #3399FF;
-  --sh-logo-hover: rgba(51, 153, 255, 0.14);
-  --sh-logo-active: rgba(51, 153, 255, 0.16);
-  --sh-logo-shadow: rgba(0, 115, 230, 0.30);
-  --sh-kbd-bg: rgba(255, 255, 255, 0.12);
-  --sh-bar-shadow: none;
-  --sh-dd-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+  --sh-bg: rgba(30, 30, 32, 0.68);
+  --sh-surface: #1c1c1e;
+  --sh-bg-weak: #000000;
+  --sh-bg-weak-2: rgba(120, 120, 128, 0.24);
+  --sh-stroke: rgba(84, 84, 88, 0.60);
+  --sh-stroke-sub: rgba(84, 84, 88, 0.34);
+  --sh-glass-border: rgba(255, 255, 255, 0.14);
+  --sh-glass-highlight: rgba(255, 255, 255, 0.16);
+  --sh-text: #ffffff;
+  --sh-text-sub: rgba(235, 235, 245, 0.60);
+  --sh-text-soft: rgba(235, 235, 245, 0.60);
+  --sh-accent: #0a84ff;
+  --sh-accent-fill: #0974df;
+  --sh-logo: #3f9eff;
+  --sh-logo-hover: rgba(120, 120, 128, 0.24);
+  --sh-logo-active: rgba(120, 120, 128, 0.28);
+  --sh-brand-bg: #ffffff;
+  --sh-brand-fg: #000000;
+  --sh-kbd-bg: #1c1c1e;
+  --sh-bar-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 2px 10px rgba(0, 0, 0, 0.36);
+  --sh-dd-shadow: 0 28px 68px rgba(0, 0, 0, 0.56);
 }
 
 /* Report detail pages: align header container width with left sidebar + main content shell (1560px) */
@@ -50,7 +90,7 @@ html.sh-is-report {
   --sh-max-w: 1560px;
 }
 
-/* Sticky Full-Width MUI AppBar (1:1 with Homepage SiteAppBar.tsx) */
+/* Sticky Full-Width Liquid Glass Toolbar (1:1 with Homepage SiteAppBar.tsx) */
 header#anan-site-header,
 html.sh-is-report header#anan-site-header {
   position: sticky !important;
@@ -63,15 +103,15 @@ html.sh-is-report header#anan-site-header {
   padding: 0 !important;
   margin: 0 !important;
   background: var(--sh-bg) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
+  backdrop-filter: blur(24px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
   border: none !important;
-  border-bottom: 1px solid var(--sh-stroke) !important;
-  box-shadow: none !important;
+  border-bottom: 0.5px solid var(--sh-stroke) !important;
+  box-shadow: var(--sh-bar-shadow) !important;
   color: var(--sh-text) !important;
   pointer-events: auto !important;
   box-sizing: border-box !important;
-  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif !important;
+  font-family: var(--sh-font) !important;
 }
 
 header#anan-site-header *,
@@ -80,12 +120,20 @@ header#anan-site-header *,
   box-sizing: border-box;
 }
 
+header#anan-site-header :focus-visible,
+.sh-drawer :focus-visible,
+.sh-cmd-backdrop :focus-visible {
+  outline: 3px solid var(--sh-accent) !important;
+  outline-offset: 2px !important;
+  border-radius: 6px;
+}
+
 header#anan-site-header .sh-inner {
   width: 100% !important;
   max-width: var(--sh-max-w, 1200px) !important;
   margin: 0 auto !important;
-  min-height: 64px !important;
-  height: 64px !important;
+  min-height: 58px !important;
+  height: 58px !important;
   padding: 0 var(--sh-pad-r, 20px) 0 var(--sh-pad-l, 20px) !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -108,16 +156,16 @@ header#anan-site-header .sh-left {
   flex-shrink: 1;
 }
 
-/* Mobile Menu Button (Left side, visible < 900px, matching MUI md breakpoint) */
+/* Mobile Menu Button (44x44pt hit target per accessibility.md › Mobility) */
 header#anan-site-header .sh-menu-btn {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  padding: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: 10px;
   background: transparent;
   color: var(--sh-text);
   cursor: pointer;
@@ -128,7 +176,7 @@ header#anan-site-header .sh-menu-btn:hover {
   background: var(--sh-logo-hover);
 }
 
-/* Brand Mark: ANAN badge + 王安安数据中心 + MUI · VALUE RESEARCH HUB */
+/* Restrained Brand Mark: Monochrome ANAN badge + 王安安数据中心 */
 header#anan-site-header .sh-brand {
   display: inline-flex;
   align-items: center;
@@ -141,48 +189,49 @@ header#anan-site-header .sh-brand {
 
 header#anan-site-header .sh-brand-mark {
   padding: 0 9px;
-  height: 32px;
+  height: 30px;
   border-radius: 8px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #0073E6 0%, #004C99 100%) !important;
-  color: #FFFFFF !important;
-  font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace !important;
-  font-weight: 800;
-  font-size: 0.75rem;
+  background: var(--sh-brand-bg) !important;
+  color: var(--sh-brand-fg) !important;
+  font-family: var(--sh-font-mono) !important;
+  font-weight: 700;
+  font-size: 0.72rem;
   letter-spacing: 0.06em;
   line-height: 1;
   flex-shrink: 0;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 12px var(--sh-logo-shadow);
+  box-shadow: none !important;
 }
 
 header#anan-site-header .sh-brand-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
+  line-height: 1.18;
   min-width: 0;
 }
 
 header#anan-site-header .sh-brand-name {
   color: var(--sh-text);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.02em;
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 header#anan-site-header .sh-brand-sub {
-  font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--sh-font-mono);
   font-size: 0.66rem;
+  letter-spacing: 0.04em;
   color: var(--sh-text-sub);
   white-space: nowrap;
   margin-top: 1px;
 }
 
-/* Desktop Primary Nav Links (Exact 5 flat links from SiteAppBar.tsx) */
+/* Desktop Primary Nav Links — Monochrome over Liquid Glass, accent only on active location */
 header#anan-site-header .sh-nav {
   display: flex;
   align-items: center;
@@ -196,15 +245,16 @@ header#anan-site-header .sh-nav-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 6px 11px;
-  border-radius: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 10px;
   border: none;
   background: transparent;
   font-family: inherit;
-  font-size: 0.84rem;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--sh-text-sub);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--sh-text);
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
@@ -213,11 +263,11 @@ header#anan-site-header .sh-nav-link {
 
 header#anan-site-header .sh-nav-link:hover {
   background: var(--sh-logo-hover);
-  color: var(--sh-logo);
+  color: var(--sh-text);
 }
 
 header#anan-site-header .sh-nav-link.is-active {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--sh-logo);
   background: var(--sh-logo-active);
 }
@@ -226,7 +276,7 @@ header#anan-site-header .sh-nav-link.is-active {
 header#anan-site-header .sh-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin-left: auto;
   flex-shrink: 0;
 }
@@ -236,35 +286,35 @@ header#anan-site-header .anan-ppt-header-btn {
   display: none !important;
 }
 
-/* Desktop / Tablet Search Pill */
+/* Desktop / Tablet Search Field Pill */
 header#anan-site-header .sh-search-pill {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   height: 36px;
-  min-width: 190px;
+  min-width: 204px;
   padding: 0 12px;
   border-radius: 10px;
-  background: var(--sh-surface);
-  border: 1px solid var(--sh-stroke);
+  background: var(--sh-bg-weak-2);
+  border: none;
   color: var(--sh-text-sub);
   font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.84rem;
+  font-weight: 400;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 html[data-theme="dark"] header#anan-site-header .sh-search-pill,
 html[data-mui-color-scheme="dark"] header#anan-site-header .sh-search-pill {
-  background: rgba(15, 25, 36, 0.72);
+  background: var(--sh-bg-weak-2);
 }
 
 header#anan-site-header .sh-search-pill:hover {
-  border-color: var(--sh-logo);
-  background: rgba(0, 115, 230, 0.05);
+  background: rgba(120, 120, 128, 0.22);
+  color: var(--sh-text);
 }
 
 header#anan-site-header .sh-search-pill-left {
@@ -279,35 +329,35 @@ header#anan-site-header .sh-kbd {
   justify-content: center;
   height: 20px;
   padding: 0 6px;
-  border-radius: 5px;
+  border-radius: 6px;
   background: var(--sh-kbd-bg);
-  font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.68rem;
+  border: 0.5px solid var(--sh-stroke-sub);
+  font-family: var(--sh-font-mono);
+  font-size: 0.7rem;
   font-weight: 600;
-  color: var(--sh-text);
+  color: var(--sh-text-sub);
   line-height: 1;
 }
 
-/* Mobile Compact Search Icon Button (visible < 600px) */
+/* Mobile Compact Search Icon Button (44x44pt) */
 header#anan-site-header .sh-mobile-search-btn {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border-radius: 9px;
-  border: 1px solid var(--sh-stroke);
+  border-radius: 10px;
+  border: none;
   background: transparent;
   color: var(--sh-text);
   cursor: pointer;
   flex-shrink: 0;
-  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  transition: background-color 150ms ease;
 }
 
 header#anan-site-header .sh-mobile-search-btn:hover {
-  border-color: var(--sh-logo);
-  color: var(--sh-logo);
+  background: var(--sh-logo-hover);
 }
 
 /* Language Toggle Button */
@@ -319,18 +369,16 @@ header#anan-site-header .sh-lang-btn {
   height: 36px !important;
   padding: 0 !important;
   border-radius: 10px !important;
-  border: 1px solid var(--sh-stroke) !important;
+  border: none !important;
   background: transparent !important;
   color: var(--sh-text) !important;
   cursor: pointer !important;
   flex-shrink: 0 !important;
-  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  transition: background-color 150ms ease;
 }
 
 header#anan-site-header .sh-lang-btn:hover {
-  border-color: var(--sh-logo) !important;
-  color: var(--sh-logo) !important;
-  background: rgba(0, 115, 230, 0.04) !important;
+  background: var(--sh-logo-hover) !important;
 }
 
 header#anan-site-header .sh-lang-ico {
@@ -339,7 +387,7 @@ header#anan-site-header .sh-lang-ico {
   justify-content: center;
 }
 
-/* Color Mode Toggle Button */
+/* Appearance Toggle Button */
 header#anan-site-header .sh-theme-btn {
   display: inline-flex !important;
   align-items: center !important;
@@ -348,21 +396,19 @@ header#anan-site-header .sh-theme-btn {
   height: 36px !important;
   padding: 0 !important;
   border-radius: 10px !important;
-  border: 1px solid var(--sh-stroke) !important;
+  border: none !important;
   background: transparent !important;
   color: var(--sh-text) !important;
   cursor: pointer !important;
   flex-shrink: 0 !important;
-  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+  transition: background-color 150ms ease;
 }
 
 header#anan-site-header .sh-theme-btn:hover {
-  border-color: var(--sh-logo) !important;
-  color: var(--sh-logo) !important;
-  background: rgba(0, 115, 230, 0.04) !important;
+  background: var(--sh-logo-hover) !important;
 }
 
-/* Responsive Breakpoints (Exact match to MUI sm=600px, md=900px in SiteAppBar.tsx) */
+/* Responsive Breakpoints (Exact match to 900px wide/narrow threshold) */
 @media (max-width: 899.95px) {
   header#anan-site-header .sh-nav {
     display: none !important;
@@ -377,13 +423,13 @@ header#anan-site-header .sh-theme-btn:hover {
     min-height: 56px !important;
     height: 56px !important;
     padding: 0 8px !important;
-    gap: 6px !important;
+    gap: 4px !important;
   }
   header#anan-site-header .sh-left {
-    gap: 4px;
+    gap: 2px;
   }
   header#anan-site-header .sh-brand {
-    gap: 7px;
+    gap: 8px;
   }
   header#anan-site-header .sh-brand-mark {
     padding: 0 7px;
@@ -391,13 +437,13 @@ header#anan-site-header .sh-theme-btn:hover {
     font-size: 0.68rem;
   }
   header#anan-site-header .sh-brand-name {
-    font-size: 0.86rem;
+    font-size: 0.9rem;
   }
   header#anan-site-header .sh-brand-sub {
     display: none !important;
   }
   header#anan-site-header .sh-actions {
-    gap: 5px;
+    gap: 2px;
   }
   header#anan-site-header .sh-search-pill {
     display: none !important;
@@ -405,39 +451,35 @@ header#anan-site-header .sh-theme-btn:hover {
   header#anan-site-header .sh-mobile-search-btn {
     display: inline-flex !important;
   }
-  header#anan-site-header .sh-lang-btn {
-    width: 34px !important;
-    height: 34px !important;
-    padding: 0 !important;
-    border-radius: 9px !important;
-  }
+  header#anan-site-header .sh-lang-btn,
   header#anan-site-header .sh-theme-btn {
-    width: 34px !important;
-    height: 34px !important;
-    border-radius: 9px !important;
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    border-radius: 10px !important;
   }
 }
 
 /* ==========================================================================
-   Left Slide-in Mobile Navigation Drawer (1:1 with SiteAppBar.tsx MUI Drawer)
+   Left Slide-in Mobile Navigation Drawer (Functional Layer: Liquid Glass)
    ========================================================================== */
 .sh-drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background: rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.38);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 225ms;
-  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  transition: opacity 280ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 280ms;
+  font-family: var(--sh-font);
 }
 
 .sh-drawer-backdrop.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 225ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0s;
+  transition: opacity 280ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0s;
 }
 
 .sh-drawer {
@@ -445,17 +487,26 @@ header#anan-site-header .sh-theme-btn:hover {
   top: 0;
   bottom: 0;
   left: 0;
-  width: 280px;
-  max-width: 85vw;
-  padding: 16px;
-  background: var(--sh-surface);
+  width: 288px;
+  max-width: 86vw;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) 16px calc(env(safe-area-inset-bottom, 0px) + 20px);
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-right: 0.5px solid var(--sh-stroke);
   color: var(--sh-text);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
   display: flex;
   flex-direction: column;
   transform: translateX(-100%);
-  transition: transform 225ms cubic-bezier(0, 0, 0.2, 1);
+  transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
   overflow-y: auto;
+}
+
+html[data-theme="dark"] .sh-drawer,
+html[data-mui-color-scheme="dark"] .sh-drawer {
+  background: rgba(28, 28, 30, 0.86);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55);
 }
 
 .sh-drawer-backdrop.is-open .sh-drawer {
@@ -467,11 +518,12 @@ header#anan-site-header .sh-theme-btn:hover {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 12px;
+  padding-left: 4px;
 }
 
 .sh-drawer-title {
   font-size: 1rem;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--sh-text);
 }
@@ -480,11 +532,11 @@ header#anan-site-header .sh-theme-btn:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: 10px;
   background: transparent;
   color: var(--sh-text-sub);
   cursor: pointer;
@@ -495,8 +547,8 @@ header#anan-site-header .sh-theme-btn:hover {
 }
 
 .sh-drawer-divider {
-  height: 1px;
-  background: var(--sh-stroke);
+  height: 0.5px;
+  background: var(--sh-stroke-sub);
   margin: 0 0 12px;
   border: none;
 }
@@ -512,6 +564,7 @@ header#anan-site-header .sh-theme-btn:hover {
   align-items: center;
   gap: 14px;
   width: 100%;
+  min-height: 44px;
   padding: 10px 12px;
   border-radius: 10px;
   border: none;
@@ -519,8 +572,8 @@ header#anan-site-header .sh-theme-btn:hover {
   color: var(--sh-text);
   text-decoration: none;
   font-family: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 500;
   text-align: left;
   cursor: pointer;
   transition: background-color 150ms ease, color 150ms ease;
@@ -538,7 +591,7 @@ header#anan-site-header .sh-theme-btn:hover {
 .sh-drawer-item.is-active {
   background: var(--sh-logo-active);
   color: var(--sh-logo);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .sh-drawer-item.is-active svg {
@@ -548,18 +601,18 @@ header#anan-site-header .sh-theme-btn:hover {
 .sh-drawer-toc-wrap {
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--sh-stroke);
+  border-top: 0.5px solid var(--sh-stroke-sub);
 }
 
 /* ==========================================================================
-   Unified Quick Search Command Dialog (1:1 with CommandSearchDialog.tsx)
-   Desktop: centered 600px rounded modal | Mobile: full-screen 100dvh
+   Unified Quick Search Command Sheet (Functional Layer: Liquid Glass)
+   Desktop: centered 600px rounded 22px sheet | Mobile: full-screen 100dvh
    ========================================================================== */
 .sh-cmd-backdrop {
   position: fixed;
   inset: 0;
   z-index: 2100;
-  background: rgba(14, 18, 27, 0.5);
+  background: rgba(0, 0, 0, 0.38);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -567,41 +620,48 @@ header#anan-site-header .sh-theme-btn:hover {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 180ms ease, visibility 0s linear 180ms;
-  font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  transition: opacity 220ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 220ms;
+  font-family: var(--sh-font);
 }
 
 .sh-cmd-backdrop.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 180ms ease, visibility 0s linear 0s;
+  transition: opacity 220ms cubic-bezier(0.32, 0.72, 0, 1), visibility 0s linear 0s;
 }
 
 .sh-cmd-dialog {
   width: 100%;
   max-width: 600px;
-  border-radius: 16px;
-  background: var(--sh-surface);
-  border: 1px solid var(--sh-stroke);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 0.5px solid var(--sh-stroke);
+  box-shadow: var(--sh-dd-shadow);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+}
+
+html[data-theme="dark"] .sh-cmd-dialog,
+html[data-mui-color-scheme="dark"] .sh-cmd-dialog {
+  background: rgba(28, 28, 30, 0.88);
 }
 
 .sh-cmd-bar {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 16px;
+  padding: 14px 16px;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--sh-stroke);
-  background: var(--sh-surface);
+  border-bottom: 0.5px solid var(--sh-stroke-sub);
+  background: transparent;
 }
 
 .sh-cmd-bar-ico {
-  color: var(--sh-logo);
+  color: var(--sh-text-sub);
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -613,8 +673,8 @@ header#anan-site-header .sh-theme-btn:hover {
   border: none;
   background: transparent;
   font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 400;
   color: var(--sh-text);
   outline: none;
   padding: 4px 0;
@@ -623,18 +683,18 @@ header#anan-site-header .sh-theme-btn:hover {
   display: none;
 }
 .sh-cmd-input::placeholder {
-  color: var(--sh-text-soft);
+  color: var(--sh-text-sub);
 }
 
 .sh-cmd-clear {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: none;
-  border-radius: 50%;
+  border-radius: 10px;
   background: transparent;
   color: var(--sh-text-sub);
   cursor: pointer;
@@ -651,14 +711,16 @@ header#anan-site-header .sh-theme-btn:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 36px;
+  min-height: 36px;
   border: none;
   background: transparent;
   color: var(--sh-text-sub);
-  border-radius: 8px;
-  padding: 5px 8px;
+  border-radius: 10px;
+  padding: 6px 10px;
   font-family: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 500;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -670,43 +732,44 @@ header#anan-site-header .sh-theme-btn:hover {
 .sh-cmd-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
   padding: 10px 16px;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--sh-stroke);
-  background: var(--sh-surface);
+  border-bottom: 0.5px solid var(--sh-stroke-sub);
+  background: transparent;
 }
 
 .sh-cmd-filter-chip {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 26px;
-  padding: 0 10px;
-  border-radius: 999px;
-  border: 1px solid var(--sh-stroke);
-  background: transparent;
-  color: var(--sh-text-sub);
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: none;
+  background: var(--sh-bg-weak-2);
+  color: var(--sh-text);
   font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.82rem;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
 .sh-cmd-filter-chip:hover {
-  background: var(--sh-logo-hover);
+  background: rgba(120, 120, 128, 0.22);
 }
 
 .sh-cmd-filter-chip.is-active {
-  background: var(--sh-logo);
-  border-color: var(--sh-logo);
-  color: #FFFFFF;
+  background: var(--sh-accent-fill);
+  color: #ffffff;
+  font-weight: 600;
 }
 
 html[data-theme="dark"] .sh-cmd-filter-chip.is-active,
 html[data-mui-color-scheme="dark"] .sh-cmd-filter-chip.is-active {
-  color: #090D16;
+  background: var(--sh-accent-fill);
+  color: #ffffff;
 }
 
 .sh-cmd-list {
@@ -718,12 +781,12 @@ html[data-mui-color-scheme="dark"] .sh-cmd-filter-chip.is-active {
 
 .sh-cmd-group {
   padding: 8px 10px 4px;
-  font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--sh-text-soft);
+  font-family: var(--sh-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--sh-text-sub);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 .sh-cmd-entities {
@@ -736,41 +799,41 @@ html[data-mui-color-scheme="dark"] .sh-cmd-filter-chip.is-active {
 .sh-cmd-entity-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 9px;
-  border-radius: 8px;
-  border: 1px solid var(--sh-stroke);
-  background: transparent;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  border: none;
+  background: var(--sh-bg-weak-2);
   color: var(--sh-text);
   text-decoration: none;
-  font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
-  font-size: 0.75rem;
+  font-family: var(--sh-font-mono);
+  font-size: 0.78rem;
   font-weight: 600;
-  transition: background-color 140ms ease, border-color 140ms ease;
+  transition: background-color 140ms ease;
 }
 
 .sh-cmd-entity-chip.is-10y {
-  border-color: rgba(0, 115, 230, 0.35);
-  color: var(--sh-logo);
+  color: var(--sh-text);
 }
 
 .sh-cmd-entity-chip:hover {
-  background: var(--sh-logo-hover);
+  background: rgba(120, 120, 128, 0.22);
 }
 
 .sh-cmd-entity-badge {
   padding: 1px 5px;
-  border-radius: 4px;
-  background: rgba(0, 115, 230, 0.12);
+  border-radius: 5px;
+  background: transparent;
   color: var(--sh-logo);
-  font-size: 0.62rem;
+  font-size: 0.7rem;
   font-weight: 700;
   line-height: 1.35;
 }
 
 .sh-cmd-divider {
-  height: 1px;
-  background: var(--sh-stroke);
+  height: 0.5px;
+  background: var(--sh-stroke-sub);
   margin: 4px 0 8px;
 }
 
@@ -779,26 +842,27 @@ html[data-mui-color-scheme="dark"] .sh-cmd-filter-chip.is-active {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  min-height: 48px;
   padding: 9px 12px;
-  border-radius: 10px;
+  border-radius: 12px;
   text-decoration: none;
   color: var(--sh-text);
-  font-size: 0.86rem;
-  font-weight: 600;
+  font-size: 0.9rem;
+  font-weight: 500;
   margin-bottom: 4px;
   transition: background-color 140ms ease;
 }
 
 .sh-cmd-item:hover {
-  background: var(--sh-bg-weak);
+  background: var(--sh-logo-hover);
 }
 
 .sh-cmd-item small {
   display: block;
-  font-family: "IBM Plex Mono", "SFMono-Regular", ui-monospace, monospace;
-  font-size: 0.74rem;
-  font-weight: 500;
-  color: var(--sh-text-soft);
+  font-family: var(--sh-font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--sh-text-sub);
   margin-top: 2px;
   white-space: nowrap;
   overflow: hidden;
@@ -822,46 +886,46 @@ html[data-mui-color-scheme="dark"] .sh-cmd-filter-chip.is-active {
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
-  color: var(--sh-text-soft);
+  color: var(--sh-text-sub);
 }
 
 .sh-cmd-item-10y {
-  background: rgba(0, 115, 230, 0.045);
-  border: 1px solid rgba(0, 115, 230, 0.16);
+  background: transparent;
+  border: none;
 }
 .sh-cmd-item-10y:hover {
-  background: rgba(0, 115, 230, 0.09);
+  background: var(--sh-logo-hover);
 }
 
 .sh-tag-10y {
   display: inline-flex;
   align-items: center;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 6px;
-  background: var(--sh-logo);
-  color: #FFFFFF;
-  font-size: 0.67rem;
-  font-weight: 700;
+  background: var(--sh-bg-weak-2);
+  color: var(--sh-logo);
+  font-size: 0.72rem;
+  font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
 }
 
 html[data-theme="dark"] .sh-cmd-item-10y,
 html[data-mui-color-scheme="dark"] .sh-cmd-item-10y {
-  background: rgba(51, 153, 255, 0.08);
-  border-color: rgba(51, 153, 255, 0.24);
+  background: transparent;
+  border: none;
 }
 
 html[data-theme="dark"] .sh-tag-10y,
 html[data-mui-color-scheme="dark"] .sh-tag-10y {
-  background: #3399FF;
-  color: #090D16;
+  background: var(--sh-bg-weak-2);
+  color: var(--sh-logo);
 }
 
 @media (max-width: 599.95px) {
   .sh-cmd-backdrop {
     padding: 0;
-    background: var(--sh-surface);
+    background: var(--sh-bg-weak);
   }
   .sh-cmd-dialog {
     max-width: 100%;
@@ -871,6 +935,9 @@ html[data-mui-color-scheme="dark"] .sh-tag-10y {
     border-radius: 0;
     border: none;
     box-shadow: none;
+    background: var(--sh-bg-weak);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
   .sh-cmd-bar {
     padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px;
@@ -879,14 +946,57 @@ html[data-mui-color-scheme="dark"] .sh-tag-10y {
     font-size: 1rem;
   }
   .sh-cmd-close {
+    min-height: 44px;
+    min-width: 44px;
     padding: 6px 10px;
-    font-size: 0.92rem;
-    color: var(--sh-text);
+    font-size: 1rem;
+    color: var(--sh-logo);
   }
   .sh-cmd-list {
     max-height: none;
     flex: 1;
     padding: 8px 8px calc(env(safe-area-inset-bottom, 0px) + 20px);
+  }
+}
+
+/* Accessibility Preferences: Reduce Motion, Reduce Transparency, Increase Contrast */
+@media (prefers-reduced-motion: reduce) {
+  header#anan-site-header *,
+  .sh-drawer-backdrop,
+  .sh-drawer,
+  .sh-cmd-backdrop,
+  .sh-cmd-dialog {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  header#anan-site-header,
+  html.sh-is-report header#anan-site-header,
+  .sh-drawer,
+  .sh-cmd-dialog {
+    background: var(--sh-surface) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root,
+  html[data-theme="light"],
+  html[data-mui-color-scheme="light"] {
+    --sh-text-sub: #000000;
+    --sh-text-soft: #000000;
+    --sh-stroke: rgba(0, 0, 0, 0.52);
+    --sh-logo: #0047a3;
+  }
+  html[data-theme="dark"],
+  html[data-mui-color-scheme="dark"] {
+    --sh-text-sub: #ffffff;
+    --sh-text-soft: #ffffff;
+    --sh-stroke: rgba(255, 255, 255, 0.48);
+    --sh-logo: #70b7ff;
   }
 }
 

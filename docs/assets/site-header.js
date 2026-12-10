@@ -671,7 +671,7 @@
           '<span class="sh-brand-mark" aria-hidden="true">ANAN</span>' +
           '<span class="sh-brand-text">' +
             '<span class="sh-brand-name brand-name" data-sh-zh="王安安数据中心" data-sh-en="Anan Research">王安安数据中心</span>' +
-            '<span class="sh-brand-sub">MUI · VALUE RESEARCH HUB</span>' +
+            '<span class="sh-brand-sub">INDEPENDENT VALUE RESEARCH</span>' +
           '</span>' +
         '</a>' +
       '</div>' +

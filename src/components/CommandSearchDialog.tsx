@@ -6,7 +6,6 @@ import InputBase from '@mui/material/InputBase';
 import IconButton from '@mui/material/IconButton';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
-import Chip from '@mui/material/Chip';
 import List from '@mui/material/List';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemText from '@mui/material/ListItemText';
@@ -16,14 +15,13 @@ import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import SearchIcon from '@mui/icons-material/Search';
 import CloseIcon from '@mui/icons-material/Close';
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import AssessmentOutlinedIcon from '@mui/icons-material/AssessmentOutlined';
-import BusinessOutlinedIcon from '@mui/icons-material/BusinessOutlined';
 import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 import { getCatalog } from '../catalog';
 import { useAppState } from '../context/AppStateContext';
 import { MONOGRAPH_CARDS_BY_FILE } from '../monographCardsData';
-import { FONT_MONO } from '../theme';
+import { APPLE_TOKENS, FONT_MONO } from '../theme';
 
 export const CommandSearchDialog: React.FC = () => {
   const { searchOpen, setSearchOpen, lang } = useAppState();
@@ -91,6 +89,12 @@ export const CommandSearchDialog: React.FC = () => {
     return { matchedEntities: ents, matchedReports: reps };
   }, [catalog, entityMap, entitiesWithTenYear, query, quickFilter]);
 
+  const filterTabs: Array<{ id: 'all' | '10y' | 'entity'; label: string }> = [
+    { id: 'all', label: isEn ? 'All' : '综合匹配' },
+    { id: '10y', label: isEn ? `10Y Hubs (${tenYearCount})` : `十年财报 (${tenYearCount})` },
+    { id: 'entity', label: isEn ? 'Companies' : '公司与人物' },
+  ];
+
   return (
     <Dialog
       open={searchOpen}
@@ -98,44 +102,66 @@ export const CommandSearchDialog: React.FC = () => {
       fullScreen={isMobile}
       maxWidth="sm"
       fullWidth
+      aria-label={isEn ? 'Search research library' : '检索全站研报'}
       slotProps={{
+        backdrop: {
+          sx: {
+            backgroundColor: 'rgba(0, 0, 0, 0.38)',
+          },
+        },
         paper: {
-          sx: isMobile
-            ? {
-                borderRadius: 0,
-                m: 0,
-                width: '100%',
-                height: ['100vh', '100dvh'],
-                maxHeight: '100dvh',
-                display: 'flex',
-                flexDirection: 'column',
-                overflow: 'hidden',
-                backgroundImage: 'none',
-              }
-            : {
-                borderRadius: '16px',
-                overflow: 'hidden',
-                mt: 8,
-                verticalAlign: 'top',
-                backgroundImage: 'none',
-              },
+          sx: (t) =>
+            isMobile
+              ? {
+                  borderRadius: 0,
+                  m: 0,
+                  width: '100%',
+                  height: ['100vh', '100dvh'],
+                  maxHeight: '100dvh',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  overflow: 'hidden',
+                  backgroundColor: APPLE_TOKENS.light.bgGrouped,
+                  ...t.applyStyles('dark', {
+                    backgroundColor: APPLE_TOKENS.dark.bgGrouped,
+                  }),
+                }
+              : {
+                  borderRadius: '22px',
+                  overflow: 'hidden',
+                  mt: 8,
+                  verticalAlign: 'top',
+                  backgroundColor: 'rgba(255, 255, 255, 0.86)',
+                  backdropFilter: 'blur(28px) saturate(180%)',
+                  WebkitBackdropFilter: 'blur(28px) saturate(180%)',
+                  border: `0.5px solid ${APPLE_TOKENS.light.separator}`,
+                  boxShadow: '0 24px 60px rgba(0, 0, 0, 0.16)',
+                  ...t.applyStyles('dark', {
+                    backgroundColor: 'rgba(28, 28, 30, 0.88)',
+                    borderColor: APPLE_TOKENS.dark.separator,
+                    boxShadow: '0 28px 68px rgba(0, 0, 0, 0.56)',
+                  }),
+                },
         },
       }}
     >
+      {/* Search Field Header */}
       <Box
-        sx={{
+        sx={(t) => ({
           display: 'flex',
           alignItems: 'center',
           gap: 1,
           px: 2,
-          pt: isMobile ? 'calc(env(safe-area-inset-top, 0px) + 12px)' : 1.5,
+          pt: isMobile ? 'calc(env(safe-area-inset-top, 0px) + 12px)' : 1.75,
           pb: 1.5,
           flexShrink: 0,
-          borderBottom: '1px solid',
-          borderColor: 'divider',
-        }}
+          borderBottom: `0.5px solid ${APPLE_TOKENS.light.separatorSubtle}`,
+          ...t.applyStyles('dark', {
+            borderBottomColor: APPLE_TOKENS.dark.separatorSubtle,
+          }),
+        })}
       >
-        <SearchIcon color="primary" />
+        <SearchIcon sx={{ color: 'text.secondary', fontSize: 20 }} />
         <InputBase
           inputRef={inputRef}
           value={query}
@@ -146,42 +172,40 @@ export const CommandSearchDialog: React.FC = () => {
                 ? 'Search reports, tickers, masters…'
                 : '搜索研报、代码或投资大师…'
               : isEn
-                ? 'Search 614 reports, tickers (AAPL, NVDA, TSMC), or investors...'
+                ? 'Search 614 reports, tickers (AAPL, NVDA, TSMC), or masters…'
                 : '搜索 614 篇研报、代码（AAPL / MSFT / NVDA / TSMC）或投资大师…'
           }
           fullWidth
-          inputProps={{ type: 'search', autoComplete: 'off' }}
+          inputProps={{ type: 'search', autoComplete: 'off', 'aria-label': isEn ? 'Search query' : '搜索关键词' }}
           sx={{
-            fontSize: isMobile ? '1rem' : '0.95rem',
-            fontWeight: 500,
+            fontSize: '1rem',
+            fontWeight: 400,
             '& input::-webkit-search-cancel-button': { display: 'none' },
           }}
         />
         {query && (
           <IconButton
-            size="small"
             onClick={() => {
               setQuery('');
               inputRef.current?.focus();
             }}
-            aria-label={isEn ? 'Clear query' : '清空搜索词'}
-            sx={{ color: 'text.secondary' }}
+            aria-label={isEn ? 'Clear search' : '清空搜索词'}
+            sx={{ width: 36, height: 36, color: 'text.secondary' }}
           >
             <CloseIcon sx={{ fontSize: 18 }} />
           </IconButton>
         )}
         {isMobile ? (
           <Button
-            size="small"
             onClick={() => setSearchOpen(false)}
             aria-label={isEn ? 'Close search' : '关闭搜索'}
             sx={{
-              minWidth: 'auto',
+              minHeight: 44,
+              minWidth: 44,
               px: 1.25,
-              py: 0.75,
-              color: 'text.primary',
-              fontSize: '0.92rem',
-              fontWeight: 600,
+              color: 'primary.main',
+              fontSize: '1rem',
+              fontWeight: 500,
               flexShrink: 0,
             }}
           >
@@ -189,41 +213,75 @@ export const CommandSearchDialog: React.FC = () => {
           </Button>
         ) : (
           <IconButton
-            size="small"
             onClick={() => setSearchOpen(false)}
             aria-label={isEn ? 'Close search' : '关闭搜索'}
+            sx={{ width: 36, height: 36, color: 'text.secondary' }}
           >
             <CloseIcon fontSize="small" />
           </IconButton>
         )}
       </Box>
 
-      <Box sx={{ px: 2, py: 1.2, flexShrink: 0, borderBottom: '1px solid', borderColor: 'divider' }}>
-        <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap' }}>
-          <Chip
-            label={isEn ? 'All Results' : '综合匹配'}
-            size="small"
-            color={quickFilter === 'all' ? 'primary' : 'default'}
-            variant={quickFilter === 'all' ? 'filled' : 'outlined'}
-            onClick={() => setQuickFilter('all')}
-          />
-          <Chip
-            icon={<AssessmentOutlinedIcon />}
-            label={isEn ? `10Y Financial Hubs (${tenYearCount})` : `十年财报中枢 (${tenYearCount})`}
-            size="small"
-            color={quickFilter === '10y' ? 'primary' : 'default'}
-            variant={quickFilter === '10y' ? 'filled' : 'outlined'}
-            onClick={() => setQuickFilter('10y')}
-          />
-          <Chip
-            icon={<BusinessOutlinedIcon />}
-            label={isEn ? 'Companies & Investors' : '公司与人物档案'}
-            size="small"
-            color={quickFilter === 'entity' ? 'primary' : 'default'}
-            variant={quickFilter === 'entity' ? 'filled' : 'outlined'}
-            onClick={() => setQuickFilter('entity')}
-          />
-        </Stack>
+      {/* Segmented Control Filter Bar (segmented-controls.md) */}
+      <Box
+        sx={(t) => ({
+          px: 2,
+          py: 1.25,
+          flexShrink: 0,
+          borderBottom: `0.5px solid ${APPLE_TOKENS.light.separatorSubtle}`,
+          ...t.applyStyles('dark', {
+            borderBottomColor: APPLE_TOKENS.dark.separatorSubtle,
+          }),
+        })}
+      >
+        <Box
+          role="group"
+          aria-label={isEn ? 'Filter search results' : '筛选搜索范围'}
+          sx={(t) => ({
+            display: 'inline-flex',
+            width: { xs: '100%', sm: 'auto' },
+            p: '2px',
+            borderRadius: '10px',
+            backgroundColor: APPLE_TOKENS.light.fill2,
+            gap: '2px',
+            ...t.applyStyles('dark', {
+              backgroundColor: APPLE_TOKENS.dark.fill2,
+            }),
+          })}
+        >
+          {filterTabs.map((tab) => {
+            const active = quickFilter === tab.id;
+            return (
+              <Box
+                key={tab.id}
+                component="button"
+                type="button"
+                aria-pressed={active}
+                onClick={() => setQuickFilter(tab.id)}
+                sx={(t) => ({
+                  flex: { xs: 1, sm: 'none' },
+                  minHeight: 34,
+                  px: 1.75,
+                  border: 0,
+                  borderRadius: '8px',
+                  fontFamily: 'inherit',
+                  fontSize: '0.84rem',
+                  fontWeight: active ? 600 : 500,
+                  cursor: 'pointer',
+                  backgroundColor: active ? '#FFFFFF' : 'transparent',
+                  color: 'text.primary',
+                  boxShadow: active ? '0 1px 3px rgba(0, 0, 0, 0.12)' : 'none',
+                  transition: 'background-color 150ms ease, box-shadow 150ms ease',
+                  ...t.applyStyles('dark', {
+                    backgroundColor: active ? '#636366' : 'transparent',
+                  }),
+                })}
+              >
+                {tab.label}
+              </Box>
+            );
+          })}
+        </Box>
       </Box>
 
       <DialogContent
@@ -237,56 +295,67 @@ export const CommandSearchDialog: React.FC = () => {
         }}
       >
         {matchedEntities.length > 0 && quickFilter !== '10y' && (
-          <Box sx={{ p: 1.5 }}>
+          <Box sx={{ p: 1.75 }}>
             <Typography
               variant="caption"
               sx={{
-                px: 1,
+                px: 0.75,
                 fontFamily: FONT_MONO,
-                fontWeight: 700,
-                color: 'text.disabled',
-                letterSpacing: '0.08em',
+                fontWeight: 600,
+                color: 'text.secondary',
+                letterSpacing: '0.06em',
                 textTransform: 'uppercase',
               }}
             >
               {isEn ? 'Companies & Masters' : '公司与投资人档案'}
             </Typography>
-            <Stack direction="row" spacing={0.8} useFlexGap sx={{ mt: 1, px: 0.5, flexWrap: 'wrap' }}>
+            <Stack direction="row" spacing={0.85} useFlexGap sx={{ mt: 1.25, px: 0.5, flexWrap: 'wrap' }}>
               {matchedEntities.map((ent) => {
                 const has10Y = entitiesWithTenYear.has(ent.id);
                 return (
-                  <Chip
+                  <Box
                     key={ent.id}
                     component="a"
-                    clickable
                     href={`./google-executives.html?company=${encodeURIComponent(ent.id)}`}
-                    label={
-                      <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.6 }}>
-                        <span>{`${ent.ticker} · ${isEn ? ent.en : ent.zh}`}</span>
-                        {has10Y && (
-                          <Box
-                            component="span"
-                            sx={{
-                              px: 0.55,
-                              py: 0.05,
-                              borderRadius: '4px',
-                              bgcolor: 'rgba(0, 115, 230, 0.12)',
-                              color: 'primary.main',
-                              fontSize: '0.62rem',
-                              fontWeight: 700,
-                              lineHeight: 1.35,
-                            }}
-                          >
-                            {isEn ? '10Y' : '十年财报'}
-                          </Box>
-                        )}
+                    sx={(t) => ({
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 0.75,
+                      minHeight: 36,
+                      px: 1.25,
+                      borderRadius: '10px',
+                      textDecoration: 'none',
+                      fontFamily: FONT_MONO,
+                      fontSize: '0.78rem',
+                      fontWeight: 600,
+                      color: 'text.primary',
+                      backgroundColor: APPLE_TOKENS.light.fill2,
+                      transition: 'background-color 140ms ease',
+                      '&:hover': {
+                        backgroundColor: APPLE_TOKENS.light.fill,
+                      },
+                      ...t.applyStyles('dark', {
+                        backgroundColor: APPLE_TOKENS.dark.fill2,
+                        '&:hover': {
+                          backgroundColor: APPLE_TOKENS.dark.fill,
+                        },
+                      }),
+                    })}
+                  >
+                    <span>{`${ent.ticker} · ${isEn ? ent.en : ent.zh}`}</span>
+                    {has10Y && (
+                      <Box
+                        component="span"
+                        sx={{
+                          color: 'primary.main',
+                          fontSize: '0.7rem',
+                          fontWeight: 700,
+                        }}
+                      >
+                        {isEn ? '10Y' : '10年'}
                       </Box>
-                    }
-                    size="small"
-                    color={has10Y ? 'primary' : 'default'}
-                    variant="outlined"
-                    sx={{ borderRadius: '8px', fontFamily: FONT_MONO, fontSize: '0.75rem' }}
-                  />
+                    )}
+                  </Box>
                 );
               })}
             </Stack>
@@ -301,12 +370,12 @@ export const CommandSearchDialog: React.FC = () => {
               variant="caption"
               sx={{
                 px: 1.5,
-                py: 0.5,
+                py: 0.75,
                 display: 'block',
                 fontFamily: FONT_MONO,
-                fontWeight: 700,
-                color: 'text.disabled',
-                letterSpacing: '0.08em',
+                fontWeight: 600,
+                color: 'text.secondary',
+                letterSpacing: '0.06em',
                 textTransform: 'uppercase',
               }}
             >
@@ -315,8 +384,8 @@ export const CommandSearchDialog: React.FC = () => {
                   ? `Matching Reports (${matchedReports.length})`
                   : `匹配研报（${matchedReports.length}）`
                 : isEn
-                ? 'Featured 10-Year Financial Monographs'
-                : '精选十年财报全景中枢'}
+                  ? 'Featured 10-Year Financial Monographs'
+                  : '精选十年财报全景中枢'}
             </Typography>
             {matchedReports.map((rep) => {
               const ent = entityMap.get(rep.entity);
@@ -327,20 +396,12 @@ export const CommandSearchDialog: React.FC = () => {
                   key={rep.file}
                   component="a"
                   href={`./reports/${rep.file}`}
-                  sx={(theme) => ({
-                    borderRadius: '10px',
+                  sx={{
+                    minHeight: 48,
+                    borderRadius: '12px',
                     mb: 0.5,
-                    ...(is10Y
-                      ? {
-                          bgcolor: 'rgba(0, 115, 230, 0.045)',
-                          border: '1px solid rgba(0, 115, 230, 0.16)',
-                          ...theme.applyStyles('dark', {
-                            bgcolor: 'rgba(51, 153, 255, 0.08)',
-                            borderColor: 'rgba(51, 153, 255, 0.24)',
-                          }),
-                        }
-                      : {}),
-                  })}
+                    px: 1.5,
+                  }}
                 >
                   <Box sx={{ mr: 1.5, color: is10Y ? 'primary.main' : 'text.secondary', display: 'flex' }}>
                     {is10Y ? <AssessmentOutlinedIcon fontSize="small" /> : <ArticleOutlinedIcon fontSize="small" />}
@@ -349,26 +410,32 @@ export const CommandSearchDialog: React.FC = () => {
                     primary={isEn && rep.enTitle ? rep.enTitle : rep.zhTitle}
                     secondary={`${ent?.ticker ?? rep.entity.toUpperCase()} · ${isEn ? ent?.en ?? '' : ent?.zh ?? ''}${monoHub ? ` · ${monoHub.period}` : ''}`}
                     slotProps={{
-                      primary: { sx: { fontSize: '0.86rem', fontWeight: is10Y ? 700 : 600 }, noWrap: true },
-                      secondary: { sx: { fontSize: '0.74rem', fontFamily: FONT_MONO }, noWrap: true },
+                      primary: { sx: { fontSize: '0.9rem', fontWeight: is10Y ? 600 : 500 }, noWrap: true },
+                      secondary: { sx: { fontSize: '0.76rem', fontFamily: FONT_MONO, color: 'text.secondary' }, noWrap: true },
                     }}
                   />
                   {is10Y && (
-                    <Chip
-                      label={isEn ? '10Y Financials' : '十年财报'}
-                      size="small"
-                      color="primary"
-                      sx={{
+                    <Box
+                      component="span"
+                      sx={(t) => ({
                         ml: 1,
-                        height: 20,
-                        fontSize: '0.67rem',
-                        fontWeight: 700,
+                        px: 0.9,
+                        py: 0.2,
                         borderRadius: '6px',
+                        backgroundColor: APPLE_TOKENS.light.fill2,
+                        color: 'primary.main',
+                        fontSize: '0.72rem',
+                        fontWeight: 600,
                         flexShrink: 0,
-                      }}
-                    />
+                        ...t.applyStyles('dark', {
+                          backgroundColor: APPLE_TOKENS.dark.fill2,
+                        }),
+                      })}
+                    >
+                      {isEn ? '10Y Fin' : '十年财报'}
+                    </Box>
                   )}
-                  <OpenInNewIcon sx={{ fontSize: 15, color: 'text.disabled', ml: 0.75, flexShrink: 0 }} />
+                  <ChevronRightIcon sx={{ fontSize: 18, color: 'text.secondary', ml: 0.5, flexShrink: 0 }} />
                 </ListItemButton>
               );
             })}
@@ -376,9 +443,11 @@ export const CommandSearchDialog: React.FC = () => {
         )}
 
         {matchedEntities.length === 0 && matchedReports.length === 0 && (
-          <Box sx={{ py: 6, textAlign: 'center', color: 'text.secondary' }}>
+          <Box sx={{ py: 6, px: 3, textAlign: 'center', color: 'text.secondary' }}>
             <Typography variant="body2">
-              {isEn ? 'No matching reports found.' : '未找到匹配的研报或公司，换个关键词试试。'}
+              {isEn
+                ? 'No matching reports found. Try searching a ticker such as AAPL, NVDA, or TSMC.'
+                : '未找到匹配的研报或公司，可尝试搜索 AAPL、NVDA、TSMC 或巴菲特。'}
             </Typography>
           </Box>
         )}
