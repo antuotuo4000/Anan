@@ -1,155 +1,212 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light" data-type="editorial-monograph">
+<html lang="zh-CN" data-mui-color-scheme="light" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>沃伦·巴菲特的投资检查清单（24 条交互核查表）| 王安安数据中心</title>
-  <meta name="description" content="沃伦·巴菲特 24 条经典投资检查清单交互式评估表：覆盖商业模式（1–9）、管理层（10–18）与财务状况（19–24）三大维度，采用王安安数据中心暖纸刊典藏视觉体系，内置逐条巴菲特原意解析、经典示范、本地存档与打印导出。" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%238B1E2E'/%3E%3Cpath d='M9 16.5l4.8 4.8L23.5 11.5' fill='none' stroke='%23FAF8F4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="沃伦·巴菲特 24 条经典投资检查清单交互式评估表：覆盖商业模式（1–9）、管理层（10–18）与财务状况（19–24）三大维度，采用王安安数据中心 Material UI 研究台统一视觉体系，内置 85 家全站公司预置评分、逐条巴菲特原意解析、本地存档与打印导出。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230073E6'/%3E%3Cstop offset='1' stop-color='%23004C99'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Cpath d='M9 16.5l4.8 4.8L23.5 11.5' fill='none' stroke='%23FFFFFF' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('anan_theme') || localStorage.getItem('mui-mode');
+        var dark = saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var mode = dark ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-mui-color-scheme', mode);
+        document.documentElement.setAttribute('data-theme', mode);
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="../assets/site-header.css" />
   <link rel="stylesheet" href="../assets/report-sidebar.css" />
   <style>
     /* ==========================================================================
        WARREN BUFFETT 24-POINT INVESTMENT CHECKLIST
        Layout: Iconic 3-Band Poster Worksheet (Business · Management · Financials)
-       UI System: Unified drv_spy_01 / Anan Warm Archival Editorial Monograph
-       Warm Archival Paper (#F5F2EB / #FDFCF9) · Heritage Burgundy (#8B1E2E)
-       Forest Pine (#1E5641) · Burnished Brass (#9A6721) · Slate (#354F63)
+       UI System: Unified Anan Research Material UI v9 (1:1 with Homepage Theme)
+       Sapphire (#0073E6 / #3399FF) · Emerald (#15803D / #66BB6A)
+       Slate Canvas (#F8FAFC) · Obsidian Dark (#090D16 / #0F1924)
        ========================================================================== */
     :root,
     html[data-theme="light"],
+    html[data-mui-color-scheme="light"],
     html[data-theme="paper"] {
       color-scheme: light;
-      --wb-canvas: #F5F2EB;
-      --wb-elevated: #FAF8F4;
-      --wb-paper: #FDFCF9;
+      --wb-canvas: #F8FAFC;
+      --wb-body-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.10), rgba(248, 250, 252, 0) 70%);
+      --wb-elevated: rgba(248, 250, 252, 0.90);
+      --wb-paper: rgba(255, 255, 255, 0.94);
       --wb-paper-solid: #FFFFFF;
-      --wb-subtle: #EDE8DE;
-      --wb-band-mgmt: #EDF3ED;
-      --wb-band-mgmt-hover: rgba(30, 86, 65, 0.055);
-      --wb-band-mgmt-border: rgba(30, 86, 65, 0.20);
-      --wb-band-fin: #F4EFE6;
-      --wb-band-fin-hover: rgba(154, 103, 33, 0.05);
-      --wb-border: #E2DCD0;
-      --wb-border-strong: #CFC7B8;
-      --wb-divider: #E5DFD3;
-      --wb-ink: #171614;
-      --wb-ink-sub: #434039;
-      --wb-ink-muted: #767166;
-      --wb-ink-inverse: #FAF8F4;
+      --wb-subtle: #F1F5F9;
 
-      --wb-burgundy: #8B1E2E;
-      --wb-burgundy-hover: #6E1522;
-      --wb-burgundy-soft: rgba(139, 30, 46, 0.08);
-      --wb-burgundy-border: rgba(139, 30, 46, 0.24);
+      --wb-band-mgmt: #F2FAF5;
+      --wb-band-mgmt-hover: rgba(21, 128, 61, 0.055);
+      --wb-band-mgmt-border: rgba(21, 128, 61, 0.18);
+      --wb-band-fin: #F8FAFC;
+      --wb-band-fin-hover: rgba(180, 83, 9, 0.05);
 
-      --wb-pine: #1E5641;
-      --wb-pine-soft: rgba(30, 86, 65, 0.09);
-      --wb-pine-border: rgba(30, 86, 65, 0.26);
+      --wb-border: #E2E8F0;
+      --wb-border-strong: #CBD5E1;
+      --wb-divider: #E2E8F0;
 
-      --wb-brass: #9A6721;
-      --wb-brass-soft: rgba(154, 103, 33, 0.09);
-      --wb-brass-border: rgba(154, 103, 33, 0.26);
+      --wb-ink: #0F1924;
+      --wb-ink-sub: #334155;
+      --wb-ink-muted: #5B6B7C;
+      --wb-ink-inverse: #FFFFFF;
 
-      --wb-slate: #354F63;
-      --wb-slate-soft: rgba(53, 79, 99, 0.085);
-      --wb-slate-border: rgba(53, 79, 99, 0.24);
+      /* Primary Sapphire (Homepage MUI primary) */
+      --wb-primary: #0073E6;
+      --wb-primary-hover: #0059B2;
+      --wb-primary-light: #3399FF;
+      --wb-primary-soft: rgba(0, 115, 230, 0.08);
+      --wb-primary-border: rgba(0, 115, 230, 0.28);
+      --wb-primary-shadow: 0 4px 12px rgba(0, 115, 230, 0.26);
+      --wb-primary-shadow-hover: 0 6px 18px rgba(0, 115, 230, 0.34);
 
-      --wb-art-ink: #1C1A17;
-      --wb-art-fill: #FDFCF9;
+      /* Secondary / Success Emerald (Homepage MUI secondary) */
+      --wb-success: #15803D;
+      --wb-success-soft: rgba(21, 128, 61, 0.09);
+      --wb-success-border: rgba(21, 128, 61, 0.26);
+
+      /* Warning Amber (Homepage MUI warning) */
+      --wb-warning: #B45309;
+      --wb-warning-soft: rgba(180, 83, 9, 0.09);
+      --wb-warning-border: rgba(180, 83, 9, 0.26);
+
+      /* Error Crimson (Homepage MUI error — Red Flags) */
+      --wb-error: #C62828;
+      --wb-error-soft: rgba(198, 40, 40, 0.08);
+      --wb-error-border: rgba(198, 40, 40, 0.26);
+
+      /* Blueprint Hero & Title Gradient (1:1 with HomePage.tsx) */
+      --wb-hero-grid: linear-gradient(rgba(0, 115, 230, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 115, 230, 0.05) 1px, transparent 1px);
+      --wb-hero-orb: radial-gradient(circle, rgba(0, 115, 230, 0.16) 0%, transparent 70%);
+      --wb-title-grad: linear-gradient(90deg, #0059B2 0%, #0073E6 55%, #15803D 100%);
+
+      --wb-art-ink: #0F1924;
+      --wb-art-fill: #FFFFFF;
       --wb-checkbox-bg: #FFFFFF;
-      --wb-checkbox-border: #434039;
-      --wb-shadow-card: 0 1px 2px rgba(23, 22, 20, 0.04);
-      --wb-shadow-elevated: 0 10px 28px rgba(23, 22, 20, 0.06), 0 1px 2px rgba(23, 22, 20, 0.04);
+      --wb-checkbox-border: #64748B;
+      --wb-shadow-card: 0 1px 3px rgba(15, 25, 36, 0.04), 0 6px 20px rgba(15, 25, 36, 0.04);
+      --wb-shadow-elevated: 0 14px 36px rgba(15, 25, 36, 0.12), 0 2px 6px rgba(15, 25, 36, 0.05);
       --wb-font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
-      --wb-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --wb-font-mono: "IBM Plex Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco, Consolas, monospace;
       --wb-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    html[data-theme="dark"] {
+    html[data-theme="dark"],
+    html[data-mui-color-scheme="dark"] {
       color-scheme: dark;
-      --wb-canvas: #121110;
-      --wb-elevated: #181715;
-      --wb-paper: #1B1A17;
-      --wb-paper-solid: #211F1C;
-      --wb-subtle: #25231F;
-      --wb-band-mgmt: #18231D;
-      --wb-band-mgmt-hover: rgba(82, 177, 139, 0.07);
-      --wb-band-mgmt-border: rgba(82, 177, 139, 0.22);
-      --wb-band-fin: #201E1A;
-      --wb-band-fin-hover: rgba(216, 164, 82, 0.06);
-      --wb-border: rgba(242, 236, 225, 0.10);
-      --wb-border-strong: rgba(242, 236, 225, 0.18);
-      --wb-divider: rgba(242, 236, 225, 0.09);
-      --wb-ink: #F2EEE6;
-      --wb-ink-sub: #BBB4A7;
-      --wb-ink-muted: #868075;
-      --wb-ink-inverse: #121110;
+      --wb-canvas: #090D16;
+      --wb-body-glow: radial-gradient(ellipse 86% 44% at 50% -8%, rgba(0, 115, 230, 0.24), rgba(9, 13, 22, 0) 70%);
+      --wb-elevated: rgba(19, 35, 55, 0.55);
+      --wb-paper: rgba(15, 25, 36, 0.86);
+      --wb-paper-solid: #0F1924;
+      --wb-subtle: rgba(19, 35, 55, 0.65);
 
-      --wb-burgundy: #DE6876;
-      --wb-burgundy-hover: #EA828F;
-      --wb-burgundy-soft: rgba(222, 104, 118, 0.13);
-      --wb-burgundy-border: rgba(222, 104, 118, 0.32);
+      --wb-band-mgmt: rgba(21, 128, 61, 0.075);
+      --wb-band-mgmt-hover: rgba(102, 187, 106, 0.08);
+      --wb-band-mgmt-border: rgba(102, 187, 106, 0.22);
+      --wb-band-fin: rgba(12, 19, 32, 0.72);
+      --wb-band-fin-hover: rgba(255, 183, 77, 0.07);
 
-      --wb-pine: #52B18B;
-      --wb-pine-soft: rgba(82, 177, 139, 0.13);
-      --wb-pine-border: rgba(82, 177, 139, 0.32);
+      --wb-border: rgba(51, 153, 255, 0.16);
+      --wb-border-strong: rgba(148, 163, 184, 0.24);
+      --wb-divider: rgba(51, 153, 255, 0.16);
 
-      --wb-brass: #D8A452;
-      --wb-brass-soft: rgba(216, 164, 82, 0.13);
-      --wb-brass-border: rgba(216, 164, 82, 0.32);
+      --wb-ink: #F3F6F9;
+      --wb-ink-sub: #B2BAC2;
+      --wb-ink-muted: #7E8C9A;
+      --wb-ink-inverse: #090D16;
 
-      --wb-slate: #7FA5C2;
-      --wb-slate-soft: rgba(127, 165, 194, 0.13);
-      --wb-slate-border: rgba(127, 165, 194, 0.30);
+      --wb-primary: #3399FF;
+      --wb-primary-hover: #66B2FF;
+      --wb-primary-light: #66B2FF;
+      --wb-primary-soft: rgba(51, 153, 255, 0.15);
+      --wb-primary-border: rgba(51, 153, 255, 0.35);
+      --wb-primary-shadow: 0 4px 14px rgba(0, 115, 230, 0.34);
+      --wb-primary-shadow-hover: 0 6px 20px rgba(51, 153, 255, 0.42);
 
-      --wb-art-ink: #E6E0D5;
-      --wb-art-fill: #1B1A17;
-      --wb-checkbox-bg: rgba(18, 17, 16, 0.52);
-      --wb-checkbox-border: #A8A092;
-      --wb-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --wb-shadow-elevated: 0 14px 36px rgba(0, 0, 0, 0.48);
+      --wb-success: #66BB6A;
+      --wb-success-soft: rgba(26, 162, 81, 0.15);
+      --wb-success-border: rgba(102, 187, 106, 0.34);
+
+      --wb-warning: #FFB74D;
+      --wb-warning-soft: rgba(255, 183, 77, 0.14);
+      --wb-warning-border: rgba(255, 183, 77, 0.34);
+
+      --wb-error: #FF6B6B;
+      --wb-error-soft: rgba(235, 0, 20, 0.15);
+      --wb-error-border: rgba(255, 107, 107, 0.34);
+
+      --wb-hero-grid: linear-gradient(rgba(51, 153, 255, 0.065) 1px, transparent 1px), linear-gradient(90deg, rgba(51, 153, 255, 0.065) 1px, transparent 1px);
+      --wb-hero-orb: radial-gradient(circle, rgba(51, 153, 255, 0.22) 0%, transparent 70%);
+      --wb-title-grad: linear-gradient(90deg, #3399FF 0%, #66B2FF 55%, #66BB6A 100%);
+
+      --wb-art-ink: #E2E8F0;
+      --wb-art-fill: #0F1924;
+      --wb-checkbox-bg: rgba(9, 13, 22, 0.65);
+      --wb-checkbox-border: #7E8C9A;
+      --wb-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 26px rgba(0, 0, 0, 0.32);
+      --wb-shadow-elevated: 0 18px 44px rgba(0, 0, 0, 0.60);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; font-size: 16px; }
     body {
       font-family: var(--wb-font-sans);
-      background: var(--wb-canvas);
+      background-color: var(--wb-canvas) !important;
+      background-image: var(--wb-body-glow) !important;
+      background-attachment: fixed !important;
       color: var(--wb-ink);
       line-height: 1.65;
       min-height: 100vh;
+      font-variant-numeric: tabular-nums;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
     }
     .mono { font-family: var(--wb-font-mono); font-variant-numeric: tabular-nums; }
     button, input, textarea { font-family: inherit; }
 
-    /* Standalone Layout Fallback */
+    /* Align layout shell 1:1 with Homepage Container maxWidth="lg" (1200px) & SiteAppBar */
     .layout-shell {
-      max-width: 1560px;
-      margin: 0 auto;
-      padding: 20px 20px 64px;
-      display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
-      gap: 28px;
-      align-items: start;
+      max-width: 1200px !important;
+      margin: 0 auto !important;
+      padding: 28px 20px 64px !important;
+      display: grid !important;
+      grid-template-columns: 264px minmax(0, 1fr) !important;
+      gap: 24px !important;
+      align-items: start !important;
     }
     .main-content {
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 20px !important;
     }
 
-    /* Reading Progress Bar & Editorial Snackbar */
+    /* Polish Left Sidebar to match Homepage MUI Card & KPI aesthetic */
+    #muiSidebar .mui-chip-primary {
+      border-radius: 999px !important;
+      padding: 2px 10px !important;
+      margin-bottom: 10px;
+    }
+    #muiSidebar #sideTotalScore {
+      color: var(--wb-primary);
+      font-weight: 800;
+    }
+
+    /* Reading Progress Bar & MUI Snackbar */
     #readingProgressBar {
       position: fixed;
       top: 0;
       left: 0;
-      height: 3px;
+      height: 2px !important;
       width: 0%;
-      background: linear-gradient(90deg, var(--wb-burgundy) 0%, var(--wb-pine) 100%);
+      background: linear-gradient(90deg, var(--wb-primary) 0%, var(--wb-success) 100%) !important;
       z-index: 1300;
       transition: width 0.08s linear;
     }
@@ -162,12 +219,12 @@
       pointer-events: none;
       z-index: 1500;
       padding: 10px 16px;
-      border-radius: 6px;
+      border-radius: 10px;
       background: var(--wb-paper-solid);
       color: var(--wb-ink);
-      border: 1px solid var(--wb-burgundy-border);
+      border: 1px solid var(--wb-primary-border);
       box-shadow: var(--wb-shadow-elevated);
-      font-size: 0.81rem;
+      font-size: 0.82rem;
       font-weight: 600;
       letter-spacing: 0.01em;
       transition: opacity 0.2s var(--wb-ease), transform 0.2s var(--wb-ease);
@@ -177,14 +234,14 @@
       transform: translateY(0);
     }
 
-    /* Unified Editorial Chips (matching drv_spy_01.html) */
+    /* Unified MUI Chips (matching Homepage Pill & Outlined Chips) */
     .wb-chip {
       display: inline-flex;
       align-items: center;
       gap: 5px;
       min-height: 24px;
-      padding: 2px 9px;
-      border-radius: 4px;
+      padding: 2px 10px;
+      border-radius: 999px;
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.02em;
@@ -193,31 +250,31 @@
       color: var(--wb-ink-sub);
       line-height: 1.35;
     }
-    .wb-chip-burgundy {
-      background: var(--wb-burgundy-soft);
-      border-color: var(--wb-burgundy-border);
-      color: var(--wb-burgundy);
+    .wb-chip-primary {
+      background: var(--wb-primary-soft);
+      border-color: var(--wb-primary-border);
+      color: var(--wb-primary);
     }
-    .wb-chip-pine {
-      background: var(--wb-pine-soft);
-      border-color: var(--wb-pine-border);
-      color: var(--wb-pine);
+    .wb-chip-success {
+      background: var(--wb-success-soft);
+      border-color: var(--wb-success-border);
+      color: var(--wb-success);
     }
-    .wb-chip-brass {
-      background: var(--wb-brass-soft);
-      border-color: var(--wb-brass-border);
-      color: var(--wb-brass);
+    .wb-chip-warning {
+      background: var(--wb-warning-soft);
+      border-color: var(--wb-warning-border);
+      color: var(--wb-warning);
     }
 
     /* ==========================================================================
-       TOP INTERACTIVE WORKBENCH BAR (drv_spy_01 Editorial Toolbar Style)
+       TOP INTERACTIVE WORKBENCH BAR (MUI Card Surface)
        ========================================================================== */
     .wb-workbench {
       width: 100%;
       background: var(--wb-paper);
       border: 1px solid var(--wb-border);
-      border-radius: 8px;
-      padding: 16px 22px;
+      border-radius: 14px;
+      padding: 18px 22px;
       box-shadow: var(--wb-shadow-card);
       display: flex;
       flex-direction: column;
@@ -225,43 +282,48 @@
     }
     .wb-workbench-row {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: stretch;
       gap: 10px;
     }
     .wb-target-group {
       display: flex;
       align-items: center;
       gap: 8px;
-      flex: 1 1 300px;
+      width: 100%;
       min-width: 0;
     }
     .wb-target-label {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--wb-ink-muted);
       white-space: nowrap;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
     }
     .wb-target-input {
       flex: 1 1 auto;
-      min-width: 160px;
-      height: 36px;
+      min-width: 0;
+      width: 100%;
+      height: 38px;
       padding: 0 12px;
-      border-radius: 6px;
+      border-radius: 10px;
       border: 1px solid var(--wb-border-strong);
-      background: var(--wb-elevated);
+      background: var(--wb-paper-solid);
       color: var(--wb-ink);
       font-size: 0.85rem;
       font-weight: 600;
+      text-overflow: ellipsis;
       outline: none;
       transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
     }
+    .wb-target-input:hover {
+      border-color: var(--wb-primary);
+    }
     .wb-target-input:focus {
       background: var(--wb-paper-solid);
-      border-color: var(--wb-burgundy);
-      box-shadow: 0 0 0 3px var(--wb-burgundy-soft);
+      border-color: var(--wb-primary);
+      box-shadow: 0 0 0 3px var(--wb-primary-soft);
     }
     .wb-target-input::placeholder {
       color: var(--wb-ink-muted);
@@ -271,19 +333,19 @@
     /* Company Search Combobox Dropdown (85 Pre-Scored Companies) */
     .wb-combo-wrap {
       position: relative;
-      flex: 1 1 auto;
-      min-width: 210px;
+      flex: 1 1 0;
+      min-width: 0;
       display: flex;
       align-items: center;
     }
     .wb-combo-wrap .wb-target-input {
       width: 100%;
-      padding-left: 34px;
-      padding-right: 78px;
+      padding-left: 36px;
+      padding-right: 104px;
     }
     .wb-combo-ico {
       position: absolute;
-      left: 10px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
       color: var(--wb-ink-muted);
@@ -292,35 +354,36 @@
     }
     .wb-combo-right {
       position: absolute;
-      right: 6px;
+      right: 7px;
       top: 50%;
       transform: translateY(-50%);
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
     }
     .wb-combo-clear {
       display: none;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       border: none;
-      border-radius: 4px;
+      border-radius: 6px;
       background: transparent;
       color: var(--wb-ink-muted);
       cursor: pointer;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       line-height: 1;
+      transition: background-color 0.14s ease, color 0.14s ease;
     }
     .wb-combo-clear.visible { display: inline-flex; }
-    .wb-combo-clear:hover { background: var(--wb-burgundy-soft); color: var(--wb-burgundy); }
+    .wb-combo-clear:hover { background: var(--wb-primary-soft); color: var(--wb-primary); }
     .wb-combo-toggle {
       height: 24px;
-      padding: 0 7px;
-      border-radius: 4px;
+      padding: 0 8px;
+      border-radius: 6px;
       border: 1px solid var(--wb-border);
-      background: var(--wb-paper-solid);
+      background: var(--wb-subtle);
       color: var(--wb-ink-sub);
       font-family: var(--wb-font-mono);
       font-size: 0.68rem;
@@ -332,9 +395,9 @@
       transition: all 0.14s ease;
     }
     .wb-combo-toggle:hover {
-      border-color: var(--wb-burgundy-border);
-      color: var(--wb-burgundy);
-      background: var(--wb-burgundy-soft);
+      border-color: var(--wb-primary-border);
+      color: var(--wb-primary);
+      background: var(--wb-primary-soft);
     }
     .wb-combo-menu {
       display: none;
@@ -345,7 +408,7 @@
       min-width: min(520px, calc(100vw - 32px));
       background: var(--wb-paper-solid);
       border: 1px solid var(--wb-border-strong);
-      border-radius: 8px;
+      border-radius: 12px;
       box-shadow: var(--wb-shadow-elevated);
       z-index: 1280;
       overflow: hidden;
@@ -355,15 +418,15 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 4px;
-      padding: 8px 10px;
+      gap: 5px;
+      padding: 9px 11px;
       background: var(--wb-elevated);
       border-bottom: 1px solid var(--wb-divider);
     }
     .wb-combo-tab {
-      height: 25px;
-      padding: 0 8px;
-      border-radius: 4px;
+      height: 26px;
+      padding: 0 10px;
+      border-radius: 999px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--wb-ink-sub);
@@ -374,14 +437,14 @@
     }
     .wb-combo-tab:hover { background: var(--wb-subtle); color: var(--wb-ink); }
     .wb-combo-tab.active {
-      background: var(--wb-burgundy-soft);
-      border-color: var(--wb-burgundy-border);
-      color: var(--wb-burgundy);
+      background: var(--wb-primary-soft);
+      border-color: var(--wb-primary-border);
+      color: var(--wb-primary);
     }
     .wb-combo-list {
       max-height: 340px;
       overflow-y: auto;
-      padding: 5px;
+      padding: 6px;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -389,34 +452,34 @@
     .wb-combo-opt {
       width: 100%;
       text-align: left;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border: 1px solid transparent;
-      border-radius: 6px;
+      border-radius: 9px;
       background: transparent;
       cursor: pointer;
       display: grid;
-      grid-template-columns: 62px minmax(0, 1fr) auto;
+      grid-template-columns: 64px minmax(0, 1fr) auto;
       gap: 10px;
       align-items: center;
       transition: background-color 0.12s ease, border-color 0.12s ease;
     }
     .wb-combo-opt:hover,
     .wb-combo-opt.is-highlighted {
-      background: var(--wb-elevated);
-      border-color: var(--wb-border);
+      background: var(--wb-primary-soft);
+      border-color: var(--wb-primary-border);
     }
     .wb-combo-opt.is-selected {
-      background: var(--wb-pine-soft);
-      border-color: var(--wb-pine-border);
+      background: var(--wb-success-soft);
+      border-color: var(--wb-success-border);
     }
     .wb-opt-ticker {
       font-family: var(--wb-font-mono);
       font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--wb-burgundy);
-      background: var(--wb-burgundy-soft);
-      border: 1px solid var(--wb-burgundy-border);
-      border-radius: 4px;
+      font-weight: 700;
+      color: var(--wb-primary);
+      background: var(--wb-primary-soft);
+      border: 1px solid var(--wb-primary-border);
+      border-radius: 6px;
       padding: 2px 6px;
       text-align: center;
       white-space: nowrap;
@@ -430,7 +493,7 @@
       gap: 1px;
     }
     .wb-opt-name {
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: var(--wb-ink);
       display: flex;
@@ -439,12 +502,12 @@
       flex-wrap: wrap;
     }
     .wb-opt-sector {
-      font-size: 0.68rem;
+      font-size: 0.69rem;
       font-weight: 600;
       color: var(--wb-ink-muted);
     }
     .wb-opt-sum {
-      font-size: 0.72rem;
+      font-size: 0.73rem;
       color: var(--wb-ink-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -454,16 +517,16 @@
       font-family: var(--wb-font-mono);
       font-size: 0.74rem;
       font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
       white-space: nowrap;
       border: 1px solid transparent;
     }
-    .wb-opt-score.tier-high { color: var(--wb-pine); background: var(--wb-pine-soft); border-color: var(--wb-pine-border); }
-    .wb-opt-score.tier-mid { color: var(--wb-brass); background: var(--wb-brass-soft); border-color: var(--wb-brass-border); }
-    .wb-opt-score.tier-low { color: var(--wb-burgundy); background: var(--wb-burgundy-soft); border-color: var(--wb-burgundy-border); }
+    .wb-opt-score.tier-high { color: var(--wb-success); background: var(--wb-success-soft); border-color: var(--wb-success-border); }
+    .wb-opt-score.tier-mid { color: var(--wb-warning); background: var(--wb-warning-soft); border-color: var(--wb-warning-border); }
+    .wb-opt-score.tier-low { color: var(--wb-error); background: var(--wb-error-soft); border-color: var(--wb-error-border); }
     .wb-combo-foot {
-      padding: 7px 10px;
+      padding: 8px 12px;
       border-top: 1px solid var(--wb-divider);
       background: var(--wb-elevated);
       display: flex;
@@ -476,7 +539,7 @@
     .wb-combo-custom-btn {
       border: none;
       background: transparent;
-      color: var(--wb-burgundy);
+      color: var(--wb-primary);
       font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
@@ -489,30 +552,30 @@
       display: inline-flex;
       align-items: center;
       gap: 3px;
-      padding: 1px 7px;
-      border-radius: 3px;
+      padding: 2px 9px;
+      border-radius: 999px;
       background: var(--wb-paper-solid);
-      border: 1px solid var(--wb-pine-border);
-      color: var(--wb-pine);
+      border: 1px solid var(--wb-success-border);
+      color: var(--wb-success);
       font-size: 0.72rem;
       font-weight: 700;
       text-decoration: none;
       transition: all 0.14s ease;
     }
     .wb-eval-report-link:hover {
-      background: var(--wb-pine);
+      background: var(--wb-success);
       color: var(--wb-ink-inverse);
     }
     .wb-company-brief {
       display: none;
-      margin-top: 2px;
-      padding: 8px 12px;
-      border-radius: 5px;
+      margin-top: 4px;
+      padding: 10px 14px;
+      border-radius: 10px;
       background: var(--wb-elevated);
       border: 1px solid var(--wb-border);
-      border-left: 3px solid var(--wb-burgundy);
-      font-size: 0.81rem;
-      line-height: 1.58;
+      border-left: 3px solid var(--wb-primary);
+      font-size: 0.82rem;
+      line-height: 1.62;
       color: var(--wb-ink-sub);
       max-width: 680px;
     }
@@ -523,44 +586,46 @@
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 7px;
     }
     .wb-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      height: 34px;
-      padding: 0 12px;
-      border-radius: 6px;
-      border: 1px solid var(--wb-border-strong);
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 9px;
+      border: 1px solid var(--wb-border);
       background: var(--wb-paper-solid);
       color: var(--wb-ink-sub);
-      font-size: 0.79rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
     .wb-btn:hover {
-      background: var(--wb-burgundy-soft);
-      border-color: var(--wb-burgundy-border);
-      color: var(--wb-burgundy);
+      background: var(--wb-primary-soft);
+      border-color: var(--wb-primary-border);
+      color: var(--wb-primary);
     }
     .wb-btn.is-primary {
-      background: var(--wb-burgundy);
-      border-color: var(--wb-burgundy);
+      background: var(--wb-primary);
+      border-color: var(--wb-primary);
       color: var(--wb-ink-inverse);
+      box-shadow: var(--wb-primary-shadow);
     }
     .wb-btn.is-primary:hover {
-      background: var(--wb-burgundy-hover);
-      border-color: var(--wb-burgundy-hover);
+      background: var(--wb-primary-hover);
+      border-color: var(--wb-primary-hover);
       color: var(--wb-ink-inverse);
+      box-shadow: var(--wb-primary-shadow-hover);
     }
     .wb-btn.is-active {
-      background: var(--wb-burgundy-soft);
-      border-color: var(--wb-burgundy);
-      color: var(--wb-burgundy);
+      background: var(--wb-primary-soft);
+      border-color: var(--wb-primary);
+      color: var(--wb-primary);
     }
     .wb-btn svg {
       width: 14px;
@@ -573,11 +638,11 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 1px solid var(--wb-divider);
     }
     .wb-preset-label {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--wb-ink-muted);
       margin-right: 4px;
@@ -586,11 +651,11 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      height: 28px;
-      padding: 0 10px;
-      border-radius: 4px;
+      height: 29px;
+      padding: 0 11px;
+      border-radius: 999px;
       border: 1px solid var(--wb-border);
-      background: var(--wb-elevated);
+      background: var(--wb-subtle);
       color: var(--wb-ink-sub);
       font-size: 0.75rem;
       font-weight: 600;
@@ -598,14 +663,14 @@
       transition: all 0.15s ease;
     }
     .wb-chip-btn:hover {
-      border-color: var(--wb-burgundy-border);
-      color: var(--wb-burgundy);
-      background: var(--wb-burgundy-soft);
+      border-color: var(--wb-primary-border);
+      color: var(--wb-primary);
+      background: var(--wb-primary-soft);
     }
     .wb-chip-btn.is-active {
-      border-color: var(--wb-burgundy);
-      background: var(--wb-burgundy-soft);
-      color: var(--wb-burgundy);
+      border-color: var(--wb-primary);
+      background: var(--wb-primary-soft);
+      color: var(--wb-primary);
       font-weight: 700;
     }
     .wb-chip-del {
@@ -614,7 +679,7 @@
       justify-content: center;
       width: 15px;
       height: 15px;
-      border-radius: 3px;
+      border-radius: 999px;
       margin-left: 2px;
       font-size: 0.72rem;
       line-height: 1;
@@ -622,34 +687,49 @@
     }
     .wb-chip-del:hover {
       opacity: 1;
-      background: var(--wb-burgundy-soft);
-      color: var(--wb-burgundy);
+      background: var(--wb-error-soft);
+      color: var(--wb-error);
     }
 
     /* ==========================================================================
-       CENTERPIECE 3-BAND CHECKLIST POSTER (Upgraded to drv_spy_01 Monograph UI)
+       CENTERPIECE 3-BAND CHECKLIST POSTER (Material UI v9 Card & Blueprint Hero)
        ========================================================================== */
     .wb-poster {
       width: 100%;
       background: var(--wb-paper);
       border: 1px solid var(--wb-border);
-      border-top: 3px solid var(--wb-burgundy);
-      border-radius: 8px;
+      border-radius: 14px;
       overflow: hidden;
       box-shadow: var(--wb-shadow-card);
     }
 
-    /* Editorial Masthead (Matching drv_spy_01 Hero Header + Original Portrait) */
+    /* Blueprint Grid MUI Masthead (1:1 with HomePage Hero Card) */
     .wb-masthead {
       position: relative;
-      background: var(--wb-paper);
-      padding: 28px 34px 18px;
+      overflow: hidden;
+      background-color: var(--wb-paper-solid);
+      background-image: var(--wb-hero-grid);
+      background-size: 28px 28px;
+      padding: 32px 34px 22px;
       display: grid;
       grid-template-columns: minmax(0, 1fr) 152px;
       gap: 24px;
       align-items: end;
     }
+    .wb-masthead::after {
+      content: "";
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: var(--wb-hero-orb);
+      pointer-events: none;
+    }
     .wb-masthead-left {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -658,29 +738,32 @@
     .wb-status-strip {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
       margin-bottom: 2px;
     }
     .wb-masthead-kicker {
       font-family: var(--wb-font-mono);
-      font-size: 0.73rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--wb-burgundy);
+      color: var(--wb-primary);
     }
     .wb-poster-title {
-      font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+      font-size: clamp(1.75rem, 3vw, 2.38rem);
       font-weight: 800;
-      line-height: 1.24;
-      letter-spacing: -0.022em;
+      line-height: 1.2;
+      letter-spacing: -0.028em;
       color: var(--wb-ink);
     }
     .wb-poster-title .title-accent {
-      color: var(--wb-burgundy);
+      background: var(--wb-title-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     .wb-poster-subtitle {
-      font-size: 0.92rem;
+      font-size: 0.93rem;
       color: var(--wb-ink-sub);
       max-width: 680px;
       line-height: 1.72;
@@ -688,16 +771,17 @@
     .wb-evaluated-tag {
       display: none;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
       margin-top: 2px;
-      padding: 5px 11px;
+      padding: 5px 12px;
       width: fit-content;
-      border-radius: 4px;
-      background: var(--wb-pine-soft);
-      border: 1px solid var(--wb-pine-border);
+      border-radius: 999px;
+      background: var(--wb-success-soft);
+      border: 1px solid var(--wb-success-border);
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--wb-pine);
+      color: var(--wb-success);
     }
     .wb-evaluated-tag.has-target {
       display: inline-flex;
@@ -705,6 +789,8 @@
 
     /* Warren Buffett Monochrome Ink Portrait */
     .wb-portrait-wrap {
+      position: relative;
+      z-index: 1;
       display: flex;
       justify-content: flex-end;
       align-items: flex-end;
@@ -716,10 +802,11 @@
       display: block;
     }
 
-    /* VALUE · 价值投资 Archival Crest Divider */
+    /* VALUE · 价值投资 Crest Divider */
     .wb-crest-divider {
-      background: var(--wb-paper);
-      padding: 0 34px 18px;
+      background: var(--wb-paper-solid);
+      padding: 14px 34px 18px;
+      border-top: 1px solid var(--wb-divider);
       display: flex;
       align-items: center;
       gap: 14px;
@@ -734,16 +821,16 @@
       flex-direction: column;
       align-items: center;
       gap: 1px;
-      padding: 4px 14px;
-      border: 1px solid var(--wb-brass-border);
-      border-radius: 4px;
-      background: var(--wb-brass-soft);
-      color: var(--wb-brass);
+      padding: 4px 16px;
+      border: 1px solid var(--wb-primary-border);
+      border-radius: 999px;
+      background: var(--wb-primary-soft);
+      color: var(--wb-primary);
       line-height: 1.15;
     }
     .wb-crest-en {
       font-family: var(--wb-font-mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       letter-spacing: 0.22em;
       padding-left: 0.22em;
@@ -757,20 +844,20 @@
     }
 
     /* ==========================================================================
-       3 HORIZONTAL ARCHIVAL CHECKLIST BANDS (Refined Editorial Palette)
+       3 HORIZONTAL CHECKLIST BANDS (Material UI Clean Surface Tiers)
        ========================================================================== */
     .wb-band {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 236px;
-      gap: 28px;
-      padding: 26px 34px 28px;
+      grid-template-columns: minmax(0, 1fr) 224px;
+      gap: 24px;
+      padding: 26px 32px 28px;
       align-items: center;
       position: relative;
-      scroll-margin-top: 76px;
+      scroll-margin-top: 82px;
       transition: background-color 0.2s ease;
     }
     .wb-band-business {
-      background: var(--wb-paper);
+      background: var(--wb-paper-solid);
       padding-top: 10px;
     }
     .wb-band-management {
@@ -799,26 +886,26 @@
       border-left-color: var(--wb-band-mgmt-border);
     }
     .wb-band-title {
-      font-size: 1.42rem;
+      font-size: 1.38rem;
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: -0.015em;
       color: var(--wb-ink);
       line-height: 1.25;
-      margin-top: 4px;
+      margin-top: 6px;
     }
     .wb-band-en-sub {
       font-family: var(--wb-font-mono);
       font-size: 0.66rem;
       font-weight: 700;
-      letter-spacing: 0.10em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--wb-ink-muted);
       margin-top: 4px;
       line-height: 1.3;
     }
     .wb-band-art {
-      width: 136px;
-      height: 136px;
+      width: 130px;
+      height: 130px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -832,7 +919,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       width: 142px;
     }
     .wb-band-score {
@@ -840,30 +927,31 @@
       font-size: 0.76rem;
       font-weight: 800;
       color: var(--wb-ink);
-      padding: 2px 10px;
-      border-radius: 4px;
+      padding: 2px 11px;
+      border-radius: 999px;
       background: var(--wb-paper-solid);
-      border: 1px solid var(--wb-border-strong);
+      border: 1px solid var(--wb-border);
     }
     .wb-band-bar-track {
       width: 100%;
-      height: 5px;
+      height: 6px;
       border-radius: 999px;
-      background: rgba(23, 22, 20, 0.10);
+      background: rgba(15, 25, 36, 0.08);
       overflow: hidden;
     }
-    html[data-theme="dark"] .wb-band-bar-track {
-      background: rgba(242, 236, 225, 0.12);
+    html[data-theme="dark"] .wb-band-bar-track,
+    html[data-mui-color-scheme="dark"] .wb-band-bar-track {
+      background: rgba(243, 246, 249, 0.12);
     }
     .wb-band-bar-fill {
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: var(--wb-burgundy);
+      background: var(--wb-primary);
       transition: width 0.28s var(--wb-ease);
     }
-    .wb-band-management .wb-band-bar-fill { background: var(--wb-pine); }
-    .wb-band-financials .wb-band-bar-fill { background: var(--wb-brass); }
+    .wb-band-management .wb-band-bar-fill { background: var(--wb-success); }
+    .wb-band-financials .wb-band-bar-fill { background: var(--wb-warning); }
 
     /* Left-side Interactive Checklist Rows */
     .wb-list {
@@ -873,38 +961,38 @@
       gap: 4px;
     }
     .wb-item {
-      border-radius: 6px;
+      border-radius: 10px;
       border: 1px solid transparent;
       transition: background-color 0.15s ease, border-color 0.15s ease;
     }
-    .wb-band-business .wb-item:hover { background: rgba(139, 30, 46, 0.04); border-color: var(--wb-border); }
+    .wb-band-business .wb-item:hover { background: var(--wb-primary-soft); border-color: var(--wb-primary-border); }
     .wb-band-management .wb-item:hover { background: var(--wb-band-mgmt-hover); border-color: var(--wb-band-mgmt-border); }
-    .wb-band-financials .wb-item:hover { background: var(--wb-band-fin-hover); border-color: var(--wb-border); }
+    .wb-band-financials .wb-item:hover { background: var(--wb-band-fin-hover); border-color: var(--wb-warning-border); }
 
     .wb-item.is-checked {
-      background: var(--wb-pine-soft) !important;
-      border-color: var(--wb-pine-border) !important;
+      background: var(--wb-success-soft) !important;
+      border-color: var(--wb-success-border) !important;
     }
     .wb-item.is-flagged {
-      background: var(--wb-burgundy-soft) !important;
-      border-color: var(--wb-burgundy-border) !important;
+      background: var(--wb-error-soft) !important;
+      border-color: var(--wb-error-border) !important;
     }
 
     .wb-item-main {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 8px 10px 8px 9px;
+      padding: 8px 10px 8px 10px;
       cursor: pointer;
     }
 
-    /* Editorial Square Ink Checkbox */
+    /* Clean MUI Checkbox */
     .wb-check-btn {
       flex-shrink: 0;
       width: 19px;
       height: 19px;
       margin-top: 3px;
-      border-radius: 4px;
+      border-radius: 5px;
       border: 1.8px solid var(--wb-checkbox-border);
       background: var(--wb-checkbox-bg);
       display: inline-flex;
@@ -916,7 +1004,7 @@
     }
     .wb-check-btn:hover {
       transform: scale(1.06);
-      border-color: var(--wb-pine);
+      border-color: var(--wb-primary);
     }
     .wb-check-btn svg {
       width: 12px;
@@ -931,8 +1019,8 @@
       transition: opacity 0.15s ease, transform 0.18s var(--wb-ease);
     }
     .wb-item.is-checked .wb-check-btn {
-      background: var(--wb-pine);
-      border-color: var(--wb-pine);
+      background: var(--wb-success);
+      border-color: var(--wb-success);
     }
     .wb-item.is-checked .wb-check-btn svg {
       opacity: 1;
@@ -943,15 +1031,15 @@
       flex-shrink: 0;
       min-width: 26px;
       font-family: var(--wb-font-mono);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
-      color: var(--wb-burgundy);
+      color: var(--wb-primary);
       line-height: 1.62;
       text-align: right;
       user-select: none;
     }
-    .wb-band-management .wb-item-num { color: var(--wb-pine); }
-    .wb-band-financials .wb-item-num { color: var(--wb-brass); }
+    .wb-band-management .wb-item-num { color: var(--wb-success); }
+    .wb-band-financials .wb-item-num { color: var(--wb-warning); }
 
     .wb-item-body {
       flex: 1 1 auto;
@@ -961,15 +1049,15 @@
       gap: 3px;
     }
     .wb-item-text {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
       color: var(--wb-ink);
       line-height: 1.56;
-      letter-spacing: -0.005em;
+      letter-spacing: -0.008em;
       transition: color 0.15s ease;
     }
-    .wb-item.is-checked .wb-item-text { color: var(--wb-pine); }
-    .wb-item.is-flagged .wb-item-text { color: var(--wb-burgundy); }
+    .wb-item.is-checked .wb-item-text { color: var(--wb-success); }
+    .wb-item.is-flagged .wb-item-text { color: var(--wb-error); }
     .wb-item-badge-row {
       display: flex;
       align-items: center;
@@ -979,13 +1067,13 @@
     .wb-reverse-pill {
       display: inline-flex;
       align-items: center;
-      padding: 1px 7px;
-      border-radius: 3px;
+      padding: 1px 8px;
+      border-radius: 999px;
       font-size: 0.69rem;
       font-weight: 700;
-      background: var(--wb-brass-soft);
-      color: var(--wb-brass);
-      border: 1px solid var(--wb-brass-border);
+      background: var(--wb-warning-soft);
+      color: var(--wb-warning);
+      border: 1px solid var(--wb-warning-border);
       line-height: 1.4;
     }
     .wb-note-preview {
@@ -1005,7 +1093,7 @@
       gap: 3px;
       flex-shrink: 0;
       margin-top: 2px;
-      opacity: 0.56;
+      opacity: 0.6;
       transition: opacity 0.15s ease;
     }
     .wb-item:hover .wb-item-actions,
@@ -1015,9 +1103,9 @@
       opacity: 1;
     }
     .wb-mini-btn {
-      width: 25px;
-      height: 25px;
-      border-radius: 4px;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
       border: 1px solid transparent;
       background: transparent;
       color: var(--wb-ink-sub);
@@ -1030,36 +1118,36 @@
     }
     .wb-mini-btn:hover {
       background: var(--wb-subtle);
-      color: var(--wb-ink);
+      color: var(--wb-primary);
     }
     .wb-mini-btn.is-flagged {
-      color: var(--wb-burgundy);
-      background: var(--wb-burgundy-soft);
-      border-color: var(--wb-burgundy-border);
+      color: var(--wb-error);
+      background: var(--wb-error-soft);
+      border-color: var(--wb-error-border);
     }
     .wb-mini-btn.is-open {
-      color: var(--wb-pine);
-      background: var(--wb-pine-soft);
-      border-color: var(--wb-pine-border);
+      color: var(--wb-primary);
+      background: var(--wb-primary-soft);
+      border-color: var(--wb-primary-border);
     }
     .wb-mini-btn svg {
       width: 13px;
       height: 13px;
     }
 
-    /* Collapsible Editorial Insight & Note Drawer */
+    /* Collapsible Insight & Note Drawer */
     .wb-item-drawer {
       display: none;
       margin: 0 10px 10px 58px;
-      padding: 12px 14px;
-      border-radius: 6px;
+      padding: 13px 15px;
+      border-radius: 10px;
       background: var(--wb-paper-solid);
-      border: 1px solid var(--wb-border-strong);
-      border-left: 3px solid var(--wb-burgundy);
+      border: 1px solid var(--wb-border);
+      border-left: 3px solid var(--wb-primary);
       box-shadow: var(--wb-shadow-card);
     }
-    .wb-band-management .wb-item-drawer { border-left-color: var(--wb-pine); }
-    .wb-band-financials .wb-item-drawer { border-left-color: var(--wb-brass); }
+    .wb-band-management .wb-item-drawer { border-left-color: var(--wb-success); }
+    .wb-band-financials .wb-item-drawer { border-left-color: var(--wb-warning); }
     .wb-item.is-open .wb-item-drawer {
       display: block;
       animation: wbSlideDown 0.18s var(--wb-ease);
@@ -1075,58 +1163,59 @@
       font-family: var(--wb-font-mono);
       font-size: 0.71rem;
       font-weight: 700;
-      color: var(--wb-burgundy);
-      background: var(--wb-burgundy-soft);
-      border: 1px solid var(--wb-burgundy-border);
-      border-radius: 4px;
-      padding: 2px 8px;
+      color: var(--wb-primary);
+      background: var(--wb-primary-soft);
+      border: 1px solid var(--wb-primary-border);
+      border-radius: 6px;
+      padding: 2px 9px;
       margin-bottom: 8px;
     }
     .wb-band-management .wb-insight-rubric {
-      color: var(--wb-pine);
-      background: var(--wb-pine-soft);
-      border-color: var(--wb-pine-border);
+      color: var(--wb-success);
+      background: var(--wb-success-soft);
+      border-color: var(--wb-success-border);
     }
     .wb-band-financials .wb-insight-rubric {
-      color: var(--wb-brass);
-      background: var(--wb-brass-soft);
-      border-color: var(--wb-brass-border);
+      color: var(--wb-warning);
+      background: var(--wb-warning-soft);
+      border-color: var(--wb-warning-border);
     }
     .wb-insight-text {
       font-size: 0.83rem;
-      line-height: 1.65;
+      line-height: 1.66;
       color: var(--wb-ink-sub);
-      margin-bottom: 9px;
+      margin-bottom: 10px;
     }
     .wb-note-input {
       width: 100%;
-      min-height: 52px;
-      padding: 8px 10px;
-      border-radius: 5px;
+      min-height: 54px;
+      padding: 9px 11px;
+      border-radius: 8px;
       border: 1px solid var(--wb-border-strong);
       background: var(--wb-elevated);
       color: var(--wb-ink);
-      font-size: 0.8rem;
+      font-size: 0.81rem;
       line-height: 1.5;
       resize: vertical;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
     .wb-note-input:focus {
       background: var(--wb-paper-solid);
-      border-color: var(--wb-burgundy);
-      box-shadow: 0 0 0 2px var(--wb-burgundy-soft);
+      border-color: var(--wb-primary);
+      box-shadow: 0 0 0 3px var(--wb-primary-soft);
     }
 
     /* ==========================================================================
-       POSTER VERDICT & COLOPHON FOOTER (drv_spy_01 Editorial Alert & KPI Style)
+       POSTER VERDICT & COLOPHON FOOTER (MUI Outlined Paper & Score Ring)
        ========================================================================== */
     .wb-verdict-band {
-      background: var(--wb-paper);
-      padding: 24px 34px 26px;
+      background: var(--wb-paper-solid);
+      padding: 24px 32px 26px;
       display: flex;
       flex-direction: column;
       gap: 16px;
-      scroll-margin-top: 76px;
+      scroll-margin-top: 82px;
     }
     .wb-verdict-grid {
       display: grid;
@@ -1134,7 +1223,7 @@
       gap: 20px;
       align-items: center;
       padding: 18px 22px;
-      border-radius: 6px;
+      border-radius: 12px;
       background: var(--wb-elevated);
       border: 1px solid var(--wb-border);
     }
@@ -1156,11 +1245,11 @@
       fill: none;
       stroke: var(--wb-border-strong);
       stroke-width: 6;
-      opacity: 0.5;
+      opacity: 0.55;
     }
     .wb-ring-fg {
       fill: none;
-      stroke: var(--wb-pine);
+      stroke: var(--wb-success);
       stroke-width: 6;
       stroke-linecap: round;
       stroke-dasharray: 207.345;
@@ -1195,14 +1284,15 @@
       gap: 4px;
     }
     .wb-verdict-tier {
-      font-size: 1.02rem;
+      font-size: 1.03rem;
       font-weight: 800;
+      letter-spacing: -0.012em;
       color: var(--wb-ink);
     }
     .wb-verdict-desc {
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: var(--wb-ink-sub);
-      line-height: 1.6;
+      line-height: 1.64;
     }
     .wb-verdict-stats {
       display: flex;
@@ -1217,7 +1307,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       color: var(--wb-ink-sub);
     }
     .wb-stat-val {
@@ -1226,7 +1316,7 @@
       color: var(--wb-ink);
     }
     .wb-stat-line.is-flag .wb-stat-val {
-      color: var(--wb-burgundy);
+      color: var(--wb-error);
     }
 
     .wb-colophon {
@@ -1235,15 +1325,15 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      padding-top: 12px;
+      padding-top: 14px;
       border-top: 1px solid var(--wb-divider);
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--wb-ink-muted);
     }
     .wb-colophon-brand {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-weight: 700;
       color: var(--wb-ink-sub);
     }
@@ -1251,27 +1341,29 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 22px;
-      height: 22px;
-      border-radius: 4px;
-      background: var(--wb-burgundy);
-      color: var(--wb-ink-inverse);
+      padding: 0 7px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #0073E6 0%, #004C99 100%);
+      color: #FFFFFF;
       font-family: var(--wb-font-mono);
       font-size: 0.68rem;
       font-weight: 800;
+      letter-spacing: 0.05em;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 3px 8px rgba(0, 115, 230, 0.28);
     }
 
     /* ==========================================================================
-       COMPACT BUFFETT METHODOLOGY GUIDE (drv_spy_01 Feature Card Grid Style)
+       COMPACT BUFFETT METHODOLOGY GUIDE (1:1 with Homepage Principles Card Grid)
        ========================================================================== */
     .wb-notes-card {
       width: 100%;
       background: var(--wb-paper);
       border: 1px solid var(--wb-border);
-      border-radius: 8px;
-      padding: 24px 30px;
+      border-radius: 14px;
+      padding: 26px 28px;
       box-shadow: var(--wb-shadow-card);
-      scroll-margin-top: 76px;
+      scroll-margin-top: 82px;
     }
     .wb-notes-head {
       display: flex;
@@ -1286,17 +1378,17 @@
     .wb-notes-eyebrow {
       font-family: var(--wb-font-mono);
       font-size: 0.71rem;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.06em;
-      color: var(--wb-burgundy);
+      color: var(--wb-primary);
       text-transform: uppercase;
       margin-bottom: 4px;
     }
     .wb-notes-title {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 800;
       color: var(--wb-ink);
-      letter-spacing: -0.015em;
+      letter-spacing: -0.018em;
     }
     .wb-pillars-grid {
       display: grid;
@@ -1304,75 +1396,79 @@
       gap: 16px;
     }
     .wb-pillar-box {
-      padding: 18px;
-      border-radius: 6px;
+      padding: 18px 20px;
+      border-radius: 12px;
       background: var(--wb-elevated);
       border: 1px solid var(--wb-border);
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      transition: border-color 0.16s ease, transform 0.16s ease;
+      gap: 9px;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }
     .wb-pillar-box:hover {
-      border-color: var(--wb-burgundy-border);
-      transform: translateY(-1px);
+      border-color: var(--wb-primary);
+      transform: translateY(-2px);
+      box-shadow: var(--wb-shadow-card);
     }
     .wb-pillar-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 6px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--wb-burgundy-soft);
-      border: 1px solid var(--wb-burgundy-border);
-      color: var(--wb-burgundy);
+      background: var(--wb-primary-soft);
+      border: 1px solid var(--wb-primary-border);
+      color: var(--wb-primary);
     }
-    .wb-pillar-box.is-pine .wb-pillar-icon {
-      background: var(--wb-pine-soft);
-      border-color: var(--wb-pine-border);
-      color: var(--wb-pine);
+    .wb-pillar-box.is-success .wb-pillar-icon {
+      background: var(--wb-success-soft);
+      border-color: var(--wb-success-border);
+      color: var(--wb-success);
     }
-    .wb-pillar-box.is-brass .wb-pillar-icon {
-      background: var(--wb-brass-soft);
-      border-color: var(--wb-brass-border);
-      color: var(--wb-brass);
+    .wb-pillar-box.is-warning .wb-pillar-icon {
+      background: var(--wb-warning-soft);
+      border-color: var(--wb-warning-border);
+      color: var(--wb-warning);
     }
     .wb-pillar-tag {
       font-family: var(--wb-font-mono);
       font-size: 0.69rem;
-      font-weight: 800;
+      font-weight: 700;
       letter-spacing: 0.05em;
       color: var(--wb-ink-muted);
     }
     .wb-pillar-box h3 {
-      font-size: 0.93rem;
-      font-weight: 800;
+      font-size: 0.95rem;
+      font-weight: 700;
       color: var(--wb-ink);
+      letter-spacing: -0.01em;
     }
     .wb-pillar-box p {
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--wb-ink-sub);
-      line-height: 1.62;
+      line-height: 1.66;
     }
 
     /* ==========================================================================
        RESPONSIVE BREAKPOINTS
        ========================================================================== */
-    @media (max-width: 1080px) {
+    @media (max-width: 1023px) {
       .layout-shell {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) !important;
+        padding: 16px 14px 48px !important;
       }
     }
     @media (max-width: 780px) {
       .wb-workbench { padding: 14px; }
+      .wb-combo-menu { min-width: 0; width: 100%; }
       .wb-masthead {
         grid-template-columns: minmax(0, 1fr) 92px;
-        padding: 22px 18px 14px;
+        padding: 22px 18px 16px;
         gap: 12px;
       }
       .wb-portrait-svg { width: 88px; }
-      .wb-crest-divider { padding: 0 18px 14px; }
+      .wb-crest-divider { padding: 12px 18px 14px; }
       .wb-band {
         grid-template-columns: minmax(0, 1fr);
         padding: 18px 16px 20px;
@@ -1405,24 +1501,38 @@
       .wb-notes-card { padding: 18px 16px; }
       .wb-pillars-grid { grid-template-columns: minmax(0, 1fr); }
     }
+    @media (max-width: 560px) {
+      .wb-target-group {
+        flex-wrap: wrap;
+        gap: 6px 8px;
+      }
+      .wb-target-label {
+        width: 100%;
+      }
+      .wb-combo-wrap {
+        flex: 1 1 180px;
+      }
+    }
 
     /* ==========================================================================
-       ARCHIVAL PRINT / PDF STYLESHEET
+       CLEAN PRINT / PDF STYLESHEET
        ========================================================================== */
     @media print {
       @page { margin: 10mm; size: A4 portrait; }
-      body { background: #FFFFFF !important; color: #171614 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body { background: #FFFFFF !important; background-image: none !important; color: #0F1924 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       #anan-site-header, .mui-appbar, #muiSidebar, .mui-sidebar, #readingProgressBar, #wbToast, .wb-workbench, .wb-item-actions, .wb-notes-card { display: none !important; }
       .layout-shell { display: block !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
       .wb-poster {
         max-width: 100% !important;
-        border: 1px solid #CFC7B8 !important;
-        border-top: 3px solid #8B1E2E !important;
+        border: 1px solid #CBD5E1 !important;
+        border-top: 3px solid #0073E6 !important;
         border-radius: 0 !important;
         box-shadow: none !important;
       }
-      .wb-masthead { padding: 16px 22px 10px !important; }
-      .wb-crest-divider { padding: 0 22px 10px !important; }
+      .wb-masthead { padding: 16px 22px 10px !important; background-image: none !important; }
+      .wb-masthead::after { display: none !important; }
+      .wb-poster-title .title-accent { -webkit-text-fill-color: #0073E6 !important; color: #0073E6 !important; }
+      .wb-crest-divider { padding: 10px 22px !important; }
       .wb-band { padding: 12px 22px !important; break-inside: avoid; }
       .wb-item-main { padding: 3.5px 4px !important; }
       .wb-item-text { font-size: 0.85rem !important; line-height: 1.42 !important; }
@@ -1479,7 +1589,7 @@
       </nav>
     </aside>
 
-    <!-- Main Checklist Poster Workspace (Exact First Layout + drv_spy_01 Editorial UI) -->
+    <!-- Main Checklist Poster Workspace (Material UI v9 Unified Design System) -->
     <main class="main-content">
 
       <!-- Interactive Evaluation Workbench Bar -->
@@ -1563,8 +1673,8 @@
         <header class="wb-masthead">
           <div class="wb-masthead-left">
             <div class="wb-status-strip">
-              <span class="wb-chip wb-chip-burgundy" data-zh="买入前核查：商业模式 (9) × 管理层 (9) × 财务状况 (6)" data-en="Pre-Buy Audit: Business (9) × Management (9) × Financials (6)">买入前核查：商业模式 (9) × 管理层 (9) × 财务状况 (6)</span>
-              <span class="wb-chip wb-chip-pine mono" id="wbMastheadScoreChip">Live Score: 0 / 24</span>
+              <span class="wb-chip wb-chip-primary" data-zh="买入前核查：商业模式 (9) × 管理层 (9) × 财务状况 (6)" data-en="Pre-Buy Audit: Business (9) × Management (9) × Financials (6)">买入前核查：商业模式 (9) × 管理层 (9) × 财务状况 (6)</span>
+              <span class="wb-chip wb-chip-success mono" id="wbMastheadScoreChip">Live Score: 0 / 24</span>
             </div>
             <div class="wb-masthead-kicker" data-zh="WARREN BUFFETT · VALUE INVESTING ARCHIVE · 24-POINT AUDIT" data-en="WARREN BUFFETT · VALUE INVESTING ARCHIVE · 24-POINT AUDIT">
               WARREN BUFFETT · VALUE INVESTING ARCHIVE · 24-POINT AUDIT
@@ -1586,15 +1696,15 @@
           <div class="wb-portrait-wrap" aria-hidden="true">
             <svg class="wb-portrait-svg" viewBox="0 0 180 156" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M16 154C22 124 44 109 70 105L90 132L110 105C136 109 158 124 164 154H16Z" fill="var(--wb-art-ink)"/>
-              <path d="M70 105L90 144L110 105L98 101L90 118L82 101L70 105Z" fill="var(--wb-paper)"/>
+              <path d="M70 105L90 144L110 105L98 101L90 118L82 101L70 105Z" fill="var(--wb-paper-solid)"/>
               <path d="M72 104L82 117L90 111L98 117L108 104" stroke="var(--wb-art-ink)" stroke-width="2.2" stroke-linejoin="round"/>
-              <path d="M85 114H95L92.5 123L96 146L90 154L84 146L87.5 123L85 114Z" fill="var(--wb-burgundy)"/>
-              <path d="M86 127L94 123M85.5 135L94.5 131M85 143L95 139" stroke="var(--wb-paper)" stroke-width="1.2" opacity="0.55"/>
-              <path d="M76 92V107C76 112 82 116 90 116C98 116 104 112 104 107V92H76Z" fill="var(--wb-paper)" stroke="var(--wb-art-ink)" stroke-width="2.2"/>
+              <path d="M85 114H95L92.5 123L96 146L90 154L84 146L87.5 123L85 114Z" fill="var(--wb-primary)"/>
+              <path d="M86 127L94 123M85.5 135L94.5 131M85 143L95 139" stroke="var(--wb-paper-solid)" stroke-width="1.2" opacity="0.55"/>
+              <path d="M76 92V107C76 112 82 116 90 116C98 116 104 112 104 107V92H76Z" fill="var(--wb-paper-solid)" stroke="var(--wb-art-ink)" stroke-width="2.2"/>
               <path d="M78 98C83 102 97 102 102 98" stroke="var(--wb-art-ink)" stroke-width="1.3" opacity="0.45"/>
-              <path d="M56 59C51 59 49 65 50 72C51 78 55 81 59 80" fill="var(--wb-paper)" stroke="var(--wb-art-ink)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M124 59C129 59 131 65 130 72C129 78 125 81 121 80" fill="var(--wb-paper)" stroke="var(--wb-art-ink)" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M58 55C58 32 71 19 90 19C109 19 122 32 122 55C122 72 117 87 108 95C102 100 96 102 90 102C84 102 78 100 72 95C63 87 58 72 58 55Z" fill="var(--wb-paper)" stroke="var(--wb-art-ink)" stroke-width="2.4"/>
+              <path d="M56 59C51 59 49 65 50 72C51 78 55 81 59 80" fill="var(--wb-paper-solid)" stroke="var(--wb-art-ink)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M124 59C129 59 131 65 130 72C129 78 125 81 121 80" fill="var(--wb-paper-solid)" stroke="var(--wb-art-ink)" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M58 55C58 32 71 19 90 19C109 19 122 32 122 55C122 72 117 87 108 95C102 100 96 102 90 102C84 102 78 100 72 95C63 87 58 72 58 55Z" fill="var(--wb-paper-solid)" stroke="var(--wb-art-ink)" stroke-width="2.4"/>
               <path d="M57 56C55 43 58 31 67 23C75 16 88 13 101 16C114 19 124 30 124 46C124 51 123 55 122 57C120 47 116 39 109 35C101 31 87 30 75 34C66 37 61 45 57 56Z" fill="var(--wb-art-ink)" opacity="0.14"/>
               <path d="M57 56C55 42 59 29 69 21C78 14 94 12 107 17C119 22 125 35 123 56" stroke="var(--wb-art-ink)" stroke-width="2.4" stroke-linecap="round"/>
               <path d="M64 31C74 24 91 21 108 26" stroke="var(--wb-art-ink)" stroke-width="1.6" stroke-linecap="round"/>
@@ -1603,8 +1713,8 @@
               <path d="M75 43C83 41.5 97 41.5 105 43" stroke="var(--wb-art-ink)" stroke-width="1.1" stroke-linecap="round" opacity="0.4"/>
               <path d="M67 51C72 48.5 79 48.5 84 50.5" stroke="var(--wb-art-ink)" stroke-width="2.2" stroke-linecap="round"/>
               <path d="M96 50.5C101 48.5 108 48.5 113 51" stroke="var(--wb-art-ink)" stroke-width="2.2" stroke-linecap="round"/>
-              <rect x="64" y="54" width="22" height="14.5" rx="3.5" fill="var(--wb-paper)" stroke="var(--wb-art-ink)" stroke-width="2.3"/>
-              <rect x="94" y="54" width="22" height="14.5" rx="3.5" fill="var(--wb-paper)" stroke="var(--wb-art-ink)" stroke-width="2.3"/>
+              <rect x="64" y="54" width="22" height="14.5" rx="3.5" fill="var(--wb-paper-solid)" stroke="var(--wb-art-ink)" stroke-width="2.3"/>
+              <rect x="94" y="54" width="22" height="14.5" rx="3.5" fill="var(--wb-paper-solid)" stroke="var(--wb-art-ink)" stroke-width="2.3"/>
               <path d="M86 60H94" stroke="var(--wb-art-ink)" stroke-width="2.2"/>
               <path d="M58 58L64 59M116 59L122 58" stroke="var(--wb-art-ink)" stroke-width="2"/>
               <circle cx="75.5" cy="61.5" r="2.2" fill="var(--wb-art-ink)"/>
@@ -1620,7 +1730,7 @@
           </div>
         </header>
 
-        <!-- VALUE · 价值投资 Archival Crest Divider -->
+        <!-- VALUE · 价值投资 Crest Divider -->
         <div class="wb-crest-divider" aria-hidden="true">
           <span class="wb-crest-line"></span>
           <div class="wb-crest-emblem">
@@ -1637,7 +1747,7 @@
           <ol class="wb-list" id="list-business"></ol>
           <aside class="wb-band-aside">
             <div>
-              <span class="wb-chip wb-chip-burgundy mono">01 · GATE</span>
+              <span class="wb-chip wb-chip-primary mono">01 · GATE</span>
               <h2 class="wb-band-title" id="heading-business" data-zh="商业模式" data-en="Business Model">商业模式</h2>
               <div class="wb-band-en-sub" data-zh="BUSINESS MODEL · Q1–Q9" data-en="QUESTIONS 01 – 09">BUSINESS MODEL · Q1–Q9</div>
             </div>
@@ -1671,7 +1781,7 @@
           <ol class="wb-list" id="list-management"></ol>
           <aside class="wb-band-aside">
             <div>
-              <span class="wb-chip wb-chip-pine mono">02 · GATE</span>
+              <span class="wb-chip wb-chip-success mono">02 · GATE</span>
               <h2 class="wb-band-title" id="heading-management" data-zh="管理层" data-en="Management">管理层</h2>
               <div class="wb-band-en-sub" data-zh="MANAGEMENT · Q10–Q18" data-en="QUESTIONS 10 – 18">MANAGEMENT · Q10–Q18</div>
             </div>
@@ -1689,7 +1799,7 @@
                 <path d="M58 122V84C58 73.5 66.5 66 80 66C93.5 66 102 73.5 102 84V122" stroke="var(--wb-art-ink)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M70 90V122M90 90V122" stroke="var(--wb-art-ink)" stroke-width="3" stroke-linecap="round"/>
                 <path d="M74 67L80 76L86 67" stroke="var(--wb-art-ink)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M80 76V89" stroke="var(--wb-pine)" stroke-width="2.6" stroke-linecap="round"/>
+                <path d="M80 76V89" stroke="var(--wb-success)" stroke-width="2.6" stroke-linecap="round"/>
               </svg>
             </div>
             <div class="wb-band-meter">
@@ -1700,13 +1810,13 @@
         </section>
 
         <!-- ================================================================
-             BAND 3: 财务状况 (Financials · Questions 19–24 · Archival Stone Wash)
+             BAND 3: 财务状况 (Financials · Questions 19–24)
              ================================================================ -->
         <section class="wb-band wb-band-financials" id="band-financials" aria-labelledby="heading-financials">
           <ol class="wb-list" id="list-financials"></ol>
           <aside class="wb-band-aside">
             <div>
-              <span class="wb-chip wb-chip-brass mono">03 · GATE</span>
+              <span class="wb-chip wb-chip-warning mono">03 · GATE</span>
               <h2 class="wb-band-title" id="heading-financials" data-zh="财务状况" data-en="Financials">财务状况</h2>
               <div class="wb-band-en-sub" data-zh="FINANCIALS · Q19–Q24" data-en="QUESTIONS 19 – 24">FINANCIALS · Q19–Q24</div>
             </div>
@@ -1723,8 +1833,8 @@
                   <rect x="24" y="42" width="112" height="32" rx="3" fill="var(--wb-art-fill)" stroke="var(--wb-art-ink)" stroke-width="3.1"/>
                   <rect x="31" y="48" width="98" height="20" rx="1.5" stroke="var(--wb-art-ink)" stroke-width="1.5" stroke-dasharray="4 2"/>
                   <path d="M68 42H92V98H68V42Z" fill="var(--wb-art-fill)" stroke="var(--wb-art-ink)" stroke-width="2.8"/>
-                  <circle cx="80" cy="58" r="8.5" stroke="var(--wb-brass)" stroke-width="2"/>
-                  <path d="M80 52.5V63.5M83 55C83 53.8 81.6 53.2 80 53.2C78.4 53.2 77.2 54 77.2 55.2C77.2 56.5 78.5 57 80 57.5C81.6 58 83 58.6 83 60C83 61.3 81.6 62 80 62C78.2 62 77 61.2 77 59.8" stroke="var(--wb-brass)" stroke-width="1.7" stroke-linecap="round"/>
+                  <circle cx="80" cy="58" r="8.5" stroke="var(--wb-warning)" stroke-width="2"/>
+                  <path d="M80 52.5V63.5M83 55C83 53.8 81.6 53.2 80 53.2C78.4 53.2 77.2 54 77.2 55.2C77.2 56.5 78.5 57 80 57.5C81.6 58 83 58.6 83 60C83 61.3 81.6 62 80 62C78.2 62 77 61.2 77 59.8" stroke="var(--wb-warning)" stroke-width="1.7" stroke-linecap="round"/>
                   <circle cx="40" cy="58" r="2.8" fill="var(--wb-art-ink)"/>
                   <circle cx="120" cy="58" r="2.8" fill="var(--wb-art-ink)"/>
                 </g>
@@ -1788,14 +1898,14 @@
         </footer>
       </article>
 
-      <!-- Compact Methodology & Special Audit Notes Card (drv_spy_01 Feature Card Style) -->
+      <!-- Compact Methodology & Special Audit Notes Card (1:1 with Homepage Principles Grid) -->
       <section class="wb-notes-card" id="sec-methodology" aria-labelledby="methodologyTitle">
         <div class="wb-notes-head">
           <div>
             <div class="wb-notes-eyebrow">BUFFETT AUDIT PROTOCOL · USAGE NOTES</div>
             <h2 class="wb-notes-title" id="methodologyTitle" data-zh="检查清单使用指南与关键排雷说明" data-en="How to Use This Checklist &amp; Key Pitfalls">检查清单使用指南与关键排雷说明</h2>
           </div>
-          <span class="wb-chip wb-chip-burgundy mono">3 Core Rules</span>
+          <span class="wb-chip wb-chip-primary mono">3 Core Rules</span>
         </div>
         <div class="wb-pillars-grid">
           <div class="wb-pillar-box">
@@ -1806,7 +1916,7 @@
             <h3 data-zh="一票否决原则（避开恶龙）" data-en="Veto Rule (Avoid Dragons)">一票否决原则（避开恶龙）</h3>
             <p data-zh="并非总分高就一定可买。第 1 条（看不懂）、第 10 条（管理层不诚信）或第 21 条（高杠杆脆弱财务）若出现重大硬伤，应点击红旗标记并直接放进“太难”文件夹。" data-en="A high total score never excuses a fatal flaw. Failures on #1 (outside circle of competence), #10 (lack of integrity), or #21 (fragile balance sheet) warrant an immediate pass.">并非总分高就一定可买。第 1 条（看不懂）、第 10 条（管理层不诚信）或第 21 条（高杠杆脆弱财务）若出现重大硬伤，应点击红旗标记并直接放进“太难”文件夹。</p>
           </div>
-          <div class="wb-pillar-box is-pine">
+          <div class="wb-pillar-box is-success">
             <div class="wb-pillar-icon" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
             </div>
@@ -1814,7 +1924,7 @@
             <h3 data-zh="第 17、18 条的逆向与甄别口径" data-en="Nuance on Items #17 &amp; #18">第 17、18 条的逆向与甄别口径</h3>
             <p data-zh="第 17 条（近 3 年是否并购）为逆向排雷项：若无盲目溢价并购则勾选通过；第 18 条审视激励机制是否真正与可控业务单元的长期资本回报挂钩，而非全员搭顺风车。" data-en="Item #17 is a reverse-check: check ✓ if the company avoided reckless M&amp;A over the past 3 years. Item #18 checks whether incentives tie to controllable unit ROIC rather than market beta.">第 17 条（近 3 年是否并购）为逆向排雷项：若无盲目溢价并购则勾选通过；第 18 条审视激励机制是否真正与可控业务单元的长期资本回报挂钩，而非全员搭顺风车。</p>
           </div>
-          <div class="wb-pillar-box is-brass">
+          <div class="wb-pillar-box is-warning">
             <div class="wb-pillar-icon" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
             </div>
@@ -2404,10 +2514,10 @@
           var circ = 2 * Math.PI * 33;
           ring.style.strokeDasharray = circ.toFixed(3);
           ring.style.strokeDashoffset = (circ * (1 - total / 24)).toFixed(3);
-          if (flags > 0 && total < 16) ring.style.stroke = 'var(--wb-burgundy)';
-          else if (total >= 21 && flags <= 1) ring.style.stroke = 'var(--wb-pine)';
-          else if (total >= 15) ring.style.stroke = 'var(--wb-brass)';
-          else ring.style.stroke = 'var(--wb-burgundy)';
+          if (flags > 0 && total < 16) ring.style.stroke = 'var(--wb-error)';
+          else if (total >= 21 && flags <= 1) ring.style.stroke = 'var(--wb-success)';
+          else if (total >= 15) ring.style.stroke = 'var(--wb-warning)';
+          else ring.style.stroke = 'var(--wb-error)';
         }
 
         var tierEl = document.getElementById('wbVerdictTier');
@@ -2801,8 +2911,9 @@
       if (urlTheme === 'dark' || urlTheme === 'light') {
         state.theme = urlTheme;
         document.documentElement.setAttribute('data-theme', urlTheme);
+        document.documentElement.setAttribute('data-mui-color-scheme', urlTheme);
       } else {
-        state.theme = document.documentElement.getAttribute('data-theme') || 'light';
+        state.theme = document.documentElement.getAttribute('data-mui-color-scheme') || document.documentElement.getAttribute('data-theme') || 'light';
       }
 
       window.addEventListener('anan:langchange', function (e) {
@@ -2815,6 +2926,7 @@
       window.addEventListener('anan:themechange', function (e) {
         state.theme = (e.detail && e.detail.theme === 'dark') ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', state.theme);
+        document.documentElement.setAttribute('data-mui-color-scheme', state.theme);
       });
 
       loadSavedState();
