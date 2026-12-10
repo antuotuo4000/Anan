@@ -1,7 +1,7 @@
 /* ============================================================================
-   Apple Inc. (AAPL) Financial Monograph Engine · Apple HIG Edition
+   10-Year Financial Monograph Engine · Apple HIG & Liquid Glass Edition
    - Adaptive Light & Dark semantic SVG palette (re-renders on theme change)
-   - Sortable macOS multi-tab financial tables (Annual / 40Q / Cash Flow + CSV)
+   - Sortable macOS multi-tab financial tables (Annual / Quarterly / Cash Flow + CSV)
    - Collapsible Liquid Glass sidebar + Mobile floating Liquid Glass tab bar
    - Accessible charts (<title>, <desc>, non-color directional signs ▲/▼)
    ============================================================================ */
@@ -425,8 +425,16 @@
 
   function renderCh1Chart() {
     var pal = readPalette();
+    var coName = CFG.companyZh || CFG.ticker || '公司';
     var grp = document.getElementById('ch1GranGroup');
+    if (QUARTERS.length <= 20 && state.ch1Gran === 'q-early') state.ch1Gran = 'q-recent';
     if (grp) {
+      var earlyBtn = grp.querySelector('[data-gran="q-early"]');
+      var recentBtn = grp.querySelector('[data-gran="q-recent"]');
+      if (QUARTERS.length <= 20) {
+        if (earlyBtn) earlyBtn.style.display = 'none';
+        if (recentBtn && QUARTERS.length) recentBtn.textContent = '全部 ' + QUARTERS.length + ' 季';
+      }
       grp.querySelectorAll('[data-gran]').forEach(function (b) {
         var on = b.getAttribute('data-gran') === state.ch1Gran;
         b.classList.toggle('active', on);
@@ -468,9 +476,10 @@
       var ticks = [0, maxV * 0.25, maxV * 0.5, maxV * 0.75, maxV];
 
       if (titleEl) titleEl.textContent = rangeLabel + '营收结构（' + CFG.seg1Label + ' vs ' + CFG.seg2Label + '）';
-      if (noteEl) noteEl.textContent = '点击任意柱体可联动全页切换至对应财期；单位：美元（B / M）。';
+      var unitDesc = CFG.unitLabel ? ('单位：' + CFG.unitLabel) : ('单位：' + CUR + 'B / M');
+      if (noteEl) noteEl.textContent = '点击任意柱体可联动全页切换至对应财期；' + unitDesc + '。';
 
-      var svg = '<div class="chart-svg-scroll"><svg viewBox="0 0 ' + W + ' ' + H + '"' + svgStyle + ' role="img" aria-label="苹果十年营收结构趋势图"><title>' + escHtml(rangeLabel) + '营收结构趋势</title><desc>展示硬件产品与服务业务营收堆叠柱状图。</desc>';
+      var svg = '<div class="chart-svg-scroll"><svg viewBox="0 0 ' + W + ' ' + H + '"' + svgStyle + ' role="img" aria-label="' + escHtml(coName) + '营收结构趋势图"><title>' + escHtml(rangeLabel) + '营收结构趋势</title><desc>展示' + escHtml(CFG.seg1Label) + '与' + escHtml(CFG.seg2Label) + '营收堆叠柱状图。</desc>';
       ticks.forEach(function (v) {
         var y = pad.t + ch - (v / maxV) * ch;
         svg += '<line x1="' + pad.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - pad.r) + '" y2="' + y.toFixed(1) + '" stroke="' + pal.grid + '" stroke-dasharray="' + (v === 0 ? '' : '3,3') + '" />';
@@ -510,7 +519,7 @@
         var rec = kind === 'annual' ? A_BY_ID[id] : Q_BY_ID[id];
         if (!rec) return;
         node.addEventListener('mousemove', function (e) {
-          showTip(e, '<strong>' + escHtml(rec.id) + '</strong>' + (rec.end ? (' · ' + escHtml(rec.end)) : '') + '<br>总营收: ' + fmtB(rec.rev) + ' · 服务: ' + fmtB(rec.seg2) + '<br>毛利率: ' + fmtPct(rec.gm_pct) + ' · 营利率: ' + fmtPct(rec.opm_pct));
+          showTip(e, '<strong>' + escHtml(rec.id) + '</strong>' + (rec.end ? (' · ' + escHtml(rec.end)) : '') + '<br>总营收: ' + fmtB(rec.rev) + ' · ' + escHtml(CFG.seg2Label) + ': ' + fmtB(rec.seg2) + '<br>毛利率: ' + fmtPct(rec.gm_pct) + ' · 营利率: ' + fmtPct(rec.opm_pct));
         });
         node.addEventListener('mouseleave', hideTip);
         node.addEventListener('click', function () { setMode(state.mode === rec.id ? 'overview' : rec.id); });
@@ -519,23 +528,28 @@
       var Hc = 304;
       var padc = { t: 28, r: 20, b: 36, l: 62 };
       var cwc = W - padc.l - padc.r, chc = Hc - padc.t - padc.b;
-      var valsC = [];
+      var valsC = [0];
       items.forEach(function (it) {
-        if (it.ocf != null) valsC.push(it.ocf);
-        if (it.fcf != null) valsC.push(it.fcf);
+        if (it.ocf != null && isFinite(it.ocf)) valsC.push(it.ocf);
+        if (it.fcf != null && isFinite(it.fcf)) valsC.push(it.fcf);
         var cr = (it.buy || 0) + (it.div || 0);
         if (cr > 0) valsC.push(cr);
       });
-      var maxVc = niceMax(Math.max.apply(null, valsC.concat([1000])) * 1.12);
-      var ticksC = [0, maxVc * 0.25, maxVc * 0.5, maxVc * 0.75, maxVc];
+      var rawMaxC = Math.max.apply(null, valsC);
+      var rawMinC = Math.min.apply(null, valsC);
+      var maxVc = niceMax(Math.max(10, rawMaxC * 1.15));
+      var minVc = rawMinC < 0 ? -niceMax(Math.abs(rawMinC) * 1.18) : 0;
+      var spanVc = Math.max(1, maxVc - minVc);
+      var zeroYc = padc.t + ((maxVc - 0) / spanVc) * chc;
+      var ticksC = minVc < 0 ? [minVc, 0, maxVc * 0.33, maxVc * 0.67, maxVc] : [0, maxVc * 0.25, maxVc * 0.5, maxVc * 0.75, maxVc];
 
       if (titleEl) titleEl.textContent = rangeLabel + '现金流与股东回报（OCF / FCF / 回购+派息）';
       if (noteEl) noteEl.textContent = '柱体对比经营现金流与自由现金流，虚线追踪回购与派息合计回报；点击柱体切换财期。';
 
-      var svgc = '<div class="chart-svg-scroll"><svg viewBox="0 0 ' + W + ' ' + Hc + '"' + svgStyle + ' role="img" aria-label="苹果十年现金流与股东回报图"><title>' + escHtml(rangeLabel) + '现金流与股东回报</title><desc>展示经营现金流、自由现金流与回购派息总回报趋势。</desc>';
+      var svgc = '<div class="chart-svg-scroll"><svg viewBox="0 0 ' + W + ' ' + Hc + '"' + svgStyle + ' role="img" aria-label="' + escHtml(coName) + '现金流与股东回报图"><title>' + escHtml(rangeLabel) + '现金流与股东回报</title><desc>展示经营现金流、自由现金流与回购派息总回报趋势。</desc>';
       ticksC.forEach(function (v) {
-        var y = padc.t + chc - (v / maxVc) * chc;
-        svgc += '<line x1="' + padc.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - padc.r) + '" y2="' + y.toFixed(1) + '" stroke="' + pal.grid + '" stroke-dasharray="' + (v === 0 ? '' : '3,3') + '" />';
+        var y = padc.t + ((maxVc - v) / spanVc) * chc;
+        svgc += '<line x1="' + padc.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - padc.r) + '" y2="' + y.toFixed(1) + '" stroke="' + pal.grid + '" stroke-dasharray="' + (Math.abs(v) < 0.01 ? '' : '3,3') + '" />';
         svgc += '<text x="' + (padc.l - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" font-family="ui-monospace,SF Mono,Menlo,monospace" fill="' + pal.axis + '">' + fmtB1(v) + '</text>';
       });
 
@@ -550,21 +564,23 @@
         var op = (!activeQ && !activeFy && state.mode === 'overview') ? 1 : (isSel ? 1 : 0.34);
         if (isSel) svgc += '<rect x="' + (cx - singleW - 5).toFixed(1) + '" y="' + padc.t + '" width="' + (singleW * 2 + 10).toFixed(1) + '" height="' + chc + '" fill="' + pal.accentSoft + '" rx="6" />';
         svgc += '<g class="cash-bar" data-id="' + escHtml(it.id) + '" data-kind="' + (isAnnual ? 'annual' : 'quarter') + '" style="cursor:pointer; opacity:' + op + ';">';
-        if (it.ocf != null) {
-          var hO = Math.max(2, (Math.max(0, it.ocf) / maxVc) * chc);
-          svgc += '<rect x="' + (cx - singleW - 1.5).toFixed(1) + '" y="' + (padc.t + chc - hO).toFixed(1) + '" width="' + singleW.toFixed(1) + '" height="' + hO.toFixed(1) + '" rx="3" fill="' + pal.blue + '" />';
+        if (it.ocf != null && isFinite(it.ocf)) {
+          var yOcf = padc.t + ((maxVc - it.ocf) / spanVc) * chc;
+          var topO = Math.min(zeroYc, yOcf), hO = Math.max(2, Math.abs(zeroYc - yOcf));
+          svgc += '<rect x="' + (cx - singleW - 1.5).toFixed(1) + '" y="' + topO.toFixed(1) + '" width="' + singleW.toFixed(1) + '" height="' + hO.toFixed(1) + '" rx="3" fill="' + pal.blue + '" />';
         }
-        if (it.fcf != null) {
-          var hF = Math.max(2, (Math.max(0, it.fcf) / maxVc) * chc);
-          var yF = padc.t + chc - hF;
-          svgc += '<rect x="' + (cx + 1.5).toFixed(1) + '" y="' + yF.toFixed(1) + '" width="' + singleW.toFixed(1) + '" height="' + hF.toFixed(1) + '" rx="3" fill="' + pal.teal + '" />';
+        if (it.fcf != null && isFinite(it.fcf)) {
+          var yFcf = padc.t + ((maxVc - it.fcf) / spanVc) * chc;
+          var topF = Math.min(zeroYc, yFcf), hF = Math.max(2, Math.abs(zeroYc - yFcf));
+          var fClr = it.fcf < 0 ? pal.red : pal.teal;
+          svgc += '<rect x="' + (cx + 1.5).toFixed(1) + '" y="' + topF.toFixed(1) + '" width="' + singleW.toFixed(1) + '" height="' + hF.toFixed(1) + '" rx="3" fill="' + fClr + '" />';
           if (isAnnual) {
-            var topLblY = padc.t + chc - (Math.max(it.ocf || 0, it.fcf || 0) / maxVc) * chc - 7;
-            svgc += '<text x="' + cx.toFixed(1) + '" y="' + topLblY.toFixed(1) + '" text-anchor="middle" font-size="10.5" font-family="ui-monospace,SF Mono,Menlo,monospace" font-weight="600" fill="' + pal.teal + '">' + fmtB1(it.fcf) + '</text>';
+            var topBarY = Math.min(topF, padc.t + ((maxVc - Math.max(it.ocf || 0, it.fcf || 0, 0)) / spanVc) * chc);
+            svgc += '<text x="' + cx.toFixed(1) + '" y="' + (topBarY - 7).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-family="ui-monospace,SF Mono,Menlo,monospace" font-weight="600" fill="' + fClr + '">' + fmtB1(it.fcf) + '</text>';
           }
         }
         var capRet = (it.buy || 0) + (it.div || 0);
-        if (capRet > 0) retPts.push([cx, padc.t + chc - (capRet / maxVc) * chc]);
+        if (capRet > 0) retPts.push([cx, padc.t + ((maxVc - capRet) / spanVc) * chc]);
         svgc += '<rect x="' + (cx - stepC / 2).toFixed(1) + '" y="' + padc.t + '" width="' + stepC.toFixed(1) + '" height="' + chc + '" fill="transparent" /></g>';
         svgc += '<text x="' + cx.toFixed(1) + '" y="' + (Hc - 12) + '" text-anchor="middle" font-size="11" font-family="ui-monospace,SF Mono,Menlo,monospace" fill="' + (isAnnual || it.q === 1 ? pal.label : pal.axis) + '" font-weight="' + (isAnnual || it.q === 1 ? '600' : '400') + '">' + escHtml(fmtPeriodX(it, isAnnual)) + '</text>';
       });
@@ -593,68 +609,101 @@
         node.addEventListener('click', function () { setMode(state.mode === rec.id ? 'overview' : rec.id); });
       });
     } else {
-      // Margin 3-curve spline area chart
+      // Margin 3-curve spline area chart (null- & outlier-safe)
       var activeRec = getActiveRecord();
       if (titleEl) titleEl.textContent = rangeLabel + '毛利率、营业利润率与净利率走势 (%)' + (state.mode === 'overview' ? '' : ' · ' + state.mode);
       if (noteEl) noteEl.textContent = (state.mode === 'overview' ? LATEST_ANNUAL.id : state.mode) + '：毛利率 ' + fmtPct(activeRec.gm_pct) + ' · 营业利润率 ' + fmtPct(activeRec.opm_pct) + ' · 净利率 ' + fmtPct(activeRec.nim_pct) + ' · 悬停或点击节点切换财期';
 
+      var clampVal = function (v) { return Math.max(-60, Math.min(100, v)); };
+      var hasGm = items.some(function (it) { return it.gm_pct != null && isFinite(it.gm_pct); });
+      var hasOp = items.some(function (it) { return it.opm_pct != null && isFinite(it.opm_pct); });
+      var hasNi = items.some(function (it) { return it.nim_pct != null && isFinite(it.nim_pct); });
       var vals = [];
       items.forEach(function (it) {
-        if (it.gm_pct != null) vals.push(it.gm_pct);
-        if (it.opm_pct != null) vals.push(it.opm_pct);
-        if (it.nim_pct != null) vals.push(it.nim_pct);
+        if (it.gm_pct != null && isFinite(it.gm_pct)) vals.push(clampVal(it.gm_pct));
+        if (it.opm_pct != null && isFinite(it.opm_pct)) vals.push(clampVal(it.opm_pct));
+        if (it.nim_pct != null && isFinite(it.nim_pct)) vals.push(clampVal(it.nim_pct));
       });
+      if (!vals.length) vals = [0, 50];
       var minP = Math.floor((Math.min.apply(null, vals) - 5) / 5) * 5;
       var maxP = Math.ceil((Math.max.apply(null, vals) + 6) / 5) * 5;
-      var spanP = Math.max(25, maxP - minP);
+      if (maxP - minP < 25) maxP = minP + 30;
+      var spanP = maxP - minP;
+      var stepP = spanP > 110 ? 20 : spanP > 65 ? 10 : 5;
       var Hm = 336;
       var padm = { t: 28, r: 28, b: 44, l: 50 };
       var cwm = W - padm.l - padm.r, chm = Hm - padm.t - padm.b, baseY = padm.t + chm;
-      var milestone = CFG.marginMilestone || 50;
+      var milestone = CFG.marginMilestone != null ? Number(CFG.marginMilestone) : 50;
 
-      var svgm = '<div class="chart-svg-scroll"><svg viewBox="0 0 ' + W + ' ' + Hm + '"' + svgStyle + ' role="img" aria-label="毛利率、营业利润率与净利率趋势图"><title>' + escHtml(rangeLabel) + '利润率趋势</title><desc>展示苹果综合毛利率、营业利润率与归母净利率十年演进轨迹及 50% 毛利率里程碑。</desc>';
+      var svgm = '<div class="chart-svg-scroll"><svg viewBox="0 0 ' + W + ' ' + Hm + '"' + svgStyle + ' role="img" aria-label="' + escHtml(coName) + '毛利率、营业利润率与净利率趋势图"><title>' + escHtml(rangeLabel) + '利润率趋势</title><desc>展示' + escHtml(coName) + '综合毛利率、营业利润率与归母净利率演进轨迹及 ' + milestone.toFixed(1) + '% 里程碑。</desc>';
       svgm += '<defs>' +
         '<linearGradient id="appleGmGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + pal.blue + '" stop-opacity="0.16" /><stop offset="100%" stop-color="' + pal.blue + '" stop-opacity="0.01" /></linearGradient>' +
         '<linearGradient id="appleOpGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + pal.teal + '" stop-opacity="0.12" /><stop offset="100%" stop-color="' + pal.teal + '" stop-opacity="0.01" /></linearGradient>' +
         '<linearGradient id="appleNiGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="' + pal.indigo + '" stop-opacity="0.12" /><stop offset="100%" stop-color="' + pal.indigo + '" stop-opacity="0.01" /></linearGradient>' +
       '</defs>';
 
-      for (var v = minP; v <= maxP; v += 5) {
+      var firstGm = items[0] && items[0].gm_pct != null ? items[0].gm_pct : null;
+      var lastGm = items[items.length - 1] && items[items.length - 1].gm_pct != null ? items[items.length - 1].gm_pct : null;
+      var msLeftDist = firstGm != null ? Math.abs(firstGm - milestone) : 99;
+      var msRightDist = lastGm != null ? Math.abs(lastGm - milestone) : 99;
+      var msBoxX = msLeftDist >= msRightDist ? (padm.l + 10) : (W - padm.r - 118);
+
+      var drewMilestone = false;
+      for (var v = minP; v <= maxP; v += stepP) {
         var y = padm.t + chm - ((v - minP) / spanP) * chm;
-        if (v === milestone) {
+        if (v === milestone && milestone > minP && milestone < maxP) {
+          drewMilestone = true;
           svgm += '<line x1="' + padm.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - padm.r) + '" y2="' + y.toFixed(1) + '" stroke="' + pal.orange + '" stroke-width="1.3" stroke-dasharray="5,4" />';
-          svgm += '<rect x="' + (padm.l + 10) + '" y="' + (y - 24).toFixed(1) + '" width="104" height="20" rx="6" fill="' + pal.cell + '" stroke="' + pal.orange + '" stroke-width="1" />';
-          svgm += '<text x="' + (padm.l + 62) + '" y="' + (y - 10).toFixed(1) + '" text-anchor="middle" font-size="11" font-family="ui-monospace,SF Mono,Menlo,monospace" font-weight="700" fill="' + pal.orange + '">50.0% 里程碑</text>';
-        } else if (v % 10 === 0 || v === minP || v === maxP) {
+          svgm += '<rect x="' + msBoxX + '" y="' + (y - 24).toFixed(1) + '" width="108" height="20" rx="6" fill="' + pal.cell + '" stroke="' + pal.orange + '" stroke-width="1" />';
+          svgm += '<text x="' + (msBoxX + 54) + '" y="' + (y - 10).toFixed(1) + '" text-anchor="middle" font-size="11" font-family="ui-monospace,SF Mono,Menlo,monospace" font-weight="700" fill="' + pal.orange + '">' + milestone.toFixed(1) + '% 里程碑</text>';
+        } else if (stepP >= 10 || v % 10 === 0 || v === minP || v === maxP || v === 0) {
           svgm += '<line x1="' + padm.l + '" y1="' + y.toFixed(1) + '" x2="' + (W - padm.r) + '" y2="' + y.toFixed(1) + '" stroke="' + pal.grid + '" />';
         }
-        if (v % 10 === 0 || v === milestone) {
+        if (stepP >= 10 || v % 10 === 0 || v === milestone || v === 0) {
           svgm += '<text x="' + (padm.l - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" font-family="ui-monospace,SF Mono,Menlo,monospace" fill="' + (v === milestone ? pal.orange : pal.axis) + '">' + v + '%</text>';
         }
       }
+      if (!drewMilestone && milestone > minP + 3 && milestone < maxP - 3) {
+        var ym = padm.t + chm - ((milestone - minP) / spanP) * chm;
+        svgm += '<line x1="' + padm.l + '" y1="' + ym.toFixed(1) + '" x2="' + (W - padm.r) + '" y2="' + ym.toFixed(1) + '" stroke="' + pal.orange + '" stroke-width="1.3" stroke-dasharray="5,4" />';
+        svgm += '<rect x="' + msBoxX + '" y="' + (ym - 24).toFixed(1) + '" width="108" height="20" rx="6" fill="' + pal.cell + '" stroke="' + pal.orange + '" stroke-width="1" />';
+        svgm += '<text x="' + (msBoxX + 54) + '" y="' + (ym - 10).toFixed(1) + '" text-anchor="middle" font-size="11" font-family="ui-monospace,SF Mono,Menlo,monospace" font-weight="700" fill="' + pal.orange + '">' + milestone.toFixed(1) + '% 里程碑</text>';
+      }
 
-      var gmPts = [], opPts = [], niPts = [];
+      var gmPts = [], opPts = [], niPts = [], xs = [];
       var stepM = items.length > 1 ? cwm / (items.length - 1) : cwm;
       items.forEach(function (it, i) {
         var x = items.length > 1 ? (padm.l + i * stepM) : (padm.l + cwm / 2);
-        var yG = padm.t + chm - ((it.gm_pct - minP) / spanP) * chm;
-        var yO = padm.t + chm - ((it.opm_pct - minP) / spanP) * chm;
-        var yN = padm.t + chm - ((it.nim_pct - minP) / spanP) * chm;
-        gmPts.push([x, yG, it]);
-        opPts.push([x, yO, it]);
-        niPts.push([x, yN, it]);
+        xs.push(x);
+        if (it.gm_pct != null && isFinite(it.gm_pct)) gmPts.push([x, padm.t + chm - ((clampVal(it.gm_pct) - minP) / spanP) * chm, it]);
+        if (it.opm_pct != null && isFinite(it.opm_pct)) opPts.push([x, padm.t + chm - ((clampVal(it.opm_pct) - minP) / spanP) * chm, it]);
+        if (it.nim_pct != null && isFinite(it.nim_pct)) niPts.push([x, padm.t + chm - ((clampVal(it.nim_pct) - minP) / spanP) * chm, it]);
       });
 
-      var dGm = buildSmoothSpline(gmPts), dOp = buildSmoothSpline(opPts), dNi = buildSmoothSpline(niPts);
-      svgm += '<path d="' + dGm + ' L' + gmPts[gmPts.length - 1][0].toFixed(1) + ',' + baseY + ' L' + gmPts[0][0].toFixed(1) + ',' + baseY + ' Z" fill="url(#appleGmGrad)" />';
-      svgm += '<path d="' + dOp + ' L' + opPts[opPts.length - 1][0].toFixed(1) + ',' + baseY + ' L' + opPts[0][0].toFixed(1) + ',' + baseY + ' Z" fill="url(#appleOpGrad)" />';
-      svgm += '<path d="' + dNi + ' L' + niPts[niPts.length - 1][0].toFixed(1) + ',' + baseY + ' L' + niPts[0][0].toFixed(1) + ',' + baseY + ' Z" fill="url(#appleNiGrad)" />';
-      svgm += '<path d="' + dGm + '" fill="none" stroke="' + pal.blue + '" stroke-width="2.6" />';
-      svgm += '<path d="' + dOp + '" fill="none" stroke="' + pal.teal + '" stroke-width="2.3" />';
-      svgm += '<path d="' + dNi + '" fill="none" stroke="' + pal.indigo + '" stroke-width="2.2" />';
+      if (gmPts.length >= 2) {
+        var dGm = buildSmoothSpline(gmPts);
+        svgm += '<path d="' + dGm + ' L' + gmPts[gmPts.length - 1][0].toFixed(1) + ',' + baseY + ' L' + gmPts[0][0].toFixed(1) + ',' + baseY + ' Z" fill="url(#appleGmGrad)" />';
+      }
+      if (opPts.length >= 2) {
+        var dOp = buildSmoothSpline(opPts);
+        svgm += '<path d="' + dOp + ' L' + opPts[opPts.length - 1][0].toFixed(1) + ',' + baseY + ' L' + opPts[0][0].toFixed(1) + ',' + baseY + ' Z" fill="url(#appleOpGrad)" />';
+      }
+      if (niPts.length >= 2) {
+        var dNi = buildSmoothSpline(niPts);
+        svgm += '<path d="' + dNi + ' L' + niPts[niPts.length - 1][0].toFixed(1) + ',' + baseY + ' L' + niPts[0][0].toFixed(1) + ',' + baseY + ' Z" fill="url(#appleNiGrad)" />';
+      }
+      if (gmPts.length >= 2) svgm += '<path d="' + dGm + '" fill="none" stroke="' + pal.blue + '" stroke-width="2.6" />';
+      if (opPts.length >= 2) svgm += '<path d="' + dOp + '" fill="none" stroke="' + pal.teal + '" stroke-width="2.3" />';
+      if (niPts.length >= 2) svgm += '<path d="' + dNi + '" fill="none" stroke="' + pal.indigo + '" stroke-width="2.2" />';
 
       items.forEach(function (it, i) {
-        var x = gmPts[i][0], yG = gmPts[i][1], yO = opPts[i][1], yN = niPts[i][1];
+        var x = xs[i];
+        var okG = it.gm_pct != null && isFinite(it.gm_pct);
+        var okO = it.opm_pct != null && isFinite(it.opm_pct);
+        var okN = it.nim_pct != null && isFinite(it.nim_pct);
+        var yG = okG ? (padm.t + chm - ((clampVal(it.gm_pct) - minP) / spanP) * chm) : null;
+        var yO = okO ? (padm.t + chm - ((clampVal(it.opm_pct) - minP) / spanP) * chm) : null;
+        var yN = okN ? (padm.t + chm - ((clampVal(it.nim_pct) - minP) / spanP) * chm) : null;
         var isSel = isAnnual
           ? (state.mode === it.id || activeFy === it.fy || (activeQ && Q_BY_ID[activeQ].fy === it.fy))
           : (activeQ === it.id || activeFy === it.fy);
@@ -663,11 +712,14 @@
         if (isSel) {
           svgm += '<line x1="' + x.toFixed(1) + '" y1="' + padm.t + '" x2="' + x.toFixed(1) + '" y2="' + baseY + '" stroke="' + pal.blue + '" stroke-width="1.2" stroke-dasharray="3,3" />';
         }
-        svgm += '<circle cx="' + x.toFixed(1) + '" cy="' + yG.toFixed(1) + '" r="' + (isSel ? 5.2 : 3.8) + '" fill="' + pal.cell + '" stroke="' + pal.blue + '" stroke-width="2.2" />';
-        svgm += '<circle cx="' + x.toFixed(1) + '" cy="' + yO.toFixed(1) + '" r="' + (isSel ? 4.8 : 3.4) + '" fill="' + pal.cell + '" stroke="' + pal.teal + '" stroke-width="2" />';
-        svgm += '<circle cx="' + x.toFixed(1) + '" cy="' + yN.toFixed(1) + '" r="' + (isSel ? 4.6 : 3.2) + '" fill="' + pal.cell + '" stroke="' + pal.indigo + '" stroke-width="2" />';
-        if (isAnnual || isSel || it.gm_pct >= milestone) {
-          svgm += '<text x="' + x.toFixed(1) + '" y="' + (yG - 10).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-family="ui-monospace,SF Mono,Menlo,monospace" font-weight="600" fill="' + (it.gm_pct >= milestone ? pal.orange : pal.blue) + '">' + it.gm_pct.toFixed(1) + '%</text>';
+        if (okG) svgm += '<circle cx="' + x.toFixed(1) + '" cy="' + yG.toFixed(1) + '" r="' + (isSel ? 5.2 : 3.8) + '" fill="' + pal.cell + '" stroke="' + pal.blue + '" stroke-width="2.2" />';
+        if (okO) svgm += '<circle cx="' + x.toFixed(1) + '" cy="' + yO.toFixed(1) + '" r="' + (isSel ? 4.8 : 3.4) + '" fill="' + pal.cell + '" stroke="' + pal.teal + '" stroke-width="2" />';
+        if (okN) svgm += '<circle cx="' + x.toFixed(1) + '" cy="' + yN.toFixed(1) + '" r="' + (isSel ? 4.6 : 3.2) + '" fill="' + pal.cell + '" stroke="' + pal.indigo + '" stroke-width="2" />';
+        var lblY = okG ? yG : (okO ? yO : yN);
+        var lblVal = okG ? it.gm_pct : (okO ? it.opm_pct : it.nim_pct);
+        var lblClr = okG ? (it.gm_pct >= milestone ? pal.orange : pal.blue) : (okO ? pal.teal : pal.indigo);
+        if (lblY != null && (isAnnual || isSel || (okG && it.gm_pct >= milestone))) {
+          svgm += '<text x="' + x.toFixed(1) + '" y="' + (lblY - 10).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-family="ui-monospace,SF Mono,Menlo,monospace" font-weight="600" fill="' + lblClr + '">' + lblVal.toFixed(1) + '%</text>';
         }
         svgm += '<rect x="' + (x - hitW / 2).toFixed(1) + '" y="' + padm.t + '" width="' + hitW.toFixed(1) + '" height="' + chm + '" fill="transparent" />';
         svgm += '</g>';
@@ -676,9 +728,9 @@
 
       svgm += '</svg></div>' +
         '<div class="chart-legend-row">' +
-          '<span class="chart-legend-item"><span class="chart-legend-dot" style="background:' + pal.blue + ';"></span>综合毛利率 (GM%)</span>' +
-          '<span class="chart-legend-item"><span class="chart-legend-dot" style="background:' + pal.teal + ';"></span>营业利润率 (OpM%)</span>' +
-          '<span class="chart-legend-item"><span class="chart-legend-dot" style="background:' + pal.indigo + ';"></span>归母净利率 (NIM%)</span>' +
+          (hasGm ? '<span class="chart-legend-item"><span class="chart-legend-dot" style="background:' + pal.blue + ';"></span>综合毛利率 (GM%)</span>' : '') +
+          (hasOp ? '<span class="chart-legend-item"><span class="chart-legend-dot" style="background:' + pal.teal + ';"></span>营业利润率 (OpM%)</span>' : '') +
+          (hasNi ? '<span class="chart-legend-item"><span class="chart-legend-dot" style="background:' + pal.indigo + ';"></span>归母净利率 (NIM%)</span>' : '') +
         '</div>';
       el.innerHTML = svgm;
       el.querySelectorAll('.m-pt').forEach(function (node) {
@@ -716,12 +768,16 @@
         }).join('');
     }
 
-    function buildMixHtml(title, keys) {
+    function buildMixHtml(title, keys, baseKey) {
       var items = (keys || []).map(function (sk, idx) {
         return { name: sk.label, val: rec[sk.key], color: seriesPaletteColor(idx, pal) };
       }).filter(function (s) { return typeof s.val === 'number' && s.val > 0; });
-      if (!items.length) return '';
-      var denom = rec.rev || items.reduce(function (a, b) { return a + b.val; }, 0) || 1;
+      if (!items.length) {
+        return '<h3 class="bd-title">' + escHtml(title) + ' <span>' + escHtml(label) + '</span></h3>' +
+          '<div class="kv-row"><span class="kv-k">本期暂无细分披露</span><span class="kv-v">—</span></div>';
+      }
+      var customBase = (baseKey && typeof rec[baseKey] === 'number' && rec[baseKey] > 0) ? rec[baseKey] : null;
+      var denom = customBase || rec.rev || items.reduce(function (a, b) { return a + b.val; }, 0) || 1;
       return '<h3 class="bd-title">' + escHtml(title) + ' <span>' + escHtml(label) + '</span></h3>' +
         items.map(function (s) {
           var pct = (s.val / denom) * 100;
@@ -733,10 +789,10 @@
     }
 
     var bdProd = document.getElementById('bdProducts');
-    if (bdProd) bdProd.innerHTML = buildMixHtml(CFG.bd2Title || '五大产品与服务线', CFG.segmentKeys);
+    if (bdProd) bdProd.innerHTML = buildMixHtml(CFG.bd2Title || '核心业务板块分布', CFG.segmentKeys);
 
     var bdReg = document.getElementById('bdRegions');
-    if (bdReg) bdReg.innerHTML = buildMixHtml(CFG.bd3Title || '五大地理区域分布', CFG.regionKeys);
+    if (bdReg) bdReg.innerHTML = buildMixHtml(CFG.bd3Title || '地理区域营收分布', CFG.regionKeys, CFG.bd3Base);
 
     var bdCash = document.getElementById('bdCash');
     if (bdCash) {
@@ -820,43 +876,47 @@
     });
 
     var gmRatio = Math.max(0.08, Math.min(0.92, gm / rev));
+    var gmPctDisp = d.gm_pct != null ? d.gm_pct : (rev ? (gm / rev) * 100 : null);
+    var cosPctDisp = gmPctDisp != null ? Math.max(0, 100 - gmPctDisp) : (rev ? (cos / rev) * 100 : null);
     var gmH = Math.max(36, revH * gmRatio), cosH = Math.max(24, revH - gmH), gap3 = 34;
     var gmY = Math.max(34, (H - (gmH + cosH + gap3)) / 2), cosY = gmY + gmH + gap3;
-    paths += addRibbon('rev', 'gm', x2 + w2, revY, revH * gmRatio, x3, gmY, gmH, pal.teal, 0.26, { title: '总营收 → 综合毛利', badge: fmtPct(d.gm_pct, 1), val: fmtB(gm), sub: '毛利率 ' + fmtPct(d.gm_pct), color: pal.teal, desc: '扣除营业成本后的综合毛利。' });
-    paths += addRibbon('rev', 'cos', x2 + w2, revY + revH * gmRatio, revH * (1 - gmRatio), x3, cosY, cosH, pal.red, 0.20, { title: '总营收 → 营业成本', badge: fmtPct(100 - d.gm_pct, 1), val: fmtB(cos), sub: '占营收 ' + fmtPct(100 - d.gm_pct), color: pal.red, desc: '直接生产与交付成本。' });
-    nodeMeta.gm = { title: '综合毛利', badge: fmtPct(d.gm_pct, 1), val: fmtB(gm), sub: '毛利率 ' + fmtPct(d.gm_pct), color: pal.teal, desc: '营收扣除营业成本后的核心盈利池。' };
-    nodeMeta.cos = { title: '营业成本', badge: fmtPct(100 - d.gm_pct, 1), val: fmtB(cos), sub: '占营收 ' + fmtPct(100 - d.gm_pct), color: pal.red, desc: '直接硬件制造与服务交付成本。' };
+    paths += addRibbon('rev', 'gm', x2 + w2, revY, revH * gmRatio, x3, gmY, gmH, pal.teal, 0.26, { title: '总营收 → 综合毛利', badge: fmtPct(gmPctDisp, 1), val: fmtB(gm), sub: '毛利率 ' + fmtPct(gmPctDisp), color: pal.teal, desc: '扣除营业成本后的综合毛利。' });
+    paths += addRibbon('rev', 'cos', x2 + w2, revY + revH * gmRatio, revH * (1 - gmRatio), x3, cosY, cosH, pal.red, 0.20, { title: '总营收 → 营业成本', badge: fmtPct(cosPctDisp, 1), val: fmtB(cos), sub: '占营收 ' + fmtPct(cosPctDisp), color: pal.red, desc: '直接生产与交付成本。' });
+    nodeMeta.gm = { title: '综合毛利', badge: fmtPct(gmPctDisp, 1), val: fmtB(gm), sub: '毛利率 ' + fmtPct(gmPctDisp), color: pal.teal, desc: '营收扣除营业成本后的核心盈利池。' };
+    nodeMeta.cos = { title: '营业成本', badge: fmtPct(cosPctDisp, 1), val: fmtB(cos), sub: '占营收 ' + fmtPct(cosPctDisp), color: pal.red, desc: '直接生产、采购与服务交付成本。' };
     nodes += '<g class="sankey-node" data-node="gm"><rect x="' + x3 + '" y="' + gmY.toFixed(1) + '" width="' + w3 + '" height="' + gmH.toFixed(1) + '" rx="4" fill="' + pal.teal + '" />' +
       '<text x="' + (x3 + w3 / 2) + '" y="' + (gmY - 10).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + pal.teal + '">毛利 ' + fmtB(gm) + ' (' + fmtPct(d.gm_pct, 1) + ')</text></g>';
     nodes += '<g class="sankey-node" data-node="cos"><rect x="' + x3 + '" y="' + cosY.toFixed(1) + '" width="' + w3 + '" height="' + cosH.toFixed(1) + '" rx="4" fill="' + pal.red + '" />' +
       '<text x="' + (x3 + w3 / 2) + '" y="' + (cosY + cosH + 17).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="' + pal.red + '">营业成本 ' + fmtB(cos) + '</text></g>';
 
+    var opDisp = d.op_inc != null ? d.op_inc : opInc;
+    var niDisp = d.ni != null ? d.ni : ni;
     var opRatio = Math.max(0.12, Math.min(0.88, opInc / Math.max(1, opInc + opex)));
     var opH = Math.max(28, gmH * opRatio), opexH = Math.max(24, gmH - opH), opY = Math.max(36, gmY - 8), opexY = opY + opH + 34;
-    paths += addRibbon('gm', 'op_inc', x3 + w3, gmY, gmH * opRatio, x4, opY, opH, pal.teal, 0.28, { title: '毛利 → 营业利润', badge: fmtPct(d.opm_pct, 1), val: fmtB(opInc), sub: '营利率 ' + fmtPct(d.opm_pct), color: pal.teal, desc: '主营核心盈利能力。' });
+    paths += addRibbon('gm', 'op_inc', x3 + w3, gmY, gmH * opRatio, x4, opY, opH, pal.teal, 0.28, { title: '毛利 → 营业利润', badge: fmtPct(d.opm_pct, 1), val: fmtB(opDisp), sub: '营利率 ' + fmtPct(d.opm_pct), color: opDisp < 0 ? pal.red : pal.teal, desc: '主营核心盈利能力。' });
     paths += addRibbon('gm', 'opex', x3 + w3, gmY + gmH * opRatio, gmH * (1 - opRatio), x4, opexY, opexH, pal.orange, 0.22, { title: '毛利 → 营业费用', badge: fmtPct((opex / rev) * 100, 1), val: fmtB(opex), sub: 'R&D ' + fmtB(rd) + ' + SG&A ' + fmtB(sga), color: pal.orange, desc: '研发与销管期间费用合计。' });
-    nodeMeta.op_inc = { title: '营业利润', badge: fmtPct(d.opm_pct, 1), val: fmtB(opInc), sub: '营利率 ' + fmtPct(d.opm_pct), color: pal.teal, desc: '扣除研发与销管费用后的主营利润。' };
+    nodeMeta.op_inc = { title: '营业利润', badge: fmtPct(d.opm_pct, 1), val: fmtB(opDisp), sub: '营利率 ' + fmtPct(d.opm_pct), color: opDisp < 0 ? pal.red : pal.teal, desc: '扣除研发与销管费用后的主营利润。' };
     nodeMeta.opex = { title: '营业费用', badge: fmtPct((opex / rev) * 100, 1), val: fmtB(opex), sub: 'R&D ' + fmtB(rd) + ' + SG&A ' + fmtB(sga), color: pal.orange, desc: '研发与销售行政开支。' };
-    nodes += '<g class="sankey-node" data-node="op_inc"><rect x="' + x4 + '" y="' + opY.toFixed(1) + '" width="' + w4 + '" height="' + opH.toFixed(1) + '" rx="4" fill="' + pal.teal + '" />' +
-      '<text x="' + (x4 + w4 / 2) + '" y="' + (opY - 10).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + pal.teal + '">营利 ' + fmtB(opInc) + '</text></g>';
+    nodes += '<g class="sankey-node" data-node="op_inc"><rect x="' + x4 + '" y="' + opY.toFixed(1) + '" width="' + w4 + '" height="' + opH.toFixed(1) + '" rx="4" fill="' + (opDisp < 0 ? pal.red : pal.teal) + '" />' +
+      '<text x="' + (x4 + w4 / 2) + '" y="' + (opY - 10).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + (opDisp < 0 ? pal.red : pal.teal) + '">营利 ' + fmtB(opDisp) + '</text></g>';
     nodes += '<g class="sankey-node" data-node="opex"><rect x="' + x4 + '" y="' + opexY.toFixed(1) + '" width="' + w4 + '" height="' + opexH.toFixed(1) + '" rx="4" fill="' + pal.orange + '" />' +
       '<text x="' + (x4 + w4 / 2) + '" y="' + (opexY + opexH + 17).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="' + pal.orange + '">营业费用 ' + fmtB(opex) + '</text></g>';
 
     var niRatio = Math.max(0.18, Math.min(0.85, ni / Math.max(1, ni + taxOther)));
     var niH = Math.max(24, opH * niRatio), taxH = Math.max(16, opH - niH), niY = Math.max(30, opY - 6), taxY = niY + niH + 16;
-    paths += addRibbon('op_inc', 'ni', x4 + w4, opY, opH * niRatio, x5, niY, niH, pal.blue, 0.30, { title: '营业利润 → 归母净利润', badge: fmtPct(d.nim_pct, 1), val: fmtB(ni), sub: '净利率 ' + fmtPct(d.nim_pct), color: pal.blue, desc: '最终沉淀归属于股东的净利润。' });
+    paths += addRibbon('op_inc', 'ni', x4 + w4, opY, opH * niRatio, x5, niY, niH, pal.blue, 0.30, { title: '营业利润 → 归母净利润', badge: fmtPct(d.nim_pct, 1), val: fmtB(niDisp), sub: '净利率 ' + fmtPct(d.nim_pct), color: niDisp < 0 ? pal.red : pal.blue, desc: '最终沉淀归属于股东的净利润。' });
     paths += addRibbon('op_inc', 'tax', x4 + w4, opY + opH * niRatio, opH * (1 - niRatio), x5, taxY, taxH, pal.red, 0.20, { title: '营业利润 → 税项及其他', badge: fmtPct((taxOther / rev) * 100, 1), val: fmtB(taxOther), sub: '占营收 ' + fmtPct((taxOther / rev) * 100), color: pal.red, desc: '所得税拨备及其他净项。' });
-    nodeMeta.ni = { title: '归母净利润', badge: fmtPct(d.nim_pct, 1), val: fmtB(ni), sub: '净利率 ' + fmtPct(d.nim_pct) + ' · FCF ' + fmtB(d.fcf), color: pal.blue, desc: '最终净利润与现金转化。' };
+    nodeMeta.ni = { title: '归母净利润', badge: fmtPct(d.nim_pct, 1), val: fmtB(niDisp), sub: '净利率 ' + fmtPct(d.nim_pct) + ' · FCF ' + fmtB(d.fcf), color: niDisp < 0 ? pal.red : pal.blue, desc: '最终净利润与现金转化。' };
     nodeMeta.tax = { title: '税项及其他净额', badge: fmtPct((taxOther / rev) * 100, 1), val: fmtB(taxOther), sub: '占营收 ' + fmtPct((taxOther / rev) * 100), color: pal.red, desc: '所得税及非经营净项。' };
-    nodes += '<g class="sankey-node" data-node="ni"><rect x="' + x5 + '" y="' + niY.toFixed(1) + '" width="' + w5 + '" height="' + niH.toFixed(1) + '" rx="4" fill="' + pal.blue + '" />' +
-      '<text x="' + (x5 + w5 + 10) + '" y="' + (niY + niH / 2 - 2).toFixed(1) + '" font-size="12" font-weight="700" fill="' + pal.label + '">净利润 ' + fmtB(ni) + '</text>' +
-      '<text x="' + (x5 + w5 + 10) + '" y="' + (niY + niH / 2 + 13).toFixed(1) + '" font-size="10.5" font-family="ui-monospace,SF Mono,Menlo,monospace" fill="' + pal.blue + '">净利率 ' + fmtPct(d.nim_pct, 1) + '</text></g>';
+    nodes += '<g class="sankey-node" data-node="ni"><rect x="' + x5 + '" y="' + niY.toFixed(1) + '" width="' + w5 + '" height="' + niH.toFixed(1) + '" rx="4" fill="' + (niDisp < 0 ? pal.red : pal.blue) + '" />' +
+      '<text x="' + (x5 + w5 + 10) + '" y="' + (niY + niH / 2 - 2).toFixed(1) + '" font-size="12" font-weight="700" fill="' + pal.label + '">净利润 ' + fmtB(niDisp) + '</text>' +
+      '<text x="' + (x5 + w5 + 10) + '" y="' + (niY + niH / 2 + 13).toFixed(1) + '" font-size="10.5" font-family="ui-monospace,SF Mono,Menlo,monospace" fill="' + (niDisp < 0 ? pal.red : pal.blue) + '">净利率 ' + fmtPct(d.nim_pct, 1) + '</text></g>';
     nodes += '<g class="sankey-node" data-node="tax"><rect x="' + x5 + '" y="' + taxY.toFixed(1) + '" width="' + w5 + '" height="' + taxH.toFixed(1) + '" rx="4" fill="' + pal.red + '" />' +
       '<text x="' + (x5 + w5 + 10) + '" y="' + (taxY + taxH / 2 + 4).toFixed(1) + '" font-size="11.5" font-weight="600" fill="' + pal.label + '">税项及其他 ' + fmtB(taxOther) + '</text></g>';
 
     var leaves = [
-      { id: 'rd', label: '研发费用', title: '研发费用 (R&D)', val: rd, color: pal.indigo, desc: '自研芯片、系统与端侧 AI 研发开支。' },
-      { id: 'sga', label: '销管费用', title: '销管费用 (SG&A)', val: sga, color: pal.orange, desc: '全球零售渠道与运营管理费用。' }
+      { id: 'rd', label: '研发费用', title: '研发费用 (R&D)', val: rd, color: pal.indigo, desc: '核心技术、产品与平台研发开支。' },
+      { id: 'sga', label: '销管费用', title: '销管费用 (SG&A)', val: sga, color: pal.orange, desc: '销售渠道、市场与行政管理费用。' }
     ].filter(function (x) { return x.val > 0; });
     var leafSum = leaves.reduce(function (a, b) { return a + b.val; }, 0) || 1;
     var curLeafY = Math.max(taxY + taxH + 22, opexY - 4), curOpexOff = opexY;
@@ -871,9 +931,10 @@
       curOpexOff += srcH;
     });
 
-    container.innerHTML = '<svg class="sankey-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="苹果五阶段收入与利润流向桑基图"><title>' + escHtml(label) + ' 收入与利润流向</title><desc>从五大产品服务线汇入总营收，经营业成本与研发销管费用流向最终归母净利润。</desc>' + paths + nodes + '</svg>';
+    var coNameS = CFG.companyZh || CFG.ticker || '公司';
+    container.innerHTML = '<svg class="sankey-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escHtml(coNameS) + '五阶段收入与利润流向桑基图"><title>' + escHtml(label) + ' 收入与利润流向</title><desc>从核心业务板块汇入总营收，经营业成本与研发销管费用流向最终归母净利润。</desc>' + paths + nodes + '</svg>';
     if (hintEl) {
-      hintEl.innerHTML = '当前焦点：<strong>' + escHtml(label) + ' 总营收 ' + fmtB(rev) + '</strong>，综合毛利 <strong>' + fmtB(gm) + '（' + fmtPct(d.gm_pct, 1) + '）</strong>，最终沉淀归母净利润 <strong>' + fmtB(ni) + '（' + fmtPct(d.nim_pct, 1) + '）</strong>。';
+      hintEl.innerHTML = '当前焦点：<strong>' + escHtml(label) + ' 总营收 ' + fmtB(rev) + '</strong>，综合毛利 <strong>' + fmtB(gm) + '（' + fmtPct(gmPctDisp, 1) + '）</strong>，最终沉淀归母净利润 <strong>' + fmtB(niDisp) + '（' + fmtPct(d.nim_pct, 1) + '）</strong>。';
     }
 
     var svgEl = container.querySelector('.sankey-svg');
@@ -949,7 +1010,9 @@
       var ang = -Math.PI / 2 + (2 * Math.PI * i) / n;
       return [cx + Math.cos(ang) * R * frac, cy + Math.sin(ang) * R * frac];
     }
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="苹果五维商业质量演进雷达图"><title>五维商业质量演进雷达</title><desc>对比 FY17、FY21 与 FY26 五大财务质量维度。</desc>';
+    var coNameR = CFG.companyZh || CFG.ticker || '公司';
+    var seriesNames = series.map(function (s) { return s.name; }).join('、');
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + escHtml(coNameR) + '五维商业质量演进雷达图"><title>五维商业质量演进雷达</title><desc>对比 ' + escHtml(seriesNames) + ' 五大财务质量维度。</desc>';
     [0.25, 0.5, 0.75, 1].forEach(function (f) {
       var pts = axes.map(function (_, i) { return pt(i, f).map(function (v) { return v.toFixed(1); }).join(','); }).join(' ');
       svg += '<polygon points="' + pts + '" fill="none" stroke="' + pal.grid + '" stroke-width="1" />';
@@ -1102,11 +1165,11 @@
         '<td class="td-num">' + fmtB(CUM_TOTAL.ocf) + '</td>' +
         '<td class="td-num">' + fmtB(CUM_TOTAL.capex) + '</td>' +
         '<td class="td-num">' + fmtB(CUM_TOTAL.fcf) + '</td>' +
-        '<td class="td-num">' + ((CUM_TOTAL.fcf / CUM_TOTAL.ni) * 100).toFixed(0) + '%</td>' +
+        '<td class="td-num">' + (CUM_TOTAL.ni > 0 ? ((CUM_TOTAL.fcf / CUM_TOTAL.ni) * 100).toFixed(0) + '%' : '—') + '</td>' +
         '<td class="td-num">' + fmtB(CUM_TOTAL.buy) + '</td>' +
         '<td class="td-num">' + fmtB(CUM_TOTAL.div) + '</td>' +
         '<td class="td-num">' + fmtB(cumRet) + '</td>' +
-        '<td class="td-num">' + ((cumRet / CUM_TOTAL.fcf) * 100).toFixed(0) + '%</td></tr></tbody>';
+        '<td class="td-num">' + (CUM_TOTAL.fcf > 0 ? ((cumRet / CUM_TOTAL.fcf) * 100).toFixed(0) + '%' : '—') + '</td></tr></tbody>';
     } else if (isQ) {
       var qRows = QUARTERS.slice().reverse().map(function (q) {
         var prevQ = getPrevRecord(q);
@@ -1334,7 +1397,7 @@
     state.mode = mode;
     if (Q_BY_ID[mode]) {
       var qMid = Math.max(1, QUARTERS.length - 20);
-      state.ch1Gran = Q_BY_ID[mode]._idx < qMid ? 'q-early' : 'q-recent';
+      state.ch1Gran = (QUARTERS.length > 20 && Q_BY_ID[mode]._idx < qMid) ? 'q-early' : 'q-recent';
     } else {
       state.ch1Gran = 'annual';
     }
@@ -1630,7 +1693,7 @@
     if (bRst) bRst.addEventListener('click', function () {
       state.wbChecked = (CFG.wbPresetChecked || []).slice();
       state.wbFlagged = (CFG.wbPresetFlagged || []).slice();
-      saveWbState(); renderChecklist(); showToast('已恢复 AAPL 预置评估');
+      saveWbState(); renderChecklist(); showToast('已恢复 ' + (CFG.ticker || '') + ' 预置评估');
     });
     if (bClr) bClr.addEventListener('click', function () {
       state.wbChecked = []; state.wbFlagged = [];

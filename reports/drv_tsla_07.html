@@ -1,434 +1,494 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-mui-color-scheme="light" data-theme="light">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>特斯拉 (TSLA) 十年财报全景深度研究 · FY16–FY2026 | 王安安研究</title>
   <meta name="description" content="特斯拉 (TSLA) FY16Q1 — FY26Q3 全量财报全景深度分析与复利模型" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007aff'/%3E%3Cpath d='M9 22V10h3.5l3.5 7 3.5-7H23v12h-2.8v-7.4L17 21h-2l-3.2-6.4V22H9z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../assets/site-header.css" />
-  <link rel="stylesheet" href="../assets/report-sidebar.css" />
-  <link rel="stylesheet" href="../assets/mui-monograph.css" />
+  <link rel="stylesheet" href="../assets/apple-monograph.css" />
   <script src="../assets/reports-catalog.js"></script>
 </head>
 <body>
-<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
 
 <header id="anan-site-header" class="mui-appbar" data-page-type="report"></header>
 <script src="../assets/site-header.js"></script>
 
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-<div class="docs-shell">
-  <aside class="mui-sidebar" id="muiSidebar" aria-label="研报导航侧边栏">
-    <div class="sidebar-series-card">
-      <div class="co-side-nav" id="companySubfolderHub"></div>
-    </div>
-
-    <div class="sidebar-card">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <div class="sidebar-title">TSLA 特斯拉</div>
-        <span class="era-tag" style="font-size:10.5px; padding:2px 8px;">SEC 核验</span>
+<div class="apple-shell">
+  <!-- Wide-viewport Liquid Glass Sidebar (macOS >= 900px, collapsible, <= 2 levels) -->
+  <aside class="apple-sidebar glass" id="muiSidebar" aria-label="特斯拉财报专论导航">
+    <div class="sb-identity">
+      <div class="sb-company">
+        <span>特斯拉</span>
+        <span class="sb-ticker-tag">NASDAQ: TSLA</span>
       </div>
-      <div class="sidebar-sub">FY16–FY2026 · 43 期财报全景研究台</div>
-      <div class="sidebar-kpis">
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">10年累计营收</span><span class="sidebar-kpi-v">$520.91B</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY2026 毛利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-primary-main);">19.3%</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY2026 营利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-secondary-main);">3.3%</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">巴菲特 24 条核查</span><span class="sidebar-kpi-v" id="sideWbCount">18 / 24</span></div>
+      <div class="sb-subtitle">FY16–FY2026 · 43 期财报全景研究台</div>
+      <div class="sb-metrics">
+        <div class="sb-metric-row"><span class="sb-metric-k">10年累计营收</span><span class="sb-metric-v">$520.91B</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">FY2026 毛利率</span><span class="sb-metric-v is-accent">19.3%</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">FY2026 营利率</span><span class="sb-metric-v is-pos">3.3%</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">巴菲特 24 条</span><span class="sb-metric-v" id="sideWbCount">18 / 24</span></div>
       </div>
     </div>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">章节目录 · ON THIS PAGE</div>
-      <ul class="side-nav-list" id="sideNavList">
-        <li><button class="side-nav-btn active" onclick="jumpTo('sec-00', this)" type="button"><span class="side-nav-idx">00</span>核心摘要与审计总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-01', this)" type="button"><span class="side-nav-idx">01</span>营收盈利曲线与桑基图</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-02', this)" type="button"><span class="side-nav-idx">02</span>五维质量评分与支柱</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-03', this)" type="button"><span class="side-nav-idx">03</span>多年年度财报总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-04', this)" type="button"><span class="side-nav-idx">04</span>复利推演与多空博弈</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-05', this)" type="button"><span class="side-nav-idx">05</span>十年四纪元演进史</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-06', this)" type="button"><span class="side-nav-idx">06</span>巴菲特 24 条核查清单</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-07', this)" type="button"><span class="side-nav-idx">07</span>官方原始财报索引</button></li>
+    <nav aria-label="章节导航">
+      <div class="sb-section-head"><span>专论章节</span><span>8 节</span></div>
+      <ul class="sb-nav" id="sideNavList">
+        <li>
+          <button class="side-nav-btn active" data-sec="sec-00" aria-current="location" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>核心摘要与审计总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-01" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+            <span>盈利曲线与桑基图</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-02" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>五维质量评分与支柱</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-03" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+            <span>十年与 43 季财报总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-04" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+            <span>复利推演与多空博弈</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-05" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span>四纪元与案例复盘</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-06" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>巴菲特 24 条核查清单</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-07" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span>SEC EDGAR 原件索引</span>
+          </button>
+        </li>
       </ul>
-    </div>
+    </nav>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">外观与导出 · TOOLS</div>
-      <div class="side-theme-group" id="sideThemeGroup">
-        <button class="side-theme-opt active" data-theme-set="light" type="button">☀ 浅色</button>
-        <button class="side-theme-opt" data-theme-set="dark" type="button">☾ 深色</button>
-      </div>
-      <div class="side-tool-grid">
-        <button class="side-tool-btn" id="sideBtnPrint" type="button">打印 / PDF</button>
-        <button class="side-tool-btn" id="sideBtnBrief" type="button">导出摘要</button>
-      </div>
+    <div class="sb-series">
+      <div class="co-side-nav" id="companySubfolderHub"></div>
     </div>
   </aside>
 
-  <main class="page-shell">
-    <!-- Chapter 00: Unified Hero Module (Masthead + Hero 7:5 + Audited Ledger) -->
-    <section class="section hero-module" id="sec-00">
-      <div class="masthead">
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-primary">NASDAQ: TSLA</span>
-          <span class="masthead-chip masthead-chip-neutral">期刊专论双栏研究台</span>
-          <span class="masthead-chip masthead-chip-success">官方全量财报审计</span>
-        </div>
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-period"><span class="masthead-chip-label">周期</span>FY16Q1 — FY26Q3</span>
-          <span class="masthead-chip masthead-chip-neutral">43 期 · 11 年度视角</span>
-          <button class="btn-text" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景</button>
-        </div>
+  <main class="apple-main">
+    <!-- Functional Layer: Sticky Liquid Glass Toolbar -->
+    <div class="apple-toolbar glass" role="toolbar" aria-label="专论工具栏">
+      <div class="toolbar-left">
+        <button class="btn btn-icon" id="btnToggleSidebar" type="button" aria-label="展开或收起侧边栏" aria-expanded="true" title="展开或收起侧边栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <span class="toolbar-status" id="toolbarPeriodStatus">十年全景 · FY16–FY2026</span>
+        <button class="btn btn-plain btn-sm" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景总账</button>
       </div>
+      <div class="toolbar-right">
+        <button class="btn btn-tinted btn-sm" id="btnPrint" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>打印 / PDF</span>
+        </button>
+        <button class="btn btn-prominent btn-sm" id="btnOpenBrief" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>导出晨报</span>
+        </button>
+      </div>
+    </div>
 
+    <!-- Section 0: Executive Summary & Inset Grouped Audited Ledger -->
+    <section class="section" id="sec-00">
       <div class="hero-grid">
-        <div class="card">
-          <div class="eyebrow">
-            <span>MONOGRAPH · TSLA</span>
-            <span class="era-tag" id="heroEraTag">跨周期四纪元 · FY16–FY2026</span>
-            <span id="heroEndDate">43 期全量审计 · 截止 2026-09-30</span>
+        <article class="surface">
+          <div class="hero-eyebrow">
+            <span class="hero-tag" id="heroEraTag">跨周期四纪元 · FY16–FY2026</span>
+            <span class="hero-date" id="heroEndDate">43 期全量审计 · 截止 2026-09-30</span>
           </div>
           <h1 class="hero-title" id="heroTitle">特斯拉 Tesla (TSLA) 近十年 43 季度财报全景中枢（FY2016 Q1–FY2026 Q3 · TTM $103.6B 破千亿 · 1,010 万辆交付）</h1>
           <p class="hero-prose" id="heroProse">FY2016 至 FY2026 共 43 期全量财报穿透显示：特斯拉（TSLA）年度总营收由 $7.00B 演进至 $103.57B（14.80×），最新财期综合毛利率 19.3%、营业利润率 3.3%、归母净利润 $3.22B。</p>
-          <div class="thesis-inline">
-            <div class="thesis-head">核心投资论点 · THREE COMPOUNDING ENGINES</div>
-          <div class="thesis-item">
-            <div class="thesis-idx">01</div>
-            <div><strong>10 年营收跨周期复利：</strong>由 FY2016 的 $7.00B 演进至 FY2026 的 $103.57B（+30.92% CAGR），累计创收 $520.91B。</div>
+          <div class="thesis-list">
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </span>
+              <div><strong>10 年营收跨周期复利：</strong>由 FY2016 的 $7.00B 演进至 FY2026 的 $103.57B（+30.92% CAGR），累计创收 $520.91B。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+              </span>
+              <div><strong>储能与服务生态结构驱动：</strong>最新财期贡献 $28.57B，综合毛利率 19.30%、营业利润率 3.30%。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/></svg>
+              </span>
+              <div><strong>现金流与股东复利回报：</strong>最新归母净利 $3.22B，自由现金流 $3.30B，累计净利 $40.20B。</div>
+            </div>
           </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">02</div>
-            <div><strong>储能与服务生态结构驱动：</strong>最新财期贡献 $28.57B，综合毛利率 19.30%、营业利润率 3.30%。</div>
-          </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">03</div>
-            <div><strong>现金流与股东复利回报：</strong>最新归母净利 $3.22B，自由现金流 $3.30B，累计净利 $40.20B。</div>
-          </div>
-          </div>
-        </div>
+        </article>
 
-        <div class="ledger-card">
-          <div class="ledger-head">
-            <span id="ledgerHeadLeft">AUDITED LEDGER</span>
-            <span id="ledgerHeadRight">FY16–FY2026 (43Q)</span>
+        <div class="list" aria-label="核心审计总账">
+          <div class="list-head">
+            <span class="list-head-title" id="ledgerHeadLeft">审计总账 · Audited Ledger</span>
+            <span class="list-head-meta" id="ledgerHeadRight">FY16–FY2026 (43Q)</span>
           </div>
           <div id="ledgerBody"></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 01: Revenue & Margin Trajectory + 4 Breakdowns + Sankey -->
+    <!-- Section 1: Interactive Financial Charts, Breakdowns & 5-Stage Sankey -->
     <section class="section" id="sec-01">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">01</span>
-          <h2 class="sec-title">43 期营收结构与盈利跃迁曲线</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">营收盈利曲线与利润流向</h2>
+          <p class="sec-sub">覆盖 FY16–FY2026 共 11 个财年、43 个完整季度，点击任意周期实时穿透利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击柱体或曲线节点即可切换该财期全景明细</div>
+        <span class="sec-meta">SEC EDGAR · Form 10-K / 10-Q</span>
       </div>
 
-      <div class="card" style="margin-bottom:16px;">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title" id="ch1Title">营收结构与盈利曲线</h3>
-            <div class="chart-note" id="ch1Note">悬停或点击节点切换财期</div>
+      <div class="period-nav" id="monographPeriodStrip"></div>
+
+      <div class="surface">
+        <div class="chart-controls">
+          <div class="segmented" id="ch1GranGroup" role="group" aria-label="时间粒度">
+            <button class="seg-btn active" data-gran="annual" aria-pressed="true" type="button">11 年年度</button>
+            <button class="seg-btn" data-gran="q-recent" aria-pressed="false" type="button">近 20 季 (FY21–FY26)</button>
+            <button class="seg-btn" data-gran="q-early" aria-pressed="false" type="button">前 20 季 (FY16–FY20)</button>
           </div>
-          <div class="chart-controls">
-            <div class="tab-group" id="ch1GranGroup" role="tablist" aria-label="图表周期切换">
-              <button class="tab-btn active" data-gran="annual" type="button">年度 (11期)</button>
-              <button class="tab-btn" data-gran="q-recent" type="button">近20季</button>
-              <button class="tab-btn" data-gran="q-early" type="button">前20季</button>
-            </div>
-            <div class="tab-group">
-              <button class="tab-btn" id="ch1TabRev" type="button">营收结构（汽车核心业务 vs 储能与服务生态）</button>
-              <button class="tab-btn active" id="ch1TabMargin" type="button">盈利曲线（毛利 / 营利 / 净利率）</button>
-            </div>
+          <div class="segmented" id="ch1ViewGroup" role="tablist" aria-label="指标视图">
+            <button class="seg-btn active" data-view="margin" role="tab" aria-selected="true" type="button">三率趋势</button>
+            <button class="seg-btn" data-view="rev" role="tab" aria-selected="false" type="button">营收结构</button>
+            <button class="seg-btn" data-view="cash" role="tab" aria-selected="false" type="button">现金流与回报</button>
           </div>
         </div>
-        <div class="mobile-scroll-hint">← 左右滑动查看完整图表 · 点击节点切换财期 →</div>
-        <div class="svg-box" id="ch1Chart"></div>
+        <h3 class="card-title" id="ch1Title" style="margin-bottom:10px;">FY2016 – FY2026 年度毛利率、营业利润率与净利率走势 (%)</h3>
+        <div id="ch1Chart"></div>
+        <div class="chart-footnote" id="ch1Note"></div>
       </div>
 
-      <div class="breakdowns-grid" id="ch1Breakdowns">
-        <div class="card" id="bdPnl"></div>
-        <div class="card" id="bdProducts"></div>
-        <div class="card" id="bdRegions"></div>
-        <div class="card" id="bdCash"></div>
+      <div class="bd-grid">
+        <div class="bd-card" id="bdPnl"></div>
+        <div class="bd-card" id="bdProducts"></div>
+        <div class="bd-card" id="bdRegions"></div>
+        <div class="bd-card" id="bdCash"></div>
       </div>
 
-      <!-- Full-Width 5-Stage Income Statement Sankey Dashboard -->
-      <div class="sankey-panel" style="margin-top:16px;">
-        <div class="sankey-panel-hd">
-          <h2 class="sankey-panel-title" id="sankeyTitle">收入细分与利润流向拆解</h2>
-          <span class="sankey-panel-hint">悬停流向或节点聚焦高亮并查看拆解 · 点击锁定底部焦点</span>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title" id="sankeyTitle">收入细分与利润流向（FY2026）</h3>
+          <span class="card-caption" id="sankeyBadges"></span>
         </div>
-        <div class="sankey-panel-body">
-          <div class="sankey-legend-bar">
-            <div class="sankey-legend">
-              <span class="legend-item"><span class="legend-dot" style="background:#1976d2;"></span>收入来源</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#00897b;"></span>毛利 / 营业 / 归母净利润</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#d32f2f;"></span>成本、费用与税项</span>
-            </div>
-            <span class="rev-pill" id="sankeyRevPill">总营收</span>
-          </div>
-          <div class="mobile-scroll-hint">← 左右滑动查看 5 阶段利润流向 · 点击节点查看拆解 →</div>
-          <div class="svg-box" id="sankeyContainer"></div>
-        </div>
-        <div class="sankey-panel-ft">
-          <div id="sankeyHint">悬停任意节点查看细分流向拆解。</div>
-          <div class="sankey-ft-meta" id="sankeyBadges"></div>
-        </div>
+        <div class="sankey-wrap" id="sankeyContainer"></div>
+        <div class="sankey-hint" id="sankeyHint"></div>
       </div>
     </section>
 
-    <!-- Chapter 02: Five-Dimension Rating, Filterable Sub-Scores, Pillars & Radar -->
+    <!-- Section 2: 5-Dimension Quality Rating, Radar & 4 Pillars -->
     <section class="section" id="sec-02">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">02</span>
-          <h2 class="sec-title">五维质量评分、分项明细筛选与四大复利支柱</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">五维商业质量评级与四大支柱</h2>
+          <p class="sec-sub">从盈利、生态、现金转化、资本纪律与风险敞口五个维度衡量跨周期复利质地。</p>
         </div>
-        <div class="filter-pills" id="subscoreFilters">
-          <button class="pill-btn active" data-sf="all" type="button">全部 6 项</button>
-          <button class="pill-btn" data-sf="A" type="button">仅看 A 级优势</button>
-          <button class="pill-btn" data-sf="BC" type="button">关注 B / C 风险项</button>
+        <div class="segmented" id="subscoreFilters" role="group" aria-label="评级筛选">
+          <button class="seg-btn active" data-sf="all" aria-pressed="true" type="button">全部指标</button>
+          <button class="seg-btn" data-sf="A" aria-pressed="false" type="button">仅 A 级强项</button>
+          <button class="seg-btn" data-sf="BC" aria-pressed="false" type="button">B / C 级跟踪</button>
         </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="grade-summary-box">
+      <div class="rating-grid">
+        <div class="surface">
+          <div class="grade-banner">
+            <div class="grade-ring" aria-label="综合评级 B">B</div>
             <div>
-              <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--color-muted);">TSLA 跨周期基本面综合评级 · 最新财年基准</div>
-              <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
-                <span class="grade-big">B</span>
-                <span class="delta-pos" style="font-size:12.5px;">◆ 周期/成长过渡 · 关注盈利拐点</span>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h3 class="card-title">综合商业质量评级</h3>
+                <span class="sig-pos">◆ 周期/成长过渡 · 关注盈利拐点</span>
               </div>
+              <div class="grade-summary">基于 FY2016–FY2026 真实审计财报量化评分：营收 10 年复合增速 +30.9%，最新毛利率 19.3%、营业利润率 3.3%，综合质量评级 B。</div>
             </div>
-            <div style="font-size:12.5px; color:var(--color-muted); max-width:340px;">基于 FY2016–FY2026 真实审计财报量化评分：营收 10 年复合增速 +30.9%，最新毛利率 19.3%、营业利润率 3.3%，综合质量评级 B。</div>
           </div>
-          <div class="table-wrap" style="max-height:none;">
-            <table class="ed-table" id="subscoreTable"></table>
+          <div class="table-wrap">
+            <table class="apple-table" id="subscoreTable"></table>
           </div>
         </div>
 
-        <div class="card">
-          <div class="chart-header" style="margin-bottom:6px;">
-            <div>
-              <h3 class="chart-title">五维商业质量演进雷达</h3>
-              <div class="chart-note">MUI 蓝 FY2026 · 翡翠青 FY21 · 灰蓝 FY16</div>
-            </div>
+        <div class="surface">
+          <div class="card-header">
+            <h3 class="card-title">五维质量形态演进</h3>
+            <span class="card-caption">FY16 · FY21 · FY2026</span>
           </div>
-          <div class="svg-box" id="radarChart"></div>
-          <div class="card-muted" style="margin-top:10px; font-size:12.5px; color:var(--color-muted); line-height:1.58;"><strong>跨周期形态演进：</strong>对比 FY16、FY21 与 FY2026 五维经营剖面，直观追踪毛利定价权、储能与服务生态占比与自由现金流质量的长期变化。</div>
+          <div id="radarChart"></div>
+          <div class="sankey-hint" style="margin-top:12px;">
+            <strong>跨周期形态演进：</strong>对比 FY16、FY21 与 FY2026 五维经营剖面，直观追踪毛利定价权、储能与服务生态占比与自由现金流质量的长期变化。
+          </div>
         </div>
       </div>
 
-      <div class="pillar-tabs" id="pillarTabs"></div>
-      <div class="pillar-proof" id="pillarProof"></div>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title">四大核心复利支柱</h3>
+          <span class="card-caption">点击切换对应核心论据</span>
+        </div>
+        <div class="pillar-grid" id="pillarTabs"></div>
+        <div class="pillar-proof" id="pillarProof"></div>
+      </div>
     </section>
 
-    <!-- Chapter 03: Annual Table -->
+    <!-- Section 3: Sortable macOS Annual / Quarterly / Cash Flow Financial Ledger -->
     <section class="section" id="sec-03">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">03</span>
-          <h2 class="sec-title">跨周期年度财报总账</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">十年与 43 季财报总账</h2>
+          <p class="sec-sub">支持点击表头排序与 CSV 导出；点击任意财年或财季行，立即联动切换全页视角。</p>
         </div>
-        <div class="sec-sub">点击任意行同步切换全页财期视角</div>
       </div>
 
-      <div class="card">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title">FY16Q1 — FY26Q3 年度汇总总账</h3>
-            <div class="chart-note">单位：$B / M · 全部数据核验自官方原始财报披露</div>
+      <div class="surface-flush">
+        <div class="list-head" style="flex-wrap:wrap; gap:10px;">
+          <div class="segmented" id="ch3TabGroup" role="tablist" aria-label="财务报表视图">
+            <button class="seg-btn active" data-ch3tab="annual" role="tab" aria-selected="true" type="button">年度利润表 (11Y)</button>
+            <button class="seg-btn" data-ch3tab="quarterly" role="tab" aria-selected="false" type="button">季度明细 (43Q)</button>
+            <button class="seg-btn" data-ch3tab="cashflow" role="tab" aria-selected="false" type="button">现金流与资本配置</button>
           </div>
-          <button class="btn-outline" id="btnToggleAnnual" type="button">收起年度表</button>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn btn-tinted btn-sm" id="btnExportCsv" type="button">导出 CSV</button>
+            <button class="btn btn-plain btn-sm" id="btnToggleAnnual" type="button">收起报表</button>
+          </div>
         </div>
-        <div class="table-wrap" id="annualTableWrap" style="max-height:none;">
-          <table class="ed-table clickable" id="annualTable"></table>
+        <div class="table-wrap" id="annualTableWrap">
+          <table class="apple-table" id="annualTable"></table>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 04: Cash Flow, Compounding Simulator & Bull/Risk -->
+    <!-- Section 4: Buyback Compounding Simulator & Bull vs Risk -->
     <section class="section" id="sec-04">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">04</span>
-          <h2 class="sec-title">现金流引擎、长期复利模拟与多空博弈</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">复利推演与多空博弈</h2>
+          <p class="sec-sub">累计营收 $520.91B · 最新 FCF $3.30B</p>
         </div>
-        <div class="sec-sub">累计营收 $520.91B · 最新 FCF $3.30B</div>
+        <div class="segmented" id="simPresets" role="group" aria-label="情景预设">
+          <button class="seg-btn" data-preset="cons" aria-pressed="false" type="button">保守 14.3%</button>
+          <button class="seg-btn active" data-preset="base" aria-pressed="true" type="button">基准 22.0%</button>
+          <button class="seg-btn" data-preset="bull" aria-pressed="false" type="button">乐观 24.0%</button>
+        </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="chart-header">
-            <div>
-              <h3 class="chart-title">盈利与资本回报复利推演曲线</h3>
-              <div class="chart-note">实线（MUI 蓝）= 含回购/派息再投资增益 (+2%/年) · 虚线（翡翠青）= 仅净利润内生</div>
+      <div class="surface">
+        <div class="sim-grid">
+          <div class="sim-ctrl-group">
+            <div class="slider-row">
+              <div class="slider-head"><span>初始投入本金</span><strong id="lblPrincipal">$100,000</strong></div>
+              <input class="apple-range" id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" aria-label="初始投入本金" />
             </div>
-            <div class="tab-group" id="simPresets">
-              <button class="tab-btn" data-preset="cons" type="button">保守 14.3%</button>
-              <button class="tab-btn active" data-preset="base" type="button">基准 22%</button>
-              <button class="tab-btn" data-preset="bull" type="button">乐观 24%</button>
+            <div class="slider-row">
+              <div class="slider-head"><span>长期持有年限</span><strong id="lblYears">10 年</strong></div>
+              <input class="apple-range" id="rngYears" type="range" min="3" max="20" step="1" value="10" aria-label="长期持有年限" />
             </div>
-          </div>
-          <div class="svg-box" id="simChart"></div>
-          <div class="sim-kpis" id="simKpis"></div>
-        </div>
-
-        <div class="card">
-          <h3 class="bd-title">参数控制台 <span>交互推演</span></h3>
-          <div class="sim-controls">
-            <div class="slider-group">
-              <label>初始投入本金 <span id="lblPrincipal">$100,000</span></label>
-              <input id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" />
+            <div class="slider-row">
+              <div class="slider-head"><span>内生净利润年化增速 (CAGR)</span><strong id="lblCagr">22.0%</strong></div>
+              <input class="apple-range" id="rngCagr" type="range" min="3" max="25" step="0.5" value="22" aria-label="内生净利润年化增速" />
             </div>
-            <div class="slider-group">
-              <label>复利持有年限 <span id="lblYears">10 年</span></label>
-              <input id="rngYears" type="range" min="3" max="20" step="1" value="10" />
-            </div>
-            <div class="slider-group">
-              <label>净利润年化增速 (CAGR) <span id="lblCagr">22%</span></label>
-              <input id="rngCagr" type="range" min="4" max="24" step="0.5" value="22" />
-            </div>
-            <label style="display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--color-ink); cursor:pointer;">
-              <input id="chkBoost" type="checkbox" checked style="accent-color:var(--color-accent); width:14px; height:14px;" />
-              叠加年均 2% 回购注销 / 股息再投资增益
+            <label class="switch-row" for="chkBoost">
+              <span>叠加回购缩股增厚（+2.0%/年）</span>
+              <input class="switch" id="chkBoost" type="checkbox" checked />
             </label>
-            <div class="card-muted" style="font-size:12px; color:var(--color-muted); line-height:1.58;"><strong>历史锚点：</strong>FY2016 至 FY2026 营收复合增速 <strong>+30.92%</strong>，最新营业利润率 <strong>3.3%</strong>。</div>
+            <div class="sankey-hint" style="margin-top:0;">
+              <strong>历史锚点：</strong>FY2016 至 FY2026 营收复合增速 <strong>+30.92%</strong>，最新营业利润率 <strong>3.3%</strong>。
+            </div>
+          </div>
+
+          <div>
+            <div id="simChart"></div>
+            <div class="sim-kpis" id="simKpis"></div>
           </div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-pos);">多头核心论点 · BULL CASE <span>护城河与期权</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 长期复利增长</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">+30.92% 跨周期 CAGR</span></div>
-        <div class="kv-row"><span class="kv-k">02 · 储能与服务生态</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新贡献 $28.57B</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 盈利能力壁垒</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">GM 19.3% · OpM 3.3%</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 现金流底盘</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新 FCF $3.30B</span></div>
+      <div class="bull-risk-grid">
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">多头核心看点</span>
+            <span class="sig-pos">▲ 复利驱动</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">长期复利增长</span><span class="list-row-secondary">+30.92% 跨周期 CAGR</span></div>
+          <div class="list-row"><span class="list-row-primary">储能与服务生态</span><span class="list-row-secondary">最新贡献 $28.57B</span></div>
+          <div class="list-row"><span class="list-row-primary">盈利能力壁垒</span><span class="list-row-secondary">GM 19.3% · OpM 3.3%</span></div>
+          <div class="list-row"><span class="list-row-primary">现金流底盘</span><span class="list-row-secondary">最新 FCF $3.30B</span></div>
         </div>
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-neg);">关键风险监控 · CRITICAL RISKS <span>下行因子</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 行业与需求周期</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">宏观景气与库存波动</span></div>
-        <div class="kv-row"><span class="kv-k">02 · 竞争格局演进</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">份额争夺与定价权考验</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 资本开支与投入</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">阶段性压制 FCF 转化</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 估值安全边际</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">防范高预期倍数回撤</span></div>
+
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">关键风险跟踪</span>
+            <span class="sig-neg">▼ 风险敞口</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">行业与需求周期</span><span class="list-row-secondary">宏观景气与库存波动</span></div>
+          <div class="list-row"><span class="list-row-primary">竞争格局演进</span><span class="list-row-secondary">份额争夺与定价权考验</span></div>
+          <div class="list-row"><span class="list-row-primary">资本开支与投入</span><span class="list-row-secondary">阶段性压制 FCF 转化</span></div>
+          <div class="list-row"><span class="list-row-primary">估值安全边际</span><span class="list-row-secondary">防范高预期倍数回撤</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 05: 4 Eras & 2 Case Studies -->
+    <!-- Section 5: Historical Eras & Case Studies -->
     <section class="section" id="sec-05">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">05</span>
-          <h2 class="sec-title">十年四纪元演进与两大财务案例深度复盘</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">四纪元与案例复盘</h2>
+          <p class="sec-sub">点击任一纪元卡片，直接跳转至该时代标志性财季查看完整利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击纪元卡片跳转标志性财期</div>
       </div>
 
-      <div class="grid-4" style="margin-bottom:16px;" id="eraCards"></div>
+      <div class="era-grid" id="eraCards"></div>
 
-      <div class="grid-2">
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 01</span><span>PROFITABILITY PEAK</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">经营巅峰检验：FY2022 盈利质量与规模跃迁</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>营收与利润峰值：</strong>FY2022 录得总营收 <strong>$81.46B</strong>，营业利润 <strong>$13.66B</strong>（营利率 16.8%），归母净利润 <strong>$12.56B</strong>；单季营收峰值出现在 <strong>FY26Q2</strong>（$28.24B）。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">跨周期验证：对比起点 FY2016（营收 $7.00B），核心盈利中枢完成系统性抬升。</div>
-      </div>
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 02</span><span>MARGIN &amp; CASH DISCIPLINE</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">利润率护城河与现金流转化：FY22Q1 结构复盘</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>利润率标杆：</strong>FY22Q1 录得周期高点毛利率 <strong>29.1%</strong>；最新财期 FY2026 核心引擎 储能与服务生态 贡献 <strong>$28.57B</strong>，自由现金流 <strong>$3.30B</strong>。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
-      </div>
+      <div class="case-grid">
+        <article class="surface">
+          <div class="case-tag">PROFITABILITY PEAK</div>
+          <h3 class="case-title">经营巅峰检验：FY2022 盈利质量与规模跃迁</h3>
+          <p class="case-body"><strong>营收与利润峰值：</strong>FY2022 录得总营收 <strong>$81.46B</strong>，营业利润 <strong>$13.66B</strong>（营利率 16.8%），归母净利润 <strong>$12.56B</strong>；单季营收峰值出现在 <strong>FY26Q2</strong>（$28.24B）。</p>
+          <div class="case-foot">跨周期验证：对比起点 FY2016（营收 $7.00B），核心盈利中枢完成系统性抬升。</div>
+        </article>
+
+        <article class="surface">
+          <div class="case-tag">MARGIN &amp; CASH DISCIPLINE</div>
+          <h3 class="case-title">利润率护城河与现金流转化：FY22Q1 结构复盘</h3>
+          <p class="case-body"><strong>利润率标杆：</strong>FY22Q1 录得周期高点毛利率 <strong>29.1%</strong>；最新财期 FY2026 核心引擎 储能与服务生态 贡献 <strong>$28.57B</strong>，自由现金流 <strong>$3.30B</strong>。</p>
+          <div class="case-foot">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
+        </article>
       </div>
     </section>
 
-    <!-- Chapter 06: Warren Buffett 24-Point Investment Checklist -->
+    <!-- Section 6: Buffett 24-Point Interactive Checklist -->
     <section class="section" id="sec-06">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">06</span>
-          <h2 class="sec-title">沃伦·巴菲特的投资检查清单（24 条交互核查表）</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">巴菲特 24 条价值核查清单</h2>
+          <p class="sec-sub">特斯拉（TSLA）跨周期基本面核验：周期/成长过渡 · 关注盈利拐点，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</p>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <a class="btn-outline" href="./buffett_checklist.html" style="display:inline-flex; align-items:center; gap:4px; text-decoration:none;">原版清单 ↗</a>
-          <button class="btn-outline" id="btnCheckReset" type="button">TSLA 预置 (18/24)</button>
-          <button class="btn-outline" id="btnCheckAll" type="button">全部勾选</button>
-          <button class="btn-outline" id="btnCheckClear" type="button">清空勾选</button>
-        </div>
+        <span class="sig-pos" id="wbVerdictChip">18 / 24 已通过 · 3 项警示</span>
       </div>
-      <div class="card">
-        <div class="wb-summary-banner">
-          <div><strong>TSLA 特斯拉 · 巴菲特清单评估：</strong>特斯拉（TSLA）跨周期基本面核验：周期/成长过渡 · 关注盈利拐点，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</div>
-          <span class="era-tag" id="wbVerdictChip">18 / 24 已通过 · 3 项红旗警示</span>
-        </div>
-        <div class="check-bar-wrap" style="margin-bottom:14px;">
-          <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--color-ink);" id="checkScore">18 / 24 已通过</div>
-          <div class="check-track"><div class="check-fill" id="checkFill" style="width:75.0%;"></div></div>
-        </div>
-        <div class="wb-band-stats">
-          <div class="wb-band-chips" id="wbBandFilters">
-            <button class="pill-btn active" data-band="unchecked" type="button">未勾选</button>
-            <button class="pill-btn" data-band="all" type="button">全部 24 条</button>
-            <button class="pill-btn" data-band="business" type="button">商业模式 (1–9)</button>
-            <button class="pill-btn" data-band="management" type="button">管理层 (10–18)</button>
-            <button class="pill-btn" data-band="financials" type="button">财务状况 (19–24)</button>
-            <button class="pill-btn" data-band="flagged" type="button">红旗警示</button>
+
+      <div class="surface">
+        <div class="wb-summary-bar">
+          <div>
+            <strong style="font-size:1.0625rem;" id="checkScore">18 / 24 已通过</strong>
+            <span class="card-caption" style="margin-left:8px;">点击条目展开巴菲特原意 · 勾选状态自动本地保存</span>
           </div>
-          <div style="font-size:11.5px; color:var(--mui-palette-text-secondary);">点击左侧勾选通过 · 点击 ⚑ 标记红旗 · 点击条目展开巴菲特原意</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-tinted btn-sm" id="btnCheckReset" type="button">恢复预置</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckAll" type="button">全选</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckClear" type="button">清空</button>
+          </div>
         </div>
-        <div id="checkList"></div>
+        <div class="wb-meter"><div class="wb-meter-fill" id="checkFill" style="width:75.0%;"></div></div>
+
+        <div style="margin-top:14px;">
+          <div class="segmented" id="wbBandFilters" role="group" aria-label="核查筛选">
+            <button class="seg-btn active" data-band="unchecked" aria-pressed="true" type="button">仅看未通过/待核</button>
+            <button class="seg-btn" data-band="all" aria-pressed="false" type="button">全部 24 条</button>
+            <button class="seg-btn" data-band="business" aria-pressed="false" type="button">商业模式 (1–9)</button>
+            <button class="seg-btn" data-band="management" aria-pressed="false" type="button">管理层 (10–18)</button>
+            <button class="seg-btn" data-band="financials" aria-pressed="false" type="button">财务质量 (19–24)</button>
+            <button class="seg-btn" data-band="flagged" aria-pressed="false" type="button">红旗警示</button>
+          </div>
+        </div>
       </div>
+
+      <div id="checkList"></div>
     </section>
 
-    <!-- Chapter 07: SEC EDGAR / Official Filings -->
+    <!-- Section 7: Official Filings Index -->
     <section class="section" id="sec-07">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">07</span>
-          <h2 class="sec-title">官方原始财报核验索引与会计口径说明</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">SEC EDGAR 原件索引与会计口径</h2>
+          <p class="sec-sub">直达 特斯拉 (NASDAQ: TSLA) 共 20 份官方原始财报公告与核验文档。</p>
         </div>
-        <div class="sec-sub">20 份官方原始财报直链</div>
+        <span class="sec-meta">CIK 0001318605</span>
       </div>
-      <div class="card-muted" style="margin-bottom:14px; font-size:12.5px; color:var(--color-muted); line-height:1.64;"><strong>会计口径与核验说明：</strong>会计口径核验 会计口径与数据核验说明： 1）全部 43 个季度（FY2016 Q1 – FY2026 Q3，覆盖完整 10 个 10-K 财年 + 2026 前三季；FY26 Q4 将于 2027 年 1 月披露）均直接采自 Tesla, Inc. (CIK: 0001318605) 向美国 SEC 提交的 Form 8-K Exhibit 99.1（季报与交付公告）及 Form 10-K/10-Q XBRL 原始报表，全部 10 个完整财年（FY2016–FY2025）营收、毛利、营业利润、归属普通股股东净利润与经营现金流均与经审计 10-K 精确对账（FY19–25 零误差，FY16–18 千美元四舍五入差异 ≤$1M） ；2） 两次拆股复权（15×）： 特斯拉于 2020 年 8 月实施 1 拆 5 、2022 年 8 月实施 1 拆 3 （累</div>
+
+      <div class="surface methodology-box">
+        <strong>会计口径与核验说明：</strong>会计口径核验 会计口径与数据核验说明： 1）全部 43 个季度（FY2016 Q1 – FY2026 Q3，覆盖完整 10 个 10-K 财年 + 2026 前三季；FY26 Q4 将于 2027 年 1 月披露）均直接采自 Tesla, Inc. (CIK: 0001318605) 向美国 SEC 提交的 Form 8-K Exhibit 99.1（季报与交付公告）及 Form 10-K/10-Q XBRL 原始报表，全部 10 个完整财年（FY2016–FY2025）营收、毛利、营业利润、归属普通股股东净利润与经营现金流均与经审计 10-K 精确对账（FY19–25 零误差，FY16–18 千美元四舍五入差异 ≤$1M） ；2） 两次拆股复权（15×）： 特斯拉于 2020 年 8 月实施 1 拆 5 、2022 年 8 月实施 1 拆 3 （累
+      </div>
+
       <div class="sec-grid" id="secGrid"></div>
     </section>
   </main>
 </div>
 
-<!-- Export Markdown Brief Modal -->
-<div class="modal-backdrop" id="exportModal" onclick="if(event.target===this)closeExportDialog()">
-  <div class="modal-dialog">
+<!-- Narrow-viewport Floating Liquid Glass Bottom Tab Bar (iOS < 900px, tab-bars.md) -->
+<nav class="tabbar glass" id="appleTabbar" aria-label="移动端章节导航">
+  <button class="tabbar-item active" data-sec="sec-00" aria-current="location" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>概览</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-01" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+    <span>图表</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-03" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+    <span>总账</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-06" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>核查</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-07" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span>原件</span>
+  </button>
+</nav>
+
+<!-- Apple Sheet Presentation: Export Markdown Brief -->
+<div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+  <div class="modal-sheet">
+    <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="modal-hd">
-      <strong style="font-size:14px;">导出投研晨报摘要（Markdown）</strong>
-      <button class="btn-text" onclick="closeExportDialog()" type="button">关闭</button>
+      <strong id="exportModalTitle" style="font-size:1rem;">导出投研晨报摘要（Markdown）</strong>
+      <button class="btn btn-plain btn-sm" onclick="closeExportDialog()" type="button">完成</button>
     </div>
     <div class="modal-bd">
       <pre class="export-pre" id="exportContent"></pre>
     </div>
     <div class="modal-ft">
-      <button class="btn-outline" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
-      <button class="btn-accent" onclick="copyExport()" type="button">一键复制晨报</button>
+      <button class="btn btn-tinted" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
+      <button class="btn btn-prominent" onclick="copyExport()" type="button">一键复制晨报</button>
     </div>
   </div>
 </div>
 
-<div class="chart-tooltip" id="chartTooltip"></div>
-<div class="sankey-hover-card" id="sankeyHoverCard" aria-hidden="true"></div>
-<div class="toast" id="toast"></div>
+<!-- Functional Layer: Liquid Glass Floating Popovers & Toast -->
+<div class="chart-tooltip glass" id="chartTooltip" role="tooltip"></div>
+<div class="sankey-hover-card glass" id="sankeyHoverCard" aria-hidden="true"></div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 window.MONOGRAPH_CONFIG = {"ticker":"TSLA","exchange":"NASDAQ: TSLA","companyZh":"特斯拉","companyEn":"Tesla, Inc.","pageTitle":"特斯拉 (TSLA) 十年财报全景深度研究 · FY16–FY2026 | 王安安研究","metaDesc":"特斯拉 (TSLA) FY16Q1 — FY26Q3 全量财报全景深度分析与复利模型","sidebarTitle":"TSLA 特斯拉","sidebarSub":"FY16–FY2026 · 43 期财报全景研究台","sourceBadge":"SEC 核验","periodLabel":"FY16Q1 — FY26Q3","shortSpan":"FY16–FY2026","currencySymbol":"$","epsSymbol":"$","unitLabel":"$B / M","seg1Label":"汽车核心业务","seg2Label":"储能与服务生态","marginMilestone":20,"bd2Title":"核心业务板块拆解","bd3Title":"关键盈利比率指标","sidebarKpis":[{"k":"10年累计营收","v":"$520.91B"},{"k":"FY2026 毛利率","v":"19.3%","color":"var(--mui-palette-primary-main)"},{"k":"FY2026 营利率","v":"3.3%","color":"var(--mui-palette-secondary-main)"}],"hero":{"eraTag":"跨周期四纪元 · FY16–FY2026","endDate":"43 期全量审计 · 截止 2026-09-30","title":"特斯拉 Tesla (TSLA) 近十年 43 季度财报全景中枢（FY2016 Q1–FY2026 Q3 · TTM $103.6B 破千亿 · 1,010 万辆交付）","prose":"FY2016 至 FY2026 共 43 期全量财报穿透显示：特斯拉（TSLA）年度总营收由 $7.00B 演进至 $103.57B（14.80×），最新财期综合毛利率 19.3%、营业利润率 3.3%、归母净利润 $3.22B。","theses":[{"lead":"10 年营收跨周期复利：","body":"由 FY2016 的 $7.00B 演进至 FY2026 的 $103.57B（+30.92% CAGR），累计创收 $520.91B。"},{"lead":"储能与服务生态结构驱动：","body":"最新财期贡献 $28.57B，综合毛利率 19.30%、营业利润率 3.30%。"},{"lead":"现金流与股东复利回报：","body":"最新归母净利 $3.22B，自由现金流 $3.30B，累计净利 $40.20B。"}]},"overviewLedger":[{"label":"跨周期累计总营收 (10Y)","sub":"FY2016 $7.00B → FY2026 $103.57B","val":"$520.91B","delta":"+30.92% CAGR","deltaType":"pos","focal":true},{"label":"最新财期营收 (FY2026)","sub":"储能与服务生态 $28.57B","val":"$103.57B","delta":"毛利率 19.3%","deltaType":"pos"},{"label":"营业利润与营利率 (FY2026)","sub":"累计归母净利 $40.20B","val":"$3.47B","delta":"OpM 3.3%","deltaType":"pos"},{"label":"归母净利润 (FY2026)","sub":"稀释 EPS $0.91","val":"$3.22B","delta":"NIM 3.1%","deltaType":"pos"},{"label":"自由现金流 (FY2026)","sub":"累计 FCF $25.98B","val":"$3.30B","delta":"转化率 103%","deltaType":"pos"}],"segmentKeys":[{"key":"auto_rev","label":"汽车业务","color":"#1976d2"},{"key":"energy_rev","label":"Megapack 储能","color":"#00897b"},{"key":"svc_rev","label":"超充与服务","color":"#7c3aed"}],"regionKeys":[],"grade":"B","gradeDelta":"◆ 周期/成长过渡 · 关注盈利拐点","gradeSummary":"基于 FY2016–FY2026 真实审计财报量化评分：营收 10 年复合增速 +30.9%，最新毛利率 19.3%、营业利润率 3.3%，综合质量评级 B。","subscores":[{"dim":"营收复利","name":"10 年营收 CAGR","val":"+30.9% ($7.00B→$103.57B)","g":"A"},{"dim":"毛利定价","name":"FY2026 综合毛利率","val":"19.30%","g":"C"},{"dim":"经营杠杆","name":"FY2026 营业利润率","val":"3.30% ($3.47B)","g":"C"},{"dim":"归母盈利","name":"FY2026 归母净利率","val":"3.10% ($3.22B)","g":"C"},{"dim":"现金质量","name":"自由现金流 FCF","val":"$3.30B (103% NI)","g":"A"},{"dim":"结构升级","name":"储能与服务生态占比","val":"27.6% ($28.57B)","g":"B"}],"radar":{"axes":["毛利定价","结构占比","营业利润率","FCF 质量","净利转化"],"legend":"MUI 蓝 FY2026 · 翡翠青 FY21 · 灰蓝 FY16","series":[{"name":"FY16","vals":[26,15,15,15,15],"color":"#64748b","fillOp":0.12,"sw":1.5},{"name":"FY21","vals":[29,15,42,47,43],"color":"#00897b","fillOp":0.15,"sw":2},{"name":"FY2026","vals":[22,32,26,33,28],"color":"#0073E6","fillOp":0.22,"sw":2.4}],"noteHtml":"<strong>跨周期形态演进：</strong>对比 FY16、FY21 与 FY2026 五维经营剖面，直观追踪毛利定价权、储能与服务生态占比与自由现金流质量的长期变化。"},"pillars":[{"k":"01 · 规模与增长引擎","t":"储能与服务生态驱动跨周期扩张","m":"$7.00B → $103.57B","body":"<strong>01 · 规模与增长引擎：</strong>跨周期累计创造总营收 $520.91B，由 FY2016 的 $7.00B 增长至 FY2026 的 $103.57B；核心引擎 储能与服务生态 最新贡献 $28.57B。"},{"k":"02 · 毛利与定价壁垒","t":"综合毛利率韧性与产品组合升级","m":"22.8% → 19.3%","body":"<strong>02 · 毛利与定价壁垒：</strong>最新财期综合毛利率录得 19.30%（对比起点 FY2016 的 22.80%），印证定价权与成本结构壁垒。"},{"k":"03 · 经营杠杆效率","t":"营业利润率中枢与费用纪律","m":"OpM 3.3% · 净利 $3.22B","body":"<strong>03 · 经营杠杆效率：</strong>最新财期实现营业利润 $3.47B（营业利润率 3.30%），累计归母净利润达 $40.20B。"},{"k":"04 · 现金流与资本配置","t":"自由现金流创造力与股东回报","m":"累计 FCF $25.98B","body":"<strong>04 · 现金流与资本配置：</strong>最新财期自由现金流 $3.30B（累计 $25.98B），持续支撑高回报研发投入、派息与回购复利。"}],"ch4Sub":"累计营收 $520.91B · 最新 FCF $3.30B","simDefaults":{"principal":100000,"years":10,"cagr":22,"boost":true,"boostRate":2},"simPresets":{"cons":14.3,"base":22,"bull":24},"simAnchorHtml":"<strong>历史锚点：</strong>FY2016 至 FY2026 营收复合增速 <strong>+30.92%</strong>，最新营业利润率 <strong>3.3%</strong>。","bullPoints":[{"k":"01 · 长期复利增长","v":"+30.92% 跨周期 CAGR"},{"k":"02 · 储能与服务生态","v":"最新贡献 $28.57B"},{"k":"03 · 盈利能力壁垒","v":"GM 19.3% · OpM 3.3%"},{"k":"04 · 现金流底盘","v":"最新 FCF $3.30B"}],"riskPoints":[{"k":"01 · 行业与需求周期","v":"宏观景气与库存波动"},{"k":"02 · 竞争格局演进","v":"份额争夺与定价权考验"},{"k":"03 · 资本开支与投入","v":"阶段性压制 FCF 转化"},{"k":"04 · 估值安全边际","v":"防范高预期倍数回撤"}],"eras":[{"id":"era1","qJump":"FY18Q3","badge":"ERA 1 · FY16–FY18","title":"Model 3 炼狱与盈利破局","desc":"并购 SolarCity、熬过 FY17 -$1.96B 巨亏与 18Q2 现金 $2.24B 生死线，18Q3 Model 3 放量实现 +$312M GAAP 盈利与 $1.07B FCF 逆转。","foot":"代表季：FY18Q3 →"},{"id":"era2","qJump":"FY20Q4","badge":"ERA 2 · FY19–FY21","title":"上海超级工厂与 S&P 500","desc":"19Q3 开启永续 GAAP 盈利，上海工厂神速投产，FY20 完成 5 拆 1、交付 50 万入选标普 500，FY21 狂飙 +71% 至 $53.8B。","foot":"代表季：FY20Q4 →"},{"id":"era3","qJump":"FY22Q1","badge":"ERA 3 · FY22–FY24","title":"29% 毛利巅峰与储能起飞","desc":"22Q1 创 29.1% 毛利与 19.2% 营利历史峰值（FY22 净利 $12.6B），23–24 年以价换量守住 180 万规模，储能暴增至 31.4 GWh。","foot":"代表季：FY22Q1 →"},{"id":"era4","qJump":"FY26Q3","badge":"ERA 4 · FY25–FY26","title":"破千亿 TTM 与物理 AI 落地","desc":"26Q3 TTM 首破千亿（$103.6B）、累计交付破 1,020 万、储能 50.2 GWh、现金 $45.45B；Cybercab 奥斯汀落地、FSD 破 174 万订阅。","foot":"代表季：FY26Q3 →"}],"cases":[{"tag":"PROFITABILITY PEAK","title":"经营巅峰检验：FY2022 盈利质量与规模跃迁","bodyHtml":"<strong>营收与利润峰值：</strong>FY2022 录得总营收 <strong>$81.46B</strong>，营业利润 <strong>$13.66B</strong>（营利率 16.8%），归母净利润 <strong>$12.56B</strong>；单季营收峰值出现在 <strong>FY26Q2</strong>（$28.24B）。","footHtml":"跨周期验证：对比起点 FY2016（营收 $7.00B），核心盈利中枢完成系统性抬升。"},{"tag":"MARGIN & CASH DISCIPLINE","title":"利润率护城河与现金流转化：FY22Q1 结构复盘","bodyHtml":"<strong>利润率标杆：</strong>FY22Q1 录得周期高点毛利率 <strong>29.1%</strong>；最新财期 FY2026 核心引擎 储能与服务生态 贡献 <strong>$28.57B</strong>，自由现金流 <strong>$3.30B</strong>。","footHtml":"投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。"}],"wbSummary":"特斯拉（TSLA）跨周期基本面核验：周期/成长过渡 · 关注盈利拐点，建议结合 24 项定性清单逐项复核护城河与估值安全边际。","wbPresetChecked":[1,2,3,4,5,7,9,10,11,12,13,14,15,16,17,19,21,22],"wbPresetFlagged":[18,20,23],"wbNotes":{"2":"最新财期 FY2026 营收 $103.57B，核心引擎 储能与服务生态 贡献 $28.57B（占比 27.6%）。","21":"最新财期 OCF $18.71B、FCF $3.30B，跨周期财务底座与现金流转化需结合资本开支节奏审视。","23":"FY2026 综合毛利率 19.30%、营业利润率 3.30%、净利率 3.10%。"},"secMethodologyHtml":"<strong>会计口径与核验说明：</strong>会计口径核验 会计口径与数据核验说明： 1）全部 43 个季度（FY2016 Q1 – FY2026 Q3，覆盖完整 10 个 10-K 财年 + 2026 前三季；FY26 Q4 将于 2027 年 1 月披露）均直接采自 Tesla, Inc. (CIK: 0001318605) 向美国 SEC 提交的 Form 8-K Exhibit 99.1（季报与交付公告）及 Form 10-K/10-Q XBRL 原始报表，全部 10 个完整财年（FY2016–FY2025）营收、毛利、营业利润、归属普通股股东净利润与经营现金流均与经审计 10-K 精确对账（FY19–25 零误差，FY16–18 千美元四舍五入差异 ≤$1M） ；2） 两次拆股复权（15×）： 特斯拉于 2020 年 8 月实施 1 拆 5 、2022 年 8 月实施 1 拆 3 （累","secFilings":[{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828026066738/exhibit9914.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828026049213/exhibit991.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828026026551/exhibit991.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828026003837/exhibit991.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828025045861/exhibit991.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828025035738/exhibit991.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828025002993/exhibit991.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828024043432/exhibit.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000162828024032603/exhibit.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000095017024007073/tsla-ex99_1.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000156459023005959/tsla-ex991_99.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000156459023000799/tsla-ex991_127.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000156459022034639/tsla-ex991_89.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000156459022014917/tsla-ex991_151.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000156459022002476/tsla-ex991_209.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000156459021037953/tsla-ex991_89.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000156459021002645/tsla-ex991_99.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000156459020047108/tsla-ex991_57.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000156459019037581/tsla-ex991_154.htm"},{"form":"EDGAR","period":"TSLA","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1318605/000156459018024902/tsla-ex991_6.htm"}],"quarters":[{"id":"FY16Q1","fy":2016,"q":1,"end":"2016-03-31","era":"era1","rev":1147,"cos":895,"gm":252,"rd":182,"sga":318,"op_inc":-248,"ni":-282,"eps":-0.14,"ocf":-250,"capex":217,"fcf":-467,"buy":null,"div":null,"gm_pct":22,"opm_pct":-21.6,"nim_pct":-24.6,"yoy_rev":null,"tag_zh":"Model 3 发布引爆预订狂潮 · Model X 爬坡初期","hl_zh":"单季交付 14,810 辆，营收 $1.15B，毛利率 22.0%；Model 3 发布引发全球超 37 万预订，但 Model X 早期爬坡与研发投入导致营业亏损 -$248M。","auto_rev":1026,"energy_rev":23,"svc_rev":98,"seg1":1026,"seg2":23},{"id":"FY16Q2","fy":2016,"q":2,"end":"2016-06-30","era":"era1","rev":1270,"cos":995,"gm":275,"rd":34,"sga":27,"op_inc":-238,"ni":-293,"eps":-0.14,"ocf":150,"capex":295,"fcf":-145,"buy":null,"div":null,"gm_pct":21.7,"opm_pct":-18.7,"nim_pct":-23.1,"yoy_rev":null,"tag_zh":"签署 SolarCity 并购协议 · 现金储备增至 $3.25B","hl_zh":"单季交付 14,402 辆、营收 $1.27B；完成增发将现金储备推升至 $3.25B，并宣布收购 SolarCity 构建垂直整合清洁能源版图。","auto_rev":1182,"energy_rev":4,"svc_rev":84,"seg1":1182,"seg2":4},{"id":"FY16Q3","fy":2016,"q":3,"end":"2016-09-30","era":"era1","rev":2298,"cos":1662,"gm":637,"rd":40,"sga":40,"op_inc":86,"ni":22,"eps":0.01,"ocf":424,"capex":248,"fcf":176,"buy":null,"div":null,"gm_pct":27.7,"opm_pct":3.7,"nim_pct":1,"yoy_rev":null,"tag_zh":"罕见实现单季 GAAP 盈利 (+$22M) · 交付飙至 2.48 万","hl_zh":"交付量环比飙升 72% 至 24,821 辆，营收几乎翻倍至 $2.30B，毛利率跃升至 27.7%，录得 SolarCity 并表前罕见单季 GAAP 盈利 +$22M 与 +$176M 自由现金流。","auto_rev":2149,"energy_rev":23,"svc_rev":126,"seg1":2149,"seg2":23},{"id":"FY16Q4","fy":2016,"q":4,"end":"2016-12-31","era":"era1","rev":2285,"cos":1849,"gm":435,"rd":41,"sga":38,"op_inc":-267,"ni":-121,"eps":-0.05,"ocf":-448,"capex":522,"fcf":-970,"buy":null,"div":null,"gm_pct":19,"opm_pct":-11.7,"nim_pct":-5.3,"yoy_rev":null,"tag_zh":"SolarCity 正式并表 · FY16 营收首破 $7.0B","hl_zh":"11 月完成 SolarCity 收购并表，储能与太阳能营收跃升至 $131M；全年交付 76,285 辆、营收 $7.00B，为 Gigafactory 1 与 Model 3 量产蓄力。","auto_rev":1994,"energy_rev":131,"svc_rev":159,"seg1":1994,"seg2":131},{"id":"FY17Q1","fy":2017,"q":1,"end":"2017-03-31","era":"era1","rev":2696,"cos":2028,"gm":668,"rd":322,"sga":603,"op_inc":-258,"ni":-330,"eps":-0.14,"ocf":-70,"capex":553,"fcf":-623,"buy":null,"div":null,"gm_pct":24.8,"opm_pct":-9.6,"nim_pct":-12.2,"yoy_rev":135,"tag_zh":"Model S/X 创纪录交付 · Model 3 投产前最后冲刺","hl_zh":"单季交付 25,051 辆（+69% YoY），营收 $2.70B（+135% YoY），现金达 $4.01B；但 Model 3 产线重资本开支（$553M）与研发投入令单季净亏 -$330M。","auto_rev":2290,"energy_rev":214,"svc_rev":193,"seg1":2290,"seg2":214},{"id":"FY17Q2","fy":2017,"q":2,"end":"2017-06-30","era":"era1","rev":2790,"cos":2123,"gm":667,"rd":370,"sga":538,"op_inc":-241,"ni":-336,"eps":-0.14,"ocf":-200,"capex":959,"fcf":-1159,"buy":null,"div":null,"gm_pct":23.9,"opm_pct":-8.6,"nim_pct":-12,"yoy_rev":119.7,"tag_zh":"Model 3 启动首批下线 · 单季 CapEx 飙至 $959M","hl_zh":"营收 $2.79B（+120% YoY），7 月正式交付首批 Model 3；但超级工厂与弗里蒙特产线狂砸 $959M 资本开支，单季 FCF 流出 -$1.16B。","auto_rev":2287,"energy_rev":287,"svc_rev":216,"seg1":2287,"seg2":287},{"id":"FY17Q3","fy":2017,"q":3,"end":"2017-09-30","era":"era1","rev":2985,"cos":2536,"gm":449,"rd":332,"sga":653,"op_inc":-535,"ni":-619,"eps":-0.25,"ocf":-301,"capex":1116,"fcf":-1417,"buy":null,"div":null,"gm_pct":15,"opm_pct":-17.9,"nim_pct":-20.7,"yoy_rev":29.9,"tag_zh":"Model 3 陷入“产能地狱” · 单季净亏 -$619M","hl_zh":"Model 3 电池模组产线遭遇严重瓶颈，单季仅交付 222 辆（总交付 26,137 辆）；毛利率骤降至 15.0%，CapEx 飙至 $1.12B、FCF 流出 -$1.42B。","auto_rev":2363,"energy_rev":318,"svc_rev":304,"seg1":2363,"seg2":318},{"id":"FY17Q4","fy":2017,"q":4,"end":"2017-12-31","era":"era1","rev":3288,"cos":2849,"gm":439,"rd":355,"sga":682,"op_inc":-598,"ni":-675,"eps":-0.27,"ocf":510,"capex":787,"fcf":-277,"buy":null,"div":null,"gm_pct":13.4,"opm_pct":-18.2,"nim_pct":-20.5,"yoy_rev":43.9,"tag_zh":"毛利率探底 13.4% · FY17 全年亏损 -$1.96B 创峰值","hl_zh":"单季营收首次破 $3.29B，交付 29,967 辆（含 1,542 辆 Model 3）；但产能爬坡阵痛将毛利率压至 13.4%、营业利润率 -18.2%，全年净亏 -$1.96B 创历史峰值。","auto_rev":2702,"energy_rev":298,"svc_rev":288,"seg1":2702,"seg2":298},{"id":"FY18Q1","fy":2018,"q":1,"end":"2018-03-31","era":"era1","rev":3409,"cos":2952,"gm":457,"rd":367,"sga":686,"op_inc":-597,"ni":-710,"eps":-0.28,"ocf":-398,"capex":656,"fcf":-1054,"buy":null,"div":null,"gm_pct":13.4,"opm_pct":-17.5,"nim_pct":-20.8,"yoy_rev":26.4,"tag_zh":"Model 3 爬坡至 8,182 辆 · 南澳 129MWh 储能交付","hl_zh":"交付 29,997 辆、营收 $3.41B，储能装机随南澳 129 MWh 项目确认暴增至 0.37 GWh；但现金降至 $2.67B，市场空头质疑流动性达到顶峰。","auto_rev":2735,"energy_rev":410,"svc_rev":263,"seg1":2735,"seg2":410},{"id":"FY18Q2","fy":2018,"q":2,"end":"2018-06-30","era":"era1","rev":4002,"cos":3383,"gm":619,"rd":386,"sga":751,"op_inc":-621,"ni":-718,"eps":-0.28,"ocf":-130,"capex":610,"fcf":-740,"buy":null,"div":null,"gm_pct":15.5,"opm_pct":-15.5,"nim_pct":-17.9,"yoy_rev":43.4,"tag_zh":"周产 5,000 辆 Model 3 破局 · 现金触底 $2.24B","hl_zh":"6 月底在“帐篷产线”极限突围达成周产 5,000 辆 Model 3 里程碑，单季交付升至 40,768 辆（$4.00B 营收）；当季现金 $2.24B 成为黎明前最暗时刻。","auto_rev":3358,"energy_rev":374,"svc_rev":270,"seg1":3358,"seg2":374},{"id":"FY18Q3","fy":2018,"q":3,"end":"2018-09-30","era":"era1","rev":6824,"cos":5301,"gm":1524,"rd":351,"sga":730,"op_inc":417,"ni":312,"eps":0.12,"ocf":1391,"capex":325,"fcf":1066,"buy":null,"div":null,"gm_pct":22.3,"opm_pct":6.1,"nim_pct":4.6,"yoy_rev":128.6,"tag_zh":"史诗级盈利拐点：Model 3 毛利破 20% · FCF 破十亿","hl_zh":"交付翻倍至 83,775 辆（Model 3 达 56,065 辆），营收暴涨至 $6.82B（+129% YoY），毛利率飙升至 22.3%，GAAP 净利 +$312M、FCF 首次破十亿达 +$1.07B！","auto_rev":6099,"energy_rev":399,"svc_rev":326,"seg1":6099,"seg2":399},{"id":"FY18Q4","fy":2018,"q":4,"end":"2018-12-31","era":"era1","rev":7226,"cos":5783,"gm":1443,"rd":356,"sga":667,"op_inc":414,"ni":139,"eps":0.05,"ocf":1235,"capex":280,"fcf":955,"buy":null,"div":null,"gm_pct":20,"opm_pct":5.7,"nim_pct":1.9,"yoy_rev":119.8,"tag_zh":"连续盈利收官 FY18 · 营收翻倍至 $21.5B","hl_zh":"单季交付 90,966 辆、营收 $7.23B，连续两季 GAAP 盈利（+$139M）与近十亿 FCF（+$955M）；FY18 营收飙升 +83% 至 $21.46B，全年 FCF 首次转正。","auto_rev":6323,"energy_rev":371,"svc_rev":531,"seg1":6323,"seg2":371},{"id":"FY19Q1","fy":2019,"q":1,"end":"2019-03-31","era":"era2","rev":4541,"cos":3975,"gm":566,"rd":340,"sga":704,"op_inc":-522,"ni":-702,"eps":-0.27,"ocf":-640,"capex":250,"fcf":-890,"buy":null,"div":null,"gm_pct":12.5,"opm_pct":-11.5,"nim_pct":-15.5,"yoy_rev":33.2,"tag_zh":"首批出海物流承压 · 盈利短暂回撤现金降至 $2.20B","hl_zh":"Model 3 首次大规模运往欧亚导致在途库存激增，交付回落至 63,019 辆、营收 $4.54B，毛利率跌至 12.5% 录得 -$702M 净亏，现金再度探底 $2.20B。","auto_rev":3724,"energy_rev":324,"svc_rev":493,"seg1":3724,"seg2":324},{"id":"FY19Q2","fy":2019,"q":2,"end":"2019-06-30","era":"era2","rev":6350,"cos":5429,"gm":921,"rd":324,"sga":647,"op_inc":-167,"ni":-408,"eps":-0.15,"ocf":864,"capex":250,"fcf":614,"buy":null,"div":null,"gm_pct":14.5,"opm_pct":-2.6,"nim_pct":-6.4,"yoy_rev":58.7,"tag_zh":"交付创纪录 9.54 万 · $2.4B 融资补血稳固底盘","hl_zh":"单季交付飙升至创纪录 95,356 辆、营收 $6.35B，FCF 迅速转正 +$614M；完成可转债与增发将现金储备翻倍拉升至 $4.96B，上海超级工厂神速施工。","auto_rev":5376,"energy_rev":369,"svc_rev":605,"seg1":5376,"seg2":369},{"id":"FY19Q3","fy":2019,"q":3,"end":"2019-09-30","era":"era2","rev":6303,"cos":5112,"gm":1191,"rd":334,"sga":596,"op_inc":261,"ni":143,"eps":0.05,"ocf":756,"capex":385,"fcf":371,"buy":null,"div":null,"gm_pct":18.9,"opm_pct":4.1,"nim_pct":2.3,"yoy_rev":-7.6,"tag_zh":"上海超级工厂试产 · 永续 GAAP 盈利纪元开启","hl_zh":"营收 $6.30B 虽环比持平，但费用剧降与制造效率跃升推动毛利率跳升至 18.9%、GAAP 净利意外转正 +$143M——自此开启连续 29+ 季不间断盈利纪录！","auto_rev":5353,"energy_rev":402,"svc_rev":548,"seg1":5353,"seg2":402},{"id":"FY19Q4","fy":2019,"q":4,"end":"2019-12-31","era":"era2","rev":7384,"cos":5993,"gm":1391,"rd":345,"sga":699,"op_inc":359,"ni":105,"eps":0.04,"ocf":1425,"capex":412,"fcf":1013,"buy":null,"div":null,"gm_pct":18.8,"opm_pct":4.9,"nim_pct":1.4,"yoy_rev":2.2,"tag_zh":"上海工厂破土一年即交付 · FCF 破十亿 ($1.01B)","hl_zh":"交付首破 11 万辆（112,095 辆）、营收 $7.38B，现金飙至 $6.27B；上海超级工厂从动工到交付仅用不到一年，重塑特斯拉全球成本曲线。","auto_rev":6368,"energy_rev":436,"svc_rev":580,"seg1":6368,"seg2":436},{"id":"FY20Q1","fy":2020,"q":1,"end":"2020-03-31","era":"era2","rev":5985,"cos":4751,"gm":1234,"rd":324,"sga":627,"op_inc":283,"ni":16,"eps":0.01,"ocf":-440,"capex":455,"fcf":-895,"buy":null,"div":null,"gm_pct":20.6,"opm_pct":4.7,"nim_pct":0.3,"yoy_rev":31.8,"tag_zh":"疫情突袭下 Model Y 提前交付 · 保持 GAAP 盈利","hl_zh":"尽管 3 月末弗里蒙特工厂因疫情停产，Model Y 提前 6 个月开启交付，营收仍增 +31.8% 至 $5.99B、毛利率跃至 20.6%，力保 GAAP 盈利 +$16M。","auto_rev":5132,"energy_rev":293,"svc_rev":560,"seg1":5132,"seg2":293},{"id":"FY20Q2","fy":2020,"q":2,"end":"2020-06-30","era":"era2","rev":6036,"cos":4769,"gm":1267,"rd":279,"sga":661,"op_inc":327,"ni":104,"eps":0.03,"ocf":964,"capex":546,"fcf":418,"buy":null,"div":null,"gm_pct":21,"opm_pct":5.4,"nim_pct":1.7,"yoy_rev":-4.9,"tag_zh":"连续四季盈利获 S&P 500 门票 · 现金破 $8.6B","hl_zh":"弗里蒙特停工半季下依靠上海工厂稳住 90,891 辆交付与 $6.04B 营收，碳积分 $428M 助力连续第四季 GAAP 盈利（+$104M），正式满足标普 500 纳入资格！","auto_rev":5179,"energy_rev":370,"svc_rev":487,"seg1":5179,"seg2":370},{"id":"FY20Q3","fy":2020,"q":3,"end":"2020-09-30","era":"era2","rev":8771,"cos":6708,"gm":2063,"rd":366,"sga":888,"op_inc":809,"ni":331,"eps":0.09,"ocf":2400,"capex":1005,"fcf":1395,"buy":null,"div":null,"gm_pct":23.5,"opm_pct":9.2,"nim_pct":3.8,"yoy_rev":39.2,"tag_zh":"5 拆 1 拆股落地 · 营业利润率首破 9% 创纪录","hl_zh":"完成 5 拆 1 拆股，单季交付暴涨至 139,593 辆、营收 $8.77B（+39.2%），毛利率跃至 23.5%、营业利润 $809M（9.2% 营利率），现金储备飙至 $14.53B。","auto_rev":7611,"energy_rev":579,"svc_rev":581,"seg1":7611,"seg2":579},{"id":"FY20Q4","fy":2020,"q":4,"end":"2020-12-31","era":"era2","rev":10744,"cos":8678,"gm":2066,"rd":522,"sga":969,"op_inc":575,"ni":270,"eps":0.08,"ocf":3019,"capex":1151,"fcf":1868,"buy":null,"div":null,"gm_pct":19.2,"opm_pct":5.4,"nim_pct":2.5,"yoy_rev":45.5,"tag_zh":"正式纳入 S&P 500 · 首个全年盈利与 50 万辆交付","hl_zh":"12 月正式入选标普 500 指数；单季营收首破百亿达 $10.74B、交付 180,570 辆，现金飙至 $19.38B；FY20 全年交付 499,550 辆并实现史上首次全年 GAAP 盈利（+$721M）！","auto_rev":9314,"energy_rev":752,"svc_rev":678,"seg1":9314,"seg2":752},{"id":"FY21Q1","fy":2021,"q":1,"end":"2021-03-31","era":"era2","rev":10389,"cos":8174,"gm":2215,"rd":666,"sga":1056,"op_inc":594,"ni":438,"eps":0.13,"ocf":1641,"capex":1348,"fcf":293,"buy":null,"div":null,"gm_pct":21.3,"opm_pct":5.7,"nim_pct":4.2,"yoy_rev":73.6,"tag_zh":"上海 Model Y 放量 · 单季净利首破 $4.38B 门槛","hl_zh":"交付 184,800 辆（+109% YoY），营收 $10.39B（+73.6%），毛利率 21.3%，单季净利 $438M（复权 EPS $0.13）；期内购入 $1.5B 比特币。","auto_rev":9002,"energy_rev":494,"svc_rev":893,"seg1":9002,"seg2":494},{"id":"FY21Q2","fy":2021,"q":2,"end":"2021-06-30","era":"era2","rev":11958,"cos":9074,"gm":2884,"rd":576,"sga":973,"op_inc":1312,"ni":1142,"eps":0.34,"ocf":2124,"capex":1505,"fcf":619,"buy":null,"div":null,"gm_pct":24.1,"opm_pct":11,"nim_pct":9.6,"yoy_rev":98.1,"tag_zh":"史上首破单季十亿净利 ($1.14B) · 营业利润率破 11%","hl_zh":"单季交付首破 20 万（201,250 辆），营收近翻倍至 $11.96B（+98.1%），毛利率跃至 24.1%，史上首次实现单季十亿美元级 GAAP 净利润（$1.14B）！","auto_rev":10206,"energy_rev":801,"svc_rev":951,"seg1":10206,"seg2":801},{"id":"FY21Q3","fy":2021,"q":3,"end":"2021-09-30","era":"era2","rev":13757,"cos":10097,"gm":3660,"rd":611,"sga":994,"op_inc":2004,"ni":1618,"eps":0.48,"ocf":3147,"capex":1819,"fcf":1328,"buy":null,"div":null,"gm_pct":26.6,"opm_pct":14.6,"nim_pct":11.8,"yoy_rev":56.8,"tag_zh":"全球缺芯潮中逆势飙升 · 毛利率破 26.6% 营利率 14.6%","hl_zh":"在传统车企因芯片短缺大面积停产之际，特斯拉自研固件改写芯片逆势交付 241,300 辆，营收 $13.76B，毛利率飙升至 26.6%、营业利润首次破 $2B（14.6%）！","auto_rev":12057,"energy_rev":806,"svc_rev":894,"seg1":12057,"seg2":806},{"id":"FY21Q4","fy":2021,"q":4,"end":"2021-12-31","era":"era2","rev":17719,"cos":12872,"gm":4847,"rd":740,"sga":1494,"op_inc":2613,"ni":2321,"eps":0.68,"ocf":4585,"capex":1810,"fcf":2775,"buy":null,"div":null,"gm_pct":27.4,"opm_pct":14.7,"nim_pct":13.1,"yoy_rev":64.9,"tag_zh":"万亿市值俱乐部 · FY21 暴涨 +71% 至 $53.8B","hl_zh":"交付飙至 308,600 辆，营收 $17.72B（+64.9%），毛利率 27.4%、单季 FCF 达 $2.78B；FY21 全年营收大涨 +70.7% 至 $53.82B、净利飙至 $5.52B。","auto_rev":15967,"energy_rev":688,"svc_rev":1064,"seg1":15967,"seg2":688},{"id":"FY22Q1","fy":2022,"q":1,"end":"2022-03-31","era":"era3","rev":18756,"cos":13296,"gm":5460,"rd":865,"sga":992,"op_inc":3603,"ni":3318,"eps":0.95,"ocf":3995,"capex":1767,"fcf":2228,"buy":null,"div":null,"gm_pct":29.1,"opm_pct":19.2,"nim_pct":17.7,"yoy_rev":80.5,"tag_zh":"历史利润率巅峰：29.1% 毛利率 & 19.2% 营业利润率","hl_zh":"营收 $18.76B（+80.5%），供不应求叠加强定价权推动综合毛利率飙至 29.1%（汽车毛利 32.9%）、营业利润率 19.2%（$3.60B），柏林与德州超级工厂同步开业！","auto_rev":16861,"energy_rev":616,"svc_rev":1279,"seg1":16861,"seg2":616},{"id":"FY22Q2","fy":2022,"q":2,"end":"2022-06-30","era":"era3","rev":16934,"cos":12700,"gm":4234,"rd":667,"sga":961,"op_inc":2464,"ni":2259,"eps":0.65,"ocf":2351,"capex":1730,"fcf":621,"buy":null,"div":null,"gm_pct":25,"opm_pct":14.6,"nim_pct":13.3,"yoy_rev":41.6,"tag_zh":"上海疫情封控短期扰动 · 仍录得 25.0% 毛利率","hl_zh":"上海超级工厂停产扰动令交付短暂回落至 254,695 辆、营收 $16.93B，但仍守住 25.0% 毛利率与 $2.26B 净利；期间变现 75% 比特币持仓补充现金。","auto_rev":14602,"energy_rev":866,"svc_rev":1466,"seg1":14602,"seg2":866},{"id":"FY22Q3","fy":2022,"q":3,"end":"2022-09-30","era":"era3","rev":21454,"cos":16072,"gm":5382,"rd":733,"sga":961,"op_inc":3688,"ni":3292,"eps":0.95,"ocf":5100,"capex":1803,"fcf":3297,"buy":null,"div":null,"gm_pct":25.1,"opm_pct":17.2,"nim_pct":15.3,"yoy_rev":55.9,"tag_zh":"3 拆 1 拆股落地 · 营收首破 $21.5B、FCF 创 $3.30B","hl_zh":"完成 3 拆 1 拆股（累计 15× 拆股），交付强力反弹至 343,830 辆，营收首破两百亿达 $21.45B（+55.9%），营业利润 $3.69B（17.2%），单季 FCF 达 $3.30B。","auto_rev":18692,"energy_rev":1117,"svc_rev":1645,"seg1":18692,"seg2":1117},{"id":"FY22Q4","fy":2022,"q":4,"end":"2022-12-31","era":"era3","rev":24318,"cos":18541,"gm":5777,"rd":810,"sga":1032,"op_inc":3901,"ni":3687,"eps":1.07,"ocf":3278,"capex":1858,"fcf":1420,"buy":null,"div":null,"gm_pct":23.8,"opm_pct":16,"nim_pct":15.2,"yoy_rev":37.2,"tag_zh":"FY22 盈利巅峰收官：营收 $81.5B、营业利润 $13.7B","hl_zh":"交付首破 40 万（405,278 辆）、营收 $24.32B，单季营业利润 $3.90B 创历史峰值；FY22 全年营收 $81.46B（+51.4%）、营业利润 $13.66B（16.8%）、FCF $7.57B。","auto_rev":21307,"energy_rev":1310,"svc_rev":1701,"seg1":21307,"seg2":1310},{"id":"FY23Q1","fy":2023,"q":1,"end":"2023-03-31","era":"era3","rev":23329,"cos":18818,"gm":4511,"rd":771,"sga":1076,"op_inc":2664,"ni":2513,"eps":0.73,"ocf":2513,"capex":2072,"fcf":441,"buy":null,"div":null,"gm_pct":19.3,"opm_pct":11.4,"nim_pct":10.8,"yoy_rev":24.4,"tag_zh":"全球激进降价换量 · 毛利率跌破 20% 至 19.3%","hl_zh":"高利率环境下启动全球大幅降价以保销量与份额，交付升至 422,875 辆（+36.4%）、营收 $23.33B，但综合毛利率由 23.8% 骤降至 19.3%，储能放量至 3.89 GWh。","auto_rev":19963,"energy_rev":1529,"svc_rev":1837,"seg1":19963,"seg2":1529},{"id":"FY23Q2","fy":2023,"q":2,"end":"2023-06-30","era":"era3","rev":24927,"cos":20394,"gm":4533,"rd":943,"sga":1191,"op_inc":2399,"ni":2703,"eps":0.78,"ocf":3065,"capex":2060,"fcf":1005,"buy":null,"div":null,"gm_pct":18.2,"opm_pct":9.6,"nim_pct":10.8,"yoy_rev":47.2,"tag_zh":"Model Y 登顶全球最畅销车型 · 研发首近 $1B","hl_zh":"交付攀至 466,140 辆（+83.0% YoY）、营收 $24.93B，Model Y 荣膺全球最畅销单一车型；持续降价压低营业利润率至 9.6%，同期加速 AI 训练算力研发。","auto_rev":21268,"energy_rev":1509,"svc_rev":2150,"seg1":21268,"seg2":1509},{"id":"FY23Q3","fy":2023,"q":3,"end":"2023-09-30","era":"era3","rev":23350,"cos":19172,"gm":4178,"rd":1161,"sga":1253,"op_inc":1764,"ni":1853,"eps":0.53,"ocf":3308,"capex":2460,"fcf":848,"buy":null,"div":null,"gm_pct":17.9,"opm_pct":7.6,"nim_pct":7.9,"yoy_rev":8.8,"tag_zh":"产线升级叠加 AI 研发破十亿 · 营利率探至 7.6%","hl_zh":"弗里蒙特/上海产线升级令交付微降至 435,059 辆（营收 $23.35B）；研发费首破十亿（$1.16B）全力投向 FSD v12 与 Cybertruck，营业利润率降至 7.6%。","auto_rev":19625,"energy_rev":1559,"svc_rev":2166,"seg1":19625,"seg2":1559},{"id":"FY23Q4","fy":2023,"q":4,"end":"2023-12-31","era":"era3","rev":25167,"cos":20729,"gm":4438,"rd":1094,"sga":1280,"op_inc":2064,"ni":7928,"eps":2.27,"ocf":4370,"capex":2306,"fcf":2064,"buy":null,"div":null,"gm_pct":17.6,"opm_pct":8.2,"nim_pct":31.5,"yoy_rev":3.5,"tag_zh":"Cybertruck 开启交付 · $5.9B 递延税释放推高净利至 $7.9B","hl_zh":"Cybertruck 正式交付，单季交付 484,507 辆、营收 $25.17B；一次性释放 $5.9B 递延所得税估值备抵令 GAAP 净利达 $7.93B（FY23 净利 $15.0B），全年交付 181 万辆。","auto_rev":21563,"energy_rev":1438,"svc_rev":2166,"seg1":21563,"seg2":1438},{"id":"FY24Q1","fy":2024,"q":1,"end":"2024-03-31","era":"era3","rev":21301,"cos":17605,"gm":3696,"rd":1151,"sga":1374,"op_inc":1171,"ni":1390,"eps":0.41,"ocf":242,"capex":2777,"fcf":-2535,"buy":null,"div":null,"gm_pct":17.4,"opm_pct":5.5,"nim_pct":6.5,"yoy_rev":-8.7,"tag_zh":"销量 4 年首现同比下滑 · AI CapEx 飙升致 FCF -$2.54B","hl_zh":"红海航运扰动与柏林工厂纵火令交付骤降至 386,810 辆（-8.5% YoY）、营收 $21.30B；库存积压叠加 $2.78B AI 基础设施 CapEx 致单季 FCF 罕见转负 -$2.54B。","auto_rev":17378,"energy_rev":1635,"svc_rev":2288,"seg1":17378,"seg2":1635},{"id":"FY24Q2","fy":2024,"q":2,"end":"2024-06-30","era":"era3","rev":25500,"cos":20922,"gm":4578,"rd":1074,"sga":1277,"op_inc":1605,"ni":1400,"eps":0.4,"ocf":3612,"capex":2272,"fcf":1340,"buy":null,"div":null,"gm_pct":18,"opm_pct":6.3,"nim_pct":5.5,"yoy_rev":2.3,"tag_zh":"储能装机井喷 9.4 GWh · 碳积分创纪录 $890M","hl_zh":"储能装机暴涨至 9.4 GWh（储能营收 $3.01B、毛利 30.5%！），叠加创纪录 $890M 监管积分与裁员重组后，营收反弹至 $25.50B、现金破 $30.7B。","auto_rev":19878,"energy_rev":3014,"svc_rev":2608,"seg1":19878,"seg2":3014},{"id":"FY24Q3","fy":2024,"q":3,"end":"2024-09-30","era":"era3","rev":25182,"cos":20185,"gm":4997,"rd":1039,"sga":1186,"op_inc":2717,"ni":2173,"eps":0.62,"ocf":6255,"capex":3513,"fcf":2742,"buy":null,"div":null,"gm_pct":19.8,"opm_pct":10.8,"nim_pct":8.6,"yoy_rev":7.8,"tag_zh":"单车成本降至历史新低 · 营业利润率强劲反弹至 10.8%","hl_zh":"单车销售成本降至历史最低约 $35,100，储能毛利保持 30.5% 高位，推动综合毛利率反弹至 19.8%、营业利润 $2.72B（10.8% 营利率），单季 FCF 达 $2.74B！","auto_rev":20016,"energy_rev":2376,"svc_rev":2790,"seg1":20016,"seg2":2376},{"id":"FY24Q4","fy":2024,"q":4,"end":"2024-12-31","era":"era3","rev":25707,"cos":21528,"gm":4179,"rd":1276,"sga":1313,"op_inc":1583,"ni":2128,"eps":0.6,"ocf":4814,"capex":2780,"fcf":2034,"buy":null,"div":null,"gm_pct":16.3,"opm_pct":6.2,"nim_pct":8.3,"yoy_rev":2.1,"tag_zh":"储能破 11 GWh · FY24 营收 $97.7B · Cortex AI 集群落地","hl_zh":"交付 495,570 辆、储能再破纪录 11.0 GWh（全年 31.4 GWh 翻倍），现金飙至 $36.56B；全年营收 $97.69B，AI CapEx 达 $11.34B 建成德州 Cortex 训练集群。","auto_rev":19798,"energy_rev":3061,"svc_rev":2848,"seg1":19798,"seg2":3061},{"id":"FY25Q1","fy":2025,"q":1,"end":"2025-03-31","era":"era4","rev":19335,"cos":16182,"gm":3153,"rd":1409,"sga":1251,"op_inc":399,"ni":409,"eps":0.12,"ocf":2156,"capex":1492,"fcf":664,"buy":null,"div":null,"gm_pct":16.3,"opm_pct":2.1,"nim_pct":2.1,"yoy_rev":-9.2,"tag_zh":"全球四大工厂同步切换焕新版 Model Y · 交付低谷","hl_zh":"全球四大整车厂同步停线切换焕新版 Model Y，令交付降至 336,681 辆、营收 $19.34B（-9.2%）；但储能维持 10.4 GWh 稳健放量、现金稳守 $37.0B。","auto_rev":13967,"energy_rev":2730,"svc_rev":2638,"seg1":13967,"seg2":2730},{"id":"FY25Q2","fy":2025,"q":2,"end":"2025-06-30","era":"era4","rev":22496,"cos":18618,"gm":3878,"rd":1589,"sga":1366,"op_inc":923,"ni":1172,"eps":0.33,"ocf":2540,"capex":2394,"fcf":146,"buy":null,"div":null,"gm_pct":17.2,"opm_pct":4.1,"nim_pct":5.2,"yoy_rev":-11.8,"tag_zh":"奥斯汀 Robotaxi 试运营启幕 · 营收修复至 $22.5B","hl_zh":"6 月在奥斯汀正式启动无人监督 Robotaxi 付费试运营，标志着特斯拉从车企向物理 AI 平台跨越；焕新版 Model Y 爬坡推动营收回升至 $22.50B、毛利率修复至 17.2%。","auto_rev":16661,"energy_rev":2789,"svc_rev":3046,"seg1":16661,"seg2":2789},{"id":"FY25Q3","fy":2025,"q":3,"end":"2025-09-30","era":"era4","rev":28095,"cos":23041,"gm":5054,"rd":1630,"sga":1562,"op_inc":1624,"ni":1373,"eps":0.39,"ocf":6238,"capex":2248,"fcf":3990,"buy":null,"div":null,"gm_pct":18,"opm_pct":5.8,"nim_pct":4.9,"yoy_rev":11.6,"tag_zh":"创纪录 49.7 万交付与 $3.99B 历史峰值单季 FCF","hl_zh":"美国电动车税收抵免到期前需求井喷，创下 497,099 辆单季历史交付峰值与 $28.10B 营收，储能 12.5 GWh，单季自由现金流飙至 $3.99B 创历史新高，现金首破 $41.6B！","auto_rev":21205,"energy_rev":3415,"svc_rev":3475,"seg1":21205,"seg2":3415},{"id":"FY25Q4","fy":2025,"q":4,"end":"2025-12-31","era":"era4","rev":24901,"cos":19892,"gm":5009,"rd":1783,"sga":1655,"op_inc":1409,"ni":840,"eps":0.24,"ocf":3813,"capex":2393,"fcf":1420,"buy":null,"div":null,"gm_pct":20.1,"opm_pct":5.7,"nim_pct":3.4,"yoy_rev":-3.1,"tag_zh":"综合毛利率重破 20.1% · 储能单季 14.2 GWh 创峰值","hl_zh":"上海 Megafactory 全面发力推动储能单季飙至 14.2 GWh（全年 46.7 GWh），综合毛利率自 2022 年来首次重破 20%（20.1%）；现金攀至 $44.06B。","auto_rev":17693,"energy_rev":3837,"svc_rev":3371,"seg1":17693,"seg2":3837},{"id":"FY26Q1","fy":2026,"q":1,"end":"2026-03-31","era":"era4","rev":22387,"cos":17667,"gm":4720,"rd":1946,"sga":1833,"op_inc":941,"ni":477,"eps":0.13,"ocf":3937,"capex":2493,"fcf":1444,"buy":null,"div":null,"gm_pct":21.1,"opm_pct":4.2,"nim_pct":2.1,"yoy_rev":15.8,"tag_zh":"毛利率飙至 21.1%（储能 39.5%）· $2B 投资 xAI","hl_zh":"营收 $22.39B（+15.8% YoY），综合毛利率跃升至三年半新高 21.1%（汽车 21.1%、储能高达 39.5%！）；同期完成 $20 亿 xAI/SpaceX 战略股权投资，现金升至 $44.74B。","auto_rev":16234,"energy_rev":2408,"svc_rev":3745,"seg1":16234,"seg2":2408},{"id":"FY26Q2","fy":2026,"q":2,"end":"2026-06-30","era":"era4","rev":28236,"cos":23485,"gm":4751,"rd":2371,"sga":1982,"op_inc":398,"ni":1114,"eps":0.32,"ocf":4697,"capex":5789,"fcf":-1092,"buy":null,"div":null,"gm_pct":16.8,"opm_pct":1.4,"nim_pct":3.9,"yoy_rev":25.5,"tag_zh":"单季营收创历史新高 $28.24B · AI CapEx 狂砸 $5.79B","hl_zh":"交付强力回升 +25% 至 480,126 辆，推动单季营收创历史新高 $28.24B（+25.5%），服务营收飙升 +50.4% 至 $4.58B；Cortex/Austin Fab 推升 CapEx 暴增至 $5.79B，SpaceX 股权公允收益 +$1.01B 助净利达 $1.11B。","auto_rev":20516,"energy_rev":3139,"svc_rev":4581,"seg1":20516,"seg2":3139},{"id":"FY26Q3","fy":2026,"q":3,"end":"2026-09-30","era":"era4","rev":28046,"cos":22552,"gm":5494,"rd":2761,"sga":2015,"op_inc":718,"ni":787,"eps":0.22,"ocf":6263,"capex":4732,"fcf":1531,"buy":null,"div":null,"gm_pct":19.6,"opm_pct":2.6,"nim_pct":2.8,"yoy_rev":-0.2,"tag_zh":"TTM 首破千亿 ($103.6B) · Cybercab 落地 · $45.4B 现金峰值","hl_zh":"单季营收 $28.05B 助 TTM 首破千亿美元（$103.57B）！交付 486,532 辆（历史累计破 1,020 万），综合毛利重返 19.6%（储能 33.1%、服务 15.9%），活跃 FSD 订阅飙至 174 万（+67%）；Cybercab 奥斯汀落地、FSD 获批欧洲 9 国、Semi 量产线与德州 Megafactory 投产，研发破 $2.76B 仍创 $1.53B FCF 与 $45.45B 历史现金峰值！","auto_rev":20560,"energy_rev":2881,"svc_rev":4605,"seg1":20560,"seg2":2881}],"annuals":[{"id":"FY2016","fy":2016,"short":"FY16","is_ttm":false,"end":"","rev":7000,"cos":5401,"gm":1599,"rd":297,"sga":423,"op_inc":-667,"ni":-674,"eps":-0.32,"ocf":-124,"capex":1282,"fcf":-1406,"buy":null,"div":null,"gm_pct":22.8,"opm_pct":-9.5,"nim_pct":-9.6,"yoy_rev":null,"tag_zh":"","hl_zh":"","auto_rev":6351,"energy_rev":181,"svc_rev":467,"seg1":6351,"seg2":648},{"id":"FY2017","fy":2017,"short":"FY17","is_ttm":false,"end":"","rev":11759,"cos":9536,"gm":2223,"rd":1379,"sga":2476,"op_inc":-1632,"ni":-1960,"eps":-0.8,"ocf":-61,"capex":3415,"fcf":-3476,"buy":null,"div":null,"gm_pct":18.9,"opm_pct":-13.9,"nim_pct":-16.7,"yoy_rev":68,"tag_zh":"","hl_zh":"","auto_rev":9642,"energy_rev":1117,"svc_rev":1001,"seg1":9642,"seg2":2118},{"id":"FY2018","fy":2018,"short":"FY18","is_ttm":false,"end":"","rev":21461,"cos":17418,"gm":4043,"rd":1460,"sga":2834,"op_inc":-387,"ni":-977,"eps":-0.39,"ocf":2098,"capex":1871,"fcf":227,"buy":null,"div":null,"gm_pct":18.8,"opm_pct":-1.8,"nim_pct":-4.6,"yoy_rev":82.5,"tag_zh":"","hl_zh":"","auto_rev":18515,"energy_rev":1554,"svc_rev":1390,"seg1":18515,"seg2":2944},{"id":"FY2019","fy":2019,"short":"FY19","is_ttm":false,"end":"","rev":24578,"cos":20509,"gm":4069,"rd":1343,"sga":2646,"op_inc":-69,"ni":-862,"eps":-0.33,"ocf":2405,"capex":1297,"fcf":1108,"buy":null,"div":null,"gm_pct":16.6,"opm_pct":-0.3,"nim_pct":-3.5,"yoy_rev":14.5,"tag_zh":"","hl_zh":"","auto_rev":20821,"energy_rev":1531,"svc_rev":2226,"seg1":20821,"seg2":3757},{"id":"FY2020","fy":2020,"short":"FY20","is_ttm":false,"end":"","rev":31536,"cos":24906,"gm":6630,"rd":1491,"sga":3145,"op_inc":1994,"ni":721,"eps":0.21,"ocf":5943,"capex":3157,"fcf":2786,"buy":null,"div":null,"gm_pct":21,"opm_pct":6.3,"nim_pct":2.3,"yoy_rev":28.3,"tag_zh":"","hl_zh":"","auto_rev":27236,"energy_rev":1994,"svc_rev":2306,"seg1":27236,"seg2":4300},{"id":"FY2021","fy":2021,"short":"FY21","is_ttm":false,"end":"","rev":53823,"cos":40217,"gm":13606,"rd":2593,"sga":4517,"op_inc":6523,"ni":5519,"eps":1.63,"ocf":11497,"capex":6482,"fcf":5015,"buy":null,"div":null,"gm_pct":25.3,"opm_pct":12.1,"nim_pct":10.3,"yoy_rev":70.7,"tag_zh":"","hl_zh":"","auto_rev":47232,"energy_rev":2789,"svc_rev":3802,"seg1":47232,"seg2":6591},{"id":"FY2022","fy":2022,"short":"FY22","is_ttm":false,"end":"","rev":81462,"cos":60609,"gm":20853,"rd":3075,"sga":3946,"op_inc":13656,"ni":12556,"eps":3.62,"ocf":14724,"capex":7158,"fcf":7566,"buy":null,"div":null,"gm_pct":25.6,"opm_pct":16.8,"nim_pct":15.4,"yoy_rev":51.4,"tag_zh":"","hl_zh":"","auto_rev":71462,"energy_rev":3909,"svc_rev":6091,"seg1":71462,"seg2":10000},{"id":"FY2023","fy":2023,"short":"FY23","is_ttm":false,"end":"","rev":96773,"cos":79113,"gm":17660,"rd":3969,"sga":4800,"op_inc":8891,"ni":14997,"eps":4.31,"ocf":13256,"capex":8898,"fcf":4358,"buy":null,"div":null,"gm_pct":18.2,"opm_pct":9.2,"nim_pct":15.5,"yoy_rev":18.8,"tag_zh":"","hl_zh":"","auto_rev":82419,"energy_rev":6035,"svc_rev":8319,"seg1":82419,"seg2":14354},{"id":"FY2024","fy":2024,"short":"FY24","is_ttm":false,"end":"","rev":97690,"cos":80240,"gm":17450,"rd":4540,"sga":5150,"op_inc":7076,"ni":7091,"eps":2.03,"ocf":14923,"capex":11342,"fcf":3581,"buy":null,"div":null,"gm_pct":17.9,"opm_pct":7.2,"nim_pct":7.3,"yoy_rev":0.9,"tag_zh":"","hl_zh":"","auto_rev":77070,"energy_rev":10086,"svc_rev":10534,"seg1":77070,"seg2":20620},{"id":"FY2025","fy":2025,"short":"FY25","is_ttm":false,"end":"","rev":94827,"cos":77733,"gm":17094,"rd":6411,"sga":5834,"op_inc":4355,"ni":3794,"eps":1.08,"ocf":14747,"capex":8527,"fcf":6220,"buy":null,"div":null,"gm_pct":18,"opm_pct":4.6,"nim_pct":4,"yoy_rev":-2.9,"tag_zh":"","hl_zh":"","auto_rev":69526,"energy_rev":12771,"svc_rev":12530,"seg1":69526,"seg2":25301},{"id":"FY2026","fy":2026,"short":"FY2026","is_ttm":true,"end":"","rev":103570,"cos":83596,"gm":19974,"rd":8861,"sga":7485,"op_inc":3466,"ni":3218,"eps":0.91,"ocf":18710,"capex":15407,"fcf":3303,"buy":null,"div":null,"gm_pct":19.3,"opm_pct":3.3,"nim_pct":3.1,"yoy_rev":9.2,"tag_zh":"","hl_zh":"","auto_rev":75003,"energy_rev":12265,"svc_rev":16302,"seg1":75003,"seg2":28567}]};
 </script>
-<script src="../assets/mui-monograph-engine.js"></script>
+<script src="../assets/apple-monograph-engine.js"></script>
 </body>
 </html>

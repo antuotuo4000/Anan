@@ -1,434 +1,494 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-mui-color-scheme="light" data-theme="light">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>MSFT · 微软十年四十季财务专论（FY2017 Q1 – FY2026 Q4） | 王安安数据中心</title>
   <meta name="description" content="微软 Microsoft Corp. (NASDAQ: MSFT) 近十年 40 季度 SEC EDGAR 核验财报全景专论：累计营收 $1.91T、FY26 营收 $331.84B、营业利润率 46.78%。" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007aff'/%3E%3Cpath d='M9 22V10h3.5l3.5 7 3.5-7H23v12h-2.8v-7.4L17 21h-2l-3.2-6.4V22H9z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../assets/site-header.css" />
-  <link rel="stylesheet" href="../assets/report-sidebar.css" />
-  <link rel="stylesheet" href="../assets/mui-monograph.css" />
+  <link rel="stylesheet" href="../assets/apple-monograph.css" />
   <script src="../assets/reports-catalog.js"></script>
 </head>
 <body>
-<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
 
 <header id="anan-site-header" class="mui-appbar" data-page-type="report"></header>
 <script src="../assets/site-header.js"></script>
 
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-<div class="docs-shell">
-  <aside class="mui-sidebar" id="muiSidebar" aria-label="研报导航侧边栏">
-    <div class="sidebar-series-card">
-      <div class="co-side-nav" id="companySubfolderHub"></div>
-    </div>
-
-    <div class="sidebar-card">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <div class="sidebar-title">Microsoft (MSFT)</div>
-        <span class="era-tag" style="font-size:10.5px; padding:2px 8px;">SEC 核验</span>
+<div class="apple-shell">
+  <!-- Wide-viewport Liquid Glass Sidebar (macOS >= 900px, collapsible, <= 2 levels) -->
+  <aside class="apple-sidebar glass" id="muiSidebar" aria-label="微软公司财报专论导航">
+    <div class="sb-identity">
+      <div class="sb-company">
+        <span>微软公司</span>
+        <span class="sb-ticker-tag">NASDAQ: MSFT</span>
       </div>
-      <div class="sidebar-sub">近十年 40 季度财报全景研究台（FY2017 Q1 – FY2026 Q4）</div>
-      <div class="sidebar-kpis">
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">十年累计营收</span><span class="sidebar-kpi-v">$1.91T</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 营业利润率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-primary-main);">46.78%</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">十年累计 FCF</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-secondary-main);">$540.53B</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">巴菲特 24 条核查</span><span class="sidebar-kpi-v" id="sideWbCount">21 / 24</span></div>
+      <div class="sb-subtitle">近十年 40 季度财报全景研究台（FY2017 Q1 – FY2026 Q4）</div>
+      <div class="sb-metrics">
+        <div class="sb-metric-row"><span class="sb-metric-k">十年累计营收</span><span class="sb-metric-v">$1.91T</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">FY26 营业利润率</span><span class="sb-metric-v is-accent">46.78%</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">十年累计 FCF</span><span class="sb-metric-v is-pos">$540.53B</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">巴菲特 24 条</span><span class="sb-metric-v" id="sideWbCount">21 / 24</span></div>
       </div>
     </div>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">章节目录 · ON THIS PAGE</div>
-      <ul class="side-nav-list" id="sideNavList">
-        <li><button class="side-nav-btn active" onclick="jumpTo('sec-00', this)" type="button"><span class="side-nav-idx">00</span>核心摘要与审计总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-01', this)" type="button"><span class="side-nav-idx">01</span>营收盈利曲线与桑基图</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-02', this)" type="button"><span class="side-nav-idx">02</span>五维质量评分与支柱</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-03', this)" type="button"><span class="side-nav-idx">03</span>10 年年度财报总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-04', this)" type="button"><span class="side-nav-idx">04</span>复利推演与多空博弈</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-05', this)" type="button"><span class="side-nav-idx">05</span>十年四纪元演进史</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-06', this)" type="button"><span class="side-nav-idx">06</span>巴菲特 24 条核查清单</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-07', this)" type="button"><span class="side-nav-idx">07</span>SEC EDGAR 原件索引</button></li>
+    <nav aria-label="章节导航">
+      <div class="sb-section-head"><span>专论章节</span><span>8 节</span></div>
+      <ul class="sb-nav" id="sideNavList">
+        <li>
+          <button class="side-nav-btn active" data-sec="sec-00" aria-current="location" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>核心摘要与审计总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-01" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+            <span>盈利曲线与桑基图</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-02" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>五维质量评分与支柱</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-03" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+            <span>十年与 40 季财报总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-04" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+            <span>复利推演与多空博弈</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-05" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span>四纪元与案例复盘</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-06" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>巴菲特 24 条核查清单</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-07" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span>SEC EDGAR 原件索引</span>
+          </button>
+        </li>
       </ul>
-    </div>
+    </nav>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">外观与导出 · TOOLS</div>
-      <div class="side-theme-group" id="sideThemeGroup">
-        <button class="side-theme-opt active" data-theme-set="light" type="button">☀ 浅色</button>
-        <button class="side-theme-opt" data-theme-set="dark" type="button">☾ 深色</button>
-      </div>
-      <div class="side-tool-grid">
-        <button class="side-tool-btn" id="sideBtnPrint" type="button">打印 / PDF</button>
-        <button class="side-tool-btn" id="sideBtnBrief" type="button">导出摘要</button>
-      </div>
+    <div class="sb-series">
+      <div class="co-side-nav" id="companySubfolderHub"></div>
     </div>
   </aside>
 
-  <main class="page-shell">
-    <!-- Chapter 00: Unified Hero Module (Masthead + Hero 7:5 + Audited Ledger) -->
-    <section class="section hero-module" id="sec-00">
-      <div class="masthead">
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-primary">NASDAQ: MSFT</span>
-          <span class="masthead-chip masthead-chip-neutral">期刊专论双栏研究台</span>
-          <span class="masthead-chip masthead-chip-success">SEC EDGAR 十年全量审计</span>
-        </div>
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-period"><span class="masthead-chip-label">周期</span>FY2017 Q1 — FY2026 Q4</span>
-          <span class="masthead-chip masthead-chip-neutral">40 季 · 10 年度视角</span>
-          <button class="btn-text" id="btnResetOverview" type="button" style="display:none;">↺ 返回十年全景</button>
-        </div>
+  <main class="apple-main">
+    <!-- Functional Layer: Sticky Liquid Glass Toolbar -->
+    <div class="apple-toolbar glass" role="toolbar" aria-label="专论工具栏">
+      <div class="toolbar-left">
+        <button class="btn btn-icon" id="btnToggleSidebar" type="button" aria-label="展开或收起侧边栏" aria-expanded="true" title="展开或收起侧边栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <span class="toolbar-status" id="toolbarPeriodStatus">十年全景 · FY17–FY26</span>
+        <button class="btn btn-plain btn-sm" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景总账</button>
       </div>
+      <div class="toolbar-right">
+        <button class="btn btn-tinted btn-sm" id="btnPrint" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>打印 / PDF</span>
+        </button>
+        <button class="btn btn-prominent btn-sm" id="btnOpenBrief" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>导出晨报</span>
+        </button>
+      </div>
+    </div>
 
+    <!-- Section 0: Executive Summary & Inset Grouped Audited Ledger -->
+    <section class="section" id="sec-00">
       <div class="hero-grid">
-        <div class="card">
-          <div class="eyebrow">
-            <span>MONOGRAPH · MSFT</span>
-            <span class="era-tag" id="heroEraTag">十年四纪元 · FY2017–FY2026</span>
-            <span id="heroEndDate">40 季度累计审计 · 截止 2026-06-30</span>
+        <article class="surface">
+          <div class="hero-eyebrow">
+            <span class="hero-tag" id="heroEraTag">十年四纪元 · FY2017–FY2026</span>
+            <span class="hero-date" id="heroEndDate">40 季度累计审计 · 截止 2026-06-30</span>
           </div>
           <h1 class="hero-title" id="heroTitle">从 Windows 授权到全球企业级云与 AI 操作系统</h1>
           <p class="hero-prose" id="heroProse">FY2017 至 FY2026 整整 40 个季度，微软累计创收 $1.91T、自由现金流 $540.53B，云与服务收入占比由 FY17 的 33.9% 跃升至 FY26 的 80.5%。智能云与 Microsoft 365 双引擎驱动年度营收增长 3.44× 至 $331.84B，FY26 营业利润率高达 46.78%。</p>
-          <div class="thesis-inline">
-            <div class="thesis-head">核心投资论点 · THREE COMPOUNDING ENGINES</div>
-          <div class="thesis-item">
-            <div class="thesis-idx">01</div>
-            <div><strong>云与服务结构性跃迁：</strong>云与服务年收入由 $32.76B 飙升至 $267.14B（8.2×），占总营收超八成。</div>
+          <div class="thesis-list">
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </span>
+              <div><strong>云与服务结构性跃迁：</strong>云与服务年收入由 $32.76B 飙升至 $267.14B（8.2×），占总营收超八成。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+              </span>
+              <div><strong>企业级软件超高经营杠杆：</strong>营业利润率由 FY17 的 30.06% 大幅抬升至 FY26 的 46.78%，归母净利突破 $133.75B。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/></svg>
+              </span>
+              <div><strong>AI 资本开支与股东回报并举：</strong>十年累计回购 $205.29B、派息 $180.25B，同时以 $182.94B 经营现金流支撑 AI 算力基建。</div>
+            </div>
           </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">02</div>
-            <div><strong>企业级软件超高经营杠杆：</strong>营业利润率由 FY17 的 30.06% 大幅抬升至 FY26 的 46.78%，归母净利突破 $133.75B。</div>
-          </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">03</div>
-            <div><strong>AI 资本开支与股东回报并举：</strong>十年累计回购 $205.29B、派息 $180.25B，同时以 $182.94B 经营现金流支撑 AI 算力基建。</div>
-          </div>
-          </div>
-        </div>
+        </article>
 
-        <div class="ledger-card">
-          <div class="ledger-head">
-            <span id="ledgerHeadLeft">AUDITED LEDGER</span>
-            <span id="ledgerHeadRight">FY17–FY26 (40Q)</span>
+        <div class="list" aria-label="核心审计总账">
+          <div class="list-head">
+            <span class="list-head-title" id="ledgerHeadLeft">审计总账 · Audited Ledger</span>
+            <span class="list-head-meta" id="ledgerHeadRight">FY17–FY26 (40Q)</span>
           </div>
           <div id="ledgerBody"></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 01: Revenue & Margin Trajectory + 4 Breakdowns + Sankey -->
+    <!-- Section 1: Interactive Financial Charts, Breakdowns & 5-Stage Sankey -->
     <section class="section" id="sec-01">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">01</span>
-          <h2 class="sec-title">40 季度营收结构与盈利跃迁曲线</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">营收盈利曲线与利润流向</h2>
+          <p class="sec-sub">覆盖 FY17–FY26 共 10 个财年、40 个完整季度，点击任意周期实时穿透利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击柱体或曲线节点即可切换该财期全景明细</div>
+        <span class="sec-meta">SEC EDGAR · Form 10-K / 10-Q</span>
       </div>
 
-      <div class="card" style="margin-bottom:16px;">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title" id="ch1Title">营收结构与盈利曲线</h3>
-            <div class="chart-note" id="ch1Note">悬停或点击节点切换财期</div>
+      <div class="period-nav" id="monographPeriodStrip"></div>
+
+      <div class="surface">
+        <div class="chart-controls">
+          <div class="segmented" id="ch1GranGroup" role="group" aria-label="时间粒度">
+            <button class="seg-btn active" data-gran="annual" aria-pressed="true" type="button">10 年年度</button>
+            <button class="seg-btn" data-gran="q-recent" aria-pressed="false" type="button">近 20 季 (FY22–FY26)</button>
+            <button class="seg-btn" data-gran="q-early" aria-pressed="false" type="button">前 20 季 (FY17–FY21)</button>
           </div>
-          <div class="chart-controls">
-            <div class="tab-group" id="ch1GranGroup" role="tablist" aria-label="图表周期切换">
-              <button class="tab-btn active" data-gran="annual" type="button">年度 (10期)</button>
-              <button class="tab-btn" data-gran="q-recent" type="button">近20季</button>
-              <button class="tab-btn" data-gran="q-early" type="button">前20季</button>
-            </div>
-            <div class="tab-group">
-              <button class="tab-btn" id="ch1TabRev" type="button">营收结构（软件产品 vs 云与服务）</button>
-              <button class="tab-btn active" id="ch1TabMargin" type="button">盈利曲线（毛利 / 营利 / 净利率）</button>
-            </div>
+          <div class="segmented" id="ch1ViewGroup" role="tablist" aria-label="指标视图">
+            <button class="seg-btn active" data-view="margin" role="tab" aria-selected="true" type="button">三率趋势</button>
+            <button class="seg-btn" data-view="rev" role="tab" aria-selected="false" type="button">营收结构</button>
+            <button class="seg-btn" data-view="cash" role="tab" aria-selected="false" type="button">现金流与回报</button>
           </div>
         </div>
-        <div class="mobile-scroll-hint">← 左右滑动查看完整图表 · 点击节点切换财期 →</div>
-        <div class="svg-box" id="ch1Chart"></div>
+        <h3 class="card-title" id="ch1Title" style="margin-bottom:10px;">FY2017 – FY2026 年度毛利率、营业利润率与净利率走势 (%)</h3>
+        <div id="ch1Chart"></div>
+        <div class="chart-footnote" id="ch1Note"></div>
       </div>
 
-      <div class="breakdowns-grid" id="ch1Breakdowns">
-        <div class="card" id="bdPnl"></div>
-        <div class="card" id="bdProducts"></div>
-        <div class="card" id="bdRegions"></div>
-        <div class="card" id="bdCash"></div>
+      <div class="bd-grid">
+        <div class="bd-card" id="bdPnl"></div>
+        <div class="bd-card" id="bdProducts"></div>
+        <div class="bd-card" id="bdRegions"></div>
+        <div class="bd-card" id="bdCash"></div>
       </div>
 
-      <!-- Full-Width 5-Stage Income Statement Sankey Dashboard -->
-      <div class="sankey-panel" style="margin-top:16px;">
-        <div class="sankey-panel-hd">
-          <h2 class="sankey-panel-title" id="sankeyTitle">收入细分与利润流向拆解</h2>
-          <span class="sankey-panel-hint">悬停流向或节点聚焦高亮并查看拆解 · 点击锁定底部焦点</span>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title" id="sankeyTitle">收入细分与利润流向（FY2026）</h3>
+          <span class="card-caption" id="sankeyBadges"></span>
         </div>
-        <div class="sankey-panel-body">
-          <div class="sankey-legend-bar">
-            <div class="sankey-legend">
-              <span class="legend-item"><span class="legend-dot" style="background:#1976d2;"></span>收入来源</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#00897b;"></span>毛利 / 营业 / 归母净利润</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#d32f2f;"></span>成本、费用与税项</span>
-            </div>
-            <span class="rev-pill" id="sankeyRevPill">总营收</span>
-          </div>
-          <div class="mobile-scroll-hint">← 左右滑动查看 5 阶段利润流向 · 点击节点查看拆解 →</div>
-          <div class="svg-box" id="sankeyContainer"></div>
-        </div>
-        <div class="sankey-panel-ft">
-          <div id="sankeyHint">悬停任意节点查看细分流向拆解。</div>
-          <div class="sankey-ft-meta" id="sankeyBadges"></div>
-        </div>
+        <div class="sankey-wrap" id="sankeyContainer"></div>
+        <div class="sankey-hint" id="sankeyHint"></div>
       </div>
     </section>
 
-    <!-- Chapter 02: Five-Dimension Rating, Filterable Sub-Scores, Pillars & Radar -->
+    <!-- Section 2: 5-Dimension Quality Rating, Radar & 4 Pillars -->
     <section class="section" id="sec-02">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">02</span>
-          <h2 class="sec-title">五维质量评分、分项明细筛选与四大复利支柱</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">五维商业质量评级与四大支柱</h2>
+          <p class="sec-sub">从盈利、生态、现金转化、资本纪律与风险敞口五个维度衡量跨周期复利质地。</p>
         </div>
-        <div class="filter-pills" id="subscoreFilters">
-          <button class="pill-btn active" data-sf="all" type="button">全部 7 项</button>
-          <button class="pill-btn" data-sf="A" type="button">仅看 A 级优势</button>
-          <button class="pill-btn" data-sf="BC" type="button">关注 B / C 风险项</button>
+        <div class="segmented" id="subscoreFilters" role="group" aria-label="评级筛选">
+          <button class="seg-btn active" data-sf="all" aria-pressed="true" type="button">全部指标</button>
+          <button class="seg-btn" data-sf="A" aria-pressed="false" type="button">仅 A 级强项</button>
+          <button class="seg-btn" data-sf="BC" aria-pressed="false" type="button">B / C 级跟踪</button>
         </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="grade-summary-box">
+      <div class="rating-grid">
+        <div class="surface">
+          <div class="grade-banner">
+            <div class="grade-ring" aria-label="综合评级 A">A</div>
             <div>
-              <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--color-muted);">MSFT 十年基本面综合评级 · 最新财年基准</div>
-              <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
-                <span class="grade-big">A</span>
-                <span class="delta-pos" style="font-size:12.5px;">▲ 云计算与 AI 时代绝对标杆</span>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h3 class="card-title">综合商业质量评级</h3>
+                <span class="sig-pos">▲ 云计算与 AI 时代绝对标杆</span>
               </div>
+              <div class="grade-summary">企业级订阅黏性（A）、营业利润率（A）、AAA 信用与资产负债表（A）极强；需持续追踪 AI CapEx 折旧周期（B）。</div>
             </div>
-            <div style="font-size:12.5px; color:var(--color-muted); max-width:340px;">企业级订阅黏性（A）、营业利润率（A）、AAA 信用与资产负债表（A）极强；需持续追踪 AI CapEx 折旧周期（B）。</div>
           </div>
-          <div class="table-wrap" style="max-height:none;">
-            <table class="ed-table" id="subscoreTable"></table>
+          <div class="table-wrap">
+            <table class="apple-table" id="subscoreTable"></table>
           </div>
         </div>
 
-        <div class="card">
-          <div class="chart-header" style="margin-bottom:6px;">
-            <div>
-              <h3 class="chart-title">五维商业质量演进雷达</h3>
-              <div class="chart-note">MUI 蓝 FY26 · 翡翠青 FY21 · 灰蓝 FY17</div>
-            </div>
+        <div class="surface">
+          <div class="card-header">
+            <h3 class="card-title">五维质量形态演进</h3>
+            <span class="card-caption">FY17 · FY21 · FY26</span>
           </div>
-          <div class="svg-box" id="radarChart"></div>
-          <div class="card-muted" style="margin-top:10px; font-size:12.5px; color:var(--color-muted); line-height:1.58;"><strong>十年形态跃迁：</strong>从传统软件授权公司演进为全球企业数字化与 AI 云底座，云服务占比与营业利润率双双站上行业绝对巅峰。</div>
+          <div id="radarChart"></div>
+          <div class="sankey-hint" style="margin-top:12px;">
+            <strong>十年形态跃迁：</strong>从传统软件授权公司演进为全球企业数字化与 AI 云底座，云服务占比与营业利润率双双站上行业绝对巅峰。
+          </div>
         </div>
       </div>
 
-      <div class="pillar-tabs" id="pillarTabs"></div>
-      <div class="pillar-proof" id="pillarProof"></div>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title">四大核心复利支柱</h3>
+          <span class="card-caption">点击切换对应核心论据</span>
+        </div>
+        <div class="pillar-grid" id="pillarTabs"></div>
+        <div class="pillar-proof" id="pillarProof"></div>
+      </div>
     </section>
 
-    <!-- Chapter 03: 10Y Annual Table -->
+    <!-- Section 3: Sortable macOS Annual / Quarterly / Cash Flow Financial Ledger -->
     <section class="section" id="sec-03">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">03</span>
-          <h2 class="sec-title">10 年年度财报总账</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">十年与 40 季财报总账</h2>
+          <p class="sec-sub">支持点击表头排序与 CSV 导出；点击任意财年或财季行，立即联动切换全页视角。</p>
         </div>
-        <div class="sec-sub">点击任意行同步切换全页财期视角</div>
       </div>
 
-      <div class="card">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title">FY2017 Q1 — FY2026 Q4 年度汇总总账</h3>
-            <div class="chart-note">单位：$B · 全部数据核验自 SEC EDGAR 原始披露</div>
+      <div class="surface-flush">
+        <div class="list-head" style="flex-wrap:wrap; gap:10px;">
+          <div class="segmented" id="ch3TabGroup" role="tablist" aria-label="财务报表视图">
+            <button class="seg-btn active" data-ch3tab="annual" role="tab" aria-selected="true" type="button">年度利润表 (10Y)</button>
+            <button class="seg-btn" data-ch3tab="quarterly" role="tab" aria-selected="false" type="button">季度明细 (40Q)</button>
+            <button class="seg-btn" data-ch3tab="cashflow" role="tab" aria-selected="false" type="button">现金流与资本配置</button>
           </div>
-          <button class="btn-outline" id="btnToggleAnnual" type="button">收起年度表</button>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn btn-tinted btn-sm" id="btnExportCsv" type="button">导出 CSV</button>
+            <button class="btn btn-plain btn-sm" id="btnToggleAnnual" type="button">收起报表</button>
+          </div>
         </div>
-        <div class="table-wrap" id="annualTableWrap" style="max-height:none;">
-          <table class="ed-table clickable" id="annualTable"></table>
+        <div class="table-wrap" id="annualTableWrap">
+          <table class="apple-table" id="annualTable"></table>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 04: Cash Flow, Compounding Simulator & Bull/Risk -->
+    <!-- Section 4: Buyback Compounding Simulator & Bull vs Risk -->
     <section class="section" id="sec-04">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">04</span>
-          <h2 class="sec-title">现金流引擎、长期复利模拟与多空博弈</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">复利推演与多空博弈</h2>
+          <p class="sec-sub">十年累计 FCF $540.53B · 累计股东回报 $385.54B</p>
         </div>
-        <div class="sec-sub">十年累计 FCF $540.53B · 累计股东回报 $385.54B</div>
+        <div class="segmented" id="simPresets" role="group" aria-label="情景预设">
+          <button class="seg-btn" data-preset="cons" aria-pressed="false" type="button">保守 8.5%</button>
+          <button class="seg-btn active" data-preset="base" aria-pressed="true" type="button">基准 13.0%</button>
+          <button class="seg-btn" data-preset="bull" aria-pressed="false" type="button">乐观 16.5%</button>
+        </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="chart-header">
-            <div>
-              <h3 class="chart-title">盈利与资本回报复利推演曲线</h3>
-              <div class="chart-note">实线（MUI 蓝）= 含回购/派息再投资增益 (+1.5%/年) · 虚线（翡翠青）= 仅净利润内生</div>
+      <div class="surface">
+        <div class="sim-grid">
+          <div class="sim-ctrl-group">
+            <div class="slider-row">
+              <div class="slider-head"><span>初始投入本金</span><strong id="lblPrincipal">$100,000</strong></div>
+              <input class="apple-range" id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" aria-label="初始投入本金" />
             </div>
-            <div class="tab-group" id="simPresets">
-              <button class="tab-btn" data-preset="cons" type="button">保守 8.5%</button>
-              <button class="tab-btn active" data-preset="base" type="button">基准 13%</button>
-              <button class="tab-btn" data-preset="bull" type="button">乐观 16.5%</button>
+            <div class="slider-row">
+              <div class="slider-head"><span>长期持有年限</span><strong id="lblYears">10 年</strong></div>
+              <input class="apple-range" id="rngYears" type="range" min="3" max="20" step="1" value="10" aria-label="长期持有年限" />
             </div>
-          </div>
-          <div class="svg-box" id="simChart"></div>
-          <div class="sim-kpis" id="simKpis"></div>
-        </div>
-
-        <div class="card">
-          <h3 class="bd-title">参数控制台 <span>交互推演</span></h3>
-          <div class="sim-controls">
-            <div class="slider-group">
-              <label>初始投入本金 <span id="lblPrincipal">$100,000</span></label>
-              <input id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" />
+            <div class="slider-row">
+              <div class="slider-head"><span>内生净利润年化增速 (CAGR)</span><strong id="lblCagr">13.0%</strong></div>
+              <input class="apple-range" id="rngCagr" type="range" min="3" max="20" step="0.5" value="13" aria-label="内生净利润年化增速" />
             </div>
-            <div class="slider-group">
-              <label>复利持有年限 <span id="lblYears">10 年</span></label>
-              <input id="rngYears" type="range" min="3" max="20" step="1" value="10" />
-            </div>
-            <div class="slider-group">
-              <label>净利润年化增速 (CAGR) <span id="lblCagr">13%</span></label>
-              <input id="rngCagr" type="range" min="4" max="24" step="0.5" value="13" />
-            </div>
-            <label style="display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--color-ink); cursor:pointer;">
-              <input id="chkBoost" type="checkbox" checked style="accent-color:var(--color-accent); width:14px; height:14px;" />
-              叠加年均 1.5% 回购注销 / 股息再投资增益
+            <label class="switch-row" for="chkBoost">
+              <span>叠加回购缩股增厚（+1.5%/年）</span>
+              <input class="switch" id="chkBoost" type="checkbox" checked />
             </label>
-            <div class="card-muted" style="font-size:12px; color:var(--color-muted); line-height:1.58;"><strong>历史锚点：</strong>FY17–FY26 微软营业利润增长 5.35×，持续高 ROIC 复利叠加稳健股息回购。</div>
+            <div class="sankey-hint" style="margin-top:0;">
+              <strong>历史锚点：</strong>FY17–FY26 微软营业利润增长 5.35×，持续高 ROIC 复利叠加稳健股息回购。
+            </div>
+          </div>
+
+          <div>
+            <div id="simChart"></div>
+            <div class="sim-kpis" id="simKpis"></div>
           </div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-pos);">多头核心论点 · BULL CASE <span>护城河与期权</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 全球企业默认工作栈</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">M365 + Azure + GitHub 深度锁定</span></div>
-        <div class="kv-row"><span class="kv-k">02 · Copilot 席位 ARPU 扩张</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">存量数亿商用席位提价期权</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 45%+ 顶级营业利润率</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">超强现金流自我造血能力</span></div>
-        <div class="kv-row"><span class="kv-k">04 · AAA 级资产负债表</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">穿越周期的绝对安全垫</span></div>
+      <div class="bull-risk-grid">
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">多头核心看点</span>
+            <span class="sig-pos">▲ 复利驱动</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">全球企业默认工作栈</span><span class="list-row-secondary">M365 + Azure + GitHub 深度锁定</span></div>
+          <div class="list-row"><span class="list-row-primary">Copilot 席位 ARPU 扩张</span><span class="list-row-secondary">存量数亿商用席位提价期权</span></div>
+          <div class="list-row"><span class="list-row-primary">45%+ 顶级营业利润率</span><span class="list-row-secondary">超强现金流自我造血能力</span></div>
+          <div class="list-row"><span class="list-row-primary">AAA 级资产负债表</span><span class="list-row-secondary">穿越周期的绝对安全垫</span></div>
         </div>
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-neg);">关键风险监控 · CRITICAL RISKS <span>下行因子</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · AI 资本开支高企</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">FY26 CapEx $115.95B 折旧压力</span></div>
-        <div class="kv-row"><span class="kv-k">02 · AWS / GCP 云竞争</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">大模型算力价格战风险</span></div>
-        <div class="kv-row"><span class="kv-k">03 · OpenAI 合作与自研平衡</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">战略绑定与自主模型演进</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 欧美软件反垄断审查</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">云捆绑授权合规风险</span></div>
+
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">关键风险跟踪</span>
+            <span class="sig-neg">▼ 风险敞口</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">AI 资本开支高企</span><span class="list-row-secondary">FY26 CapEx $115.95B 折旧压力</span></div>
+          <div class="list-row"><span class="list-row-primary">AWS / GCP 云竞争</span><span class="list-row-secondary">大模型算力价格战风险</span></div>
+          <div class="list-row"><span class="list-row-primary">OpenAI 合作与自研平衡</span><span class="list-row-secondary">战略绑定与自主模型演进</span></div>
+          <div class="list-row"><span class="list-row-primary">欧美软件反垄断审查</span><span class="list-row-secondary">云捆绑授权合规风险</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 05: 4 Eras & 2 Case Studies -->
+    <!-- Section 5: Historical Eras & Case Studies -->
     <section class="section" id="sec-05">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">05</span>
-          <h2 class="sec-title">十年四纪元演进与两大财务案例深度复盘</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">四纪元与案例复盘</h2>
+          <p class="sec-sub">点击任一纪元卡片，直接跳转至该时代标志性财季查看完整利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击纪元卡片跳转标志性财期</div>
       </div>
 
-      <div class="grid-4" style="margin-bottom:16px;" id="eraCards"></div>
+      <div class="era-grid" id="eraCards"></div>
 
-      <div class="grid-2">
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 01</span><span>BUSINESS TRANSFORMATION</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">十年商业模式重构：云与服务占比从 34% 跃升至 80%+</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;">FY17 微软仍有 66% 收入依赖传统授权产品，至 FY26 云与服务收入达 <strong>$267.14B</strong>（占比 <strong>80.5%</strong>），实现可预测的经常性现金流复利。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">FY26 营业利润: <strong>$155.24B</strong> · 营利率: <strong style="color:var(--color-accent);">46.78%</strong></div>
-      </div>
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 02</span><span>CAPITAL INTENSITY</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">审视 AI 时代的资本开支：OCF 飙升 vs FCF 阶段性承压</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;">FY26 经营现金流跃升至 <strong>$182.94B</strong>，但为建设 GPU 数据中心投入 <strong>$115.95B</strong> CapEx，使当年 FCF 为 <strong>$66.99B</strong>。核心观察点在于未来 3 年 Azure AI 收入对折旧的回报率。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">投资纪律：同时跟踪 <strong>OCF 增速</strong> 与 <strong>Azure AI 商业化变现率</strong>。</div>
-      </div>
+      <div class="case-grid">
+        <article class="surface">
+          <div class="case-tag">BUSINESS TRANSFORMATION</div>
+          <h3 class="case-title">十年商业模式重构：云与服务占比从 34% 跃升至 80%+</h3>
+          <p class="case-body">FY17 微软仍有 66% 收入依赖传统授权产品，至 FY26 云与服务收入达 <strong>$267.14B</strong>（占比 <strong>80.5%</strong>），实现可预测的经常性现金流复利。</p>
+          <div class="case-foot">FY26 营业利润: <strong>$155.24B</strong> · 营利率: <strong style="color:var(--accent-text);">46.78%</strong></div>
+        </article>
+
+        <article class="surface">
+          <div class="case-tag">CAPITAL INTENSITY</div>
+          <h3 class="case-title">审视 AI 时代的资本开支：OCF 飙升 vs FCF 阶段性承压</h3>
+          <p class="case-body">FY26 经营现金流跃升至 <strong>$182.94B</strong>，但为建设 GPU 数据中心投入 <strong>$115.95B</strong> CapEx，使当年 FCF 为 <strong>$66.99B</strong>。核心观察点在于未来 3 年 Azure AI 收入对折旧的回报率。</p>
+          <div class="case-foot">投资纪律：同时跟踪 <strong>OCF 增速</strong> 与 <strong>Azure AI 商业化变现率</strong>。</div>
+        </article>
       </div>
     </section>
 
-    <!-- Chapter 06: Warren Buffett 24-Point Investment Checklist -->
+    <!-- Section 6: Buffett 24-Point Interactive Checklist -->
     <section class="section" id="sec-06">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">06</span>
-          <h2 class="sec-title">沃伦·巴菲特的投资检查清单（24 条交互核查表）</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">巴菲特 24 条价值核查清单</h2>
+          <p class="sec-sub">全球转换成本最深的 B2B 企业软件与云计算垄断生态；需持续跟踪大额 AI CapEx 的资本回报周期与大型并购纪律。</p>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <a class="btn-outline" href="./buffett_checklist.html" style="display:inline-flex; align-items:center; gap:4px; text-decoration:none;">原版清单 ↗</a>
-          <button class="btn-outline" id="btnCheckReset" type="button">MSFT 预置 (21/24)</button>
-          <button class="btn-outline" id="btnCheckAll" type="button">全部勾选</button>
-          <button class="btn-outline" id="btnCheckClear" type="button">清空勾选</button>
-        </div>
+        <span class="sig-pos" id="wbVerdictChip">21 / 24 已通过 · 3 项警示</span>
       </div>
-      <div class="card">
-        <div class="wb-summary-banner">
-          <div><strong>MSFT 微软公司 · 巴菲特清单评估：</strong>全球转换成本最深的 B2B 企业软件与云计算垄断生态；需持续跟踪大额 AI CapEx 的资本回报周期与大型并购纪律。</div>
-          <span class="era-tag" id="wbVerdictChip">21 / 24 已通过 · 3 项红旗警示</span>
-        </div>
-        <div class="check-bar-wrap" style="margin-bottom:14px;">
-          <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--color-ink);" id="checkScore">21 / 24 已通过</div>
-          <div class="check-track"><div class="check-fill" id="checkFill" style="width:87.5%;"></div></div>
-        </div>
-        <div class="wb-band-stats">
-          <div class="wb-band-chips" id="wbBandFilters">
-            <button class="pill-btn active" data-band="unchecked" type="button">未勾选</button>
-            <button class="pill-btn" data-band="all" type="button">全部 24 条</button>
-            <button class="pill-btn" data-band="business" type="button">商业模式 (1–9)</button>
-            <button class="pill-btn" data-band="management" type="button">管理层 (10–18)</button>
-            <button class="pill-btn" data-band="financials" type="button">财务状况 (19–24)</button>
-            <button class="pill-btn" data-band="flagged" type="button">红旗警示</button>
+
+      <div class="surface">
+        <div class="wb-summary-bar">
+          <div>
+            <strong style="font-size:1.0625rem;" id="checkScore">21 / 24 已通过</strong>
+            <span class="card-caption" style="margin-left:8px;">点击条目展开巴菲特原意 · 勾选状态自动本地保存</span>
           </div>
-          <div style="font-size:11.5px; color:var(--mui-palette-text-secondary);">点击左侧勾选通过 · 点击 ⚑ 标记红旗 · 点击条目展开巴菲特原意</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-tinted btn-sm" id="btnCheckReset" type="button">恢复预置</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckAll" type="button">全选</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckClear" type="button">清空</button>
+          </div>
         </div>
-        <div id="checkList"></div>
+        <div class="wb-meter"><div class="wb-meter-fill" id="checkFill" style="width:87.5%;"></div></div>
+
+        <div style="margin-top:14px;">
+          <div class="segmented" id="wbBandFilters" role="group" aria-label="核查筛选">
+            <button class="seg-btn active" data-band="unchecked" aria-pressed="true" type="button">仅看未通过/待核</button>
+            <button class="seg-btn" data-band="all" aria-pressed="false" type="button">全部 24 条</button>
+            <button class="seg-btn" data-band="business" aria-pressed="false" type="button">商业模式 (1–9)</button>
+            <button class="seg-btn" data-band="management" aria-pressed="false" type="button">管理层 (10–18)</button>
+            <button class="seg-btn" data-band="financials" aria-pressed="false" type="button">财务质量 (19–24)</button>
+            <button class="seg-btn" data-band="flagged" aria-pressed="false" type="button">红旗警示</button>
+          </div>
+        </div>
       </div>
+
+      <div id="checkList"></div>
     </section>
 
-    <!-- Chapter 07: SEC EDGAR -->
+    <!-- Section 7: Official Filings Index -->
     <section class="section" id="sec-07">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">07</span>
-          <h2 class="sec-title">SEC EDGAR 原始财报核验索引与会计口径说明</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">SEC EDGAR 原件索引与会计口径</h2>
+          <p class="sec-sub">直达 微软公司 (NASDAQ: MSFT) 共 4 份官方原始财报公告与核验文档。</p>
         </div>
-        <div class="sec-sub">4 份官方原始财报直链</div>
+        <span class="sec-meta">CIK 0000789019</span>
       </div>
-      <div class="card-muted" style="margin-bottom:14px; font-size:12.5px; color:var(--color-muted); line-height:1.64;"><strong>会计口径：</strong>全部 40 季度提取自 SEC EDGAR（CIK 0000789019）原始 10-K / 10-Q 披露；微软财年截止每年 6 月 30 日；<code>FCF = OCF − CapEx</code>。</div>
+
+      <div class="surface methodology-box">
+        <strong>会计口径：</strong>全部 40 季度提取自 SEC EDGAR（CIK 0000789019）原始 10-K / 10-Q 披露；微软财年截止每年 6 月 30 日；<code>FCF = OCF − CapEx</code>。
+      </div>
+
       <div class="sec-grid" id="secGrid"></div>
     </section>
   </main>
 </div>
 
-<!-- Export Markdown Brief Modal -->
-<div class="modal-backdrop" id="exportModal" onclick="if(event.target===this)closeExportDialog()">
-  <div class="modal-dialog">
+<!-- Narrow-viewport Floating Liquid Glass Bottom Tab Bar (iOS < 900px, tab-bars.md) -->
+<nav class="tabbar glass" id="appleTabbar" aria-label="移动端章节导航">
+  <button class="tabbar-item active" data-sec="sec-00" aria-current="location" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>概览</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-01" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+    <span>图表</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-03" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+    <span>总账</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-06" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>核查</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-07" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span>原件</span>
+  </button>
+</nav>
+
+<!-- Apple Sheet Presentation: Export Markdown Brief -->
+<div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+  <div class="modal-sheet">
+    <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="modal-hd">
-      <strong style="font-size:14px;">导出投研晨报摘要（Markdown）</strong>
-      <button class="btn-text" onclick="closeExportDialog()" type="button">关闭</button>
+      <strong id="exportModalTitle" style="font-size:1rem;">导出投研晨报摘要（Markdown）</strong>
+      <button class="btn btn-plain btn-sm" onclick="closeExportDialog()" type="button">完成</button>
     </div>
     <div class="modal-bd">
       <pre class="export-pre" id="exportContent"></pre>
     </div>
     <div class="modal-ft">
-      <button class="btn-outline" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
-      <button class="btn-accent" onclick="copyExport()" type="button">一键复制晨报</button>
+      <button class="btn btn-tinted" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
+      <button class="btn btn-prominent" onclick="copyExport()" type="button">一键复制晨报</button>
     </div>
   </div>
 </div>
 
-<div class="chart-tooltip" id="chartTooltip"></div>
-<div class="sankey-hover-card" id="sankeyHoverCard" aria-hidden="true"></div>
-<div class="toast" id="toast"></div>
+<!-- Functional Layer: Liquid Glass Floating Popovers & Toast -->
+<div class="chart-tooltip glass" id="chartTooltip" role="tooltip"></div>
+<div class="sankey-hover-card glass" id="sankeyHoverCard" aria-hidden="true"></div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 window.MONOGRAPH_CONFIG = {"ticker":"MSFT","exchange":"NASDAQ","companyZh":"微软公司","pageTitle":"MSFT · 微软十年四十季财务专论（FY2017 Q1 – FY2026 Q4） | 王安安数据中心","metaDesc":"微软 Microsoft Corp. (NASDAQ: MSFT) 近十年 40 季度 SEC EDGAR 核验财报全景专论：累计营收 $1.91T、FY26 营收 $331.84B、营业利润率 46.78%。","sidebarTitle":"Microsoft (MSFT)","sidebarSub":"近十年 40 季度财报全景研究台（FY2017 Q1 – FY2026 Q4）","periodLabel":"FY2017 Q1 — FY2026 Q4","shortSpan":"FY17–FY26","seg1Label":"软件产品","seg2Label":"云与服务","marginMilestone":65,"bd2Title":"三大业务分部（PBP / IC / MPC）","bd3Title":"美国本土 vs 国际营收","sidebarKpis":[{"k":"十年累计营收","v":"$1.91T"},{"k":"FY26 营业利润率","v":"46.78%","color":"var(--mui-palette-primary-main)"},{"k":"十年累计 FCF","v":"$540.53B","color":"var(--mui-palette-secondary-main)"}],"hero":{"eraTag":"十年四纪元 · FY2017–FY2026","endDate":"40 季度累计审计 · 截止 2026-06-30","title":"从 Windows 授权到全球企业级云与 AI 操作系统","prose":"FY2017 至 FY2026 整整 40 个季度，微软累计创收 $1.91T、自由现金流 $540.53B，云与服务收入占比由 FY17 的 33.9% 跃升至 FY26 的 80.5%。智能云与 Microsoft 365 双引擎驱动年度营收增长 3.44× 至 $331.84B，FY26 营业利润率高达 46.78%。","theses":[{"lead":"云与服务结构性跃迁：","body":"云与服务年收入由 $32.76B 飙升至 $267.14B（8.2×），占总营收超八成。"},{"lead":"企业级软件超高经营杠杆：","body":"营业利润率由 FY17 的 30.06% 大幅抬升至 FY26 的 46.78%，归母净利突破 $133.75B。"},{"lead":"AI 资本开支与股东回报并举：","body":"十年累计回购 $205.29B、派息 $180.25B，同时以 $182.94B 经营现金流支撑 AI 算力基建。"}]},"overviewLedger":[{"label":"十年累计总营收 (10Y Rev)","sub":"FY17 $96.57B → FY26 $331.84B (3.44×)","val":"$1.91T","delta":"FY26 $331.84B","deltaType":"pos","focal":true},{"label":"FY26 综合毛利率","sub":"FY17 64.52% → FY26 67.94%","val":"67.94%","delta":"毛利 $225.47B","deltaType":"pos"},{"label":"FY26 营业利润与营利率","sub":"智能云 $137.79B + 生产力 $140.00B","val":"$155.24B","delta":"OpM 46.78%","deltaType":"pos"},{"label":"十年累计自由现金流 (FCF)","sub":"FY26 OCF $182.94B · CapEx $115.95B","val":"$540.53B","delta":"FY26 FCF $66.99B","deltaType":"pos"},{"label":"十年累计股东回报","sub":"回购 $205.29B + 派息 $180.25B","val":"$385.54B","delta":"AAA 级资产负债表","deltaType":"pos"}],"segmentKeys":[{"key":"pbp","label":"生产力与业务流程 (PBP)","color":"#1976d2"},{"key":"ic","label":"智能云 (Intelligent Cloud)","color":"#00897b"},{"key":"mpc","label":"更多个人计算 (MPC)","color":"#64748b"}],"regionKeys":[{"key":"us","label":"美国本土 (US)","color":"#0073E6"},{"key":"intl","label":"国际市场 (International)","color":"#00897b"}],"grade":"A","gradeDelta":"▲ 云计算与 AI 时代绝对标杆","gradeSummary":"企业级订阅黏性（A）、营业利润率（A）、AAA 信用与资产负债表（A）极强；需持续追踪 AI CapEx 折旧周期（B）。","subscores":[{"dim":"盈利能力","name":"FY26 综合毛利率","val":"67.94%","g":"A"},{"dim":"盈利能力","name":"FY26 营业利润率","val":"46.78% (+1672 bps)","g":"A"},{"dim":"云化比例","name":"云与服务营收占比","val":"80.5% ($267.14B)","g":"A"},{"dim":"现金流引擎","name":"FY26 经营现金流 (OCF)","val":"$182.94B","g":"A"},{"dim":"资产负债表","name":"信用评级与现金储备","val":"AAA 级最高主权信用","g":"A"},{"dim":"资本开支","name":"FY26 AI 数据中心 CapEx","val":"$115.95B (占营收 34.9%)","g":"B"},{"dim":"并购纪律","name":"动视暴雪 $68.7B 与 OpenAI 合作","val":"大额并购整合监控","g":"B"}],"radar":{"axes":["综合毛利率","云服务占比","营业利润率","经营现金流","企业生态黏性"],"legend":"MUI 蓝 FY26 · 翡翠青 FY21 · 灰蓝 FY17","series":[{"name":"FY17","vals":[74,48,62,68,76],"color":"#64748b","fillOp":0.12,"sw":1.5},{"name":"FY21","vals":[86,76,84,86,88],"color":"#00897b","fillOp":0.15,"sw":2},{"name":"FY26","vals":[90,96,96,98,97],"color":"#0073E6","fillOp":0.22,"sw":2.4}],"noteHtml":"<strong>十年形态跃迁：</strong>从传统软件授权公司演进为全球企业数字化与 AI 云底座，云服务占比与营业利润率双双站上行业绝对巅峰。"},"pillars":[{"k":"01 · 智能云 Azure","t":"企业级混合云与 AI 算力底座","m":"$27.41B → $137.79B","body":"<strong>01 · 智能云 (Intelligent Cloud)：</strong>年度营收由 FY17 的 $27.41B 跃升至 FY26 的 $137.79B（5.0×），成为全球企业上云与大模型推理的首选平台。"},{"k":"02 · Office & 生产力","t":"全球 B2B 订阅现金牛与 Copilot 提价","m":"$29.87B → $140.00B","body":"<strong>02 · 生产力与业务流程 (PBP)：</strong>Office 365、LinkedIn 与 Dynamics 365 构成的极高转换成本订阅飞轮，营收跃升至 $140.00B，贡献超高毛利。"},{"k":"03 · 超强经营杠杆","t":"营业利润率十年大涨 +1,670 bps","m":"30.06% → 46.78%","body":"<strong>03 · 超强经营杠杆：</strong>软件边际成本极低，FY26 营业利润高达 $155.24B，净利率站稳 40.31%。"},{"k":"04 · 资本配置纪律","t":"十年持续派息与稳健回购","m":"$385.54B 累计回报","body":"<strong>04 · 稳健股东回报：</strong>在每年投入数百亿美元建设 AI 基础设施的同时，十年累计派息 $180.25B、回购 $205.29B。"}],"ch4Sub":"十年累计 FCF $540.53B · 累计股东回报 $385.54B","simDefaults":{"principal":100000,"years":10,"cagr":13,"boost":true,"boostRate":1.5},"simPresets":{"cons":8.5,"base":13,"bull":16.5},"simAnchorHtml":"<strong>历史锚点：</strong>FY17–FY26 微软营业利润增长 5.35×，持续高 ROIC 复利叠加稳健股息回购。","bullPoints":[{"k":"01 · 全球企业默认工作栈","v":"M365 + Azure + GitHub 深度锁定"},{"k":"02 · Copilot 席位 ARPU 扩张","v":"存量数亿商用席位提价期权"},{"k":"03 · 45%+ 顶级营业利润率","v":"超强现金流自我造血能力"},{"k":"04 · AAA 级资产负债表","v":"穿越周期的绝对安全垫"}],"riskPoints":[{"k":"01 · AI 资本开支高企","v":"FY26 CapEx $115.95B 折旧压力"},{"k":"02 · AWS / GCP 云竞争","v":"大模型算力价格战风险"},{"k":"03 · OpenAI 合作与自研平衡","v":"战略绑定与自主模型演进"},{"k":"04 · 欧美软件反垄断审查","v":"云捆绑授权合规风险"}],"eras":[{"id":"era1","qJump":"FY18Q4","badge":"ERA 01 · FY17–FY19","title":"Mobile First, Cloud First","desc":"纳德拉确立 Azure 与 Office 365 云转型战略，年营收跨过千亿美元大关。","foot":"代表季：FY18Q4 →"},{"id":"era2","qJump":"FY21Q4","badge":"ERA 02 · FY20–FY22","title":"远程协作与云爆发","desc":"Teams 与 Azure 需求激增，营业利润率突破 41%，市值突破 2 万亿美元。","foot":"代表季：FY21Q4 →"},{"id":"era3","qJump":"FY24Q2","badge":"ERA 03 · FY23–FY24","title":"生成式 AI 与 Copilot 启幕","desc":"战略投资 OpenAI 并将 Copilot 全面嵌入 M365 与 Azure，营收迈过 $245B。","foot":"代表季：FY24Q2 →"},{"id":"era4","qJump":"FY26Q4","badge":"ERA 04 · FY25–FY26","title":"AI 基础设施超级周期","desc":"FY26 营收达 $331.84B，单年 OCF $182.94B 支撑全球 AI 数据中心扩张。","foot":"代表季：FY26Q4 →"}],"cases":[{"tag":"BUSINESS TRANSFORMATION","title":"十年商业模式重构：云与服务占比从 34% 跃升至 80%+","bodyHtml":"FY17 微软仍有 66% 收入依赖传统授权产品，至 FY26 云与服务收入达 <strong>$267.14B</strong>（占比 <strong>80.5%</strong>），实现可预测的经常性现金流复利。","footHtml":"FY26 营业利润: <strong>$155.24B</strong> · 营利率: <strong style=\"color:var(--color-accent);\">46.78%</strong>"},{"tag":"CAPITAL INTENSITY","title":"审视 AI 时代的资本开支：OCF 飙升 vs FCF 阶段性承压","bodyHtml":"FY26 经营现金流跃升至 <strong>$182.94B</strong>，但为建设 GPU 数据中心投入 <strong>$115.95B</strong> CapEx，使当年 FCF 为 <strong>$66.99B</strong>。核心观察点在于未来 3 年 Azure AI 收入对折旧的回报率。","footHtml":"投资纪律：同时跟踪 <strong>OCF 增速</strong> 与 <strong>Azure AI 商业化变现率</strong>。"}],"wbSummary":"全球转换成本最深的 B2B 企业软件与云计算垄断生态；需持续跟踪大额 AI CapEx 的资本回报周期与大型并购纪律。","wbPresetChecked":[1,2,3,4,5,6,8,9,10,11,12,13,14,16,18,19,20,21,22,23,24],"wbPresetFlagged":[7,15,17],"wbNotes":{"5":"Windows + M365 + Azure + GitHub 构成极高转换成本的企业级操作系统护城河。","7":"AI 数据中心建设使 FY26 CapEx 跃升至 $115.9B，资本密度显著高于传统纯软件期。","15":"历史上收购 LinkedIn ($26B)、Nuance ($20B)、动视暴雪 ($68.7B)，需持续审视并购回报。","17":"近三年完成动视暴雪 $68.7B 巨额并购，标记红旗以持续跟踪整合效率。","21":"极少数拥有 AAA 最高主权级信用评级的科技巨头，现金与盈利能力极为雄厚。"},"secMethodologyHtml":"<strong>会计口径：</strong>全部 40 季度提取自 SEC EDGAR（CIK 0000789019）原始 10-K / 10-Q 披露；微软财年截止每年 6 月 30 日；<code>FCF = OCF − CapEx</code>。","secFilings":[{"tag":"10-K · FY26","date":"2026-07","title":"Microsoft FY2026 Form 10-K 年度报告","desc":"全年营收 $331.84B，营业利润 $155.24B，智能云 $137.79B。","url":"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000789019&type=10-K"},{"tag":"10-K · FY25","date":"2025-07","title":"Microsoft FY2025 Form 10-K 年度报告","desc":"AI 云基建全面放量，Copilot 商用渗透加速。","url":"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000789019&type=10-K"},{"tag":"10-Q · EDGAR","date":"FY17–FY26","title":"Microsoft SEC EDGAR 全部 10-Q 季报档案","desc":"40 个完整季度利润表、分部收入与现金流量表原件索引。","url":"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000789019&type=10-Q"},{"tag":"8-K · EDGAR","date":"FY17–FY26","title":"Microsoft Form 8-K 业绩公告与新闻稿","desc":"每季度业绩发布 Exhibit 99.1 原始披露索引。","url":"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000789019&type=8-K"}],"quarters":[{"id":"FY17Q1","fy":2017,"q":1,"end":"2016-09-30","era":"era1","rev":21928,"prod":14794,"svc":7134,"cos":7844,"gm":14084,"rd":2886,"sga":4483,"op_inc":6715,"ni":5667,"eps":0.72,"shares":7832,"pbp":6714,"ic":5904,"mpc":9310,"us":11599,"intl":10329,"ocf":8919,"capex":1870,"fcf":7049,"buy":2829,"div":2843,"opex":7369,"gm_pct":64.23,"opm_pct":30.62,"nim_pct":25.84,"svc_mix":32.53,"ic_mix":26.92,"pbp_mix":30.62,"rd_pct":13.16,"tag_zh":"Azure 狂飙 +116% · 商业云年化破 $13B","tag_en":"Azure +116% · Commercial Cloud >$13B Run Rate","hl_zh":"智能云引擎全速启动，Azure 收入同比翻倍（+116%），Office 365 商业版大涨 +51%，毛利率达 64.2%，为纳德拉云转型周期奠定基调。","hl_en":"Intelligent Cloud accelerated with Azure up +116% YoY and Office 365 Commercial +51%, lifting gross margin to 64.2% as Nadella's cloud pivot gained traction.","url":"https://www.microsoft.com/investor/reports/ar17/index.html","qoq_rev":null,"yoy_rev":null,"yoy_svc":null,"yoy_ic":null,"yoy_pbp":null,"yoy_opinc":null,"yoy_ni":null,"yoy_eps":null,"seg1":14794,"seg2":7134},{"id":"FY17Q2","fy":2017,"q":2,"end":"2016-12-31","era":"era1","rev":25826,"prod":17249,"svc":8577,"cos":9901,"gm":15925,"rd":3141,"sga":4879,"op_inc":7905,"ni":6267,"eps":0.8,"shares":7832,"pbp":7828,"ic":7100,"mpc":10898,"us":13660,"intl":12166,"ocf":8601,"capex":1951,"fcf":6650,"buy":2947,"div":2961,"opex":8020,"gm_pct":61.66,"opm_pct":30.61,"nim_pct":24.27,"svc_mix":33.21,"ic_mix":27.49,"pbp_mix":30.31,"rd_pct":12.16,"tag_zh":"$26.2B 收购 LinkedIn 正式并表 · 假日季 $25.8B","tag_en":"$26.2B LinkedIn Acquisition Closes · $25.8B Holiday","hl_zh":"史上最大规模收购 LinkedIn 于 2016 年 12 月 8 日完成并表，推动生产力与业务流程板块跃升；商业云年化收入突破 $14B。","hl_en":"Microsoft closed its $26.2B LinkedIn acquisition on Dec 8, 2016, boosting Productivity & Business Processes while Commercial Cloud surpassed a $14B run rate.","url":"https://www.microsoft.com/investor/reports/ar17/index.html","qoq_rev":17.8,"yoy_rev":null,"yoy_svc":null,"yoy_ic":null,"yoy_pbp":null,"yoy_opinc":null,"yoy_ni":null,"yoy_eps":null,"seg1":17249,"seg2":8577},{"id":"FY17Q3","fy":2017,"q":3,"end":"2017-03-31","era":"era1","rev":23212,"prod":15188,"svc":8024,"cos":8060,"gm":15152,"rd":3299,"sga":5123,"op_inc":6730,"ni":5486,"eps":0.7,"shares":7832,"pbp":7251,"ic":6710,"mpc":9251,"us":12278,"intl":10934,"ocf":11047,"capex":2032,"fcf":9015,"buy":2947,"div":2961,"opex":8422,"gm_pct":65.28,"opm_pct":28.99,"nim_pct":23.63,"svc_mix":34.57,"ic_mix":28.91,"pbp_mix":31.24,"rd_pct":14.21,"tag_zh":"商业云年化达 $15.2B · 营业利润率企稳 29%","tag_en":"Commercial Cloud $15.2B Run Rate · 29% OpM","hl_zh":"Azure 保持 +93% 高增速，Office 365 商业席位持续扩张，推动服务类收入占比稳步抬升，抵消传统 Windows 授权放缓。","hl_en":"Azure grew +93% YoY and Office 365 Commercial seats expanded steadily, lifting recurring services mix and offsetting legacy Windows license moderation.","url":"https://www.microsoft.com/investor/reports/ar17/index.html","qoq_rev":-10.1,"yoy_rev":null,"yoy_svc":null,"yoy_ic":null,"yoy_pbp":null,"yoy_opinc":null,"yoy_ni":null,"yoy_eps":null,"seg1":15188,"seg2":8024},{"id":"FY17Q4","fy":2017,"q":4,"end":"2017-06-30","era":"era1","rev":25605,"prod":16580,"svc":9025,"cos":8456,"gm":17149,"rd":3711,"sga":5763,"op_inc":7675,"ni":8069,"eps":1.03,"shares":7832,"pbp":8077,"ic":7693,"mpc":9835,"us":13543,"intl":12062,"ocf":10940,"capex":2276,"fcf":8664,"buy":3065,"div":3080,"opex":9474,"gm_pct":66.98,"opm_pct":29.97,"nim_pct":31.51,"svc_mix":35.25,"ic_mix":30.04,"pbp_mix":31.54,"rd_pct":14.49,"tag_zh":"FY17 全年 $96.6B 收官 · 商业云逼近 $18.9B 年化","tag_en":"FY17 Closes at $96.6B · Cloud Nears $18.9B Run Rate","hl_zh":"Q4 营收 $25.61B、毛利率跃升至 67.0%，单季净利 $8.07B；全年经营现金流 $39.51B、FCF $31.38B，云业务正式成为增长主引擎。","hl_en":"Q4 hit $25.61B revenue at 67.0% gross margin and $8.07B net income; FY17 delivered $39.51B OCF and $31.38B FCF as cloud became the primary growth engine.","url":"https://www.microsoft.com/investor/reports/ar17/index.html","qoq_rev":10.3,"yoy_rev":null,"yoy_svc":null,"yoy_ic":null,"yoy_pbp":null,"yoy_opinc":null,"yoy_ni":null,"yoy_eps":null,"seg1":16580,"seg2":9025},{"id":"FY18Q1","fy":2018,"q":1,"end":"2017-09-30","era":"era1","rev":24538,"prod":14764,"svc":9774,"cos":8278,"gm":16260,"rd":3408,"sga":5144,"op_inc":7708,"ni":6576,"eps":0.84,"shares":7794,"pbp":7891,"ic":6790,"mpc":9857,"us":12436,"intl":12102,"ocf":12979,"capex":2675,"fcf":10304,"buy":2573,"div":3048,"opex":8552,"gm_pct":66.26,"opm_pct":31.41,"nim_pct":26.8,"svc_mix":39.83,"ic_mix":27.67,"pbp_mix":32.16,"rd_pct":13.89,"tag_zh":"商业云提前突破 $20B 年化目标 · 营利率破 31%","tag_en":"Commercial Cloud Hits $20B Target Early · 31.4% OpM","hl_zh":"提前完成纳德拉定下的商业云 $20B 年化里程碑，Azure 同比 +90%，LinkedIn 完整季度贡献显现，营业利润率跃升至 31.4%。","hl_en":"Microsoft hit its $20B Commercial Cloud run-rate target ahead of schedule with Azure +90% YoY, driving operating margin up to 31.4%.","url":"https://www.sec.gov/Archives/edgar/data/789019/000156459018019062/msft-10k_20180630.htm","qoq_rev":-4.2,"yoy_rev":11.9,"yoy_svc":37,"yoy_ic":15,"yoy_pbp":17.5,"yoy_opinc":14.8,"yoy_ni":16,"yoy_eps":16.7,"seg1":14764,"seg2":9774},{"id":"FY18Q2","fy":2018,"q":2,"end":"2017-12-31","era":"era1","rev":28918,"prod":17160,"svc":11758,"cos":11064,"gm":17854,"rd":3657,"sga":5518,"op_inc":8679,"ni":-6302,"eps":-0.81,"shares":7794,"pbp":9206,"ic":8171,"mpc":11541,"us":14656,"intl":14262,"ocf":8256,"capex":2792,"fcf":5464,"buy":2680,"div":3175,"opex":9175,"gm_pct":61.74,"opm_pct":30.01,"nim_pct":-21.79,"svc_mix":40.66,"ic_mix":28.26,"pbp_mix":31.83,"rd_pct":12.65,"tag_zh":"TCJA 税改计提 $13.8B 致表观亏损 · 营业利润大增 10%","tag_en":"TCJA $13.8B Tax Charge · Core OpInc +10% YoY","hl_zh":"因美国 TCJA 税改一次性计提 $13.8B 过渡税导致 GAAP 净利录得 -$6.30B，但本业强劲：营收 +12.0% 至 $28.92B，营业利润 $8.68B。","hl_en":"One-time $13.8B TCJA tax charge caused a -$6.30B GAAP net loss, masking strong fundamentals: revenue rose +12.0% to $28.92B and operating income hit $8.68B.","url":"https://www.sec.gov/Archives/edgar/data/789019/000156459018019062/msft-10k_20180630.htm","qoq_rev":17.8,"yoy_rev":12,"yoy_svc":37.1,"yoy_ic":15.1,"yoy_pbp":17.6,"yoy_opinc":9.8,"yoy_ni":-200.6,"yoy_eps":-201.3,"seg1":17160,"seg2":11758},{"id":"FY18Q3","fy":2018,"q":3,"end":"2018-03-31","era":"era1","rev":26819,"prod":15469,"svc":11350,"cos":9269,"gm":17550,"rd":3687,"sga":5564,"op_inc":8299,"ni":7424,"eps":0.95,"shares":7794,"pbp":8799,"ic":7968,"mpc":10052,"us":13592,"intl":13227,"ocf":11957,"capex":2908,"fcf":9049,"buy":2680,"div":3175,"opex":9251,"gm_pct":65.44,"opm_pct":30.94,"nim_pct":27.68,"svc_mix":42.32,"ic_mix":29.71,"pbp_mix":32.81,"rd_pct":13.75,"tag_zh":"Azure +93% 续领跑 · 营收加速至 +15.5%","tag_en":"Azure +93% Surge · Revenue Accelerates +15.5%","hl_zh":"Azure 连续十余季维持接近翻倍增速，商业云毛利率扩张至 58%，推动总营收增速提档至 +15.5%（$26.82B）。","hl_en":"Azure surged +93% YoY with Commercial Cloud gross margin expanding to 58%, accelerating total revenue growth to +15.5% ($26.82B).","url":"https://www.sec.gov/Archives/edgar/data/789019/000156459018019062/msft-10k_20180630.htm","qoq_rev":-7.3,"yoy_rev":15.5,"yoy_svc":41.5,"yoy_ic":18.7,"yoy_pbp":21.3,"yoy_opinc":23.3,"yoy_ni":35.3,"yoy_eps":35.7,"seg1":15469,"seg2":11350},{"id":"FY18Q4","fy":2018,"q":4,"end":"2018-06-30","era":"era1","rev":30085,"prod":17104,"svc":12981,"cos":9742,"gm":20343,"rd":3974,"sga":5997,"op_inc":10372,"ni":8873,"eps":1.14,"shares":7794,"pbp":9969,"ic":9290,"mpc":10826,"us":15246,"intl":14839,"ocf":10692,"capex":3257,"fcf":7435,"buy":2788,"div":3301,"opex":9971,"gm_pct":67.62,"opm_pct":34.48,"nim_pct":29.49,"svc_mix":43.15,"ic_mix":30.88,"pbp_mix":33.14,"rd_pct":13.21,"tag_zh":"首次跨过千亿美元年营收大关 ($110.4B) · 宣布收购 GitHub","tag_en":"First $100B+ Annual Revenue ($110.4B) · GitHub Deal","hl_zh":"单季首破 $30B（$30.09B，+17.5%）、营业利润首破百亿（$10.37B）；FY18 全年营收首破千亿达 $110.36B，并宣布 $7.5B 收购 GitHub。","hl_en":"Microsoft posted its first $30B+ quarter ($30.09B, +17.5%) and first $100B+ fiscal year ($110.36B) while announcing the $7.5B GitHub acquisition.","url":"https://www.sec.gov/Archives/edgar/data/789019/000156459018019062/msft-10k_20180630.htm","qoq_rev":12.2,"yoy_rev":17.5,"yoy_svc":43.8,"yoy_ic":20.8,"yoy_pbp":23.4,"yoy_opinc":35.1,"yoy_ni":10,"yoy_eps":10.7,"seg1":17104,"seg2":12981},{"id":"FY19Q1","fy":2019,"q":1,"end":"2018-09-30","era":"era1","rev":29084,"prod":15838,"svc":13246,"cos":9905,"gm":19179,"rd":3894,"sga":5330,"op_inc":9955,"ni":8824,"eps":1.14,"shares":7753,"pbp":9415,"ic":8545,"mpc":11124,"us":14837,"intl":14247,"ocf":13243,"capex":3203,"fcf":10040,"buy":4690,"div":3315,"opex":9224,"gm_pct":65.94,"opm_pct":34.23,"nim_pct":30.34,"svc_mix":45.54,"ic_mix":29.38,"pbp_mix":32.37,"rd_pct":13.39,"tag_zh":"商业云毛利率破 62% · 营业利润率飙至 34.2%","tag_en":"Commercial Cloud GM >62% · 34.2% Op Margin","hl_zh":"营收大增 +18.5% 至 $29.08B，营业利润暴涨 +29% 至 $9.96B（34.2% 营利率），GitHub 收购于 2018 年 10 月正式完成。","hl_en":"Revenue jumped +18.5% to $29.08B and operating income soared +29% to $9.96B (34.2% margin) as the GitHub acquisition closed in October 2018.","url":"https://www.sec.gov/Archives/edgar/data/789019/000156459019027952/msft-10k_20190630.htm","qoq_rev":-3.3,"yoy_rev":18.5,"yoy_svc":35.5,"yoy_ic":25.8,"yoy_pbp":19.3,"yoy_opinc":29.2,"yoy_ni":34.2,"yoy_eps":35.7,"seg1":15838,"seg2":13246},{"id":"FY19Q2","fy":2019,"q":2,"end":"2018-12-31","era":"era1","rev":32471,"prod":17374,"svc":15097,"cos":12423,"gm":20048,"rd":4133,"sga":5657,"op_inc":10258,"ni":8420,"eps":1.09,"shares":7753,"pbp":10405,"ic":9741,"mpc":12325,"us":16565,"intl":15906,"ocf":8521,"capex":3342,"fcf":5179,"buy":4886,"div":3453,"opex":9790,"gm_pct":61.74,"opm_pct":31.59,"nim_pct":25.93,"svc_mix":46.49,"ic_mix":30,"pbp_mix":32.04,"rd_pct":12.73,"tag_zh":"云端与企业软件双轮驱动 · 营收稳增 +12.3%","tag_en":"Cloud & Enterprise Dual Engine · +12.3% Growth","hl_zh":"Azure 增长 +76%，商业云单季突破 $9.0B；尽管 PC 芯片短缺影响 Windows OEM，总营收仍稳步攀升至 $32.47B。","hl_en":"Azure grew +76% and Commercial Cloud topped $9.0B/quarter; despite PC CPU shortages impacting Windows OEM, revenue climbed +12.3% to $32.47B.","url":"https://www.sec.gov/Archives/edgar/data/789019/000156459019027952/msft-10k_20190630.htm","qoq_rev":11.6,"yoy_rev":12.3,"yoy_svc":28.4,"yoy_ic":19.2,"yoy_pbp":13,"yoy_opinc":18.2,"yoy_ni":null,"yoy_eps":null,"seg1":17374,"seg2":15097},{"id":"FY19Q3","fy":2019,"q":3,"end":"2019-03-31","era":"era1","rev":30571,"prod":15777,"svc":14794,"cos":10170,"gm":20401,"rd":4244,"sga":5809,"op_inc":10348,"ni":8809,"eps":1.14,"shares":7753,"pbp":10096,"ic":9644,"mpc":10831,"us":15596,"intl":14975,"ocf":14498,"capex":3481,"fcf":11017,"buy":4886,"div":3453,"opex":10053,"gm_pct":66.73,"opm_pct":33.85,"nim_pct":28.81,"svc_mix":48.39,"ic_mix":31.55,"pbp_mix":33.02,"rd_pct":13.88,"tag_zh":"市值首破 $1T 万亿美元 · 商业云单季 $9.6B","tag_en":"First $1T Market Cap · Commercial Cloud $9.6B","hl_zh":"营收 $30.57B（+14.0%）、营业利润率 33.8%，Azure +73%；财报次日微软盘中市值历史性突破 1 万亿美元大关。","hl_en":"Revenue reached $30.57B (+14.0%) at 33.8% operating margin with Azure +73%, propelling Microsoft past $1 trillion market cap.","url":"https://www.sec.gov/Archives/edgar/data/789019/000156459019027952/msft-10k_20190630.htm","qoq_rev":-5.9,"yoy_rev":14,"yoy_svc":30.3,"yoy_ic":21,"yoy_pbp":14.7,"yoy_opinc":24.7,"yoy_ni":18.7,"yoy_eps":20,"seg1":15777,"seg2":14794},{"id":"FY19Q4","fy":2019,"q":4,"end":"2019-06-30","era":"era1","rev":33717,"prod":17080,"svc":16637,"cos":10412,"gm":23305,"rd":4605,"sga":6302,"op_inc":12398,"ni":13187,"eps":1.7,"shares":7753,"pbp":11244,"ic":11055,"mpc":11418,"us":17202,"intl":16515,"ocf":15923,"capex":3899,"fcf":12024,"buy":5081,"div":3590,"opex":10907,"gm_pct":69.12,"opm_pct":36.77,"nim_pct":39.11,"svc_mix":49.34,"ic_mix":32.79,"pbp_mix":33.35,"rd_pct":13.66,"tag_zh":"智能云首超个人计算成第一大板块 · FY19 营收 $125.8B","tag_en":"Intelligent Cloud Tops MPC · FY19 $125.8B","hl_zh":"智能云营收首次超越个人计算成为公司第一大收入板块；单季含无形资产转移税项利好净利 $13.19B，FY19 全年营收 $125.84B。","hl_en":"Intelligent Cloud surpassed More Personal Computing as Microsoft's largest segment; FY19 closed at $125.84B revenue and $39.24B net income.","url":"https://www.sec.gov/Archives/edgar/data/789019/000156459019027952/msft-10k_20190630.htm","qoq_rev":10.3,"yoy_rev":12.1,"yoy_svc":28.2,"yoy_ic":19,"yoy_pbp":12.8,"yoy_opinc":19.5,"yoy_ni":48.6,"yoy_eps":49.1,"seg1":17080,"seg2":16637},{"id":"FY20Q1","fy":2020,"q":1,"end":"2019-09-30","era":"era2","rev":33055,"prod":16438,"svc":16617,"cos":10406,"gm":22649,"rd":4365,"sga":5598,"op_inc":12686,"ni":10678,"eps":1.39,"shares":7683,"pbp":10614,"ic":10603,"mpc":11838,"us":16909,"intl":16146,"ocf":13945,"capex":3551,"fcf":10394,"buy":5512,"div":3633,"opex":9963,"gm_pct":68.52,"opm_pct":38.38,"nim_pct":32.3,"svc_mix":50.27,"ic_mix":32.08,"pbp_mix":32.11,"rd_pct":13.21,"tag_zh":"商业云单季 $11.6B · 营业利润率冲上 38.4%","tag_en":"Commercial Cloud $11.6B · 38.4% Op Margin","hl_zh":"服务类收入占比首次稳定突破 50%，云规模效应推动毛利率达 68.5%、营业利润率跃升至 38.4%（$12.69B），OpenAI 达成 $1B 战略合作。","hl_en":"Services surpassed 50% of revenue as cloud scale lifted gross margin to 68.5% and operating margin to 38.4%, coinciding with the initial $1B OpenAI partnership.","url":"https://www.microsoft.com/investor/reports/ar20/index.html","qoq_rev":-2,"yoy_rev":13.7,"yoy_svc":25.4,"yoy_ic":24.1,"yoy_pbp":12.7,"yoy_opinc":27.4,"yoy_ni":21,"yoy_eps":21.9,"seg1":16438,"seg2":16617},{"id":"FY20Q2","fy":2020,"q":2,"end":"2019-12-31","era":"era2","rev":36906,"prod":17967,"svc":18939,"cos":12358,"gm":24548,"rd":4669,"sga":5988,"op_inc":13891,"ni":11649,"eps":1.52,"shares":7683,"pbp":11730,"ic":12088,"mpc":13088,"us":18879,"intl":18027,"ocf":10858,"capex":3706,"fcf":7152,"buy":5742,"div":3784,"opex":10657,"gm_pct":66.51,"opm_pct":37.64,"nim_pct":31.56,"svc_mix":51.32,"ic_mix":32.75,"pbp_mix":31.78,"rd_pct":12.65,"tag_zh":"商业云首破 $12.5B · 赢得 $10B JEDI 云合同","tag_en":"Commercial Cloud $12.5B · Enterprise Surge","hl_zh":"营收 $36.91B（+13.7%），Azure 加速至 +62%，营业利润 $13.89B（+35%），单季净利达 $11.65B。","hl_en":"Revenue rose +13.7% to $36.91B with Azure accelerating to +62% and operating income surging +35% to $13.89B.","url":"https://www.microsoft.com/investor/reports/ar20/index.html","qoq_rev":11.7,"yoy_rev":13.7,"yoy_svc":25.4,"yoy_ic":24.1,"yoy_pbp":12.7,"yoy_opinc":35.4,"yoy_ni":38.3,"yoy_eps":39.4,"seg1":17967,"seg2":18939},{"id":"FY20Q3","fy":2020,"q":3,"end":"2020-03-31","era":"era2","rev":35021,"prod":16316,"svc":18705,"cos":10975,"gm":24046,"rd":4848,"sga":6216,"op_inc":12982,"ni":10752,"eps":1.4,"shares":7683,"pbp":11472,"ic":12062,"mpc":11487,"us":17915,"intl":17106,"ocf":17650,"capex":3860,"fcf":13790,"buy":5742,"div":3784,"opex":11064,"gm_pct":68.66,"opm_pct":37.07,"nim_pct":30.7,"svc_mix":53.41,"ic_mix":34.44,"pbp_mix":32.76,"rd_pct":13.84,"tag_zh":"疫情远程办公引爆 Teams · 两年数字化压缩至两月","tag_en":"COVID WFH Surge · '2 Years of Digital Transformation'","hl_zh":"全球居家办公引爆 Teams 日活飙升至 7,500 万，Azure +59%，纳德拉称“两个月内见证了原本两年的数字化转型”，营收逆势 +14.6%。","hl_en":"Remote work drove Teams DAU to 75M and Azure +59%; Nadella noted 'two years of digital transformation in two months' as revenue grew +14.6%.","url":"https://www.microsoft.com/investor/reports/ar20/index.html","qoq_rev":-5.1,"yoy_rev":14.6,"yoy_svc":26.4,"yoy_ic":25.1,"yoy_pbp":13.6,"yoy_opinc":25.5,"yoy_ni":22.1,"yoy_eps":22.8,"seg1":16316,"seg2":18705},{"id":"FY20Q4","fy":2020,"q":4,"end":"2020-06-30","era":"era2","rev":38033,"prod":17320,"svc":20713,"cos":12339,"gm":25694,"rd":5387,"sga":6907,"op_inc":13400,"ni":11202,"eps":1.46,"shares":7683,"pbp":12582,"ic":13613,"mpc":11838,"us":19457,"intl":18576,"ocf":18222,"capex":4324,"fcf":13898,"buy":5972,"div":3936,"opex":12294,"gm_pct":67.56,"opm_pct":35.23,"nim_pct":29.45,"svc_mix":54.46,"ic_mix":35.79,"pbp_mix":33.08,"rd_pct":14.16,"tag_zh":"商业云全年首破 $50B · FY20 营收 $143.0B","tag_en":"Commercial Cloud Tops $50B/Yr · FY20 $143.0B","hl_zh":"微软商业云年度收入历史性突破 $50B 大关，全年 FCF 达 $45.23B（+18%），营业利润率较 FY17 累计提升 +700 bps 至 37.0%。","hl_en":"Commercial Cloud crossed $50B in annual revenue; FY20 FCF jumped +18% to $45.23B as operating margin hit 37.0% (+700 bps vs. FY17).","url":"https://www.microsoft.com/investor/reports/ar20/index.html","qoq_rev":8.6,"yoy_rev":12.8,"yoy_svc":24.5,"yoy_ic":23.1,"yoy_pbp":11.9,"yoy_opinc":8.1,"yoy_ni":-15.1,"yoy_eps":-14.1,"seg1":17320,"seg2":20713},{"id":"FY21Q1","fy":2021,"q":1,"end":"2020-09-30","era":"era2","rev":37154,"prod":16609,"svc":20545,"cos":11002,"gm":26152,"rd":4634,"sga":5642,"op_inc":15876,"ni":13893,"eps":1.83,"shares":7608,"pbp":11791,"ic":12508,"mpc":12855,"us":18557,"intl":18597,"ocf":19115,"capex":4743,"fcf":14372,"buy":6572,"div":3965,"opex":10276,"gm_pct":70.39,"opm_pct":42.73,"nim_pct":37.39,"svc_mix":55.3,"ic_mix":33.67,"pbp_mix":31.74,"rd_pct":12.47,"tag_zh":"毛利率首破 70% 大关 (70.4%) · 营利率 42.7%","tag_en":"Gross Margin Breaks 70% (70.4%) · 42.7% OpM","hl_zh":"服务器折旧年限延长叠加高毛利云软件放量，合并毛利率历史性突破 70.4%，营业利润率首次跨越 42%（42.7%），单季净利 $13.89B。","hl_en":"Cloud software scale and server useful-life alignment lifted gross margin past 70% (70.4%) and operating margin to 42.7% ($15.88B OpInc).","url":"https://www.microsoft.com/investor/reports/ar21/index.html","qoq_rev":-2.3,"yoy_rev":12.4,"yoy_svc":23.6,"yoy_ic":18,"yoy_pbp":11.1,"yoy_opinc":25.1,"yoy_ni":30.1,"yoy_eps":31.7,"seg1":16609,"seg2":20545},{"id":"FY21Q2","fy":2021,"q":2,"end":"2020-12-31","era":"era2","rev":43076,"prod":18760,"svc":24316,"cos":14194,"gm":28882,"rd":4954,"sga":6031,"op_inc":17897,"ni":15463,"eps":2.03,"shares":7608,"pbp":13532,"ic":14807,"mpc":14737,"us":21515,"intl":21561,"ocf":13326,"capex":4949,"fcf":8377,"buy":6846,"div":4130,"opex":10985,"gm_pct":67.05,"opm_pct":41.55,"nim_pct":35.9,"svc_mix":56.45,"ic_mix":34.37,"pbp_mix":31.41,"rd_pct":11.5,"tag_zh":"单季营收首破 $40B ($43.1B) · Xbox Series X 首发","tag_en":"First $40B+ Quarter ($43.1B) · Xbox Series X","hl_zh":"单季营收同比大增 +16.7% 首次跨过 $40B 门槛；次世代主机 Xbox Series X/S 首发引爆游戏业务，Azure 再度提速至 +50%。","hl_en":"Microsoft crossed $40B in quarterly revenue for the first time ($43.08B, +16.7%) behind the Xbox Series X/S launch and Azure accelerating to +50%.","url":"https://www.microsoft.com/investor/reports/ar21/index.html","qoq_rev":15.9,"yoy_rev":16.7,"yoy_svc":28.4,"yoy_ic":22.5,"yoy_pbp":15.4,"yoy_opinc":28.8,"yoy_ni":32.7,"yoy_eps":33.6,"seg1":18760,"seg2":24316},{"id":"FY21Q3","fy":2021,"q":3,"end":"2021-03-31","era":"era2","rev":41706,"prod":17202,"svc":24504,"cos":13045,"gm":28661,"rd":5234,"sga":6372,"op_inc":17055,"ni":15457,"eps":2.03,"shares":7608,"pbp":13503,"ic":15075,"mpc":13128,"us":20830,"intl":20876,"ocf":22328,"capex":5156,"fcf":17172,"buy":6846,"div":4130,"opex":11606,"gm_pct":68.72,"opm_pct":40.89,"nim_pct":37.06,"svc_mix":58.75,"ic_mix":36.15,"pbp_mix":32.38,"rd_pct":12.55,"tag_zh":"营收狂飙 +19.1% · 宣布 $19.7B 收购 Nuance","tag_en":"Revenue +19.1% · $19.7B Nuance AI Acquisition","hl_zh":"疫情后企业全面上云叠加 PC 换机潮，营收增速冲上 +19.1%（$41.71B），单季净利 $15.46B（+44%），并宣布收购医疗 AI 龙头 Nuance。","hl_en":"Enterprise cloud migration and PC demand drove +19.1% revenue growth ($41.71B) and +44% net income alongside the $19.7B Nuance healthcare AI deal.","url":"https://www.microsoft.com/investor/reports/ar21/index.html","qoq_rev":-3.2,"yoy_rev":19.1,"yoy_svc":31,"yoy_ic":25,"yoy_pbp":17.7,"yoy_opinc":31.4,"yoy_ni":43.8,"yoy_eps":45,"seg1":17202,"seg2":24504},{"id":"FY21Q4","fy":2021,"q":4,"end":"2021-06-30","era":"era2","rev":46152,"prod":18503,"svc":27649,"cos":13991,"gm":32161,"rd":5894,"sga":7179,"op_inc":19088,"ni":16458,"eps":2.16,"shares":7608,"pbp":15089,"ic":17338,"mpc":13725,"us":23051,"intl":23101,"ocf":21971,"capex":5774,"fcf":16197,"buy":7121,"div":4296,"opex":13073,"gm_pct":69.68,"opm_pct":41.36,"nim_pct":35.66,"svc_mix":59.91,"ic_mix":37.57,"pbp_mix":32.69,"rd_pct":12.77,"tag_zh":"市值突破 $2T · FY21 全年净利 $61.3B (+38%)","tag_en":"$2T Market Cap · FY21 Net Income $61.3B (+38%)","hl_zh":"Q4 营收暴增 +21.4% 至 $46.15B、营业利润率 41.4%；FY21 全年营收 $168.09B（+17.5%）、营业利润 $69.92B，市值跨过 2 万亿美元。","hl_en":"Q4 surged +21.4% to $46.15B; FY21 closed at $168.09B (+17.5%) and $61.27B net income (+38%) as Microsoft crossed $2T market cap.","url":"https://www.microsoft.com/investor/reports/ar21/index.html","qoq_rev":10.7,"yoy_rev":21.3,"yoy_svc":33.5,"yoy_ic":27.4,"yoy_pbp":19.9,"yoy_opinc":42.4,"yoy_ni":46.9,"yoy_eps":47.9,"seg1":18503,"seg2":27649},{"id":"FY22Q1","fy":2022,"q":1,"end":"2021-09-30","era":"era2","rev":45317,"prod":17801,"svc":27516,"cos":13646,"gm":31671,"rd":5365,"sga":6068,"op_inc":20238,"ni":20505,"eps":2.72,"shares":7540,"pbp":14335,"ic":16254,"mpc":14728,"us":22906,"intl":22411,"ocf":24154,"capex":5494,"fcf":18660,"buy":7847,"div":4352,"opex":11433,"gm_pct":69.89,"opm_pct":44.66,"nim_pct":45.25,"svc_mix":60.72,"ic_mix":35.87,"pbp_mix":31.63,"rd_pct":11.84,"tag_zh":"营收增速创十年峰值 +22.0% · 营业利润首破 $20B","tag_en":"Decade-Peak +22.0% Growth · First $20B+ OpInc","hl_zh":"营收同比狂飙 +22.0% 至 $45.32B（十年单季最快），营业利润史上首破 $20B（$20.24B，营利率 44.7%），含税项利好净利首破 $20B。","hl_en":"Revenue grew +22.0% YoY (decade peak) to $45.32B while operating income topped $20B for the first time ($20.24B, 44.7% margin).","url":"https://www.microsoft.com/investor/reports/ar22/index.html","qoq_rev":-1.8,"yoy_rev":22,"yoy_svc":33.9,"yoy_ic":29.9,"yoy_pbp":21.6,"yoy_opinc":27.5,"yoy_ni":47.6,"yoy_eps":48.6,"seg1":17801,"seg2":27516},{"id":"FY22Q2","fy":2022,"q":2,"end":"2021-12-31","era":"era2","rev":51728,"prod":19665,"svc":32063,"cos":16960,"gm":34768,"rd":5875,"sga":6646,"op_inc":22247,"ni":18765,"eps":2.49,"shares":7540,"pbp":16197,"ic":18944,"mpc":16587,"us":26147,"intl":25581,"ocf":14366,"capex":5733,"fcf":8633,"buy":8174,"div":4534,"opex":12521,"gm_pct":67.21,"opm_pct":43.01,"nim_pct":36.28,"svc_mix":61.98,"ic_mix":36.62,"pbp_mix":31.31,"rd_pct":11.36,"tag_zh":"单季首破 $50B ($51.7B) · 宣布 $68.7B 收购动视暴雪","tag_en":"First $50B+ Quarter ($51.7B) · $68.7B Activision Deal","hl_zh":"历史上首次单季营收突破 $50B（$51.73B，+20.1%），Microsoft Cloud 达 $22.1B（+32%）；1 月震撼宣布 $68.7B 全现金收购动视暴雪。","hl_en":"First $50B+ quarter ($51.73B, +20.1%) with Microsoft Cloud at $22.1B (+32%); announced the landmark $68.7B all-cash acquisition of Activision Blizzard.","url":"https://www.microsoft.com/investor/reports/ar22/index.html","qoq_rev":14.1,"yoy_rev":20.1,"yoy_svc":31.9,"yoy_ic":27.9,"yoy_pbp":19.7,"yoy_opinc":24.3,"yoy_ni":21.4,"yoy_eps":22.7,"seg1":19665,"seg2":32063},{"id":"FY22Q3","fy":2022,"q":3,"end":"2022-03-31","era":"era2","rev":49360,"prod":17516,"svc":31844,"cos":15615,"gm":33745,"rd":6276,"sga":7098,"op_inc":20371,"ni":16728,"eps":2.22,"shares":7540,"pbp":15929,"ic":19009,"mpc":14422,"us":24950,"intl":24410,"ocf":26103,"capex":5972,"fcf":20131,"buy":8174,"div":4534,"opex":13374,"gm_pct":68.37,"opm_pct":41.27,"nim_pct":33.89,"svc_mix":64.51,"ic_mix":38.51,"pbp_mix":32.27,"rd_pct":12.71,"tag_zh":"Microsoft 365 商业提价落地 · 回购创高潮","tag_en":"M365 Commercial Price Hike · Peak Buybacks","hl_zh":"十年来首次上调 Microsoft 365 商业版定价平稳落地，营收维持 +18.4% 高增至 $49.36B，Azure +46%，单年回购冲向 $32.7B 历史峰值。","hl_en":"Microsoft's first M365 commercial price hike in a decade landed smoothly, sustaining +18.4% revenue growth ($49.36B) and Azure +46%.","url":"https://www.microsoft.com/investor/reports/ar22/index.html","qoq_rev":-4.6,"yoy_rev":18.4,"yoy_svc":30,"yoy_ic":26.1,"yoy_pbp":18,"yoy_opinc":19.4,"yoy_ni":8.2,"yoy_eps":9.4,"seg1":17516,"seg2":31844},{"id":"FY22Q4","fy":2022,"q":4,"end":"2022-06-30","era":"era2","rev":51865,"prod":17750,"svc":34115,"cos":16429,"gm":35436,"rd":6996,"sga":7913,"op_inc":20527,"ni":16740,"eps":2.22,"shares":7540,"pbp":16903,"ic":20758,"mpc":14204,"us":26215,"intl":25650,"ocf":24412,"capex":6687,"fcf":17725,"buy":8501,"div":4715,"opex":14909,"gm_pct":68.32,"opm_pct":39.58,"nim_pct":32.28,"svc_mix":65.78,"ic_mix":40.02,"pbp_mix":32.59,"rd_pct":13.49,"tag_zh":"FY22 营收逼近 $200B ($198.3B) · FCF 达 $65.1B","tag_en":"FY22 Approaches $200B ($198.3B) · $65.1B FCF","hl_zh":"面对强美元逆风与俄乌冲突影响，FY22 全年营收仍大增 +18.0% 至 $198.27B，营业利润率达 42.1%，全年回购 $32.70B + 分红 $18.14B。","hl_en":"Despite FX headwinds, FY22 revenue jumped +18.0% to $198.27B at 42.1% operating margin with $65.15B FCF and $50.83B returned to shareholders.","url":"https://www.microsoft.com/investor/reports/ar22/index.html","qoq_rev":5.1,"yoy_rev":12.4,"yoy_svc":23.4,"yoy_ic":19.7,"yoy_pbp":12,"yoy_opinc":7.5,"yoy_ni":1.7,"yoy_eps":2.8,"seg1":17750,"seg2":34115},{"id":"FY23Q1","fy":2023,"q":1,"end":"2022-09-30","era":"era3","rev":50122,"prod":16734,"svc":33388,"cos":15452,"gm":34670,"rd":6217,"sga":6935,"op_inc":21518,"ni":17556,"eps":2.35,"shares":7472,"pbp":22036,"ic":16363,"mpc":11723,"us":25247,"intl":24875,"ocf":23351,"capex":6465,"fcf":16886,"buy":5339,"div":4752,"opex":13152,"gm_pct":69.17,"opm_pct":42.93,"nim_pct":35.03,"svc_mix":66.61,"ic_mix":32.65,"pbp_mix":43.96,"rd_pct":12.4,"tag_zh":"企业云优化周期开启 · 营收增速回落至 +10.6%","tag_en":"Cloud Optimization Cycle Begins · +10.6% Growth","hl_zh":"宏观加息叠加企业缩减云支出，Azure 增速放缓至 +35%，PC 出货下滑拖累 Windows OEM；总营收 $50.12B（+10.6%），营业利润率仍守 42.9%。","hl_en":"Macro tightening triggered customer cloud optimization (Azure +35%) and PC softness, moderating revenue to +10.6% while holding a 42.9% operating margin.","url":"https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm","qoq_rev":-3.4,"yoy_rev":10.6,"yoy_svc":21.3,"yoy_ic":0.7,"yoy_pbp":53.7,"yoy_opinc":6.3,"yoy_ni":-14.4,"yoy_eps":-13.6,"seg1":16734,"seg2":33388},{"id":"FY23Q2","fy":2023,"q":2,"end":"2022-12-31","era":"era3","rev":52747,"prod":16878,"svc":35869,"cos":17488,"gm":35259,"rd":7025,"sga":7835,"op_inc":20399,"ni":16425,"eps":2.2,"shares":7472,"pbp":22955,"ic":17582,"mpc":12210,"us":26569,"intl":26178,"ocf":11670,"capex":6746,"fcf":4924,"buy":5561,"div":4950,"opex":14860,"gm_pct":66.85,"opm_pct":38.67,"nim_pct":31.14,"svc_mix":68,"ic_mix":33.33,"pbp_mix":43.52,"rd_pct":13.32,"tag_zh":"增速触底 +2.0% · 战略追加 $10B 投资 OpenAI","tag_en":"Growth Trough (+2.0%) · $10B OpenAI Investment","hl_zh":"疫后 PC 深度去库存叠加 $1.2B 裁员及硬件减值，营收增速触及十年谷底 +2.0%（$52.75B）；但同月果断追加 $10B 押注 OpenAI，抢占生成式 AI 制高点。","hl_en":"PC digestion and a $1.2B severance/hardware charge marked the decade growth trough (+2.0% YoY), just as Microsoft committed $10B to OpenAI.","url":"https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm","qoq_rev":5.2,"yoy_rev":2,"yoy_svc":11.9,"yoy_ic":-7.2,"yoy_pbp":41.7,"yoy_opinc":-8.3,"yoy_ni":-12.5,"yoy_eps":-11.6,"seg1":16878,"seg2":35869},{"id":"FY23Q3","fy":2023,"q":3,"end":"2023-03-31","era":"era3","rev":52857,"prod":15446,"svc":37411,"cos":16128,"gm":36729,"rd":6793,"sga":7577,"op_inc":22359,"ni":18299,"eps":2.45,"shares":7472,"pbp":23707,"ic":18527,"mpc":10623,"us":26625,"intl":26232,"ocf":24907,"capex":7027,"fcf":17880,"buy":5561,"div":4950,"opex":14370,"gm_pct":69.49,"opm_pct":42.3,"nim_pct":34.62,"svc_mix":70.78,"ic_mix":35.05,"pbp_mix":44.85,"rd_pct":12.85,"tag_zh":"AI 战略全面发布 · 营业利润率反弹至 42.3%","tag_en":"Copilot & Bing AI Unveiled · 42.3% OpM Rebound","hl_zh":"推出 Microsoft 365 Copilot 与新必应，Azure OpenAI 服务客户激增；严格控费推动营业利润率迅速反弹至 42.3%，营收企稳回升至 +7.1%。","hl_en":"Launch of M365 Copilot and Azure OpenAI Service sparked enterprise demand; disciplined opex lifted operating margin back to 42.3%.","url":"https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm","qoq_rev":0.2,"yoy_rev":7.1,"yoy_svc":17.5,"yoy_ic":-2.5,"yoy_pbp":48.8,"yoy_opinc":9.8,"yoy_ni":9.4,"yoy_eps":10.4,"seg1":15446,"seg2":37411},{"id":"FY23Q4","fy":2023,"q":4,"end":"2023-06-30","era":"era3","rev":56189,"prod":15641,"svc":40548,"cos":16795,"gm":39394,"rd":7160,"sga":7987,"op_inc":24247,"ni":20081,"eps":2.69,"shares":7472,"pbp":25452,"ic":20468,"mpc":10269,"us":28303,"intl":27886,"ocf":27654,"capex":7869,"fcf":19785,"buy":5784,"div":5148,"opex":15147,"gm_pct":70.11,"opm_pct":43.15,"nim_pct":35.74,"svc_mix":72.16,"ic_mix":36.43,"pbp_mix":45.3,"rd_pct":12.74,"tag_zh":"FY23 跨过 $211.9B · AI 算力 CapEx 拐点显现","tag_en":"FY23 Crosses $211.9B · AI CapEx Inflection","hl_zh":"Microsoft Cloud 首破单季 $30.3B，Q4 营业利润率飙至 43.2%（$24.25B）；FY23 全年 $211.92B，数据中心 AI 基建资本开支正式起量至 $28.1B。","hl_en":"Microsoft Cloud surpassed $30.3B/quarter and Q4 operating margin hit 43.2%; FY23 reached $211.92B as AI datacenter CapEx ramped to $28.1B.","url":"https://www.sec.gov/Archives/edgar/data/789019/000095017023035122/msft-20230630.htm","qoq_rev":6.3,"yoy_rev":8.3,"yoy_svc":18.9,"yoy_ic":-1.4,"yoy_pbp":50.6,"yoy_opinc":18.1,"yoy_ni":20,"yoy_eps":21.2,"seg1":15641,"seg2":40548},{"id":"FY24Q1","fy":2024,"q":1,"end":"2023-09-30","era":"era3","rev":56517,"prod":16651,"svc":39866,"cos":16302,"gm":40215,"rd":6384,"sga":6936,"op_inc":26895,"ni":22291,"eps":2.98,"shares":7469,"pbp":25226,"ic":20013,"mpc":11278,"us":28752,"intl":27765,"ocf":30029,"capex":9340,"fcf":20689,"buy":4141,"div":5225,"opex":13320,"gm_pct":71.16,"opm_pct":47.59,"nim_pct":39.44,"svc_mix":70.54,"ic_mix":35.41,"pbp_mix":44.63,"rd_pct":11.3,"tag_zh":"营收重返两位数 (+12.8%) · 营业利润率飙至 47.6%","tag_en":"Return to Double-Digit (+12.8%) · 47.6% OpM","hl_zh":"AI 工作负载首次为 Azure 贡献 3 个百分点增速，推动总营收加速至 +12.8%（$56.52B），合并毛利率重上 71.2%，营业利润率创 47.6% 新高！","hl_en":"AI workloads added 3 pts to Azure growth as revenue re-accelerated to +12.8% ($56.52B), gross margin hit 71.2%, and operating margin surged to 47.6%.","url":"https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm","qoq_rev":0.6,"yoy_rev":12.8,"yoy_svc":19.4,"yoy_ic":22.3,"yoy_pbp":14.5,"yoy_opinc":25,"yoy_ni":27,"yoy_eps":26.8,"seg1":16651,"seg2":39866},{"id":"FY24Q2","fy":2024,"q":2,"end":"2023-12-31","era":"era3","rev":62020,"prod":17361,"svc":44659,"cos":19623,"gm":42397,"rd":7364,"sga":8001,"op_inc":27032,"ni":21870,"eps":2.93,"shares":7469,"pbp":26831,"ic":21504,"mpc":13685,"us":31551,"intl":30469,"ocf":19771,"capex":10674,"fcf":9097,"buy":4314,"div":5443,"opex":15365,"gm_pct":68.36,"opm_pct":43.59,"nim_pct":35.26,"svc_mix":72.01,"ic_mix":34.67,"pbp_mix":43.26,"rd_pct":11.87,"tag_zh":"$68.7B 动视暴雪并表 · 单季首破 $60B · 登顶 $3T 市值","tag_en":"Activision Closes · First $60B+ Qtr · $3T Cap","hl_zh":"动视暴雪正式并表叠加 M365 Copilot 全面商用，单季营收暴涨 +17.6% 首破 $60B（$62.02B），2024 年 1 月市值历史性突破 3 万亿美元！","hl_en":"Activision Blizzard closed alongside M365 Copilot GA, propelling revenue +17.6% past $60B ($62.02B) and lifting Microsoft to a $3T market cap.","url":"https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm","qoq_rev":9.7,"yoy_rev":17.6,"yoy_svc":24.5,"yoy_ic":22.3,"yoy_pbp":16.9,"yoy_opinc":32.5,"yoy_ni":33.2,"yoy_eps":33.2,"seg1":17361,"seg2":44659},{"id":"FY24Q3","fy":2024,"q":3,"end":"2024-03-31","era":"era3","rev":61858,"prod":15497,"svc":46361,"cos":18505,"gm":43353,"rd":7555,"sga":8210,"op_inc":27588,"ni":21939,"eps":2.94,"shares":7469,"pbp":26761,"ic":22112,"mpc":12985,"us":31469,"intl":30389,"ocf":32507,"capex":11564,"fcf":20943,"buy":4314,"div":5443,"opex":15765,"gm_pct":70.08,"opm_pct":44.6,"nim_pct":35.47,"svc_mix":74.95,"ic_mix":35.75,"pbp_mix":43.26,"rd_pct":12.21,"tag_zh":"AI 贡献 Azure 7pt 增速 · 营业利润率 44.6%","tag_en":"AI Adds 7 pts to Azure · 44.6% Op Margin","hl_zh":"Azure 增速提至 +31%（其中 AI 贡献 7 个百分点），GitHub Copilot 付费用户突破 180 万，营收大增 +17.0% 至 $61.86B，单季净利 $21.94B。","hl_en":"Azure accelerated to +31% (7 pts from AI) and GitHub Copilot hit 1.8M paid subscribers, driving +17.0% revenue growth ($61.86B).","url":"https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm","qoq_rev":-0.3,"yoy_rev":17,"yoy_svc":23.9,"yoy_ic":19.4,"yoy_pbp":12.9,"yoy_opinc":23.4,"yoy_ni":19.9,"yoy_eps":20,"seg1":15497,"seg2":46361},{"id":"FY24Q4","fy":2024,"q":4,"end":"2024-06-30","era":"era3","rev":64727,"prod":15264,"svc":49463,"cos":19684,"gm":45043,"rd":8207,"sga":8918,"op_inc":27918,"ni":22036,"eps":2.95,"shares":7469,"pbp":28002,"ic":23831,"mpc":12894,"us":32928,"intl":31799,"ocf":36241,"capex":12899,"fcf":23342,"buy":4485,"div":5660,"opex":17125,"gm_pct":69.59,"opm_pct":43.13,"nim_pct":34.04,"svc_mix":76.42,"ic_mix":36.82,"pbp_mix":43.26,"rd_pct":12.68,"tag_zh":"FY24 营收 $245.1B (+15.7%) · 自由现金流 $74.1B 创史","tag_en":"FY24 $245.1B (+15.7%) · Record $74.1B FCF","hl_zh":"FY24 全年营收暴增 +15.7% 至 $245.12B，营业利润首破千亿大关（$109.43B，44.6% 营利率），尽管 CapEx 升至 $44.5B，全年 FCF 仍创 $74.07B 峰值。","hl_en":"FY24 revenue surged +15.7% to $245.12B, operating income crossed $100B ($109.43B, 44.6% margin), and FCF reached a record $74.07B despite $44.5B CapEx.","url":"https://www.sec.gov/Archives/edgar/data/789019/000095017024087843/msft-20240630.htm","qoq_rev":4.6,"yoy_rev":15.2,"yoy_svc":22,"yoy_ic":16.4,"yoy_pbp":10,"yoy_opinc":15.1,"yoy_ni":9.7,"yoy_eps":9.7,"seg1":15264,"seg2":49463},{"id":"FY25Q1","fy":2025,"q":1,"end":"2024-09-30","era":"era3","rev":65585,"prod":16353,"svc":49232,"cos":20099,"gm":45486,"rd":7423,"sga":7511,"op_inc":30552,"ni":24667,"eps":3.3,"shares":7465,"pbp":28317,"ic":24092,"mpc":13176,"us":33651,"intl":31934,"ocf":32801,"capex":13556,"fcf":19245,"buy":4421,"div":5780,"opex":14934,"gm_pct":69.35,"opm_pct":46.58,"nim_pct":37.61,"svc_mix":75.07,"ic_mix":36.73,"pbp_mix":43.18,"rd_pct":11.32,"tag_zh":"新分部口径落地 · 营业利润首破 $30B ($30.6B)","tag_en":"New Segment Structure · First $30B+ OpInc","hl_zh":"按新版分部口径（M365/安全整合至 PBP）披露，单季营收 $65.59B（+16.0%），营业利润史上首破 $30B（$30.55B，46.6% 营利率），云收入 $38.9B。","hl_en":"Under recast segments, revenue grew +16.0% to $65.59B and operating income crossed $30B for the first time ($30.55B, 46.6% margin).","url":"https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm","qoq_rev":1.3,"yoy_rev":16,"yoy_svc":23.5,"yoy_ic":20.4,"yoy_pbp":12.3,"yoy_opinc":13.6,"yoy_ni":10.7,"yoy_eps":10.7,"seg1":16353,"seg2":49232},{"id":"FY25Q2","fy":2025,"q":2,"end":"2024-12-31","era":"era3","rev":69632,"prod":16273,"svc":53359,"cos":21799,"gm":47833,"rd":8042,"sga":8138,"op_inc":31653,"ni":24108,"eps":3.23,"shares":7465,"pbp":29440,"ic":25544,"mpc":14648,"us":35728,"intl":33904,"ocf":21979,"capex":15492,"fcf":6487,"buy":4605,"div":6020,"opex":16180,"gm_pct":68.69,"opm_pct":45.46,"nim_pct":34.62,"svc_mix":76.63,"ic_mix":36.68,"pbp_mix":42.28,"rd_pct":11.55,"tag_zh":"AI 年化收入突破 $13B (+175%) · 营收逼近 $70B","tag_en":"AI Run Rate Tops $13B (+175%) · $69.6B Rev","hl_zh":"微软 AI 业务年化收入突破 $13B（同比 +175%），Microsoft Cloud 首破单季 $40B（$40.9B），营业利润 $31.65B（45.5% 营利率）。","hl_en":"Microsoft's AI business surpassed a $13B annual run rate (+175% YoY) as Microsoft Cloud topped $40B/quarter ($40.9B) and OpInc hit $31.65B.","url":"https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm","qoq_rev":6.2,"yoy_rev":12.3,"yoy_svc":19.5,"yoy_ic":18.8,"yoy_pbp":9.7,"yoy_opinc":17.1,"yoy_ni":10.2,"yoy_eps":10.2,"seg1":16273,"seg2":53359},{"id":"FY25Q3","fy":2025,"q":3,"end":"2025-03-31","era":"era3","rev":70066,"prod":14184,"svc":55882,"cos":21919,"gm":48147,"rd":8022,"sga":8118,"op_inc":32007,"ni":25824,"eps":3.46,"shares":7465,"pbp":29940,"ic":26751,"mpc":13375,"us":35950,"intl":34116,"ocf":37117,"capex":16783,"fcf":20334,"buy":4605,"div":6020,"opex":16140,"gm_pct":68.72,"opm_pct":45.68,"nim_pct":36.86,"svc_mix":79.76,"ic_mix":38.18,"pbp_mix":42.73,"rd_pct":11.45,"tag_zh":"单季营收首破 $70B ($70.1B) · Azure 提速至 +33%","tag_en":"First $70B+ Quarter ($70.1B) · Azure +33%","hl_zh":"营收首破 $70B 门槛（$70.07B，+13.3%），Azure 强势提速至 +33%（AI 贡献 16pt），营业利润率 45.7%，打消市场对 AI 需求放缓疑虑。","hl_en":"Revenue topped $70B for the first time ($70.07B, +13.3%) as Azure accelerated to +33% (16 pts from AI), silencing AI slowdown concerns.","url":"https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm","qoq_rev":0.6,"yoy_rev":13.3,"yoy_svc":20.5,"yoy_ic":21,"yoy_pbp":11.9,"yoy_opinc":16,"yoy_ni":17.7,"yoy_eps":17.7,"seg1":14184,"seg2":55882},{"id":"FY25Q4","fy":2025,"q":4,"end":"2025-06-30","era":"era3","rev":76441,"prod":17136,"svc":59305,"cos":24014,"gm":52427,"rd":9001,"sga":9110,"op_inc":34316,"ni":27233,"eps":3.65,"shares":7465,"pbp":33113,"ic":29883,"mpc":13445,"us":39221,"intl":37220,"ocf":44265,"capex":18720,"fcf":25545,"buy":4789,"div":6262,"opex":18111,"gm_pct":68.58,"opm_pct":44.89,"nim_pct":35.63,"svc_mix":77.58,"ic_mix":39.09,"pbp_mix":43.32,"rd_pct":11.78,"tag_zh":"FY25 净利首破千亿 ($101.8B) · Azure 年收破 $75B","tag_en":"First $100B+ Net Income ($101.8B) · Azure >$75B","hl_zh":"Q4 营收飙升 +18.1% 至 $76.44B；FY25 全年营收 $281.72B（+14.9%）、GAAP 净利润史上首破千亿美元（$101.83B），首次披露 Azure 年收入超 $75B（+34%）。","hl_en":"Q4 jumped +18.1% to $76.44B; FY25 reached $281.72B revenue, crossed $100B in GAAP net income ($101.83B), and disclosed Azure surpassing $75B/yr (+34%).","url":"https://www.sec.gov/Archives/edgar/data/789019/000095017025100235/msft-20250630.htm","qoq_rev":9.1,"yoy_rev":18.1,"yoy_svc":19.9,"yoy_ic":25.4,"yoy_pbp":18.3,"yoy_opinc":22.9,"yoy_ni":23.6,"yoy_eps":23.7,"seg1":17136,"seg2":59305},{"id":"FY26Q1","fy":2026,"q":1,"end":"2025-09-30","era":"era4","rev":77673,"prod":15922,"svc":61751,"cos":24043,"gm":53630,"rd":7934,"sga":7735,"op_inc":37961,"ni":27747,"eps":3.72,"shares":7453,"pbp":32809,"ic":29705,"mpc":15159,"us":39977,"intl":37696,"ocf":49965,"capex":24349,"fcf":25616,"buy":5345,"div":6347,"opex":15669,"gm_pct":69.05,"opm_pct":48.87,"nim_pct":35.72,"svc_mix":79.5,"ic_mix":38.24,"pbp_mix":42.24,"rd_pct":10.21,"tag_zh":"Azure 狂飙 +40% · 营业利润率 48.9% 新巅峰","tag_en":"Azure +40% Surge · 48.9% Operating Margin","hl_zh":"FY26 开门红：单季营收 $77.67B（+18.4%），Azure 提速至 +40%，营业利润 $37.96B（48.9% 营利率）；计入 $3.1B OpenAI 投资净亏后 GAAP 净利 $27.75B。","hl_en":"FY26 opened strong: revenue +18.4% to $77.67B, Azure accelerated to +40%, and operating margin surged to 48.9% ($37.96B OpInc) despite $3.1B OpenAI investment loss.","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm","qoq_rev":1.6,"yoy_rev":18.4,"yoy_svc":25.4,"yoy_ic":23.3,"yoy_pbp":15.9,"yoy_opinc":24.3,"yoy_ni":12.5,"yoy_eps":12.7,"seg1":15922,"seg2":61751},{"id":"FY26Q2","fy":2026,"q":2,"end":"2025-12-31","era":"era4","rev":81273,"prod":16451,"svc":64822,"cos":25978,"gm":55295,"rd":8618,"sga":8402,"op_inc":38275,"ni":38458,"eps":5.16,"shares":7453,"pbp":34329,"ic":32405,"mpc":14539,"us":41829,"intl":39444,"ocf":33731,"capex":27828,"fcf":5903,"buy":5568,"div":6611,"opex":17020,"gm_pct":68.04,"opm_pct":47.09,"nim_pct":47.32,"svc_mix":79.76,"ic_mix":39.87,"pbp_mix":42.24,"rd_pct":10.6,"tag_zh":"单季首破 $80B ($81.3B) · Copilot 席位首曝 1,500 万","tag_en":"First $80B+ Qtr ($81.3B) · 15M Copilot Seats","hl_zh":"首次跨过 $80B 单季营收大关（$81.27B，+16.7%），商业 RPO 同比翻倍（+110%）；首次披露 M365 Copilot 付费席位达 1,500 万，含投资重估净利飙至 $38.46B。","hl_en":"First $80B+ quarter ($81.27B, +16.7%) as commercial RPO doubled (+110%) and Microsoft disclosed 15M paid M365 Copilot seats; GAAP net income hit $38.46B.","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm","qoq_rev":4.6,"yoy_rev":16.7,"yoy_svc":21.5,"yoy_ic":26.9,"yoy_pbp":16.6,"yoy_opinc":20.9,"yoy_ni":59.5,"yoy_eps":59.8,"seg1":16451,"seg2":64822},{"id":"FY26Q3","fy":2026,"q":3,"end":"2026-03-31","era":"era4","rev":82886,"prod":15089,"svc":67797,"cos":26828,"gm":56058,"rd":8939,"sga":8714,"op_inc":38405,"ni":31778,"eps":4.26,"shares":7453,"pbp":35011,"ic":36420,"mpc":11455,"us":42660,"intl":40226,"ocf":46028,"capex":30146,"fcf":15882,"buy":5568,"div":6611,"opex":17653,"gm_pct":67.63,"opm_pct":46.33,"nim_pct":38.34,"svc_mix":81.8,"ic_mix":43.94,"pbp_mix":42.24,"rd_pct":10.78,"tag_zh":"Copilot 席位破 2,000 万 · 营收 $82.9B (+18.3%)","tag_en":"20M+ Copilot Seats · $82.9B Rev (+18.3%)","hl_zh":"营收加速至 +18.3%（$82.89B），Azure 维持 +40% 高速扩张，M365 Copilot 席位增至 2,000 万+，营业利润 $38.41B（46.3% 营利率）。","hl_en":"Revenue accelerated +18.3% to $82.89B with Azure +40%, M365 Copilot passing 20M seats, and operating income reaching $38.41B (46.3% margin).","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm","qoq_rev":2,"yoy_rev":18.3,"yoy_svc":21.3,"yoy_ic":36.1,"yoy_pbp":16.9,"yoy_opinc":20,"yoy_ni":23.1,"yoy_eps":23.1,"seg1":15089,"seg2":67797},{"id":"FY26Q4","fy":2026,"q":4,"end":"2026-06-30","era":"era4","rev":90007,"prod":17234,"svc":72773,"cos":29525,"gm":60482,"rd":10069,"sga":9817,"op_inc":40596,"ni":35766,"eps":4.8,"shares":7453,"pbp":37847,"ic":39260,"mpc":12900,"us":46324,"intl":43683,"ocf":53211,"capex":33625,"fcf":19586,"buy":5790,"div":6876,"opex":19886,"gm_pct":67.2,"opm_pct":45.1,"nim_pct":39.74,"svc_mix":80.85,"ic_mix":43.62,"pbp_mix":42.05,"rd_pct":11.19,"tag_zh":"单季 $90.0B · Azure 破 $100B (+43%) · $678B RPO","tag_en":"$90.0B Q4 · Azure >$100B (+43%) · $678B RPO","hl_zh":"史上最强收官：单季营收 $90.01B（+17.8%）、营业利润首破 $40B（$40.60B），Azure 加速至 +43% 且全年首破 $100B（$101.9B），Copilot 席位破 3,000 万，商业 RPO 暴涨 +84% 至 $678B；全年营收 $331.84B、AI CapEx $115.95B。","hl_en":"Crowning quarter: $90.01B revenue (+17.8%), first $40B+ OpInc ($40.60B), Azure +43% (crossing $101.9B/yr), 30M+ Copilot seats, $678B RPO (+84%), and $331.84B FY26 revenue with $115.95B AI CapEx.","url":"https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm","qoq_rev":8.6,"yoy_rev":17.7,"yoy_svc":22.7,"yoy_ic":31.4,"yoy_pbp":14.3,"yoy_opinc":18.3,"yoy_ni":31.3,"yoy_eps":31.5,"seg1":17234,"seg2":72773}],"annuals":[{"id":"FY2017","short":"FY17","fy":2017,"end":"2017-06-30","rev":96571,"cos":34261,"gm":62310,"rd":13037,"sga":20248,"opex":33285,"op_inc":29025,"ni":25489,"ocf":39507,"capex":8129,"fcf":31378,"buy":11788,"div":11845,"eps":3.25,"gm_pct":64.52,"opm_pct":30.06,"nim_pct":26.39,"yoy_rev":null,"seg1":63811,"seg2":32760,"pbp":29870,"ic":27407,"mpc":39294,"us":51080,"intl":45491},{"id":"FY2018","short":"FY18","fy":2018,"end":"2018-06-30","rev":110360,"cos":38353,"gm":72007,"rd":14726,"sga":22223,"opex":36949,"op_inc":35058,"ni":16571,"ocf":43884,"capex":11632,"fcf":32252,"buy":10721,"div":12699,"eps":2.12,"gm_pct":65.25,"opm_pct":31.77,"nim_pct":15.02,"yoy_rev":14.3,"seg1":64497,"seg2":45863,"pbp":35865,"ic":32219,"mpc":42276,"us":55930,"intl":54430},{"id":"FY2019","short":"FY19","fy":2019,"end":"2019-06-30","rev":125843,"cos":42910,"gm":82933,"rd":16876,"sga":23098,"opex":39974,"op_inc":42959,"ni":39240,"ocf":52185,"capex":13925,"fcf":38260,"buy":19543,"div":13811,"eps":5.07,"gm_pct":65.9,"opm_pct":34.14,"nim_pct":31.18,"yoy_rev":14,"seg1":66069,"seg2":59774,"pbp":41160,"ic":38985,"mpc":45698,"us":64200,"intl":61643},{"id":"FY2020","short":"FY20","fy":2020,"end":"2020-06-30","rev":143015,"cos":46078,"gm":96937,"rd":19269,"sga":24709,"opex":43978,"op_inc":52959,"ni":44281,"ocf":60675,"capex":15441,"fcf":45234,"buy":22968,"div":15137,"eps":5.77,"gm_pct":67.78,"opm_pct":37.03,"nim_pct":30.96,"yoy_rev":13.6,"seg1":68041,"seg2":74974,"pbp":46398,"ic":48366,"mpc":48251,"us":73160,"intl":69855},{"id":"FY2021","short":"FY21","fy":2021,"end":"2021-06-30","rev":168088,"cos":52232,"gm":115856,"rd":20716,"sga":25224,"opex":45940,"op_inc":69916,"ni":61271,"ocf":76740,"capex":20622,"fcf":56118,"buy":27385,"div":16521,"eps":8.05,"gm_pct":68.93,"opm_pct":41.59,"nim_pct":36.45,"yoy_rev":17.5,"seg1":71074,"seg2":97014,"pbp":53915,"ic":59728,"mpc":54445,"us":83953,"intl":84135},{"id":"FY2022","short":"FY22","fy":2022,"end":"2022-06-30","rev":198270,"cos":62650,"gm":135620,"rd":24512,"sga":27725,"opex":52237,"op_inc":83383,"ni":72738,"ocf":89035,"capex":23886,"fcf":65149,"buy":32696,"div":18135,"eps":9.65,"gm_pct":68.4,"opm_pct":42.06,"nim_pct":36.69,"yoy_rev":18,"seg1":72732,"seg2":125538,"pbp":63364,"ic":74965,"mpc":59941,"us":100218,"intl":98052},{"id":"FY2023","short":"FY23","fy":2023,"end":"2023-06-30","rev":211915,"cos":65863,"gm":146052,"rd":27195,"sga":30334,"opex":57529,"op_inc":88523,"ni":72361,"ocf":87582,"capex":28107,"fcf":59475,"buy":22245,"div":19800,"eps":9.69,"gm_pct":68.92,"opm_pct":41.77,"nim_pct":34.15,"yoy_rev":6.9,"seg1":64699,"seg2":147216,"pbp":94150,"ic":72940,"mpc":44825,"us":106744,"intl":105171},{"id":"FY2024","short":"FY24","fy":2024,"end":"2024-06-30","rev":245122,"cos":74114,"gm":171008,"rd":29510,"sga":32065,"opex":61575,"op_inc":109433,"ni":88136,"ocf":118548,"capex":44477,"fcf":74071,"buy":17254,"div":21771,"eps":11.8,"gm_pct":69.76,"opm_pct":44.64,"nim_pct":35.96,"yoy_rev":15.7,"seg1":64773,"seg2":180349,"pbp":106820,"ic":87460,"mpc":50842,"us":124700,"intl":120422},{"id":"FY2025","short":"FY25","fy":2025,"end":"2025-06-30","rev":281724,"cos":87831,"gm":193893,"rd":32488,"sga":32877,"opex":65365,"op_inc":128528,"ni":101832,"ocf":136162,"capex":64551,"fcf":71611,"buy":18420,"div":24082,"eps":13.64,"gm_pct":68.82,"opm_pct":45.62,"nim_pct":36.15,"yoy_rev":14.9,"seg1":63946,"seg2":217778,"pbp":120810,"ic":106270,"mpc":54644,"us":144550,"intl":137174},{"id":"FY2026","short":"FY26","fy":2026,"end":"2026-06-30","rev":331839,"cos":106374,"gm":225465,"rd":35560,"sga":34668,"opex":70228,"op_inc":155237,"ni":133749,"ocf":182935,"capex":115948,"fcf":66987,"buy":22271,"div":26445,"eps":17.94,"gm_pct":67.94,"opm_pct":46.78,"nim_pct":40.31,"yoy_rev":17.8,"seg1":64696,"seg2":267143,"pbp":139996,"ic":137790,"mpc":54053,"us":170790,"intl":161049}]};
 </script>
-<script src="../assets/mui-monograph-engine.js"></script>
+<script src="../assets/apple-monograph-engine.js"></script>
 </body>
 </html>

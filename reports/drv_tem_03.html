@@ -1,434 +1,493 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-mui-color-scheme="light" data-theme="light">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Tempus AI (TEM) 十年财报全景深度研究 · FY21–FY26 | 王安安研究</title>
   <meta name="description" content="Tempus AI (TEM) FY23Q1 — FY26Q3 全量财报全景深度分析与复利模型" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007aff'/%3E%3Cpath d='M9 22V10h3.5l3.5 7 3.5-7H23v12h-2.8v-7.4L17 21h-2l-3.2-6.4V22H9z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../assets/site-header.css" />
-  <link rel="stylesheet" href="../assets/report-sidebar.css" />
-  <link rel="stylesheet" href="../assets/mui-monograph.css" />
+  <link rel="stylesheet" href="../assets/apple-monograph.css" />
   <script src="../assets/reports-catalog.js"></script>
 </head>
 <body>
-<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
 
 <header id="anan-site-header" class="mui-appbar" data-page-type="report"></header>
 <script src="../assets/site-header.js"></script>
 
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-<div class="docs-shell">
-  <aside class="mui-sidebar" id="muiSidebar" aria-label="研报导航侧边栏">
-    <div class="sidebar-series-card">
-      <div class="co-side-nav" id="companySubfolderHub"></div>
-    </div>
-
-    <div class="sidebar-card">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <div class="sidebar-title">TEM Tempus AI</div>
-        <span class="era-tag" style="font-size:10.5px; padding:2px 8px;">SEC 核验</span>
+<div class="apple-shell">
+  <!-- Wide-viewport Liquid Glass Sidebar (macOS >= 900px, collapsible, <= 2 levels) -->
+  <aside class="apple-sidebar glass" id="muiSidebar" aria-label="Tempus AI财报专论导航">
+    <div class="sb-identity">
+      <div class="sb-company">
+        <span>Tempus AI</span>
+        <span class="sb-ticker-tag">NASDAQ: TEM</span>
       </div>
-      <div class="sidebar-sub">FY21–FY26 · 15 期财报全景研究台</div>
-      <div class="sidebar-kpis">
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">6年累计营收</span><span class="sidebar-kpi-v">$4.22B</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 毛利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-primary-main);">64.4%</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 营利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-secondary-main);">-19.0%</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">巴菲特 24 条核查</span><span class="sidebar-kpi-v" id="sideWbCount">18 / 24</span></div>
+      <div class="sb-subtitle">FY21–FY26 · 15 期财报全景研究台</div>
+      <div class="sb-metrics">
+        <div class="sb-metric-row"><span class="sb-metric-k">6年累计营收</span><span class="sb-metric-v">$4.22B</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">FY26 毛利率</span><span class="sb-metric-v is-accent">64.4%</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">FY26 营利率</span><span class="sb-metric-v is-pos">-19.0%</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">巴菲特 24 条</span><span class="sb-metric-v" id="sideWbCount">18 / 24</span></div>
       </div>
     </div>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">章节目录 · ON THIS PAGE</div>
-      <ul class="side-nav-list" id="sideNavList">
-        <li><button class="side-nav-btn active" onclick="jumpTo('sec-00', this)" type="button"><span class="side-nav-idx">00</span>核心摘要与审计总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-01', this)" type="button"><span class="side-nav-idx">01</span>营收盈利曲线与桑基图</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-02', this)" type="button"><span class="side-nav-idx">02</span>五维质量评分与支柱</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-03', this)" type="button"><span class="side-nav-idx">03</span>多年年度财报总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-04', this)" type="button"><span class="side-nav-idx">04</span>复利推演与多空博弈</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-05', this)" type="button"><span class="side-nav-idx">05</span>十年四纪元演进史</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-06', this)" type="button"><span class="side-nav-idx">06</span>巴菲特 24 条核查清单</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-07', this)" type="button"><span class="side-nav-idx">07</span>官方原始财报索引</button></li>
+    <nav aria-label="章节导航">
+      <div class="sb-section-head"><span>专论章节</span><span>8 节</span></div>
+      <ul class="sb-nav" id="sideNavList">
+        <li>
+          <button class="side-nav-btn active" data-sec="sec-00" aria-current="location" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>核心摘要与审计总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-01" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+            <span>盈利曲线与桑基图</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-02" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>五维质量评分与支柱</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-03" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+            <span>6 年与 15 季总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-04" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+            <span>复利推演与多空博弈</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-05" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span>四纪元与案例复盘</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-06" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>巴菲特 24 条核查清单</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-07" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span>SEC EDGAR 原件索引</span>
+          </button>
+        </li>
       </ul>
-    </div>
+    </nav>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">外观与导出 · TOOLS</div>
-      <div class="side-theme-group" id="sideThemeGroup">
-        <button class="side-theme-opt active" data-theme-set="light" type="button">☀ 浅色</button>
-        <button class="side-theme-opt" data-theme-set="dark" type="button">☾ 深色</button>
-      </div>
-      <div class="side-tool-grid">
-        <button class="side-tool-btn" id="sideBtnPrint" type="button">打印 / PDF</button>
-        <button class="side-tool-btn" id="sideBtnBrief" type="button">导出摘要</button>
-      </div>
+    <div class="sb-series">
+      <div class="co-side-nav" id="companySubfolderHub"></div>
     </div>
   </aside>
 
-  <main class="page-shell">
-    <!-- Chapter 00: Unified Hero Module (Masthead + Hero 7:5 + Audited Ledger) -->
-    <section class="section hero-module" id="sec-00">
-      <div class="masthead">
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-primary">NASDAQ: TEM</span>
-          <span class="masthead-chip masthead-chip-neutral">期刊专论双栏研究台</span>
-          <span class="masthead-chip masthead-chip-success">官方全量财报审计</span>
-        </div>
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-period"><span class="masthead-chip-label">周期</span>FY23Q1 — FY26Q3</span>
-          <span class="masthead-chip masthead-chip-neutral">15 期 · 6 年度视角</span>
-          <button class="btn-text" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景</button>
-        </div>
+  <main class="apple-main">
+    <!-- Functional Layer: Sticky Liquid Glass Toolbar -->
+    <div class="apple-toolbar glass" role="toolbar" aria-label="专论工具栏">
+      <div class="toolbar-left">
+        <button class="btn btn-icon" id="btnToggleSidebar" type="button" aria-label="展开或收起侧边栏" aria-expanded="true" title="展开或收起侧边栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <span class="toolbar-status" id="toolbarPeriodStatus">十年全景 · FY21–FY26</span>
+        <button class="btn btn-plain btn-sm" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景总账</button>
       </div>
+      <div class="toolbar-right">
+        <button class="btn btn-tinted btn-sm" id="btnPrint" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>打印 / PDF</span>
+        </button>
+        <button class="btn btn-prominent btn-sm" id="btnOpenBrief" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>导出晨报</span>
+        </button>
+      </div>
+    </div>
 
+    <!-- Section 0: Executive Summary & Inset Grouped Audited Ledger -->
+    <section class="section" id="sec-00">
       <div class="hero-grid">
-        <div class="card">
-          <div class="eyebrow">
-            <span>MONOGRAPH · TEM</span>
-            <span class="era-tag" id="heroEraTag">跨周期四纪元 · FY21–FY26</span>
-            <span id="heroEndDate">15 期全量审计 · 截止 2026-09-30 (9M)</span>
+        <article class="surface">
+          <div class="hero-eyebrow">
+            <span class="hero-tag" id="heroEraTag">跨周期四纪元 · FY21–FY26</span>
+            <span class="hero-date" id="heroEndDate">15 期全量审计 · 截止 2026-09-30 (9M)</span>
           </div>
           <h1 class="hero-title" id="heroTitle">Tempus AI, Inc. (TEM) 近十年财报与 15 季度全景深度研究报告中枢（FY2017 – FY2026 Q3）</h1>
           <p class="hero-prose" id="heroProse">FY2021 至 FY2026 共 15 期全量财报穿透显示：Tempus AI（TEM）年度总营收由 $258M 演进至 $1.14B（4.43×），最新财期综合毛利率 64.4%、营业利润率 -19.0%、归母净利润 -$135M。</p>
-          <div class="thesis-inline">
-            <div class="thesis-head">核心投资论点 · THREE COMPOUNDING ENGINES</div>
-          <div class="thesis-item">
-            <div class="thesis-idx">01</div>
-            <div><strong>6 年营收跨周期复利：</strong>由 FY2021 的 $258M 演进至 FY2026 的 $1.14B（+34.67% CAGR），累计创收 $4.22B。</div>
+          <div class="thesis-list">
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </span>
+              <div><strong>6 年营收跨周期复利：</strong>由 FY2021 的 $258M 演进至 FY2026 的 $1.14B（+34.67% CAGR），累计创收 $4.22B。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+              </span>
+              <div><strong>AI 数据与服务结构驱动：</strong>最新财期贡献 $288M，综合毛利率 64.37%、营业利润率 -19.04%。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/></svg>
+              </span>
+              <div><strong>现金流与股东复利回报：</strong>最新归母净利 -$135M，自由现金流 -$95M，累计净利 -$1.85B。</div>
+            </div>
           </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">02</div>
-            <div><strong>AI 数据与服务结构驱动：</strong>最新财期贡献 $288M，综合毛利率 64.37%、营业利润率 -19.04%。</div>
-          </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">03</div>
-            <div><strong>现金流与股东复利回报：</strong>最新归母净利 -$135M，自由现金流 -$95M，累计净利 -$1.85B。</div>
-          </div>
-          </div>
-        </div>
+        </article>
 
-        <div class="ledger-card">
-          <div class="ledger-head">
-            <span id="ledgerHeadLeft">AUDITED LEDGER</span>
-            <span id="ledgerHeadRight">FY21–FY26 (15Q)</span>
+        <div class="list" aria-label="核心审计总账">
+          <div class="list-head">
+            <span class="list-head-title" id="ledgerHeadLeft">审计总账 · Audited Ledger</span>
+            <span class="list-head-meta" id="ledgerHeadRight">FY21–FY26 (15Q)</span>
           </div>
           <div id="ledgerBody"></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 01: Revenue & Margin Trajectory + 4 Breakdowns + Sankey -->
+    <!-- Section 1: Interactive Financial Charts, Breakdowns & 5-Stage Sankey -->
     <section class="section" id="sec-01">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">01</span>
-          <h2 class="sec-title">15 期营收结构与盈利跃迁曲线</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">营收盈利曲线与利润流向</h2>
+          <p class="sec-sub">覆盖 FY21–FY26 共 6 个财年、15 个完整季度，点击任意周期实时穿透利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击柱体或曲线节点即可切换该财期全景明细</div>
+        <span class="sec-meta">SEC EDGAR · Form 10-K / 10-Q</span>
       </div>
 
-      <div class="card" style="margin-bottom:16px;">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title" id="ch1Title">营收结构与盈利曲线</h3>
-            <div class="chart-note" id="ch1Note">悬停或点击节点切换财期</div>
+      <div class="period-nav" id="monographPeriodStrip"></div>
+
+      <div class="surface">
+        <div class="chart-controls">
+          <div class="segmented" id="ch1GranGroup" role="group" aria-label="时间粒度">
+            <button class="seg-btn active" data-gran="annual" aria-pressed="true" type="button">6 年年度</button>
+            <button class="seg-btn" data-gran="q-recent" aria-pressed="false" type="button">全部 15 季 (FY23–FY26)</button>
           </div>
-          <div class="chart-controls">
-            <div class="tab-group" id="ch1GranGroup" role="tablist" aria-label="图表周期切换">
-              <button class="tab-btn active" data-gran="annual" type="button">年度 (6期)</button>
-              <button class="tab-btn" data-gran="q-recent" type="button">全部15期</button>
-              
-            </div>
-            <div class="tab-group">
-              <button class="tab-btn" id="ch1TabRev" type="button">营收结构（精准诊断 Genomics vs AI 数据与服务）</button>
-              <button class="tab-btn active" id="ch1TabMargin" type="button">盈利曲线（毛利 / 营利 / 净利率）</button>
-            </div>
+          <div class="segmented" id="ch1ViewGroup" role="tablist" aria-label="指标视图">
+            <button class="seg-btn active" data-view="margin" role="tab" aria-selected="true" type="button">三率趋势</button>
+            <button class="seg-btn" data-view="rev" role="tab" aria-selected="false" type="button">营收结构</button>
+            <button class="seg-btn" data-view="cash" role="tab" aria-selected="false" type="button">现金流与回报</button>
           </div>
         </div>
-        <div class="mobile-scroll-hint">← 左右滑动查看完整图表 · 点击节点切换财期 →</div>
-        <div class="svg-box" id="ch1Chart"></div>
+        <h3 class="card-title" id="ch1Title" style="margin-bottom:10px;">FY2021 – FY2026 年度毛利率、营业利润率与净利率走势 (%)</h3>
+        <div id="ch1Chart"></div>
+        <div class="chart-footnote" id="ch1Note"></div>
       </div>
 
-      <div class="breakdowns-grid" id="ch1Breakdowns">
-        <div class="card" id="bdPnl"></div>
-        <div class="card" id="bdProducts"></div>
-        <div class="card" id="bdRegions"></div>
-        <div class="card" id="bdCash"></div>
+      <div class="bd-grid">
+        <div class="bd-card" id="bdPnl"></div>
+        <div class="bd-card" id="bdProducts"></div>
+        <div class="bd-card" id="bdRegions"></div>
+        <div class="bd-card" id="bdCash"></div>
       </div>
 
-      <!-- Full-Width 5-Stage Income Statement Sankey Dashboard -->
-      <div class="sankey-panel" style="margin-top:16px;">
-        <div class="sankey-panel-hd">
-          <h2 class="sankey-panel-title" id="sankeyTitle">收入细分与利润流向拆解</h2>
-          <span class="sankey-panel-hint">悬停流向或节点聚焦高亮并查看拆解 · 点击锁定底部焦点</span>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title" id="sankeyTitle">收入细分与利润流向（FY2026）</h3>
+          <span class="card-caption" id="sankeyBadges"></span>
         </div>
-        <div class="sankey-panel-body">
-          <div class="sankey-legend-bar">
-            <div class="sankey-legend">
-              <span class="legend-item"><span class="legend-dot" style="background:#1976d2;"></span>收入来源</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#00897b;"></span>毛利 / 营业 / 归母净利润</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#d32f2f;"></span>成本、费用与税项</span>
-            </div>
-            <span class="rev-pill" id="sankeyRevPill">总营收</span>
-          </div>
-          <div class="mobile-scroll-hint">← 左右滑动查看 5 阶段利润流向 · 点击节点查看拆解 →</div>
-          <div class="svg-box" id="sankeyContainer"></div>
-        </div>
-        <div class="sankey-panel-ft">
-          <div id="sankeyHint">悬停任意节点查看细分流向拆解。</div>
-          <div class="sankey-ft-meta" id="sankeyBadges"></div>
-        </div>
+        <div class="sankey-wrap" id="sankeyContainer"></div>
+        <div class="sankey-hint" id="sankeyHint"></div>
       </div>
     </section>
 
-    <!-- Chapter 02: Five-Dimension Rating, Filterable Sub-Scores, Pillars & Radar -->
+    <!-- Section 2: 5-Dimension Quality Rating, Radar & 4 Pillars -->
     <section class="section" id="sec-02">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">02</span>
-          <h2 class="sec-title">五维质量评分、分项明细筛选与四大复利支柱</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">五维商业质量评级与四大支柱</h2>
+          <p class="sec-sub">从盈利、生态、现金转化、资本纪律与风险敞口五个维度衡量跨周期复利质地。</p>
         </div>
-        <div class="filter-pills" id="subscoreFilters">
-          <button class="pill-btn active" data-sf="all" type="button">全部 6 项</button>
-          <button class="pill-btn" data-sf="A" type="button">仅看 A 级优势</button>
-          <button class="pill-btn" data-sf="BC" type="button">关注 B / C 风险项</button>
+        <div class="segmented" id="subscoreFilters" role="group" aria-label="评级筛选">
+          <button class="seg-btn active" data-sf="all" aria-pressed="true" type="button">全部指标</button>
+          <button class="seg-btn" data-sf="A" aria-pressed="false" type="button">仅 A 级强项</button>
+          <button class="seg-btn" data-sf="BC" aria-pressed="false" type="button">B / C 级跟踪</button>
         </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="grade-summary-box">
+      <div class="rating-grid">
+        <div class="surface">
+          <div class="grade-banner">
+            <div class="grade-ring" aria-label="综合评级 B">B</div>
             <div>
-              <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--color-muted);">TEM 跨周期基本面综合评级 · 最新财年基准</div>
-              <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
-                <span class="grade-big">B</span>
-                <span class="delta-pos" style="font-size:12.5px;">◆ 周期/成长过渡 · 关注盈利拐点</span>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h3 class="card-title">综合商业质量评级</h3>
+                <span class="sig-pos">◆ 周期/成长过渡 · 关注盈利拐点</span>
               </div>
+              <div class="grade-summary">基于 FY2021–FY2026 真实审计财报量化评分：营收 5 年复合增速 +34.7%，最新毛利率 64.4%、营业利润率 -19.0%，综合质量评级 B。</div>
             </div>
-            <div style="font-size:12.5px; color:var(--color-muted); max-width:340px;">基于 FY2021–FY2026 真实审计财报量化评分：营收 5 年复合增速 +34.7%，最新毛利率 64.4%、营业利润率 -19.0%，综合质量评级 B。</div>
           </div>
-          <div class="table-wrap" style="max-height:none;">
-            <table class="ed-table" id="subscoreTable"></table>
+          <div class="table-wrap">
+            <table class="apple-table" id="subscoreTable"></table>
           </div>
         </div>
 
-        <div class="card">
-          <div class="chart-header" style="margin-bottom:6px;">
-            <div>
-              <h3 class="chart-title">五维商业质量演进雷达</h3>
-              <div class="chart-note">MUI 蓝 FY26 · 翡翠青 FY24 · 灰蓝 FY21</div>
-            </div>
+        <div class="surface">
+          <div class="card-header">
+            <h3 class="card-title">五维质量形态演进</h3>
+            <span class="card-caption">FY21 · FY24 · FY26</span>
           </div>
-          <div class="svg-box" id="radarChart"></div>
-          <div class="card-muted" style="margin-top:10px; font-size:12.5px; color:var(--color-muted); line-height:1.58;"><strong>跨周期形态演进：</strong>对比 FY21、FY24 与 FY26 五维经营剖面，直观追踪毛利定价权、AI 数据与服务占比与自由现金流质量的长期变化。</div>
+          <div id="radarChart"></div>
+          <div class="sankey-hint" style="margin-top:12px;">
+            <strong>跨周期形态演进：</strong>对比 FY21、FY24 与 FY26 五维经营剖面，直观追踪毛利定价权、AI 数据与服务占比与自由现金流质量的长期变化。
+          </div>
         </div>
       </div>
 
-      <div class="pillar-tabs" id="pillarTabs"></div>
-      <div class="pillar-proof" id="pillarProof"></div>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title">四大核心复利支柱</h3>
+          <span class="card-caption">点击切换对应核心论据</span>
+        </div>
+        <div class="pillar-grid" id="pillarTabs"></div>
+        <div class="pillar-proof" id="pillarProof"></div>
+      </div>
     </section>
 
-    <!-- Chapter 03: Annual Table -->
+    <!-- Section 3: Sortable macOS Annual / Quarterly / Cash Flow Financial Ledger -->
     <section class="section" id="sec-03">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">03</span>
-          <h2 class="sec-title">跨周期年度财报总账</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">6 年与 15 季财报总账</h2>
+          <p class="sec-sub">支持点击表头排序与 CSV 导出；点击任意财年或财季行，立即联动切换全页视角。</p>
         </div>
-        <div class="sec-sub">点击任意行同步切换全页财期视角</div>
       </div>
 
-      <div class="card">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title">FY23Q1 — FY26Q3 年度汇总总账</h3>
-            <div class="chart-note">单位：$B / M · 全部数据核验自官方原始财报披露</div>
+      <div class="surface-flush">
+        <div class="list-head" style="flex-wrap:wrap; gap:10px;">
+          <div class="segmented" id="ch3TabGroup" role="tablist" aria-label="财务报表视图">
+            <button class="seg-btn active" data-ch3tab="annual" role="tab" aria-selected="true" type="button">年度利润表 (6Y)</button>
+            <button class="seg-btn" data-ch3tab="quarterly" role="tab" aria-selected="false" type="button">季度明细 (15Q)</button>
+            <button class="seg-btn" data-ch3tab="cashflow" role="tab" aria-selected="false" type="button">现金流与资本配置</button>
           </div>
-          <button class="btn-outline" id="btnToggleAnnual" type="button">收起年度表</button>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn btn-tinted btn-sm" id="btnExportCsv" type="button">导出 CSV</button>
+            <button class="btn btn-plain btn-sm" id="btnToggleAnnual" type="button">收起报表</button>
+          </div>
         </div>
-        <div class="table-wrap" id="annualTableWrap" style="max-height:none;">
-          <table class="ed-table clickable" id="annualTable"></table>
+        <div class="table-wrap" id="annualTableWrap">
+          <table class="apple-table" id="annualTable"></table>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 04: Cash Flow, Compounding Simulator & Bull/Risk -->
+    <!-- Section 4: Buyback Compounding Simulator & Bull vs Risk -->
     <section class="section" id="sec-04">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">04</span>
-          <h2 class="sec-title">现金流引擎、长期复利模拟与多空博弈</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">复利推演与多空博弈</h2>
+          <p class="sec-sub">累计营收 $4.22B · 最新 FCF -$95M</p>
         </div>
-        <div class="sec-sub">累计营收 $4.22B · 最新 FCF -$95M</div>
+        <div class="segmented" id="simPresets" role="group" aria-label="情景预设">
+          <button class="seg-btn" data-preset="cons" aria-pressed="false" type="button">保守 14.3%</button>
+          <button class="seg-btn active" data-preset="base" aria-pressed="true" type="button">基准 22.0%</button>
+          <button class="seg-btn" data-preset="bull" aria-pressed="false" type="button">乐观 24.0%</button>
+        </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="chart-header">
-            <div>
-              <h3 class="chart-title">盈利与资本回报复利推演曲线</h3>
-              <div class="chart-note">实线（MUI 蓝）= 含回购/派息再投资增益 (+2%/年) · 虚线（翡翠青）= 仅净利润内生</div>
+      <div class="surface">
+        <div class="sim-grid">
+          <div class="sim-ctrl-group">
+            <div class="slider-row">
+              <div class="slider-head"><span>初始投入本金</span><strong id="lblPrincipal">$100,000</strong></div>
+              <input class="apple-range" id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" aria-label="初始投入本金" />
             </div>
-            <div class="tab-group" id="simPresets">
-              <button class="tab-btn" data-preset="cons" type="button">保守 14.3%</button>
-              <button class="tab-btn active" data-preset="base" type="button">基准 22%</button>
-              <button class="tab-btn" data-preset="bull" type="button">乐观 24%</button>
+            <div class="slider-row">
+              <div class="slider-head"><span>长期持有年限</span><strong id="lblYears">10 年</strong></div>
+              <input class="apple-range" id="rngYears" type="range" min="3" max="20" step="1" value="10" aria-label="长期持有年限" />
             </div>
-          </div>
-          <div class="svg-box" id="simChart"></div>
-          <div class="sim-kpis" id="simKpis"></div>
-        </div>
-
-        <div class="card">
-          <h3 class="bd-title">参数控制台 <span>交互推演</span></h3>
-          <div class="sim-controls">
-            <div class="slider-group">
-              <label>初始投入本金 <span id="lblPrincipal">$100,000</span></label>
-              <input id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" />
+            <div class="slider-row">
+              <div class="slider-head"><span>内生净利润年化增速 (CAGR)</span><strong id="lblCagr">22.0%</strong></div>
+              <input class="apple-range" id="rngCagr" type="range" min="3" max="25" step="0.5" value="22" aria-label="内生净利润年化增速" />
             </div>
-            <div class="slider-group">
-              <label>复利持有年限 <span id="lblYears">10 年</span></label>
-              <input id="rngYears" type="range" min="3" max="20" step="1" value="10" />
-            </div>
-            <div class="slider-group">
-              <label>净利润年化增速 (CAGR) <span id="lblCagr">22%</span></label>
-              <input id="rngCagr" type="range" min="4" max="24" step="0.5" value="22" />
-            </div>
-            <label style="display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--color-ink); cursor:pointer;">
-              <input id="chkBoost" type="checkbox" checked style="accent-color:var(--color-accent); width:14px; height:14px;" />
-              叠加年均 2% 回购注销 / 股息再投资增益
+            <label class="switch-row" for="chkBoost">
+              <span>叠加回购缩股增厚（+2.0%/年）</span>
+              <input class="switch" id="chkBoost" type="checkbox" checked />
             </label>
-            <div class="card-muted" style="font-size:12px; color:var(--color-muted); line-height:1.58;"><strong>历史锚点：</strong>FY2021 至 FY2026 营收复合增速 <strong>+34.67%</strong>，最新营业利润率 <strong>-19.0%</strong>。</div>
+            <div class="sankey-hint" style="margin-top:0;">
+              <strong>历史锚点：</strong>FY2021 至 FY2026 营收复合增速 <strong>+34.67%</strong>，最新营业利润率 <strong>-19.0%</strong>。
+            </div>
+          </div>
+
+          <div>
+            <div id="simChart"></div>
+            <div class="sim-kpis" id="simKpis"></div>
           </div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-pos);">多头核心论点 · BULL CASE <span>护城河与期权</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 长期复利增长</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">+34.67% 跨周期 CAGR</span></div>
-        <div class="kv-row"><span class="kv-k">02 · AI 数据与服务</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新贡献 $288M</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 盈利能力壁垒</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">GM 64.4% · OpM -19.0%</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 现金流底盘</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新 FCF -$95M</span></div>
+      <div class="bull-risk-grid">
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">多头核心看点</span>
+            <span class="sig-pos">▲ 复利驱动</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">长期复利增长</span><span class="list-row-secondary">+34.67% 跨周期 CAGR</span></div>
+          <div class="list-row"><span class="list-row-primary">AI 数据与服务</span><span class="list-row-secondary">最新贡献 $288M</span></div>
+          <div class="list-row"><span class="list-row-primary">盈利能力壁垒</span><span class="list-row-secondary">GM 64.4% · OpM -19.0%</span></div>
+          <div class="list-row"><span class="list-row-primary">现金流底盘</span><span class="list-row-secondary">最新 FCF -$95M</span></div>
         </div>
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-neg);">关键风险监控 · CRITICAL RISKS <span>下行因子</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 行业与需求周期</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">宏观景气与库存波动</span></div>
-        <div class="kv-row"><span class="kv-k">02 · 竞争格局演进</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">份额争夺与定价权考验</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 资本开支与投入</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">阶段性压制 FCF 转化</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 估值安全边际</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">防范高预期倍数回撤</span></div>
+
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">关键风险跟踪</span>
+            <span class="sig-neg">▼ 风险敞口</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">行业与需求周期</span><span class="list-row-secondary">宏观景气与库存波动</span></div>
+          <div class="list-row"><span class="list-row-primary">竞争格局演进</span><span class="list-row-secondary">份额争夺与定价权考验</span></div>
+          <div class="list-row"><span class="list-row-primary">资本开支与投入</span><span class="list-row-secondary">阶段性压制 FCF 转化</span></div>
+          <div class="list-row"><span class="list-row-primary">估值安全边际</span><span class="list-row-secondary">防范高预期倍数回撤</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 05: 4 Eras & 2 Case Studies -->
+    <!-- Section 5: Historical Eras & Case Studies -->
     <section class="section" id="sec-05">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">05</span>
-          <h2 class="sec-title">十年四纪元演进与两大财务案例深度复盘</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">四纪元与案例复盘</h2>
+          <p class="sec-sub">点击任一纪元卡片，直接跳转至该时代标志性财季查看完整利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击纪元卡片跳转标志性财期</div>
       </div>
 
-      <div class="grid-4" style="margin-bottom:16px;" id="eraCards"></div>
+      <div class="era-grid" id="eraCards"></div>
 
-      <div class="grid-2">
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 01</span><span>PROFITABILITY PEAK</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">经营巅峰检验：FY2023 盈利质量与规模跃迁</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>营收与利润峰值：</strong>FY2023 录得总营收 <strong>$532M</strong>，营业利润 <strong>-$196M</strong>（营利率 -36.9%），归母净利润 <strong>-$214M</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（$412M）。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">跨周期验证：对比起点 FY2021（营收 $258M），核心盈利中枢完成系统性抬升。</div>
-      </div>
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 02</span><span>MARGIN &amp; CASH DISCIPLINE</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">利润率护城河与现金流转化：FY26Q3 结构复盘</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>利润率标杆：</strong>FY26Q3 录得周期高点毛利率 <strong>64.8%</strong>；最新财期 FY2026 核心引擎 AI 数据与服务 贡献 <strong>$288M</strong>，自由现金流 <strong>-$95M</strong>。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
-      </div>
+      <div class="case-grid">
+        <article class="surface">
+          <div class="case-tag">PROFITABILITY PEAK</div>
+          <h3 class="case-title">经营巅峰检验：FY2023 盈利质量与规模跃迁</h3>
+          <p class="case-body"><strong>营收与利润峰值：</strong>FY2023 录得总营收 <strong>$532M</strong>，营业利润 <strong>-$196M</strong>（营利率 -36.9%），归母净利润 <strong>-$214M</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（$412M）。</p>
+          <div class="case-foot">跨周期验证：对比起点 FY2021（营收 $258M），核心盈利中枢完成系统性抬升。</div>
+        </article>
+
+        <article class="surface">
+          <div class="case-tag">MARGIN &amp; CASH DISCIPLINE</div>
+          <h3 class="case-title">利润率护城河与现金流转化：FY26Q3 结构复盘</h3>
+          <p class="case-body"><strong>利润率标杆：</strong>FY26Q3 录得周期高点毛利率 <strong>64.8%</strong>；最新财期 FY2026 核心引擎 AI 数据与服务 贡献 <strong>$288M</strong>，自由现金流 <strong>-$95M</strong>。</p>
+          <div class="case-foot">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
+        </article>
       </div>
     </section>
 
-    <!-- Chapter 06: Warren Buffett 24-Point Investment Checklist -->
+    <!-- Section 6: Buffett 24-Point Interactive Checklist -->
     <section class="section" id="sec-06">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">06</span>
-          <h2 class="sec-title">沃伦·巴菲特的投资检查清单（24 条交互核查表）</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">巴菲特 24 条价值核查清单</h2>
+          <p class="sec-sub">Tempus AI（TEM）跨周期基本面核验：周期/成长过渡 · 关注盈利拐点，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</p>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <a class="btn-outline" href="./buffett_checklist.html" style="display:inline-flex; align-items:center; gap:4px; text-decoration:none;">原版清单 ↗</a>
-          <button class="btn-outline" id="btnCheckReset" type="button">TEM 预置 (18/24)</button>
-          <button class="btn-outline" id="btnCheckAll" type="button">全部勾选</button>
-          <button class="btn-outline" id="btnCheckClear" type="button">清空勾选</button>
-        </div>
+        <span class="sig-pos" id="wbVerdictChip">18 / 24 已通过 · 4 项警示</span>
       </div>
-      <div class="card">
-        <div class="wb-summary-banner">
-          <div><strong>TEM Tempus AI · 巴菲特清单评估：</strong>Tempus AI（TEM）跨周期基本面核验：周期/成长过渡 · 关注盈利拐点，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</div>
-          <span class="era-tag" id="wbVerdictChip">18 / 24 已通过 · 4 项红旗警示</span>
-        </div>
-        <div class="check-bar-wrap" style="margin-bottom:14px;">
-          <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--color-ink);" id="checkScore">18 / 24 已通过</div>
-          <div class="check-track"><div class="check-fill" id="checkFill" style="width:75.0%;"></div></div>
-        </div>
-        <div class="wb-band-stats">
-          <div class="wb-band-chips" id="wbBandFilters">
-            <button class="pill-btn active" data-band="unchecked" type="button">未勾选</button>
-            <button class="pill-btn" data-band="all" type="button">全部 24 条</button>
-            <button class="pill-btn" data-band="business" type="button">商业模式 (1–9)</button>
-            <button class="pill-btn" data-band="management" type="button">管理层 (10–18)</button>
-            <button class="pill-btn" data-band="financials" type="button">财务状况 (19–24)</button>
-            <button class="pill-btn" data-band="flagged" type="button">红旗警示</button>
+
+      <div class="surface">
+        <div class="wb-summary-bar">
+          <div>
+            <strong style="font-size:1.0625rem;" id="checkScore">18 / 24 已通过</strong>
+            <span class="card-caption" style="margin-left:8px;">点击条目展开巴菲特原意 · 勾选状态自动本地保存</span>
           </div>
-          <div style="font-size:11.5px; color:var(--mui-palette-text-secondary);">点击左侧勾选通过 · 点击 ⚑ 标记红旗 · 点击条目展开巴菲特原意</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-tinted btn-sm" id="btnCheckReset" type="button">恢复预置</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckAll" type="button">全选</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckClear" type="button">清空</button>
+          </div>
         </div>
-        <div id="checkList"></div>
+        <div class="wb-meter"><div class="wb-meter-fill" id="checkFill" style="width:75.0%;"></div></div>
+
+        <div style="margin-top:14px;">
+          <div class="segmented" id="wbBandFilters" role="group" aria-label="核查筛选">
+            <button class="seg-btn active" data-band="unchecked" aria-pressed="true" type="button">仅看未通过/待核</button>
+            <button class="seg-btn" data-band="all" aria-pressed="false" type="button">全部 24 条</button>
+            <button class="seg-btn" data-band="business" aria-pressed="false" type="button">商业模式 (1–9)</button>
+            <button class="seg-btn" data-band="management" aria-pressed="false" type="button">管理层 (10–18)</button>
+            <button class="seg-btn" data-band="financials" aria-pressed="false" type="button">财务质量 (19–24)</button>
+            <button class="seg-btn" data-band="flagged" aria-pressed="false" type="button">红旗警示</button>
+          </div>
+        </div>
       </div>
+
+      <div id="checkList"></div>
     </section>
 
-    <!-- Chapter 07: SEC EDGAR / Official Filings -->
+    <!-- Section 7: Official Filings Index -->
     <section class="section" id="sec-07">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">07</span>
-          <h2 class="sec-title">官方原始财报核验索引与会计口径说明</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">SEC EDGAR 原件索引与会计口径</h2>
+          <p class="sec-sub">直达 Tempus AI (NASDAQ: TEM) 共 8 份官方原始财报公告与核验文档。</p>
         </div>
-        <div class="sec-sub">8 份官方原始财报直链</div>
+        <span class="sec-meta">CIK 0001717115</span>
       </div>
-      <div class="card-muted" style="margin-bottom:14px; font-size:12.5px; color:var(--color-muted); line-height:1.64;"><strong>会计口径与核验说明：</strong>会计口径核验 会计口径与历史覆盖说明： 1） 上市历史与十年跨度： Tempus AI, Inc. (CIK: 0001717115) 成立于 2015 年，2024 年 6 月在纳斯达克上市（NASDAQ: TEM），故 SEC 公开经审计年度财报覆盖 FY2021–FY2025 及 9M FY2026 ，完整单季公开财报覆盖 FY2023 Q1 – FY2026 Q3 共 15 个连续季度 （2015–2020 年私有初创期里程碑及 2020 年基因组学 $151.9M 采自 S-1 招股书披露，绝不杜撰未公开季度）；2） 零误差对账： 全部 15 个季度的诊断、数据营收、销售成本、三项营业费用及营业亏损均经 Python 脚本校验，与年度 10-K 及 9M26 10-Q 零误差（$0K 偏差） ；3） 业务更名口径： 2025 Q4 起公司将</div>
+
+      <div class="surface methodology-box">
+        <strong>会计口径与核验说明：</strong>会计口径核验 会计口径与历史覆盖说明： 1） 上市历史与十年跨度： Tempus AI, Inc. (CIK: 0001717115) 成立于 2015 年，2024 年 6 月在纳斯达克上市（NASDAQ: TEM），故 SEC 公开经审计年度财报覆盖 FY2021–FY2025 及 9M FY2026 ，完整单季公开财报覆盖 FY2023 Q1 – FY2026 Q3 共 15 个连续季度 （2015–2020 年私有初创期里程碑及 2020 年基因组学 $151.9M 采自 S-1 招股书披露，绝不杜撰未公开季度）；2） 零误差对账： 全部 15 个季度的诊断、数据营收、销售成本、三项营业费用及营业亏损均经 Python 脚本校验，与年度 10-K 及 9M26 10-Q 零误差（$0K 偏差） ；3） 业务更名口径： 2025 Q4 起公司将
+      </div>
+
       <div class="sec-grid" id="secGrid"></div>
     </section>
   </main>
 </div>
 
-<!-- Export Markdown Brief Modal -->
-<div class="modal-backdrop" id="exportModal" onclick="if(event.target===this)closeExportDialog()">
-  <div class="modal-dialog">
+<!-- Narrow-viewport Floating Liquid Glass Bottom Tab Bar (iOS < 900px, tab-bars.md) -->
+<nav class="tabbar glass" id="appleTabbar" aria-label="移动端章节导航">
+  <button class="tabbar-item active" data-sec="sec-00" aria-current="location" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>概览</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-01" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+    <span>图表</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-03" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+    <span>总账</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-06" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>核查</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-07" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span>原件</span>
+  </button>
+</nav>
+
+<!-- Apple Sheet Presentation: Export Markdown Brief -->
+<div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+  <div class="modal-sheet">
+    <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="modal-hd">
-      <strong style="font-size:14px;">导出投研晨报摘要（Markdown）</strong>
-      <button class="btn-text" onclick="closeExportDialog()" type="button">关闭</button>
+      <strong id="exportModalTitle" style="font-size:1rem;">导出投研晨报摘要（Markdown）</strong>
+      <button class="btn btn-plain btn-sm" onclick="closeExportDialog()" type="button">完成</button>
     </div>
     <div class="modal-bd">
       <pre class="export-pre" id="exportContent"></pre>
     </div>
     <div class="modal-ft">
-      <button class="btn-outline" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
-      <button class="btn-accent" onclick="copyExport()" type="button">一键复制晨报</button>
+      <button class="btn btn-tinted" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
+      <button class="btn btn-prominent" onclick="copyExport()" type="button">一键复制晨报</button>
     </div>
   </div>
 </div>
 
-<div class="chart-tooltip" id="chartTooltip"></div>
-<div class="sankey-hover-card" id="sankeyHoverCard" aria-hidden="true"></div>
-<div class="toast" id="toast"></div>
+<!-- Functional Layer: Liquid Glass Floating Popovers & Toast -->
+<div class="chart-tooltip glass" id="chartTooltip" role="tooltip"></div>
+<div class="sankey-hover-card glass" id="sankeyHoverCard" aria-hidden="true"></div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 window.MONOGRAPH_CONFIG = {"ticker":"TEM","exchange":"NASDAQ: TEM","companyZh":"Tempus AI","companyEn":"Tempus AI, Inc.","pageTitle":"Tempus AI (TEM) 十年财报全景深度研究 · FY21–FY26 | 王安安研究","metaDesc":"Tempus AI (TEM) FY23Q1 — FY26Q3 全量财报全景深度分析与复利模型","sidebarTitle":"TEM Tempus AI","sidebarSub":"FY21–FY26 · 15 期财报全景研究台","sourceBadge":"SEC 核验","periodLabel":"FY23Q1 — FY26Q3","shortSpan":"FY21–FY26","currencySymbol":"$","epsSymbol":"$","unitLabel":"$B / M","seg1Label":"精准诊断 Genomics","seg2Label":"AI 数据与服务","marginMilestone":60,"bd2Title":"核心业务板块拆解","bd3Title":"关键盈利比率指标","sidebarKpis":[{"k":"6年累计营收","v":"$4.22B"},{"k":"FY26 毛利率","v":"64.4%","color":"var(--mui-palette-primary-main)"},{"k":"FY26 营利率","v":"-19.0%","color":"var(--mui-palette-secondary-main)"}],"hero":{"eraTag":"跨周期四纪元 · FY21–FY26","endDate":"15 期全量审计 · 截止 2026-09-30 (9M)","title":"Tempus AI, Inc. (TEM) 近十年财报与 15 季度全景深度研究报告中枢（FY2017 – FY2026 Q3）","prose":"FY2021 至 FY2026 共 15 期全量财报穿透显示：Tempus AI（TEM）年度总营收由 $258M 演进至 $1.14B（4.43×），最新财期综合毛利率 64.4%、营业利润率 -19.0%、归母净利润 -$135M。","theses":[{"lead":"6 年营收跨周期复利：","body":"由 FY2021 的 $258M 演进至 FY2026 的 $1.14B（+34.67% CAGR），累计创收 $4.22B。"},{"lead":"AI 数据与服务结构驱动：","body":"最新财期贡献 $288M，综合毛利率 64.37%、营业利润率 -19.04%。"},{"lead":"现金流与股东复利回报：","body":"最新归母净利 -$135M，自由现金流 -$95M，累计净利 -$1.85B。"}]},"overviewLedger":[{"label":"跨周期累计总营收 (6Y)","sub":"FY2021 $258M → FY2026 $1.14B","val":"$4.22B","delta":"+34.67% CAGR","deltaType":"pos","focal":true},{"label":"最新财期营收 (FY2026)","sub":"AI 数据与服务 $288M","val":"$1.14B","delta":"毛利率 64.4%","deltaType":"pos"},{"label":"营业利润与营利率 (FY2026)","sub":"累计归母净利 -$1.85B","val":"-$217M","delta":"OpM -19.0%","deltaType":"neg"},{"label":"归母净利润 (FY2026)","sub":"归属于母公司股东","val":"-$135M","delta":"NIM -11.8%","deltaType":"neg"},{"label":"自由现金流 (FY2026)","sub":"累计 FCF -$795M","val":"-$95M","delta":"现金流追踪","deltaType":"neg"}],"segmentKeys":[{"key":"diag","label":"精准诊断","color":"#1976d2"},{"key":"data","label":"AI 数据服务","color":"#00897b"}],"regionKeys":[],"grade":"B","gradeDelta":"◆ 周期/成长过渡 · 关注盈利拐点","gradeSummary":"基于 FY2021–FY2026 真实审计财报量化评分：营收 5 年复合增速 +34.7%，最新毛利率 64.4%、营业利润率 -19.0%，综合质量评级 B。","subscores":[{"dim":"营收复利","name":"5 年营收 CAGR","val":"+34.7% ($258M→$1.14B)","g":"A"},{"dim":"毛利定价","name":"FY2026 综合毛利率","val":"64.37%","g":"A"},{"dim":"经营杠杆","name":"FY2026 营业利润率","val":"-19.04% (-$217M)","g":"C"},{"dim":"归母盈利","name":"FY2026 归母净利率","val":"-11.83% (-$135M)","g":"C"},{"dim":"现金质量","name":"自由现金流 FCF","val":"-$95M","g":"C"},{"dim":"结构升级","name":"AI 数据与服务占比","val":"25.2% ($288M)","g":"B"}],"radar":{"axes":["毛利定价","结构占比","营业利润率","FCF 质量","净利转化"],"legend":"MUI 蓝 FY26 · 翡翠青 FY24 · 灰蓝 FY21","series":[{"name":"FY21","vals":[37,28,15,55,15],"color":"#64748b","fillOp":0.12,"sw":1.5},{"name":"FY24","vals":[63,40,15,15,15],"color":"#00897b","fillOp":0.15,"sw":2},{"name":"FY26","vals":[74,29,15,15,15],"color":"#0073E6","fillOp":0.22,"sw":2.4}],"noteHtml":"<strong>跨周期形态演进：</strong>对比 FY21、FY24 与 FY26 五维经营剖面，直观追踪毛利定价权、AI 数据与服务占比与自由现金流质量的长期变化。"},"pillars":[{"k":"01 · 规模与增长引擎","t":"AI 数据与服务驱动跨周期扩张","m":"$258M → $1.14B","body":"<strong>01 · 规模与增长引擎：</strong>跨周期累计创造总营收 $4.22B，由 FY2021 的 $258M 增长至 FY2026 的 $1.14B；核心引擎 AI 数据与服务 最新贡献 $288M。"},{"k":"02 · 毛利与定价壁垒","t":"综合毛利率韧性与产品组合升级","m":"32.4% → 64.4%","body":"<strong>02 · 毛利与定价壁垒：</strong>最新财期综合毛利率录得 64.37%（对比起点 FY2021 的 32.44%），印证定价权与成本结构壁垒。"},{"k":"03 · 经营杠杆效率","t":"营业利润率中枢与费用纪律","m":"OpM -19.0% · 净利 -$135M","body":"<strong>03 · 经营杠杆效率：</strong>最新财期实现营业利润 -$217M（营业利润率 -19.04%），累计归母净利润达 -$1.85B。"},{"k":"04 · 现金流与资本配置","t":"自由现金流创造力与股东回报","m":"累计 FCF -$795M","body":"<strong>04 · 现金流与资本配置：</strong>最新财期自由现金流 -$95M（累计 -$795M），持续支撑高回报研发投入、派息与回购复利。"}],"ch4Sub":"累计营收 $4.22B · 最新 FCF -$95M","simDefaults":{"principal":100000,"years":10,"cagr":22,"boost":true,"boostRate":2},"simPresets":{"cons":14.3,"base":22,"bull":24},"simAnchorHtml":"<strong>历史锚点：</strong>FY2021 至 FY2026 营收复合增速 <strong>+34.67%</strong>，最新营业利润率 <strong>-19.0%</strong>。","bullPoints":[{"k":"01 · 长期复利增长","v":"+34.67% 跨周期 CAGR"},{"k":"02 · AI 数据与服务","v":"最新贡献 $288M"},{"k":"03 · 盈利能力壁垒","v":"GM 64.4% · OpM -19.0%"},{"k":"04 · 现金流底盘","v":"最新 FCF -$95M"}],"riskPoints":[{"k":"01 · 行业与需求周期","v":"宏观景气与库存波动"},{"k":"02 · 竞争格局演进","v":"份额争夺与定价权考验"},{"k":"03 · 资本开支与投入","v":"阶段性压制 FCF 转化"},{"k":"04 · 估值安全边际","v":"防范高预期倍数回撤"}],"eras":[{"id":"era1","qJump":"FY23Q4","badge":"ERA 2 · FY21–FY23","title":"停售新冠与报销重估","desc":"2023 Q1 彻底剥离低毛利 COVID PCR 检测，聚焦肿瘤 NGS 与药企数据许可；肿瘤平均报销额从 $916 跳升至 $1,450，年营收由 $257.9M 飙升至 $531.8M，毛利率暴涨 +2,137 bps 至 53.8%。","foot":"代表季：FY23Q4 →"},{"id":"era2","qJump":"FY25Q3","badge":"ERA 3 · FY24–FY25","title":"IPO、Ambry 并购与盈利拐点","desc":"2024 年 6 月登陆纳斯达克募资 $411M 并携手软银出海日本；2025 年 2 月 $600M 收购 Ambry Genetics 与数字病理 Paige，FY25 营收暴涨 +83.4% 至 $1.27B，Q3 首次实现 Adjusted EBITDA 转正。","foot":"代表季：FY25Q3 →"},{"id":"era3","qJump":"FY26Q3","badge":"ERA 4 · FY26","title":"$1.6B 规模与 AI 大模型变现","desc":"$550M YTD data bookings drove $411.5M Q3 revenue and $25.6M Adj. EBITDA.\">FDA 批准纯肿瘤 xT CDx、交付阿斯利康肿瘤基础模型、$1.5B 收购 MRD 龙头 Personalis、前三季数据新签超 ","foot":"代表季：FY26Q3 →"},{"id":"era4","qJump":"FY26Q3","badge":"ERA 04 · FY25–FY26","title":"新范式跃迁与价值兑现","desc":"营收由 $1.27B 演进至 $1.14B，毛利率 64.4%、营业利润率 -19.0%，归母净利 -$135M。","foot":"代表季：FY26Q3 →"}],"cases":[{"tag":"PROFITABILITY PEAK","title":"经营巅峰检验：FY2023 盈利质量与规模跃迁","bodyHtml":"<strong>营收与利润峰值：</strong>FY2023 录得总营收 <strong>$532M</strong>，营业利润 <strong>-$196M</strong>（营利率 -36.9%），归母净利润 <strong>-$214M</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（$412M）。","footHtml":"跨周期验证：对比起点 FY2021（营收 $258M），核心盈利中枢完成系统性抬升。"},{"tag":"MARGIN & CASH DISCIPLINE","title":"利润率护城河与现金流转化：FY26Q3 结构复盘","bodyHtml":"<strong>利润率标杆：</strong>FY26Q3 录得周期高点毛利率 <strong>64.8%</strong>；最新财期 FY2026 核心引擎 AI 数据与服务 贡献 <strong>$288M</strong>，自由现金流 <strong>-$95M</strong>。","footHtml":"投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。"}],"wbSummary":"Tempus AI（TEM）跨周期基本面核验：周期/成长过渡 · 关注盈利拐点，建议结合 24 项定性清单逐项复核护城河与估值安全边际。","wbPresetChecked":[1,2,3,4,5,8,9,10,11,12,13,14,15,16,17,19,22,23],"wbPresetFlagged":[7,18,20,21],"wbNotes":{"2":"最新财期 FY2026 营收 $1.14B，核心引擎 AI 数据与服务 贡献 $288M（占比 25.2%）。","21":"最新财期 OCF -$72M、FCF -$95M，跨周期财务底座与现金流转化需结合资本开支节奏审视。","23":"FY2026 综合毛利率 64.37%、营业利润率 -19.04%、净利率 -11.83%。"},"secMethodologyHtml":"<strong>会计口径与核验说明：</strong>会计口径核验 会计口径与历史覆盖说明： 1） 上市历史与十年跨度： Tempus AI, Inc. (CIK: 0001717115) 成立于 2015 年，2024 年 6 月在纳斯达克上市（NASDAQ: TEM），故 SEC 公开经审计年度财报覆盖 FY2021–FY2025 及 9M FY2026 ，完整单季公开财报覆盖 FY2023 Q1 – FY2026 Q3 共 15 个连续季度 （2015–2020 年私有初创期里程碑及 2020 年基因组学 $151.9M 采自 S-1 招股书披露，绝不杜撰未公开季度）；2） 零误差对账： 全部 15 个季度的诊断、数据营收、销售成本、三项营业费用及营业亏损均经 Python 脚本校验，与年度 10-K 及 9M26 10-Q 零误差（$0K 偏差） ；3） 业务更名口径： 2025 Q4 起公司将","secFilings":[{"form":"EDGAR","period":"TEM","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1717115/000119312526442619/tem-ex99_1.htm"},{"form":"EDGAR","period":"TEM","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1717115/000119312526326083/tem-ex99_1.htm"},{"form":"EDGAR","period":"TEM","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1717115/000119312526206317/tem-ex99_1.htm"},{"form":"EDGAR","period":"TEM","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1717115/000119312526066931/tem-ex99_1.htm"},{"form":"EDGAR","period":"TEM","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1717115/000119312525264616/tem-ex99_1.htm"},{"form":"EDGAR","period":"TEM","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1717115/000095017024120663/tem-ex99_1.htm"},{"form":"EDGAR","period":"TEM","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1717115/000119312524194863/d878812dex991.htm"},{"form":"EDGAR","period":"TEM","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1717115/000119312524142956/d221145ds1.htm"}],"quarters":[{"id":"FY23Q1","fy":2023,"q":1,"end":"2023-03-31","era":"era2","rev":115.62,"cos":56.67,"gm":58.95,"rd":20.86,"sga":69.05,"op_inc":-53.86,"ni":-54.38,"eps":-0.86,"ocf":-66.26,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":50.99,"opm_pct":-46.58,"nim_pct":-47.03,"yoy_rev":null,"tag_zh":"停售 COVID-19 PCR 检测 · 肿瘤 NGS 全面接棒","hl_zh":"2023 年 Q1 正式停售新冠 PCR 检测（仅余 $2.6M，占比 2.3%），核心肿瘤基因组学与数据许可业务全面主导增长；单季营收 $115.6M，综合毛利率 51.0%，Adjusted EBITDA -$45.9M。","diag":82.06,"data":33.57,"seg1":82.06,"seg2":33.57},{"id":"FY23Q2","fy":2023,"q":2,"end":"2023-06-30","era":"era2","rev":132.42,"cos":60.77,"gm":71.65,"rd":22.17,"sga":71.19,"op_inc":-45.14,"ni":-55.83,"eps":-1.07,"ocf":-54.83,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":54.11,"opm_pct":-34.09,"nim_pct":-42.16,"yoy_rev":null,"tag_zh":"营收环比跃升 14.5% · 毛利率站稳 54.1%","hl_zh":"无新冠基数干扰下肿瘤 NGS 单季检测量达 55,300 例，带动基因组学收入环比增长 12% 至 $91.9M，数据服务达 $40.5M（毛利率 65.9%），合并毛利率跃升至 54.1%，Adjusted EBITDA 收窄至 -$37.0M。","diag":91.92,"data":40.49,"seg1":91.92,"seg2":40.49},{"id":"FY23Q3","fy":2023,"q":3,"end":"2023-09-30","era":"era2","rev":136.06,"cos":62.03,"gm":74.03,"rd":23.23,"sga":71.43,"op_inc":-44.79,"ni":-53.43,"eps":-1.03,"ocf":-52.98,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":54.41,"opm_pct":-32.92,"nim_pct":-39.27,"yoy_rev":null,"tag_zh":"基因组学毛利率首破 51.9% · xT CDx 获 FDA 批准前夜","hl_zh":"医保报销单价（ASP）提升与一次性回款助推基因组学毛利率首次突破 51.9%，总营收增至 $136.1M，营业亏损与 Adjusted EBITDA（-$36.2M）延续逐季收窄态势。","diag":96.81,"data":39.24,"seg1":96.81,"seg2":39.24},{"id":"FY23Q4","fy":2023,"q":4,"end":"2023-12-31","era":"era2","rev":147.72,"cos":66.18,"gm":81.55,"rd":24.07,"sga":85.1,"op_inc":-52.3,"ni":-50.48,"eps":-1.24,"ocf":-40.27,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":55.2,"opm_pct":-35.4,"nim_pct":-34.17,"yoy_rev":null,"tag_zh":"数据业务 Q4 爆发至 $55.5M · FY23 营收狂飙 +65.8%","hl_zh":"药企年底预算释放推动数据与服务收入单季跃升至 $55.5M（占比 37.6%，毛利率 71.5%）；全年营收暴涨 65.8% 至 $531.8M，肿瘤 NGS 平均报销额从 FY22 $916 大幅升至 $1,450。","diag":92.23,"data":55.5,"seg1":92.23,"seg2":55.5},{"id":"FY24Q1","fy":2024,"q":1,"end":"2024-03-31","era":"era3","rev":145.82,"cos":68.12,"gm":77.7,"rd":24.34,"sga":79.56,"op_inc":-53.27,"ni":-64.74,"eps":-1.21,"ocf":-101.38,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":53.28,"opm_pct":-36.53,"nim_pct":-44.4,"yoy_rev":26.1,"tag_zh":"基因组学首破单季 $100M · 递交纳斯达克 S-1 冲刺 IPO","hl_zh":"基因组学单季收入史上首次突破 $100M（$102.6M，同比 +25.0%，检测量 ~62,700 例），数据服务同比 +28.9% 至 $43.3M；xF 液体活检获 CMS 覆盖，筹备 6 月纳斯达克上市。","diag":102.57,"data":43.25,"seg1":102.57,"seg2":43.25},{"id":"FY24Q2","fy":2024,"q":2,"end":"2024-06-30","era":"era3","rev":165.97,"cos":90.46,"gm":75.51,"rd":68.03,"sga":463.07,"op_inc":-533.49,"ni":-552.21,"eps":-6.86,"ocf":-97.08,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":45.5,"opm_pct":-321.44,"nim_pct":-332.72,"yoy_rev":25.3,"tag_zh":"纳斯达克上市募资 $411M · 计提 $493M IPO 一次性股权激励","hl_zh":"2024 年 6 月以 $37/股登陆纳斯达克（TEM），募资总额 $410.7M 并与软银设立日本合资公司 SB Tempus；xT CDx 获 CMS ADLT 资格。IPO 触发 $493.1M 一次性 RSU 归属致 GAAP 净亏 -$552.2M，剔除后 Adjusted EBITDA 改善至 -$31.2M。","diag":112.32,"data":53.65,"seg1":112.32,"seg2":53.65},{"id":"FY24Q3","fy":2024,"q":3,"end":"2024-09-30","era":"era3","rev":180.93,"cos":75.09,"gm":105.84,"rd":27.35,"sga":101.43,"op_inc":-53.62,"ni":-75.84,"eps":-0.46,"ocf":48.66,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":58.5,"opm_pct":-29.63,"nim_pct":-41.92,"yoy_rev":33,"tag_zh":"数据业务暴涨 +64.4% · 宣布 $600M 收购 Ambry Genetics","hl_zh":"数据与服务同比狂飙 +64.4%（Insights 许可 +86.6%），带动数据毛利率冲上 76.8%（Non-GAAP 78.3%）；重磅官宣 $600M（$375M 现金 + $225M 股票）收购遗传性癌症检测龙头 Ambry Genetics。","diag":116.42,"data":64.51,"seg1":116.42,"seg2":64.51},{"id":"FY24Q4","fy":2024,"q":4,"end":"2024-12-31","era":"era3","rev":200.68,"cos":78.62,"gm":122.06,"rd":29.61,"sga":111.29,"op_inc":-50.7,"ni":-13.01,"eps":-0.08,"ocf":-39.25,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":60.83,"opm_pct":-25.26,"nim_pct":-6.48,"yoy_rev":35.8,"tag_zh":"单季首破 $200M · 剩余合同总值 $940M 与 140% NRR","hl_zh":"营收同比加速至 +35.8% 首破单季 $200M，数据毛利率飙至 79.5%，合并毛利率首次突破 60%（60.8%）；Adjusted EBITDA 逼近盈亏平衡（-$7.8M），年末剩余合同总值（TCV）达 $940M、净留存率（NRR）高达 140%。","diag":120.43,"data":80.25,"seg1":120.43,"seg2":80.25},{"id":"FY25Q1","fy":2025,"q":1,"end":"2025-03-31","era":"era3","rev":255.74,"cos":100.53,"gm":155.2,"rd":35.87,"sga":154.63,"op_inc":-68.69,"ni":-68.04,"eps":-0.4,"ocf":-105.62,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":60.69,"opm_pct":-26.86,"nim_pct":-26.61,"yoy_rev":75.4,"tag_zh":"Ambry 2 月并表引爆 +75.4% 增速 · 诊断毛利率跃升至 56.3%","hl_zh":"2025 年 2 月 3 日正式完成 Ambry Genetics 交割并表（约 2 个月贡献），总营收同比暴增 +75.4% 至 $255.7M，诊断毛利率一举抬升 +780bps 至 56.3%，数据毛利率维持 74.6%；并表一次性递延税释放带来 $46.2M 税项收益。","diag":193.8,"data":61.93,"seg1":193.8,"seg2":61.93},{"id":"FY25Q2","fy":2025,"q":2,"end":"2025-06-30","era":"era3","rev":314.63,"cos":119.6,"gm":195.04,"rd":41.62,"sga":180.71,"op_inc":-61.77,"ni":-42.84,"eps":-0.25,"ocf":44.16,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":61.99,"opm_pct":-19.63,"nim_pct":-13.62,"yoy_rev":89.6,"tag_zh":"首破单季 $300M (+89.6%) · 阿斯利康 $200M 肿瘤大模型签约","hl_zh":"Ambry 首个完整并表季叠加与阿斯利康（AstraZeneca）及 Pathos 签署 $200M 肿瘤基础大模型战略协议，营收暴涨 +89.6% 首破 $300M（$314.6M），单季 OCF 转正 +$44.2M，Adjusted EBITDA 仅 -$5.6M。","diag":241.84,"data":72.79,"seg1":241.84,"seg2":72.79},{"id":"FY25Q3","fy":2025,"q":3,"end":"2025-09-30","era":"era3","rev":334.21,"cos":124.26,"gm":209.94,"rd":44.96,"sga":187.89,"op_inc":-61,"ni":-79.98,"eps":-0.46,"ocf":-119.84,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":62.82,"opm_pct":-18.25,"nim_pct":-23.93,"yoy_rev":84.7,"tag_zh":"历史性拐点：Adjusted EBITDA 首次转正 (+$1.5M) · 收购 Paige AI","hl_zh":"里程碑季度：营收大增 +84.7% 至 $334.2M，交付 21.7 万例临床检测（肿瘤 +27%、遗传 +37%），合并毛利率达 62.8%，Adjusted EBITDA 成立十年来首次转正（+$1.5M）；同期完成数字病理 AI 先驱 Paige 收购。","diag":252.88,"data":81.33,"seg1":252.88,"seg2":81.33},{"id":"FY25Q4","fy":2025,"q":4,"end":"2025-12-31","era":"era3","rev":367.21,"cos":129.5,"gm":237.71,"rd":50.47,"sga":208.51,"op_inc":-61.41,"ni":-54.17,"eps":-0.3,"ocf":-36.79,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":64.73,"opm_pct":-16.72,"nim_pct":-14.75,"yoy_rev":83,"tag_zh":"数据业务首破单季 $100M · Non-GAAP 营业利润转正 · 全年 $1.27B","hl_zh":"营收 +83.0%（剔除 Ambry 内生增速高达 +33.5%），数据与应用史上首次突破单季 $100M；Non-GAAP 营业利润转正（+$4.3M），Adjusted EBITDA 飙升至 +$12.9M；FY25 全年营收跨过 $1.27B，TCV 超 $1.1B。","diag":266.86,"data":100.36,"seg1":266.86,"seg2":100.36},{"id":"FY26Q1","fy":2026,"q":1,"end":"2026-03-31","era":"era4","rev":348.12,"cos":126.08,"gm":222.04,"rd":48.24,"sga":212.59,"op_inc":-84.71,"ni":-125.92,"eps":-0.71,"ocf":-73.28,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":63.78,"opm_pct":-24.33,"nim_pct":-36.17,"yoy_rev":36.1,"tag_zh":"全有机增速 +36.1% · MRD 暴涨 500% · 默沙东/吉利德深化合作","hl_zh":"跨越 Ambry 并表周年基数后，Q1 营收仍劲增 +36.1% 至 $348.1M（肿瘤量 +28%、MRD 检测 ~6,500 例同比 +500%、数据业务 +40.5%）；合并毛利率攀升至 63.8%，Adjusted EBITDA 同比大幅减亏 $13.3M 至 -$2.8M。","diag":261.1,"data":87.02,"seg1":261.1,"seg2":87.02},{"id":"FY26Q2","fy":2026,"q":2,"end":"2026-06-30","era":"era4","rev":382.49,"cos":135.99,"gm":246.5,"rd":52.64,"sga":225.84,"op_inc":-75.91,"ni":5.64,"eps":0.03,"ocf":-7.53,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":64.45,"opm_pct":-19.85,"nim_pct":1.47,"yoy_rev":21.6,"tag_zh":"首次 GAAP 净利润转正 (+$5.6M) · FDA 批 xT CDx · $1.5B 并购 Personalis","hl_zh":"营收 +22% 至 $382.5M（肿瘤量加速至 +31%，MRD 9,000 例）；FDA 批准纯肿瘤版 xT CDx（预计 2027 年起单次检测提价 $200）；向阿斯利康交付首版肿瘤基础模型；发行 $460M 0% 利率 2032 可转债并官宣 $1.5B 收购 MRD 龙头 Personalis；受证券公允价值收益推动录得首个 GAAP 盈利季（+$5.6M），Adjusted EBITDA 达 +$8.0M。","diag":289.33,"data":93.15,"seg1":289.33,"seg2":93.15},{"id":"FY26Q3","fy":2026,"q":3,"end":"2026-09-30","era":"era4","rev":411.54,"cos":144.84,"gm":266.7,"rd":46,"sga":231.86,"op_inc":-56.86,"ni":-14.85,"eps":-0.08,"ocf":9.22,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":64.81,"opm_pct":-13.82,"nim_pct":-3.61,"yoy_rev":23.1,"tag_zh":"单季首破 $411.5M · Adj EBITDA 暴涨 16 倍至 $25.6M · 上调全年指引至 $1.60B+","hl_zh":"史诗级收官季报：总营收首破 $400M（$411.5M，+23%），诊断首破 $300M（肿瘤量加速至 +32%，MRD 1.2 万例 +300%），数据 +33% 至 $108.1M；合并毛利率创 64.8% 新高（Non-GAAP 65.9%），Non-GAAP 营业利润 +$14.4M、Non-GAAP 净利 +$13.4M、Adjusted EBITDA 飙升 1,633% 至 +$25.6M（6.2% 利润率），单季 OCF 转正 +$9.2M，现金及证券增至 $854.4M；上调 FY26 全年指引至 $1.60B–$1.605B 与 ~$65M Adj. EBITDA。","diag":303.47,"data":108.07,"seg1":303.47,"seg2":108.07}],"annuals":[{"id":"FY2021","fy":2021,"short":"FY21","is_ttm":false,"end":"2021-12-31","rev":257.85,"cos":174.21,"gm":83.64,"rd":61.16,"sga":199,"op_inc":-243.71,"ni":-260,"eps":null,"ocf":null,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":32.44,"opm_pct":-94.52,"nim_pct":-100.83,"yoy_rev":null,"tag_zh":"","hl_zh":"","diag":195.01,"data":62.84,"seg1":195.01,"seg2":62.84},{"id":"FY2022","fy":2022,"short":"FY22","is_ttm":false,"end":"2022-12-31","rev":320.67,"cos":190.48,"gm":130.19,"rd":83.16,"sga":233.38,"op_inc":-265.44,"ni":-289.81,"eps":null,"ocf":-168.2,"capex":null,"fcf":null,"buy":null,"div":null,"gm_pct":40.6,"opm_pct":-82.78,"nim_pct":-90.38,"yoy_rev":24.4,"tag_zh":"","hl_zh":"","diag":197.98,"data":122.68,"seg1":197.98,"seg2":122.68},{"id":"FY2023","fy":2023,"short":"FY23","is_ttm":false,"end":"2023-12-31","rev":531.82,"cos":245.65,"gm":286.18,"rd":90.34,"sga":296.76,"op_inc":-196.08,"ni":-214.12,"eps":null,"ocf":-214.34,"capex":34.61,"fcf":-248.95,"buy":null,"div":null,"gm_pct":53.81,"opm_pct":-36.87,"nim_pct":-40.26,"yoy_rev":65.8,"tag_zh":"","hl_zh":"","diag":363.02,"data":168.8,"seg1":363.02,"seg2":168.8},{"id":"FY2024","fy":2024,"short":"FY24","is_ttm":false,"end":"2024-12-31","rev":693.4,"cos":312.29,"gm":381.11,"rd":149.33,"sga":755.35,"op_inc":-691.08,"ni":-705.81,"eps":null,"ocf":-189.05,"capex":22.12,"fcf":-211.17,"buy":null,"div":null,"gm_pct":54.96,"opm_pct":-99.67,"nim_pct":-101.79,"yoy_rev":30.4,"tag_zh":"","hl_zh":"","diag":451.75,"data":241.65,"seg1":451.75,"seg2":241.65},{"id":"FY2025","fy":2025,"short":"FY25","is_ttm":false,"end":"2025-12-31","rev":1271.79,"cos":473.89,"gm":797.9,"rd":172.92,"sga":731.74,"op_inc":-252.87,"ni":-245.03,"eps":null,"ocf":-218.09,"capex":21.05,"fcf":-239.14,"buy":null,"div":null,"gm_pct":62.74,"opm_pct":-19.88,"nim_pct":-19.27,"yoy_rev":83.4,"tag_zh":"","hl_zh":"","diag":955.38,"data":316.41,"seg1":955.38,"seg2":316.41},{"id":"FY2026","fy":2026,"short":"FY26","is_ttm":false,"end":"2026-09-30 (9M)","rev":1142.14,"cos":406.9,"gm":735.24,"rd":146.87,"sga":670.3,"op_inc":-217.49,"ni":-135.13,"eps":null,"ocf":-71.59,"capex":23.66,"fcf":-95.25,"buy":null,"div":null,"gm_pct":64.37,"opm_pct":-19.04,"nim_pct":-11.83,"yoy_rev":26.3,"tag_zh":"","hl_zh":"","diag":853.9,"data":288.24,"seg1":853.9,"seg2":288.24}]};
 </script>
-<script src="../assets/mui-monograph-engine.js"></script>
+<script src="../assets/apple-monograph-engine.js"></script>
 </body>
 </html>

@@ -1,434 +1,494 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-mui-color-scheme="light" data-theme="light">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>美团 (3690.HK) 十年财报全景深度研究 · FY17–FY26 | 王安安研究</title>
   <meta name="description" content="美团 (3690.HK) 2017Q4 — 2026Q3 全量财报全景深度分析与复利模型" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007aff'/%3E%3Cpath d='M9 22V10h3.5l3.5 7 3.5-7H23v12h-2.8v-7.4L17 21h-2l-3.2-6.4V22H9z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../assets/site-header.css" />
-  <link rel="stylesheet" href="../assets/report-sidebar.css" />
-  <link rel="stylesheet" href="../assets/mui-monograph.css" />
+  <link rel="stylesheet" href="../assets/apple-monograph.css" />
   <script src="../assets/reports-catalog.js"></script>
 </head>
 <body>
-<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
 
 <header id="anan-site-header" class="mui-appbar" data-page-type="report"></header>
 <script src="../assets/site-header.js"></script>
 
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-<div class="docs-shell">
-  <aside class="mui-sidebar" id="muiSidebar" aria-label="研报导航侧边栏">
-    <div class="sidebar-series-card">
-      <div class="co-side-nav" id="companySubfolderHub"></div>
-    </div>
-
-    <div class="sidebar-card">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <div class="sidebar-title">3690.HK 美团</div>
-        <span class="era-tag" style="font-size:10.5px; padding:2px 8px;">官方核验</span>
+<div class="apple-shell">
+  <!-- Wide-viewport Liquid Glass Sidebar (macOS >= 900px, collapsible, <= 2 levels) -->
+  <aside class="apple-sidebar glass" id="muiSidebar" aria-label="美团财报专论导航">
+    <div class="sb-identity">
+      <div class="sb-company">
+        <span>美团</span>
+        <span class="sb-ticker-tag">HKEX: 03690</span>
       </div>
-      <div class="sidebar-sub">FY17–FY26 · 36 期财报全景研究台</div>
-      <div class="sidebar-kpis">
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">10年累计营收</span><span class="sidebar-kpi-v">¥2.00T</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 毛利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-primary-main);">31.0%</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 营利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-secondary-main);">-0.3%</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">巴菲特 24 条核查</span><span class="sidebar-kpi-v" id="sideWbCount">16 / 24</span></div>
+      <div class="sb-subtitle">FY17–FY26 · 36 期财报全景研究台</div>
+      <div class="sb-metrics">
+        <div class="sb-metric-row"><span class="sb-metric-k">10年累计营收</span><span class="sb-metric-v">¥2.00T</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">FY26 毛利率</span><span class="sb-metric-v is-accent">31.0%</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">FY26 营利率</span><span class="sb-metric-v is-pos">-0.3%</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">巴菲特 24 条</span><span class="sb-metric-v" id="sideWbCount">16 / 24</span></div>
       </div>
     </div>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">章节目录 · ON THIS PAGE</div>
-      <ul class="side-nav-list" id="sideNavList">
-        <li><button class="side-nav-btn active" onclick="jumpTo('sec-00', this)" type="button"><span class="side-nav-idx">00</span>核心摘要与审计总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-01', this)" type="button"><span class="side-nav-idx">01</span>营收盈利曲线与桑基图</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-02', this)" type="button"><span class="side-nav-idx">02</span>五维质量评分与支柱</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-03', this)" type="button"><span class="side-nav-idx">03</span>多年年度财报总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-04', this)" type="button"><span class="side-nav-idx">04</span>复利推演与多空博弈</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-05', this)" type="button"><span class="side-nav-idx">05</span>十年四纪元演进史</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-06', this)" type="button"><span class="side-nav-idx">06</span>巴菲特 24 条核查清单</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-07', this)" type="button"><span class="side-nav-idx">07</span>官方原始财报索引</button></li>
+    <nav aria-label="章节导航">
+      <div class="sb-section-head"><span>专论章节</span><span>8 节</span></div>
+      <ul class="sb-nav" id="sideNavList">
+        <li>
+          <button class="side-nav-btn active" data-sec="sec-00" aria-current="location" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>核心摘要与审计总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-01" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+            <span>盈利曲线与桑基图</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-02" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>五维质量评分与支柱</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-03" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+            <span>十年与 36 季财报总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-04" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+            <span>复利推演与多空博弈</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-05" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span>四纪元与案例复盘</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-06" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>巴菲特 24 条核查清单</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-07" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span>官方财报原件索引</span>
+          </button>
+        </li>
       </ul>
-    </div>
+    </nav>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">外观与导出 · TOOLS</div>
-      <div class="side-theme-group" id="sideThemeGroup">
-        <button class="side-theme-opt active" data-theme-set="light" type="button">☀ 浅色</button>
-        <button class="side-theme-opt" data-theme-set="dark" type="button">☾ 深色</button>
-      </div>
-      <div class="side-tool-grid">
-        <button class="side-tool-btn" id="sideBtnPrint" type="button">打印 / PDF</button>
-        <button class="side-tool-btn" id="sideBtnBrief" type="button">导出摘要</button>
-      </div>
+    <div class="sb-series">
+      <div class="co-side-nav" id="companySubfolderHub"></div>
     </div>
   </aside>
 
-  <main class="page-shell">
-    <!-- Chapter 00: Unified Hero Module (Masthead + Hero 7:5 + Audited Ledger) -->
-    <section class="section hero-module" id="sec-00">
-      <div class="masthead">
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-primary">HKEX: 03690</span>
-          <span class="masthead-chip masthead-chip-neutral">期刊专论双栏研究台</span>
-          <span class="masthead-chip masthead-chip-success">官方全量财报审计</span>
-        </div>
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-period"><span class="masthead-chip-label">周期</span>2017Q4 — 2026Q3</span>
-          <span class="masthead-chip masthead-chip-neutral">36 期 · 10 年度视角</span>
-          <button class="btn-text" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景</button>
-        </div>
+  <main class="apple-main">
+    <!-- Functional Layer: Sticky Liquid Glass Toolbar -->
+    <div class="apple-toolbar glass" role="toolbar" aria-label="专论工具栏">
+      <div class="toolbar-left">
+        <button class="btn btn-icon" id="btnToggleSidebar" type="button" aria-label="展开或收起侧边栏" aria-expanded="true" title="展开或收起侧边栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <span class="toolbar-status" id="toolbarPeriodStatus">十年全景 · FY17–FY26</span>
+        <button class="btn btn-plain btn-sm" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景总账</button>
       </div>
+      <div class="toolbar-right">
+        <button class="btn btn-tinted btn-sm" id="btnPrint" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>打印 / PDF</span>
+        </button>
+        <button class="btn btn-prominent btn-sm" id="btnOpenBrief" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>导出晨报</span>
+        </button>
+      </div>
+    </div>
 
+    <!-- Section 0: Executive Summary & Inset Grouped Audited Ledger -->
+    <section class="section" id="sec-00">
       <div class="hero-grid">
-        <div class="card">
-          <div class="eyebrow">
-            <span>MONOGRAPH · 3690.HK</span>
-            <span class="era-tag" id="heroEraTag">跨周期四纪元 · FY17–FY26</span>
-            <span id="heroEndDate">36 期全量审计 · 截止 2026-09-30</span>
+        <article class="surface">
+          <div class="hero-eyebrow">
+            <span class="hero-tag" id="heroEraTag">跨周期四纪元 · FY17–FY26</span>
+            <span class="hero-date" id="heroEndDate">36 期全量审计 · 截止 2026-09-30</span>
           </div>
           <h1 class="hero-title" id="heroTitle">从千亿外卖到四千亿本地零售帝国：美团十年周期复盘与 2026Q3 盈利拐点</h1>
           <p class="hero-prose" id="heroProse">2017 至 2025 财年，美团年营收由 339.3 亿元扩张至 3,648.5 亿元（8年 CAGR +34.6%），截至 2026Q3 过去十二个月（LTM）营收已突破 4,033.3 亿元。经历 2025 年外卖与即时零售行业激烈补贴战导致全年经调整净亏损 186.5 亿元后，2026Q3 美团单季营收创 1,155.6 亿元新高（+21.6% YoY），核心本地商业经营溢利回升至 57.0 亿元，新业务亏损收窄至 13.1 亿元，经调整净利润 18.5 亿元正式确认盈利修复拐点。</p>
-          <div class="thesis-inline">
-            <div class="thesis-head">核心投资论点 · THREE COMPOUNDING ENGINES</div>
-          <div class="thesis-item">
-            <div class="thesis-idx">01</div>
-            <div><strong>10 年营收跨周期复利：</strong>由 FY2017 的 ¥33.93B 演进至 FY2026 的 ¥311.24B（+27.92% CAGR），累计创收 ¥2.00T。</div>
+          <div class="thesis-list">
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </span>
+              <div><strong>10 年营收跨周期复利：</strong>由 FY2017 的 ¥33.93B 演进至 FY2026 的 ¥311.24B（+27.92% CAGR），累计创收 ¥2.00T。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+              </span>
+              <div><strong>新业务 (Keeta/小象)结构驱动：</strong>最新财期贡献 ¥100.68B，综合毛利率 30.97%、营业利润率 -0.33%。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/></svg>
+              </span>
+              <div><strong>现金流与股东复利回报：</strong>最新归母净利 -¥2.60B，自由现金流 -¥9.80B，累计净利 -¥134.03B。</div>
+            </div>
           </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">02</div>
-            <div><strong>新业务 (Keeta/小象)结构驱动：</strong>最新财期贡献 ¥100.68B，综合毛利率 30.97%、营业利润率 -0.33%。</div>
-          </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">03</div>
-            <div><strong>现金流与股东复利回报：</strong>最新归母净利 -¥2.60B，自由现金流 -¥9.80B，累计净利 -¥134.03B。</div>
-          </div>
-          </div>
-        </div>
+        </article>
 
-        <div class="ledger-card">
-          <div class="ledger-head">
-            <span id="ledgerHeadLeft">AUDITED LEDGER</span>
-            <span id="ledgerHeadRight">FY17–FY26 (36Q)</span>
+        <div class="list" aria-label="核心审计总账">
+          <div class="list-head">
+            <span class="list-head-title" id="ledgerHeadLeft">审计总账 · Audited Ledger</span>
+            <span class="list-head-meta" id="ledgerHeadRight">FY17–FY26 (36Q)</span>
           </div>
           <div id="ledgerBody"></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 01: Revenue & Margin Trajectory + 4 Breakdowns + Sankey -->
+    <!-- Section 1: Interactive Financial Charts, Breakdowns & 5-Stage Sankey -->
     <section class="section" id="sec-01">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">01</span>
-          <h2 class="sec-title">36 期营收结构与盈利跃迁曲线</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">营收盈利曲线与利润流向</h2>
+          <p class="sec-sub">覆盖 FY17–FY26 共 10 个财年、36 个完整季度，点击任意周期实时穿透利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击柱体或曲线节点即可切换该财期全景明细</div>
+        <span class="sec-meta">官方财报 · 审计核验</span>
       </div>
 
-      <div class="card" style="margin-bottom:16px;">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title" id="ch1Title">营收结构与盈利曲线</h3>
-            <div class="chart-note" id="ch1Note">悬停或点击节点切换财期</div>
+      <div class="period-nav" id="monographPeriodStrip"></div>
+
+      <div class="surface">
+        <div class="chart-controls">
+          <div class="segmented" id="ch1GranGroup" role="group" aria-label="时间粒度">
+            <button class="seg-btn active" data-gran="annual" aria-pressed="true" type="button">10 年年度</button>
+            <button class="seg-btn" data-gran="q-recent" aria-pressed="false" type="button">近 20 季 (FY21–FY26)</button>
+            <button class="seg-btn" data-gran="q-early" aria-pressed="false" type="button">前 20 季 (FY17–FY22)</button>
           </div>
-          <div class="chart-controls">
-            <div class="tab-group" id="ch1GranGroup" role="tablist" aria-label="图表周期切换">
-              <button class="tab-btn active" data-gran="annual" type="button">年度 (10期)</button>
-              <button class="tab-btn" data-gran="q-recent" type="button">近20季</button>
-              <button class="tab-btn" data-gran="q-early" type="button">前20季</button>
-            </div>
-            <div class="tab-group">
-              <button class="tab-btn" id="ch1TabRev" type="button">营收结构（核心本地商业 vs 新业务 (Keeta/小象)）</button>
-              <button class="tab-btn active" id="ch1TabMargin" type="button">盈利曲线（毛利 / 营利 / 净利率）</button>
-            </div>
+          <div class="segmented" id="ch1ViewGroup" role="tablist" aria-label="指标视图">
+            <button class="seg-btn active" data-view="margin" role="tab" aria-selected="true" type="button">三率趋势</button>
+            <button class="seg-btn" data-view="rev" role="tab" aria-selected="false" type="button">营收结构</button>
+            <button class="seg-btn" data-view="cash" role="tab" aria-selected="false" type="button">现金流与回报</button>
           </div>
         </div>
-        <div class="mobile-scroll-hint">← 左右滑动查看完整图表 · 点击节点切换财期 →</div>
-        <div class="svg-box" id="ch1Chart"></div>
+        <h3 class="card-title" id="ch1Title" style="margin-bottom:10px;">FY2017 – FY2026 年度毛利率、营业利润率与净利率走势 (%)</h3>
+        <div id="ch1Chart"></div>
+        <div class="chart-footnote" id="ch1Note"></div>
       </div>
 
-      <div class="breakdowns-grid" id="ch1Breakdowns">
-        <div class="card" id="bdPnl"></div>
-        <div class="card" id="bdProducts"></div>
-        <div class="card" id="bdRegions"></div>
-        <div class="card" id="bdCash"></div>
+      <div class="bd-grid">
+        <div class="bd-card" id="bdPnl"></div>
+        <div class="bd-card" id="bdProducts"></div>
+        <div class="bd-card" id="bdRegions"></div>
+        <div class="bd-card" id="bdCash"></div>
       </div>
 
-      <!-- Full-Width 5-Stage Income Statement Sankey Dashboard -->
-      <div class="sankey-panel" style="margin-top:16px;">
-        <div class="sankey-panel-hd">
-          <h2 class="sankey-panel-title" id="sankeyTitle">收入细分与利润流向拆解</h2>
-          <span class="sankey-panel-hint">悬停流向或节点聚焦高亮并查看拆解 · 点击锁定底部焦点</span>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title" id="sankeyTitle">收入细分与利润流向（FY2026）</h3>
+          <span class="card-caption" id="sankeyBadges"></span>
         </div>
-        <div class="sankey-panel-body">
-          <div class="sankey-legend-bar">
-            <div class="sankey-legend">
-              <span class="legend-item"><span class="legend-dot" style="background:#1976d2;"></span>收入来源</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#00897b;"></span>毛利 / 营业 / 归母净利润</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#d32f2f;"></span>成本、费用与税项</span>
-            </div>
-            <span class="rev-pill" id="sankeyRevPill">总营收</span>
-          </div>
-          <div class="mobile-scroll-hint">← 左右滑动查看 5 阶段利润流向 · 点击节点查看拆解 →</div>
-          <div class="svg-box" id="sankeyContainer"></div>
-        </div>
-        <div class="sankey-panel-ft">
-          <div id="sankeyHint">悬停任意节点查看细分流向拆解。</div>
-          <div class="sankey-ft-meta" id="sankeyBadges"></div>
-        </div>
+        <div class="sankey-wrap" id="sankeyContainer"></div>
+        <div class="sankey-hint" id="sankeyHint"></div>
       </div>
     </section>
 
-    <!-- Chapter 02: Five-Dimension Rating, Filterable Sub-Scores, Pillars & Radar -->
+    <!-- Section 2: 5-Dimension Quality Rating, Radar & 4 Pillars -->
     <section class="section" id="sec-02">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">02</span>
-          <h2 class="sec-title">五维质量评分、分项明细筛选与四大复利支柱</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">五维商业质量评级与四大支柱</h2>
+          <p class="sec-sub">从盈利、生态、现金转化、资本纪律与风险敞口五个维度衡量跨周期复利质地。</p>
         </div>
-        <div class="filter-pills" id="subscoreFilters">
-          <button class="pill-btn active" data-sf="all" type="button">全部 6 项</button>
-          <button class="pill-btn" data-sf="A" type="button">仅看 A 级优势</button>
-          <button class="pill-btn" data-sf="BC" type="button">关注 B / C 风险项</button>
+        <div class="segmented" id="subscoreFilters" role="group" aria-label="评级筛选">
+          <button class="seg-btn active" data-sf="all" aria-pressed="true" type="button">全部指标</button>
+          <button class="seg-btn" data-sf="A" aria-pressed="false" type="button">仅 A 级强项</button>
+          <button class="seg-btn" data-sf="BC" aria-pressed="false" type="button">B / C 级跟踪</button>
         </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="grade-summary-box">
+      <div class="rating-grid">
+        <div class="surface">
+          <div class="grade-banner">
+            <div class="grade-ring" aria-label="综合评级 B">B</div>
             <div>
-              <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--color-muted);">3690.HK 跨周期基本面综合评级 · 最新财年基准</div>
-              <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
-                <span class="grade-big">B</span>
-                <span class="delta-pos" style="font-size:12.5px;">◆ 周期/成长过渡 · 关注盈利拐点</span>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h3 class="card-title">综合商业质量评级</h3>
+                <span class="sig-pos">◆ 周期/成长过渡 · 关注盈利拐点</span>
               </div>
+              <div class="grade-summary">基于 FY2017–FY2026 真实审计财报量化评分：营收 9 年复合增速 +27.9%，最新毛利率 31.0%、营业利润率 -0.3%，综合质量评级 B。</div>
             </div>
-            <div style="font-size:12.5px; color:var(--color-muted); max-width:340px;">基于 FY2017–FY2026 真实审计财报量化评分：营收 9 年复合增速 +27.9%，最新毛利率 31.0%、营业利润率 -0.3%，综合质量评级 B。</div>
           </div>
-          <div class="table-wrap" style="max-height:none;">
-            <table class="ed-table" id="subscoreTable"></table>
+          <div class="table-wrap">
+            <table class="apple-table" id="subscoreTable"></table>
           </div>
         </div>
 
-        <div class="card">
-          <div class="chart-header" style="margin-bottom:6px;">
-            <div>
-              <h3 class="chart-title">五维商业质量演进雷达</h3>
-              <div class="chart-note">MUI 蓝 FY26 · 翡翠青 FY22 · 灰蓝 FY17</div>
-            </div>
+        <div class="surface">
+          <div class="card-header">
+            <h3 class="card-title">五维质量形态演进</h3>
+            <span class="card-caption">FY17 · FY22 · FY26</span>
           </div>
-          <div class="svg-box" id="radarChart"></div>
-          <div class="card-muted" style="margin-top:10px; font-size:12.5px; color:var(--color-muted); line-height:1.58;"><strong>跨周期形态演进：</strong>对比 FY17、FY22 与 FY26 五维经营剖面，直观追踪毛利定价权、新业务 (Keeta/小象)占比与自由现金流质量的长期变化。</div>
+          <div id="radarChart"></div>
+          <div class="sankey-hint" style="margin-top:12px;">
+            <strong>跨周期形态演进：</strong>对比 FY17、FY22 与 FY26 五维经营剖面，直观追踪毛利定价权、新业务 (Keeta/小象)占比与自由现金流质量的长期变化。
+          </div>
         </div>
       </div>
 
-      <div class="pillar-tabs" id="pillarTabs"></div>
-      <div class="pillar-proof" id="pillarProof"></div>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title">四大核心复利支柱</h3>
+          <span class="card-caption">点击切换对应核心论据</span>
+        </div>
+        <div class="pillar-grid" id="pillarTabs"></div>
+        <div class="pillar-proof" id="pillarProof"></div>
+      </div>
     </section>
 
-    <!-- Chapter 03: Annual Table -->
+    <!-- Section 3: Sortable macOS Annual / Quarterly / Cash Flow Financial Ledger -->
     <section class="section" id="sec-03">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">03</span>
-          <h2 class="sec-title">跨周期年度财报总账</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">十年与 36 季财报总账</h2>
+          <p class="sec-sub">支持点击表头排序与 CSV 导出；点击任意财年或财季行，立即联动切换全页视角。</p>
         </div>
-        <div class="sec-sub">点击任意行同步切换全页财期视角</div>
       </div>
 
-      <div class="card">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title">2017Q4 — 2026Q3 年度汇总总账</h3>
-            <div class="chart-note">单位：¥B / M (RMB) · 全部数据核验自官方原始财报披露</div>
+      <div class="surface-flush">
+        <div class="list-head" style="flex-wrap:wrap; gap:10px;">
+          <div class="segmented" id="ch3TabGroup" role="tablist" aria-label="财务报表视图">
+            <button class="seg-btn active" data-ch3tab="annual" role="tab" aria-selected="true" type="button">年度利润表 (10Y)</button>
+            <button class="seg-btn" data-ch3tab="quarterly" role="tab" aria-selected="false" type="button">季度明细 (36Q)</button>
+            <button class="seg-btn" data-ch3tab="cashflow" role="tab" aria-selected="false" type="button">现金流与资本配置</button>
           </div>
-          <button class="btn-outline" id="btnToggleAnnual" type="button">收起年度表</button>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn btn-tinted btn-sm" id="btnExportCsv" type="button">导出 CSV</button>
+            <button class="btn btn-plain btn-sm" id="btnToggleAnnual" type="button">收起报表</button>
+          </div>
         </div>
-        <div class="table-wrap" id="annualTableWrap" style="max-height:none;">
-          <table class="ed-table clickable" id="annualTable"></table>
+        <div class="table-wrap" id="annualTableWrap">
+          <table class="apple-table" id="annualTable"></table>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 04: Cash Flow, Compounding Simulator & Bull/Risk -->
+    <!-- Section 4: Buyback Compounding Simulator & Bull vs Risk -->
     <section class="section" id="sec-04">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">04</span>
-          <h2 class="sec-title">现金流引擎、长期复利模拟与多空博弈</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">复利推演与多空博弈</h2>
+          <p class="sec-sub">累计营收 ¥2.00T · 最新 FCF -¥9.80B</p>
         </div>
-        <div class="sec-sub">累计营收 ¥2.00T · 最新 FCF -¥9.80B</div>
+        <div class="segmented" id="simPresets" role="group" aria-label="情景预设">
+          <button class="seg-btn" data-preset="cons" aria-pressed="false" type="button">保守 14.3%</button>
+          <button class="seg-btn active" data-preset="base" aria-pressed="true" type="button">基准 22.0%</button>
+          <button class="seg-btn" data-preset="bull" aria-pressed="false" type="button">乐观 24.0%</button>
+        </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="chart-header">
-            <div>
-              <h3 class="chart-title">盈利与资本回报复利推演曲线</h3>
-              <div class="chart-note">实线（MUI 蓝）= 含回购/派息再投资增益 (+2%/年) · 虚线（翡翠青）= 仅净利润内生</div>
+      <div class="surface">
+        <div class="sim-grid">
+          <div class="sim-ctrl-group">
+            <div class="slider-row">
+              <div class="slider-head"><span>初始投入本金</span><strong id="lblPrincipal">¥100,000</strong></div>
+              <input class="apple-range" id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" aria-label="初始投入本金" />
             </div>
-            <div class="tab-group" id="simPresets">
-              <button class="tab-btn" data-preset="cons" type="button">保守 14.3%</button>
-              <button class="tab-btn active" data-preset="base" type="button">基准 22%</button>
-              <button class="tab-btn" data-preset="bull" type="button">乐观 24%</button>
+            <div class="slider-row">
+              <div class="slider-head"><span>长期持有年限</span><strong id="lblYears">10 年</strong></div>
+              <input class="apple-range" id="rngYears" type="range" min="3" max="20" step="1" value="10" aria-label="长期持有年限" />
             </div>
-          </div>
-          <div class="svg-box" id="simChart"></div>
-          <div class="sim-kpis" id="simKpis"></div>
-        </div>
-
-        <div class="card">
-          <h3 class="bd-title">参数控制台 <span>交互推演</span></h3>
-          <div class="sim-controls">
-            <div class="slider-group">
-              <label>初始投入本金 <span id="lblPrincipal">$100,000</span></label>
-              <input id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" />
+            <div class="slider-row">
+              <div class="slider-head"><span>内生净利润年化增速 (CAGR)</span><strong id="lblCagr">22.0%</strong></div>
+              <input class="apple-range" id="rngCagr" type="range" min="3" max="25" step="0.5" value="22" aria-label="内生净利润年化增速" />
             </div>
-            <div class="slider-group">
-              <label>复利持有年限 <span id="lblYears">10 年</span></label>
-              <input id="rngYears" type="range" min="3" max="20" step="1" value="10" />
-            </div>
-            <div class="slider-group">
-              <label>净利润年化增速 (CAGR) <span id="lblCagr">22%</span></label>
-              <input id="rngCagr" type="range" min="4" max="24" step="0.5" value="22" />
-            </div>
-            <label style="display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--color-ink); cursor:pointer;">
-              <input id="chkBoost" type="checkbox" checked style="accent-color:var(--color-accent); width:14px; height:14px;" />
-              叠加年均 2% 回购注销 / 股息再投资增益
+            <label class="switch-row" for="chkBoost">
+              <span>叠加回购缩股增厚（+2.0%/年）</span>
+              <input class="switch" id="chkBoost" type="checkbox" checked />
             </label>
-            <div class="card-muted" style="font-size:12px; color:var(--color-muted); line-height:1.58;"><strong>历史锚点：</strong>FY2017 至 FY2026 营收复合增速 <strong>+27.92%</strong>，最新营业利润率 <strong>-0.3%</strong>。</div>
+            <div class="sankey-hint" style="margin-top:0;">
+              <strong>历史锚点：</strong>FY2017 至 FY2026 营收复合增速 <strong>+27.92%</strong>，最新营业利润率 <strong>-0.3%</strong>。
+            </div>
+          </div>
+
+          <div>
+            <div id="simChart"></div>
+            <div class="sim-kpis" id="simKpis"></div>
           </div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-pos);">多头核心论点 · BULL CASE <span>护城河与期权</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 长期复利增长</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">+27.92% 跨周期 CAGR</span></div>
-        <div class="kv-row"><span class="kv-k">02 · 新业务 (Keeta/小象)</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新贡献 ¥100.68B</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 盈利能力壁垒</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">GM 31.0% · OpM -0.3%</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 现金流底盘</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新 FCF -¥9.80B</span></div>
+      <div class="bull-risk-grid">
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">多头核心看点</span>
+            <span class="sig-pos">▲ 复利驱动</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">长期复利增长</span><span class="list-row-secondary">+27.92% 跨周期 CAGR</span></div>
+          <div class="list-row"><span class="list-row-primary">新业务 (Keeta/小象)</span><span class="list-row-secondary">最新贡献 ¥100.68B</span></div>
+          <div class="list-row"><span class="list-row-primary">盈利能力壁垒</span><span class="list-row-secondary">GM 31.0% · OpM -0.3%</span></div>
+          <div class="list-row"><span class="list-row-primary">现金流底盘</span><span class="list-row-secondary">最新 FCF -¥9.80B</span></div>
         </div>
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-neg);">关键风险监控 · CRITICAL RISKS <span>下行因子</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 行业与需求周期</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">宏观景气与库存波动</span></div>
-        <div class="kv-row"><span class="kv-k">02 · 竞争格局演进</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">份额争夺与定价权考验</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 资本开支与投入</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">阶段性压制 FCF 转化</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 估值安全边际</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">防范高预期倍数回撤</span></div>
+
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">关键风险跟踪</span>
+            <span class="sig-neg">▼ 风险敞口</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">行业与需求周期</span><span class="list-row-secondary">宏观景气与库存波动</span></div>
+          <div class="list-row"><span class="list-row-primary">竞争格局演进</span><span class="list-row-secondary">份额争夺与定价权考验</span></div>
+          <div class="list-row"><span class="list-row-primary">资本开支与投入</span><span class="list-row-secondary">阶段性压制 FCF 转化</span></div>
+          <div class="list-row"><span class="list-row-primary">估值安全边际</span><span class="list-row-secondary">防范高预期倍数回撤</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 05: 4 Eras & 2 Case Studies -->
+    <!-- Section 5: Historical Eras & Case Studies -->
     <section class="section" id="sec-05">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">05</span>
-          <h2 class="sec-title">十年四纪元演进与两大财务案例深度复盘</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">四纪元与案例复盘</h2>
+          <p class="sec-sub">点击任一纪元卡片，直接跳转至该时代标志性财季查看完整利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击纪元卡片跳转标志性财期</div>
       </div>
 
-      <div class="grid-4" style="margin-bottom:16px;" id="eraCards"></div>
+      <div class="era-grid" id="eraCards"></div>
 
-      <div class="grid-2">
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 01</span><span>PROFITABILITY PEAK</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">经营巅峰检验：FY2024 盈利质量与规模跃迁</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>营收与利润峰值：</strong>FY2024 录得总营收 <strong>¥337.59B</strong>，营业利润 <strong>¥36.84B</strong>（营利率 10.9%），归母净利润 <strong>¥35.81B</strong>；单季营收峰值出现在 <strong>2026Q3</strong>（¥115.56B）。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">跨周期验证：对比起点 FY2017（营收 ¥33.93B），核心盈利中枢完成系统性抬升。</div>
-      </div>
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 02</span><span>MARGIN &amp; CASH DISCIPLINE</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">利润率护城河与现金流转化：2024Q2 结构复盘</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>利润率标杆：</strong>2024Q2 录得周期高点毛利率 <strong>41.2%</strong>；最新财期 FY2026 核心引擎 新业务 (Keeta/小象) 贡献 <strong>¥100.68B</strong>，自由现金流 <strong>-¥9.80B</strong>。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
-      </div>
+      <div class="case-grid">
+        <article class="surface">
+          <div class="case-tag">PROFITABILITY PEAK</div>
+          <h3 class="case-title">经营巅峰检验：FY2024 盈利质量与规模跃迁</h3>
+          <p class="case-body"><strong>营收与利润峰值：</strong>FY2024 录得总营收 <strong>¥337.59B</strong>，营业利润 <strong>¥36.84B</strong>（营利率 10.9%），归母净利润 <strong>¥35.81B</strong>；单季营收峰值出现在 <strong>2026Q3</strong>（¥115.56B）。</p>
+          <div class="case-foot">跨周期验证：对比起点 FY2017（营收 ¥33.93B），核心盈利中枢完成系统性抬升。</div>
+        </article>
+
+        <article class="surface">
+          <div class="case-tag">MARGIN &amp; CASH DISCIPLINE</div>
+          <h3 class="case-title">利润率护城河与现金流转化：2024Q2 结构复盘</h3>
+          <p class="case-body"><strong>利润率标杆：</strong>2024Q2 录得周期高点毛利率 <strong>41.2%</strong>；最新财期 FY2026 核心引擎 新业务 (Keeta/小象) 贡献 <strong>¥100.68B</strong>，自由现金流 <strong>-¥9.80B</strong>。</p>
+          <div class="case-foot">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
+        </article>
       </div>
     </section>
 
-    <!-- Chapter 06: Warren Buffett 24-Point Investment Checklist -->
+    <!-- Section 6: Buffett 24-Point Interactive Checklist -->
     <section class="section" id="sec-06">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">06</span>
-          <h2 class="sec-title">沃伦·巴菲特的投资检查清单（24 条交互核查表）</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">巴菲特 24 条价值核查清单</h2>
+          <p class="sec-sub">美团（3690.HK）跨周期基本面核验：周期/成长过渡 · 关注盈利拐点，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</p>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <a class="btn-outline" href="./buffett_checklist.html" style="display:inline-flex; align-items:center; gap:4px; text-decoration:none;">原版清单 ↗</a>
-          <button class="btn-outline" id="btnCheckReset" type="button">3690.HK 预置 (16/24)</button>
-          <button class="btn-outline" id="btnCheckAll" type="button">全部勾选</button>
-          <button class="btn-outline" id="btnCheckClear" type="button">清空勾选</button>
-        </div>
+        <span class="sig-warn" id="wbVerdictChip">16 / 24 已通过 · 4 项警示</span>
       </div>
-      <div class="card">
-        <div class="wb-summary-banner">
-          <div><strong>3690.HK 美团 · 巴菲特清单评估：</strong>美团（3690.HK）跨周期基本面核验：周期/成长过渡 · 关注盈利拐点，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</div>
-          <span class="era-tag" id="wbVerdictChip">16 / 24 已通过 · 4 项红旗警示</span>
-        </div>
-        <div class="check-bar-wrap" style="margin-bottom:14px;">
-          <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--color-ink);" id="checkScore">16 / 24 已通过</div>
-          <div class="check-track"><div class="check-fill" id="checkFill" style="width:66.7%;"></div></div>
-        </div>
-        <div class="wb-band-stats">
-          <div class="wb-band-chips" id="wbBandFilters">
-            <button class="pill-btn active" data-band="unchecked" type="button">未勾选</button>
-            <button class="pill-btn" data-band="all" type="button">全部 24 条</button>
-            <button class="pill-btn" data-band="business" type="button">商业模式 (1–9)</button>
-            <button class="pill-btn" data-band="management" type="button">管理层 (10–18)</button>
-            <button class="pill-btn" data-band="financials" type="button">财务状况 (19–24)</button>
-            <button class="pill-btn" data-band="flagged" type="button">红旗警示</button>
+
+      <div class="surface">
+        <div class="wb-summary-bar">
+          <div>
+            <strong style="font-size:1.0625rem;" id="checkScore">16 / 24 已通过</strong>
+            <span class="card-caption" style="margin-left:8px;">点击条目展开巴菲特原意 · 勾选状态自动本地保存</span>
           </div>
-          <div style="font-size:11.5px; color:var(--mui-palette-text-secondary);">点击左侧勾选通过 · 点击 ⚑ 标记红旗 · 点击条目展开巴菲特原意</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-tinted btn-sm" id="btnCheckReset" type="button">恢复预置</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckAll" type="button">全选</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckClear" type="button">清空</button>
+          </div>
         </div>
-        <div id="checkList"></div>
+        <div class="wb-meter"><div class="wb-meter-fill" id="checkFill" style="width:66.7%;"></div></div>
+
+        <div style="margin-top:14px;">
+          <div class="segmented" id="wbBandFilters" role="group" aria-label="核查筛选">
+            <button class="seg-btn active" data-band="unchecked" aria-pressed="true" type="button">仅看未通过/待核</button>
+            <button class="seg-btn" data-band="all" aria-pressed="false" type="button">全部 24 条</button>
+            <button class="seg-btn" data-band="business" aria-pressed="false" type="button">商业模式 (1–9)</button>
+            <button class="seg-btn" data-band="management" aria-pressed="false" type="button">管理层 (10–18)</button>
+            <button class="seg-btn" data-band="financials" aria-pressed="false" type="button">财务质量 (19–24)</button>
+            <button class="seg-btn" data-band="flagged" aria-pressed="false" type="button">红旗警示</button>
+          </div>
+        </div>
       </div>
+
+      <div id="checkList"></div>
     </section>
 
-    <!-- Chapter 07: SEC EDGAR / Official Filings -->
+    <!-- Section 7: Official Filings Index -->
     <section class="section" id="sec-07">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">07</span>
-          <h2 class="sec-title">官方原始财报核验索引与会计口径说明</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">官方财报原件索引与会计口径</h2>
+          <p class="sec-sub">直达 美团 (HKEX: 03690) 共 6 份官方原始财报公告与核验文档。</p>
         </div>
-        <div class="sec-sub">6 份官方原始财报直链</div>
+        <span class="sec-meta">6 份官方原件</span>
       </div>
-      <div class="card-muted" style="margin-bottom:14px; font-size:12.5px; color:var(--color-muted); line-height:1.64;"><strong>会计口径与核验说明：</strong>口径说明：① 2022年第二季度起，美团将分部报告由「餐饮外卖 / 到店酒旅 / 新业务」重组合并为「核心本地商业（含外卖、闪购、到店酒旅、民宿交通） / 新业务」，本库对 2017–2021 年亦按核心商业（外卖+到店）与新业务口径对齐以便十年可比；② 2026年第一季度起，美团更新收入呈报方式，将「佣金 + 在线营销」合并为「商家服务」，并将自营零售（小象超市、快驴等）单列为「商品销售」，2025Q1–Q3 采用 2026 年报重分类比较口径；③ 2017 年美团尚未上市，港交所招股书与 2018 年报仅公开披露 2017 全年及 2017Q4 单季数据，故 2017Q1–Q3 与尚未发布的 2026Q4 在矩阵中置灰标注。</div>
+
+      <div class="surface methodology-box">
+        <strong>会计口径与核验说明：</strong>口径说明：① 2022年第二季度起，美团将分部报告由「餐饮外卖 / 到店酒旅 / 新业务」重组合并为「核心本地商业（含外卖、闪购、到店酒旅、民宿交通） / 新业务」，本库对 2017–2021 年亦按核心商业（外卖+到店）与新业务口径对齐以便十年可比；② 2026年第一季度起，美团更新收入呈报方式，将「佣金 + 在线营销」合并为「商家服务」，并将自营零售（小象超市、快驴等）单列为「商品销售」，2025Q1–Q3 采用 2026 年报重分类比较口径；③ 2017 年美团尚未上市，港交所招股书与 2018 年报仅公开披露 2017 全年及 2017Q4 单季数据，故 2017Q1–Q3 与尚未发布的 2026Q4 在矩阵中置灰标注。
+      </div>
+
       <div class="sec-grid" id="secGrid"></div>
     </section>
   </main>
 </div>
 
-<!-- Export Markdown Brief Modal -->
-<div class="modal-backdrop" id="exportModal" onclick="if(event.target===this)closeExportDialog()">
-  <div class="modal-dialog">
+<!-- Narrow-viewport Floating Liquid Glass Bottom Tab Bar (iOS < 900px, tab-bars.md) -->
+<nav class="tabbar glass" id="appleTabbar" aria-label="移动端章节导航">
+  <button class="tabbar-item active" data-sec="sec-00" aria-current="location" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>概览</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-01" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+    <span>图表</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-03" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+    <span>总账</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-06" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>核查</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-07" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span>原件</span>
+  </button>
+</nav>
+
+<!-- Apple Sheet Presentation: Export Markdown Brief -->
+<div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+  <div class="modal-sheet">
+    <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="modal-hd">
-      <strong style="font-size:14px;">导出投研晨报摘要（Markdown）</strong>
-      <button class="btn-text" onclick="closeExportDialog()" type="button">关闭</button>
+      <strong id="exportModalTitle" style="font-size:1rem;">导出投研晨报摘要（Markdown）</strong>
+      <button class="btn btn-plain btn-sm" onclick="closeExportDialog()" type="button">完成</button>
     </div>
     <div class="modal-bd">
       <pre class="export-pre" id="exportContent"></pre>
     </div>
     <div class="modal-ft">
-      <button class="btn-outline" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
-      <button class="btn-accent" onclick="copyExport()" type="button">一键复制晨报</button>
+      <button class="btn btn-tinted" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
+      <button class="btn btn-prominent" onclick="copyExport()" type="button">一键复制晨报</button>
     </div>
   </div>
 </div>
 
-<div class="chart-tooltip" id="chartTooltip"></div>
-<div class="sankey-hover-card" id="sankeyHoverCard" aria-hidden="true"></div>
-<div class="toast" id="toast"></div>
+<!-- Functional Layer: Liquid Glass Floating Popovers & Toast -->
+<div class="chart-tooltip glass" id="chartTooltip" role="tooltip"></div>
+<div class="sankey-hover-card glass" id="sankeyHoverCard" aria-hidden="true"></div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 window.MONOGRAPH_CONFIG = {"ticker": "3690.HK", "exchange": "HKEX: 03690", "companyZh": "美团", "companyEn": "Meituan", "pageTitle": "美团 (3690.HK) 十年财报全景深度研究 · FY17–FY26 | 王安安研究", "metaDesc": "美团 (3690.HK) 2017Q4 — 2026Q3 全量财报全景深度分析与复利模型", "sidebarTitle": "3690.HK 美团", "sidebarSub": "FY17–FY26 · 36 期财报全景研究台", "sourceBadge": "官方核验", "periodLabel": "2017Q4 — 2026Q3", "shortSpan": "FY17–FY26", "currencySymbol": "¥", "epsSymbol": "¥", "unitLabel": "¥B / M (RMB)", "seg1Label": "核心本地商业", "seg2Label": "新业务 (Keeta/小象)", "marginMilestone": 30, "bd2Title": "核心业务板块拆解", "bd3Title": "关键盈利比率指标", "sidebarKpis": [{"k": "10年累计营收", "v": "¥2.00T"}, {"k": "FY26 毛利率", "v": "31.0%", "color": "var(--mui-palette-primary-main)"}, {"k": "FY26 营利率", "v": "-0.3%", "color": "var(--mui-palette-secondary-main)"}], "hero": {"eraTag": "跨周期四纪元 · FY17–FY26", "endDate": "36 期全量审计 · 截止 2026-09-30", "title": "从千亿外卖到四千亿本地零售帝国：美团十年周期复盘与 2026Q3 盈利拐点", "prose": "2017 至 2025 财年，美团年营收由 339.3 亿元扩张至 3,648.5 亿元（8年 CAGR +34.6%），截至 2026Q3 过去十二个月（LTM）营收已突破 4,033.3 亿元。经历 2025 年外卖与即时零售行业激烈补贴战导致全年经调整净亏损 186.5 亿元后，2026Q3 美团单季营收创 1,155.6 亿元新高（+21.6% YoY），核心本地商业经营溢利回升至 57.0 亿元，新业务亏损收窄至 13.1 亿元，经调整净利润 18.5 亿元正式确认盈利修复拐点。", "theses": [{"lead": "10 年营收跨周期复利：", "body": "由 FY2017 的 ¥33.93B 演进至 FY2026 的 ¥311.24B（+27.92% CAGR），累计创收 ¥2.00T。"}, {"lead": "新业务 (Keeta/小象)结构驱动：", "body": "最新财期贡献 ¥100.68B，综合毛利率 30.97%、营业利润率 -0.33%。"}, {"lead": "现金流与股东复利回报：", "body": "最新归母净利 -¥2.60B，自由现金流 -¥9.80B，累计净利 -¥134.03B。"}]}, "overviewLedger": [{"label": "跨周期累计总营收 (10Y)", "sub": "FY2017 ¥33.93B → FY2026 ¥311.24B", "val": "¥2.00T", "delta": "+27.92% CAGR", "deltaType": "pos", "focal": true}, {"label": "最新财期营收 (FY2026)", "sub": "新业务 (Keeta/小象) ¥100.68B", "val": "¥311.24B", "delta": "毛利率 31.0%", "deltaType": "pos"}, {"label": "营业利润与营利率 (FY2026)", "sub": "累计归母净利 -¥134.03B", "val": "-¥1.04B", "delta": "OpM -0.3%", "deltaType": "neg"}, {"label": "归母净利润 (FY2026)", "sub": "归属于母公司股东", "val": "-¥2.60B", "delta": "NIM -0.8%", "deltaType": "neg"}, {"label": "自由现金流 (FY2026)", "sub": "累计 FCF ¥26.46B", "val": "-¥9.80B", "delta": "现金流追踪", "deltaType": "neg"}], "segmentKeys": [{"key": "clc", "label": "核心本地商业", "color": "#1976d2"}, {"key": "newBiz", "label": "新业务", "color": "#00897b"}], "regionKeys": [], "grade": "B", "gradeDelta": "◆ 周期/成长过渡 · 关注盈利拐点", "gradeSummary": "基于 FY2017–FY2026 真实审计财报量化评分：营收 9 年复合增速 +27.9%，最新毛利率 31.0%、营业利润率 -0.3%，综合质量评级 B。", "subscores": [{"dim": "营收复利", "name": "9 年营收 CAGR", "val": "+27.9% (¥33.93B→¥311.24B)", "g": "A"}, {"dim": "毛利定价", "name": "FY2026 综合毛利率", "val": "30.97%", "g": "B"}, {"dim": "经营杠杆", "name": "FY2026 营业利润率", "val": "-0.33% (-¥1.04B)", "g": "C"}, {"dim": "归母盈利", "name": "FY2026 归母净利率", "val": "-0.84% (-¥2.60B)", "g": "C"}, {"dim": "现金质量", "name": "自由现金流 FCF", "val": "-¥9.80B", "g": "C"}, {"dim": "结构升级", "name": "新业务 (Keeta/小象)占比", "val": "32.3% (¥100.68B)", "g": "B"}], "radar": {"axes": ["毛利定价", "结构占比", "营业利润率", "FCF 质量", "净利转化"], "legend": "MUI 蓝 FY26 · 翡翠青 FY22 · 灰蓝 FY17", "series": [{"name": "FY17", "vals": [41, 17, 15, 15, 15], "color": "#64748b", "fillOp": 0.12, "sw": 1.5}, {"name": "FY22", "vals": [32, 31, 15, 31, 16], "color": "#00897b", "fillOp": 0.15, "sw": 2}, {"name": "FY26", "vals": [36, 37, 19, 17, 20], "color": "#0073E6", "fillOp": 0.22, "sw": 2.4}], "noteHtml": "<strong>跨周期形态演进：</strong>对比 FY17、FY22 与 FY26 五维经营剖面，直观追踪毛利定价权、新业务 (Keeta/小象)占比与自由现金流质量的长期变化。"}, "pillars": [{"k": "01 · 即时配送履约网络", "t": "即时配送履约网络", "m": "¥33.93B → ¥311.24B", "body": "<strong>01 · 即时配送履约网络：</strong>超千万注册骑手与毫秒级 AI 调度算法构筑的 30 分钟万物到家基础设施。"}, {"k": "02 · 本地生活双边生态", "t": "本地生活双边生态", "m": "GM 31.0%", "body": "<strong>02 · 本地生活双边生态：</strong>高频外卖导流低频到店酒旅与闪购，「神会员」打通全场景交叉复购。"}, {"k": "03 · 零售+科技与 AI 驱动", "t": "零售+科技与 AI 驱动", "m": "OpM -0.3%", "body": "<strong>03 · 零售+科技与 AI 驱动：</strong>小象超市自营食杂供应链叠加自研 LongCat 2.5 大模型与无人机低空物流。"}, {"k": "04 · Keeta 全球化第二曲线", "t": "Keeta 全球化第二曲线", "m": "累计 FCF ¥26.46B", "body": "<strong>04 · Keeta 全球化第二曲线：</strong>将中国高密度履约算法与精细化运营复制到香港、中东与拉美市场。"}], "ch4Sub": "累计营收 ¥2.00T · 最新 FCF -¥9.80B", "simDefaults": {"principal": 100000, "years": 10, "cagr": 22, "boost": true, "boostRate": 2}, "simPresets": {"cons": 14.3, "base": 22, "bull": 24}, "simAnchorHtml": "<strong>历史锚点：</strong>FY2017 至 FY2026 营收复合增速 <strong>+27.92%</strong>，最新营业利润率 <strong>-0.3%</strong>。", "bullPoints": [{"k": "01 · 长期复利增长", "v": "+27.92% 跨周期 CAGR"}, {"k": "02 · 新业务 (Keeta/小象)", "v": "最新贡献 ¥100.68B"}, {"k": "03 · 盈利能力壁垒", "v": "GM 31.0% · OpM -0.3%"}, {"k": "04 · 现金流底盘", "v": "最新 FCF -¥9.80B"}], "riskPoints": [{"k": "01 · 行业与需求周期", "v": "宏观景气与库存波动"}, {"k": "02 · 竞争格局演进", "v": "份额争夺与定价权考验"}, {"k": "03 · 资本开支与投入", "v": "阶段性压制 FCF 转化"}, {"k": "04 · 估值安全边际", "v": "防范高预期倍数回撤"}], "eras": [{"id": "era1", "qJump": "2018Q3", "badge": "ERA I · 2017–2019", "title": "港股上市与首次全年盈利", "desc": "2018年9月港股同股不同权上市，确立 Food+Platform 战略；2019年营收逼近千亿，连续三季盈利，首次实现全年经调整净利 46.6 亿元。", "foot": "代表季：2018Q3 →"}, {"id": "era2", "qJump": "2021Q3", "badge": "ERA II · 2020–2022", "title": "零售+科技与社区团购重投入", "desc": "2020营收首破千亿，2021全面加码美团优选致新业务年亏 384 亿元；2022Q2 起将闪购划入核心本地商业并转向降本增效。", "foot": "代表季：2021Q3 →"}, {"id": "era3", "qJump": "2024Q3", "badge": "ERA III · 2023–2024", "title": "盈利巅峰与神会员生态整合", "desc": "消费复苏叠加社区团购大幅减亏，FY2024 营收 3,376 亿元、经调整净利飙升至 437.7 亿元、自由现金流 461.5 亿元创十年峰值。", "foot": "代表季：2024Q3 →"}, {"id": "era4", "qJump": "2026Q3", "badge": "ERA IV · 2025–2026", "title": "外卖大战压力测试与扭亏拐点", "desc": "2025H2 行业恶性补贴导致全年经调亏 186.5 亿元；2026Q2–Q3 竞争回归理性，26Q3 营收 1,155.6 亿元新高、Keeta 沙特整季盈利。", "foot": "代表季：2026Q3 →"}], "cases": [{"tag": "PROFITABILITY PEAK", "title": "经营巅峰检验：FY2024 盈利质量与规模跃迁", "bodyHtml": "<strong>营收与利润峰值：</strong>FY2024 录得总营收 <strong>¥337.59B</strong>，营业利润 <strong>¥36.84B</strong>（营利率 10.9%），归母净利润 <strong>¥35.81B</strong>；单季营收峰值出现在 <strong>2026Q3</strong>（¥115.56B）。", "footHtml": "跨周期验证：对比起点 FY2017（营收 ¥33.93B），核心盈利中枢完成系统性抬升。"}, {"tag": "MARGIN & CASH DISCIPLINE", "title": "利润率护城河与现金流转化：2024Q2 结构复盘", "bodyHtml": "<strong>利润率标杆：</strong>2024Q2 录得周期高点毛利率 <strong>41.2%</strong>；最新财期 FY2026 核心引擎 新业务 (Keeta/小象) 贡献 <strong>¥100.68B</strong>，自由现金流 <strong>-¥9.80B</strong>。", "footHtml": "投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。"}], "wbSummary": "美团（3690.HK）跨周期基本面核验：周期/成长过渡 · 关注盈利拐点，建议结合 24 项定性清单逐项复核护城河与估值安全边际。", "wbPresetChecked": [1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 22], "wbPresetFlagged": [7, 18, 20, 21], "wbNotes": {"2": "最新财期 FY2026 营收 ¥311.24B，核心引擎 新业务 (Keeta/小象) 贡献 ¥100.68B（占比 32.3%）。", "21": "最新财期 OCF ¥1.50B、FCF -¥9.80B，跨周期财务底座与现金流转化需结合资本开支节奏审视。", "23": "FY2026 综合毛利率 30.97%、营业利润率 -0.33%、净利率 -0.84%。"}, "secMethodologyHtml": "<strong>会计口径与核验说明：</strong>口径说明：① 2022年第二季度起，美团将分部报告由「餐饮外卖 / 到店酒旅 / 新业务」重组合并为「核心本地商业（含外卖、闪购、到店酒旅、民宿交通） / 新业务」，本库对 2017–2021 年亦按核心商业（外卖+到店）与新业务口径对齐以便十年可比；② 2026年第一季度起，美团更新收入呈报方式，将「佣金 + 在线营销」合并为「商家服务」，并将自营零售（小象超市、快驴等）单列为「商品销售」，2025Q1–Q3 采用 2026 年报重分类比较口径；③ 2017 年美团尚未上市，港交所招股书与 2018 年报仅公开披露 2017 全年及 2017Q4 单季数据，故 2017Q1–Q3 与尚未发布的 2026Q4 在矩阵中置灰标注。", "secFilings": [{"form": "2026 Q3 业绩公告", "period": "2026-11-27", "desc": "营收 1,155.6 亿 (+21.6%)，经调净利 18.5 亿扭亏为盈，Keeta 沙特整季盈利", "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/1127/2026112700342_c.pdf"}, {"form": "2026 中期业绩公告", "period": "2026-08-28", "desc": "Q2 单季首破千亿（1,046.4 亿），GAAP 与经调净利双双转正", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0828/2026082800436_c.pdf"}, {"form": "2026 Q1 业绩公告", "period": "2026-06-01", "desc": "启用全新收入分类（商品销售 / 商家服务），亏损环比收窄三分之二", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0601/2026060101347_c.pdf"}, {"form": "FY2025 年度业绩公告", "period": "2026-03-26", "desc": "全年营收 3,648.5 亿 (+8.1%)，补贴战致经调亏 186.5 亿、GAAP 亏 233.5 亿", "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600965_c.pdf"}, {"form": "FY2024 年度报告", "period": "2025-04-28", "desc": "十年盈利巅峰：营收 3,375.9 亿，经调净利 437.7 亿，自由现金流 461.5 亿", "url": "https://www.hkexnews.hk/listedco/listconews/sehk/2025/0428/2025042800236_c.pdf"}, {"form": "美团官方 IR 门户", "period": "2018–2026", "desc": "涵盖 2018 至 2026 全部年报、中报与季度业绩官方归档", "url": "https://www.meituan.com/en-US/investor/reports"}], "quarters": [{"id": "2017Q4", "fy": 2017, "q": 4, "end": "2017-12-31", "rev": 10480, "cos": 7130, "gm": 3350, "rd": null, "sga": null, "op_inc": -1530, "ni": -2180, "eps": null, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 31.97, "opm_pct": -14.6, "nim_pct": -20.8, "yoy_rev": null, "tag_zh": "上市前基准季", "hl_zh": "2018年报披露的可比基期：营收 104.8 亿元，毛利率 32.0%，经调整净亏损 13.9 亿元。", "clc": 9100, "newBiz": 1380, "seg1": 9100, "seg2": 1380}, {"id": "2018Q1", "fy": 2018, "q": 1, "end": "2018-03-31", "rev": 11270, "cos": 8060, "gm": 3210, "rd": null, "sga": null, "op_inc": -1650, "ni": -2900, "eps": null, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 28.48, "opm_pct": -14.64, "nim_pct": -25.73, "yoy_rev": null, "tag_zh": "IPO 前冲刺", "hl_zh": "餐饮外卖与到店酒旅高速增长，营收 112.7 亿元，随后于4月全资收购摩拜单车。", "clc": 9850, "newBiz": 1420, "seg1": 9850, "seg2": 1420}, {"id": "2018Q2", "fy": 2018, "q": 2, "end": "2018-06-30", "rev": 15070, "cos": 12230, "gm": 2840, "rd": null, "sga": null, "op_inc": -3950, "ni": -25800, "eps": null, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 18.85, "opm_pct": -26.21, "nim_pct": -171.2, "yoy_rev": null, "tag_zh": "并表摩拜承压", "hl_zh": "首次并表摩拜折旧及网约车补贴，营收升至 150.7 亿元，毛利率短期探底。", "clc": 12600, "newBiz": 2470, "seg1": 12600, "seg2": 2470}, {"id": "2018Q3", "fy": 2018, "q": 3, "end": "2018-09-30", "rev": 19080, "cos": 14510, "gm": 4570, "rd": null, "sga": null, "op_inc": -3450, "ni": -83300, "eps": null, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 23.95, "opm_pct": -18.08, "nim_pct": -436.58, "yoy_rev": null, "tag_zh": "港股上市首季", "hl_zh": "2018年9月港股上市首份季报：营收 190.8 亿元（+97.2% YoY），到店酒旅毛利率高达 90.6%，GAAP 亏损主要系上市优先股转换公允价值一次性入账。", "clc": 15600, "newBiz": 3480, "seg1": 15600, "seg2": 3480}, {"id": "2018Q4", "fy": 2018, "q": 4, "end": "2018-12-31", "rev": 19800, "cos": 15320, "gm": 4480, "rd": null, "sga": null, "op_inc": -3730, "ni": -3410, "eps": null, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 22.63, "opm_pct": -18.84, "nim_pct": -17.22, "yoy_rev": 88.93, "tag_zh": "亏损开始收窄", "hl_zh": "营收 198.0 亿元（+89.0% YoY），毛利 44.8 亿元，经调整净亏损环比收窄至 18.6 亿元，摩拜减亏成效初显。", "clc": 15950, "newBiz": 3850, "seg1": 15950, "seg2": 3850}, {"id": "2019Q1", "fy": 2019, "q": 1, "end": "2019-03-31", "rev": 19170, "cos": 14100, "gm": 5070, "rd": null, "sga": null, "op_inc": -1300, "ni": -1430, "eps": null, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 26.45, "opm_pct": -6.78, "nim_pct": -7.46, "yoy_rev": 70.1, "tag_zh": "EBITDA 首次转正", "hl_zh": "营收 191.7 亿元（+70.1% YoY），经调整 EBITDA 历史首次转正至 4.6 亿元，经调整净亏损大幅收窄至 10.4 亿元。", "clc": 15200, "newBiz": 3970, "seg1": 15200, "seg2": 3970}, {"id": "2019Q2", "fy": 2019, "q": 2, "end": "2019-06-30", "rev": 22700, "cos": 14770, "gm": 7930, "rd": null, "sga": null, "op_inc": 1110, "ni": 880, "eps": null, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 34.93, "opm_pct": 4.89, "nim_pct": 3.88, "yoy_rev": 50.63, "tag_zh": "历史首次单季盈利", "hl_zh": "里程碑季度：营收 227.0 亿元（+50.6% YoY），经营溢利 11.1 亿元、GAAP 净利 8.8 亿元、经调整净利 14.9 亿元，全面扭亏为盈。", "clc": 18080, "newBiz": 4620, "seg1": 18080, "seg2": 4620}, {"id": "2019Q3", "fy": 2019, "q": 3, "end": "2019-09-30", "rev": 27490, "cos": 17900, "gm": 9590, "rd": null, "sga": null, "op_inc": 1450, "ni": 1330, "eps": null, "ocf": 2609.27, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 34.89, "opm_pct": 5.27, "nim_pct": 4.84, "yoy_rev": 44.08, "tag_zh": "连续盈利扩张", "hl_zh": "营收 274.9 亿元（+44.1% YoY），餐饮外卖收入 155.8 亿元且持续盈利，经调整净利升至 19.4 亿元。", "clc": 21760, "newBiz": 5740, "seg1": 21760, "seg2": 5740}, {"id": "2019Q4", "fy": 2019, "q": 4, "end": "2019-12-31", "rev": 28160, "cos": 18430, "gm": 9730, "rd": null, "sga": null, "op_inc": 1420, "ni": 1460, "eps": null, "ocf": 3114.73, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 34.55, "opm_pct": 5.04, "nim_pct": 5.18, "yoy_rev": 42.22, "tag_zh": "全年盈利收官", "hl_zh": "营收 281.6 亿元（+42.2% YoY），经调整净利 22.7 亿元，锁定美团首个全年整体盈利。", "clc": 22080, "newBiz": 6080, "seg1": 22080, "seg2": 6080}, {"id": "2020Q1", "fy": 2020, "q": 1, "end": "2020-03-31", "rev": 16750, "cos": 11560, "gm": 5190, "rd": null, "sga": null, "op_inc": -1720, "ni": -1580, "eps": null, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 30.99, "opm_pct": -10.27, "nim_pct": -9.43, "yoy_rev": -12.62, "tag_zh": "疫情冲击谷底", "hl_zh": "受疫情封控冲击，营收同比降 12.6% 至 167.5 亿元，但外卖客单价升至 52 元，经调整净亏损严控在仅 2.2 亿元。", "clc": 12580, "newBiz": 4170, "seg1": 12580, "seg2": 4170}, {"id": "2020Q2", "fy": 2020, "q": 2, "end": "2020-06-30", "rev": 24720, "cos": 16140, "gm": 8580, "rd": null, "sga": null, "op_inc": 2170, "ni": 2210, "eps": null, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 34.71, "opm_pct": 8.78, "nim_pct": 8.94, "yoy_rev": 8.9, "tag_zh": "V型强势反弹", "hl_zh": "国内复工复产带动营收 247.2 亿元（+8.9% YoY），经营溢利大增 95.5% 至 21.7 亿元，经调整净利 27.2 亿元创新高。", "clc": 19090, "newBiz": 5630, "seg1": 19090, "seg2": 5630}, {"id": "2020Q3", "fy": 2020, "q": 3, "end": "2020-09-30", "rev": 35400, "cos": 24570, "gm": 10830, "rd": null, "sga": null, "op_inc": 6720, "ni": 6320, "eps": null, "ocf": 3298.45, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 30.59, "opm_pct": 18.98, "nim_pct": 17.85, "yoy_rev": 28.77, "tag_zh": "外卖日单破3492万", "hl_zh": "营收 354.0 亿元（+28.8% YoY），经营溢利 67.2 亿元（含理想汽车等投资公允价值收益 58 亿元）；新业务亏损扩大至 20.3 亿元。", "clc": 27170, "newBiz": 8230, "seg1": 27170, "seg2": 8230}, {"id": "2020Q4", "fy": 2020, "q": 4, "end": "2020-12-31", "rev": 37920, "cos": 28470, "gm": 9450, "rd": 3249.2, "sga": 9626.3, "op_inc": -2850, "ni": -2240, "eps": null, "ocf": 4631.22, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 24.92, "opm_pct": -7.52, "nim_pct": -5.91, "yoy_rev": 34.66, "tag_zh": "社区团购大举投入", "hl_zh": "营收 379.2 亿元（+34.7% YoY）推动全年首破千亿；全力扩张美团优选导致单季经调整净亏损 14.4 亿元。", "clc": 28680, "newBiz": 9240, "seg1": 28680, "seg2": 9240}, {"id": "2021Q1", "fy": 2021, "q": 1, "end": "2021-03-31", "rev": 37020, "cos": 29800, "gm": 7220, "rd": 3477.29, "sga": 8943.81, "op_inc": -4770, "ni": -4850, "eps": null, "ocf": -4430.13, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 19.5, "opm_pct": -12.88, "nim_pct": -13.1, "yoy_rev": 121.01, "tag_zh": "优选覆盖2600市县", "hl_zh": "营收 370.2 亿元（+120.9% YoY）；到店酒旅经营利润率回升至 41.7%，但新业务单季经营亏损扩大至 80.4 亿元。", "clc": 27160, "newBiz": 9860, "seg1": 27160, "seg2": 9860}, {"id": "2021Q2", "fy": 2021, "q": 2, "end": "2021-06-30", "rev": 43760, "cos": 31240, "gm": 12520, "rd": 3900.79, "sga": 12901.65, "op_inc": -3250, "ni": -3360, "eps": null, "ocf": 2880.43, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 28.61, "opm_pct": -7.43, "nim_pct": -7.68, "yoy_rev": 77.02, "tag_zh": "主业创利61亿", "hl_zh": "营收 437.6 亿元（+77.0% YoY），外卖与到店两大主业合计贡献 61 亿元经营溢利，对冲社区电商前期投入。", "clc": 31730, "newBiz": 12030, "seg1": 31730, "seg2": 12030}, {"id": "2021Q3", "fy": 2021, "q": 3, "end": "2021-09-30", "rev": 48830, "cos": 38040, "gm": 10790, "rd": 4715.55, "sga": 13775.34, "op_inc": -10100, "ni": -9990, "eps": null, "ocf": -4042.46, "capex": null, "fcf": null, "buy": null, "div": 0.0, "gm_pct": 22.1, "opm_pct": -20.68, "nim_pct": -20.46, "yoy_rev": 37.94, "tag_zh": "反垄断罚款+投入峰值", "hl_zh": "营收 488.3 亿元（+37.9% YoY）；受 34.4 亿元反垄断罚款与新业务 109 亿亏损叠加，单季 GAAP 净亏 99.9 亿元、经调亏 55.3 亿元。", "clc": 35100, "newBiz": 13730, "seg1": 35100, "seg2": 13730}, {"id": "2021Q4", "fy": 2021, "q": 4, "end": "2021-12-31", "rev": 49520, "cos": 37540, "gm": 11980, "rd": 4581.97, "sga": 13675.0, "op_inc": -5010, "ni": -5340, "eps": -0.87, "ocf": 1580.7, "capex": 5652.29, "fcf": -4071.59, "buy": null, "div": 0.0, "gm_pct": 24.19, "opm_pct": -10.12, "nim_pct": -10.78, "yoy_rev": 30.59, "tag_zh": "转向降本增效", "hl_zh": "营收 495.2 亿元（+30.6% YoY），销售成本环比下降，新业务亏损环比收窄至 102 亿元，经营亏损率由 20.7% 降至 10.1%。", "clc": 34820, "newBiz": 14700, "seg1": 34820, "seg2": 14700}, {"id": "2022Q1", "fy": 2022, "q": 1, "end": "2022-03-31", "rev": 46270, "cos": 35530, "gm": 10740, "rd": 4879.03, "sga": 11418.02, "op_inc": -5580, "ni": -5700, "eps": null, "ocf": -11277.89, "capex": 0.0, "fcf": -11277.89, "buy": null, "div": 0.0, "gm_pct": 23.21, "opm_pct": -12.06, "nim_pct": -12.32, "yoy_rev": 24.99, "tag_zh": "多地疫情封控扰动", "hl_zh": "营收 462.7 亿元（+25.0% YoY），核心本地商业经营溢利 47 亿元，新业务经营亏损收窄至 84.5 亿元。", "clc": 34180, "newBiz": 12090, "seg1": 34180, "seg2": 12090}, {"id": "2022Q2", "fy": 2022, "q": 2, "end": "2022-06-30", "rev": 50940, "cos": 35360, "gm": 15580, "rd": 5203.54, "sga": 11489.58, "op_inc": -490, "ni": -1120, "eps": -0.18, "ocf": 9233.02, "capex": 3222.88, "fcf": 6010.15, "buy": null, "div": 0.0, "gm_pct": 30.59, "opm_pct": -0.96, "nim_pct": -2.2, "yoy_rev": 16.41, "tag_zh": "闪购并入核心商业", "hl_zh": "正式启用「核心本地商业 / 新业务」新分部口径；营收 509.4 亿元（+16.4% YoY），经调整净利超预期转正达 20.6 亿元。", "clc": 36780, "newBiz": 14160, "seg1": 36780, "seg2": 14160}, {"id": "2022Q3", "fy": 2022, "q": 3, "end": "2022-09-30", "rev": 62620, "cos": 44100, "gm": 18520, "rd": 5414.37, "sga": 13391.7, "op_inc": 990, "ni": 1220, "eps": null, "ocf": 9392.36, "capex": 0.01, "fcf": 9392.35, "buy": null, "div": 0.0, "gm_pct": 29.58, "opm_pct": 1.58, "nim_pct": 1.95, "yoy_rev": 28.24, "tag_zh": "GAAP 与经调双转正", "hl_zh": "营收 626.2 亿元（+28.2% YoY），即时配送单量破 50.3 亿笔，GAAP 净利 12.2 亿元、经调整净利 35.3 亿元。", "clc": 46330, "newBiz": 16290, "seg1": 46330, "seg2": 16290}, {"id": "2022Q4", "fy": 2022, "q": 4, "end": "2022-12-31", "rev": 60130, "cos": 43180, "gm": 16950, "rd": 5242.93, "sga": 13217.62, "op_inc": -730, "ni": -1080, "eps": -0.18, "ocf": 4063.96, "capex": 2508.42, "fcf": 1555.54, "buy": null, "div": 0.0, "gm_pct": 28.19, "opm_pct": -1.21, "nim_pct": -1.8, "yoy_rev": 21.43, "tag_zh": "放开前平稳收官", "hl_zh": "营收 601.3 亿元（+21.4% YoY），新业务经营亏损同比收窄 32% 至 63.7 亿元，全年经调整净利成功转正。", "clc": 43470, "newBiz": 16660, "seg1": 43470, "seg2": 16660}, {"id": "2023Q1", "fy": 2023, "q": 1, "end": "2023-03-31", "rev": 58620, "cos": 38810, "gm": 19810, "rd": 5047.39, "sga": 12428.02, "op_inc": 3590, "ni": 3360, "eps": null, "ocf": 8050.09, "capex": 0.0, "fcf": 8050.09, "buy": null, "div": 0.0, "gm_pct": 33.79, "opm_pct": 6.12, "nim_pct": 5.73, "yoy_rev": 26.69, "tag_zh": "疫后复苏爆发", "hl_zh": "营收 586.2 亿元（+26.7% YoY），核心本地商业经营溢利翻倍至 94.5 亿元（22.0% 利润率），经调整净利 54.9 亿元创当时历史新高。", "clc": 42890, "newBiz": 15730, "seg1": 42890, "seg2": 15730}, {"id": "2023Q2", "fy": 2023, "q": 2, "end": "2023-06-30", "rev": 67960, "cos": 42550, "gm": 25410, "rd": 5407.17, "sga": 16692.24, "op_inc": 4710, "ni": 4690, "eps": 0.67, "ocf": 10866.33, "capex": 1942.24, "fcf": 8924.09, "buy": null, "div": 0.0, "gm_pct": 37.39, "opm_pct": 6.93, "nim_pct": 6.9, "yoy_rev": 33.41, "tag_zh": "经调净利再创新高", "hl_zh": "营收 679.6 亿元（+33.4% YoY），核心本地商业经营溢利达 111.4 亿元，经调整净利跃升至 76.6 亿元。", "clc": 51200, "newBiz": 16770, "seg1": 51200, "seg2": 16770}, {"id": "2023Q3", "fy": 2023, "q": 3, "end": "2023-09-30", "rev": 76470, "cos": 49490, "gm": 26980, "rd": 5321.16, "sga": 19443.22, "op_inc": 3360, "ni": 3590, "eps": null, "ocf": 11211.78, "capex": 0.0, "fcf": 11211.78, "buy": null, "div": 0.0, "gm_pct": 35.28, "opm_pct": 4.39, "nim_pct": 4.69, "yoy_rev": 22.12, "tag_zh": "应对抖音本地竞争", "hl_zh": "营收 764.7 亿元（+22.1% YoY），即时配送 61.8 亿单；加大到店特价团购与直播投入应对抖音，经调净利仍达 57.3 亿元。", "clc": 57690, "newBiz": 18780, "seg1": 57690, "seg2": 18780}, {"id": "2023Q4", "fy": 2023, "q": 4, "end": "2023-12-31", "rev": 73700, "cos": 48710, "gm": 24990, "rd": 5425.29, "sga": 19425.59, "op_inc": 1760, "ni": 2220, "eps": 0.34, "ocf": 10393.65, "capex": 4937.31, "fcf": 5456.34, "buy": null, "div": 0.0, "gm_pct": 33.91, "opm_pct": 2.39, "nim_pct": 3.01, "yoy_rev": 22.57, "tag_zh": "新业务减亏蓄势", "hl_zh": "营收 737.0 亿元（+22.6% YoY），核心本地商业经营溢利 80.2 亿元，新业务亏损收窄至 48.3 亿元。", "clc": 55130, "newBiz": 18570, "seg1": 55130, "seg2": 18570}, {"id": "2024Q1", "fy": 2024, "q": 1, "end": "2024-03-31", "rev": 73280, "cos": 47600, "gm": 25680, "rd": 5000.15, "sga": 16186.62, "op_inc": 5210, "ni": 5370, "eps": null, "ocf": 5981.7, "capex": 0.0, "fcf": 5981.7, "buy": null, "div": 0.0, "gm_pct": 35.04, "opm_pct": 7.11, "nim_pct": 7.33, "yoy_rev": 25.01, "tag_zh": "优选战略收缩见效", "hl_zh": "营收 732.8 亿元（+25.0% YoY），新业务经营亏损同比大降 45% 至 27.6 亿元，经调整净利 74.9 亿元（+36.4% YoY）。", "clc": 54630, "newBiz": 18650, "seg1": 54630, "seg2": 18650}, {"id": "2024Q2", "fy": 2024, "q": 2, "end": "2024-06-30", "rev": 82250, "cos": 48360, "gm": 33890, "rd": 5339.68, "sga": 17527.38, "op_inc": 11260, "ni": 11350, "eps": 1.72, "ocf": 19056.64, "capex": 5770.53, "fcf": 13286.11, "buy": 12452.62, "div": 0.0, "gm_pct": 41.2, "opm_pct": 13.69, "nim_pct": 13.8, "yoy_rev": 21.03, "tag_zh": "单季利润历史巅峰", "hl_zh": "营收 822.5 亿元（+21.0% YoY），毛利率高达 41.2%；核心商业经营溢利 152.3 亿元（25.1% 利润率），新业务亏损减半至 13.1 亿元，经调整净利 136.1 亿元创历史最高。", "clc": 60680, "newBiz": 21570, "seg1": 60680, "seg2": 21570}, {"id": "2024Q3", "fy": 2024, "q": 3, "end": "2024-09-30", "rev": 93580, "cos": 56830, "gm": 36750, "rd": 5293.49, "sga": 20750.92, "op_inc": 13690, "ni": 12860, "eps": null, "ocf": 15246.05, "capex": null, "fcf": 15246.06, "buy": null, "div": 0.0, "gm_pct": 39.27, "opm_pct": 14.63, "nim_pct": 13.74, "yoy_rev": 22.37, "tag_zh": "Keeta 落地沙特", "hl_zh": "营收 935.8 亿元（+22.4% YoY），核心商业溢利 145.8 亿元，新业务亏损缩至仅 10.3 亿元；10月 Keeta 正式上线沙特利雅得。", "clc": 69370, "newBiz": 24200, "seg1": 69370, "seg2": 24200}, {"id": "2024Q4", "fy": 2024, "q": 4, "end": "2024-12-31", "rev": 88490, "cos": 55020, "gm": 33470, "rd": 5420.28, "sga": 20239.52, "op_inc": 6690, "ni": 6220, "eps": 1.03, "ocf": 16862.39, "capex": 5228.96, "fcf": 11633.43, "buy": 13637.0, "div": 0.0, "gm_pct": 37.82, "opm_pct": 7.56, "nim_pct": 7.03, "yoy_rev": 20.07, "tag_zh": "438亿净利完美收官", "hl_zh": "营收 884.9 亿元（+20.1% YoY），核心商业溢利 129.0 亿元（+60.9% YoY），经调整净利 98.5 亿元（+125.1% YoY）。", "clc": 65570, "newBiz": 22920, "seg1": 65570, "seg2": 22920}, {"id": "2025Q1", "fy": 2025, "q": 1, "end": "2025-03-31", "rev": 86210, "cos": 54060, "gm": 32150, "rd": 5772.03, "sga": 17826.05, "op_inc": 10570, "ni": 10060, "eps": null, "ocf": 10131.13, "capex": 0.0, "fcf": 10131.13, "buy": null, "div": 0.0, "gm_pct": 37.29, "opm_pct": 12.26, "nim_pct": 11.67, "yoy_rev": 17.64, "tag_zh": "补贴战前稳健开局", "hl_zh": "2026年报重分类口径营收 862.1 亿元（原口径 865.6 亿），核心商业溢利 134.9 亿元，经调整净利 109.5 亿元，为补贴大战前最后一个高盈利季度。", "clc": 64330, "newBiz": 21880, "seg1": 64330, "seg2": 21880}, {"id": "2025Q2", "fy": 2025, "q": 2, "end": "2025-06-30", "rev": 91490, "cos": 61210, "gm": 30280, "rd": 6260.09, "sga": 24847.6, "op_inc": 230, "ni": 370, "eps": -0.02, "ocf": 4773.44, "capex": 0.0, "fcf": 4773.44, "buy": null, "div": 0.0, "gm_pct": 33.1, "opm_pct": 0.25, "nim_pct": 0.4, "yoy_rev": 11.23, "tag_zh": "外卖补贴战全面爆发", "hl_zh": "外卖与即时零售多方补贴战打响，核心本地商业溢利骤降至 37.2 亿元，集团经营溢利仅剩 2.3 亿元，经调整净利同比骤降 89% 至 14.9 亿元。", "clc": 65350, "newBiz": 26140, "seg1": 65350, "seg2": 26140}, {"id": "2025Q3", "fy": 2025, "q": 3, "end": "2025-09-30", "rev": 95060, "cos": 69910, "gm": 25150, "rd": 6936.84, "sga": 36798.47, "op_inc": -19760, "ni": -18630, "eps": null, "ocf": -22148.26, "capex": 0.0, "fcf": -22148.26, "buy": null, "div": 0.0, "gm_pct": 26.46, "opm_pct": -20.79, "nim_pct": -19.6, "yoy_rev": 1.58, "tag_zh": "历史最大单季亏损", "hl_zh": "补贴战白热化谷底：单季营销费用飙升至 338 亿元，核心本地商业经营亏损 140.7 亿元，集团 GAAP 净亏 186.3 亿元、经调整净亏 160.1 亿元。", "clc": 67020, "newBiz": 28040, "seg1": 67020, "seg2": 28040}, {"id": "2025Q4", "fy": 2025, "q": 4, "end": "2025-12-31", "rev": 92100, "cos": 68670, "gm": 23430, "rd": 7029.3, "sga": 35378.35, "op_inc": -16070, "ni": -15140, "eps": -2.48, "ocf": -6571.31, "capex": 13270.71, "fcf": -19842.02, "buy": 364.84, "div": 0.0, "gm_pct": 25.44, "opm_pct": -17.45, "nim_pct": -16.44, "yoy_rev": 4.08, "tag_zh": "亏损筑底与海外投入", "hl_zh": "营收 921.0 亿元（+4.1% YoY），营销与骑手补贴延续高位，经调整净亏损 150.8 亿元，确立全周期亏损底部。", "clc": 64130, "newBiz": 27970, "seg1": 64130, "seg2": 27970}, {"id": "2026Q1", "fy": 2026, "q": 1, "end": "2026-03-31", "rev": 91040, "cos": 64920, "gm": 26120, "rd": 7043.1, "sga": 25906.91, "op_inc": -6470, "ni": -6830, "eps": null, "ocf": -7014.36, "capex": 0.0, "fcf": -7014.36, "buy": null, "div": 0.0, "gm_pct": 28.69, "opm_pct": -7.11, "nim_pct": -7.5, "yoy_rev": 5.6, "tag_zh": "亏损大幅收窄三分之二", "hl_zh": "启用全新收入分类（单列商品销售、合并商家服务）。营收 910.4 亿元（+5.6% YoY），核心商业经营亏损收窄至 20.3 亿元，经调整净亏损大幅收窄至 49.7 亿元。", "clc": 60750, "newBiz": 30290, "seg1": 60750, "seg2": 30290}, {"id": "2026Q2", "fy": 2026, "q": 2, "end": "2026-06-30", "rev": 104640, "cos": 72040, "gm": 32600, "rd": 7670.04, "sga": 27961.41, "op_inc": 2690, "ni": 2160, "eps": 0.29, "ocf": 9733.45, "capex": 6584.45, "fcf": 3149.0, "buy": 0.09, "div": 0.0, "gm_pct": 31.15, "opm_pct": 2.57, "nim_pct": 2.06, "yoy_rev": 14.37, "tag_zh": "单季破千亿重返盈利", "hl_zh": "历史首次单季营收突破千亿达 1,046.4 亿元（+14.4% YoY）；核心本地商业重获 56.7 亿元经营溢利，集团实现经调整净利 25.2 亿元，正式重回盈利轨道。", "clc": 71530, "newBiz": 33110, "seg1": 71530, "seg2": 33110}, {"id": "2026Q3", "fy": 2026, "q": 3, "end": "2026-09-30", "rev": 115560, "cos": 77880, "gm": 37680, "rd": 7721.8, "sga": 30334.11, "op_inc": 2740, "ni": 2070, "eps": null, "ocf": 4783.97, "capex": 0.0, "fcf": 4783.97, "buy": null, "div": 0.0, "gm_pct": 32.61, "opm_pct": 2.37, "nim_pct": 1.79, "yoy_rev": 21.57, "tag_zh": "营收新高·拐点确认", "hl_zh": "最新财报（2026-11-27）：营收 1,155.6 亿元（+21.6% YoY，近8季最快），毛利率回升至 32.6%，核心商业溢利 57.0 亿元，新业务亏损收窄至 13.1 亿元（亏损率 3.5%），Keeta 沙特实现全季度盈利，研发投入 77 亿元加码 LongCat 2.5。", "clc": 78280, "newBiz": 37270, "seg1": 78280, "seg2": 37270}], "annuals": [{"id": "FY2017", "fy": 2017, "short": "FY17", "is_ttm": false, "end": "2017-12-31", "rev": 33930, "cos": 21710, "gm": 12220, "rd": 3650, "sga": null, "op_inc": -4400, "ni": -18990, "eps": null, "ocf": -310, "capex": 1490.0, "fcf": -1800, "buy": null, "div": 0.0, "gm_pct": 36.02, "opm_pct": -12.97, "nim_pct": -55.97, "yoy_rev": 161.2, "tag_zh": "外卖规模起飞，港股上市前夕高速扩张", "hl_zh": "2017年营收同比大增 161.2% 至 339.3 亿元，毛利率 36.0%；账面净亏损 189.9 亿元主要受可转换可赎回优先股公允价值变动影响，经调整净亏损收窄至 28.5 亿元。", "clc": 28900, "newBiz": 5030, "seg1": 28900, "seg2": 5030}, {"id": "FY2018", "fy": 2018, "short": "FY18", "is_ttm": false, "end": "2018-12-31", "rev": 65230, "cos": 50130, "gm": 15100, "rd": 7070, "sga": null, "op_inc": -13500, "ni": -115480, "eps": null, "ocf": -9180, "capex": 2220.0, "fcf": -11400, "buy": null, "div": 0.0, "gm_pct": 23.15, "opm_pct": -20.7, "nim_pct": -177.04, "yoy_rev": 92.2, "tag_zh": "登陆港交所，收购摩拜与新业务扩张致毛利承压", "hl_zh": "2018年9月美团以同股不同权架构登陆港交所。全年营收大增 92.2% 至 652.3 亿元；受收购摩拜及网约车投入影响，毛利率降至 23.2%，经调整净亏损 83.5 亿元（GAAP 亏损含 1,046 亿优先股公允价值变动）。", "clc": 54000, "newBiz": 11230, "seg1": 54000, "seg2": 11230}, {"id": "FY2019", "fy": 2019, "short": "FY19", "is_ttm": false, "end": "2019-12-31", "rev": 97530, "cos": 65210, "gm": 32320, "rd": 8450, "sga": null, "op_inc": 2680, "ni": 2240, "eps": null, "ocf": 5570, "capex": 2970.0, "fcf": 2600, "buy": null, "div": 0.0, "gm_pct": 33.14, "opm_pct": 2.75, "nim_pct": 2.3, "yoy_rev": 49.5, "tag_zh": "逼近千亿营收，历史首次实现全年整体盈利", "hl_zh": "2019年成为美团上市后首个盈利拐点年：全年营收 975.3 亿元（+49.5%），毛利率跃升至 33.1%，餐饮外卖毛利率提升至 18.7%，到店酒旅毛利率高达 88.6%，全年经调整净利 46.6 亿元。", "clc": 77120, "newBiz": 20410, "seg1": 77120, "seg2": 20410}, {"id": "FY2020", "fy": 2020, "short": "FY20", "is_ttm": false, "end": "2020-12-31", "rev": 114790, "cos": 80740, "gm": 34050, "rd": 10890, "sga": 26476.59, "op_inc": 4330, "ni": 4710, "eps": null, "ocf": 8480, "capex": 6980.0, "fcf": 1500, "buy": null, "div": 0.0, "gm_pct": 29.66, "opm_pct": 3.77, "nim_pct": 4.1, "yoy_rev": 17.7, "tag_zh": "穿越疫情首破千亿，重仓美团优选开启零售战局", "hl_zh": "2020年Q1受疫情短期冲击后迅速反弹，全年营收首破千亿达 1,147.9 亿元（+17.7%），外卖年交易笔数突破 101 亿单；下半年重金投入社区团购「美团优选」，全年新业务经营亏损扩大至 108.5 亿元。", "clc": 87520, "newBiz": 27280, "seg1": 87520, "seg2": 27280}, {"id": "FY2021", "fy": 2021, "short": "FY21", "is_ttm": false, "end": "2021-12-31", "rev": 179130, "cos": 136660, "gm": 42470, "rd": 16680, "sga": 49295.8, "op_inc": -23130, "ni": -23540, "eps": -3.9, "ocf": -4010, "capex": 9010.45, "fcf": -13020, "buy": null, "div": 0.0, "gm_pct": 23.71, "opm_pct": -12.91, "nim_pct": -13.14, "yoy_rev": 56, "tag_zh": "零售+科技重投入周期，新业务年亏 384 亿换取规模", "hl_zh": "全年营收暴涨 56.0% 至 1,791.3 亿元，年度交易用户达 6.9 亿；但社区团购全国建仓配网络叠加反垄断罚款，导致新业务经营亏损 383.9 亿元，集团经调整净亏损 155.7 亿元，研发投入大增至 166.8 亿元。", "clc": 136650, "newBiz": 42480, "seg1": 136650, "seg2": 42480}, {"id": "FY2022", "fy": 2022, "short": "FY22", "is_ttm": false, "end": "2022-12-31", "rev": 219960, "cos": 158210, "gm": 61750, "rd": 20740, "sga": 49516.92, "op_inc": -5820, "ni": -6690, "eps": -1.09, "ocf": 11410, "capex": 5731.3, "fcf": 5680, "buy": null, "div": 0.0, "gm_pct": 28.07, "opm_pct": -2.65, "nim_pct": -3.04, "yoy_rev": 22.8, "tag_zh": "架构重组与降本增效，经调整净利重回正轨", "hl_zh": "2022年营收突破两千亿达 2,200.0 亿元（+22.8%）。Q2起将美团闪购并入「核心本地商业」，新业务聚焦降本减亏，毛利率修复 4.4pct 至 28.1%，经调整净利转正至 28.3 亿元，自由现金流转正至 56.8 亿元。", "clc": 160760, "newBiz": 59200, "seg1": 160760, "seg2": 59200}, {"id": "FY2023", "fy": 2023, "short": "FY23", "is_ttm": false, "end": "2023-12-31", "rev": 276750, "cos": 179560, "gm": 97190, "rd": 21200, "sga": 67989.07, "op_inc": 13420, "ni": 13860, "eps": 2.11, "ocf": 40520, "capex": 6879.55, "fcf": 33640, "buy": null, "div": 0.0, "gm_pct": 35.12, "opm_pct": 4.85, "nim_pct": 5.01, "yoy_rev": 25.8, "tag_zh": "线下消费全面复苏，盈利能力与现金流大幅跃升", "hl_zh": "2023年营收 2,767.5 亿元（+25.8%），毛利率跃升至 35.1%，核心本地商业经营溢利达 387.0 亿元，新业务亏损收窄至 201.7 亿元；经调整净利激增至 232.5 亿元，经营现金流高达 405.2 亿元。", "clc": 206910, "newBiz": 69840, "seg1": 206910, "seg2": 69840}, {"id": "FY2024", "fy": 2024, "short": "FY24", "is_ttm": false, "end": "2024-12-31", "rev": 337590, "cos": 207800, "gm": 129790, "rd": 21050, "sga": 74704.44, "op_inc": 36840, "ni": 35810, "eps": 5.66, "ocf": 57150, "capex": 10999.49, "fcf": 46150, "buy": 26089.62, "div": 0.0, "gm_pct": 38.45, "opm_pct": 10.91, "nim_pct": 10.61, "yoy_rev": 22, "tag_zh": "十年盈利巅峰：营收 3,376 亿，经调净利 438 亿", "hl_zh": "FY2024 为美团过去十年财务表现巅峰：总营收 3,375.9 亿元（+22.0%），毛利率高达 38.4%；核心本地商业经营溢利 524.2 亿元，新业务亏损大幅收窄至 72.7 亿元，经调整净利 437.7 亿元，自由现金流 461.5 亿元。", "clc": 250250, "newBiz": 87340, "seg1": 250250, "seg2": 87340}, {"id": "FY2025", "fy": 2025, "short": "FY25", "is_ttm": false, "end": "2025-12-31", "rev": 364850, "cos": 253840, "gm": 111010, "rd": 23900, "sga": 114850.47, "op_inc": -25040, "ni": -23350, "eps": -3.92, "ocf": -13820, "capex": 13270.71, "fcf": -27090, "buy": 364.84, "div": 0.0, "gm_pct": 30.43, "opm_pct": -6.86, "nim_pct": -6.4, "yoy_rev": 8.1, "tag_zh": "外卖补贴大战冲击利润表，海外与 AI 持续重仓", "hl_zh": "2025年下半年外卖与即时零售行业爆发激烈补贴大战，叠加 Keeta 出海扩张与 LongCat AI 研发投入，全年营收增 8.1% 至 3,648.5 亿元，但核心本地商业罕见录得 69 亿经营亏损，集团经调整净亏损 186.5 亿元（GAAP 净亏损 233.5 亿元）。", "clc": 260830, "newBiz": 104030, "seg1": 260830, "seg2": 104030}, {"id": "FY2026", "fy": 2026, "short": "FY26", "is_ttm": false, "end": "2026-09-30", "rev": 311240, "cos": 214840, "gm": 96400, "rd": 22100, "sga": 84202.43, "op_inc": -1040, "ni": -2600, "eps": null, "ocf": 1500, "capex": 6584.45, "fcf": -9800, "buy": null, "div": 0.0, "gm_pct": 30.97, "opm_pct": -0.33, "nim_pct": -0.84, "yoy_rev": 14.11, "tag_zh": "前三季营收 3,112 亿，Q2–Q3 连续盈利确认行业拐点", "hl_zh": "2026年前三季度（Q1–Q3）累计营收 3,112.4 亿元（LTM 达 4,033.3 亿元）。经历 Q1 收窄亏损后，Q2 与 Q3 连续实现 GAAP 与经调整双盈利；Q3 单季营收 1,155.6 亿元创历史新高，核心商业利润 57.0 亿元，新业务亏损率收窄至 3.5%。", "clc": 210560, "newBiz": 100680, "seg1": 210560, "seg2": 100680}]};
 </script>
-<script src="../assets/mui-monograph-engine.js"></script>
+<script src="../assets/apple-monograph-engine.js"></script>
 </body>
 </html>

@@ -1,434 +1,494 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-mui-color-scheme="light" data-theme="light">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>强生 (JNJ) 十年财报全景深度研究 · FY17–FY26 | 王安安研究</title>
   <meta name="description" content="强生 (JNJ) FY17Q1 — FY26Q3 全量财报全景深度分析与复利模型" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007aff'/%3E%3Cpath d='M9 22V10h3.5l3.5 7 3.5-7H23v12h-2.8v-7.4L17 21h-2l-3.2-6.4V22H9z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../assets/site-header.css" />
-  <link rel="stylesheet" href="../assets/report-sidebar.css" />
-  <link rel="stylesheet" href="../assets/mui-monograph.css" />
+  <link rel="stylesheet" href="../assets/apple-monograph.css" />
   <script src="../assets/reports-catalog.js"></script>
 </head>
 <body>
-<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
 
 <header id="anan-site-header" class="mui-appbar" data-page-type="report"></header>
 <script src="../assets/site-header.js"></script>
 
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-<div class="docs-shell">
-  <aside class="mui-sidebar" id="muiSidebar" aria-label="研报导航侧边栏">
-    <div class="sidebar-series-card">
-      <div class="co-side-nav" id="companySubfolderHub"></div>
-    </div>
-
-    <div class="sidebar-card">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <div class="sidebar-title">JNJ 强生</div>
-        <span class="era-tag" style="font-size:10.5px; padding:2px 8px;">SEC 核验</span>
+<div class="apple-shell">
+  <!-- Wide-viewport Liquid Glass Sidebar (macOS >= 900px, collapsible, <= 2 levels) -->
+  <aside class="apple-sidebar glass" id="muiSidebar" aria-label="强生财报专论导航">
+    <div class="sb-identity">
+      <div class="sb-company">
+        <span>强生</span>
+        <span class="sb-ticker-tag">NYSE: JNJ</span>
       </div>
-      <div class="sidebar-sub">FY17–FY26 · 39 期财报全景研究台</div>
-      <div class="sidebar-kpis">
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">10年累计营收</span><span class="sidebar-kpi-v">$854.34B</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 毛利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-primary-main);">67.6%</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 营利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-secondary-main);">26.7%</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">巴菲特 24 条核查</span><span class="sidebar-kpi-v" id="sideWbCount">22 / 24</span></div>
+      <div class="sb-subtitle">FY17–FY26 · 39 期财报全景研究台</div>
+      <div class="sb-metrics">
+        <div class="sb-metric-row"><span class="sb-metric-k">10年累计营收</span><span class="sb-metric-v">$854.34B</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">FY26 毛利率</span><span class="sb-metric-v is-accent">67.6%</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">FY26 营利率</span><span class="sb-metric-v is-pos">26.7%</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">巴菲特 24 条</span><span class="sb-metric-v" id="sideWbCount">22 / 24</span></div>
       </div>
     </div>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">章节目录 · ON THIS PAGE</div>
-      <ul class="side-nav-list" id="sideNavList">
-        <li><button class="side-nav-btn active" onclick="jumpTo('sec-00', this)" type="button"><span class="side-nav-idx">00</span>核心摘要与审计总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-01', this)" type="button"><span class="side-nav-idx">01</span>营收盈利曲线与桑基图</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-02', this)" type="button"><span class="side-nav-idx">02</span>五维质量评分与支柱</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-03', this)" type="button"><span class="side-nav-idx">03</span>多年年度财报总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-04', this)" type="button"><span class="side-nav-idx">04</span>复利推演与多空博弈</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-05', this)" type="button"><span class="side-nav-idx">05</span>十年四纪元演进史</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-06', this)" type="button"><span class="side-nav-idx">06</span>巴菲特 24 条核查清单</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-07', this)" type="button"><span class="side-nav-idx">07</span>官方原始财报索引</button></li>
+    <nav aria-label="章节导航">
+      <div class="sb-section-head"><span>专论章节</span><span>8 节</span></div>
+      <ul class="sb-nav" id="sideNavList">
+        <li>
+          <button class="side-nav-btn active" data-sec="sec-00" aria-current="location" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>核心摘要与审计总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-01" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+            <span>盈利曲线与桑基图</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-02" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>五维质量评分与支柱</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-03" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+            <span>十年与 39 季财报总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-04" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+            <span>复利推演与多空博弈</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-05" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span>四纪元与案例复盘</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-06" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>巴菲特 24 条核查清单</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-07" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span>SEC EDGAR 原件索引</span>
+          </button>
+        </li>
       </ul>
-    </div>
+    </nav>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">外观与导出 · TOOLS</div>
-      <div class="side-theme-group" id="sideThemeGroup">
-        <button class="side-theme-opt active" data-theme-set="light" type="button">☀ 浅色</button>
-        <button class="side-theme-opt" data-theme-set="dark" type="button">☾ 深色</button>
-      </div>
-      <div class="side-tool-grid">
-        <button class="side-tool-btn" id="sideBtnPrint" type="button">打印 / PDF</button>
-        <button class="side-tool-btn" id="sideBtnBrief" type="button">导出摘要</button>
-      </div>
+    <div class="sb-series">
+      <div class="co-side-nav" id="companySubfolderHub"></div>
     </div>
   </aside>
 
-  <main class="page-shell">
-    <!-- Chapter 00: Unified Hero Module (Masthead + Hero 7:5 + Audited Ledger) -->
-    <section class="section hero-module" id="sec-00">
-      <div class="masthead">
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-primary">NYSE: JNJ</span>
-          <span class="masthead-chip masthead-chip-neutral">期刊专论双栏研究台</span>
-          <span class="masthead-chip masthead-chip-success">官方全量财报审计</span>
-        </div>
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-period"><span class="masthead-chip-label">周期</span>FY17Q1 — FY26Q3</span>
-          <span class="masthead-chip masthead-chip-neutral">39 期 · 10 年度视角</span>
-          <button class="btn-text" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景</button>
-        </div>
+  <main class="apple-main">
+    <!-- Functional Layer: Sticky Liquid Glass Toolbar -->
+    <div class="apple-toolbar glass" role="toolbar" aria-label="专论工具栏">
+      <div class="toolbar-left">
+        <button class="btn btn-icon" id="btnToggleSidebar" type="button" aria-label="展开或收起侧边栏" aria-expanded="true" title="展开或收起侧边栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <span class="toolbar-status" id="toolbarPeriodStatus">十年全景 · FY17–FY26</span>
+        <button class="btn btn-plain btn-sm" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景总账</button>
       </div>
+      <div class="toolbar-right">
+        <button class="btn btn-tinted btn-sm" id="btnPrint" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>打印 / PDF</span>
+        </button>
+        <button class="btn btn-prominent btn-sm" id="btnOpenBrief" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>导出晨报</span>
+        </button>
+      </div>
+    </div>
 
+    <!-- Section 0: Executive Summary & Inset Grouped Audited Ledger -->
+    <section class="section" id="sec-00">
       <div class="hero-grid">
-        <div class="card">
-          <div class="eyebrow">
-            <span>MONOGRAPH · JNJ</span>
-            <span class="era-tag" id="heroEraTag">跨周期四纪元 · FY17–FY26</span>
-            <span id="heroEndDate">39 期全量审计 · 截止 2026-09-27</span>
+        <article class="surface">
+          <div class="hero-eyebrow">
+            <span class="hero-tag" id="heroEraTag">跨周期四纪元 · FY17–FY26</span>
+            <span class="hero-date" id="heroEndDate">39 期全量审计 · 截止 2026-09-27</span>
           </div>
           <h1 class="hero-title" id="heroTitle">强生 Johnson &amp; Johnson (NYSE: JNJ) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）</h1>
           <p class="hero-prose" id="heroProse">FY2017 至 FY2026 共 39 期全量财报穿透显示：强生（JNJ）年度总营收由 $76.45B 演进至 $74.77B（0.98×），最新财期综合毛利率 67.6%、营业利润率 26.7%、归母净利润 $10.98B。</p>
-          <div class="thesis-inline">
-            <div class="thesis-head">核心投资论点 · THREE COMPOUNDING ENGINES</div>
-          <div class="thesis-item">
-            <div class="thesis-idx">01</div>
-            <div><strong>10 年营收跨周期复利：</strong>由 FY2017 的 $76.45B 演进至 FY2026 的 $74.77B（-0.25% CAGR），累计创收 $854.34B。</div>
+          <div class="thesis-list">
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </span>
+              <div><strong>10 年营收跨周期复利：</strong>由 FY2017 的 $76.45B 演进至 FY2026 的 $74.77B（-0.25% CAGR），累计创收 $854.34B。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+              </span>
+              <div><strong>医疗科技 (MedTech)结构驱动：</strong>最新财期贡献 $26.20B，综合毛利率 67.56%、营业利润率 26.66%。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/></svg>
+              </span>
+              <div><strong>现金流与股东复利回报：</strong>最新归母净利 $10.98B，自由现金流 $15.12B，累计净利 $152.52B。</div>
+            </div>
           </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">02</div>
-            <div><strong>医疗科技 (MedTech)结构驱动：</strong>最新财期贡献 $26.20B，综合毛利率 67.56%、营业利润率 26.66%。</div>
-          </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">03</div>
-            <div><strong>现金流与股东复利回报：</strong>最新归母净利 $10.98B，自由现金流 $15.12B，累计净利 $152.52B。</div>
-          </div>
-          </div>
-        </div>
+        </article>
 
-        <div class="ledger-card">
-          <div class="ledger-head">
-            <span id="ledgerHeadLeft">AUDITED LEDGER</span>
-            <span id="ledgerHeadRight">FY17–FY26 (39Q)</span>
+        <div class="list" aria-label="核心审计总账">
+          <div class="list-head">
+            <span class="list-head-title" id="ledgerHeadLeft">审计总账 · Audited Ledger</span>
+            <span class="list-head-meta" id="ledgerHeadRight">FY17–FY26 (39Q)</span>
           </div>
           <div id="ledgerBody"></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 01: Revenue & Margin Trajectory + 4 Breakdowns + Sankey -->
+    <!-- Section 1: Interactive Financial Charts, Breakdowns & 5-Stage Sankey -->
     <section class="section" id="sec-01">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">01</span>
-          <h2 class="sec-title">39 期营收结构与盈利跃迁曲线</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">营收盈利曲线与利润流向</h2>
+          <p class="sec-sub">覆盖 FY17–FY26 共 10 个财年、39 个完整季度，点击任意周期实时穿透利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击柱体或曲线节点即可切换该财期全景明细</div>
+        <span class="sec-meta">SEC EDGAR · Form 10-K / 10-Q</span>
       </div>
 
-      <div class="card" style="margin-bottom:16px;">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title" id="ch1Title">营收结构与盈利曲线</h3>
-            <div class="chart-note" id="ch1Note">悬停或点击节点切换财期</div>
+      <div class="period-nav" id="monographPeriodStrip"></div>
+
+      <div class="surface">
+        <div class="chart-controls">
+          <div class="segmented" id="ch1GranGroup" role="group" aria-label="时间粒度">
+            <button class="seg-btn active" data-gran="annual" aria-pressed="true" type="button">10 年年度</button>
+            <button class="seg-btn" data-gran="q-recent" aria-pressed="false" type="button">近 20 季 (FY21–FY26)</button>
+            <button class="seg-btn" data-gran="q-early" aria-pressed="false" type="button">前 20 季 (FY17–FY21)</button>
           </div>
-          <div class="chart-controls">
-            <div class="tab-group" id="ch1GranGroup" role="tablist" aria-label="图表周期切换">
-              <button class="tab-btn active" data-gran="annual" type="button">年度 (10期)</button>
-              <button class="tab-btn" data-gran="q-recent" type="button">近20季</button>
-              <button class="tab-btn" data-gran="q-early" type="button">前20季</button>
-            </div>
-            <div class="tab-group">
-              <button class="tab-btn" id="ch1TabRev" type="button">营收结构（创新制药 (IM) vs 医疗科技 (MedTech)）</button>
-              <button class="tab-btn active" id="ch1TabMargin" type="button">盈利曲线（毛利 / 营利 / 净利率）</button>
-            </div>
+          <div class="segmented" id="ch1ViewGroup" role="tablist" aria-label="指标视图">
+            <button class="seg-btn active" data-view="margin" role="tab" aria-selected="true" type="button">三率趋势</button>
+            <button class="seg-btn" data-view="rev" role="tab" aria-selected="false" type="button">营收结构</button>
+            <button class="seg-btn" data-view="cash" role="tab" aria-selected="false" type="button">现金流与回报</button>
           </div>
         </div>
-        <div class="mobile-scroll-hint">← 左右滑动查看完整图表 · 点击节点切换财期 →</div>
-        <div class="svg-box" id="ch1Chart"></div>
+        <h3 class="card-title" id="ch1Title" style="margin-bottom:10px;">FY2017 – FY2026 年度毛利率、营业利润率与净利率走势 (%)</h3>
+        <div id="ch1Chart"></div>
+        <div class="chart-footnote" id="ch1Note"></div>
       </div>
 
-      <div class="breakdowns-grid" id="ch1Breakdowns">
-        <div class="card" id="bdPnl"></div>
-        <div class="card" id="bdProducts"></div>
-        <div class="card" id="bdRegions"></div>
-        <div class="card" id="bdCash"></div>
+      <div class="bd-grid">
+        <div class="bd-card" id="bdPnl"></div>
+        <div class="bd-card" id="bdProducts"></div>
+        <div class="bd-card" id="bdRegions"></div>
+        <div class="bd-card" id="bdCash"></div>
       </div>
 
-      <!-- Full-Width 5-Stage Income Statement Sankey Dashboard -->
-      <div class="sankey-panel" style="margin-top:16px;">
-        <div class="sankey-panel-hd">
-          <h2 class="sankey-panel-title" id="sankeyTitle">收入细分与利润流向拆解</h2>
-          <span class="sankey-panel-hint">悬停流向或节点聚焦高亮并查看拆解 · 点击锁定底部焦点</span>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title" id="sankeyTitle">收入细分与利润流向（FY2026）</h3>
+          <span class="card-caption" id="sankeyBadges"></span>
         </div>
-        <div class="sankey-panel-body">
-          <div class="sankey-legend-bar">
-            <div class="sankey-legend">
-              <span class="legend-item"><span class="legend-dot" style="background:#1976d2;"></span>收入来源</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#00897b;"></span>毛利 / 营业 / 归母净利润</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#d32f2f;"></span>成本、费用与税项</span>
-            </div>
-            <span class="rev-pill" id="sankeyRevPill">总营收</span>
-          </div>
-          <div class="mobile-scroll-hint">← 左右滑动查看 5 阶段利润流向 · 点击节点查看拆解 →</div>
-          <div class="svg-box" id="sankeyContainer"></div>
-        </div>
-        <div class="sankey-panel-ft">
-          <div id="sankeyHint">悬停任意节点查看细分流向拆解。</div>
-          <div class="sankey-ft-meta" id="sankeyBadges"></div>
-        </div>
+        <div class="sankey-wrap" id="sankeyContainer"></div>
+        <div class="sankey-hint" id="sankeyHint"></div>
       </div>
     </section>
 
-    <!-- Chapter 02: Five-Dimension Rating, Filterable Sub-Scores, Pillars & Radar -->
+    <!-- Section 2: 5-Dimension Quality Rating, Radar & 4 Pillars -->
     <section class="section" id="sec-02">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">02</span>
-          <h2 class="sec-title">五维质量评分、分项明细筛选与四大复利支柱</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">五维商业质量评级与四大支柱</h2>
+          <p class="sec-sub">从盈利、生态、现金转化、资本纪律与风险敞口五个维度衡量跨周期复利质地。</p>
         </div>
-        <div class="filter-pills" id="subscoreFilters">
-          <button class="pill-btn active" data-sf="all" type="button">全部 6 项</button>
-          <button class="pill-btn" data-sf="A" type="button">仅看 A 级优势</button>
-          <button class="pill-btn" data-sf="BC" type="button">关注 B / C 风险项</button>
+        <div class="segmented" id="subscoreFilters" role="group" aria-label="评级筛选">
+          <button class="seg-btn active" data-sf="all" aria-pressed="true" type="button">全部指标</button>
+          <button class="seg-btn" data-sf="A" aria-pressed="false" type="button">仅 A 级强项</button>
+          <button class="seg-btn" data-sf="BC" aria-pressed="false" type="button">B / C 级跟踪</button>
         </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="grade-summary-box">
+      <div class="rating-grid">
+        <div class="surface">
+          <div class="grade-banner">
+            <div class="grade-ring" aria-label="综合评级 A">A</div>
             <div>
-              <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--color-muted);">JNJ 跨周期基本面综合评级 · 最新财年基准</div>
-              <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
-                <span class="grade-big">A</span>
-                <span class="delta-pos" style="font-size:12.5px;">▲ 优质核心资产 · 盈利能力稳健</span>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h3 class="card-title">综合商业质量评级</h3>
+                <span class="sig-pos">▲ 优质核心资产 · 盈利能力稳健</span>
               </div>
+              <div class="grade-summary">基于 FY2017–FY2026 真实审计财报量化评分：营收 9 年复合增速 -0.2%，最新毛利率 67.6%、营业利润率 26.7%，综合质量评级 A。</div>
             </div>
-            <div style="font-size:12.5px; color:var(--color-muted); max-width:340px;">基于 FY2017–FY2026 真实审计财报量化评分：营收 9 年复合增速 -0.2%，最新毛利率 67.6%、营业利润率 26.7%，综合质量评级 A。</div>
           </div>
-          <div class="table-wrap" style="max-height:none;">
-            <table class="ed-table" id="subscoreTable"></table>
+          <div class="table-wrap">
+            <table class="apple-table" id="subscoreTable"></table>
           </div>
         </div>
 
-        <div class="card">
-          <div class="chart-header" style="margin-bottom:6px;">
-            <div>
-              <h3 class="chart-title">五维商业质量演进雷达</h3>
-              <div class="chart-note">MUI 蓝 FY26 · 翡翠青 FY22 · 灰蓝 FY17</div>
-            </div>
+        <div class="surface">
+          <div class="card-header">
+            <h3 class="card-title">五维质量形态演进</h3>
+            <span class="card-caption">FY17 · FY22 · FY26</span>
           </div>
-          <div class="svg-box" id="radarChart"></div>
-          <div class="card-muted" style="margin-top:10px; font-size:12.5px; color:var(--color-muted); line-height:1.58;"><strong>跨周期形态演进：</strong>对比 FY17、FY22 与 FY26 五维经营剖面，直观追踪毛利定价权、医疗科技 (MedTech)占比与自由现金流质量的长期变化。</div>
+          <div id="radarChart"></div>
+          <div class="sankey-hint" style="margin-top:12px;">
+            <strong>跨周期形态演进：</strong>对比 FY17、FY22 与 FY26 五维经营剖面，直观追踪毛利定价权、医疗科技 (MedTech)占比与自由现金流质量的长期变化。
+          </div>
         </div>
       </div>
 
-      <div class="pillar-tabs" id="pillarTabs"></div>
-      <div class="pillar-proof" id="pillarProof"></div>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title">四大核心复利支柱</h3>
+          <span class="card-caption">点击切换对应核心论据</span>
+        </div>
+        <div class="pillar-grid" id="pillarTabs"></div>
+        <div class="pillar-proof" id="pillarProof"></div>
+      </div>
     </section>
 
-    <!-- Chapter 03: Annual Table -->
+    <!-- Section 3: Sortable macOS Annual / Quarterly / Cash Flow Financial Ledger -->
     <section class="section" id="sec-03">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">03</span>
-          <h2 class="sec-title">跨周期年度财报总账</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">十年与 39 季财报总账</h2>
+          <p class="sec-sub">支持点击表头排序与 CSV 导出；点击任意财年或财季行，立即联动切换全页视角。</p>
         </div>
-        <div class="sec-sub">点击任意行同步切换全页财期视角</div>
       </div>
 
-      <div class="card">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title">FY17Q1 — FY26Q3 年度汇总总账</h3>
-            <div class="chart-note">单位：$B / M · 全部数据核验自官方原始财报披露</div>
+      <div class="surface-flush">
+        <div class="list-head" style="flex-wrap:wrap; gap:10px;">
+          <div class="segmented" id="ch3TabGroup" role="tablist" aria-label="财务报表视图">
+            <button class="seg-btn active" data-ch3tab="annual" role="tab" aria-selected="true" type="button">年度利润表 (10Y)</button>
+            <button class="seg-btn" data-ch3tab="quarterly" role="tab" aria-selected="false" type="button">季度明细 (39Q)</button>
+            <button class="seg-btn" data-ch3tab="cashflow" role="tab" aria-selected="false" type="button">现金流与资本配置</button>
           </div>
-          <button class="btn-outline" id="btnToggleAnnual" type="button">收起年度表</button>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn btn-tinted btn-sm" id="btnExportCsv" type="button">导出 CSV</button>
+            <button class="btn btn-plain btn-sm" id="btnToggleAnnual" type="button">收起报表</button>
+          </div>
         </div>
-        <div class="table-wrap" id="annualTableWrap" style="max-height:none;">
-          <table class="ed-table clickable" id="annualTable"></table>
+        <div class="table-wrap" id="annualTableWrap">
+          <table class="apple-table" id="annualTable"></table>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 04: Cash Flow, Compounding Simulator & Bull/Risk -->
+    <!-- Section 4: Buyback Compounding Simulator & Bull vs Risk -->
     <section class="section" id="sec-04">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">04</span>
-          <h2 class="sec-title">现金流引擎、长期复利模拟与多空博弈</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">复利推演与多空博弈</h2>
+          <p class="sec-sub">累计营收 $854.34B · 最新 FCF $15.12B</p>
         </div>
-        <div class="sec-sub">累计营收 $854.34B · 最新 FCF $15.12B</div>
+        <div class="segmented" id="simPresets" role="group" aria-label="情景预设">
+          <button class="seg-btn" data-preset="cons" aria-pressed="false" type="button">保守 4.0%</button>
+          <button class="seg-btn active" data-preset="base" aria-pressed="true" type="button">基准 5.0%</button>
+          <button class="seg-btn" data-preset="bull" aria-pressed="false" type="button">乐观 6.8%</button>
+        </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="chart-header">
-            <div>
-              <h3 class="chart-title">盈利与资本回报复利推演曲线</h3>
-              <div class="chart-note">实线（MUI 蓝）= 含回购/派息再投资增益 (+2%/年) · 虚线（翡翠青）= 仅净利润内生</div>
+      <div class="surface">
+        <div class="sim-grid">
+          <div class="sim-ctrl-group">
+            <div class="slider-row">
+              <div class="slider-head"><span>初始投入本金</span><strong id="lblPrincipal">$100,000</strong></div>
+              <input class="apple-range" id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" aria-label="初始投入本金" />
             </div>
-            <div class="tab-group" id="simPresets">
-              <button class="tab-btn" data-preset="cons" type="button">保守 4%</button>
-              <button class="tab-btn active" data-preset="base" type="button">基准 5%</button>
-              <button class="tab-btn" data-preset="bull" type="button">乐观 6.8%</button>
+            <div class="slider-row">
+              <div class="slider-head"><span>长期持有年限</span><strong id="lblYears">10 年</strong></div>
+              <input class="apple-range" id="rngYears" type="range" min="3" max="20" step="1" value="10" aria-label="长期持有年限" />
             </div>
-          </div>
-          <div class="svg-box" id="simChart"></div>
-          <div class="sim-kpis" id="simKpis"></div>
-        </div>
-
-        <div class="card">
-          <h3 class="bd-title">参数控制台 <span>交互推演</span></h3>
-          <div class="sim-controls">
-            <div class="slider-group">
-              <label>初始投入本金 <span id="lblPrincipal">$100,000</span></label>
-              <input id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" />
+            <div class="slider-row">
+              <div class="slider-head"><span>内生净利润年化增速 (CAGR)</span><strong id="lblCagr">5.0%</strong></div>
+              <input class="apple-range" id="rngCagr" type="range" min="3" max="20" step="0.5" value="5" aria-label="内生净利润年化增速" />
             </div>
-            <div class="slider-group">
-              <label>复利持有年限 <span id="lblYears">10 年</span></label>
-              <input id="rngYears" type="range" min="3" max="20" step="1" value="10" />
-            </div>
-            <div class="slider-group">
-              <label>净利润年化增速 (CAGR) <span id="lblCagr">5%</span></label>
-              <input id="rngCagr" type="range" min="4" max="24" step="0.5" value="5" />
-            </div>
-            <label style="display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--color-ink); cursor:pointer;">
-              <input id="chkBoost" type="checkbox" checked style="accent-color:var(--color-accent); width:14px; height:14px;" />
-              叠加年均 2% 回购注销 / 股息再投资增益
+            <label class="switch-row" for="chkBoost">
+              <span>叠加回购缩股增厚（+2.0%/年）</span>
+              <input class="switch" id="chkBoost" type="checkbox" checked />
             </label>
-            <div class="card-muted" style="font-size:12px; color:var(--color-muted); line-height:1.58;"><strong>历史锚点：</strong>FY2017 至 FY2026 营收复合增速 <strong>-0.25%</strong>，最新营业利润率 <strong>26.7%</strong>。</div>
+            <div class="sankey-hint" style="margin-top:0;">
+              <strong>历史锚点：</strong>FY2017 至 FY2026 营收复合增速 <strong>-0.25%</strong>，最新营业利润率 <strong>26.7%</strong>。
+            </div>
+          </div>
+
+          <div>
+            <div id="simChart"></div>
+            <div class="sim-kpis" id="simKpis"></div>
           </div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-pos);">多头核心论点 · BULL CASE <span>护城河与期权</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 长期复利增长</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">-0.25% 跨周期 CAGR</span></div>
-        <div class="kv-row"><span class="kv-k">02 · 医疗科技 (MedTech)</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新贡献 $26.20B</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 盈利能力壁垒</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">GM 67.6% · OpM 26.7%</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 现金流底盘</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新 FCF $15.12B</span></div>
+      <div class="bull-risk-grid">
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">多头核心看点</span>
+            <span class="sig-pos">▲ 复利驱动</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">长期复利增长</span><span class="list-row-secondary">-0.25% 跨周期 CAGR</span></div>
+          <div class="list-row"><span class="list-row-primary">医疗科技 (MedTech)</span><span class="list-row-secondary">最新贡献 $26.20B</span></div>
+          <div class="list-row"><span class="list-row-primary">盈利能力壁垒</span><span class="list-row-secondary">GM 67.6% · OpM 26.7%</span></div>
+          <div class="list-row"><span class="list-row-primary">现金流底盘</span><span class="list-row-secondary">最新 FCF $15.12B</span></div>
         </div>
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-neg);">关键风险监控 · CRITICAL RISKS <span>下行因子</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 行业与需求周期</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">宏观景气与库存波动</span></div>
-        <div class="kv-row"><span class="kv-k">02 · 竞争格局演进</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">份额争夺与定价权考验</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 资本开支与投入</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">阶段性压制 FCF 转化</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 估值安全边际</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">防范高预期倍数回撤</span></div>
+
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">关键风险跟踪</span>
+            <span class="sig-neg">▼ 风险敞口</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">行业与需求周期</span><span class="list-row-secondary">宏观景气与库存波动</span></div>
+          <div class="list-row"><span class="list-row-primary">竞争格局演进</span><span class="list-row-secondary">份额争夺与定价权考验</span></div>
+          <div class="list-row"><span class="list-row-primary">资本开支与投入</span><span class="list-row-secondary">阶段性压制 FCF 转化</span></div>
+          <div class="list-row"><span class="list-row-primary">估值安全边际</span><span class="list-row-secondary">防范高预期倍数回撤</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 05: 4 Eras & 2 Case Studies -->
+    <!-- Section 5: Historical Eras & Case Studies -->
     <section class="section" id="sec-05">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">05</span>
-          <h2 class="sec-title">十年四纪元演进与两大财务案例深度复盘</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">四纪元与案例复盘</h2>
+          <p class="sec-sub">点击任一纪元卡片，直接跳转至该时代标志性财季查看完整利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击纪元卡片跳转标志性财期</div>
       </div>
 
-      <div class="grid-4" style="margin-bottom:16px;" id="eraCards"></div>
+      <div class="era-grid" id="eraCards"></div>
 
-      <div class="grid-2">
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 01</span><span>PROFITABILITY PEAK</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">经营巅峰检验：FY2025 盈利质量与规模跃迁</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>营收与利润峰值：</strong>FY2025 录得总营收 <strong>$94.19B</strong>，营业利润 <strong>$25.60B</strong>（营利率 27.2%），归母净利润 <strong>$26.80B</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（$25.40B）。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">跨周期验证：对比起点 FY2017（营收 $76.45B），核心盈利中枢完成系统性抬升。</div>
-      </div>
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 02</span><span>MARGIN &amp; CASH DISCIPLINE</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">利润率护城河与现金流转化：FY23Q2 结构复盘</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>利润率标杆：</strong>FY23Q2 录得周期高点毛利率 <strong>70.0%</strong>；最新财期 FY2026 核心引擎 医疗科技 (MedTech) 贡献 <strong>$26.20B</strong>，自由现金流 <strong>$15.12B</strong>。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
-      </div>
+      <div class="case-grid">
+        <article class="surface">
+          <div class="case-tag">PROFITABILITY PEAK</div>
+          <h3 class="case-title">经营巅峰检验：FY2025 盈利质量与规模跃迁</h3>
+          <p class="case-body"><strong>营收与利润峰值：</strong>FY2025 录得总营收 <strong>$94.19B</strong>，营业利润 <strong>$25.60B</strong>（营利率 27.2%），归母净利润 <strong>$26.80B</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（$25.40B）。</p>
+          <div class="case-foot">跨周期验证：对比起点 FY2017（营收 $76.45B），核心盈利中枢完成系统性抬升。</div>
+        </article>
+
+        <article class="surface">
+          <div class="case-tag">MARGIN &amp; CASH DISCIPLINE</div>
+          <h3 class="case-title">利润率护城河与现金流转化：FY23Q2 结构复盘</h3>
+          <p class="case-body"><strong>利润率标杆：</strong>FY23Q2 录得周期高点毛利率 <strong>70.0%</strong>；最新财期 FY2026 核心引擎 医疗科技 (MedTech) 贡献 <strong>$26.20B</strong>，自由现金流 <strong>$15.12B</strong>。</p>
+          <div class="case-foot">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
+        </article>
       </div>
     </section>
 
-    <!-- Chapter 06: Warren Buffett 24-Point Investment Checklist -->
+    <!-- Section 6: Buffett 24-Point Interactive Checklist -->
     <section class="section" id="sec-06">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">06</span>
-          <h2 class="sec-title">沃伦·巴菲特的投资检查清单（24 条交互核查表）</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">巴菲特 24 条价值核查清单</h2>
+          <p class="sec-sub">强生（JNJ）跨周期基本面核验：优质核心资产 · 盈利能力稳健，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</p>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <a class="btn-outline" href="./buffett_checklist.html" style="display:inline-flex; align-items:center; gap:4px; text-decoration:none;">原版清单 ↗</a>
-          <button class="btn-outline" id="btnCheckReset" type="button">JNJ 预置 (22/24)</button>
-          <button class="btn-outline" id="btnCheckAll" type="button">全部勾选</button>
-          <button class="btn-outline" id="btnCheckClear" type="button">清空勾选</button>
-        </div>
+        <span class="sig-pos" id="wbVerdictChip">22 / 24 已通过 · 2 项警示</span>
       </div>
-      <div class="card">
-        <div class="wb-summary-banner">
-          <div><strong>JNJ 强生 · 巴菲特清单评估：</strong>强生（JNJ）跨周期基本面核验：优质核心资产 · 盈利能力稳健，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</div>
-          <span class="era-tag" id="wbVerdictChip">22 / 24 已通过 · 2 项红旗警示</span>
-        </div>
-        <div class="check-bar-wrap" style="margin-bottom:14px;">
-          <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--color-ink);" id="checkScore">22 / 24 已通过</div>
-          <div class="check-track"><div class="check-fill" id="checkFill" style="width:91.7%;"></div></div>
-        </div>
-        <div class="wb-band-stats">
-          <div class="wb-band-chips" id="wbBandFilters">
-            <button class="pill-btn active" data-band="unchecked" type="button">未勾选</button>
-            <button class="pill-btn" data-band="all" type="button">全部 24 条</button>
-            <button class="pill-btn" data-band="business" type="button">商业模式 (1–9)</button>
-            <button class="pill-btn" data-band="management" type="button">管理层 (10–18)</button>
-            <button class="pill-btn" data-band="financials" type="button">财务状况 (19–24)</button>
-            <button class="pill-btn" data-band="flagged" type="button">红旗警示</button>
+
+      <div class="surface">
+        <div class="wb-summary-bar">
+          <div>
+            <strong style="font-size:1.0625rem;" id="checkScore">22 / 24 已通过</strong>
+            <span class="card-caption" style="margin-left:8px;">点击条目展开巴菲特原意 · 勾选状态自动本地保存</span>
           </div>
-          <div style="font-size:11.5px; color:var(--mui-palette-text-secondary);">点击左侧勾选通过 · 点击 ⚑ 标记红旗 · 点击条目展开巴菲特原意</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-tinted btn-sm" id="btnCheckReset" type="button">恢复预置</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckAll" type="button">全选</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckClear" type="button">清空</button>
+          </div>
         </div>
-        <div id="checkList"></div>
+        <div class="wb-meter"><div class="wb-meter-fill" id="checkFill" style="width:91.7%;"></div></div>
+
+        <div style="margin-top:14px;">
+          <div class="segmented" id="wbBandFilters" role="group" aria-label="核查筛选">
+            <button class="seg-btn active" data-band="unchecked" aria-pressed="true" type="button">仅看未通过/待核</button>
+            <button class="seg-btn" data-band="all" aria-pressed="false" type="button">全部 24 条</button>
+            <button class="seg-btn" data-band="business" aria-pressed="false" type="button">商业模式 (1–9)</button>
+            <button class="seg-btn" data-band="management" aria-pressed="false" type="button">管理层 (10–18)</button>
+            <button class="seg-btn" data-band="financials" aria-pressed="false" type="button">财务质量 (19–24)</button>
+            <button class="seg-btn" data-band="flagged" aria-pressed="false" type="button">红旗警示</button>
+          </div>
+        </div>
       </div>
+
+      <div id="checkList"></div>
     </section>
 
-    <!-- Chapter 07: SEC EDGAR / Official Filings -->
+    <!-- Section 7: Official Filings Index -->
     <section class="section" id="sec-07">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">07</span>
-          <h2 class="sec-title">官方原始财报核验索引与会计口径说明</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">SEC EDGAR 原件索引与会计口径</h2>
+          <p class="sec-sub">直达 强生 (NYSE: JNJ) 共 20 份官方原始财报公告与核验文档。</p>
         </div>
-        <div class="sec-sub">20 份官方原始财报直链</div>
+        <span class="sec-meta">CIK 0000200406</span>
       </div>
-      <div class="card-muted" style="margin-bottom:14px; font-size:12.5px; color:var(--color-muted); line-height:1.64;"><strong>会计口径与核验说明：</strong>会计口径核验 会计口径与数据核验说明： 1）全部 39 个季度（FY2017 Q1 – FY2026 Q3，截至 2026-09-27；因 Q4 2026 尚未结束，FY2026 为 9M 累计）数据采自 Johnson &amp; Johnson (CIK: 0000200406) 向美国 SEC 提交的 Form 10-K、Form 10-Q 与 Form 8-K Exhibit 99.2 原始财报及官方 IR 附表，每一季业务板块与地理区域加总 零误差（$0M 偏差） ；2） Kenvue 分拆口径切换： 强生于 2023 年 8 月完成消费健康（Kenvue）换股分拆，本报告 FY2017–FY2022 保留当年历史三板块申报口径（制药+器械+消费健康），FY2023–FY2026 Q3 全面采用 SEC 持续经营双主业口径（创新制药 Innovat</div>
+
+      <div class="surface methodology-box">
+        <strong>会计口径与核验说明：</strong>会计口径核验 会计口径与数据核验说明： 1）全部 39 个季度（FY2017 Q1 – FY2026 Q3，截至 2026-09-27；因 Q4 2026 尚未结束，FY2026 为 9M 累计）数据采自 Johnson &amp; Johnson (CIK: 0000200406) 向美国 SEC 提交的 Form 10-K、Form 10-Q 与 Form 8-K Exhibit 99.2 原始财报及官方 IR 附表，每一季业务板块与地理区域加总 零误差（$0M 偏差） ；2） Kenvue 分拆口径切换： 强生于 2023 年 8 月完成消费健康（Kenvue）换股分拆，本报告 FY2017–FY2022 保留当年历史三板块申报口径（制药+器械+消费健康），FY2023–FY2026 Q3 全面采用 SEC 持续经营双主业口径（创新制药 Innovat
+      </div>
+
       <div class="sec-grid" id="secGrid"></div>
     </section>
   </main>
 </div>
 
-<!-- Export Markdown Brief Modal -->
-<div class="modal-backdrop" id="exportModal" onclick="if(event.target===this)closeExportDialog()">
-  <div class="modal-dialog">
+<!-- Narrow-viewport Floating Liquid Glass Bottom Tab Bar (iOS < 900px, tab-bars.md) -->
+<nav class="tabbar glass" id="appleTabbar" aria-label="移动端章节导航">
+  <button class="tabbar-item active" data-sec="sec-00" aria-current="location" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>概览</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-01" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+    <span>图表</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-03" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+    <span>总账</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-06" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>核查</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-07" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span>原件</span>
+  </button>
+</nav>
+
+<!-- Apple Sheet Presentation: Export Markdown Brief -->
+<div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+  <div class="modal-sheet">
+    <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="modal-hd">
-      <strong style="font-size:14px;">导出投研晨报摘要（Markdown）</strong>
-      <button class="btn-text" onclick="closeExportDialog()" type="button">关闭</button>
+      <strong id="exportModalTitle" style="font-size:1rem;">导出投研晨报摘要（Markdown）</strong>
+      <button class="btn btn-plain btn-sm" onclick="closeExportDialog()" type="button">完成</button>
     </div>
     <div class="modal-bd">
       <pre class="export-pre" id="exportContent"></pre>
     </div>
     <div class="modal-ft">
-      <button class="btn-outline" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
-      <button class="btn-accent" onclick="copyExport()" type="button">一键复制晨报</button>
+      <button class="btn btn-tinted" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
+      <button class="btn btn-prominent" onclick="copyExport()" type="button">一键复制晨报</button>
     </div>
   </div>
 </div>
 
-<div class="chart-tooltip" id="chartTooltip"></div>
-<div class="sankey-hover-card" id="sankeyHoverCard" aria-hidden="true"></div>
-<div class="toast" id="toast"></div>
+<!-- Functional Layer: Liquid Glass Floating Popovers & Toast -->
+<div class="chart-tooltip glass" id="chartTooltip" role="tooltip"></div>
+<div class="sankey-hover-card glass" id="sankeyHoverCard" aria-hidden="true"></div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 window.MONOGRAPH_CONFIG = {"ticker":"JNJ","exchange":"NYSE: JNJ","companyZh":"强生","companyEn":"Johnson & Johnson","pageTitle":"强生 (JNJ) 十年财报全景深度研究 · FY17–FY26 | 王安安研究","metaDesc":"强生 (JNJ) FY17Q1 — FY26Q3 全量财报全景深度分析与复利模型","sidebarTitle":"JNJ 强生","sidebarSub":"FY17–FY26 · 39 期财报全景研究台","sourceBadge":"SEC 核验","periodLabel":"FY17Q1 — FY26Q3","shortSpan":"FY17–FY26","currencySymbol":"$","epsSymbol":"$","unitLabel":"$B / M","seg1Label":"创新制药 (IM)","seg2Label":"医疗科技 (MedTech)","marginMilestone":70,"bd2Title":"核心业务板块拆解","bd3Title":"地理与渠道结构","sidebarKpis":[{"k":"10年累计营收","v":"$854.34B"},{"k":"FY26 毛利率","v":"67.6%","color":"var(--mui-palette-primary-main)"},{"k":"FY26 营利率","v":"26.7%","color":"var(--mui-palette-secondary-main)"}],"hero":{"eraTag":"跨周期四纪元 · FY17–FY26","endDate":"39 期全量审计 · 截止 2026-09-27","title":"强生 Johnson & Johnson (NYSE: JNJ) 近十年 39 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q3）","prose":"FY2017 至 FY2026 共 39 期全量财报穿透显示：强生（JNJ）年度总营收由 $76.45B 演进至 $74.77B（0.98×），最新财期综合毛利率 67.6%、营业利润率 26.7%、归母净利润 $10.98B。","theses":[{"lead":"10 年营收跨周期复利：","body":"由 FY2017 的 $76.45B 演进至 FY2026 的 $74.77B（-0.25% CAGR），累计创收 $854.34B。"},{"lead":"医疗科技 (MedTech)结构驱动：","body":"最新财期贡献 $26.20B，综合毛利率 67.56%、营业利润率 26.66%。"},{"lead":"现金流与股东复利回报：","body":"最新归母净利 $10.98B，自由现金流 $15.12B，累计净利 $152.52B。"}]},"overviewLedger":[{"label":"跨周期累计总营收 (10Y)","sub":"FY2017 $76.45B → FY2026 $74.77B","val":"$854.34B","delta":"-0.25% CAGR","deltaType":"neg","focal":true},{"label":"最新财期营收 (FY2026)","sub":"医疗科技 (MedTech) $26.20B","val":"$74.77B","delta":"毛利率 67.6%","deltaType":"pos"},{"label":"营业利润与营利率 (FY2026)","sub":"累计归母净利 $152.52B","val":"$19.93B","delta":"OpM 26.7%","deltaType":"pos"},{"label":"归母净利润 (FY2026)","sub":"稀释 EPS $4.50","val":"$10.98B","delta":"NIM 14.7%","deltaType":"pos"},{"label":"自由现金流 (FY2026)","sub":"累计 FCF $186.27B","val":"$15.12B","delta":"转化率 138%","deltaType":"pos"}],"segmentKeys":[{"key":"im","label":"创新制药","color":"#1976d2"},{"key":"mt","label":"医疗科技","color":"#00897b"},{"key":"ch","label":"消费者健康","color":"#64748b"}],"regionKeys":[{"key":"us","label":"美国本土","color":"#1976d2"},{"key":"eur","label":"欧洲","color":"#00897b"},{"key":"apaf","label":"亚太与非洲","color":"#7c3aed"},{"key":"wh","label":"西半球其他","color":"#ef6c00"}],"grade":"A","gradeDelta":"▲ 优质核心资产 · 盈利能力稳健","gradeSummary":"基于 FY2017–FY2026 真实审计财报量化评分：营收 9 年复合增速 -0.2%，最新毛利率 67.6%、营业利润率 26.7%，综合质量评级 A。","subscores":[{"dim":"营收复利","name":"9 年营收 CAGR","val":"-0.2% ($76.45B→$74.77B)","g":"C"},{"dim":"毛利定价","name":"FY2026 综合毛利率","val":"67.56%","g":"A"},{"dim":"经营杠杆","name":"FY2026 营业利润率","val":"26.66% ($19.93B)","g":"A"},{"dim":"归母盈利","name":"FY2026 归母净利率","val":"14.68% ($10.98B)","g":"B"},{"dim":"现金质量","name":"自由现金流 FCF","val":"$15.12B (138% NI)","g":"A"},{"dim":"结构升级","name":"医疗科技 (MedTech)占比","val":"35.0% ($26.20B)","g":"B"}],"radar":{"axes":["毛利定价","结构占比","营业利润率","FCF 质量","净利转化"],"legend":"MUI 蓝 FY26 · 翡翠青 FY22 · 灰蓝 FY17","series":[{"name":"FY17","vals":[77,40,65,81,25],"color":"#64748b","fillOp":0.12,"sw":1.5},{"name":"FY22","vals":[77,33,66,68,60],"color":"#00897b","fillOp":0.15,"sw":2},{"name":"FY26","vals":[78,40,68,74,51],"color":"#0073E6","fillOp":0.22,"sw":2.4}],"noteHtml":"<strong>跨周期形态演进：</strong>对比 FY17、FY22 与 FY26 五维经营剖面，直观追踪毛利定价权、医疗科技 (MedTech)占比与自由现金流质量的长期变化。"},"pillars":[{"k":"01 · 规模与增长引擎","t":"医疗科技 (MedTech)驱动跨周期扩张","m":"$76.45B → $74.77B","body":"<strong>01 · 规模与增长引擎：</strong>跨周期累计创造总营收 $854.34B，由 FY2017 的 $76.45B 增长至 FY2026 的 $74.77B；核心引擎 医疗科技 (MedTech) 最新贡献 $26.20B。"},{"k":"02 · 毛利与定价壁垒","t":"综合毛利率韧性与产品组合升级","m":"66.7% → 67.6%","body":"<strong>02 · 毛利与定价壁垒：</strong>最新财期综合毛利率录得 67.56%（对比起点 FY2017 的 66.72%），印证定价权与成本结构壁垒。"},{"k":"03 · 经营杠杆效率","t":"营业利润率中枢与费用纪律","m":"OpM 26.7% · 净利 $10.98B","body":"<strong>03 · 经营杠杆效率：</strong>最新财期实现营业利润 $19.93B（营业利润率 26.66%），累计归母净利润达 $152.52B。"},{"k":"04 · 现金流与资本配置","t":"自由现金流创造力与股东回报","m":"累计 FCF $186.27B","body":"<strong>04 · 现金流与资本配置：</strong>最新财期自由现金流 $15.12B（累计 $186.27B），持续支撑高回报研发投入、派息与回购复利。"}],"ch4Sub":"累计营收 $854.34B · 最新 FCF $15.12B","simDefaults":{"principal":100000,"years":10,"cagr":5,"boost":true,"boostRate":2},"simPresets":{"cons":4,"base":5,"bull":6.8},"simAnchorHtml":"<strong>历史锚点：</strong>FY2017 至 FY2026 营收复合增速 <strong>-0.25%</strong>，最新营业利润率 <strong>26.7%</strong>。","bullPoints":[{"k":"01 · 长期复利增长","v":"-0.25% 跨周期 CAGR"},{"k":"02 · 医疗科技 (MedTech)","v":"最新贡献 $26.20B"},{"k":"03 · 盈利能力壁垒","v":"GM 67.6% · OpM 26.7%"},{"k":"04 · 现金流底盘","v":"最新 FCF $15.12B"}],"riskPoints":[{"k":"01 · 行业与需求周期","v":"宏观景气与库存波动"},{"k":"02 · 竞争格局演进","v":"份额争夺与定价权考验"},{"k":"03 · 资本开支与投入","v":"阶段性压制 FCF 转化"},{"k":"04 · 估值安全边际","v":"防范高预期倍数回撤"}],"eras":[{"id":"era1","qJump":"FY17Q4","badge":"ERA 1 · FY17–FY19","title":"Actelion 并购与制药崛起","desc":"$30B 收购 Actelion 奠定肺动脉高压护城河，制药板块突破 $40B；消化 $13.6B TCJA 税改一次性冲击后，调整后 EPS 从 $7.30 稳步攀升至 $8.68。","foot":"代表季：FY17Q4 →"},{"id":"era2","qJump":"FY21Q4","badge":"ERA 2 · FY20–FY22","title":"疫情韧性与三板块巅峰","desc":"20Q2 扛过手术停摆，FY21 营收飙升 +13.6% 至 $93.8B；CARVYKTI/TECVAYLI 获批，$16.6B 收购 Abiomed，FY22 调整后 EPS 首破 $10（$10.15）。","foot":"代表季：FY21Q4 →"},{"id":"era3","qJump":"FY23Q3","badge":"ERA 3 · FY23–FY24","title":"分拆 Kenvue 与心血管并购","desc":"2023 年 8 月完成 Kenvue 换股分拆并注销 1.91 亿股，转型纯净“创新药+MedTech”双主业；2024 年 $13.1B 收购 Shockwave，全年研发飙升至 $17.2B。","foot":"代表季：FY23Q3 →"},{"id":"era4","qJump":"FY26Q3","badge":"ERA 4 · FY25–FY26","title":"跨越专利悬崖迈向千亿","desc":"$14.6B 收购 Intra-Cellular，Darzalex/Tremfya/Carvykti 完美对冲 Stelara 专利悬崖；FY26 Q2/Q3 连续突破 $25B 单季，OTTAVA 手术机器人获批，全年指引 $101.2B。","foot":"代表季：FY26Q3 →"}],"cases":[{"tag":"PROFITABILITY PEAK","title":"经营巅峰检验：FY2025 盈利质量与规模跃迁","bodyHtml":"<strong>营收与利润峰值：</strong>FY2025 录得总营收 <strong>$94.19B</strong>，营业利润 <strong>$25.60B</strong>（营利率 27.2%），归母净利润 <strong>$26.80B</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（$25.40B）。","footHtml":"跨周期验证：对比起点 FY2017（营收 $76.45B），核心盈利中枢完成系统性抬升。"},{"tag":"MARGIN & CASH DISCIPLINE","title":"利润率护城河与现金流转化：FY23Q2 结构复盘","bodyHtml":"<strong>利润率标杆：</strong>FY23Q2 录得周期高点毛利率 <strong>70.0%</strong>；最新财期 FY2026 核心引擎 医疗科技 (MedTech) 贡献 <strong>$26.20B</strong>，自由现金流 <strong>$15.12B</strong>。","footHtml":"投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。"}],"wbSummary":"强生（JNJ）跨周期基本面核验：优质核心资产 · 盈利能力稳健，建议结合 24 项定性清单逐项复核护城河与估值安全边际。","wbPresetChecked":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,21,23,24],"wbPresetFlagged":[18,22],"wbNotes":{"2":"最新财期 FY2026 营收 $74.77B，核心引擎 医疗科技 (MedTech) 贡献 $26.20B（占比 35.0%）。","21":"最新财期 OCF $18.85B、FCF $15.12B，跨周期财务底座与现金流转化需结合资本开支节奏审视。","23":"FY2026 综合毛利率 67.56%、营业利润率 26.66%、净利率 14.68%。"},"secMethodologyHtml":"<strong>会计口径与核验说明：</strong>会计口径核验 会计口径与数据核验说明： 1）全部 39 个季度（FY2017 Q1 – FY2026 Q3，截至 2026-09-27；因 Q4 2026 尚未结束，FY2026 为 9M 累计）数据采自 Johnson &amp; Johnson (CIK: 0000200406) 向美国 SEC 提交的 Form 10-K、Form 10-Q 与 Form 8-K Exhibit 99.2 原始财报及官方 IR 附表，每一季业务板块与地理区域加总 零误差（$0M 偏差） ；2） Kenvue 分拆口径切换： 强生于 2023 年 8 月完成消费健康（Kenvue）换股分拆，本报告 FY2017–FY2022 保留当年历史三板块申报口径（制药+器械+消费健康），FY2023–FY2026 Q3 全面采用 SEC 持续经营双主业口径（创新制药 Innovat","secFilings":[{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040626000189/a2026q3exhibit992.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040626000146/a2026q2exhibit992.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040626000076/a2026q1exhibit992.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040626000016/jnj-20251228.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040625000160/a2025q3exhibit992.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040625000038/0000200406-25-000038-index.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040624000013/jnj-20231231.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040623000016/jnj-20230101.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040622000048/jnj-20220403.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040621000036/jnj-20210404.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040621000008/jnj-20210103.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040621000006/a2020q4exhibit991.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040620000010/form10-k20191229.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040620000004/a2019q4exhibit991.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040619000033/a1q10q03-31x19.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040619000009/form10-k20181230.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040618000005/form10-k20171231.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.sec.gov/Archives/edgar/data/200406/000020040617000006/form10-k20170101.htm"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.investor.jnj.com/financials/quarterly-results/default.aspx"},{"form":"IR","period":"JNJ","desc":"SEC / IR ↗","url":"https://www.investor.jnj.com/stock-info/dividend-history/default.aspx"}],"quarters":[{"id":"FY17Q1","fy":2017,"q":1,"end":"2017-04-02","era":"era1","rev":17766,"cos":5374,"gm":12392,"rd":2055,"sga":4779,"op_inc":5558,"ni":4422,"eps":1.61,"ocf":2910,"capex":685,"fcf":2225,"buy":1820,"div":2164,"gm_pct":69.75,"opm_pct":31.28,"nim_pct":24.89,"yoy_rev":null,"tag_zh":"启动 $30B Actelion 并购 · 稳健开局","hl_zh":"Q1 营收 $17.77B（+1.6%），毛利率 69.8%，调整后 EPS $1.83；公司推进 $30B 收购瑞士肺动脉高压龙头 Actelion，为后续心肺管线奠定核心护城河。","im":8245,"mt":6293,"ch":3228,"us":9182,"eur":3980,"apaf":3166,"wh":1438,"seg1":8245,"seg2":6293},{"id":"FY17Q2","fy":2017,"q":2,"end":"2017-07-02","era":"era1","rev":18839,"cos":6143,"gm":12696,"rd":2329,"sga":5321,"op_inc":5046,"ni":3827,"eps":1.4,"ocf":5795,"capex":810,"fcf":4985,"buy":1650,"div":2263,"gm_pct":67.39,"opm_pct":26.78,"nim_pct":20.31,"yoy_rev":null,"tag_zh":"Actelion 正式交割 · 股息连增第 55 年","hl_zh":"6 月 16 日正式完成 $30B 收购 Actelion（引入 Opsumit/Uptravi），单季营收增至 $18.84B（+1.9%），季度股息上调 5.0% 至 $0.84。","im":8635,"mt":6725,"ch":3479,"us":9922,"eur":4180,"apaf":3255,"wh":1482,"seg1":8635,"seg2":6725},{"id":"FY17Q3","fy":2017,"q":3,"end":"2017-10-01","era":"era1","rev":19650,"cos":6802,"gm":12848,"rd":2565,"sga":5585,"op_inc":4698,"ni":3764,"eps":1.37,"ocf":6285,"capex":835,"fcf":5450,"buy":1480,"div":2261,"gm_pct":65.38,"opm_pct":23.91,"nim_pct":19.16,"yoy_rev":null,"tag_zh":"营收破双位数增长 (+10.3%) · Darzalex 放量","hl_zh":"并表 Actelion 叠加 Darzalex、Stelara 与 Imbruvica 放量，单季营收跳涨 +10.3% 至 $19.65B，调整后 EPS 大增 13.1% 至 $1.90。","im":9695,"mt":6600,"ch":3355,"us":10290,"eur":4238,"apaf":3520,"wh":1602,"seg1":9695,"seg2":6600},{"id":"FY17Q4","fy":2017,"q":4,"end":"2017-12-31","era":"era1","rev":20195,"cos":7120,"gm":13075,"rd":3641,"sga":5735,"op_inc":3699,"ni":-10713,"eps":-3.99,"ocf":6066,"capex":949,"fcf":5117,"buy":1408,"div":2255,"gm_pct":64.74,"opm_pct":18.32,"nim_pct":-53.05,"yoy_rev":null,"tag_zh":"TCJA 税改一次性计提 $13.6B · 调整后 EPS $7.30","hl_zh":"营收首破单季 $20B（$20.20B，+11.5%），但受美国 TCJA 税改海外利润回流一次性计提 $13.6B 所得税冲击，GAAP 录得亏损 -$10.71B；全年调整后 EPS 仍稳健增长 8.5% 至 $7.30。","im":9681,"mt":6974,"ch":3540,"us":10469,"eur":4728,"apaf":3479,"wh":1519,"seg1":9681,"seg2":6974},{"id":"FY18Q1","fy":2018,"q":1,"end":"2018-04-01","era":"era1","rev":20009,"cos":6624,"gm":13385,"rd":2401,"sga":5354,"op_inc":5630,"ni":4367,"eps":1.6,"ocf":3609,"capex":792,"fcf":2817,"buy":1150,"div":2251,"gm_pct":66.89,"opm_pct":28.14,"nim_pct":21.83,"yoy_rev":12.6,"tag_zh":"营收飙升 +12.6% · 制药逼近单季百亿","hl_zh":"制药板块借肿瘤与免疫发力实现近 $9.84B 单季体量，总营收同比 +12.6% 至 $20.01B，调整后 EPS $2.06（+12.6%），有效税率随 TCJA 下行。","im":9844,"mt":6767,"ch":3398,"us":9951,"eur":4797,"apaf":3694,"wh":1567,"seg1":9844,"seg2":6767},{"id":"FY18Q2","fy":2018,"q":2,"end":"2018-07-01","era":"era1","rev":20830,"cos":6930,"gm":13900,"rd":2650,"sga":5780,"op_inc":5470,"ni":3954,"eps":1.45,"ocf":6105,"capex":865,"fcf":5240,"buy":1280,"div":2412,"gm_pct":66.73,"opm_pct":26.26,"nim_pct":18.98,"yoy_rev":10.6,"tag_zh":"制药首破单季百亿 ($10.35B) · 股息涨 7.1%","hl_zh":"制药业务历史上首次单季突破 $10B（$10.35B），总营收 $20.83B（+10.6%），调整后净利 $5.72B（Adj EPS $2.10），季度股息上调至 $0.90。","im":10354,"mt":6972,"ch":3504,"us":10640,"eur":4810,"apaf":3840,"wh":1540,"seg1":10354,"seg2":6972},{"id":"FY18Q3","fy":2018,"q":3,"end":"2018-09-30","era":"era1","rev":20348,"cos":6627,"gm":13721,"rd":2525,"sga":5496,"op_inc":5700,"ni":3934,"eps":1.44,"ocf":6246,"capex":912,"fcf":5334,"buy":1650,"div":2415,"gm_pct":67.43,"opm_pct":28.01,"nim_pct":19.33,"yoy_rev":3.6,"tag_zh":"Stelara 与 Darzalex 领跑 · 研发加码","hl_zh":"单季营收 $20.35B（+3.6%），制药连续第二季站稳百亿；Stelara 克罗恩病适应症与 Darzalex 多发性骨髓瘤高速渗透，调整后 EPS $2.05。","im":10346,"mt":6587,"ch":3415,"us":10664,"eur":4416,"apaf":3718,"wh":1550,"seg1":10346,"seg2":6587},{"id":"FY18Q4","fy":2018,"q":4,"end":"2018-12-30","era":"era1","rev":20394,"cos":6910,"gm":13484,"rd":3204,"sga":5910,"op_inc":4370,"ni":3042,"eps":1.12,"ocf":6241,"capex":1101,"fcf":5140,"buy":1788,"div":2416,"gm_pct":66.12,"opm_pct":21.43,"nim_pct":14.92,"yoy_rev":1,"tag_zh":"FY18 营收破 $81.6B · 启动 $5B 回购计划","hl_zh":"全年营收首次突破 $80B 至 $81.58B（+6.7%），制药全年首破 $40B（$40.73B，+12.4%），全年调整后 EPS 大增 12.1% 至 $8.18，宣布 $5B 股票回购计划。","im":10190,"mt":6668,"ch":3536,"us":10629,"eur":4730,"apaf":3579,"wh":1456,"seg1":10190,"seg2":6668},{"id":"FY19Q1","fy":2019,"q":1,"end":"2019-03-31","era":"era1","rev":20021,"cos":6605,"gm":13416,"rd":2861,"sga":5195,"op_inc":5360,"ni":3749,"eps":1.39,"ocf":3538,"capex":720,"fcf":2818,"buy":2150,"div":2401,"gm_pct":67.01,"opm_pct":26.77,"nim_pct":18.73,"yoy_rev":0.1,"tag_zh":"收购 Auris 布局手术机器人 · Spravato 获批","hl_zh":"$3.4B 收购 Auris Health 切入微创手术机器人，FDA 批准抗抑郁鼻喷雾 Spravato；单季营收 $20.02B 持平，调整后 EPS $2.10（+1.9%）。","im":10244,"mt":6459,"ch":3318,"us":10129,"eur":4609,"apaf":3780,"wh":1503,"seg1":10244,"seg2":6459},{"id":"FY19Q2","fy":2019,"q":2,"end":"2019-06-30","era":"era1","rev":20562,"cos":6912,"gm":13650,"rd":2664,"sga":5588,"op_inc":5398,"ni":5607,"eps":2.08,"ocf":5960,"capex":825,"fcf":5135,"buy":1980,"div":2516,"gm_pct":66.38,"opm_pct":26.25,"nim_pct":27.27,"yoy_rev":-1.3,"tag_zh":"出售 ASP 获利推高净利 · Adj EPS $2.58 (+23%)","hl_zh":"出售高级灭菌产品（ASP）业务录得大额一次性收益，推高 GAAP 净利至 $5.61B（$2.08）；剔除汇率与并购后内生运营增长 +3.7%，季度股息上调至 $0.95。","im":10529,"mt":6489,"ch":3544,"us":10403,"eur":4733,"apaf":3971,"wh":1455,"seg1":10529,"seg2":6489},{"id":"FY19Q3","fy":2019,"q":3,"end":"2019-09-29","era":"era1","rev":20729,"cos":6950,"gm":13779,"rd":2602,"sga":5497,"op_inc":5680,"ni":1753,"eps":0.66,"ocf":7568,"capex":880,"fcf":6688,"buy":1420,"div":2501,"gm_pct":66.47,"opm_pct":27.4,"nim_pct":8.46,"yoy_rev":1.9,"tag_zh":"阿片类诉讼和解计提 $4B · 制药运营 +6.4%","hl_zh":"因计提阿片类药物诉讼和解准备金导致单季 GAAP 净利骤降至 $1.75B（$0.66），但基本面极其稳健：制药单季 $10.88B，调整后 EPS $2.12（+3.4%）。","im":10877,"mt":6383,"ch":3469,"us":10791,"eur":4461,"apaf":3989,"wh":1488,"seg1":10877,"seg2":6383},{"id":"FY19Q4","fy":2019,"q":4,"end":"2019-12-29","era":"era1","rev":20747,"cos":7089,"gm":13658,"rd":3233,"sga":5898,"op_inc":4527,"ni":4010,"eps":1.5,"ocf":6350,"capex":1073,"fcf":5277,"buy":1196,"div":2499,"gm_pct":65.83,"opm_pct":21.82,"nim_pct":19.33,"yoy_rev":1.7,"tag_zh":"FY19 研发破 $11.4B · FCF 逼近 $20B","hl_zh":"Stelara 获 FDA 批准溃疡性结肠炎新适应症，全年营收 $82.06B（内生运营 +4.5%），全年研发 $11.36B 创新高，调整后 EPS 增至 $8.68（+6.1%）。","im":10548,"mt":6632,"ch":3567,"us":10777,"eur":4762,"apaf":3773,"wh":1435,"seg1":10548,"seg2":6632},{"id":"FY20Q1","fy":2020,"q":1,"end":"2020-03-29","era":"era2","rev":20691,"cos":7069,"gm":13622,"rd":2580,"sga":5248,"op_inc":5794,"ni":5796,"eps":2.17,"ocf":3357,"capex":688,"fcf":2669,"buy":1120,"div":2496,"gm_pct":65.84,"opm_pct":28,"nim_pct":28.01,"yoy_rev":3.3,"tag_zh":"疫情暴发前稳健 +3.3% · 泰诺囤货潮","hl_zh":"尽管 3 月下旬择期手术开始推迟，制药（$11.13B，+8.7%）与消费健康 OTC 泰诺囤货需求推动总营收逆势增 +3.3% 至 $20.69B，调整后 EPS $2.30（+9.5%）。","im":11134,"mt":5932,"ch":3625,"us":10809,"eur":4861,"apaf":3663,"wh":1358,"seg1":11134,"seg2":5932},{"id":"FY20Q2","fy":2020,"q":2,"end":"2020-06-28","era":"era2","rev":18336,"cos":6542,"gm":11794,"rd":2708,"sga":5012,"op_inc":4074,"ni":3626,"eps":1.36,"ocf":3442,"capex":695,"fcf":2747,"buy":640,"div":2663,"gm_pct":64.32,"opm_pct":22.22,"nim_pct":19.78,"yoy_rev":-10.8,"tag_zh":"疫情手术停摆致器械暴跌 34% · 制药正增长护盘","hl_zh":"全球医院封控导致择期手术大面积停摆，医疗器械单季暴跌 -34% 至 $4.29B；但制药板块仍录得正增长（$10.75B），季度股息逆势突破 $1.01 大关。","im":10752,"mt":4288,"ch":3296,"us":9429,"eur":4029,"apaf":3601,"wh":1277,"seg1":10752,"seg2":4288},{"id":"FY20Q3","fy":2020,"q":3,"end":"2020-09-27","era":"era2","rev":21082,"cos":6988,"gm":14094,"rd":2840,"sga":5410,"op_inc":5844,"ni":3554,"eps":1.33,"ocf":8410,"capex":745,"fcf":7665,"buy":520,"div":2665,"gm_pct":66.85,"opm_pct":27.72,"nim_pct":16.86,"yoy_rev":1.7,"tag_zh":"医疗器械 V 型复苏 · 上调全年指引","hl_zh":"医院手术量快速回暖推动医疗器械环比暴弹 +43% 至 $6.15B，总营收同比转正 +1.7% 至 $21.08B，调整后 EPS 达 $2.20（+3.8%），全年指引全面上调。","im":11418,"mt":6150,"ch":3514,"us":11086,"eur":4819,"apaf":3881,"wh":1296,"seg1":11418,"seg2":6150},{"id":"FY20Q4","fy":2020,"q":4,"end":"2021-01-03","era":"era2","rev":22475,"cos":7828,"gm":14647,"rd":4212,"sga":6372,"op_inc":4063,"ni":1738,"eps":0.65,"ocf":8327,"capex":1219,"fcf":7108,"buy":941,"div":2657,"gm_pct":65.17,"opm_pct":18.08,"nim_pct":7.73,"yoy_rev":8.3,"tag_zh":"营收强弹 +8.3% · 收购 Momenta 与 VELYS 获批","hl_zh":"$6.5B 收购 Momenta（引入 FcRn 核心重磅药 nipocalimab），VELYS 膝关节手术机器人获 FDA 批准；Q4 营收跃升 +8.3% 至 $22.48B，FY20 全年守住正增长（$82.58B）。","im":12268,"mt":6589,"ch":3618,"us":11976,"eur":5186,"apaf":3908,"wh":1405,"seg1":12268,"seg2":6589},{"id":"FY21Q1","fy":2021,"q":1,"end":"2021-04-04","era":"era2","rev":22321,"cos":7050,"gm":15271,"rd":3176,"sga":5415,"op_inc":6680,"ni":6197,"eps":2.32,"ocf":4074,"capex":720,"fcf":3354,"buy":840,"div":2658,"gm_pct":68.42,"opm_pct":29.93,"nim_pct":27.76,"yoy_rev":7.9,"tag_zh":"三板块全面开花 (+7.9%) · 单针新冠疫苗上市","hl_zh":"制药（+9.6%）与医疗器械（+10.9%）强劲共振，单季营收 $22.32B，毛利率回升至 68.4%，GAAP 净利大增至 $6.20B（Adj EPS $2.59，+12.6%）。","im":12199,"mt":6579,"ch":3543,"us":11114,"eur":5578,"apaf":4244,"wh":1385,"seg1":12199,"seg2":6579},{"id":"FY21Q2","fy":2021,"q":2,"end":"2021-07-04","era":"era2","rev":23312,"cos":7580,"gm":15732,"rd":3394,"sga":6025,"op_inc":6313,"ni":6278,"eps":2.35,"ocf":5321,"capex":810,"fcf":4511,"buy":880,"div":2792,"gm_pct":67.48,"opm_pct":27.08,"nim_pct":26.93,"yoy_rev":27.1,"tag_zh":"营收暴涨 +27.1% · 医疗器械反弹 +63%","hl_zh":"低基数叠加工业复苏推动 Q2 营收狂飙 +27.1% 至 $23.31B，医疗器械暴增 +63% 至 $6.98B，调整后 EPS 大涨 +48.5% 至 $2.48。","im":12599,"mt":6978,"ch":3735,"us":11924,"eur":5712,"apaf":4244,"wh":1432,"seg1":12599,"seg2":6978},{"id":"FY21Q3","fy":2021,"q":3,"end":"2021-10-03","era":"era2","rev":23338,"cos":7240,"gm":16098,"rd":3434,"sga":6030,"op_inc":6634,"ni":3667,"eps":1.37,"ocf":8292,"capex":885,"fcf":7407,"buy":910,"div":2791,"gm_pct":68.98,"opm_pct":28.43,"nim_pct":15.71,"yoy_rev":10.7,"tag_zh":"制药逼近 $13B · 宣布分拆消费健康大计划","hl_zh":"Darzalex、Stelara 与 Tremfya 驱动制药单季达 $12.99B（+13.8%），毛利率 69.0%，调整后 EPS $2.60；11 月官宣历史性分拆消费健康板块（后命名 Kenvue）。","im":12994,"mt":6644,"ch":3700,"us":11955,"eur":5740,"apaf":4185,"wh":1458,"seg1":12994,"seg2":6644},{"id":"FY21Q4","fy":2021,"q":4,"end":"2022-01-02","era":"era2","rev":24804,"cos":7985,"gm":16819,"rd":4710,"sga":7189,"op_inc":4920,"ni":4736,"eps":1.77,"ocf":5723,"capex":1237,"fcf":4486,"buy":826,"div":2791,"gm_pct":67.81,"opm_pct":19.84,"nim_pct":19.09,"yoy_rev":10.4,"tag_zh":"FY21 营收狂飙 +13.6% 至 $93.8B · Duato 接任 CEO","hl_zh":"单季营收创三板块时代峰值 $24.80B（含 $1.6B 新冠疫苗），全年营收跃升 +13.6% 至 $93.78B，调整后 EPS 暴涨 +22.0% 至 $9.80；Joaquin Duato 正式接棒 CEO。","im":14217,"mt":6859,"ch":3728,"us":12163,"eur":6645,"apaf":4414,"wh":1582,"seg1":14217,"seg2":6859},{"id":"FY22Q1","fy":2022,"q":1,"end":"2022-04-03","era":"era2","rev":23426,"cos":7598,"gm":15828,"rd":3462,"sga":5938,"op_inc":6428,"ni":5149,"eps":1.93,"ocf":3984,"capex":792,"fcf":3192,"buy":1480,"div":2788,"gm_pct":67.57,"opm_pct":27.44,"nim_pct":21.98,"yoy_rev":5,"tag_zh":"CARVYKTI 获 FDA 批准 · 调整后 EPS $2.67","hl_zh":"BCMA CAR-T 重磅细胞疗法 CARVYKTI 获 FDA 批准上市，开启肿瘤爆发曲线；Q1 营收 $23.43B（+5.0%），调整后净利首次单季破 $7B（$7.13B）。","im":12869,"mt":6971,"ch":3586,"us":11397,"eur":6120,"apaf":4387,"wh":1522,"seg1":12869,"seg2":6971},{"id":"FY22Q2","fy":2022,"q":2,"end":"2022-07-03","era":"era2","rev":24020,"cos":7918,"gm":16102,"rd":3704,"sga":6185,"op_inc":6213,"ni":4814,"eps":1.8,"ocf":5578,"capex":910,"fcf":4668,"buy":1620,"div":2972,"gm_pct":67.04,"opm_pct":25.87,"nim_pct":20.04,"yoy_rev":3,"tag_zh":"强美元逆风下运营 +8.0% · 股息连增第 60 年","hl_zh":"美联储激进加息带来 -5.0% 汇率逆风，但制药内生运营大增 +12.4% 支撑营收达 $24.02B；季度股息上调 6.6% 至 $1.13，成就连续 60 年股息增长里程碑。","im":13317,"mt":6898,"ch":3805,"us":12196,"eur":6048,"apaf":4191,"wh":1585,"seg1":13317,"seg2":6898},{"id":"FY22Q3","fy":2022,"q":3,"end":"2022-10-02","era":"era2","rev":23791,"cos":7712,"gm":16079,"rd":3618,"sga":6120,"op_inc":6341,"ni":4458,"eps":1.68,"ocf":6280,"capex":1020,"fcf":5260,"buy":1550,"div":2968,"gm_pct":67.58,"opm_pct":26.65,"nim_pct":18.74,"yoy_rev":1.9,"tag_zh":"TECVAYLI 获批 · 宣布 $5B 回购与 Kenvue 命名","hl_zh":"双抗重磅药 TECVAYLI 获批，消费健康分拆主体正式定名 Kenvue；强美元拖累 6.2% 后营收仍增 +1.9% 至 $23.79B，调整后 EPS $2.55。","im":13214,"mt":6782,"ch":3795,"us":12471,"eur":5690,"apaf":4055,"wh":1575,"seg1":13214,"seg2":6782},{"id":"FY22Q4","fy":2022,"q":4,"end":"2023-01-01","era":"era2","rev":23706,"cos":7861,"gm":15845,"rd":3819,"sga":6532,"op_inc":5494,"ni":3520,"eps":1.33,"ocf":5352,"capex":1287,"fcf":4065,"buy":1385,"div":2952,"gm_pct":66.84,"opm_pct":23.18,"nim_pct":14.85,"yoy_rev":-4.4,"tag_zh":"$16.6B 收购 Abiomed · 调整后 EPS 首破 $10 ($10.15)","hl_zh":"12 月斥资 $16.6B 完成收购心脏泵龙头 Abiomed，补齐 MedTech 高增速心血管拼图；FY22 调整后 EPS 史上首次突破 $10（$10.15），为三板块时代画上句号。","im":13163,"mt":6776,"ch":3767,"us":12516,"eur":5592,"apaf":4058,"wh":1540,"seg1":13163,"seg2":6776},{"id":"FY23Q1","fy":2023,"q":1,"end":"2023-04-02","era":"era3","rev":20894,"cos":6687,"gm":14207,"rd":3455,"sga":4906,"op_inc":5846,"ni":-491,"eps":-0.19,"ocf":3293,"capex":910,"fcf":2383,"buy":1420,"div":2946,"gm_pct":68,"opm_pct":27.98,"nim_pct":-2.35,"yoy_rev":-10.8,"tag_zh":"持续经营双主业启航 · $6.9B 滑石粉和解计提","hl_zh":"按持续经营（剔除 Kenvue）重述，Q1 营收 $20.89B，MedTech 借 Abiomed 并表跃升至 $7.48B；因计提 $6.9B 滑石粉诉讼和解费致 GAAP 亏损 -$491M，但调整后 EPS 达 $2.41。","im":13413,"mt":7481,"ch":0,"us":10782,"eur":5590,"apaf":3446,"wh":1076,"seg1":13413,"seg2":7481},{"id":"FY23Q2","fy":2023,"q":2,"end":"2023-07-02","era":"era3","rev":21519,"cos":6462,"gm":15057,"rd":3703,"sga":5396,"op_inc":5958,"ni":5376,"eps":2.05,"ocf":4155,"capex":1035,"fcf":3120,"buy":1120,"div":3095,"gm_pct":69.97,"opm_pct":27.69,"nim_pct":24.98,"yoy_rev":-10.4,"tag_zh":"Kenvue 纽交所 IPO · 毛利率跃升至 70.0%","hl_zh":"Kenvue 5 月成功登陆纽交所，剥离低毛利消费品后持续经营毛利率跃升至 70.0%（$15.06B），MedTech 突破 $7.79B，季度股息上调至 $1.19。","im":13731,"mt":7788,"ch":0,"us":11512,"eur":5040,"apaf":3812,"wh":1155,"seg1":13731,"seg2":7788},{"id":"FY23Q3","fy":2023,"q":3,"end":"2023-10-01","era":"era3","rev":21351,"cos":6606,"gm":14745,"rd":3447,"sga":5400,"op_inc":5898,"ni":4309,"eps":1.69,"ocf":7480,"capex":1120,"fcf":6360,"buy":680,"div":2882,"gm_pct":69.06,"opm_pct":27.62,"nim_pct":20.18,"yoy_rev":-10.3,"tag_zh":"Kenvue 换股分拆完成 · 股本骤降 1.91 亿股","hl_zh":"8 月完成 Kenvue 换股要约分拆，强生成功注销 1.91 亿股普通股（缩股 ~7%）并确认 $21.7B 终止经营收益；持续经营净利 $4.31B，调整后 EPS 跳涨至 $2.66。","im":13893,"mt":7458,"ch":0,"us":12141,"eur":4818,"apaf":3240,"wh":1152,"seg1":13893,"seg2":7458},{"id":"FY23Q4","fy":2023,"q":4,"end":"2023-12-31","era":"era3","rev":21395,"cos":6798,"gm":14597,"rd":4480,"sga":5810,"op_inc":4307,"ni":4132,"eps":1.7,"ocf":7863,"capex":1478,"fcf":6385,"buy":410,"div":2881,"gm_pct":68.23,"opm_pct":20.13,"nim_pct":19.31,"yoy_rev":-9.7,"tag_zh":"纯净双引擎首年收官 · FY23 持续营收 $85.2B","hl_zh":"“创新制药 + 医疗科技”双引擎首年完美收官：持续经营营收 $85.16B（+6.5%），毛利率 68.8%，研发飙升至 $15.09B（17.7% 强度），全年 FCF 达 $18.25B。","im":13722,"mt":7673,"ch":0,"us":12009,"eur":4962,"apaf":3258,"wh":1166,"seg1":13722,"seg2":7673},{"id":"FY24Q1","fy":2024,"q":1,"end":"2024-03-31","era":"era3","rev":21383,"cos":6511,"gm":14872,"rd":3542,"sga":5257,"op_inc":6073,"ni":5354,"eps":2.2,"ocf":3657,"capex":865,"fcf":2792,"buy":520,"div":2874,"gm_pct":69.55,"opm_pct":28.4,"nim_pct":25.04,"yoy_rev":2.3,"tag_zh":"剥离新冠后运营 +7.7% · 宣布 $13.1B 收购 Shockwave","hl_zh":"剔除新冠疫苗后内生运营劲增 +7.7%，肿瘤（+17%）与心血管 MedTech（+20%）领跑；毛利率 69.6%，调整后 EPS 大涨 +12.4% 至 $2.71，宣布 $13.1B 收购血管钙化龙头 Shockwave。","im":13562,"mt":7821,"ch":0,"us":11620,"eur":5163,"apaf":3406,"wh":1194,"seg1":13562,"seg2":7821},{"id":"FY24Q2","fy":2024,"q":2,"end":"2024-06-30","era":"era3","rev":22447,"cos":6869,"gm":15578,"rd":3440,"sga":5681,"op_inc":6457,"ni":4686,"eps":1.93,"ocf":5634,"capex":1012,"fcf":4622,"buy":610,"div":2986,"gm_pct":69.4,"opm_pct":28.77,"nim_pct":20.88,"yoy_rev":4.3,"tag_zh":"Shockwave 交割 · Darzalex 首破单季 $3B","hl_zh":"5 月 31 日完成 $13.1B 收购 Shockwave Medical；Darzalex 全球单季首破 $3B，总营收 $22.45B（+4.3%），毛利率 69.4%，调整后 EPS 达 $2.82（+10.2%）。","im":14490,"mt":7957,"ch":0,"us":12569,"eur":5214,"apaf":3452,"wh":1212,"seg1":14490,"seg2":7957},{"id":"FY24Q3","fy":2024,"q":3,"end":"2024-09-29","era":"era3","rev":22471,"cos":6963,"gm":15508,"rd":4952,"sga":5478,"op_inc":5078,"ni":2694,"eps":1.11,"ocf":7995,"capex":1145,"fcf":6850,"buy":580,"div":2985,"gm_pct":69.01,"opm_pct":22.6,"nim_pct":11.99,"yoy_rev":5.2,"tag_zh":"研发大增至 $4.95B (并购 IPR&D) · 肿瘤破 $5.1B","hl_zh":"计入收购 V-Wave 与 Proteologix 的 IPR&D 研发费用使单季 R&D 达 $4.95B，叠加滑石粉方案调整；营收同比加速至 +5.2%（$22.47B），美国区大增 +7.6%。","im":14580,"mt":7891,"ch":0,"us":12909,"eur":4914,"apaf":3475,"wh":1173,"seg1":14580,"seg2":7891},{"id":"FY24Q4","fy":2024,"q":4,"end":"2024-12-29","era":"era3","rev":22520,"cos":7128,"gm":15392,"rd":5298,"sga":6453,"op_inc":3641,"ni":3431,"eps":1.41,"ocf":6980,"capex":1402,"fcf":5578,"buy":690,"div":2984,"gm_pct":68.35,"opm_pct":16.17,"nim_pct":15.24,"yoy_rev":5.3,"tag_zh":"MedTech 首破单季 $8B · FY24 研发 $17.2B 创史","hl_zh":"MedTech 首次单季突破 $8B（$8.19B，+6.7%），FY24 全年营收 $88.82B（+4.3%），毛利率 69.1%，研发投入创历史新高 $17.23B（占营收 19.4%），FCF 高达 $19.84B。","im":14332,"mt":8188,"ch":0,"us":13204,"eur":4921,"apaf":3260,"wh":1135,"seg1":14332,"seg2":8188},{"id":"FY25Q1","fy":2025,"q":1,"end":"2025-03-30","era":"era4","rev":21893,"cos":7357,"gm":14536,"rd":3225,"sga":5112,"op_inc":6199,"ni":10999,"eps":4.54,"ocf":4174,"capex":795,"fcf":3379,"buy":1120,"div":2990,"gm_pct":66.4,"opm_pct":28.31,"nim_pct":50.24,"yoy_rev":2.4,"tag_zh":"Stelara 专利悬崖首季 · 滑石粉回冲推高 GAAP 至 $11B","hl_zh":"面对 Stelara 美国生物类似药上市冲击，肿瘤与心血管高增护航营收仍增 +2.4%（$21.89B）；因破产法院驳回和解方案回冲 ~$7.0B 滑石粉准备金，GAAP 净利暴增至 $11.00B，调整后 EPS $2.77。","im":13873,"mt":8020,"ch":0,"us":12305,"eur":5110,"apaf":3311,"wh":1167,"seg1":13873,"seg2":8020},{"id":"FY25Q2","fy":2025,"q":2,"end":"2025-06-29","era":"era4","rev":23743,"cos":7628,"gm":16115,"rd":3516,"sga":5889,"op_inc":6710,"ni":5537,"eps":2.29,"ocf":3878,"capex":1043,"fcf":2835,"buy":1380,"div":3128,"gm_pct":67.87,"opm_pct":28.26,"nim_pct":23.32,"yoy_rev":5.8,"tag_zh":"$14.6B 收购 Intra-Cellular (CAPLYTA) · 创新药破 $15B","hl_zh":"4 月 2 日完成 $14.6B 收购 Intra-Cellular Therapies（引入重磅神经药 CAPLYTA）；创新制药首次单季突破 $15B（$15.20B），总营收加速至 +5.8%（$23.74B），季度股息上调至 $1.30。","im":15202,"mt":8541,"ch":0,"us":13544,"eur":5387,"apaf":3606,"wh":1206,"seg1":15202,"seg2":8541},{"id":"FY25Q3","fy":2025,"q":3,"end":"2025-09-28","era":"era4","rev":23993,"cos":7303,"gm":16690,"rd":3672,"sga":5922,"op_inc":7096,"ni":5152,"eps":2.12,"ocf":9169,"capex":1157,"fcf":8012,"buy":1529,"div":3132,"gm_pct":69.56,"opm_pct":29.58,"nim_pct":21.47,"yoy_rev":6.8,"tag_zh":"营收加速 +6.8% · 毛利率 69.6% · 肿瘤单季破 $6.5B","hl_zh":"Darzalex、Carvykti、Tremfya 与 Abiomed/Shockwave 齐发力，完全对冲 Stelara 下降 41% 的拖累；毛利率攀至 69.6%，核心营利率 29.6%，调整后 EPS 跃升 +15.7% 至 $2.80。","im":15563,"mt":8430,"ch":0,"us":13708,"eur":5440,"apaf":3614,"wh":1231,"seg1":15563,"seg2":8430},{"id":"FY25Q4","fy":2025,"q":4,"end":"2025-12-28","era":"era4","rev":24564,"cos":7968,"gm":16596,"rd":4252,"sga":6753,"op_inc":5591,"ni":5116,"eps":2.1,"ocf":7309,"capex":1835,"fcf":5474,"buy":1640,"div":3134,"gm_pct":67.56,"opm_pct":22.76,"nim_pct":20.83,"yoy_rev":9.1,"tag_zh":"Q4 暴涨 +9.1% · FY25 达 $94.2B · 拟分拆骨科","hl_zh":"Q4 营收飙升 +9.1% 至 $24.56B，创新制药与 MedTech 双双创史；FY25 全年营收 $94.19B（+6.0%），肿瘤首破 $25.4B，调整后 EPS $10.79（+8.1%），并宣布拟分拆骨科业务、递交 OTTAVA 手术机器人申请。","im":15763,"mt":8801,"ch":0,"us":14195,"eur":5598,"apaf":3500,"wh":1271,"seg1":15763,"seg2":8801},{"id":"FY26Q1","fy":2026,"q":1,"end":"2026-03-29","era":"era4","rev":24062,"cos":8106,"gm":15956,"rd":3527,"sga":6034,"op_inc":6395,"ni":5235,"eps":2.14,"ocf":2514,"capex":1049,"fcf":1465,"buy":1820,"div":3148,"gm_pct":66.31,"opm_pct":26.58,"nim_pct":21.76,"yoy_rev":9.9,"tag_zh":"营收近两位数加速 (+9.9%) · 迈向千亿年化体量","hl_zh":"Q1 营收飙升 +9.9% 至 $24.06B（创新制药 +11.2%，MedTech +7.7%），国际市场大涨 +11.9%；GAAP 净利 $5.24B，核心营业利润 $6.40B，正式迈向千亿美元年化俱乐部。","im":15426,"mt":8636,"ch":0,"us":13330,"eur":5848,"apaf":3591,"wh":1293,"seg1":15426,"seg2":8636},{"id":"FY26Q2","fy":2026,"q":2,"end":"2026-06-28","era":"era4","rev":25310,"cos":8051,"gm":17259,"rd":3653,"sga":6432,"op_inc":7174,"ni":5534,"eps":2.27,"ocf":8615,"capex":1324,"fcf":7291,"buy":2050,"div":3218,"gm_pct":68.19,"opm_pct":28.34,"nim_pct":21.86,"yoy_rev":6.6,"tag_zh":"史上首个 $25B+ 单季 · 调整后 EPS $2.90 创史","hl_zh":"强生历史上首次实现单季营收突破 $25B（$25.31B，+6.6%），创新制药 $16.38B、MedTech 逼近 $9B（$8.93B）；核心营业利润创史 $7.17B（28.3% 营利率），调整后 EPS 创历史新高 $2.90，第 64 年上调股息至 $1.34。","im":16384,"mt":8926,"ch":0,"us":14533,"eur":5726,"apaf":3742,"wh":1309,"seg1":16384,"seg2":8926},{"id":"FY26Q3","fy":2026,"q":3,"end":"2026-09-27","era":"era4","rev":25399,"cos":8097,"gm":17302,"rd":4652,"sga":6285,"op_inc":6365,"ni":210,"eps":0.09,"ocf":7721,"capex":1359,"fcf":6362,"buy":2088,"div":3219,"gm_pct":68.12,"opm_pct":25.06,"nim_pct":0.83,"yoy_rev":5.9,"tag_zh":"营收续创新高 $25.4B · OTTAVA 获批 · 滑石粉计提 $5.5B","hl_zh":"单季营收再创历史峰值 $25.40B（+5.9%）：肿瘤狂飙至 $7.60B（Darzalex $4.24B、Carvykti $710M），Tremfya 飙升至 $2.40B 彻底超越 Stelara（$716M），OTTAVA 手术机器人获批；因计提 $5.52B 滑石粉诉讼及 $1B Firefly 研发，GAAP EPS 为 $0.09，但调整后 EPS 达 $2.59 且全年指引上调至 $101.2B！","im":16757,"mt":8642,"ch":0,"us":14959,"eur":5405,"apaf":3650,"wh":1385,"seg1":16757,"seg2":8642}],"annuals":[{"id":"FY2017","fy":2017,"short":"FY17","is_ttm":false,"end":"","rev":76450,"cos":25439,"gm":51011,"rd":10590,"sga":21420,"op_inc":19001,"ni":1300,"eps":0.39,"ocf":21056,"capex":3279,"fcf":17777,"buy":6358,"div":8943,"gm_pct":66.72,"opm_pct":24.85,"nim_pct":1.7,"yoy_rev":null,"tag_zh":"","hl_zh":"","im":36256,"mt":26592,"ch":13602,"us":39863,"eur":17126,"apaf":13420,"wh":6041,"seg1":36256,"seg2":26592},{"id":"FY2018","fy":2018,"short":"FY18","is_ttm":false,"end":"","rev":81581,"cos":27091,"gm":54490,"rd":10780,"sga":22540,"op_inc":21170,"ni":15297,"eps":5.61,"ocf":22201,"capex":3670,"fcf":18531,"buy":5868,"div":9494,"gm_pct":66.79,"opm_pct":25.95,"nim_pct":18.75,"yoy_rev":6.7,"tag_zh":"","hl_zh":"","im":40734,"mt":26994,"ch":13853,"us":41884,"eur":18753,"apaf":14831,"wh":6113,"seg1":40734,"seg2":26994},{"id":"FY2019","fy":2019,"short":"FY19","is_ttm":false,"end":"","rev":82059,"cos":27556,"gm":54503,"rd":11360,"sga":22178,"op_inc":20965,"ni":15119,"eps":5.63,"ocf":23416,"capex":3498,"fcf":19918,"buy":6746,"div":9917,"gm_pct":66.42,"opm_pct":25.55,"nim_pct":18.42,"yoy_rev":0.6,"tag_zh":"","hl_zh":"","im":42198,"mt":25963,"ch":13898,"us":42100,"eur":18565,"apaf":15513,"wh":5881,"seg1":42198,"seg2":25963},{"id":"FY2020","fy":2020,"short":"FY20","is_ttm":false,"end":"","rev":82584,"cos":28427,"gm":54157,"rd":12340,"sga":22042,"op_inc":19775,"ni":14714,"eps":5.51,"ocf":23536,"capex":3347,"fcf":20189,"buy":3221,"div":10481,"gm_pct":65.58,"opm_pct":23.95,"nim_pct":17.82,"yoy_rev":0.6,"tag_zh":"","hl_zh":"","im":45572,"mt":22959,"ch":14053,"us":43300,"eur":18895,"apaf":15053,"wh":5336,"seg1":45572,"seg2":22959},{"id":"FY2021","fy":2021,"short":"FY21","is_ttm":false,"end":"","rev":93775,"cos":29855,"gm":63920,"rd":14714,"sga":24659,"op_inc":24547,"ni":20878,"eps":7.81,"ocf":23410,"capex":3652,"fcf":19758,"buy":3456,"div":11032,"gm_pct":68.16,"opm_pct":26.18,"nim_pct":22.26,"yoy_rev":13.6,"tag_zh":"","hl_zh":"","im":52009,"mt":27060,"ch":14706,"us":47156,"eur":23675,"apaf":17087,"wh":5857,"seg1":52009,"seg2":27060},{"id":"FY2022","fy":2022,"short":"FY22","is_ttm":false,"end":"","rev":94943,"cos":31089,"gm":63854,"rd":14603,"sga":24775,"op_inc":24476,"ni":17941,"eps":6.74,"ocf":21194,"capex":4009,"fcf":17185,"buy":6035,"div":11680,"gm_pct":67.26,"opm_pct":25.78,"nim_pct":18.9,"yoy_rev":1.2,"tag_zh":"","hl_zh":"","im":52563,"mt":27427,"ch":14953,"us":48580,"eur":23450,"apaf":16691,"wh":6222,"seg1":52563,"seg2":27427},{"id":"FY2023","fy":2023,"short":"FY23","is_ttm":false,"end":"","rev":85159,"cos":26553,"gm":58606,"rd":15085,"sga":21512,"op_inc":22009,"ni":13326,"eps":5.25,"ocf":22791,"capex":4543,"fcf":18248,"buy":3630,"div":11804,"gm_pct":68.82,"opm_pct":25.84,"nim_pct":15.65,"yoy_rev":-10.3,"tag_zh":"","hl_zh":"","im":54759,"mt":30400,"ch":0,"us":46444,"eur":20410,"apaf":13756,"wh":4549,"seg1":54759,"seg2":30400},{"id":"FY2024","fy":2024,"short":"FY24","is_ttm":false,"end":"","rev":88821,"cos":27471,"gm":61350,"rd":17232,"sga":22869,"op_inc":21249,"ni":16165,"eps":6.65,"ocf":24266,"capex":4424,"fcf":19842,"buy":2400,"div":11829,"gm_pct":69.07,"opm_pct":23.92,"nim_pct":18.2,"yoy_rev":4.3,"tag_zh":"","hl_zh":"","im":56964,"mt":31857,"ch":0,"us":50302,"eur":20212,"apaf":13593,"wh":4714,"seg1":56964,"seg2":31857},{"id":"FY2025","fy":2025,"short":"FY25","is_ttm":false,"end":"","rev":94193,"cos":30256,"gm":63937,"rd":14665,"sga":23676,"op_inc":25596,"ni":26804,"eps":11.05,"ocf":24530,"capex":4830,"fcf":19700,"buy":5669,"div":12384,"gm_pct":67.88,"opm_pct":27.17,"nim_pct":28.46,"yoy_rev":6,"tag_zh":"","hl_zh":"","im":60401,"mt":33792,"ch":0,"us":53752,"eur":21535,"apaf":14031,"wh":4875,"seg1":60401,"seg2":33792},{"id":"FY2026","fy":2026,"short":"FY26","is_ttm":false,"end":"","rev":74771,"cos":24254,"gm":50517,"rd":11832,"sga":18751,"op_inc":19934,"ni":10979,"eps":4.5,"ocf":18850,"capex":3732,"fcf":15118,"buy":5958,"div":9585,"gm_pct":67.56,"opm_pct":26.66,"nim_pct":14.68,"yoy_rev":7.4,"tag_zh":"","hl_zh":"","im":48567,"mt":26204,"ch":0,"us":42822,"eur":16979,"apaf":10983,"wh":3987,"seg1":48567,"seg2":26204}]};
 </script>
-<script src="../assets/mui-monograph-engine.js"></script>
+<script src="../assets/apple-monograph-engine.js"></script>
 </body>
 </html>

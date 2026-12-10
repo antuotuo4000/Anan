@@ -1,434 +1,494 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-mui-color-scheme="light" data-theme="light">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>任天堂 (NTDOY) 十年财报全景深度研究 · FY17–FY26 | 王安安研究</title>
   <meta name="description" content="任天堂 (NTDOY) FY17Q1 — FY26Q4 全量财报全景深度分析与复利模型" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007aff'/%3E%3Cpath d='M9 22V10h3.5l3.5 7 3.5-7H23v12h-2.8v-7.4L17 21h-2l-3.2-6.4V22H9z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../assets/site-header.css" />
-  <link rel="stylesheet" href="../assets/report-sidebar.css" />
-  <link rel="stylesheet" href="../assets/mui-monograph.css" />
+  <link rel="stylesheet" href="../assets/apple-monograph.css" />
   <script src="../assets/reports-catalog.js"></script>
 </head>
 <body>
-<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
 
 <header id="anan-site-header" class="mui-appbar" data-page-type="report"></header>
 <script src="../assets/site-header.js"></script>
 
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-<div class="docs-shell">
-  <aside class="mui-sidebar" id="muiSidebar" aria-label="研报导航侧边栏">
-    <div class="sidebar-series-card">
-      <div class="co-side-nav" id="companySubfolderHub"></div>
-    </div>
-
-    <div class="sidebar-card">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <div class="sidebar-title">NTDOY 任天堂</div>
-        <span class="era-tag" style="font-size:10.5px; padding:2px 8px;">官方核验</span>
+<div class="apple-shell">
+  <!-- Wide-viewport Liquid Glass Sidebar (macOS >= 900px, collapsible, <= 2 levels) -->
+  <aside class="apple-sidebar glass" id="muiSidebar" aria-label="任天堂财报专论导航">
+    <div class="sb-identity">
+      <div class="sb-company">
+        <span>任天堂</span>
+        <span class="sb-ticker-tag">TSE: 7974 / NTDOY</span>
       </div>
-      <div class="sidebar-sub">FY17–FY26 · 40 期财报全景研究台</div>
-      <div class="sidebar-kpis">
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">10年累计营收</span><span class="sidebar-kpi-v">¥14.26T</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 毛利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-primary-main);">39.3%</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 营利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-secondary-main);">15.6%</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">巴菲特 24 条核查</span><span class="sidebar-kpi-v" id="sideWbCount">16 / 24</span></div>
+      <div class="sb-subtitle">FY17–FY26 · 40 期财报全景研究台</div>
+      <div class="sb-metrics">
+        <div class="sb-metric-row"><span class="sb-metric-k">10年累计营收</span><span class="sb-metric-v">¥14.26T</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">FY26 毛利率</span><span class="sb-metric-v is-accent">39.3%</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">FY26 营利率</span><span class="sb-metric-v is-pos">15.6%</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">巴菲特 24 条</span><span class="sb-metric-v" id="sideWbCount">16 / 24</span></div>
       </div>
     </div>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">章节目录 · ON THIS PAGE</div>
-      <ul class="side-nav-list" id="sideNavList">
-        <li><button class="side-nav-btn active" onclick="jumpTo('sec-00', this)" type="button"><span class="side-nav-idx">00</span>核心摘要与审计总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-01', this)" type="button"><span class="side-nav-idx">01</span>营收盈利曲线与桑基图</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-02', this)" type="button"><span class="side-nav-idx">02</span>五维质量评分与支柱</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-03', this)" type="button"><span class="side-nav-idx">03</span>多年年度财报总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-04', this)" type="button"><span class="side-nav-idx">04</span>复利推演与多空博弈</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-05', this)" type="button"><span class="side-nav-idx">05</span>十年四纪元演进史</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-06', this)" type="button"><span class="side-nav-idx">06</span>巴菲特 24 条核查清单</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-07', this)" type="button"><span class="side-nav-idx">07</span>官方原始财报索引</button></li>
+    <nav aria-label="章节导航">
+      <div class="sb-section-head"><span>专论章节</span><span>8 节</span></div>
+      <ul class="sb-nav" id="sideNavList">
+        <li>
+          <button class="side-nav-btn active" data-sec="sec-00" aria-current="location" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>核心摘要与审计总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-01" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+            <span>盈利曲线与桑基图</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-02" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>五维质量评分与支柱</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-03" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+            <span>十年与 40 季财报总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-04" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+            <span>复利推演与多空博弈</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-05" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span>四纪元与案例复盘</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-06" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>巴菲特 24 条核查清单</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-07" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span>官方财报原件索引</span>
+          </button>
+        </li>
       </ul>
-    </div>
+    </nav>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">外观与导出 · TOOLS</div>
-      <div class="side-theme-group" id="sideThemeGroup">
-        <button class="side-theme-opt active" data-theme-set="light" type="button">☀ 浅色</button>
-        <button class="side-theme-opt" data-theme-set="dark" type="button">☾ 深色</button>
-      </div>
-      <div class="side-tool-grid">
-        <button class="side-tool-btn" id="sideBtnPrint" type="button">打印 / PDF</button>
-        <button class="side-tool-btn" id="sideBtnBrief" type="button">导出摘要</button>
-      </div>
+    <div class="sb-series">
+      <div class="co-side-nav" id="companySubfolderHub"></div>
     </div>
   </aside>
 
-  <main class="page-shell">
-    <!-- Chapter 00: Unified Hero Module (Masthead + Hero 7:5 + Audited Ledger) -->
-    <section class="section hero-module" id="sec-00">
-      <div class="masthead">
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-primary">TSE: 7974 / NTDOY</span>
-          <span class="masthead-chip masthead-chip-neutral">期刊专论双栏研究台</span>
-          <span class="masthead-chip masthead-chip-success">官方全量财报审计</span>
-        </div>
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-period"><span class="masthead-chip-label">周期</span>FY17Q1 — FY26Q4</span>
-          <span class="masthead-chip masthead-chip-neutral">40 期 · 10 年度视角</span>
-          <button class="btn-text" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景</button>
-        </div>
+  <main class="apple-main">
+    <!-- Functional Layer: Sticky Liquid Glass Toolbar -->
+    <div class="apple-toolbar glass" role="toolbar" aria-label="专论工具栏">
+      <div class="toolbar-left">
+        <button class="btn btn-icon" id="btnToggleSidebar" type="button" aria-label="展开或收起侧边栏" aria-expanded="true" title="展开或收起侧边栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <span class="toolbar-status" id="toolbarPeriodStatus">十年全景 · FY17–FY26</span>
+        <button class="btn btn-plain btn-sm" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景总账</button>
       </div>
+      <div class="toolbar-right">
+        <button class="btn btn-tinted btn-sm" id="btnPrint" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>打印 / PDF</span>
+        </button>
+        <button class="btn btn-prominent btn-sm" id="btnOpenBrief" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>导出晨报</span>
+        </button>
+      </div>
+    </div>
 
+    <!-- Section 0: Executive Summary & Inset Grouped Audited Ledger -->
+    <section class="section" id="sec-00">
       <div class="hero-grid">
-        <div class="card">
-          <div class="eyebrow">
-            <span>MONOGRAPH · NTDOY</span>
-            <span class="era-tag" id="heroEraTag">跨周期四纪元 · FY17–FY26</span>
-            <span id="heroEndDate">40 期全量审计 · 截止 2026-03-31</span>
+        <article class="surface">
+          <div class="hero-eyebrow">
+            <span class="hero-tag" id="heroEraTag">跨周期四纪元 · FY17–FY26</span>
+            <span class="hero-date" id="heroEndDate">40 期全量审计 · 截止 2026-03-31</span>
           </div>
           <h1 class="hero-title" id="heroTitle">任天堂 Nintendo Co., Ltd. (7974.T / NTDOY) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）</h1>
           <p class="hero-prose" id="heroProse">FY2017 至 FY2026 共 40 期全量财报穿透显示：任天堂（NTDOY）年度总营收由 ¥489.10B 演进至 ¥2.31T（4.73×），最新财期综合毛利率 39.3%、营业利润率 15.6%、归母净利润 ¥424.06B。</p>
-          <div class="thesis-inline">
-            <div class="thesis-head">核心投资论点 · THREE COMPOUNDING ENGINES</div>
-          <div class="thesis-item">
-            <div class="thesis-idx">01</div>
-            <div><strong>10 年营收跨周期复利：</strong>由 FY2017 的 ¥489.10B 演进至 FY2026 的 ¥2.31T（+18.84% CAGR），累计创收 ¥14.26T。</div>
+          <div class="thesis-list">
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </span>
+              <div><strong>10 年营收跨周期复利：</strong>由 FY2017 的 ¥489.10B 演进至 FY2026 的 ¥2.31T（+18.84% CAGR），累计创收 ¥14.26T。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+              </span>
+              <div><strong>IP 授权与移动结构驱动：</strong>最新财期贡献 ¥73.51B，综合毛利率 39.30%、营业利润率 15.57%。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/></svg>
+              </span>
+              <div><strong>现金流与股东复利回报：</strong>最新归母净利 ¥424.06B，自由现金流 ¥262.62B，累计净利 ¥3.28T。</div>
+            </div>
           </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">02</div>
-            <div><strong>IP 授权与移动结构驱动：</strong>最新财期贡献 ¥73.51B，综合毛利率 39.30%、营业利润率 15.57%。</div>
-          </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">03</div>
-            <div><strong>现金流与股东复利回报：</strong>最新归母净利 ¥424.06B，自由现金流 ¥262.62B，累计净利 ¥3.28T。</div>
-          </div>
-          </div>
-        </div>
+        </article>
 
-        <div class="ledger-card">
-          <div class="ledger-head">
-            <span id="ledgerHeadLeft">AUDITED LEDGER</span>
-            <span id="ledgerHeadRight">FY17–FY26 (40Q)</span>
+        <div class="list" aria-label="核心审计总账">
+          <div class="list-head">
+            <span class="list-head-title" id="ledgerHeadLeft">审计总账 · Audited Ledger</span>
+            <span class="list-head-meta" id="ledgerHeadRight">FY17–FY26 (40Q)</span>
           </div>
           <div id="ledgerBody"></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 01: Revenue & Margin Trajectory + 4 Breakdowns + Sankey -->
+    <!-- Section 1: Interactive Financial Charts, Breakdowns & 5-Stage Sankey -->
     <section class="section" id="sec-01">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">01</span>
-          <h2 class="sec-title">40 期营收结构与盈利跃迁曲线</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">营收盈利曲线与利润流向</h2>
+          <p class="sec-sub">覆盖 FY17–FY26 共 10 个财年、40 个完整季度，点击任意周期实时穿透利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击柱体或曲线节点即可切换该财期全景明细</div>
+        <span class="sec-meta">官方财报 · 审计核验</span>
       </div>
 
-      <div class="card" style="margin-bottom:16px;">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title" id="ch1Title">营收结构与盈利曲线</h3>
-            <div class="chart-note" id="ch1Note">悬停或点击节点切换财期</div>
+      <div class="period-nav" id="monographPeriodStrip"></div>
+
+      <div class="surface">
+        <div class="chart-controls">
+          <div class="segmented" id="ch1GranGroup" role="group" aria-label="时间粒度">
+            <button class="seg-btn active" data-gran="annual" aria-pressed="true" type="button">10 年年度</button>
+            <button class="seg-btn" data-gran="q-recent" aria-pressed="false" type="button">近 20 季 (FY22–FY26)</button>
+            <button class="seg-btn" data-gran="q-early" aria-pressed="false" type="button">前 20 季 (FY17–FY21)</button>
           </div>
-          <div class="chart-controls">
-            <div class="tab-group" id="ch1GranGroup" role="tablist" aria-label="图表周期切换">
-              <button class="tab-btn active" data-gran="annual" type="button">年度 (10期)</button>
-              <button class="tab-btn" data-gran="q-recent" type="button">近20季</button>
-              <button class="tab-btn" data-gran="q-early" type="button">前20季</button>
-            </div>
-            <div class="tab-group">
-              <button class="tab-btn" id="ch1TabRev" type="button">营收结构（游戏平台与主机 vs IP 授权与移动）</button>
-              <button class="tab-btn active" id="ch1TabMargin" type="button">盈利曲线（毛利 / 营利 / 净利率）</button>
-            </div>
+          <div class="segmented" id="ch1ViewGroup" role="tablist" aria-label="指标视图">
+            <button class="seg-btn active" data-view="margin" role="tab" aria-selected="true" type="button">三率趋势</button>
+            <button class="seg-btn" data-view="rev" role="tab" aria-selected="false" type="button">营收结构</button>
+            <button class="seg-btn" data-view="cash" role="tab" aria-selected="false" type="button">现金流与回报</button>
           </div>
         </div>
-        <div class="mobile-scroll-hint">← 左右滑动查看完整图表 · 点击节点切换财期 →</div>
-        <div class="svg-box" id="ch1Chart"></div>
+        <h3 class="card-title" id="ch1Title" style="margin-bottom:10px;">FY2017 – FY2026 年度毛利率、营业利润率与净利率走势 (%)</h3>
+        <div id="ch1Chart"></div>
+        <div class="chart-footnote" id="ch1Note"></div>
       </div>
 
-      <div class="breakdowns-grid" id="ch1Breakdowns">
-        <div class="card" id="bdPnl"></div>
-        <div class="card" id="bdProducts"></div>
-        <div class="card" id="bdRegions"></div>
-        <div class="card" id="bdCash"></div>
+      <div class="bd-grid">
+        <div class="bd-card" id="bdPnl"></div>
+        <div class="bd-card" id="bdProducts"></div>
+        <div class="bd-card" id="bdRegions"></div>
+        <div class="bd-card" id="bdCash"></div>
       </div>
 
-      <!-- Full-Width 5-Stage Income Statement Sankey Dashboard -->
-      <div class="sankey-panel" style="margin-top:16px;">
-        <div class="sankey-panel-hd">
-          <h2 class="sankey-panel-title" id="sankeyTitle">收入细分与利润流向拆解</h2>
-          <span class="sankey-panel-hint">悬停流向或节点聚焦高亮并查看拆解 · 点击锁定底部焦点</span>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title" id="sankeyTitle">收入细分与利润流向（FY2026）</h3>
+          <span class="card-caption" id="sankeyBadges"></span>
         </div>
-        <div class="sankey-panel-body">
-          <div class="sankey-legend-bar">
-            <div class="sankey-legend">
-              <span class="legend-item"><span class="legend-dot" style="background:#1976d2;"></span>收入来源</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#00897b;"></span>毛利 / 营业 / 归母净利润</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#d32f2f;"></span>成本、费用与税项</span>
-            </div>
-            <span class="rev-pill" id="sankeyRevPill">总营收</span>
-          </div>
-          <div class="mobile-scroll-hint">← 左右滑动查看 5 阶段利润流向 · 点击节点查看拆解 →</div>
-          <div class="svg-box" id="sankeyContainer"></div>
-        </div>
-        <div class="sankey-panel-ft">
-          <div id="sankeyHint">悬停任意节点查看细分流向拆解。</div>
-          <div class="sankey-ft-meta" id="sankeyBadges"></div>
-        </div>
+        <div class="sankey-wrap" id="sankeyContainer"></div>
+        <div class="sankey-hint" id="sankeyHint"></div>
       </div>
     </section>
 
-    <!-- Chapter 02: Five-Dimension Rating, Filterable Sub-Scores, Pillars & Radar -->
+    <!-- Section 2: 5-Dimension Quality Rating, Radar & 4 Pillars -->
     <section class="section" id="sec-02">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">02</span>
-          <h2 class="sec-title">五维质量评分、分项明细筛选与四大复利支柱</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">五维商业质量评级与四大支柱</h2>
+          <p class="sec-sub">从盈利、生态、现金转化、资本纪律与风险敞口五个维度衡量跨周期复利质地。</p>
         </div>
-        <div class="filter-pills" id="subscoreFilters">
-          <button class="pill-btn active" data-sf="all" type="button">全部 6 项</button>
-          <button class="pill-btn" data-sf="A" type="button">仅看 A 级优势</button>
-          <button class="pill-btn" data-sf="BC" type="button">关注 B / C 风险项</button>
+        <div class="segmented" id="subscoreFilters" role="group" aria-label="评级筛选">
+          <button class="seg-btn active" data-sf="all" aria-pressed="true" type="button">全部指标</button>
+          <button class="seg-btn" data-sf="A" aria-pressed="false" type="button">仅 A 级强项</button>
+          <button class="seg-btn" data-sf="BC" aria-pressed="false" type="button">B / C 级跟踪</button>
         </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="grade-summary-box">
+      <div class="rating-grid">
+        <div class="surface">
+          <div class="grade-banner">
+            <div class="grade-ring" aria-label="综合评级 A-">A-</div>
             <div>
-              <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--color-muted);">NTDOY 跨周期基本面综合评级 · 最新财年基准</div>
-              <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
-                <span class="grade-big">A-</span>
-                <span class="delta-pos" style="font-size:12.5px;">● 稳健成长型 · 持续跟踪效率</span>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h3 class="card-title">综合商业质量评级</h3>
+                <span class="sig-pos">● 稳健成长型 · 持续跟踪效率</span>
               </div>
+              <div class="grade-summary">基于 FY2017–FY2026 真实审计财报量化评分：营收 9 年复合增速 +18.8%，最新毛利率 39.3%、营业利润率 15.6%，综合质量评级 A-。</div>
             </div>
-            <div style="font-size:12.5px; color:var(--color-muted); max-width:340px;">基于 FY2017–FY2026 真实审计财报量化评分：营收 9 年复合增速 +18.8%，最新毛利率 39.3%、营业利润率 15.6%，综合质量评级 A-。</div>
           </div>
-          <div class="table-wrap" style="max-height:none;">
-            <table class="ed-table" id="subscoreTable"></table>
+          <div class="table-wrap">
+            <table class="apple-table" id="subscoreTable"></table>
           </div>
         </div>
 
-        <div class="card">
-          <div class="chart-header" style="margin-bottom:6px;">
-            <div>
-              <h3 class="chart-title">五维商业质量演进雷达</h3>
-              <div class="chart-note">MUI 蓝 FY26 · 翡翠青 FY22 · 灰蓝 FY17</div>
-            </div>
+        <div class="surface">
+          <div class="card-header">
+            <h3 class="card-title">五维质量形态演进</h3>
+            <span class="card-caption">FY17 · FY22 · FY26</span>
           </div>
-          <div class="svg-box" id="radarChart"></div>
-          <div class="card-muted" style="margin-top:10px; font-size:12.5px; color:var(--color-muted); line-height:1.58;"><strong>跨周期形态演进：</strong>对比 FY17、FY22 与 FY26 五维经营剖面，直观追踪毛利定价权、IP 授权与移动占比与自由现金流质量的长期变化。</div>
+          <div id="radarChart"></div>
+          <div class="sankey-hint" style="margin-top:12px;">
+            <strong>跨周期形态演进：</strong>对比 FY17、FY22 与 FY26 五维经营剖面，直观追踪毛利定价权、IP 授权与移动占比与自由现金流质量的长期变化。
+          </div>
         </div>
       </div>
 
-      <div class="pillar-tabs" id="pillarTabs"></div>
-      <div class="pillar-proof" id="pillarProof"></div>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title">四大核心复利支柱</h3>
+          <span class="card-caption">点击切换对应核心论据</span>
+        </div>
+        <div class="pillar-grid" id="pillarTabs"></div>
+        <div class="pillar-proof" id="pillarProof"></div>
+      </div>
     </section>
 
-    <!-- Chapter 03: Annual Table -->
+    <!-- Section 3: Sortable macOS Annual / Quarterly / Cash Flow Financial Ledger -->
     <section class="section" id="sec-03">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">03</span>
-          <h2 class="sec-title">跨周期年度财报总账</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">十年与 40 季财报总账</h2>
+          <p class="sec-sub">支持点击表头排序与 CSV 导出；点击任意财年或财季行，立即联动切换全页视角。</p>
         </div>
-        <div class="sec-sub">点击任意行同步切换全页财期视角</div>
       </div>
 
-      <div class="card">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title">FY17Q1 — FY26Q4 年度汇总总账</h3>
-            <div class="chart-note">单位：¥B / M · 全部数据核验自官方原始财报披露</div>
+      <div class="surface-flush">
+        <div class="list-head" style="flex-wrap:wrap; gap:10px;">
+          <div class="segmented" id="ch3TabGroup" role="tablist" aria-label="财务报表视图">
+            <button class="seg-btn active" data-ch3tab="annual" role="tab" aria-selected="true" type="button">年度利润表 (10Y)</button>
+            <button class="seg-btn" data-ch3tab="quarterly" role="tab" aria-selected="false" type="button">季度明细 (40Q)</button>
+            <button class="seg-btn" data-ch3tab="cashflow" role="tab" aria-selected="false" type="button">现金流与资本配置</button>
           </div>
-          <button class="btn-outline" id="btnToggleAnnual" type="button">收起年度表</button>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn btn-tinted btn-sm" id="btnExportCsv" type="button">导出 CSV</button>
+            <button class="btn btn-plain btn-sm" id="btnToggleAnnual" type="button">收起报表</button>
+          </div>
         </div>
-        <div class="table-wrap" id="annualTableWrap" style="max-height:none;">
-          <table class="ed-table clickable" id="annualTable"></table>
+        <div class="table-wrap" id="annualTableWrap">
+          <table class="apple-table" id="annualTable"></table>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 04: Cash Flow, Compounding Simulator & Bull/Risk -->
+    <!-- Section 4: Buyback Compounding Simulator & Bull vs Risk -->
     <section class="section" id="sec-04">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">04</span>
-          <h2 class="sec-title">现金流引擎、长期复利模拟与多空博弈</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">复利推演与多空博弈</h2>
+          <p class="sec-sub">累计营收 ¥14.26T · 最新 FCF ¥262.62B</p>
         </div>
-        <div class="sec-sub">累计营收 ¥14.26T · 最新 FCF ¥262.62B</div>
+        <div class="segmented" id="simPresets" role="group" aria-label="情景预设">
+          <button class="seg-btn" data-preset="cons" aria-pressed="false" type="button">保守 12.3%</button>
+          <button class="seg-btn active" data-preset="base" aria-pressed="true" type="button">基准 19.0%</button>
+          <button class="seg-btn" data-preset="bull" aria-pressed="false" type="button">乐观 24.0%</button>
+        </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="chart-header">
-            <div>
-              <h3 class="chart-title">盈利与资本回报复利推演曲线</h3>
-              <div class="chart-note">实线（MUI 蓝）= 含回购/派息再投资增益 (+2%/年) · 虚线（翡翠青）= 仅净利润内生</div>
+      <div class="surface">
+        <div class="sim-grid">
+          <div class="sim-ctrl-group">
+            <div class="slider-row">
+              <div class="slider-head"><span>初始投入本金</span><strong id="lblPrincipal">¥100,000</strong></div>
+              <input class="apple-range" id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" aria-label="初始投入本金" />
             </div>
-            <div class="tab-group" id="simPresets">
-              <button class="tab-btn" data-preset="cons" type="button">保守 12.3%</button>
-              <button class="tab-btn active" data-preset="base" type="button">基准 19%</button>
-              <button class="tab-btn" data-preset="bull" type="button">乐观 24%</button>
+            <div class="slider-row">
+              <div class="slider-head"><span>长期持有年限</span><strong id="lblYears">10 年</strong></div>
+              <input class="apple-range" id="rngYears" type="range" min="3" max="20" step="1" value="10" aria-label="长期持有年限" />
             </div>
-          </div>
-          <div class="svg-box" id="simChart"></div>
-          <div class="sim-kpis" id="simKpis"></div>
-        </div>
-
-        <div class="card">
-          <h3 class="bd-title">参数控制台 <span>交互推演</span></h3>
-          <div class="sim-controls">
-            <div class="slider-group">
-              <label>初始投入本金 <span id="lblPrincipal">$100,000</span></label>
-              <input id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" />
+            <div class="slider-row">
+              <div class="slider-head"><span>内生净利润年化增速 (CAGR)</span><strong id="lblCagr">19.0%</strong></div>
+              <input class="apple-range" id="rngCagr" type="range" min="3" max="25" step="0.5" value="19" aria-label="内生净利润年化增速" />
             </div>
-            <div class="slider-group">
-              <label>复利持有年限 <span id="lblYears">10 年</span></label>
-              <input id="rngYears" type="range" min="3" max="20" step="1" value="10" />
-            </div>
-            <div class="slider-group">
-              <label>净利润年化增速 (CAGR) <span id="lblCagr">19%</span></label>
-              <input id="rngCagr" type="range" min="4" max="24" step="0.5" value="19" />
-            </div>
-            <label style="display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--color-ink); cursor:pointer;">
-              <input id="chkBoost" type="checkbox" checked style="accent-color:var(--color-accent); width:14px; height:14px;" />
-              叠加年均 2% 回购注销 / 股息再投资增益
+            <label class="switch-row" for="chkBoost">
+              <span>叠加回购缩股增厚（+2.0%/年）</span>
+              <input class="switch" id="chkBoost" type="checkbox" checked />
             </label>
-            <div class="card-muted" style="font-size:12px; color:var(--color-muted); line-height:1.58;"><strong>历史锚点：</strong>FY2017 至 FY2026 营收复合增速 <strong>+18.84%</strong>，最新营业利润率 <strong>15.6%</strong>。</div>
+            <div class="sankey-hint" style="margin-top:0;">
+              <strong>历史锚点：</strong>FY2017 至 FY2026 营收复合增速 <strong>+18.84%</strong>，最新营业利润率 <strong>15.6%</strong>。
+            </div>
+          </div>
+
+          <div>
+            <div id="simChart"></div>
+            <div class="sim-kpis" id="simKpis"></div>
           </div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-pos);">多头核心论点 · BULL CASE <span>护城河与期权</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 长期复利增长</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">+18.84% 跨周期 CAGR</span></div>
-        <div class="kv-row"><span class="kv-k">02 · IP 授权与移动</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新贡献 ¥73.51B</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 盈利能力壁垒</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">GM 39.3% · OpM 15.6%</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 现金流底盘</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新 FCF ¥262.62B</span></div>
+      <div class="bull-risk-grid">
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">多头核心看点</span>
+            <span class="sig-pos">▲ 复利驱动</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">长期复利增长</span><span class="list-row-secondary">+18.84% 跨周期 CAGR</span></div>
+          <div class="list-row"><span class="list-row-primary">IP 授权与移动</span><span class="list-row-secondary">最新贡献 ¥73.51B</span></div>
+          <div class="list-row"><span class="list-row-primary">盈利能力壁垒</span><span class="list-row-secondary">GM 39.3% · OpM 15.6%</span></div>
+          <div class="list-row"><span class="list-row-primary">现金流底盘</span><span class="list-row-secondary">最新 FCF ¥262.62B</span></div>
         </div>
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-neg);">关键风险监控 · CRITICAL RISKS <span>下行因子</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 行业与需求周期</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">宏观景气与库存波动</span></div>
-        <div class="kv-row"><span class="kv-k">02 · 竞争格局演进</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">份额争夺与定价权考验</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 资本开支与投入</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">阶段性压制 FCF 转化</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 估值安全边际</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">防范高预期倍数回撤</span></div>
+
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">关键风险跟踪</span>
+            <span class="sig-neg">▼ 风险敞口</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">行业与需求周期</span><span class="list-row-secondary">宏观景气与库存波动</span></div>
+          <div class="list-row"><span class="list-row-primary">竞争格局演进</span><span class="list-row-secondary">份额争夺与定价权考验</span></div>
+          <div class="list-row"><span class="list-row-primary">资本开支与投入</span><span class="list-row-secondary">阶段性压制 FCF 转化</span></div>
+          <div class="list-row"><span class="list-row-primary">估值安全边际</span><span class="list-row-secondary">防范高预期倍数回撤</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 05: 4 Eras & 2 Case Studies -->
+    <!-- Section 5: Historical Eras & Case Studies -->
     <section class="section" id="sec-05">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">05</span>
-          <h2 class="sec-title">十年四纪元演进与两大财务案例深度复盘</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">四纪元与案例复盘</h2>
+          <p class="sec-sub">点击任一纪元卡片，直接跳转至该时代标志性财季查看完整利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击纪元卡片跳转标志性财期</div>
       </div>
 
-      <div class="grid-4" style="margin-bottom:16px;" id="eraCards"></div>
+      <div class="era-grid" id="eraCards"></div>
 
-      <div class="grid-2">
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 01</span><span>PROFITABILITY PEAK</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">经营巅峰检验：FY2021 盈利质量与规模跃迁</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>营收与利润峰值：</strong>FY2021 录得总营收 <strong>¥1.76T</strong>，营业利润 <strong>¥640.63B</strong>（营利率 36.4%），归母净利润 <strong>¥480.38B</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（¥806.32B）。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">跨周期验证：对比起点 FY2017（营收 ¥489.10B），核心盈利中枢完成系统性抬升。</div>
-      </div>
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 02</span><span>MARGIN &amp; CASH DISCIPLINE</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">利润率护城河与现金流转化：FY25Q4 结构复盘</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>利润率标杆：</strong>FY25Q4 录得周期高点毛利率 <strong>69.3%</strong>；最新财期 FY2026 核心引擎 IP 授权与移动 贡献 <strong>¥73.51B</strong>，自由现金流 <strong>¥262.62B</strong>。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
-      </div>
+      <div class="case-grid">
+        <article class="surface">
+          <div class="case-tag">PROFITABILITY PEAK</div>
+          <h3 class="case-title">经营巅峰检验：FY2021 盈利质量与规模跃迁</h3>
+          <p class="case-body"><strong>营收与利润峰值：</strong>FY2021 录得总营收 <strong>¥1.76T</strong>，营业利润 <strong>¥640.63B</strong>（营利率 36.4%），归母净利润 <strong>¥480.38B</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（¥806.32B）。</p>
+          <div class="case-foot">跨周期验证：对比起点 FY2017（营收 ¥489.10B），核心盈利中枢完成系统性抬升。</div>
+        </article>
+
+        <article class="surface">
+          <div class="case-tag">MARGIN &amp; CASH DISCIPLINE</div>
+          <h3 class="case-title">利润率护城河与现金流转化：FY25Q4 结构复盘</h3>
+          <p class="case-body"><strong>利润率标杆：</strong>FY25Q4 录得周期高点毛利率 <strong>69.3%</strong>；最新财期 FY2026 核心引擎 IP 授权与移动 贡献 <strong>¥73.51B</strong>，自由现金流 <strong>¥262.62B</strong>。</p>
+          <div class="case-foot">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
+        </article>
       </div>
     </section>
 
-    <!-- Chapter 06: Warren Buffett 24-Point Investment Checklist -->
+    <!-- Section 6: Buffett 24-Point Interactive Checklist -->
     <section class="section" id="sec-06">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">06</span>
-          <h2 class="sec-title">沃伦·巴菲特的投资检查清单（24 条交互核查表）</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">巴菲特 24 条价值核查清单</h2>
+          <p class="sec-sub">任天堂（NTDOY）跨周期基本面核验：稳健成长型 · 持续跟踪效率，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</p>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <a class="btn-outline" href="./buffett_checklist.html" style="display:inline-flex; align-items:center; gap:4px; text-decoration:none;">原版清单 ↗</a>
-          <button class="btn-outline" id="btnCheckReset" type="button">NTDOY 预置 (16/24)</button>
-          <button class="btn-outline" id="btnCheckAll" type="button">全部勾选</button>
-          <button class="btn-outline" id="btnCheckClear" type="button">清空勾选</button>
-        </div>
+        <span class="sig-warn" id="wbVerdictChip">16 / 24 已通过 · 1 项警示</span>
       </div>
-      <div class="card">
-        <div class="wb-summary-banner">
-          <div><strong>NTDOY 任天堂 · 巴菲特清单评估：</strong>任天堂（NTDOY）跨周期基本面核验：稳健成长型 · 持续跟踪效率，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</div>
-          <span class="era-tag" id="wbVerdictChip">16 / 24 已通过 · 1 项红旗警示</span>
-        </div>
-        <div class="check-bar-wrap" style="margin-bottom:14px;">
-          <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--color-ink);" id="checkScore">16 / 24 已通过</div>
-          <div class="check-track"><div class="check-fill" id="checkFill" style="width:66.7%;"></div></div>
-        </div>
-        <div class="wb-band-stats">
-          <div class="wb-band-chips" id="wbBandFilters">
-            <button class="pill-btn active" data-band="unchecked" type="button">未勾选</button>
-            <button class="pill-btn" data-band="all" type="button">全部 24 条</button>
-            <button class="pill-btn" data-band="business" type="button">商业模式 (1–9)</button>
-            <button class="pill-btn" data-band="management" type="button">管理层 (10–18)</button>
-            <button class="pill-btn" data-band="financials" type="button">财务状况 (19–24)</button>
-            <button class="pill-btn" data-band="flagged" type="button">红旗警示</button>
+
+      <div class="surface">
+        <div class="wb-summary-bar">
+          <div>
+            <strong style="font-size:1.0625rem;" id="checkScore">16 / 24 已通过</strong>
+            <span class="card-caption" style="margin-left:8px;">点击条目展开巴菲特原意 · 勾选状态自动本地保存</span>
           </div>
-          <div style="font-size:11.5px; color:var(--mui-palette-text-secondary);">点击左侧勾选通过 · 点击 ⚑ 标记红旗 · 点击条目展开巴菲特原意</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-tinted btn-sm" id="btnCheckReset" type="button">恢复预置</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckAll" type="button">全选</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckClear" type="button">清空</button>
+          </div>
         </div>
-        <div id="checkList"></div>
+        <div class="wb-meter"><div class="wb-meter-fill" id="checkFill" style="width:66.7%;"></div></div>
+
+        <div style="margin-top:14px;">
+          <div class="segmented" id="wbBandFilters" role="group" aria-label="核查筛选">
+            <button class="seg-btn active" data-band="unchecked" aria-pressed="true" type="button">仅看未通过/待核</button>
+            <button class="seg-btn" data-band="all" aria-pressed="false" type="button">全部 24 条</button>
+            <button class="seg-btn" data-band="business" aria-pressed="false" type="button">商业模式 (1–9)</button>
+            <button class="seg-btn" data-band="management" aria-pressed="false" type="button">管理层 (10–18)</button>
+            <button class="seg-btn" data-band="financials" aria-pressed="false" type="button">财务质量 (19–24)</button>
+            <button class="seg-btn" data-band="flagged" aria-pressed="false" type="button">红旗警示</button>
+          </div>
+        </div>
       </div>
+
+      <div id="checkList"></div>
     </section>
 
-    <!-- Chapter 07: SEC EDGAR / Official Filings -->
+    <!-- Section 7: Official Filings Index -->
     <section class="section" id="sec-07">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">07</span>
-          <h2 class="sec-title">官方原始财报核验索引与会计口径说明</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">官方财报原件索引与会计口径</h2>
+          <p class="sec-sub">直达 任天堂 (TSE: 7974 / NTDOY) 共 20 份官方原始财报公告与核验文档。</p>
         </div>
-        <div class="sec-sub">20 份官方原始财报直链</div>
+        <span class="sec-meta">20 份官方原件</span>
       </div>
-      <div class="card-muted" style="margin-bottom:14px; font-size:12.5px; color:var(--color-muted); line-height:1.64;"><strong>会计口径与核验说明：</strong>会计口径核验 会计口径与数据核验说明： 1） 官方来源与对账： 全部 40 个季度（FY2017 Q1 – FY2026 Q4，财年截止每年 3 月 31 日）数据均采自任天堂株式会社（TSE: 7974）官方 IR 決算短信（Consolidated Financial Highlights）、东证 TDnet 与金融厅 EDINET 有价证券报告书；由于日本会计准则（J-GAAP）仅披露累计 YTD（3M/6M/9M/12M）且百万円以下舍尾，单季 Q2/Q3/Q4 由累计值精确差分还原，四季合计数与 12M 全年报告 100% 零误差对账 （个别子项因舍尾存在 ±¥1M 尾差；FY18 Q3/Q4 9M 成本与毛利原件未公开拆分，表内标注 — 并保留精确 H2 合计）；2） 拆股复权： 任天堂于 2022 年 10 月 1 日实施 1 拆 10</div>
+
+      <div class="surface methodology-box">
+        <strong>会计口径与核验说明：</strong>会计口径核验 会计口径与数据核验说明： 1） 官方来源与对账： 全部 40 个季度（FY2017 Q1 – FY2026 Q4，财年截止每年 3 月 31 日）数据均采自任天堂株式会社（TSE: 7974）官方 IR 決算短信（Consolidated Financial Highlights）、东证 TDnet 与金融厅 EDINET 有价证券报告书；由于日本会计准则（J-GAAP）仅披露累计 YTD（3M/6M/9M/12M）且百万円以下舍尾，单季 Q2/Q3/Q4 由累计值精确差分还原，四季合计数与 12M 全年报告 100% 零误差对账 （个别子项因舍尾存在 ±¥1M 尾差；FY18 Q3/Q4 9M 成本与毛利原件未公开拆分，表内标注 — 并保留精确 H2 合计）；2） 拆股复权： 任天堂于 2022 年 10 月 1 日实施 1 拆 10
+      </div>
+
       <div class="sec-grid" id="secGrid"></div>
     </section>
   </main>
 </div>
 
-<!-- Export Markdown Brief Modal -->
-<div class="modal-backdrop" id="exportModal" onclick="if(event.target===this)closeExportDialog()">
-  <div class="modal-dialog">
+<!-- Narrow-viewport Floating Liquid Glass Bottom Tab Bar (iOS < 900px, tab-bars.md) -->
+<nav class="tabbar glass" id="appleTabbar" aria-label="移动端章节导航">
+  <button class="tabbar-item active" data-sec="sec-00" aria-current="location" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>概览</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-01" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+    <span>图表</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-03" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+    <span>总账</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-06" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>核查</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-07" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span>原件</span>
+  </button>
+</nav>
+
+<!-- Apple Sheet Presentation: Export Markdown Brief -->
+<div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+  <div class="modal-sheet">
+    <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="modal-hd">
-      <strong style="font-size:14px;">导出投研晨报摘要（Markdown）</strong>
-      <button class="btn-text" onclick="closeExportDialog()" type="button">关闭</button>
+      <strong id="exportModalTitle" style="font-size:1rem;">导出投研晨报摘要（Markdown）</strong>
+      <button class="btn btn-plain btn-sm" onclick="closeExportDialog()" type="button">完成</button>
     </div>
     <div class="modal-bd">
       <pre class="export-pre" id="exportContent"></pre>
     </div>
     <div class="modal-ft">
-      <button class="btn-outline" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
-      <button class="btn-accent" onclick="copyExport()" type="button">一键复制晨报</button>
+      <button class="btn btn-tinted" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
+      <button class="btn btn-prominent" onclick="copyExport()" type="button">一键复制晨报</button>
     </div>
   </div>
 </div>
 
-<div class="chart-tooltip" id="chartTooltip"></div>
-<div class="sankey-hover-card" id="sankeyHoverCard" aria-hidden="true"></div>
-<div class="toast" id="toast"></div>
+<!-- Functional Layer: Liquid Glass Floating Popovers & Toast -->
+<div class="chart-tooltip glass" id="chartTooltip" role="tooltip"></div>
+<div class="sankey-hover-card glass" id="sankeyHoverCard" aria-hidden="true"></div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 window.MONOGRAPH_CONFIG = {"ticker": "NTDOY", "exchange": "TSE: 7974 / NTDOY", "companyZh": "任天堂", "companyEn": "Nintendo Co., Ltd.", "pageTitle": "任天堂 (NTDOY) 十年财报全景深度研究 · FY17–FY26 | 王安安研究", "metaDesc": "任天堂 (NTDOY) FY17Q1 — FY26Q4 全量财报全景深度分析与复利模型", "sidebarTitle": "NTDOY 任天堂", "sidebarSub": "FY17–FY26 · 40 期财报全景研究台", "sourceBadge": "官方核验", "periodLabel": "FY17Q1 — FY26Q4", "shortSpan": "FY17–FY26", "currencySymbol": "¥", "epsSymbol": "¥", "unitLabel": "¥B / M", "seg1Label": "游戏平台与主机", "seg2Label": "IP 授权与移动", "marginMilestone": 40, "bd2Title": "核心业务板块拆解", "bd3Title": "地理与渠道结构", "sidebarKpis": [{"k": "10年累计营收", "v": "¥14.26T"}, {"k": "FY26 毛利率", "v": "39.3%", "color": "var(--mui-palette-primary-main)"}, {"k": "FY26 营利率", "v": "15.6%", "color": "var(--mui-palette-secondary-main)"}], "hero": {"eraTag": "跨周期四纪元 · FY17–FY26", "endDate": "40 期全量审计 · 截止 2026-03-31", "title": "任天堂 Nintendo Co., Ltd. (7974.T / NTDOY) 近十年 40 季度财报全景深度研究报告中枢（FY2017 Q1 – FY2026 Q4）", "prose": "FY2017 至 FY2026 共 40 期全量财报穿透显示：任天堂（NTDOY）年度总营收由 ¥489.10B 演进至 ¥2.31T（4.73×），最新财期综合毛利率 39.3%、营业利润率 15.6%、归母净利润 ¥424.06B。", "theses": [{"lead": "10 年营收跨周期复利：", "body": "由 FY2017 的 ¥489.10B 演进至 FY2026 的 ¥2.31T（+18.84% CAGR），累计创收 ¥14.26T。"}, {"lead": "IP 授权与移动结构驱动：", "body": "最新财期贡献 ¥73.51B，综合毛利率 39.30%、营业利润率 15.57%。"}, {"lead": "现金流与股东复利回报：", "body": "最新归母净利 ¥424.06B，自由现金流 ¥262.62B，累计净利 ¥3.28T。"}]}, "overviewLedger": [{"label": "跨周期累计总营收 (10Y)", "sub": "FY2017 ¥489.10B → FY2026 ¥2.31T", "val": "¥14.26T", "delta": "+18.84% CAGR", "deltaType": "pos", "focal": true}, {"label": "最新财期营收 (FY2026)", "sub": "IP 授权与移动 ¥73.51B", "val": "¥2.31T", "delta": "毛利率 39.3%", "deltaType": "pos"}, {"label": "营业利润与营利率 (FY2026)", "sub": "累计归母净利 ¥3.28T", "val": "¥360.12B", "delta": "OpM 15.6%", "deltaType": "pos"}, {"label": "归母净利润 (FY2026)", "sub": "稀释 EPS ¥364.51", "val": "¥424.06B", "delta": "NIM 18.3%", "deltaType": "pos"}, {"label": "自由现金流 (FY2026)", "sub": "累计 FCF ¥2.54T", "val": "¥262.62B", "delta": "转化率 62%", "deltaType": "pos"}], "segmentKeys": [{"key": "plat", "label": "游戏平台与主机", "color": "#1976d2"}, {"key": "ip", "label": "IP 授权与移动", "color": "#00897b"}], "regionKeys": [{"key": "amer", "label": "美洲", "color": "#1976d2"}, {"key": "eur", "label": "欧洲", "color": "#00897b"}, {"key": "jpn", "label": "日本", "color": "#7c3aed"}, {"key": "oth", "label": "其他地区", "color": "#64748b"}], "grade": "A-", "gradeDelta": "● 稳健成长型 · 持续跟踪效率", "gradeSummary": "基于 FY2017–FY2026 真实审计财报量化评分：营收 9 年复合增速 +18.8%，最新毛利率 39.3%、营业利润率 15.6%，综合质量评级 A-。", "subscores": [{"dim": "营收复利", "name": "9 年营收 CAGR", "val": "+18.8% (¥489.10B→¥2.31T)", "g": "A"}, {"dim": "毛利定价", "name": "FY2026 综合毛利率", "val": "39.30%", "g": "B"}, {"dim": "经营杠杆", "name": "FY2026 营业利润率", "val": "15.57% (¥360.12B)", "g": "B"}, {"dim": "归母盈利", "name": "FY2026 归母净利率", "val": "18.33% (¥424.06B)", "g": "A"}, {"dim": "现金质量", "name": "自由现金流 FCF", "val": "¥262.62B (62% NI)", "g": "B"}, {"dim": "结构升级", "name": "IP 授权与移动占比", "val": "3.2% (¥73.51B)", "g": "C"}], "radar": {"axes": ["毛利定价", "结构占比", "营业利润率", "FCF 质量", "净利转化"], "legend": "MUI 蓝 FY26 · 翡翠青 FY22 · 灰蓝 FY17", "series": [{"name": "FY17", "vals": [47, 15, 31, 29, 64], "color": "#64748b", "fillOp": 0.12, "sw": 1.5}, {"name": "FY22", "vals": [64, 15, 83, 65, 78], "color": "#00897b", "fillOp": 0.15, "sw": 2}, {"name": "FY26", "vals": [45, 15, 48, 52, 59], "color": "#0073E6", "fillOp": 0.22, "sw": 2.4}], "noteHtml": "<strong>跨周期形态演进：</strong>对比 FY17、FY22 与 FY26 五维经营剖面，直观追踪毛利定价权、IP 授权与移动占比与自由现金流质量的长期变化。"}, "pillars": [{"k": "01 · 规模与增长引擎", "t": "IP 授权与移动驱动跨周期扩张", "m": "¥489.10B → ¥2.31T", "body": "<strong>01 · 规模与增长引擎：</strong>跨周期累计创造总营收 ¥14.26T，由 FY2017 的 ¥489.10B 增长至 FY2026 的 ¥2.31T；核心引擎 IP 授权与移动 最新贡献 ¥73.51B。"}, {"k": "02 · 毛利与定价壁垒", "t": "综合毛利率韧性与产品组合升级", "m": "40.7% → 39.3%", "body": "<strong>02 · 毛利与定价壁垒：</strong>最新财期综合毛利率录得 39.30%（对比起点 FY2017 的 40.67%），印证定价权与成本结构壁垒。"}, {"k": "03 · 经营杠杆效率", "t": "营业利润率中枢与费用纪律", "m": "OpM 15.6% · 净利 ¥424.06B", "body": "<strong>03 · 经营杠杆效率：</strong>最新财期实现营业利润 ¥360.12B（营业利润率 15.57%），累计归母净利润达 ¥3.28T。"}, {"k": "04 · 现金流与资本配置", "t": "自由现金流创造力与股东回报", "m": "累计 FCF ¥2.54T", "body": "<strong>04 · 现金流与资本配置：</strong>最新财期自由现金流 ¥262.62B（累计 ¥2.54T），持续支撑高回报研发投入、派息与回购复利。"}], "ch4Sub": "累计营收 ¥14.26T · 最新 FCF ¥262.62B", "simDefaults": {"principal": 100000, "years": 10, "cagr": 19, "boost": true, "boostRate": 2}, "simPresets": {"cons": 12.3, "base": 19, "bull": 24}, "simAnchorHtml": "<strong>历史锚点：</strong>FY2017 至 FY2026 营收复合增速 <strong>+18.84%</strong>，最新营业利润率 <strong>15.6%</strong>。", "bullPoints": [{"k": "01 · 长期复利增长", "v": "+18.84% 跨周期 CAGR"}, {"k": "02 · IP 授权与移动", "v": "最新贡献 ¥73.51B"}, {"k": "03 · 盈利能力壁垒", "v": "GM 39.3% · OpM 15.6%"}, {"k": "04 · 现金流底盘", "v": "最新 FCF ¥262.62B"}], "riskPoints": [{"k": "01 · 行业与需求周期", "v": "宏观景气与库存波动"}, {"k": "02 · 竞争格局演进", "v": "份额争夺与定价权考验"}, {"k": "03 · 资本开支与投入", "v": "阶段性压制 FCF 转化"}, {"k": "04 · 估值安全边际", "v": "防范高预期倍数回撤"}], "eras": [{"id": "era1", "qJump": "FY17Q4", "badge": "ERA 1 · FY17–FY19", "title": "Switch 破局与绝地重生", "desc": "走出 Wii U 谷底（FY17 营利仅 ¥29.4B），2017 年 3 月发售掌机主机二合一 Switch 搭配《旷野之息》，FY18 营收翻倍破万亿、FY19 营利飙至 ¥249.7B。", "foot": "代表季：FY17Q4 →"}, {"id": "era2", "qJump": "FY21Q1", "badge": "ERA 2 · FY20–FY22", "title": "动森爆发与数字红利巅峰", "desc": "疫情居家引爆《集合啦！动物森友会》与 Switch Lite/OLED，FY21 硬件狂销 2,883 万台、营业利润创 ¥640.6B（36.4% 营利率）史高，数字营收突破 ¥359.6B。", "foot": "代表季：FY21Q1 →"}, {"id": "era3", "qJump": "FY24Q1", "badge": "ERA 3 · FY23–FY25", "title": "长尾收割、马力欧电影与 61% 毛利", "desc": "《王国之泪》与《超级马力欧兄弟大电影》助 FY24 净利创 ¥490.6B 史高、IP 收入飙升 82%；FY25 虽营收回调至 ¥1.16T，但软件高占比将毛利率推至 61.0% 巅峰。", "foot": "代表季：FY24Q1 →"}, {"id": "era4", "qJump": "FY26Q1", "badge": "ERA 4 · FY26", "title": "Switch 2 首发与 ¥2.31T 营收新纪元", "desc": "2025 年 6 月 Switch 2 全球首发引爆换机潮，首财年即售 1,986 万台、推动 FY26 营收飙升 +98.6% 至 ¥2.31T 历史新高，Q3 单季破 ¥806.3B，开启新十年周期。", "foot": "代表季：FY26Q1 →"}], "cases": [{"tag": "PROFITABILITY PEAK", "title": "经营巅峰检验：FY2021 盈利质量与规模跃迁", "bodyHtml": "<strong>营收与利润峰值：</strong>FY2021 录得总营收 <strong>¥1.76T</strong>，营业利润 <strong>¥640.63B</strong>（营利率 36.4%），归母净利润 <strong>¥480.38B</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（¥806.32B）。", "footHtml": "跨周期验证：对比起点 FY2017（营收 ¥489.10B），核心盈利中枢完成系统性抬升。"}, {"tag": "MARGIN & CASH DISCIPLINE", "title": "利润率护城河与现金流转化：FY25Q4 结构复盘", "bodyHtml": "<strong>利润率标杆：</strong>FY25Q4 录得周期高点毛利率 <strong>69.3%</strong>；最新财期 FY2026 核心引擎 IP 授权与移动 贡献 <strong>¥73.51B</strong>，自由现金流 <strong>¥262.62B</strong>。", "footHtml": "投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。"}], "wbSummary": "任天堂（NTDOY）跨周期基本面核验：稳健成长型 · 持续跟踪效率，建议结合 24 项定性清单逐项复核护城河与估值安全边际。", "wbPresetChecked": [1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 22], "wbPresetFlagged": [18], "wbNotes": {"2": "最新财期 FY2026 营收 ¥2.31T，核心引擎 IP 授权与移动 贡献 ¥73.51B（占比 3.2%）。", "21": "最新财期 OCF ¥289.79B、FCF ¥262.62B，跨周期财务底座与现金流转化需结合资本开支节奏审视。", "23": "FY2026 综合毛利率 39.30%、营业利润率 15.57%、净利率 18.33%。"}, "secMethodologyHtml": "<strong>会计口径与核验说明：</strong>会计口径核验 会计口径与数据核验说明： 1） 官方来源与对账： 全部 40 个季度（FY2017 Q1 – FY2026 Q4，财年截止每年 3 月 31 日）数据均采自任天堂株式会社（TSE: 7974）官方 IR 決算短信（Consolidated Financial Highlights）、东证 TDnet 与金融厅 EDINET 有价证券报告书；由于日本会计准则（J-GAAP）仅披露累计 YTD（3M/6M/9M/12M）且百万円以下舍尾，单季 Q2/Q3/Q4 由累计值精确差分还原，四季合计数与 12M 全年报告 100% 零误差对账 （个别子项因舍尾存在 ±¥1M 尾差；FY18 Q3/Q4 9M 成本与毛利原件未公开拆分，表内标注 — 并保留精确 H2 合计）；2） 拆股复权： 任天堂于 2022 年 10 月 1 日实施 1 拆 10", "secFilings": [{"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2026/260508e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2026/260203e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2025/251104e.pdf"}, {"form": "官方披露", "period": "NTDOY", "desc": "JPX TDnet ↗", "url": "https://www2.jpx.co.jp/disc/79740/140120250725520874.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2025/250508e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2025/250204e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2024/240507e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2024/240206e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2023/230509e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2023/230207e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2022/220510e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2022/220203e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2021/210506e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2021/210201e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2020/200507e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2019/190425e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2018/180426e.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/pdf/2017/170427e.pdf"}, {"form": "官方披露", "period": "NTDOY", "desc": "EDINET ↗", "url": "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100QY8A.pdf"}, {"form": "IR", "period": "NTDOY", "desc": "Nintendo IR ↗", "url": "https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html"}], "quarters": [{"id": "FY17Q1", "fy": 2017, "q": 1, "end": "2016-06-30", "era": "era1", "rev": 61969, "cos": 31436, "gm": 30532, "rd": null, "sga": 35667, "op_inc": -5134, "ni": -24534, "eps": -20.42, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 49.27, "opm_pct": -8.28, "nim_pct": -39.59, "yoy_rev": null, "tag_zh": "Wii U 退潮与日元飙升致单季亏损 · 蓄力 Switch", "hl_zh": "Wii U 步入生命周期尾声叠加英国脱欧后日元急升带来巨额汇兑损失，单季营业亏损 ¥5.1B、净亏损 ¥24.5B，成为任天堂十年业绩最低谷。", "seg1": 31437, "seg2": 30532}, {"id": "FY17Q2", "fy": 2017, "q": 2, "end": "2016-09-30", "era": "era1", "rev": 74843, "cos": 43797, "gm": 31047, "rd": null, "sga": 31859, "op_inc": -813, "ni": 62833, "eps": 52.3, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 41.48, "opm_pct": -1.09, "nim_pct": 83.95, "yoy_rev": null, "tag_zh": "Pokémon GO 现象级出圈 · 出售水手队股权获利", "hl_zh": "《Pokémon GO》引爆全球热潮带动 3DS 销量回暖，营业亏损收窄至 -¥0.8B；出售西雅图水手队部分股权录得约 ¥63B 特别收益，单季净利转正至 ¥62.8B。", "seg1": 43796, "seg2": 31047}, {"id": "FY17Q3", "fy": 2017, "q": 3, "end": "2016-12-31", "era": "era1", "rev": 174309, "cos": 95824, "gm": 78485, "rd": null, "sga": 46223, "op_inc": 32262, "ni": 64670, "eps": 53.83, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 45.03, "opm_pct": 18.51, "nim_pct": 37.1, "yoy_rev": null, "tag_zh": "宝可梦日月 + 超级马力欧跑酷首发 · 盈利回暖", "hl_zh": "3DS《宝可梦 太阳/月亮》大卖叠加迷你 FC 脱销及手游《Super Mario Run》上线，单季营业利润回升至 ¥32.3B，叠加密集汇兑收益推高净利至 ¥64.7B。", "seg1": 95824, "seg2": 78485}, {"id": "FY17Q4", "fy": 2017, "q": 4, "end": "2017-03-31", "era": "era1", "rev": 177974, "cos": 119140, "gm": 58834, "rd": null, "sga": 55786, "op_inc": 3047, "ni": -395, "eps": -0.33, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 33.06, "opm_pct": 1.71, "nim_pct": -0.22, "yoy_rev": null, "tag_zh": "Switch 历史性首发 274 万台 · 旷野之息封神", "hl_zh": "2017 年 3 月 3 日任天堂 Switch 全球首发，首月即热销 274 万台并售出 546 万份软件（《塞尔达传说：旷野之息》封神），单季营收逆势超越 Q3 假日季。", "seg1": 119140, "seg2": 58834}, {"id": "FY18Q1", "fy": 2018, "q": 1, "end": "2017-06-30", "era": "era1", "rev": 154069, "cos": 89339, "gm": 64729, "rd": null, "sga": 48520, "op_inc": 16208, "ni": 21260, "eps": 17.71, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 42.01, "opm_pct": 10.52, "nim_pct": 13.8, "yoy_rev": 148.62, "tag_zh": "马车 8 豪华版首秀 · 营收暴增 149% 全面反转", "hl_zh": "《马力欧卡丁车 8 豪华版》与《ARMS》推动 Switch 首季盈利全面转正，单季营收同比暴涨 148.6% 至 ¥154.1B，营业利润 ¥16.2B 彻底告别亏损。", "seg1": 89340, "seg2": 64729}, {"id": "FY18Q2", "fy": 2018, "q": 2, "end": "2017-09-30", "era": "era1", "rev": 219972, "cos": 140986, "gm": 78987, "rd": null, "sga": 55235, "op_inc": 23753, "ni": 30243, "eps": 25.18, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 35.91, "opm_pct": 10.8, "nim_pct": 13.75, "yoy_rev": 193.91, "tag_zh": "斯普拉遁 2 引爆日本 · Switch 产能爬坡加速", "hl_zh": "《斯普拉遁 2》引爆日本全民联机潮，Switch 单季出货增至 292 万台、软件 1,388 万份，营收同比狂飙 193.9% 至 ¥220.0B，管理层大幅上调全年指引。", "seg1": 140985, "seg2": 78987}, {"id": "FY18Q3", "fy": 2018, "q": 3, "end": "2017-12-31", "era": "era1", "rev": 482971, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 116501, "ni": 83662, "eps": 69.66, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": null, "opm_pct": 24.12, "nim_pct": 17.32, "yoy_rev": 177.08, "tag_zh": "马力欧奥德赛横扫假日季 · 单季营利破千亿", "hl_zh": "《超级马力欧 奥德赛》发售引爆首个 Switch 圣诞季，单季狂卖 724 万台主机与 2,508 万份软件，营收飙至 ¥483.0B（+177%），单季营利首次破千亿日元。", "seg1": 366470, "seg2": 116501}, {"id": "FY18Q4", "fy": 2018, "q": 4, "end": "2018-03-31", "era": "era1", "rev": 198670, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 21095, "ni": 4425, "eps": 3.68, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": null, "opm_pct": 10.62, "nim_pct": 2.23, "yoy_rev": 11.63, "tag_zh": "Switch 首年销量超越 Wii U 生涯 · 年营收破万亿", "hl_zh": "Switch 发售仅一年累计销量即达 1,779 万台超越 Wii U 整个生命周期；FY18 全年营收翻倍至 ¥1,055.7B（+116%），营业利润暴涨 5 倍至 ¥177.6B。", "seg1": 177575, "seg2": 21095}, {"id": "FY19Q1", "fy": 2019, "q": 1, "end": "2018-06-30", "era": "era1", "rev": 168157, "cos": 85249, "gm": 82907, "rd": null, "sga": 52372, "op_inc": 30535, "ni": 30600, "eps": 25.48, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 49.3, "opm_pct": 18.16, "nim_pct": 18.2, "yoy_rev": 9.14, "tag_zh": "古川俊太郎就任社长 · 软件占比推高毛利至 49%", "hl_zh": "古川俊太郎 2018 年 6 月正式接任社长；软件销量翻倍至 1,796 万份带动毛利率飙升至 49.3%，单季营业利润同比大涨 +88.4% 至 ¥30.5B。", "seg1": 85250, "seg2": 82907}, {"id": "FY19Q2", "fy": 2019, "q": 2, "end": "2018-09-30", "era": "era1", "rev": 220748, "cos": 131638, "gm": 89111, "rd": null, "sga": 58241, "op_inc": 30870, "ni": 33976, "eps": 28.28, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 40.37, "opm_pct": 13.98, "nim_pct": 15.39, "yoy_rev": 0.35, "tag_zh": "Nintendo Switch Online 正式收费 · 订阅飞轮启动", "hl_zh": "2018 年 9 月 Nintendo Switch Online 付费会员服务正式上线，开启任天堂订阅化转型；单季软件售出 2,417 万份，营业利润大增 +30.0%。", "seg1": 131637, "seg2": 89111}, {"id": "FY19Q3", "fy": 2019, "q": 3, "end": "2018-12-31", "era": "era1", "rev": 608390, "cos": 371335, "gm": 237055, "rd": null, "sga": 78430, "op_inc": 158624, "ni": 104209, "eps": 86.79, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 38.96, "opm_pct": 26.07, "nim_pct": 17.13, "yoy_rev": 25.97, "tag_zh": "大乱斗特别版 + 宝可梦 Let's Go 引爆 ¥608B 圣诞季", "hl_zh": "《任天堂明星大乱斗 特别版》首发即破千万，带动单季 Switch 硬件飙至 942 万台、软件 5,251 万份，营收冲破 ¥608.4B，净利破千亿日元。", "seg1": 371335, "seg2": 237055}, {"id": "FY19Q4", "fy": 2019, "q": 4, "end": "2019-03-31", "era": "era1", "rev": 203265, "cos": 111148, "gm": 92116, "rd": null, "sga": 62445, "op_inc": 29672, "ni": 25224, "eps": 21, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 45.32, "opm_pct": 14.6, "nim_pct": 12.41, "yoy_rev": 2.31, "tag_zh": "数字营收翻倍至 ¥118.8B · FY19 营利 ¥249.7B", "hl_zh": "全年 Switch 销量达 1,695 万台（累计 3,474 万台），数字营收同比近翻倍至 ¥118.8B，全年营业利润跃升 +40.6% 至 ¥249.7B，并重启 ¥31B 股票回购。", "seg1": 111149, "seg2": 92116}, {"id": "FY20Q1", "fy": 2020, "q": 1, "end": "2019-06-30", "era": "era2", "rev": 172111, "cos": 88693, "gm": 83417, "rd": null, "sga": 55989, "op_inc": 27428, "ni": 16604, "eps": 13.94, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 48.47, "opm_pct": 15.94, "nim_pct": 9.65, "yoy_rev": 2.35, "tag_zh": "马力欧制造 2 发售 · 数字单季 ¥30.6B 稳步攀升", "hl_zh": "《超级马力欧创作家 2》热销推动软件量增至 2,262 万份，毛利率稳守 48.5%，数字营收达 ¥30.6B，为下半年 Switch Lite 发售蓄势。", "seg1": 88694, "seg2": 83417}, {"id": "FY20Q2", "fy": 2020, "q": 2, "end": "2019-09-30", "era": "era2", "rev": 271856, "cos": 142171, "gm": 129686, "rd": null, "sga": 62891, "op_inc": 66794, "ni": 45414, "eps": 38.12, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 47.7, "opm_pct": 24.57, "nim_pct": 16.71, "yoy_rev": 23.15, "tag_zh": "Switch Lite 掌机版首发 · 营业利润暴涨 +116%", "hl_zh": "2019 年 9 月纯掌机版 Switch Lite 发售大获成功，叠加《火焰纹章 风花雪月》与《织梦岛》，单季硬件飙至 480 万台，营利同比暴涨 116.4% 至 ¥66.8B。", "seg1": 142170, "seg2": 129686}, {"id": "FY20Q3", "fy": 2020, "q": 3, "end": "2019-12-31", "era": "era2", "rev": 578701, "cos": 325714, "gm": 252986, "rd": null, "sga": 84279, "op_inc": 168708, "ni": 134371, "eps": 112.8, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 43.72, "opm_pct": 29.15, "nim_pct": 23.22, "yoy_rev": -4.88, "tag_zh": "宝可梦剑盾 + 健身环引爆 · 单季硬件首破千万", "hl_zh": "《宝可梦 剑/盾》与《健身环大冒险》引爆全球需求，Switch 单季硬件史上首次突破 1,000 万台（1,081 万台），软件 6,464 万份，单季净利飙至 ¥134.4B。", "seg1": 325715, "seg2": 252986}, {"id": "FY20Q4", "fy": 2020, "q": 4, "end": "2020-03-31", "era": "era2", "rev": 285851, "cos": 110239, "gm": 175612, "rd": null, "sga": 86172, "op_inc": 89440, "ni": 62252, "eps": 52.26, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 61.43, "opm_pct": 31.29, "nim_pct": 21.78, "yoy_rev": 40.63, "tag_zh": "动物森友会 3 月核爆 · 单季毛利率首破 61%", "hl_zh": "2020 年 3 月 20 日《集合啦！动物森友会》在疫情封锁前夕发售，11 天即狂卖 1,177 万份且数字版暴增，推动 Q4 毛利率冲上 61.4%、营利暴涨 201%。", "seg1": 110239, "seg2": 175612}, {"id": "FY21Q1", "fy": 2021, "q": 1, "end": "2020-06-30", "era": "era2", "rev": 358106, "cos": 146561, "gm": 211545, "rd": null, "sga": 66808, "op_inc": 144737, "ni": 106482, "eps": 89.39, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 59.07, "opm_pct": 40.42, "nim_pct": 29.73, "yoy_rev": 108.07, "tag_zh": "居家红利核爆 · 营利暴增 428% · 数字首破千亿", "hl_zh": "史诗级淡季爆发：疫情居家叠加动森破圈，单季数字营收首次突破 ¥101.0B（占软件 55.6%），营业利润同比暴涨 427.7% 至 ¥144.7B，营业利润率创 40.4% 史高！", "seg1": 146561, "seg2": 211545}, {"id": "FY21Q2", "fy": 2021, "q": 2, "end": "2020-09-30", "era": "era2", "rev": 411418, "cos": 188894, "gm": 222523, "rd": null, "sga": 75836, "op_inc": 146687, "ni": 106641, "eps": 89.52, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 54.09, "opm_pct": 35.65, "nim_pct": 25.92, "yoy_rev": 51.34, "tag_zh": "马力欧 35 周年 · 连续两季单季净利破千亿", "hl_zh": "《超级马力欧 3D 收藏辑》发售叠加产能全面恢复，Switch 单季售出 686 万台，营收大增 51.3% 至 ¥411.4B，连续两季实现千亿级净利润。", "seg1": 188895, "seg2": 222523}, {"id": "FY21Q3", "fy": 2021, "q": 3, "end": "2020-12-31", "era": "era2", "rev": 634939, "cos": 300191, "gm": 334748, "rd": null, "sga": 105063, "op_inc": 229684, "ni": 163542, "eps": 137.29, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 52.72, "opm_pct": 36.17, "nim_pct": 25.76, "yoy_rev": 9.72, "tag_zh": "Switch 硬件 1,157 万台史高 · 营利 ¥229.7B", "hl_zh": "Switch 单季硬件出货创 1,157 万台历史峰值，软件达 7,585 万份；营业利润 ¥229.7B（36.2% 营利率），单季净利 ¥163.5B 创历史新高。", "seg1": 300191, "seg2": 334748}, {"id": "FY21Q4", "fy": 2021, "q": 4, "end": "2021-03-31", "era": "era2", "rev": 354447, "cos": 152791, "gm": 201656, "rd": null, "sga": 82131, "op_inc": 119526, "ni": 103711, "eps": 87.06, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 56.89, "opm_pct": 33.72, "nim_pct": 29.26, "yoy_rev": 24.0, "tag_zh": "FY21 营利 ¥640.6B 与 FCF ¥605.1B 双创史高", "hl_zh": "《超级马力欧 3D 世界 + 狂怒世界》与《怪物猎人 崛起》收官；FY21 全年营收 ¥1.76T（+34.4%）、营业利润 ¥640.6B（36.4% 营利率）与 FCF ¥605.1B 均创十年峰值。", "seg1": 152791, "seg2": 201656}, {"id": "FY22Q1", "fy": 2022, "q": 1, "end": "2021-06-30", "era": "era2", "rev": 322647, "cos": 129779, "gm": 192868, "rd": null, "sga": 73116, "op_inc": 119752, "ni": 92747, "eps": 77.86, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 59.78, "opm_pct": 37.12, "nim_pct": 28.75, "yoy_rev": -9.9, "tag_zh": "后疫情高基数韧性 · 毛利率 59.8% 创 Q1 纪录", "hl_zh": "面对 FY21 Q1 动森超高基数，营收仅温和回调 9.9% 至 ¥322.6B，高毛利软件占比维持毛利率 59.8%、营业利润率 37.1%，验证平台高黏性。", "seg1": 129779, "seg2": 192868}, {"id": "FY22Q2", "fy": 2022, "q": 2, "end": "2021-09-30", "era": "era2", "rev": 301625, "cos": 121766, "gm": 179859, "rd": null, "sga": 79651, "op_inc": 100207, "ni": 79087, "eps": 67, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 59.63, "opm_pct": 33.22, "nim_pct": 26.22, "yoy_rev": -26.69, "tag_zh": "芯片短缺考验 · 斥资近千亿日元回购股票", "hl_zh": "全球半导体短缺限制 Switch 硬件供给（383 万台），但软件稳居 4,860 万份且毛利率达 59.6%；期内任天堂果断启动近 ¥1,000 亿规模股票回购。", "seg1": 121766, "seg2": 179859}, {"id": "FY22Q3", "fy": 2022, "q": 3, "end": "2021-12-31", "era": "era2", "rev": 695947, "cos": 334642, "gm": 361305, "rd": null, "sga": 108713, "op_inc": 252592, "ni": 195553, "eps": 165.66, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 51.92, "opm_pct": 36.29, "nim_pct": 28.1, "yoy_rev": 9.61, "tag_zh": "Switch OLED 发售 · 单季净利 ¥195.6B 十年史高", "hl_zh": "2021 年 10 月 Switch OLED 机型上市大卖，叠加《宝可梦 晶灿钻石/明亮珍珠》与《马力欧派对 超级巨星》，单季软件飙至 8,541 万份、营利 ¥252.6B 与净利 ¥195.6B 双创历史纪录！", "seg1": 334642, "seg2": 361305}, {"id": "FY22Q4", "fy": 2022, "q": 4, "end": "2022-03-31", "era": "era2", "rev": 375125, "cos": 163112, "gm": 212012, "rd": 102182.0, "sga": 91803, "op_inc": 120209, "ni": 110304, "eps": 94.15, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 56.52, "opm_pct": 32.05, "nim_pct": 29.4, "yoy_rev": 5.83, "tag_zh": "宝可梦阿尔宙斯 + 星之卡比 · 宣布 1 拆 10 拆股", "hl_zh": "《宝可梦传说 阿尔宙斯》引爆 Q4，Switch 累计销量突破 1.07 亿台超越 Wii；全年派息与回购合计返还 ¥335.9B，并宣布 2022 年 10 月实施 1 拆 10 拆股。", "seg1": 163113, "seg2": 212012}, {"id": "FY23Q1", "fy": 2023, "q": 1, "end": "2022-06-30", "era": "era3", "rev": 307460, "cos": 122861, "gm": 184598, "rd": null, "sga": 82950, "op_inc": 101647, "ni": 118984, "eps": 101.85, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 60.04, "opm_pct": 33.06, "nim_pct": 38.7, "yoy_rev": -4.71, "tag_zh": "Switch 运动热销 · 日元贬值带来 ¥51B 汇兑收益", "hl_zh": "《Nintendo Switch 运动》首发走红，毛利率首度站上 60.0%；日元快速贬值带来巨额外币存款重估收益，推动经常利润飙升至 ¥166.7B、净利 +28.3%。", "seg1": 122862, "seg2": 184598}, {"id": "FY23Q2", "fy": 2023, "q": 2, "end": "2022-09-30", "era": "era3", "rev": 349514, "cos": 142502, "gm": 207012, "rd": null, "sga": 88272, "op_inc": 118740, "ni": 111467, "eps": 95.66, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 59.23, "opm_pct": 33.97, "nim_pct": 31.89, "yoy_rev": 15.88, "tag_zh": "斯普拉遁 3 破日本首发纪录 · 数字逼近千亿", "hl_zh": "《斯普拉遁 3》9 月发售首月即狂卖近 800 万份，推动 Q2 营收同比逆势大涨 +15.9% 至 ¥349.5B、数字营收达 ¥99.8B，10 月 1 日正式完成 1 拆 10 拆股。", "seg1": 142502, "seg2": 207012}, {"id": "FY23Q3", "fy": 2023, "q": 3, "end": "2022-12-31", "era": "era3", "rev": 638204, "cos": 332149, "gm": 306056, "rd": null, "sga": 115902, "op_inc": 190154, "ni": 115776, "eps": 99.44, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 47.96, "opm_pct": 29.8, "nim_pct": 18.14, "yoy_rev": -8.3, "tag_zh": "宝可梦朱紫 2,061 万份 · 数字单季 ¥122.2B 新高", "hl_zh": "《宝可梦 朱/紫》发售六周即狂卖 2,061 万份，带动单季数字营收创 ¥122.2B 纪录，但因日元季末短暂反弹录得汇兑损失，净利回调至 ¥115.8B。", "seg1": 332148, "seg2": 306056}, {"id": "FY23Q4", "fy": 2023, "q": 4, "end": "2023-03-31", "era": "era3", "rev": 306499, "cos": 118725, "gm": 187774, "rd": 110014.0, "sga": 93941, "op_inc": 93834, "ni": 86541, "eps": 74.46, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 61.26, "opm_pct": 30.61, "nim_pct": 28.24, "yoy_rev": -18.29, "tag_zh": "Switch 软件累计破 10 亿份 · 数字年营收首破 ¥400B", "hl_zh": "Switch 累计软件出货突破 10.36 亿份成为任天堂历史第一，全年数字收入首次突破 ¥405.2B（占比 48.2%），毛利率高达 61.3% 稳健收官。", "seg1": 118725, "seg2": 187774}, {"id": "FY24Q1", "fy": 2024, "q": 1, "end": "2023-06-30", "era": "era3", "rev": 461341, "cos": 180242, "gm": 281098, "rd": null, "sga": 95656, "op_inc": 185441, "ni": 181019, "eps": 155.48, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 60.93, "opm_pct": 40.2, "nim_pct": 39.24, "yoy_rev": 50.05, "tag_zh": "王国之泪 + 马力欧大电影双核引爆 · Q1 净利 ¥181B", "hl_zh": "《塞尔达传说：王国之泪》首发狂卖 1,851 万份叠加《超级马力欧兄弟大电影》全球 $13.6B 票房，单季营收暴涨 +50.0% 至 ¥461.3B、营利 +82.4%、净利 ¥181.0B 创 Q1 史高！", "seg1": 180243, "seg2": 281098}, {"id": "FY24Q2", "fy": 2024, "q": 2, "end": "2023-09-30", "era": "era3", "rev": 334896, "cos": 143962, "gm": 190935, "rd": null, "sga": 96467, "op_inc": 94469, "ni": 90279, "eps": 77.55, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 57.01, "opm_pct": 28.21, "nim_pct": 26.96, "yoy_rev": -4.18, "tag_zh": "皮克敏 4 与电影长尾 · 数字占比首破 50%", "hl_zh": "《皮克敏 4》热销叠加电影蓝光/流媒体长尾收益，上半年数字营收占比历史上首次跨越 50%（50.2%），毛利率维持 57.0% 高位。", "seg1": 143961, "seg2": 190935}, {"id": "FY24Q3", "fy": 2024, "q": 3, "end": "2023-12-31", "era": "era3", "rev": 598559, "cos": 292355, "gm": 306203, "rd": null, "sga": 121703, "op_inc": 184500, "ni": 136743, "eps": 117.45, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 51.16, "opm_pct": 30.82, "nim_pct": 22.85, "yoy_rev": -6.21, "tag_zh": "超级马力欧兄弟 惊奇卖破千万 · Switch 7 年长青", "hl_zh": "发售第七年的 Switch 凭借《超级马力欧兄弟 惊奇》（1,196 万份）仍录得 690 万台单季硬件销量与 ¥184.5B 营业利润，净利同比大增 +18.1%。", "seg1": 292356, "seg2": 306203}, {"id": "FY24Q4", "fy": 2024, "q": 4, "end": "2024-03-31", "era": "era3", "rev": 277069, "cos": 100971, "gm": 176099, "rd": 137749.0, "sga": 111567, "op_inc": 64531, "ni": 82561, "eps": 70.91, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 63.56, "opm_pct": 23.29, "nim_pct": 29.8, "yoy_rev": -9.6, "tag_zh": "FY24 净利 ¥490.6B 与数字 ¥443.3B 双创史高", "hl_zh": "Q4 毛利率飙升至 63.6%，FY24 全年净利润创下 ¥490.6B 历史巅峰（EPS ¥421.39），数字营收达 ¥443.3B、IP 收入暴增 82% 至 ¥92.7B，古川社长官宣本财年内公布 Switch 继任机型。", "seg1": 100970, "seg2": 176099}, {"id": "FY25Q1", "fy": 2025, "q": 1, "end": "2024-06-30", "era": "era3", "rev": 246638, "cos": 94178, "gm": 152460, "rd": null, "sga": 97950, "op_inc": 54510, "ni": 80954, "eps": 69.53, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 61.82, "opm_pct": 22.1, "nim_pct": 32.82, "yoy_rev": -46.54, "tag_zh": "高基数回落 -46.5% · 数字占比 58.9% 托底毛利", "hl_zh": "对比去年《王国之泪》与马力欧电影核爆基数，Q1 营收回落 46.5% 至 ¥246.6B；但数字占比高达 58.9%，推动毛利率攀至 61.8%，汇兑与权益法收益支撑 ¥81.0B 净利。", "seg1": 94178, "seg2": 152460}, {"id": "FY25Q2", "fy": 2025, "q": 2, "end": "2024-09-30", "era": "era3", "rev": 276661, "cos": 111188, "gm": 165472, "rd": null, "sga": 98468, "op_inc": 67003, "ni": 27704, "eps": 23.8, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 59.81, "opm_pct": 24.22, "nim_pct": 10.01, "yoy_rev": -17.39, "tag_zh": "塞尔达智慧的再现 · 日元急升引发汇兑损失", "hl_zh": "《塞尔达传说 智慧的再现》热卖 409 万份带动 Q2 营利环比回升至 ¥67.0B（毛利率 59.8%），但 8–9 月日元大幅升值导致汇兑损失，经常利润跌至 ¥33.6B。", "seg1": 111189, "seg2": 165472}, {"id": "FY25Q3", "fy": 2025, "q": 3, "end": "2024-12-31", "era": "era3", "rev": 432919, "cos": 185326, "gm": 247593, "rd": null, "sga": 121509, "op_inc": 126084, "ni": 128531, "eps": 110.4, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 57.19, "opm_pct": 29.12, "nim_pct": 29.69, "yoy_rev": -27.67, "tag_zh": "Switch 累计破 1.5 亿台 · 2025 年 1 月首曝 Switch 2", "hl_zh": "《超级马力欧派对 空前盛会》热销 748 万份，Switch 累计出货跨过 1.5 亿台里程碑；2025 年 1 月 16 日任天堂正式公开 Nintendo Switch 2 预告片。", "seg1": 185326, "seg2": 247593}, {"id": "FY25Q4", "fy": 2025, "q": 4, "end": "2025-03-31", "era": "era3", "rev": 208704, "cos": 64062, "gm": 144643, "rd": 143782.0, "sga": 109687, "op_inc": 34956, "ni": 41617, "eps": 35.74, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 69.31, "opm_pct": 16.75, "nim_pct": 19.94, "yoy_rev": -24.67, "tag_zh": "单季毛利率 69.3% 史高 · 备货 Switch 2 致 FCF 转负", "hl_zh": "换代前夕硬件极低占比将 Q4 毛利率推至 69.3%（FY25 全年 61.0% 十年最高）；为 6 月 Switch 2 全球首发提前备货 ¥333.8B 库存，致 FY25 年度 FCF 短暂转负（-¥6.9B）。", "seg1": 64061, "seg2": 144643}, {"id": "FY26Q1", "fy": 2026, "q": 1, "end": "2025-06-30", "era": "era4", "rev": 572363, "cos": 387208, "gm": 185155, "rd": null, "sga": 128226, "op_inc": 56928, "ni": 96032, "eps": 82.48, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 32.35, "opm_pct": 9.95, "nim_pct": 16.78, "yoy_rev": 132.07, "tag_zh": "Switch 2 6 月全球首发 582 万台 · 营收飙升 +132%", "hl_zh": "2025 年 6 月 5 日 Nintendo Switch 2 全球首发，首月狂卖 582 万台（叠加初代 98 万台合 680 万台），营收暴涨 +132.1% 至 ¥572.4B！因硬件占比极高，毛利率阶段性下探 32.3%。", "seg1": 387208, "seg2": 185155}, {"id": "FY26Q2", "fy": 2026, "q": 2, "end": "2025-09-30", "era": "era4", "rev": 527202, "cos": 313891, "gm": 213311, "rd": null, "sga": 125058, "op_inc": 88253, "ni": 102904, "eps": 88.39, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 40.46, "opm_pct": 16.74, "nim_pct": 19.52, "yoy_rev": 90.56, "tag_zh": "Switch 2 累计破千万 · 毛利率环比急弹 +8.1pp 至 40.5%", "hl_zh": "Switch 2 Q2 再售 454 万台（半年破 1,036 万台），软件放量推动毛利率环比暴涨 +8.1pp 至 40.5%、单季净利重返 ¥102.9B，管理层将全年目标由 1,500 万台上调至 1,900 万台。", "seg1": 313891, "seg2": 213311}, {"id": "FY26Q3", "fy": 2026, "q": 3, "end": "2025-12-31", "era": "era4", "rev": 806318, "cos": 492325, "gm": 313993, "rd": null, "sga": 158781, "op_inc": 155212, "ni": 159927, "eps": 137.36, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 38.94, "opm_pct": 19.25, "nim_pct": 19.83, "yoy_rev": 86.25, "tag_zh": "史诗级 ¥806.3B 单季纪录 · Switch 2 假日季狂销 701 万台", "hl_zh": "Switch 2 首个圣诞季大爆：单季出货 701 万台 Switch 2 + 136 万台初代（合 837 万台），《马力欧卡丁车 世界》与《宝可梦传说 Z-A》驱动单季营收冲破 ¥806.3B 创任天堂 137 年历史新高！", "seg1": 492325, "seg2": 313993}, {"id": "FY26Q4", "fy": 2026, "q": 4, "end": "2026-03-31", "era": "era4", "rev": 407168, "cos": 210670, "gm": 196497, "rd": 177890.0, "sga": 136774, "op_inc": 59724, "ni": 65193, "eps": 56.28, "ocf": null, "capex": null, "fcf": null, "buy": null, "div": null, "gm_pct": 48.26, "opm_pct": 14.67, "nim_pct": 16.01, "yoy_rev": 95.09, "tag_zh": "FY26 全年 ¥2.31T 史高收官 · 毛利率回升至 48.3% · ¥999B 回购", "hl_zh": "Q4 数字营收创 ¥125.6B 纪录，毛利率强力反弹至 48.3%；FY26 全年以 ¥2,313.1B（+98.6%）营收、1,986 万台 Switch 2、¥424.1B 净利与 ¥262.6B FCF 收官，并完成 ¥999 亿股份回购注销及 60.1% 高派息。", "seg1": 210671, "seg2": 196497}], "annuals": [{"id": "FY2017", "fy": 2017, "short": "FY17", "is_ttm": false, "end": "2017-03-31", "rev": 489095, "cos": 290197, "gm": 198898, "rd": 59197, "sga": 169535, "op_inc": 29362, "ni": 102574, "eps": 85.39, "ocf": 19101, "capex": 10458, "fcf": 8643, "buy": 38, "div": 14384, "gm_pct": 40.67, "opm_pct": 6, "nim_pct": 20.97, "yoy_rev": null, "tag_zh": "", "hl_zh": "", "plat": 463000, "ip": 24250, "amer": 203954, "eur": 129455, "jpn": 130014, "oth": 25671, "seg1": 463000, "seg2": 24250}, {"id": "FY2018", "fy": 2018, "short": "FY18", "is_ttm": false, "end": "2018-03-31", "rev": 1055682, "cos": 652141, "gm": 403540, "rd": 64032, "sga": 225983, "op_inc": 177557, "ni": 139590, "eps": 116.23, "ocf": 152208, "capex": 9609, "fcf": 142599, "buy": 78, "div": 64829, "gm_pct": 38.23, "opm_pct": 16.82, "nim_pct": 13.22, "yoy_rev": 115.8, "tag_zh": "", "hl_zh": "", "plat": 1014632, "ip": 39320, "amer": 441210, "eur": 268900, "jpn": 261189, "oth": 84382, "seg1": 1014632, "seg2": 39320}, {"id": "FY2019", "fy": 2019, "short": "FY19", "is_ttm": false, "end": "2019-03-31", "rev": 1200560, "cos": 699370, "gm": 501189, "rd": 69628, "sga": 251488, "op_inc": 249701, "ni": 194009, "eps": 161.55, "ocf": 170529, "capex": 10736, "fcf": 159793, "buy": 31038, "div": 77980, "gm_pct": 41.75, "opm_pct": 20.8, "nim_pct": 16.16, "yoy_rev": 13.7, "tag_zh": "", "hl_zh": "", "plat": 1152602, "ip": 46008, "amer": 528895, "eur": 304552, "jpn": 265722, "oth": 101389, "seg1": 1152602, "seg2": 46008}, {"id": "FY2020", "fy": 2020, "short": "FY20", "is_ttm": false, "end": "2020-03-31", "rev": 1308519, "cos": 666817, "gm": 641701, "rd": 84127, "sga": 289331, "op_inc": 352370, "ni": 258641, "eps": 217.12, "ocf": 347753, "capex": 9843, "fcf": 337910, "buy": 43, "div": 108331, "gm_pct": 49.04, "opm_pct": 26.93, "nim_pct": 19.77, "yoy_rev": 9, "tag_zh": "", "hl_zh": "", "plat": 1254162, "ip": 51200, "amer": 565023, "eur": 326613, "jpn": 301189, "oth": 115694, "seg1": 1254162, "seg2": 51200}, {"id": "FY2021", "fy": 2021, "short": "FY21", "is_ttm": false, "end": "2021-03-31", "rev": 1758910, "cos": 788437, "gm": 970472, "rd": 93187, "sga": 329838, "op_inc": 640634, "ni": 480376, "eps": 403.26, "ocf": 612106, "capex": 7011, "fcf": 605095, "buy": 0, "div": 194021, "gm_pct": 55.17, "opm_pct": 36.42, "nim_pct": 27.31, "yoy_rev": 34.4, "tag_zh": "", "hl_zh": "", "plat": 1700000, "ip": 57000, "amer": 731151, "eur": 440335, "jpn": 397424, "oth": 190000, "seg1": 1700000, "seg2": 57000}, {"id": "FY2022", "fy": 2022, "short": "FY22", "is_ttm": false, "end": "2022-03-31", "rev": 1695344, "cos": 749299, "gm": 946044, "rd": 102199, "sga": 353283, "op_inc": 592760, "ni": 477691, "eps": 404.67, "ocf": 289661, "capex": 7587, "fcf": 282074, "buy": 95350, "div": 240560, "gm_pct": 55.8, "opm_pct": 34.96, "nim_pct": 28.18, "yoy_rev": -3.6, "tag_zh": "", "hl_zh": "", "plat": 1639227, "ip": 53342, "amer": 736837, "eur": 423786, "jpn": 358857, "oth": 175862, "seg1": 1639227, "seg2": 53342}, {"id": "FY2023", "fy": 2023, "short": "FY23", "is_ttm": false, "end": "2023-03-31", "rev": 1601677, "cos": 716237, "gm": 885440, "rd": 110015, "sga": 381065, "op_inc": 504375, "ni": 432768, "eps": 371.41, "ocf": 322843, "capex": 22190, "fcf": 300653, "buy": 50733, "div": 238700, "gm_pct": 55.28, "opm_pct": 31.49, "nim_pct": 27.02, "yoy_rev": -5.5, "tag_zh": "", "hl_zh": "", "plat": 1544920, "ip": 51067, "amer": 700929, "eur": 394890, "jpn": 365647, "oth": 140210, "seg1": 1544920, "seg2": 51067}, {"id": "FY2024", "fy": 2024, "short": "FY24", "is_ttm": false, "end": "2024-03-31", "rev": 1671865, "cos": 717530, "gm": 954335, "rd": 137749, "sga": 425393, "op_inc": 528941, "ni": 490602, "eps": 421.39, "ocf": 462097, "capex": 16123, "fcf": 445974, "buy": 0, "div": 236240, "gm_pct": 57.08, "opm_pct": 31.64, "nim_pct": 29.34, "yoy_rev": 4.4, "tag_zh": "", "hl_zh": "", "plat": 1567800, "ip": 92700, "amer": 741350, "eur": 405733, "jpn": 362651, "oth": 162130, "seg1": 1567800, "seg2": 92700}, {"id": "FY2025", "fy": 2025, "short": "FY25", "is_ttm": false, "end": "2025-03-31", "rev": 1164922, "cos": 454754, "gm": 710168, "rd": 143782, "sga": 427614, "op_inc": 282553, "ni": 278806, "eps": 239.47, "ocf": 12069, "capex": 19008, "fcf": -6939, "buy": 2, "div": 193191, "gm_pct": 60.96, "opm_pct": 24.26, "nim_pct": 23.93, "yoy_rev": -30.3, "tag_zh": "", "hl_zh": "", "plat": 1083500, "ip": 67600, "amer": 515130, "eur": 285744, "jpn": 274882, "oth": 89165, "seg1": 1083500, "seg2": 67600}, {"id": "FY2026", "fy": 2026, "short": "FY26", "is_ttm": false, "end": "2026-03-31", "rev": 2313051, "cos": 1404094, "gm": 908956, "rd": 177890, "sga": 548839, "op_inc": 360117, "ni": 424056, "eps": 364.51, "ocf": 289789, "capex": 27169, "fcf": 262620, "buy": 99935, "div": 147858, "gm_pct": 39.3, "opm_pct": 15.57, "nim_pct": 18.33, "yoy_rev": 98.6, "tag_zh": "", "hl_zh": "", "plat": 2239541, "ip": 73510, "amer": 935251, "eur": 551468, "jpn": 534924, "oth": 291405, "seg1": 2239541, "seg2": 73510}]};
 </script>
-<script src="../assets/mui-monograph-engine.js"></script>
+<script src="../assets/apple-monograph-engine.js"></script>
 </body>
 </html>

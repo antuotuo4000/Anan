@@ -1,434 +1,494 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-mui-color-scheme="light" data-theme="light">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>伯克希尔·哈撒韦 (BRK.B) 十年财报全景深度研究 · FY16–TTM26Q3 | 王安安研究</title>
   <meta name="description" content="伯克希尔·哈撒韦 (BRK.B) FY16Q1 — FY26Q3 全量财报全景深度分析与复利模型" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007aff'/%3E%3Cpath d='M9 22V10h3.5l3.5 7 3.5-7H23v12h-2.8v-7.4L17 21h-2l-3.2-6.4V22H9z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../assets/site-header.css" />
-  <link rel="stylesheet" href="../assets/report-sidebar.css" />
-  <link rel="stylesheet" href="../assets/mui-monograph.css" />
+  <link rel="stylesheet" href="../assets/apple-monograph.css" />
   <script src="../assets/reports-catalog.js"></script>
 </head>
 <body>
-<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
 
 <header id="anan-site-header" class="mui-appbar" data-page-type="report"></header>
 <script src="../assets/site-header.js"></script>
 
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-<div class="docs-shell">
-  <aside class="mui-sidebar" id="muiSidebar" aria-label="研报导航侧边栏">
-    <div class="sidebar-series-card">
-      <div class="co-side-nav" id="companySubfolderHub"></div>
-    </div>
-
-    <div class="sidebar-card">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <div class="sidebar-title">BRK.B 伯克希尔·哈撒韦</div>
-        <span class="era-tag" style="font-size:10.5px; padding:2px 8px;">SEC 核验</span>
+<div class="apple-shell">
+  <!-- Wide-viewport Liquid Glass Sidebar (macOS >= 900px, collapsible, <= 2 levels) -->
+  <aside class="apple-sidebar glass" id="muiSidebar" aria-label="伯克希尔·哈撒韦财报专论导航">
+    <div class="sb-identity">
+      <div class="sb-company">
+        <span>伯克希尔·哈撒韦</span>
+        <span class="sb-ticker-tag">NYSE: BRK.B</span>
       </div>
-      <div class="sidebar-sub">FY16–TTM26Q3 · 43 期财报全景研究台</div>
-      <div class="sidebar-kpis">
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">10年累计营收</span><span class="sidebar-kpi-v">$2.89T</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">TTM26Q3 毛利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-primary-main);">—</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">TTM26Q3 营利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-secondary-main);">11.9%</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">巴菲特 24 条核查</span><span class="sidebar-kpi-v" id="sideWbCount">16 / 24</span></div>
+      <div class="sb-subtitle">FY16–TTM26Q3 · 43 期财报全景研究台</div>
+      <div class="sb-metrics">
+        <div class="sb-metric-row"><span class="sb-metric-k">10年累计营收</span><span class="sb-metric-v">$2.89T</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">TTM26Q3 毛利率</span><span class="sb-metric-v is-accent">—</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">TTM26Q3 营利率</span><span class="sb-metric-v is-pos">11.9%</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">巴菲特 24 条</span><span class="sb-metric-v" id="sideWbCount">16 / 24</span></div>
       </div>
     </div>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">章节目录 · ON THIS PAGE</div>
-      <ul class="side-nav-list" id="sideNavList">
-        <li><button class="side-nav-btn active" onclick="jumpTo('sec-00', this)" type="button"><span class="side-nav-idx">00</span>核心摘要与审计总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-01', this)" type="button"><span class="side-nav-idx">01</span>营收盈利曲线与桑基图</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-02', this)" type="button"><span class="side-nav-idx">02</span>五维质量评分与支柱</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-03', this)" type="button"><span class="side-nav-idx">03</span>多年年度财报总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-04', this)" type="button"><span class="side-nav-idx">04</span>复利推演与多空博弈</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-05', this)" type="button"><span class="side-nav-idx">05</span>十年四纪元演进史</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-06', this)" type="button"><span class="side-nav-idx">06</span>巴菲特 24 条核查清单</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-07', this)" type="button"><span class="side-nav-idx">07</span>官方原始财报索引</button></li>
+    <nav aria-label="章节导航">
+      <div class="sb-section-head"><span>专论章节</span><span>8 节</span></div>
+      <ul class="sb-nav" id="sideNavList">
+        <li>
+          <button class="side-nav-btn active" data-sec="sec-00" aria-current="location" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>核心摘要与审计总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-01" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+            <span>盈利曲线与桑基图</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-02" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>五维质量评分与支柱</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-03" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+            <span>十年与 43 季财报总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-04" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+            <span>复利推演与多空博弈</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-05" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span>四纪元与案例复盘</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-06" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>巴菲特 24 条核查清单</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-07" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span>SEC EDGAR 原件索引</span>
+          </button>
+        </li>
       </ul>
-    </div>
+    </nav>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">外观与导出 · TOOLS</div>
-      <div class="side-theme-group" id="sideThemeGroup">
-        <button class="side-theme-opt active" data-theme-set="light" type="button">☀ 浅色</button>
-        <button class="side-theme-opt" data-theme-set="dark" type="button">☾ 深色</button>
-      </div>
-      <div class="side-tool-grid">
-        <button class="side-tool-btn" id="sideBtnPrint" type="button">打印 / PDF</button>
-        <button class="side-tool-btn" id="sideBtnBrief" type="button">导出摘要</button>
-      </div>
+    <div class="sb-series">
+      <div class="co-side-nav" id="companySubfolderHub"></div>
     </div>
   </aside>
 
-  <main class="page-shell">
-    <!-- Chapter 00: Unified Hero Module (Masthead + Hero 7:5 + Audited Ledger) -->
-    <section class="section hero-module" id="sec-00">
-      <div class="masthead">
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-primary">NYSE: BRK.B</span>
-          <span class="masthead-chip masthead-chip-neutral">期刊专论双栏研究台</span>
-          <span class="masthead-chip masthead-chip-success">官方全量财报审计</span>
-        </div>
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-period"><span class="masthead-chip-label">周期</span>FY16Q1 — FY26Q3</span>
-          <span class="masthead-chip masthead-chip-neutral">43 期 · 11 年度视角</span>
-          <button class="btn-text" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景</button>
-        </div>
+  <main class="apple-main">
+    <!-- Functional Layer: Sticky Liquid Glass Toolbar -->
+    <div class="apple-toolbar glass" role="toolbar" aria-label="专论工具栏">
+      <div class="toolbar-left">
+        <button class="btn btn-icon" id="btnToggleSidebar" type="button" aria-label="展开或收起侧边栏" aria-expanded="true" title="展开或收起侧边栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <span class="toolbar-status" id="toolbarPeriodStatus">十年全景 · FY16–TTM26Q3</span>
+        <button class="btn btn-plain btn-sm" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景总账</button>
       </div>
+      <div class="toolbar-right">
+        <button class="btn btn-tinted btn-sm" id="btnPrint" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>打印 / PDF</span>
+        </button>
+        <button class="btn btn-prominent btn-sm" id="btnOpenBrief" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>导出晨报</span>
+        </button>
+      </div>
+    </div>
 
+    <!-- Section 0: Executive Summary & Inset Grouped Audited Ledger -->
+    <section class="section" id="sec-00">
       <div class="hero-grid">
-        <div class="card">
-          <div class="eyebrow">
-            <span>MONOGRAPH · BRK.B</span>
-            <span class="era-tag" id="heroEraTag">跨周期四纪元 · FY16–TTM26Q3</span>
-            <span id="heroEndDate">43 期全量审计 · 截止 2026-09-30</span>
+        <article class="surface">
+          <div class="hero-eyebrow">
+            <span class="hero-tag" id="heroEraTag">跨周期四纪元 · FY16–TTM26Q3</span>
+            <span class="hero-date" id="heroEndDate">43 期全量审计 · 截止 2026-09-30</span>
           </div>
           <h1 class="hero-title" id="heroTitle">伯克希尔·哈撒韦 10年复利机器与 $377.4B 现金堡垒</h1>
           <p class="hero-prose" id="heroProse">FY2016 至 TTM26Q3 共 43 期全量财报穿透显示：伯克希尔·哈撒韦（BRK.B）年度总营收由 $215.11B 演进至 $395.36B（1.84×），最新财期综合毛利率 —、营业利润率 11.9%、归母净利润 $77.08B。</p>
-          <div class="thesis-inline">
-            <div class="thesis-head">核心投资论点 · THREE COMPOUNDING ENGINES</div>
-          <div class="thesis-item">
-            <div class="thesis-idx">01</div>
-            <div><strong>10 年营收跨周期复利：</strong>由 FY2016 的 $215.11B 演进至 TTM26Q3 的 $395.36B（+6.28% CAGR），累计创收 $2.89T。</div>
+          <div class="thesis-list">
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </span>
+              <div><strong>10 年营收跨周期复利：</strong>由 FY2016 的 $215.11B 演进至 TTM26Q3 的 $395.36B（+6.28% CAGR），累计创收 $2.89T。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+              </span>
+              <div><strong>营业利润贡献结构驱动：</strong>最新财期贡献 $47.23B，综合毛利率 —、营业利润率 11.95%。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/></svg>
+              </span>
+              <div><strong>现金流与股东复利回报：</strong>最新归母净利 $77.08B，自由现金流 $22.80B，累计净利 $516.34B。</div>
+            </div>
           </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">02</div>
-            <div><strong>营业利润贡献结构驱动：</strong>最新财期贡献 $47.23B，综合毛利率 —、营业利润率 11.95%。</div>
-          </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">03</div>
-            <div><strong>现金流与股东复利回报：</strong>最新归母净利 $77.08B，自由现金流 $22.80B，累计净利 $516.34B。</div>
-          </div>
-          </div>
-        </div>
+        </article>
 
-        <div class="ledger-card">
-          <div class="ledger-head">
-            <span id="ledgerHeadLeft">AUDITED LEDGER</span>
-            <span id="ledgerHeadRight">FY16–TTM26Q3 (43Q)</span>
+        <div class="list" aria-label="核心审计总账">
+          <div class="list-head">
+            <span class="list-head-title" id="ledgerHeadLeft">审计总账 · Audited Ledger</span>
+            <span class="list-head-meta" id="ledgerHeadRight">FY16–TTM26Q3 (43Q)</span>
           </div>
           <div id="ledgerBody"></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 01: Revenue & Margin Trajectory + 4 Breakdowns + Sankey -->
+    <!-- Section 1: Interactive Financial Charts, Breakdowns & 5-Stage Sankey -->
     <section class="section" id="sec-01">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">01</span>
-          <h2 class="sec-title">43 期营收结构与盈利跃迁曲线</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">营收盈利曲线与利润流向</h2>
+          <p class="sec-sub">覆盖 FY16–TTM26Q3 共 11 个财年、43 个完整季度，点击任意周期实时穿透利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击柱体或曲线节点即可切换该财期全景明细</div>
+        <span class="sec-meta">SEC EDGAR · Form 10-K / 10-Q</span>
       </div>
 
-      <div class="card" style="margin-bottom:16px;">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title" id="ch1Title">营收结构与盈利曲线</h3>
-            <div class="chart-note" id="ch1Note">悬停或点击节点切换财期</div>
+      <div class="period-nav" id="monographPeriodStrip"></div>
+
+      <div class="surface">
+        <div class="chart-controls">
+          <div class="segmented" id="ch1GranGroup" role="group" aria-label="时间粒度">
+            <button class="seg-btn active" data-gran="annual" aria-pressed="true" type="button">11 年年度</button>
+            <button class="seg-btn" data-gran="q-recent" aria-pressed="false" type="button">近 20 季 (FY21–FY26)</button>
+            <button class="seg-btn" data-gran="q-early" aria-pressed="false" type="button">前 20 季 (FY16–FY20)</button>
           </div>
-          <div class="chart-controls">
-            <div class="tab-group" id="ch1GranGroup" role="tablist" aria-label="图表周期切换">
-              <button class="tab-btn active" data-gran="annual" type="button">年度 (11期)</button>
-              <button class="tab-btn" data-gran="q-recent" type="button">近20季</button>
-              <button class="tab-btn" data-gran="q-early" type="button">前20季</button>
-            </div>
-            <div class="tab-group">
-              <button class="tab-btn" id="ch1TabRev" type="button">营收结构（主营产业与保险 vs 营业利润贡献）</button>
-              <button class="tab-btn active" id="ch1TabMargin" type="button">盈利曲线（毛利 / 营利 / 净利率）</button>
-            </div>
+          <div class="segmented" id="ch1ViewGroup" role="tablist" aria-label="指标视图">
+            <button class="seg-btn active" data-view="margin" role="tab" aria-selected="true" type="button">三率趋势</button>
+            <button class="seg-btn" data-view="rev" role="tab" aria-selected="false" type="button">营收结构</button>
+            <button class="seg-btn" data-view="cash" role="tab" aria-selected="false" type="button">现金流与回报</button>
           </div>
         </div>
-        <div class="mobile-scroll-hint">← 左右滑动查看完整图表 · 点击节点切换财期 →</div>
-        <div class="svg-box" id="ch1Chart"></div>
+        <h3 class="card-title" id="ch1Title" style="margin-bottom:10px;">FY2016 – TTM26Q3 年度毛利率、营业利润率与净利率走势 (%)</h3>
+        <div id="ch1Chart"></div>
+        <div class="chart-footnote" id="ch1Note"></div>
       </div>
 
-      <div class="breakdowns-grid" id="ch1Breakdowns">
-        <div class="card" id="bdPnl"></div>
-        <div class="card" id="bdProducts"></div>
-        <div class="card" id="bdRegions"></div>
-        <div class="card" id="bdCash"></div>
+      <div class="bd-grid">
+        <div class="bd-card" id="bdPnl"></div>
+        <div class="bd-card" id="bdProducts"></div>
+        <div class="bd-card" id="bdRegions"></div>
+        <div class="bd-card" id="bdCash"></div>
       </div>
 
-      <!-- Full-Width 5-Stage Income Statement Sankey Dashboard -->
-      <div class="sankey-panel" style="margin-top:16px;">
-        <div class="sankey-panel-hd">
-          <h2 class="sankey-panel-title" id="sankeyTitle">收入细分与利润流向拆解</h2>
-          <span class="sankey-panel-hint">悬停流向或节点聚焦高亮并查看拆解 · 点击锁定底部焦点</span>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title" id="sankeyTitle">收入细分与利润流向（TTM26Q3）</h3>
+          <span class="card-caption" id="sankeyBadges"></span>
         </div>
-        <div class="sankey-panel-body">
-          <div class="sankey-legend-bar">
-            <div class="sankey-legend">
-              <span class="legend-item"><span class="legend-dot" style="background:#1976d2;"></span>收入来源</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#00897b;"></span>毛利 / 营业 / 归母净利润</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#d32f2f;"></span>成本、费用与税项</span>
-            </div>
-            <span class="rev-pill" id="sankeyRevPill">总营收</span>
-          </div>
-          <div class="mobile-scroll-hint">← 左右滑动查看 5 阶段利润流向 · 点击节点查看拆解 →</div>
-          <div class="svg-box" id="sankeyContainer"></div>
-        </div>
-        <div class="sankey-panel-ft">
-          <div id="sankeyHint">悬停任意节点查看细分流向拆解。</div>
-          <div class="sankey-ft-meta" id="sankeyBadges"></div>
-        </div>
+        <div class="sankey-wrap" id="sankeyContainer"></div>
+        <div class="sankey-hint" id="sankeyHint"></div>
       </div>
     </section>
 
-    <!-- Chapter 02: Five-Dimension Rating, Filterable Sub-Scores, Pillars & Radar -->
+    <!-- Section 2: 5-Dimension Quality Rating, Radar & 4 Pillars -->
     <section class="section" id="sec-02">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">02</span>
-          <h2 class="sec-title">五维质量评分、分项明细筛选与四大复利支柱</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">五维商业质量评级与四大支柱</h2>
+          <p class="sec-sub">从盈利、生态、现金转化、资本纪律与风险敞口五个维度衡量跨周期复利质地。</p>
         </div>
-        <div class="filter-pills" id="subscoreFilters">
-          <button class="pill-btn active" data-sf="all" type="button">全部 6 项</button>
-          <button class="pill-btn" data-sf="A" type="button">仅看 A 级优势</button>
-          <button class="pill-btn" data-sf="BC" type="button">关注 B / C 风险项</button>
+        <div class="segmented" id="subscoreFilters" role="group" aria-label="评级筛选">
+          <button class="seg-btn active" data-sf="all" aria-pressed="true" type="button">全部指标</button>
+          <button class="seg-btn" data-sf="A" aria-pressed="false" type="button">仅 A 级强项</button>
+          <button class="seg-btn" data-sf="BC" aria-pressed="false" type="button">B / C 级跟踪</button>
         </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="grade-summary-box">
+      <div class="rating-grid">
+        <div class="surface">
+          <div class="grade-banner">
+            <div class="grade-ring" aria-label="综合评级 B">B</div>
             <div>
-              <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--color-muted);">BRK.B 跨周期基本面综合评级 · 最新财年基准</div>
-              <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
-                <span class="grade-big">B</span>
-                <span class="delta-pos" style="font-size:12.5px;">◆ 周期/成长过渡 · 关注盈利拐点</span>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h3 class="card-title">综合商业质量评级</h3>
+                <span class="sig-pos">◆ 周期/成长过渡 · 关注盈利拐点</span>
               </div>
+              <div class="grade-summary">基于 FY2016–TTM26Q3 真实审计财报量化评分：营收 10 年复合增速 +6.3%，最新毛利率 —、营业利润率 11.9%，综合质量评级 B。</div>
             </div>
-            <div style="font-size:12.5px; color:var(--color-muted); max-width:340px;">基于 FY2016–TTM26Q3 真实审计财报量化评分：营收 10 年复合增速 +6.3%，最新毛利率 —、营业利润率 11.9%，综合质量评级 B。</div>
           </div>
-          <div class="table-wrap" style="max-height:none;">
-            <table class="ed-table" id="subscoreTable"></table>
+          <div class="table-wrap">
+            <table class="apple-table" id="subscoreTable"></table>
           </div>
         </div>
 
-        <div class="card">
-          <div class="chart-header" style="margin-bottom:6px;">
-            <div>
-              <h3 class="chart-title">五维商业质量演进雷达</h3>
-              <div class="chart-note">MUI 蓝 TTM26Q3 · 翡翠青 FY21 · 灰蓝 FY16</div>
-            </div>
+        <div class="surface">
+          <div class="card-header">
+            <h3 class="card-title">五维质量形态演进</h3>
+            <span class="card-caption">FY26 · TTM26Q3</span>
           </div>
-          <div class="svg-box" id="radarChart"></div>
-          <div class="card-muted" style="margin-top:10px; font-size:12.5px; color:var(--color-muted); line-height:1.58;"><strong>跨周期形态演进：</strong>对比 FY16、FY21 与 TTM26Q3 五维经营剖面，直观追踪毛利定价权、营业利润贡献占比与自由现金流质量的长期变化。</div>
+          <div id="radarChart"></div>
+          <div class="sankey-hint" style="margin-top:12px;">
+            <strong>跨周期形态演进：</strong>对比 FY16、FY21 与 TTM26Q3 五维经营剖面，直观追踪毛利定价权、营业利润贡献占比与自由现金流质量的长期变化。
+          </div>
         </div>
       </div>
 
-      <div class="pillar-tabs" id="pillarTabs"></div>
-      <div class="pillar-proof" id="pillarProof"></div>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title">四大核心复利支柱</h3>
+          <span class="card-caption">点击切换对应核心论据</span>
+        </div>
+        <div class="pillar-grid" id="pillarTabs"></div>
+        <div class="pillar-proof" id="pillarProof"></div>
+      </div>
     </section>
 
-    <!-- Chapter 03: Annual Table -->
+    <!-- Section 3: Sortable macOS Annual / Quarterly / Cash Flow Financial Ledger -->
     <section class="section" id="sec-03">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">03</span>
-          <h2 class="sec-title">跨周期年度财报总账</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">十年与 43 季财报总账</h2>
+          <p class="sec-sub">支持点击表头排序与 CSV 导出；点击任意财年或财季行，立即联动切换全页视角。</p>
         </div>
-        <div class="sec-sub">点击任意行同步切换全页财期视角</div>
       </div>
 
-      <div class="card">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title">FY16Q1 — FY26Q3 年度汇总总账</h3>
-            <div class="chart-note">单位：$B / M · 全部数据核验自官方原始财报披露</div>
+      <div class="surface-flush">
+        <div class="list-head" style="flex-wrap:wrap; gap:10px;">
+          <div class="segmented" id="ch3TabGroup" role="tablist" aria-label="财务报表视图">
+            <button class="seg-btn active" data-ch3tab="annual" role="tab" aria-selected="true" type="button">年度利润表 (11Y)</button>
+            <button class="seg-btn" data-ch3tab="quarterly" role="tab" aria-selected="false" type="button">季度明细 (43Q)</button>
+            <button class="seg-btn" data-ch3tab="cashflow" role="tab" aria-selected="false" type="button">现金流与资本配置</button>
           </div>
-          <button class="btn-outline" id="btnToggleAnnual" type="button">收起年度表</button>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn btn-tinted btn-sm" id="btnExportCsv" type="button">导出 CSV</button>
+            <button class="btn btn-plain btn-sm" id="btnToggleAnnual" type="button">收起报表</button>
+          </div>
         </div>
-        <div class="table-wrap" id="annualTableWrap" style="max-height:none;">
-          <table class="ed-table clickable" id="annualTable"></table>
+        <div class="table-wrap" id="annualTableWrap">
+          <table class="apple-table" id="annualTable"></table>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 04: Cash Flow, Compounding Simulator & Bull/Risk -->
+    <!-- Section 4: Buyback Compounding Simulator & Bull vs Risk -->
     <section class="section" id="sec-04">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">04</span>
-          <h2 class="sec-title">现金流引擎、长期复利模拟与多空博弈</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">复利推演与多空博弈</h2>
+          <p class="sec-sub">累计营收 $2.89T · 最新 FCF $22.80B</p>
         </div>
-        <div class="sec-sub">累计营收 $2.89T · 最新 FCF $22.80B</div>
+        <div class="segmented" id="simPresets" role="group" aria-label="情景预设">
+          <button class="seg-btn" data-preset="cons" aria-pressed="false" type="button">保守 14.3%</button>
+          <button class="seg-btn active" data-preset="base" aria-pressed="true" type="button">基准 22.0%</button>
+          <button class="seg-btn" data-preset="bull" aria-pressed="false" type="button">乐观 24.0%</button>
+        </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="chart-header">
-            <div>
-              <h3 class="chart-title">盈利与资本回报复利推演曲线</h3>
-              <div class="chart-note">实线（MUI 蓝）= 含回购/派息再投资增益 (+2%/年) · 虚线（翡翠青）= 仅净利润内生</div>
+      <div class="surface">
+        <div class="sim-grid">
+          <div class="sim-ctrl-group">
+            <div class="slider-row">
+              <div class="slider-head"><span>初始投入本金</span><strong id="lblPrincipal">$100,000</strong></div>
+              <input class="apple-range" id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" aria-label="初始投入本金" />
             </div>
-            <div class="tab-group" id="simPresets">
-              <button class="tab-btn" data-preset="cons" type="button">保守 14.3%</button>
-              <button class="tab-btn active" data-preset="base" type="button">基准 22%</button>
-              <button class="tab-btn" data-preset="bull" type="button">乐观 24%</button>
+            <div class="slider-row">
+              <div class="slider-head"><span>长期持有年限</span><strong id="lblYears">10 年</strong></div>
+              <input class="apple-range" id="rngYears" type="range" min="3" max="20" step="1" value="10" aria-label="长期持有年限" />
             </div>
-          </div>
-          <div class="svg-box" id="simChart"></div>
-          <div class="sim-kpis" id="simKpis"></div>
-        </div>
-
-        <div class="card">
-          <h3 class="bd-title">参数控制台 <span>交互推演</span></h3>
-          <div class="sim-controls">
-            <div class="slider-group">
-              <label>初始投入本金 <span id="lblPrincipal">$100,000</span></label>
-              <input id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" />
+            <div class="slider-row">
+              <div class="slider-head"><span>内生净利润年化增速 (CAGR)</span><strong id="lblCagr">22.0%</strong></div>
+              <input class="apple-range" id="rngCagr" type="range" min="3" max="25" step="0.5" value="22" aria-label="内生净利润年化增速" />
             </div>
-            <div class="slider-group">
-              <label>复利持有年限 <span id="lblYears">10 年</span></label>
-              <input id="rngYears" type="range" min="3" max="20" step="1" value="10" />
-            </div>
-            <div class="slider-group">
-              <label>净利润年化增速 (CAGR) <span id="lblCagr">22%</span></label>
-              <input id="rngCagr" type="range" min="4" max="24" step="0.5" value="22" />
-            </div>
-            <label style="display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--color-ink); cursor:pointer;">
-              <input id="chkBoost" type="checkbox" checked style="accent-color:var(--color-accent); width:14px; height:14px;" />
-              叠加年均 2% 回购注销 / 股息再投资增益
+            <label class="switch-row" for="chkBoost">
+              <span>叠加回购缩股增厚（+2.0%/年）</span>
+              <input class="switch" id="chkBoost" type="checkbox" checked />
             </label>
-            <div class="card-muted" style="font-size:12px; color:var(--color-muted); line-height:1.58;"><strong>历史锚点：</strong>FY2016 至 TTM26Q3 营收复合增速 <strong>+83.79%</strong>，最新营业利润率 <strong>11.9%</strong>。</div>
+            <div class="sankey-hint" style="margin-top:0;">
+              <strong>历史锚点：</strong>FY2016 至 TTM26Q3 营收复合增速 <strong>+83.79%</strong>，最新营业利润率 <strong>11.9%</strong>。
+            </div>
+          </div>
+
+          <div>
+            <div id="simChart"></div>
+            <div class="sim-kpis" id="simKpis"></div>
           </div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-pos);">多头核心论点 · BULL CASE <span>护城河与期权</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 长期复利增长</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">+83.79% 跨周期 CAGR</span></div>
-        <div class="kv-row"><span class="kv-k">02 · 营业利润贡献</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新贡献 $47.23B</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 盈利能力壁垒</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">GM — · OpM 11.9%</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 现金流底盘</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新 FCF $22.80B</span></div>
+      <div class="bull-risk-grid">
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">多头核心看点</span>
+            <span class="sig-pos">▲ 复利驱动</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">长期复利增长</span><span class="list-row-secondary">+83.79% 跨周期 CAGR</span></div>
+          <div class="list-row"><span class="list-row-primary">营业利润贡献</span><span class="list-row-secondary">最新贡献 $47.23B</span></div>
+          <div class="list-row"><span class="list-row-primary">盈利能力壁垒</span><span class="list-row-secondary">GM — · OpM 11.9%</span></div>
+          <div class="list-row"><span class="list-row-primary">现金流底盘</span><span class="list-row-secondary">最新 FCF $22.80B</span></div>
         </div>
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-neg);">关键风险监控 · CRITICAL RISKS <span>下行因子</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 行业与需求周期</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">宏观景气与库存波动</span></div>
-        <div class="kv-row"><span class="kv-k">02 · 竞争格局演进</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">份额争夺与定价权考验</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 资本开支与投入</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">阶段性压制 FCF 转化</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 估值安全边际</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">防范高预期倍数回撤</span></div>
+
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">关键风险跟踪</span>
+            <span class="sig-neg">▼ 风险敞口</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">行业与需求周期</span><span class="list-row-secondary">宏观景气与库存波动</span></div>
+          <div class="list-row"><span class="list-row-primary">竞争格局演进</span><span class="list-row-secondary">份额争夺与定价权考验</span></div>
+          <div class="list-row"><span class="list-row-primary">资本开支与投入</span><span class="list-row-secondary">阶段性压制 FCF 转化</span></div>
+          <div class="list-row"><span class="list-row-primary">估值安全边际</span><span class="list-row-secondary">防范高预期倍数回撤</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 05: 4 Eras & 2 Case Studies -->
+    <!-- Section 5: Historical Eras & Case Studies -->
     <section class="section" id="sec-05">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">05</span>
-          <h2 class="sec-title">十年四纪元演进与两大财务案例深度复盘</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">四纪元与案例复盘</h2>
+          <p class="sec-sub">点击任一纪元卡片，直接跳转至该时代标志性财季查看完整利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击纪元卡片跳转标志性财期</div>
       </div>
 
-      <div class="grid-4" style="margin-bottom:16px;" id="eraCards"></div>
+      <div class="era-grid" id="eraCards"></div>
 
-      <div class="grid-2">
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 01</span><span>PROFITABILITY PEAK</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">经营巅峰检验：FY2024 盈利质量与规模跃迁</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>营收与利润峰值：</strong>FY2024 录得总营收 <strong>$371.43B</strong>，营业利润 <strong>$47.44B</strong>（营利率 12.8%），归母净利润 <strong>$89.00B</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（$105.65B）。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">跨周期验证：对比起点 FY2016（营收 $215.11B），核心盈利中枢完成系统性抬升。</div>
-      </div>
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 02</span><span>MARGIN &amp; CASH DISCIPLINE</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">利润率护城河与现金流转化：FY26Q3 结构复盘</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>利润率标杆：</strong>FY26Q3 录得周期高点毛利率 <strong>—</strong>；最新财期 TTM26Q3 核心引擎 营业利润贡献 贡献 <strong>$47.23B</strong>，自由现金流 <strong>$22.80B</strong>。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
-      </div>
+      <div class="case-grid">
+        <article class="surface">
+          <div class="case-tag">PROFITABILITY PEAK</div>
+          <h3 class="case-title">经营巅峰检验：FY2024 盈利质量与规模跃迁</h3>
+          <p class="case-body"><strong>营收与利润峰值：</strong>FY2024 录得总营收 <strong>$371.43B</strong>，营业利润 <strong>$47.44B</strong>（营利率 12.8%），归母净利润 <strong>$89.00B</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（$105.65B）。</p>
+          <div class="case-foot">跨周期验证：对比起点 FY2016（营收 $215.11B），核心盈利中枢完成系统性抬升。</div>
+        </article>
+
+        <article class="surface">
+          <div class="case-tag">MARGIN &amp; CASH DISCIPLINE</div>
+          <h3 class="case-title">利润率护城河与现金流转化：FY26Q3 结构复盘</h3>
+          <p class="case-body"><strong>利润率标杆：</strong>FY26Q3 录得周期高点毛利率 <strong>—</strong>；最新财期 TTM26Q3 核心引擎 营业利润贡献 贡献 <strong>$47.23B</strong>，自由现金流 <strong>$22.80B</strong>。</p>
+          <div class="case-foot">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
+        </article>
       </div>
     </section>
 
-    <!-- Chapter 06: Warren Buffett 24-Point Investment Checklist -->
+    <!-- Section 6: Buffett 24-Point Interactive Checklist -->
     <section class="section" id="sec-06">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">06</span>
-          <h2 class="sec-title">沃伦·巴菲特的投资检查清单（24 条交互核查表）</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">巴菲特 24 条价值核查清单</h2>
+          <p class="sec-sub">伯克希尔·哈撒韦（BRK.B）跨周期基本面核验：周期/成长过渡 · 关注盈利拐点，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</p>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <a class="btn-outline" href="./buffett_checklist.html" style="display:inline-flex; align-items:center; gap:4px; text-decoration:none;">原版清单 ↗</a>
-          <button class="btn-outline" id="btnCheckReset" type="button">BRK.B 预置 (16/24)</button>
-          <button class="btn-outline" id="btnCheckAll" type="button">全部勾选</button>
-          <button class="btn-outline" id="btnCheckClear" type="button">清空勾选</button>
-        </div>
+        <span class="sig-warn" id="wbVerdictChip">16 / 24 已通过 · 1 项警示</span>
       </div>
-      <div class="card">
-        <div class="wb-summary-banner">
-          <div><strong>BRK.B 伯克希尔·哈撒韦 · 巴菲特清单评估：</strong>伯克希尔·哈撒韦（BRK.B）跨周期基本面核验：周期/成长过渡 · 关注盈利拐点，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</div>
-          <span class="era-tag" id="wbVerdictChip">16 / 24 已通过 · 1 项红旗警示</span>
-        </div>
-        <div class="check-bar-wrap" style="margin-bottom:14px;">
-          <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--color-ink);" id="checkScore">16 / 24 已通过</div>
-          <div class="check-track"><div class="check-fill" id="checkFill" style="width:66.7%;"></div></div>
-        </div>
-        <div class="wb-band-stats">
-          <div class="wb-band-chips" id="wbBandFilters">
-            <button class="pill-btn active" data-band="unchecked" type="button">未勾选</button>
-            <button class="pill-btn" data-band="all" type="button">全部 24 条</button>
-            <button class="pill-btn" data-band="business" type="button">商业模式 (1–9)</button>
-            <button class="pill-btn" data-band="management" type="button">管理层 (10–18)</button>
-            <button class="pill-btn" data-band="financials" type="button">财务状况 (19–24)</button>
-            <button class="pill-btn" data-band="flagged" type="button">红旗警示</button>
+
+      <div class="surface">
+        <div class="wb-summary-bar">
+          <div>
+            <strong style="font-size:1.0625rem;" id="checkScore">16 / 24 已通过</strong>
+            <span class="card-caption" style="margin-left:8px;">点击条目展开巴菲特原意 · 勾选状态自动本地保存</span>
           </div>
-          <div style="font-size:11.5px; color:var(--mui-palette-text-secondary);">点击左侧勾选通过 · 点击 ⚑ 标记红旗 · 点击条目展开巴菲特原意</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-tinted btn-sm" id="btnCheckReset" type="button">恢复预置</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckAll" type="button">全选</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckClear" type="button">清空</button>
+          </div>
         </div>
-        <div id="checkList"></div>
+        <div class="wb-meter"><div class="wb-meter-fill" id="checkFill" style="width:66.7%;"></div></div>
+
+        <div style="margin-top:14px;">
+          <div class="segmented" id="wbBandFilters" role="group" aria-label="核查筛选">
+            <button class="seg-btn active" data-band="unchecked" aria-pressed="true" type="button">仅看未通过/待核</button>
+            <button class="seg-btn" data-band="all" aria-pressed="false" type="button">全部 24 条</button>
+            <button class="seg-btn" data-band="business" aria-pressed="false" type="button">商业模式 (1–9)</button>
+            <button class="seg-btn" data-band="management" aria-pressed="false" type="button">管理层 (10–18)</button>
+            <button class="seg-btn" data-band="financials" aria-pressed="false" type="button">财务质量 (19–24)</button>
+            <button class="seg-btn" data-band="flagged" aria-pressed="false" type="button">红旗警示</button>
+          </div>
+        </div>
       </div>
+
+      <div id="checkList"></div>
     </section>
 
-    <!-- Chapter 07: SEC EDGAR / Official Filings -->
+    <!-- Section 7: Official Filings Index -->
     <section class="section" id="sec-07">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">07</span>
-          <h2 class="sec-title">官方原始财报核验索引与会计口径说明</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">SEC EDGAR 原件索引与会计口径</h2>
+          <p class="sec-sub">直达 伯克希尔·哈撒韦 (NYSE: BRK.B) 共 1 份官方原始财报公告与核验文档。</p>
         </div>
-        <div class="sec-sub">1 份官方原始财报直链</div>
+        <span class="sec-meta">1 份官方原件</span>
       </div>
-      <div class="card-muted" style="margin-bottom:14px; font-size:12.5px; color:var(--color-muted); line-height:1.64;"><strong>会计口径与数据源：</strong>本专著全部 43 期季度与 FY2016–TTM26Q3 年度数据均严格提取自 伯克希尔·哈撒韦（BRK.B）官方披露财报（SEC EDGAR 10-K / 10-Q / 20-F / 6-K 或交易所原始公告），统一以报告原币种（$B / M）计量，保留原始审计口径。</div>
+
+      <div class="surface methodology-box">
+        <strong>会计口径与数据源：</strong>本专著全部 43 期季度与 FY2016–TTM26Q3 年度数据均严格提取自 伯克希尔·哈撒韦（BRK.B）官方披露财报（SEC EDGAR 10-K / 10-Q / 20-F / 6-K 或交易所原始公告），统一以报告原币种（$B / M）计量，保留原始审计口径。
+      </div>
+
       <div class="sec-grid" id="secGrid"></div>
     </section>
   </main>
 </div>
 
-<!-- Export Markdown Brief Modal -->
-<div class="modal-backdrop" id="exportModal" onclick="if(event.target===this)closeExportDialog()">
-  <div class="modal-dialog">
+<!-- Narrow-viewport Floating Liquid Glass Bottom Tab Bar (iOS < 900px, tab-bars.md) -->
+<nav class="tabbar glass" id="appleTabbar" aria-label="移动端章节导航">
+  <button class="tabbar-item active" data-sec="sec-00" aria-current="location" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>概览</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-01" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+    <span>图表</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-03" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+    <span>总账</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-06" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>核查</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-07" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span>原件</span>
+  </button>
+</nav>
+
+<!-- Apple Sheet Presentation: Export Markdown Brief -->
+<div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+  <div class="modal-sheet">
+    <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="modal-hd">
-      <strong style="font-size:14px;">导出投研晨报摘要（Markdown）</strong>
-      <button class="btn-text" onclick="closeExportDialog()" type="button">关闭</button>
+      <strong id="exportModalTitle" style="font-size:1rem;">导出投研晨报摘要（Markdown）</strong>
+      <button class="btn btn-plain btn-sm" onclick="closeExportDialog()" type="button">完成</button>
     </div>
     <div class="modal-bd">
       <pre class="export-pre" id="exportContent"></pre>
     </div>
     <div class="modal-ft">
-      <button class="btn-outline" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
-      <button class="btn-accent" onclick="copyExport()" type="button">一键复制晨报</button>
+      <button class="btn btn-tinted" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
+      <button class="btn btn-prominent" onclick="copyExport()" type="button">一键复制晨报</button>
     </div>
   </div>
 </div>
 
-<div class="chart-tooltip" id="chartTooltip"></div>
-<div class="sankey-hover-card" id="sankeyHoverCard" aria-hidden="true"></div>
-<div class="toast" id="toast"></div>
+<!-- Functional Layer: Liquid Glass Floating Popovers & Toast -->
+<div class="chart-tooltip glass" id="chartTooltip" role="tooltip"></div>
+<div class="sankey-hover-card glass" id="sankeyHoverCard" aria-hidden="true"></div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 window.MONOGRAPH_CONFIG = {"ticker": "BRK.B", "exchange": "NYSE: BRK.B", "companyZh": "伯克希尔·哈撒韦", "companyEn": "Berkshire Hathaway Inc.", "pageTitle": "伯克希尔·哈撒韦 (BRK.B) 十年财报全景深度研究 · FY16–TTM26Q3 | 王安安研究", "metaDesc": "伯克希尔·哈撒韦 (BRK.B) FY16Q1 — FY26Q3 全量财报全景深度分析与复利模型", "sidebarTitle": "BRK.B 伯克希尔·哈撒韦", "sidebarSub": "FY16–TTM26Q3 · 43 期财报全景研究台", "sourceBadge": "SEC 核验", "periodLabel": "FY16Q1 — FY26Q3", "shortSpan": "FY16–TTM26Q3", "currencySymbol": "$", "epsSymbol": "$", "unitLabel": "$B / M", "seg1Label": "主营产业与保险", "seg2Label": "营业利润贡献", "marginMilestone": 40, "bd2Title": "核心业务板块拆解", "bd3Title": "关键盈利比率指标", "sidebarKpis": [{"k": "10年累计营收", "v": "$2.89T"}, {"k": "TTM26Q3 毛利率", "v": "—", "color": "var(--mui-palette-primary-main)"}, {"k": "TTM26Q3 营利率", "v": "11.9%", "color": "var(--mui-palette-secondary-main)"}], "hero": {"eraTag": "跨周期四纪元 · FY16–TTM26Q3", "endDate": "43 期全量审计 · 截止 2026-09-30", "title": "伯克希尔·哈撒韦 10年复利机器与 $377.4B 现金堡垒", "prose": "FY2016 至 TTM26Q3 共 43 期全量财报穿透显示：伯克希尔·哈撒韦（BRK.B）年度总营收由 $215.11B 演进至 $395.36B（1.84×），最新财期综合毛利率 —、营业利润率 11.9%、归母净利润 $77.08B。", "theses": [{"lead": "10 年营收跨周期复利：", "body": "由 FY2016 的 $215.11B 演进至 TTM26Q3 的 $395.36B（+6.28% CAGR），累计创收 $2.89T。"}, {"lead": "营业利润贡献结构驱动：", "body": "最新财期贡献 $47.23B，综合毛利率 —、营业利润率 11.95%。"}, {"lead": "现金流与股东复利回报：", "body": "最新归母净利 $77.08B，自由现金流 $22.80B，累计净利 $516.34B。"}]}, "overviewLedger": [{"label": "跨周期累计总营收 (10Y)", "sub": "FY2016 $215.11B → TTM26Q3 $395.36B", "val": "$2.89T", "delta": "+6.28% CAGR", "deltaType": "pos", "focal": true}, {"label": "最新财期营收 (TTM26Q3)", "sub": "营业利润贡献 $47.23B", "val": "$395.36B", "delta": "毛利率 —", "deltaType": "pos"}, {"label": "营业利润与营利率 (TTM26Q3)", "sub": "累计归母净利 $516.34B", "val": "$47.23B", "delta": "OpM 11.9%", "deltaType": "pos"}, {"label": "归母净利润 (TTM26Q3)", "sub": "稀释 EPS $35.80", "val": "$77.08B", "delta": "NIM 19.5%", "deltaType": "pos"}, {"label": "自由现金流 (TTM26Q3)", "sub": "累计 FCF $240.53B", "val": "$22.80B", "delta": "转化率 30%", "deltaType": "pos"}], "segmentKeys": [{"key": "seg_1", "label": "GEICO 车险", "color": "#1976d2"}, {"key": "seg_2", "label": "BH 初级保险集团", "color": "#00897b"}, {"key": "seg_3", "label": "BH 再保险集团", "color": "#5c6bc0"}, {"key": "seg_4", "label": "保险投资收益", "color": "#ed6c02"}, {"key": "seg_5", "label": "BNSF 铁路", "color": "#7c3aed"}, {"key": "seg_6", "label": "BHE 能源公用事业", "color": "#0288d1"}, {"key": "seg_7", "label": "Pilot 旅服中心", "color": "#0f766e"}, {"key": "seg_8", "label": "制造业板块", "color": "#64748b"}], "regionKeys": [], "grade": "B", "gradeDelta": "◆ 周期/成长过渡 · 关注盈利拐点", "gradeSummary": "基于 FY2016–TTM26Q3 真实审计财报量化评分：营收 10 年复合增速 +6.3%，最新毛利率 —、营业利润率 11.9%，综合质量评级 B。", "subscores": [{"dim": "营收复利", "name": "10 年营收 CAGR", "val": "+6.3% ($215.11B→$395.36B)", "g": "A"}, {"dim": "毛利定价", "name": "TTM26Q3 综合毛利率", "val": "—", "g": "B"}, {"dim": "经营杠杆", "name": "TTM26Q3 营业利润率", "val": "11.95% ($47.23B)", "g": "C"}, {"dim": "归母盈利", "name": "TTM26Q3 归母净利率", "val": "19.50% ($77.08B)", "g": "A"}, {"dim": "现金质量", "name": "自由现金流 FCF", "val": "$22.80B (30% NI)", "g": "C"}, {"dim": "结构升级", "name": "营业利润贡献占比", "val": "11.9% ($47.23B)", "g": "C"}], "radar": {"axes": ["毛利定价", "结构占比", "营业利润率", "FCF 质量", "净利转化"], "legend": "MUI 蓝 TTM26Q3 · 翡翠青 FY21 · 灰蓝 FY16", "series": [{"name": "FY26", "vals": [55, 15, 35, 47, 44], "color": "#64748b", "fillOp": 0.12, "sw": 1.5}, {"name": "FY26", "vals": [55, 15, 38, 48, 87], "color": "#00897b", "fillOp": 0.15, "sw": 2}, {"name": "TTM26Q3", "vals": [55, 15, 42, 39, 61], "color": "#0073E6", "fillOp": 0.22, "sw": 2.4}], "noteHtml": "<strong>跨周期形态演进：</strong>对比 FY16、FY21 与 TTM26Q3 五维经营剖面，直观追踪毛利定价权、营业利润贡献占比与自由现金流质量的长期变化。"}, "pillars": [{"k": "01 · 规模与增长引擎", "t": "营业利润贡献驱动跨周期扩张", "m": "$215.11B → $395.36B", "body": "<strong>01 · 规模与增长引擎：</strong>跨周期累计创造总营收 $2.89T，由 FY2016 的 $215.11B 增长至 TTM26Q3 的 $395.36B；核心引擎 营业利润贡献 最新贡献 $47.23B。"}, {"k": "02 · 毛利与定价壁垒", "t": "综合毛利率韧性与产品组合升级", "m": "— → —", "body": "<strong>02 · 毛利与定价壁垒：</strong>最新财期综合毛利率录得 —（对比起点 FY2016 的 —），印证定价权与成本结构壁垒。"}, {"k": "03 · 经营杠杆效率", "t": "营业利润率中枢与费用纪律", "m": "OpM 11.9% · 净利 $77.08B", "body": "<strong>03 · 经营杠杆效率：</strong>最新财期实现营业利润 $47.23B（营业利润率 11.95%），累计归母净利润达 $516.34B。"}, {"k": "04 · 现金流与资本配置", "t": "自由现金流创造力与股东回报", "m": "累计 FCF $240.53B", "body": "<strong>04 · 现金流与资本配置：</strong>最新财期自由现金流 $22.80B（累计 $240.53B），持续支撑高回报研发投入、派息与回购复利。"}], "ch4Sub": "累计营收 $2.89T · 最新 FCF $22.80B", "simDefaults": {"principal": 100000, "years": 10, "cagr": 22, "boost": true, "boostRate": 2}, "simPresets": {"cons": 14.3, "base": 22, "bull": 24}, "simAnchorHtml": "<strong>历史锚点：</strong>FY2016 至 TTM26Q3 营收复合增速 <strong>+83.79%</strong>，最新营业利润率 <strong>11.9%</strong>。", "bullPoints": [{"k": "01 · 长期复利增长", "v": "+83.79% 跨周期 CAGR"}, {"k": "02 · 营业利润贡献", "v": "最新贡献 $47.23B"}, {"k": "03 · 盈利能力壁垒", "v": "GM — · OpM 11.9%"}, {"k": "04 · 现金流底盘", "v": "最新 FCF $22.80B"}], "riskPoints": [{"k": "01 · 行业与需求周期", "v": "宏观景气与库存波动"}, {"k": "02 · 竞争格局演进", "v": "份额争夺与定价权考验"}, {"k": "03 · 资本开支与投入", "v": "阶段性压制 FCF 转化"}, {"k": "04 · 估值安全边际", "v": "防范高预期倍数回撤"}], "eras": [{"id": "era1", "qJump": "FY18Q2", "badge": "ERA 01 · FY16–FY18", "title": "筑底与结构定型期", "desc": "营收由 $215.11B 演进至 $239.93B，毛利率 —、营业利润率 6.0%，归母净利 $44.94B。", "foot": "代表季：FY18Q2 →"}, {"id": "era2", "qJump": "FY21Q1", "badge": "ERA 02 · FY19–FY21", "title": "规模扩张与提效期", "desc": "营收由 $247.84B 演进至 $245.58B，毛利率 —、营业利润率 8.9%，归母净利 $42.52B。", "foot": "代表季：FY21Q1 →"}, {"id": "era3", "qJump": "FY23Q4", "badge": "ERA 03 · FY22–FY24", "title": "周期波动与韧性考验", "desc": "营收由 $276.19B 演进至 $364.48B，毛利率 —、营业利润率 10.3%，归母净利 $96.22B。", "foot": "代表季：FY23Q4 →"}, {"id": "era4", "qJump": "FY26Q3", "badge": "ERA 04 · FY16–TTM26Q3", "title": "新范式跃迁与价值兑现", "desc": "营收由 $371.43B 演进至 $395.36B，毛利率 —、营业利润率 11.9%，归母净利 $77.08B。", "foot": "代表季：FY26Q3 →"}], "cases": [{"tag": "PROFITABILITY PEAK", "title": "经营巅峰检验：FY2024 盈利质量与规模跃迁", "bodyHtml": "<strong>营收与利润峰值：</strong>FY2024 录得总营收 <strong>$371.43B</strong>，营业利润 <strong>$47.44B</strong>（营利率 12.8%），归母净利润 <strong>$89.00B</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（$105.65B）。", "footHtml": "跨周期验证：对比起点 FY2016（营收 $215.11B），核心盈利中枢完成系统性抬升。"}, {"tag": "MARGIN & CASH DISCIPLINE", "title": "利润率护城河与现金流转化：FY26Q3 结构复盘", "bodyHtml": "<strong>利润率标杆：</strong>FY26Q3 录得周期高点毛利率 <strong>—</strong>；最新财期 TTM26Q3 核心引擎 营业利润贡献 贡献 <strong>$47.23B</strong>，自由现金流 <strong>$22.80B</strong>。", "footHtml": "投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。"}], "wbSummary": "伯克希尔·哈撒韦（BRK.B）跨周期基本面核验：周期/成长过渡 · 关注盈利拐点，建议结合 24 项定性清单逐项复核护城河与估值安全边际。", "wbPresetChecked": [1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 22], "wbPresetFlagged": [18], "wbNotes": {"2": "最新财期 TTM26Q3 营收 $395.36B，核心引擎 营业利润贡献 贡献 $47.23B（占比 11.9%）。", "21": "最新财期 OCF $45.11B、FCF $22.80B，跨周期财务底座与现金流转化需结合资本开支节奏审视。", "23": "TTM26Q3 综合毛利率 —、营业利润率 11.95%、净利率 19.50%。"}, "secMethodologyHtml": "<strong>会计口径与数据源：</strong>本专著全部 43 期季度与 FY2016–TTM26Q3 年度数据均严格提取自 伯克希尔·哈撒韦（BRK.B）官方披露财报（SEC EDGAR 10-K / 10-Q / 20-F / 6-K 或交易所原始公告），统一以报告原币种（$B / M）计量，保留原始审计口径。", "secFilings": [{"form": "EDGAR Portal", "period": "CIK 0001067983", "desc": "伯克希尔·哈撒韦 (BRK.B) SEC EDGAR 官方全量申报档案库（10-K / 10-Q / 8-K / 20-F）", "url": "https://www.sec.gov/edgar/browse/?CIK=0001067983"}], "quarters": [{"id": "FY16Q1", "fy": 2016, "q": 1, "end": "2016-03-31", "rev": 52163, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 3737, "ni": 5589, "eps": 2.27, "ocf": 7454.0, "capex": 2843.0, "fcf": 4611.0, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 7.16, "nim_pct": 10.71, "yoy_rev": null, "tag_zh": "", "hl_zh": "", "seg1": 48426, "seg2": 3737}, {"id": "FY16Q2", "fy": 2016, "q": 2, "end": "2016-06-30", "rev": 54254, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 4607, "ni": 5001, "eps": 2.03, "ocf": 7810.0, "capex": 3301.0, "fcf": 4509.0, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 8.49, "nim_pct": 9.22, "yoy_rev": null, "tag_zh": "", "hl_zh": "", "seg1": 49647, "seg2": 4607}, {"id": "FY16Q3", "fy": 2016, "q": 3, "end": "2016-09-30", "rev": 58843, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 4851, "ni": 7198, "eps": 2.92, "ocf": 9833.0, "capex": 3285.0, "fcf": 6548.0, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 8.24, "nim_pct": 12.23, "yoy_rev": null, "tag_zh": "", "hl_zh": "", "seg1": 53992, "seg2": 4851}, {"id": "FY16Q4", "fy": 2016, "q": 4, "end": "2016-12-31", "rev": 49854, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 4382, "ni": 6286, "eps": 2.55, "ocf": 7550.0, "capex": 3525.0, "fcf": 4025.0, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 8.79, "nim_pct": 12.61, "yoy_rev": null, "tag_zh": "", "hl_zh": "", "seg1": 45472, "seg2": 4382}, {"id": "FY17Q1", "fy": 2017, "q": 1, "end": "2017-03-31", "rev": 64370, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 3556, "ni": 4060, "eps": 1.64, "ocf": 18295.0, "capex": 2355.0, "fcf": 15940.0, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 5.52, "nim_pct": 6.31, "yoy_rev": 23.4, "tag_zh": "", "hl_zh": "", "seg1": 60814, "seg2": 3556}, {"id": "FY17Q2", "fy": 2017, "q": 2, "end": "2017-06-30", "rev": 57256, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 4119, "ni": 4262, "eps": 1.73, "ocf": 8327.0, "capex": 2794.0, "fcf": 5533.0, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 7.19, "nim_pct": 7.44, "yoy_rev": 5.53, "tag_zh": "", "hl_zh": "", "seg1": 53137, "seg2": 4119}, {"id": "FY17Q3", "fy": 2017, "q": 3, "end": "2017-09-30", "rev": 59507, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 3444, "ni": 4067, "eps": 3.05, "ocf": 10877.0, "capex": 3262.0, "fcf": 7615.0, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 5.79, "nim_pct": 6.83, "yoy_rev": 1.13, "tag_zh": "", "hl_zh": "", "seg1": 56063, "seg2": 3444}, {"id": "FY17Q4", "fy": 2017, "q": 4, "end": "2017-12-31", "rev": 58800, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 3338, "ni": 32551, "eps": 11.78, "ocf": 8229.0, "capex": 3297.0, "fcf": 4932.0, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 5.68, "nim_pct": 55.36, "yoy_rev": 17.94, "tag_zh": "", "hl_zh": "", "seg1": 55462, "seg2": 3338}, {"id": "FY18Q1", "fy": 2018, "q": 1, "end": "2018-03-31", "rev": 58473, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": null, "ni": -1138, "eps": -0.46, "ocf": 7556.0, "capex": 2589.0, "fcf": 4967.0, "buy": null, "div": 0.0, "gm_pct": null, "opm_pct": null, "nim_pct": -1.95, "yoy_rev": -9.16, "tag_zh": "", "hl_zh": "", "seg1": 58473, "seg2": 0}, {"id": "FY18Q2", "fy": 2018, "q": 2, "end": "2018-06-30", "rev": 62200, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": null, "ni": 12011, "eps": 4.86, "ocf": 8535.0, "capex": 3740.0, "fcf": 4795.0, "buy": null, "div": 0.0, "gm_pct": null, "opm_pct": null, "nim_pct": 19.31, "yoy_rev": 8.63, "tag_zh": "", "hl_zh": "", "seg1": 62200, "seg2": 0}, {"id": "FY18Q3", "fy": 2018, "q": 3, "end": "2018-09-30", "rev": 63450, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": null, "ni": 18540, "eps": 7.52, "ocf": 10464.0, "capex": 3711.0, "fcf": 6753.0, "buy": null, "div": 0.0, "gm_pct": null, "opm_pct": null, "nim_pct": 29.22, "yoy_rev": 6.63, "tag_zh": "", "hl_zh": "", "seg1": 63450, "seg2": 0}, {"id": "FY18Q4", "fy": 2018, "q": 4, "end": "2018-12-31", "rev": 63714, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 5720, "ni": -25392, "eps": -10.29, "ocf": 10845.0, "capex": 4497.0, "fcf": 6348.0, "buy": 418.0, "div": 0.0, "gm_pct": null, "opm_pct": 8.98, "nim_pct": -39.85, "yoy_rev": 8.36, "tag_zh": "", "hl_zh": "", "seg1": 57994, "seg2": 5720}, {"id": "FY19Q1", "fy": 2019, "q": 1, "end": "2019-03-31", "rev": 60678, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": null, "ni": 21661, "eps": 8.8, "ocf": 7577.0, "capex": 3151.0, "fcf": 4426.0, "buy": 1585.0, "div": 0.0, "gm_pct": null, "opm_pct": null, "nim_pct": 35.7, "yoy_rev": 3.77, "tag_zh": "", "hl_zh": "", "seg1": 60678, "seg2": 0}, {"id": "FY19Q2", "fy": 2019, "q": 2, "end": "2019-06-30", "rev": 63598, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 6139, "ni": 14073, "eps": 5.73, "ocf": 9185.0, "capex": 3596.0, "fcf": 5589.0, "buy": 548.0, "div": 0.0, "gm_pct": null, "opm_pct": 9.65, "nim_pct": 22.13, "yoy_rev": 2.25, "tag_zh": "", "hl_zh": "", "seg1": 57459, "seg2": 6139}, {"id": "FY19Q3", "fy": 2019, "q": 3, "end": "2019-09-30", "rev": 64972, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": null, "ni": 16524, "eps": 6.74, "ocf": 9848.0, "capex": 4392.0, "fcf": 5456.0, "buy": 674.0, "div": 0.0, "gm_pct": null, "opm_pct": null, "nim_pct": 25.43, "yoy_rev": 2.4, "tag_zh": "", "hl_zh": "", "seg1": 64972, "seg2": 0}, {"id": "FY19Q4", "fy": 2019, "q": 4, "end": "2019-12-31", "rev": 65368, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 4420, "ni": 29159, "eps": 11.92, "ocf": 12077.0, "capex": 4840.0, "fcf": 7237.0, "buy": 2043.0, "div": 0.0, "gm_pct": null, "opm_pct": 6.76, "nim_pct": 44.61, "yoy_rev": 2.6, "tag_zh": "", "hl_zh": "", "seg1": 60948, "seg2": 4420}, {"id": "FY20Q1", "fy": 2020, "q": 1, "end": "2020-03-31", "rev": 61265, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": null, "ni": -49746, "eps": -20.42, "ocf": 6798.0, "capex": 2968.0, "fcf": 3830.0, "buy": 1740, "div": 0.0, "gm_pct": null, "opm_pct": null, "nim_pct": -81.2, "yoy_rev": 0.97, "tag_zh": "", "hl_zh": "", "seg1": 61265, "seg2": 0}, {"id": "FY20Q2", "fy": 2020, "q": 2, "end": "2020-06-30", "rev": 56840, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 5513, "ni": 26295, "eps": 10.87, "ocf": 10668.0, "capex": 3219.0, "fcf": 7449.0, "buy": 5120, "div": 0.0, "gm_pct": null, "opm_pct": 9.7, "nim_pct": 46.26, "yoy_rev": -10.63, "tag_zh": "", "hl_zh": "", "seg1": 51327, "seg2": 5513}, {"id": "FY20Q3", "fy": 2020, "q": 3, "end": "2020-09-30", "rev": 63024, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": null, "ni": 30137, "eps": 12.65, "ocf": 11761.0, "capex": 3329.0, "fcf": 8432.0, "buy": 9260, "div": 0.0, "gm_pct": null, "opm_pct": null, "nim_pct": 47.82, "yoy_rev": -3.0, "tag_zh": "", "hl_zh": "", "seg1": 63024, "seg2": 0}, {"id": "FY20Q4", "fy": 2020, "q": 4, "end": "2020-12-31", "rev": 64450, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 5021, "ni": 35835, "eps": 14.67, "ocf": 10546.0, "capex": 3496.0, "fcf": 7050.0, "buy": 8590, "div": 0.0, "gm_pct": null, "opm_pct": 7.79, "nim_pct": 55.6, "yoy_rev": -1.4, "tag_zh": "", "hl_zh": "", "seg1": 59429, "seg2": 5021}, {"id": "FY21Q1", "fy": 2021, "q": 1, "end": "2021-03-31", "rev": 64599, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": null, "ni": 11711, "eps": 5.09, "ocf": 9306.0, "capex": 2519.0, "fcf": 6787.0, "buy": 6580, "div": 0.0, "gm_pct": null, "opm_pct": null, "nim_pct": 18.13, "yoy_rev": 5.44, "tag_zh": "", "hl_zh": "", "seg1": 64599, "seg2": 0}, {"id": "FY21Q2", "fy": 2021, "q": 2, "end": "2021-06-30", "rev": 69114, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": null, "ni": 28094, "eps": 12.32, "ocf": 10253.0, "capex": 3144.0, "fcf": 7109.0, "buy": 6030, "div": 0.0, "gm_pct": null, "opm_pct": null, "nim_pct": 40.65, "yoy_rev": 21.59, "tag_zh": "", "hl_zh": "", "seg1": 69114, "seg2": 0}, {"id": "FY21Q3", "fy": 2021, "q": 3, "end": "2021-09-30", "rev": 70583, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": null, "ni": 10344, "eps": 4.59, "ocf": 12067.0, "capex": 3581.0, "fcf": 8486.0, "buy": 7630, "div": 0.0, "gm_pct": null, "opm_pct": null, "nim_pct": 14.66, "yoy_rev": 11.99, "tag_zh": "", "hl_zh": "", "seg1": 70583, "seg2": 0}, {"id": "FY21Q4", "fy": 2021, "q": 4, "end": "2021-12-31", "rev": 71889, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 7285, "ni": 39788, "eps": 17.68, "ocf": 7801.0, "capex": 4032.0, "fcf": 3800, "buy": 6820, "div": 0.0, "gm_pct": null, "opm_pct": 10.13, "nim_pct": 55.35, "yoy_rev": 11.54, "tag_zh": "", "hl_zh": "", "seg1": 64604, "seg2": 7285}, {"id": "FY22Q1", "fy": 2022, "q": 1, "end": "2022-03-31", "rev": 70843, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 7652.0, "ni": 5580, "eps": 2.52, "ocf": 6826.0, "capex": 3090.0, "fcf": 3700, "buy": 3180, "div": 0.0, "gm_pct": null, "opm_pct": 10.8, "nim_pct": 7.88, "yoy_rev": 9.67, "tag_zh": "", "hl_zh": "", "seg1": 70843, "seg2": 0}, {"id": "FY22Q2", "fy": 2022, "q": 2, "end": "2022-06-30", "rev": 76201, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": -54425.0, "ni": -43621, "eps": -19.76, "ocf": 8531.0, "capex": 3743.0, "fcf": 4800, "buy": 1030, "div": 0.0, "gm_pct": null, "opm_pct": -71.42, "nim_pct": -57.24, "yoy_rev": 10.25, "tag_zh": "", "hl_zh": "", "seg1": 76201, "seg2": 0}, {"id": "FY22Q3", "fy": 2022, "q": 3, "end": "2022-09-30", "rev": 76904, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": -3581.0, "ni": -2798, "eps": -1.27, "ocf": 11682.0, "capex": 4074.0, "fcf": 7600, "buy": 1040, "div": 0.0, "gm_pct": null, "opm_pct": -4.66, "nim_pct": -3.64, "yoy_rev": 8.96, "tag_zh": "", "hl_zh": "", "seg1": 76904, "seg2": 0}, {"id": "FY22Q4", "fy": 2022, "q": 4, "end": "2022-12-31", "rev": 78072, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 6625, "ni": 18080, "eps": 8.24, "ocf": 10311.0, "capex": 4557.0, "fcf": 5600, "buy": 2600, "div": 0.0, "gm_pct": null, "opm_pct": 8.49, "nim_pct": 23.16, "yoy_rev": 8.6, "tag_zh": "", "hl_zh": "", "seg1": 71447, "seg2": 6625}, {"id": "FY23Q1", "fy": 2023, "q": 1, "end": "2023-03-31", "rev": 85393, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 8065, "ni": 35504, "eps": 16.24, "ocf": 8693.0, "capex": 3713.0, "fcf": 5000, "buy": 4450, "div": 0.0, "gm_pct": null, "opm_pct": 9.44, "nim_pct": 41.58, "yoy_rev": 20.54, "tag_zh": "", "hl_zh": "", "seg1": 77328, "seg2": 8065}, {"id": "FY23Q2", "fy": 2023, "q": 2, "end": "2023-06-30", "rev": 92503, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 10043, "ni": 35912, "eps": 16.51, "ocf": 12434.0, "capex": 4685.0, "fcf": 7700, "buy": 1300, "div": 0.0, "gm_pct": null, "opm_pct": 10.86, "nim_pct": 38.82, "yoy_rev": 21.39, "tag_zh": "", "hl_zh": "", "seg1": 82460, "seg2": 10043}, {"id": "FY23Q3", "fy": 2023, "q": 3, "end": "2023-09-30", "rev": 93210, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 10761, "ni": -12767, "eps": -5.88, "ocf": 13669.0, "capex": 5303.0, "fcf": 8400, "buy": 1090, "div": 0.0, "gm_pct": null, "opm_pct": 11.54, "nim_pct": -13.7, "yoy_rev": 21.2, "tag_zh": "", "hl_zh": "", "seg1": 82449, "seg2": 10761}, {"id": "FY23Q4", "fy": 2023, "q": 4, "end": "2023-12-31", "rev": 93376, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 8481, "ni": 37574, "eps": 17.36, "ocf": 14400.0, "capex": 5708.0, "fcf": 8700, "buy": 2200, "div": 0.0, "gm_pct": null, "opm_pct": 9.08, "nim_pct": 40.24, "yoy_rev": 19.6, "tag_zh": "", "hl_zh": "", "seg1": 84895, "seg2": 8481}, {"id": "FY24Q1", "fy": 2024, "q": 1, "end": "2024-03-31", "rev": 89869, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 11222, "ni": 12702, "eps": 5.88, "ocf": 10566.0, "capex": 4393.0, "fcf": 6200, "buy": 2560, "div": 0.0, "gm_pct": null, "opm_pct": 12.49, "nim_pct": 14.13, "yoy_rev": 5.24, "tag_zh": "", "hl_zh": "", "seg1": 78647, "seg2": 11222}, {"id": "FY24Q2", "fy": 2024, "q": 2, "end": "2024-06-30", "rev": 93653, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 11598, "ni": 30348, "eps": 14.07, "ocf": 13602.0, "capex": 4535.0, "fcf": 9100, "buy": 345, "div": 0.0, "gm_pct": null, "opm_pct": 12.38, "nim_pct": 32.4, "yoy_rev": 1.24, "tag_zh": "", "hl_zh": "", "seg1": 82055, "seg2": 11598}, {"id": "FY24Q3", "fy": 2024, "q": 3, "end": "2024-09-30", "rev": 92995, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 10090, "ni": 26251, "eps": 12.18, "ocf": 1803.0, "capex": 4701.0, "fcf": -2900, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 10.85, "nim_pct": 28.23, "yoy_rev": -0.23, "tag_zh": "", "hl_zh": "", "seg1": 82905, "seg2": 10090}, {"id": "FY24Q4", "fy": 2024, "q": 4, "end": "2024-12-31", "rev": 94916, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 14527, "ni": 19694, "eps": 9.13, "ocf": 4621.0, "capex": 5347.0, "fcf": -730, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 15.31, "nim_pct": 20.75, "yoy_rev": 1.65, "tag_zh": "", "hl_zh": "", "seg1": 80389, "seg2": 14527}, {"id": "FY25Q1", "fy": 2025, "q": 1, "end": "2025-03-31", "rev": 89725, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 9641, "ni": 4603, "eps": 2.13, "ocf": 10903.0, "capex": 4281.0, "fcf": 6600, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 10.75, "nim_pct": 5.13, "yoy_rev": -0.16, "tag_zh": "", "hl_zh": "", "seg1": 80084, "seg2": 9641}, {"id": "FY25Q2", "fy": 2025, "q": 2, "end": "2025-06-30", "rev": 92515, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 11160, "ni": 12370, "eps": 5.73, "ocf": 10085.0, "capex": 4858.0, "fcf": 5200, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 12.06, "nim_pct": 13.37, "yoy_rev": -1.22, "tag_zh": "", "hl_zh": "", "seg1": 81355, "seg2": 11160}, {"id": "FY25Q3", "fy": 2025, "q": 3, "end": "2025-09-30", "rev": 94972, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 13485, "ni": 30796, "eps": 14.28, "ocf": 13789.0, "capex": 5586.0, "fcf": 8200, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 14.2, "nim_pct": 32.43, "yoy_rev": 2.13, "tag_zh": "", "hl_zh": "", "seg1": 81487, "seg2": 13485}, {"id": "FY25Q4", "fy": 2025, "q": 4, "end": "2025-12-31", "rev": 94232, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 10200, "ni": 19199, "eps": 8.9, "ocf": 11192.0, "capex": 6202.0, "fcf": 5000, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 10.82, "nim_pct": 20.37, "yoy_rev": -0.72, "tag_zh": "", "hl_zh": "", "seg1": 84032, "seg2": 10200}, {"id": "FY26Q1", "fy": 2026, "q": 1, "end": "2026-03-31", "rev": 93675, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 11346, "ni": 10106, "eps": 4.68, "ocf": 10438.0, "capex": 4986.0, "fcf": 5500, "buy": 235, "div": 0.0, "gm_pct": null, "opm_pct": 12.11, "nim_pct": 10.79, "yoy_rev": 4.4, "tag_zh": "", "hl_zh": "", "seg1": 82329, "seg2": 11346}, {"id": "FY26Q2", "fy": 2026, "q": 2, "end": "2026-06-30", "rev": 101808, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 12983, "ni": 25667, "eps": 11.91, "ocf": 11215.0, "capex": 5645.0, "fcf": 5600, "buy": 4530, "div": 0.0, "gm_pct": null, "opm_pct": 12.75, "nim_pct": 25.21, "yoy_rev": 10.04, "tag_zh": "", "hl_zh": "", "seg1": 88825, "seg2": 12983}, {"id": "FY26Q3", "fy": 2026, "q": 3, "end": "2026-09-30", "rev": 105647, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 12705, "ni": 22112, "eps": 10.33, "ocf": 12261.0, "capex": 5506.0, "fcf": 6800, "buy": 9650, "div": 0.0, "gm_pct": null, "opm_pct": 12.03, "nim_pct": 20.93, "yoy_rev": 11.24, "tag_zh": "", "hl_zh": "", "seg1": 92942, "seg2": 12705}], "annuals": [{"id": "FY2016", "fy": 2016, "short": "FY16", "is_ttm": false, "end": "2016-12-31", "rev": 215114, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 17577, "ni": 24074, "eps": 9.77, "ocf": 32647.0, "capex": 12954.0, "fcf": 19693, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 8.17, "nim_pct": 11.19, "yoy_rev": null, "tag_zh": "", "hl_zh": "精密机件(PCC)并表全年，保险浮存金达 $91B，营业利润 $17.58B。", "seg1": 197537, "seg2": 17577}, {"id": "FY2017", "fy": 2017, "short": "FY17", "is_ttm": false, "end": "2017-12-31", "rev": 239933, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 14457, "ni": 44940, "eps": 18.2, "ocf": 45728.0, "capex": 11708.0, "fcf": 34020, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 6.03, "nim_pct": 18.73, "yoy_rev": 11.54, "tag_zh": "", "hl_zh": "三场巨灾飓风拖累承保，但美国税改一次性贡献 $29B 递延税收益推升 GAAP 净利。", "seg1": 225476, "seg2": 14457}, {"id": "FY2018", "fy": 2018, "short": "FY18", "is_ttm": false, "end": "2018-12-31", "rev": 247837, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 24781, "ni": 4021, "eps": 1.63, "ocf": 37400.0, "capex": 14537.0, "fcf": 22863, "buy": 1350, "div": 0.0, "gm_pct": null, "opm_pct": 10, "nim_pct": 1.62, "yoy_rev": 3.29, "tag_zh": "", "hl_zh": "ASU 2016-01 新规落地，股票浮亏压低 GAAP 净利至 $4.02B，而营业利润大增 71% 至 $24.78B。", "seg1": 223056, "seg2": 24781}, {"id": "FY2019", "fy": 2019, "short": "FY19", "is_ttm": false, "end": "2019-12-31", "rev": 254616, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 23972, "ni": 81417, "eps": 33.22, "ocf": 38687.0, "capex": 15979.0, "fcf": 22708, "buy": 4850, "div": 0.0, "gm_pct": null, "opm_pct": 9.41, "nim_pct": 31.98, "yoy_rev": 2.74, "tag_zh": "", "hl_zh": "Apple 持仓大涨带动 $57.4B 投资收益，现金及美债升至 $128B，回购提速至 $4.85B。", "seg1": 230644, "seg2": 23972}, {"id": "FY2020", "fy": 2020, "short": "FY20", "is_ttm": false, "end": "2020-12-31", "rev": 245579, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 21922, "ni": 42521, "eps": 17.78, "ocf": 39773.0, "capex": 13012.0, "fcf": 26761, "buy": 24710, "div": 0.0, "gm_pct": null, "opm_pct": 8.93, "nim_pct": 17.31, "yoy_rev": -3.55, "tag_zh": "", "hl_zh": "疫情冲击下 PCC 计提 $11B 商誉减值，但全年激进回购 $24.71B 创纪录，浮存金达 $138B。", "seg1": 223657, "seg2": 21922}, {"id": "FY2021", "fy": 2021, "short": "FY21", "is_ttm": false, "end": "2021-12-31", "rev": 276185, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 27455, "ni": 89937, "eps": 39.68, "ocf": 39427.0, "capex": 13276.0, "fcf": 26151, "buy": 27060, "div": 0.0, "gm_pct": null, "opm_pct": 9.94, "nim_pct": 32.56, "yoy_rev": 12.46, "tag_zh": "", "hl_zh": "全板块强劲复苏，营业利润首破 $27B，年度回购达十年峰值 $27.06B。", "seg1": 248730, "seg2": 27455, "seg_1": 37706.0, "seg_2": 11575.0, "seg_3": 20179.0, "seg_4": 5662.0, "seg_5": 23282.0, "seg_6": 25096.0, "seg_8": 68730.0}, {"id": "FY2022", "fy": 2022, "short": "FY22", "is_ttm": false, "end": "2022-12-31", "rev": 302020, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 30853, "ni": -22759, "eps": -10.33, "ocf": 37350.0, "capex": 15464.0, "fcf": 21886, "buy": 7850, "div": 0.0, "gm_pct": null, "opm_pct": 10.22, "nim_pct": -7.54, "yoy_rev": 9.35, "tag_zh": "", "hl_zh": "营收首破 $300B，收购 Alleghany 推升浮存金至 $164B；美股回调致 GAAP 账面亏损 $22.76B。", "seg1": 271167, "seg2": 30853, "seg_1": 38984.0, "seg_2": 13746.0, "seg_3": 21846.0, "seg_4": 7734.0, "seg_5": 25888.0, "seg_6": 26393.0, "seg_8": 75781.0}, {"id": "FY2023", "fy": 2023, "short": "FY23", "is_ttm": false, "end": "2023-12-31", "rev": 364482, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 37350, "ni": 96223, "eps": 44.27, "ocf": 49196.0, "capex": 19409.0, "fcf": 29787, "buy": 9170, "div": 0.0, "gm_pct": null, "opm_pct": 10.25, "nim_pct": 26.4, "yoy_rev": 20.68, "tag_zh": "", "hl_zh": "Pilot 并表拉动营收跃升 20.7% 至 $364.5B；GEICO 扭亏与高利率利息收益推升营业利润至 $37.35B。", "seg1": 327132, "seg2": 37350, "seg_1": 39264.0, "seg_2": 17129.0, "seg_3": 27010.0, "seg_4": 11619.0, "seg_5": 23876.0, "seg_6": 26008.0, "seg_7": 51739.0, "seg_8": 75405.0}, {"id": "FY2024", "fy": 2024, "short": "FY24", "is_ttm": false, "end": "2024-12-31", "rev": 371433, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 47437, "ni": 88995, "eps": 41.27, "ocf": 30592.0, "capex": 18976.0, "fcf": 11616, "buy": 2920, "div": 0.0, "gm_pct": null, "opm_pct": 12.77, "nim_pct": 23.96, "yoy_rev": 1.91, "tag_zh": "", "hl_zh": "大幅减持 Apple 与美银后现金及美债翻倍至 $334.2B，营业利润创历史新高 $47.44B。", "seg1": 323996, "seg2": 47437, "seg_1": 42252.0, "seg_2": 18733.0, "seg_3": 27272.0, "seg_4": 16812.0, "seg_5": 23572.0, "seg_6": 26348.0, "seg_7": 46891.0, "seg_8": 77231.0}, {"id": "FY2025", "fy": 2025, "short": "FY25", "is_ttm": false, "end": "2025-12-31", "rev": 371444, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 44486, "ni": 66968, "eps": 31.04, "ocf": 45969.0, "capex": 20927.0, "fcf": 25042, "buy": 0, "div": 0.0, "gm_pct": null, "opm_pct": 11.98, "nim_pct": 18.03, "yoy_rev": 0.0, "tag_zh": "", "hl_zh": "P&C 综合成本率 87.1% 卓越表现，浮存金达 $176B，现金堡垒升至 $373.3B，全年零回购。", "seg1": 326958, "seg2": 44486, "seg_1": 44481.0, "seg_2": 18713.0, "seg_3": 25708.0, "seg_4": 15310.0, "seg_5": 23533.0, "seg_6": 26297.0, "seg_7": 42198.0, "seg_8": 78487.0}, {"id": "TTM26Q3", "fy": 2026, "short": "TTM26Q3", "is_ttm": true, "end": "2026-09-30", "rev": 395362, "cos": null, "gm": null, "rd": null, "sga": null, "op_inc": 47234, "ni": 77084, "eps": 35.8, "ocf": 45106.0, "capex": 22339.0, "fcf": 22800, "buy": 14410, "div": 0.0, "gm_pct": null, "opm_pct": 11.95, "nim_pct": 19.5, "yoy_rev": null, "tag_zh": "", "hl_zh": "Greg Abel 任 CEO 首年：TTM 营收逼近 $400B，并购 OxyChem ($9.4B) 与 Taylor Morrison ($6.8B)，9M26 重启回购 $14.4B。", "seg1": 348128, "seg2": 47234, "seg_1": 47345.22, "seg_2": 19917.97, "seg_3": 27363.39, "seg_4": 16295.84, "seg_5": 25048.34, "seg_6": 27990.31, "seg_7": 44915.21, "seg_8": 83540.93}]};
 </script>
-<script src="../assets/mui-monograph-engine.js"></script>
+<script src="../assets/apple-monograph-engine.js"></script>
 </body>
 </html>

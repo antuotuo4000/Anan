@@ -1,434 +1,494 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-mui-color-scheme="light" data-theme="light">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>威瑞信 (VRSN) 十年财报全景深度研究 · FY16–FY26 | 王安安研究</title>
   <meta name="description" content="威瑞信 (VRSN) FY16Q1 — FY26Q3 全量财报全景深度分析与复利模型" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23007aff'/%3E%3Cpath d='M9 22V10h3.5l3.5 7 3.5-7H23v12h-2.8v-7.4L17 21h-2l-3.2-6.4V22H9z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="../assets/site-header.css" />
-  <link rel="stylesheet" href="../assets/report-sidebar.css" />
-  <link rel="stylesheet" href="../assets/mui-monograph.css" />
+  <link rel="stylesheet" href="../assets/apple-monograph.css" />
   <script src="../assets/reports-catalog.js"></script>
 </head>
 <body>
-<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+<div class="progress-rail" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
 
 <header id="anan-site-header" class="mui-appbar" data-page-type="report"></header>
 <script src="../assets/site-header.js"></script>
 
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
-
-<div class="docs-shell">
-  <aside class="mui-sidebar" id="muiSidebar" aria-label="研报导航侧边栏">
-    <div class="sidebar-series-card">
-      <div class="co-side-nav" id="companySubfolderHub"></div>
-    </div>
-
-    <div class="sidebar-card">
-      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-        <div class="sidebar-title">VRSN 威瑞信</div>
-        <span class="era-tag" style="font-size:10.5px; padding:2px 8px;">SEC 核验</span>
+<div class="apple-shell">
+  <!-- Wide-viewport Liquid Glass Sidebar (macOS >= 900px, collapsible, <= 2 levels) -->
+  <aside class="apple-sidebar glass" id="muiSidebar" aria-label="威瑞信财报专论导航">
+    <div class="sb-identity">
+      <div class="sb-company">
+        <span>威瑞信</span>
+        <span class="sb-ticker-tag">NASDAQ: VRSN</span>
       </div>
-      <div class="sidebar-sub">FY16–FY26 · 43 期财报全景研究台</div>
-      <div class="sidebar-kpis">
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">11年累计营收</span><span class="sidebar-kpi-v">$14.79B</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 毛利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-primary-main);">88.6%</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">FY26 营利率</span><span class="sidebar-kpi-v" style="color:var(--mui-palette-secondary-main);">67.8%</span></div>
-        <div class="sidebar-kpi-row"><span class="sidebar-kpi-k">巴菲特 24 条核查</span><span class="sidebar-kpi-v" id="sideWbCount">22 / 24</span></div>
+      <div class="sb-subtitle">FY16–FY26 · 43 期财报全景研究台</div>
+      <div class="sb-metrics">
+        <div class="sb-metric-row"><span class="sb-metric-k">11年累计营收</span><span class="sb-metric-v">$14.79B</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">FY26 毛利率</span><span class="sb-metric-v is-accent">88.6%</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">FY26 营利率</span><span class="sb-metric-v is-pos">67.8%</span></div>
+        <div class="sb-metric-row"><span class="sb-metric-k">巴菲特 24 条</span><span class="sb-metric-v" id="sideWbCount">22 / 24</span></div>
       </div>
     </div>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">章节目录 · ON THIS PAGE</div>
-      <ul class="side-nav-list" id="sideNavList">
-        <li><button class="side-nav-btn active" onclick="jumpTo('sec-00', this)" type="button"><span class="side-nav-idx">00</span>核心摘要与审计总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-01', this)" type="button"><span class="side-nav-idx">01</span>营收盈利曲线与桑基图</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-02', this)" type="button"><span class="side-nav-idx">02</span>五维质量评分与支柱</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-03', this)" type="button"><span class="side-nav-idx">03</span>多年年度财报总账</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-04', this)" type="button"><span class="side-nav-idx">04</span>复利推演与多空博弈</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-05', this)" type="button"><span class="side-nav-idx">05</span>十年四纪元演进史</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-06', this)" type="button"><span class="side-nav-idx">06</span>巴菲特 24 条核查清单</button></li>
-        <li><button class="side-nav-btn" onclick="jumpTo('sec-07', this)" type="button"><span class="side-nav-idx">07</span>官方原始财报索引</button></li>
+    <nav aria-label="章节导航">
+      <div class="sb-section-head"><span>专论章节</span><span>8 节</span></div>
+      <ul class="sb-nav" id="sideNavList">
+        <li>
+          <button class="side-nav-btn active" data-sec="sec-00" aria-current="location" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>核心摘要与审计总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-01" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+            <span>盈利曲线与桑基图</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-02" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>五维质量评分与支柱</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-03" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+            <span>十年与 43 季财报总账</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-04" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+            <span>复利推演与多空博弈</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-05" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+            <span>四纪元与案例复盘</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-06" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            <span>巴菲特 24 条核查清单</span>
+          </button>
+        </li>
+        <li>
+          <button class="side-nav-btn" data-sec="sec-07" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            <span>SEC EDGAR 原件索引</span>
+          </button>
+        </li>
       </ul>
-    </div>
+    </nav>
 
-    <div class="sidebar-card">
-      <div class="nav-group-label">外观与导出 · TOOLS</div>
-      <div class="side-theme-group" id="sideThemeGroup">
-        <button class="side-theme-opt active" data-theme-set="light" type="button">☀ 浅色</button>
-        <button class="side-theme-opt" data-theme-set="dark" type="button">☾ 深色</button>
-      </div>
-      <div class="side-tool-grid">
-        <button class="side-tool-btn" id="sideBtnPrint" type="button">打印 / PDF</button>
-        <button class="side-tool-btn" id="sideBtnBrief" type="button">导出摘要</button>
-      </div>
+    <div class="sb-series">
+      <div class="co-side-nav" id="companySubfolderHub"></div>
     </div>
   </aside>
 
-  <main class="page-shell">
-    <!-- Chapter 00: Unified Hero Module (Masthead + Hero 7:5 + Audited Ledger) -->
-    <section class="section hero-module" id="sec-00">
-      <div class="masthead">
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-primary">NASDAQ: VRSN</span>
-          <span class="masthead-chip masthead-chip-neutral">期刊专论双栏研究台</span>
-          <span class="masthead-chip masthead-chip-success">官方全量财报审计</span>
-        </div>
-        <div class="masthead-group">
-          <span class="masthead-chip masthead-chip-period"><span class="masthead-chip-label">周期</span>FY16Q1 — FY26Q3</span>
-          <span class="masthead-chip masthead-chip-neutral">43 期 · 11 年度视角</span>
-          <button class="btn-text" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景</button>
-        </div>
+  <main class="apple-main">
+    <!-- Functional Layer: Sticky Liquid Glass Toolbar -->
+    <div class="apple-toolbar glass" role="toolbar" aria-label="专论工具栏">
+      <div class="toolbar-left">
+        <button class="btn btn-icon" id="btnToggleSidebar" type="button" aria-label="展开或收起侧边栏" aria-expanded="true" title="展开或收起侧边栏">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/></svg>
+        </button>
+        <span class="toolbar-status" id="toolbarPeriodStatus">十年全景 · FY16–FY26</span>
+        <button class="btn btn-plain btn-sm" id="btnResetOverview" type="button" style="display:none;">↺ 返回全景总账</button>
       </div>
+      <div class="toolbar-right">
+        <button class="btn btn-tinted btn-sm" id="btnPrint" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          <span>打印 / PDF</span>
+        </button>
+        <button class="btn btn-prominent btn-sm" id="btnOpenBrief" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>导出晨报</span>
+        </button>
+      </div>
+    </div>
 
+    <!-- Section 0: Executive Summary & Inset Grouped Audited Ledger -->
+    <section class="section" id="sec-00">
       <div class="hero-grid">
-        <div class="card">
-          <div class="eyebrow">
-            <span>MONOGRAPH · VRSN</span>
-            <span class="era-tag" id="heroEraTag">跨周期四纪元 · FY16–FY26</span>
-            <span id="heroEndDate">43 期全量审计 · 截止 2026-09-30</span>
+        <article class="surface">
+          <div class="hero-eyebrow">
+            <span class="hero-tag" id="heroEraTag">跨周期四纪元 · FY16–FY26</span>
+            <span class="hero-date" id="heroEndDate">43 期全量审计 · 截止 2026-09-30</span>
           </div>
           <h1 class="hero-title" id="heroTitle">威瑞信 VeriSign, Inc. (VRSN) 近十年 43 季度财报全景深度研究报告中枢（FY2016 Q1 – FY2026 Q3）</h1>
           <p class="hero-prose" id="heroProse">FY2016 至 FY2026 共 43 期全量财报穿透显示：威瑞信（VRSN）年度总营收由 $1.14B 演进至 $1.31B（1.14×），最新财期综合毛利率 88.6%、营业利润率 67.8%、归母净利润 $644M。</p>
-          <div class="thesis-inline">
-            <div class="thesis-head">核心投资论点 · THREE COMPOUNDING ENGINES</div>
-          <div class="thesis-item">
-            <div class="thesis-idx">01</div>
-            <div><strong>11 年营收跨周期复利：</strong>由 FY2016 的 $1.14B 演进至 FY2026 的 $1.31B（+1.35% CAGR），累计创收 $14.79B。</div>
+          <div class="thesis-list">
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </span>
+              <div><strong>11 年营收跨周期复利：</strong>由 FY2016 的 $1.14B 演进至 FY2026 的 $1.31B（+1.35% CAGR），累计创收 $14.79B。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+              </span>
+              <div><strong>营业利润沉淀结构驱动：</strong>最新财期贡献 $886M，综合毛利率 88.60%、营业利润率 67.85%。</div>
+            </div>
+            <div class="thesis-row">
+              <span class="thesis-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M15 9.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2"/></svg>
+              </span>
+              <div><strong>现金流与股东复利回报：</strong>最新归母净利 $644M，自由现金流 $739M，累计净利 $7.44B。</div>
+            </div>
           </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">02</div>
-            <div><strong>营业利润沉淀结构驱动：</strong>最新财期贡献 $886M，综合毛利率 88.60%、营业利润率 67.85%。</div>
-          </div>
-          <div class="thesis-item">
-            <div class="thesis-idx">03</div>
-            <div><strong>现金流与股东复利回报：</strong>最新归母净利 $644M，自由现金流 $739M，累计净利 $7.44B。</div>
-          </div>
-          </div>
-        </div>
+        </article>
 
-        <div class="ledger-card">
-          <div class="ledger-head">
-            <span id="ledgerHeadLeft">AUDITED LEDGER</span>
-            <span id="ledgerHeadRight">FY16–FY26 (43Q)</span>
+        <div class="list" aria-label="核心审计总账">
+          <div class="list-head">
+            <span class="list-head-title" id="ledgerHeadLeft">审计总账 · Audited Ledger</span>
+            <span class="list-head-meta" id="ledgerHeadRight">FY16–FY26 (43Q)</span>
           </div>
           <div id="ledgerBody"></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 01: Revenue & Margin Trajectory + 4 Breakdowns + Sankey -->
+    <!-- Section 1: Interactive Financial Charts, Breakdowns & 5-Stage Sankey -->
     <section class="section" id="sec-01">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">01</span>
-          <h2 class="sec-title">43 期营收结构与盈利跃迁曲线</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">营收盈利曲线与利润流向</h2>
+          <p class="sec-sub">覆盖 FY16–FY26 共 11 个财年、43 个完整季度，点击任意周期实时穿透利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击柱体或曲线节点即可切换该财期全景明细</div>
+        <span class="sec-meta">SEC EDGAR · Form 10-K / 10-Q</span>
       </div>
 
-      <div class="card" style="margin-bottom:16px;">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title" id="ch1Title">营收结构与盈利曲线</h3>
-            <div class="chart-note" id="ch1Note">悬停或点击节点切换财期</div>
+      <div class="period-nav" id="monographPeriodStrip"></div>
+
+      <div class="surface">
+        <div class="chart-controls">
+          <div class="segmented" id="ch1GranGroup" role="group" aria-label="时间粒度">
+            <button class="seg-btn active" data-gran="annual" aria-pressed="true" type="button">11 年年度</button>
+            <button class="seg-btn" data-gran="q-recent" aria-pressed="false" type="button">近 20 季 (FY21–FY26)</button>
+            <button class="seg-btn" data-gran="q-early" aria-pressed="false" type="button">前 20 季 (FY16–FY20)</button>
           </div>
-          <div class="chart-controls">
-            <div class="tab-group" id="ch1GranGroup" role="tablist" aria-label="图表周期切换">
-              <button class="tab-btn active" data-gran="annual" type="button">年度 (11期)</button>
-              <button class="tab-btn" data-gran="q-recent" type="button">近20季</button>
-              <button class="tab-btn" data-gran="q-early" type="button">前20季</button>
-            </div>
-            <div class="tab-group">
-              <button class="tab-btn" id="ch1TabRev" type="button">营收结构（.com / .net 域名注册 vs 营业利润沉淀）</button>
-              <button class="tab-btn active" id="ch1TabMargin" type="button">盈利曲线（毛利 / 营利 / 净利率）</button>
-            </div>
+          <div class="segmented" id="ch1ViewGroup" role="tablist" aria-label="指标视图">
+            <button class="seg-btn active" data-view="margin" role="tab" aria-selected="true" type="button">三率趋势</button>
+            <button class="seg-btn" data-view="rev" role="tab" aria-selected="false" type="button">营收结构</button>
+            <button class="seg-btn" data-view="cash" role="tab" aria-selected="false" type="button">现金流与回报</button>
           </div>
         </div>
-        <div class="mobile-scroll-hint">← 左右滑动查看完整图表 · 点击节点切换财期 →</div>
-        <div class="svg-box" id="ch1Chart"></div>
+        <h3 class="card-title" id="ch1Title" style="margin-bottom:10px;">FY2016 – FY2026 年度毛利率、营业利润率与净利率走势 (%)</h3>
+        <div id="ch1Chart"></div>
+        <div class="chart-footnote" id="ch1Note"></div>
       </div>
 
-      <div class="breakdowns-grid" id="ch1Breakdowns">
-        <div class="card" id="bdPnl"></div>
-        <div class="card" id="bdProducts"></div>
-        <div class="card" id="bdRegions"></div>
-        <div class="card" id="bdCash"></div>
+      <div class="bd-grid">
+        <div class="bd-card" id="bdPnl"></div>
+        <div class="bd-card" id="bdProducts"></div>
+        <div class="bd-card" id="bdRegions"></div>
+        <div class="bd-card" id="bdCash"></div>
       </div>
 
-      <!-- Full-Width 5-Stage Income Statement Sankey Dashboard -->
-      <div class="sankey-panel" style="margin-top:16px;">
-        <div class="sankey-panel-hd">
-          <h2 class="sankey-panel-title" id="sankeyTitle">收入细分与利润流向拆解</h2>
-          <span class="sankey-panel-hint">悬停流向或节点聚焦高亮并查看拆解 · 点击锁定底部焦点</span>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title" id="sankeyTitle">收入细分与利润流向（FY2026）</h3>
+          <span class="card-caption" id="sankeyBadges"></span>
         </div>
-        <div class="sankey-panel-body">
-          <div class="sankey-legend-bar">
-            <div class="sankey-legend">
-              <span class="legend-item"><span class="legend-dot" style="background:#1976d2;"></span>收入来源</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#00897b;"></span>毛利 / 营业 / 归母净利润</span>
-              <span class="legend-item"><span class="legend-dot" style="background:#d32f2f;"></span>成本、费用与税项</span>
-            </div>
-            <span class="rev-pill" id="sankeyRevPill">总营收</span>
-          </div>
-          <div class="mobile-scroll-hint">← 左右滑动查看 5 阶段利润流向 · 点击节点查看拆解 →</div>
-          <div class="svg-box" id="sankeyContainer"></div>
-        </div>
-        <div class="sankey-panel-ft">
-          <div id="sankeyHint">悬停任意节点查看细分流向拆解。</div>
-          <div class="sankey-ft-meta" id="sankeyBadges"></div>
-        </div>
+        <div class="sankey-wrap" id="sankeyContainer"></div>
+        <div class="sankey-hint" id="sankeyHint"></div>
       </div>
     </section>
 
-    <!-- Chapter 02: Five-Dimension Rating, Filterable Sub-Scores, Pillars & Radar -->
+    <!-- Section 2: 5-Dimension Quality Rating, Radar & 4 Pillars -->
     <section class="section" id="sec-02">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">02</span>
-          <h2 class="sec-title">五维质量评分、分项明细筛选与四大复利支柱</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">五维商业质量评级与四大支柱</h2>
+          <p class="sec-sub">从盈利、生态、现金转化、资本纪律与风险敞口五个维度衡量跨周期复利质地。</p>
         </div>
-        <div class="filter-pills" id="subscoreFilters">
-          <button class="pill-btn active" data-sf="all" type="button">全部 6 项</button>
-          <button class="pill-btn" data-sf="A" type="button">仅看 A 级优势</button>
-          <button class="pill-btn" data-sf="BC" type="button">关注 B / C 风险项</button>
+        <div class="segmented" id="subscoreFilters" role="group" aria-label="评级筛选">
+          <button class="seg-btn active" data-sf="all" aria-pressed="true" type="button">全部指标</button>
+          <button class="seg-btn" data-sf="A" aria-pressed="false" type="button">仅 A 级强项</button>
+          <button class="seg-btn" data-sf="BC" aria-pressed="false" type="button">B / C 级跟踪</button>
         </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="grade-summary-box">
+      <div class="rating-grid">
+        <div class="surface">
+          <div class="grade-banner">
+            <div class="grade-ring" aria-label="综合评级 A">A</div>
             <div>
-              <div style="font-family:var(--font-mono); font-size:10.5px; color:var(--color-muted);">VRSN 跨周期基本面综合评级 · 最新财年基准</div>
-              <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
-                <span class="grade-big">A</span>
-                <span class="delta-pos" style="font-size:12.5px;">▲ 优质核心资产 · 盈利能力稳健</span>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h3 class="card-title">综合商业质量评级</h3>
+                <span class="sig-pos">▲ 优质核心资产 · 盈利能力稳健</span>
               </div>
+              <div class="grade-summary">基于 FY2016–FY2026 真实审计财报量化评分：营收 10 年复合增速 +1.4%，最新毛利率 88.6%、营业利润率 67.8%，综合质量评级 A。</div>
             </div>
-            <div style="font-size:12.5px; color:var(--color-muted); max-width:340px;">基于 FY2016–FY2026 真实审计财报量化评分：营收 10 年复合增速 +1.4%，最新毛利率 88.6%、营业利润率 67.8%，综合质量评级 A。</div>
           </div>
-          <div class="table-wrap" style="max-height:none;">
-            <table class="ed-table" id="subscoreTable"></table>
+          <div class="table-wrap">
+            <table class="apple-table" id="subscoreTable"></table>
           </div>
         </div>
 
-        <div class="card">
-          <div class="chart-header" style="margin-bottom:6px;">
-            <div>
-              <h3 class="chart-title">五维商业质量演进雷达</h3>
-              <div class="chart-note">MUI 蓝 FY26 · 翡翠青 FY21 · 灰蓝 FY16</div>
-            </div>
+        <div class="surface">
+          <div class="card-header">
+            <h3 class="card-title">五维质量形态演进</h3>
+            <span class="card-caption">FY16 · FY21 · FY26</span>
           </div>
-          <div class="svg-box" id="radarChart"></div>
-          <div class="card-muted" style="margin-top:10px; font-size:12.5px; color:var(--color-muted); line-height:1.58;"><strong>跨周期形态演进：</strong>对比 FY16、FY21 与 FY26 五维经营剖面，直观追踪毛利定价权、营业利润沉淀占比与自由现金流质量的长期变化。</div>
+          <div id="radarChart"></div>
+          <div class="sankey-hint" style="margin-top:12px;">
+            <strong>跨周期形态演进：</strong>对比 FY16、FY21 与 FY26 五维经营剖面，直观追踪毛利定价权、营业利润沉淀占比与自由现金流质量的长期变化。
+          </div>
         </div>
       </div>
 
-      <div class="pillar-tabs" id="pillarTabs"></div>
-      <div class="pillar-proof" id="pillarProof"></div>
+      <div class="surface">
+        <div class="card-header">
+          <h3 class="card-title">四大核心复利支柱</h3>
+          <span class="card-caption">点击切换对应核心论据</span>
+        </div>
+        <div class="pillar-grid" id="pillarTabs"></div>
+        <div class="pillar-proof" id="pillarProof"></div>
+      </div>
     </section>
 
-    <!-- Chapter 03: Annual Table -->
+    <!-- Section 3: Sortable macOS Annual / Quarterly / Cash Flow Financial Ledger -->
     <section class="section" id="sec-03">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">03</span>
-          <h2 class="sec-title">跨周期年度财报总账</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">十年与 43 季财报总账</h2>
+          <p class="sec-sub">支持点击表头排序与 CSV 导出；点击任意财年或财季行，立即联动切换全页视角。</p>
         </div>
-        <div class="sec-sub">点击任意行同步切换全页财期视角</div>
       </div>
 
-      <div class="card">
-        <div class="chart-header">
-          <div>
-            <h3 class="chart-title">FY16Q1 — FY26Q3 年度汇总总账</h3>
-            <div class="chart-note">单位：$B / M · 全部数据核验自官方原始财报披露</div>
+      <div class="surface-flush">
+        <div class="list-head" style="flex-wrap:wrap; gap:10px;">
+          <div class="segmented" id="ch3TabGroup" role="tablist" aria-label="财务报表视图">
+            <button class="seg-btn active" data-ch3tab="annual" role="tab" aria-selected="true" type="button">年度利润表 (11Y)</button>
+            <button class="seg-btn" data-ch3tab="quarterly" role="tab" aria-selected="false" type="button">季度明细 (43Q)</button>
+            <button class="seg-btn" data-ch3tab="cashflow" role="tab" aria-selected="false" type="button">现金流与资本配置</button>
           </div>
-          <button class="btn-outline" id="btnToggleAnnual" type="button">收起年度表</button>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <button class="btn btn-tinted btn-sm" id="btnExportCsv" type="button">导出 CSV</button>
+            <button class="btn btn-plain btn-sm" id="btnToggleAnnual" type="button">收起报表</button>
+          </div>
         </div>
-        <div class="table-wrap" id="annualTableWrap" style="max-height:none;">
-          <table class="ed-table clickable" id="annualTable"></table>
+        <div class="table-wrap" id="annualTableWrap">
+          <table class="apple-table" id="annualTable"></table>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 04: Cash Flow, Compounding Simulator & Bull/Risk -->
+    <!-- Section 4: Buyback Compounding Simulator & Bull vs Risk -->
     <section class="section" id="sec-04">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">04</span>
-          <h2 class="sec-title">现金流引擎、长期复利模拟与多空博弈</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">复利推演与多空博弈</h2>
+          <p class="sec-sub">累计营收 $14.79B · 最新 FCF $739M</p>
         </div>
-        <div class="sec-sub">累计营收 $14.79B · 最新 FCF $739M</div>
+        <div class="segmented" id="simPresets" role="group" aria-label="情景预设">
+          <button class="seg-btn" data-preset="cons" aria-pressed="false" type="button">保守 4.0%</button>
+          <button class="seg-btn active" data-preset="base" aria-pressed="true" type="button">基准 5.0%</button>
+          <button class="seg-btn" data-preset="bull" aria-pressed="false" type="button">乐观 6.8%</button>
+        </div>
       </div>
 
-      <div class="split-7-5" style="margin-bottom:16px;">
-        <div class="card">
-          <div class="chart-header">
-            <div>
-              <h3 class="chart-title">盈利与资本回报复利推演曲线</h3>
-              <div class="chart-note">实线（MUI 蓝）= 含回购/派息再投资增益 (+2%/年) · 虚线（翡翠青）= 仅净利润内生</div>
+      <div class="surface">
+        <div class="sim-grid">
+          <div class="sim-ctrl-group">
+            <div class="slider-row">
+              <div class="slider-head"><span>初始投入本金</span><strong id="lblPrincipal">$100,000</strong></div>
+              <input class="apple-range" id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" aria-label="初始投入本金" />
             </div>
-            <div class="tab-group" id="simPresets">
-              <button class="tab-btn" data-preset="cons" type="button">保守 4%</button>
-              <button class="tab-btn active" data-preset="base" type="button">基准 5%</button>
-              <button class="tab-btn" data-preset="bull" type="button">乐观 6.8%</button>
+            <div class="slider-row">
+              <div class="slider-head"><span>长期持有年限</span><strong id="lblYears">10 年</strong></div>
+              <input class="apple-range" id="rngYears" type="range" min="3" max="20" step="1" value="10" aria-label="长期持有年限" />
             </div>
-          </div>
-          <div class="svg-box" id="simChart"></div>
-          <div class="sim-kpis" id="simKpis"></div>
-        </div>
-
-        <div class="card">
-          <h3 class="bd-title">参数控制台 <span>交互推演</span></h3>
-          <div class="sim-controls">
-            <div class="slider-group">
-              <label>初始投入本金 <span id="lblPrincipal">$100,000</span></label>
-              <input id="rngPrincipal" type="range" min="10000" max="1000000" step="10000" value="100000" />
+            <div class="slider-row">
+              <div class="slider-head"><span>内生净利润年化增速 (CAGR)</span><strong id="lblCagr">5.0%</strong></div>
+              <input class="apple-range" id="rngCagr" type="range" min="3" max="20" step="0.5" value="5" aria-label="内生净利润年化增速" />
             </div>
-            <div class="slider-group">
-              <label>复利持有年限 <span id="lblYears">10 年</span></label>
-              <input id="rngYears" type="range" min="3" max="20" step="1" value="10" />
-            </div>
-            <div class="slider-group">
-              <label>净利润年化增速 (CAGR) <span id="lblCagr">5%</span></label>
-              <input id="rngCagr" type="range" min="4" max="24" step="0.5" value="5" />
-            </div>
-            <label style="display:flex; align-items:center; gap:7px; font-size:12.5px; color:var(--color-ink); cursor:pointer;">
-              <input id="chkBoost" type="checkbox" checked style="accent-color:var(--color-accent); width:14px; height:14px;" />
-              叠加年均 2% 回购注销 / 股息再投资增益
+            <label class="switch-row" for="chkBoost">
+              <span>叠加回购缩股增厚（+2.0%/年）</span>
+              <input class="switch" id="chkBoost" type="checkbox" checked />
             </label>
-            <div class="card-muted" style="font-size:12px; color:var(--color-muted); line-height:1.58;"><strong>历史锚点：</strong>FY2016 至 FY2026 营收复合增速 <strong>+1.35%</strong>，最新营业利润率 <strong>67.8%</strong>。</div>
+            <div class="sankey-hint" style="margin-top:0;">
+              <strong>历史锚点：</strong>FY2016 至 FY2026 营收复合增速 <strong>+1.35%</strong>，最新营业利润率 <strong>67.8%</strong>。
+            </div>
+          </div>
+
+          <div>
+            <div id="simChart"></div>
+            <div class="sim-kpis" id="simKpis"></div>
           </div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-pos);">多头核心论点 · BULL CASE <span>护城河与期权</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 长期复利增长</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">+1.35% 跨周期 CAGR</span></div>
-        <div class="kv-row"><span class="kv-k">02 · 营业利润沉淀</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新贡献 $886M</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 盈利能力壁垒</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">GM 88.6% · OpM 67.8%</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 现金流底盘</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">最新 FCF $739M</span></div>
+      <div class="bull-risk-grid">
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">多头核心看点</span>
+            <span class="sig-pos">▲ 复利驱动</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">长期复利增长</span><span class="list-row-secondary">+1.35% 跨周期 CAGR</span></div>
+          <div class="list-row"><span class="list-row-primary">营业利润沉淀</span><span class="list-row-secondary">最新贡献 $886M</span></div>
+          <div class="list-row"><span class="list-row-primary">盈利能力壁垒</span><span class="list-row-secondary">GM 88.6% · OpM 67.8%</span></div>
+          <div class="list-row"><span class="list-row-primary">现金流底盘</span><span class="list-row-secondary">最新 FCF $739M</span></div>
         </div>
-        <div class="card">
-          <h3 class="bd-title" style="color:var(--color-neg);">关键风险监控 · CRITICAL RISKS <span>下行因子</span></h3>
-        <div class="kv-row"><span class="kv-k">01 · 行业与需求周期</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">宏观景气与库存波动</span></div>
-        <div class="kv-row"><span class="kv-k">02 · 竞争格局演进</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">份额争夺与定价权考验</span></div>
-        <div class="kv-row"><span class="kv-k">03 · 资本开支与投入</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">阶段性压制 FCF 转化</span></div>
-        <div class="kv-row"><span class="kv-k">04 · 估值安全边际</span><span class="kv-v" style="font-family:var(--font-sans); font-weight:500;">防范高预期倍数回撤</span></div>
+
+        <div class="list">
+          <div class="list-head">
+            <span class="list-head-title">关键风险跟踪</span>
+            <span class="sig-neg">▼ 风险敞口</span>
+          </div>
+          <div class="list-row"><span class="list-row-primary">行业与需求周期</span><span class="list-row-secondary">宏观景气与库存波动</span></div>
+          <div class="list-row"><span class="list-row-primary">竞争格局演进</span><span class="list-row-secondary">份额争夺与定价权考验</span></div>
+          <div class="list-row"><span class="list-row-primary">资本开支与投入</span><span class="list-row-secondary">阶段性压制 FCF 转化</span></div>
+          <div class="list-row"><span class="list-row-primary">估值安全边际</span><span class="list-row-secondary">防范高预期倍数回撤</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Chapter 05: 4 Eras & 2 Case Studies -->
+    <!-- Section 5: Historical Eras & Case Studies -->
     <section class="section" id="sec-05">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">05</span>
-          <h2 class="sec-title">十年四纪元演进与两大财务案例深度复盘</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">四纪元与案例复盘</h2>
+          <p class="sec-sub">点击任一纪元卡片，直接跳转至该时代标志性财季查看完整利润表与桑基图。</p>
         </div>
-        <div class="sec-sub">点击纪元卡片跳转标志性财期</div>
       </div>
 
-      <div class="grid-4" style="margin-bottom:16px;" id="eraCards"></div>
+      <div class="era-grid" id="eraCards"></div>
 
-      <div class="grid-2">
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 01</span><span>PROFITABILITY PEAK</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">经营巅峰检验：FY2025 盈利质量与规模跃迁</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>营收与利润峰值：</strong>FY2025 录得总营收 <strong>$1.66B</strong>，营业利润 <strong>$1.12B</strong>（营利率 67.7%），归母净利润 <strong>$826M</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（$443M）。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">跨周期验证：对比起点 FY2016（营收 $1.14B），核心盈利中枢完成系统性抬升。</div>
-      </div>
-      <div class="card">
-        <div class="eyebrow"><span class="era-tag">CASE 02</span><span>MARGIN &amp; CASH DISCIPLINE</span></div>
-        <h3 style="margin:0 0 8px; font-family:var(--font-sans); font-size:17.5px; font-weight:700; letter-spacing:-0.015em;">利润率护城河与现金流转化：FY26Q3 结构复盘</h3>
-        <p style="margin:0 0 11px; font-size:13px; color:var(--color-muted); line-height:1.64;"><strong>利润率标杆：</strong>FY26Q3 录得周期高点毛利率 <strong>88.8%</strong>；最新财期 FY2026 核心引擎 营业利润沉淀 贡献 <strong>$886M</strong>，自由现金流 <strong>$739M</strong>。</p>
-        <div class="card-muted" style="font-family:var(--font-mono); font-size:11.5px;">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
-      </div>
+      <div class="case-grid">
+        <article class="surface">
+          <div class="case-tag">PROFITABILITY PEAK</div>
+          <h3 class="case-title">经营巅峰检验：FY2025 盈利质量与规模跃迁</h3>
+          <p class="case-body"><strong>营收与利润峰值：</strong>FY2025 录得总营收 <strong>$1.66B</strong>，营业利润 <strong>$1.12B</strong>（营利率 67.7%），归母净利润 <strong>$826M</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（$443M）。</p>
+          <div class="case-foot">跨周期验证：对比起点 FY2016（营收 $1.14B），核心盈利中枢完成系统性抬升。</div>
+        </article>
+
+        <article class="surface">
+          <div class="case-tag">MARGIN &amp; CASH DISCIPLINE</div>
+          <h3 class="case-title">利润率护城河与现金流转化：FY26Q3 结构复盘</h3>
+          <p class="case-body"><strong>利润率标杆：</strong>FY26Q3 录得周期高点毛利率 <strong>88.8%</strong>；最新财期 FY2026 核心引擎 营业利润沉淀 贡献 <strong>$886M</strong>，自由现金流 <strong>$739M</strong>。</p>
+          <div class="case-foot">投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。</div>
+        </article>
       </div>
     </section>
 
-    <!-- Chapter 06: Warren Buffett 24-Point Investment Checklist -->
+    <!-- Section 6: Buffett 24-Point Interactive Checklist -->
     <section class="section" id="sec-06">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">06</span>
-          <h2 class="sec-title">沃伦·巴菲特的投资检查清单（24 条交互核查表）</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">巴菲特 24 条价值核查清单</h2>
+          <p class="sec-sub">威瑞信（VRSN）跨周期基本面核验：优质核心资产 · 盈利能力稳健，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</p>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-          <a class="btn-outline" href="./buffett_checklist.html" style="display:inline-flex; align-items:center; gap:4px; text-decoration:none;">原版清单 ↗</a>
-          <button class="btn-outline" id="btnCheckReset" type="button">VRSN 预置 (22/24)</button>
-          <button class="btn-outline" id="btnCheckAll" type="button">全部勾选</button>
-          <button class="btn-outline" id="btnCheckClear" type="button">清空勾选</button>
-        </div>
+        <span class="sig-pos" id="wbVerdictChip">22 / 24 已通过 · 2 项警示</span>
       </div>
-      <div class="card">
-        <div class="wb-summary-banner">
-          <div><strong>VRSN 威瑞信 · 巴菲特清单评估：</strong>威瑞信（VRSN）跨周期基本面核验：优质核心资产 · 盈利能力稳健，建议结合 24 项定性清单逐项复核护城河与估值安全边际。</div>
-          <span class="era-tag" id="wbVerdictChip">22 / 24 已通过 · 2 项红旗警示</span>
-        </div>
-        <div class="check-bar-wrap" style="margin-bottom:14px;">
-          <div style="font-family:var(--font-mono); font-size:12px; font-weight:700; color:var(--color-ink);" id="checkScore">22 / 24 已通过</div>
-          <div class="check-track"><div class="check-fill" id="checkFill" style="width:91.7%;"></div></div>
-        </div>
-        <div class="wb-band-stats">
-          <div class="wb-band-chips" id="wbBandFilters">
-            <button class="pill-btn active" data-band="unchecked" type="button">未勾选</button>
-            <button class="pill-btn" data-band="all" type="button">全部 24 条</button>
-            <button class="pill-btn" data-band="business" type="button">商业模式 (1–9)</button>
-            <button class="pill-btn" data-band="management" type="button">管理层 (10–18)</button>
-            <button class="pill-btn" data-band="financials" type="button">财务状况 (19–24)</button>
-            <button class="pill-btn" data-band="flagged" type="button">红旗警示</button>
+
+      <div class="surface">
+        <div class="wb-summary-bar">
+          <div>
+            <strong style="font-size:1.0625rem;" id="checkScore">22 / 24 已通过</strong>
+            <span class="card-caption" style="margin-left:8px;">点击条目展开巴菲特原意 · 勾选状态自动本地保存</span>
           </div>
-          <div style="font-size:11.5px; color:var(--mui-palette-text-secondary);">点击左侧勾选通过 · 点击 ⚑ 标记红旗 · 点击条目展开巴菲特原意</div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-tinted btn-sm" id="btnCheckReset" type="button">恢复预置</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckAll" type="button">全选</button>
+            <button class="btn btn-plain btn-sm" id="btnCheckClear" type="button">清空</button>
+          </div>
         </div>
-        <div id="checkList"></div>
+        <div class="wb-meter"><div class="wb-meter-fill" id="checkFill" style="width:91.7%;"></div></div>
+
+        <div style="margin-top:14px;">
+          <div class="segmented" id="wbBandFilters" role="group" aria-label="核查筛选">
+            <button class="seg-btn active" data-band="unchecked" aria-pressed="true" type="button">仅看未通过/待核</button>
+            <button class="seg-btn" data-band="all" aria-pressed="false" type="button">全部 24 条</button>
+            <button class="seg-btn" data-band="business" aria-pressed="false" type="button">商业模式 (1–9)</button>
+            <button class="seg-btn" data-band="management" aria-pressed="false" type="button">管理层 (10–18)</button>
+            <button class="seg-btn" data-band="financials" aria-pressed="false" type="button">财务质量 (19–24)</button>
+            <button class="seg-btn" data-band="flagged" aria-pressed="false" type="button">红旗警示</button>
+          </div>
+        </div>
       </div>
+
+      <div id="checkList"></div>
     </section>
 
-    <!-- Chapter 07: SEC EDGAR / Official Filings -->
+    <!-- Section 7: Official Filings Index -->
     <section class="section" id="sec-07">
-      <div class="sec-head">
-        <div class="sec-title-group">
-          <span class="sec-num">07</span>
-          <h2 class="sec-title">官方原始财报核验索引与会计口径说明</h2>
+      <div class="sec-header">
+        <div>
+          <h2 class="sec-title">SEC EDGAR 原件索引与会计口径</h2>
+          <p class="sec-sub">直达 威瑞信 (NASDAQ: VRSN) 共 20 份官方原始财报公告与核验文档。</p>
         </div>
-        <div class="sec-sub">20 份官方原始财报直链</div>
+        <span class="sec-meta">CIK 0001014473</span>
       </div>
-      <div class="card-muted" style="margin-bottom:14px; font-size:12.5px; color:var(--color-muted); line-height:1.64;"><strong>会计口径与核验说明：</strong>会计口径核验 会计口径与数据核验说明： 1）全部 43 个季度（FY2016 Q1 – FY2026 Q3，截止 2026年9月30日）损益表数据均直接采自 VeriSign, Inc. (CIK: 0001014473) SEC Form 8-K 季报公告与 Form 10-K/10-Q，并与 10 个完整自然财年（FY2016–FY2025）及 FY2026 9M YTD 精确对账；2） 递延收入摊销机制： 威瑞信在域名注册/续费时全额预收 1–10 年费用计入递延收入（Q3 2026 达 $1,463.3M），随后按月直线确认营收，因此 .com 涨价（如 2026.11 $10.97）会滞后 4–8 个季度平缓释放至利润表，但现金流（OCF/FCF）提前兑现；3） 一次性税项： 2020 年（$204.2M）、2021 Q4（$165.5M）</div>
+
+      <div class="surface methodology-box">
+        <strong>会计口径与核验说明：</strong>会计口径核验 会计口径与数据核验说明： 1）全部 43 个季度（FY2016 Q1 – FY2026 Q3，截止 2026年9月30日）损益表数据均直接采自 VeriSign, Inc. (CIK: 0001014473) SEC Form 8-K 季报公告与 Form 10-K/10-Q，并与 10 个完整自然财年（FY2016–FY2025）及 FY2026 9M YTD 精确对账；2） 递延收入摊销机制： 威瑞信在域名注册/续费时全额预收 1–10 年费用计入递延收入（Q3 2026 达 $1,463.3M），随后按月直线确认营收，因此 .com 涨价（如 2026.11 $10.97）会滞后 4–8 个季度平缓释放至利润表，但现金流（OCF/FCF）提前兑现；3） 一次性税项： 2020 年（$204.2M）、2021 Q4（$165.5M）
+      </div>
+
       <div class="sec-grid" id="secGrid"></div>
     </section>
   </main>
 </div>
 
-<!-- Export Markdown Brief Modal -->
-<div class="modal-backdrop" id="exportModal" onclick="if(event.target===this)closeExportDialog()">
-  <div class="modal-dialog">
+<!-- Narrow-viewport Floating Liquid Glass Bottom Tab Bar (iOS < 900px, tab-bars.md) -->
+<nav class="tabbar glass" id="appleTabbar" aria-label="移动端章节导航">
+  <button class="tabbar-item active" data-sec="sec-00" aria-current="location" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    <span>概览</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-01" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 5-6"/></svg>
+    <span>图表</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-03" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>
+    <span>总账</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-06" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>核查</span>
+  </button>
+  <button class="tabbar-item" data-sec="sec-07" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <span>原件</span>
+  </button>
+</nav>
+
+<!-- Apple Sheet Presentation: Export Markdown Brief -->
+<div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+  <div class="modal-sheet">
+    <div class="sheet-grabber" aria-hidden="true"></div>
     <div class="modal-hd">
-      <strong style="font-size:14px;">导出投研晨报摘要（Markdown）</strong>
-      <button class="btn-text" onclick="closeExportDialog()" type="button">关闭</button>
+      <strong id="exportModalTitle" style="font-size:1rem;">导出投研晨报摘要（Markdown）</strong>
+      <button class="btn btn-plain btn-sm" onclick="closeExportDialog()" type="button">完成</button>
     </div>
     <div class="modal-bd">
       <pre class="export-pre" id="exportContent"></pre>
     </div>
     <div class="modal-ft">
-      <button class="btn-outline" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
-      <button class="btn-accent" onclick="copyExport()" type="button">一键复制晨报</button>
+      <button class="btn btn-tinted" onclick="downloadMarkdown()" type="button">下载 .md 文件</button>
+      <button class="btn btn-prominent" onclick="copyExport()" type="button">一键复制晨报</button>
     </div>
   </div>
 </div>
 
-<div class="chart-tooltip" id="chartTooltip"></div>
-<div class="sankey-hover-card" id="sankeyHoverCard" aria-hidden="true"></div>
-<div class="toast" id="toast"></div>
+<!-- Functional Layer: Liquid Glass Floating Popovers & Toast -->
+<div class="chart-tooltip glass" id="chartTooltip" role="tooltip"></div>
+<div class="sankey-hover-card glass" id="sankeyHoverCard" aria-hidden="true"></div>
+<div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 window.MONOGRAPH_CONFIG = {"ticker":"VRSN","exchange":"NASDAQ: VRSN","companyZh":"威瑞信","companyEn":"VeriSign, Inc.","pageTitle":"威瑞信 (VRSN) 十年财报全景深度研究 · FY16–FY26 | 王安安研究","metaDesc":"威瑞信 (VRSN) FY16Q1 — FY26Q3 全量财报全景深度分析与复利模型","sidebarTitle":"VRSN 威瑞信","sidebarSub":"FY16–FY26 · 43 期财报全景研究台","sourceBadge":"SEC 核验","periodLabel":"FY16Q1 — FY26Q3","shortSpan":"FY16–FY26","currencySymbol":"$","epsSymbol":"$","unitLabel":"$B / M","seg1Label":".com / .net 域名注册","seg2Label":"营业利润沉淀","marginMilestone":80,"bd2Title":"核心业务板块拆解","bd3Title":"地理与渠道结构","sidebarKpis":[{"k":"11年累计营收","v":"$14.79B"},{"k":"FY26 毛利率","v":"88.6%","color":"var(--mui-palette-primary-main)"},{"k":"FY26 营利率","v":"67.8%","color":"var(--mui-palette-secondary-main)"}],"hero":{"eraTag":"跨周期四纪元 · FY16–FY26","endDate":"43 期全量审计 · 截止 2026-09-30","title":"威瑞信 VeriSign, Inc. (VRSN) 近十年 43 季度财报全景深度研究报告中枢（FY2016 Q1 – FY2026 Q3）","prose":"FY2016 至 FY2026 共 43 期全量财报穿透显示：威瑞信（VRSN）年度总营收由 $1.14B 演进至 $1.31B（1.14×），最新财期综合毛利率 88.6%、营业利润率 67.8%、归母净利润 $644M。","theses":[{"lead":"11 年营收跨周期复利：","body":"由 FY2016 的 $1.14B 演进至 FY2026 的 $1.31B（+1.35% CAGR），累计创收 $14.79B。"},{"lead":"营业利润沉淀结构驱动：","body":"最新财期贡献 $886M，综合毛利率 88.60%、营业利润率 67.85%。"},{"lead":"现金流与股东复利回报：","body":"最新归母净利 $644M，自由现金流 $739M，累计净利 $7.44B。"}]},"overviewLedger":[{"label":"跨周期累计总营收 (11Y)","sub":"FY2016 $1.14B → FY2026 $1.31B","val":"$14.79B","delta":"+1.35% CAGR","deltaType":"pos","focal":true},{"label":"最新财期营收 (FY2026)","sub":"营业利润沉淀 $886M","val":"$1.31B","delta":"毛利率 88.6%","deltaType":"pos"},{"label":"营业利润与营利率 (FY2026)","sub":"累计归母净利 $7.44B","val":"$886M","delta":"OpM 67.8%","deltaType":"pos"},{"label":"归母净利润 (FY2026)","sub":"稀释 EPS $7.07","val":"$644M","delta":"NIM 49.3%","deltaType":"pos"},{"label":"自由现金流 (FY2026)","sub":"累计 FCF $8.43B","val":"$739M","delta":"转化率 115%","deltaType":"pos"}],"segmentKeys":[],"regionKeys":[{"key":"us","label":"美国","color":"#1976d2"},{"key":"emea","label":"欧洲中东","color":"#00897b"},{"key":"apac","label":"亚太","color":"#7c3aed"},{"key":"oth","label":"其他地区","color":"#64748b"}],"grade":"A","gradeDelta":"▲ 优质核心资产 · 盈利能力稳健","gradeSummary":"基于 FY2016–FY2026 真实审计财报量化评分：营收 10 年复合增速 +1.4%，最新毛利率 88.6%、营业利润率 67.8%，综合质量评级 A。","subscores":[{"dim":"营收复利","name":"10 年营收 CAGR","val":"+1.4% ($1.14B→$1.31B)","g":"C"},{"dim":"毛利定价","name":"FY2026 综合毛利率","val":"88.60%","g":"A"},{"dim":"经营杠杆","name":"FY2026 营业利润率","val":"67.85% ($886M)","g":"A"},{"dim":"归母盈利","name":"FY2026 归母净利率","val":"49.26% ($644M)","g":"A"},{"dim":"现金质量","name":"自由现金流 FCF","val":"$739M (115% NI)","g":"A"},{"dim":"结构升级","name":"营业利润沉淀占比","val":"67.8% ($886M)","g":"A"}],"radar":{"axes":["毛利定价","结构占比","营业利润率","FCF 质量","净利转化"],"legend":"MUI 蓝 FY26 · 翡翠青 FY21 · 灰蓝 FY16","series":[{"name":"FY16","vals":[95,69,98,98,98],"color":"#64748b","fillOp":0.12,"sw":1.5},{"name":"FY21","vals":[98,75,98,98,98],"color":"#00897b","fillOp":0.15,"sw":2},{"name":"FY26","vals":[98,78,98,98,98],"color":"#0073E6","fillOp":0.22,"sw":2.4}],"noteHtml":"<strong>跨周期形态演进：</strong>对比 FY16、FY21 与 FY26 五维经营剖面，直观追踪毛利定价权、营业利润沉淀占比与自由现金流质量的长期变化。"},"pillars":[{"k":"01 · 规模与增长引擎","t":"营业利润沉淀驱动跨周期扩张","m":"$1.14B → $1.31B","body":"<strong>01 · 规模与增长引擎：</strong>跨周期累计创造总营收 $14.79B，由 FY2016 的 $1.14B 增长至 FY2026 的 $1.31B；核心引擎 营业利润沉淀 最新贡献 $886M。"},{"k":"02 · 毛利与定价壁垒","t":"综合毛利率韧性与产品组合升级","m":"82.6% → 88.6%","body":"<strong>02 · 毛利与定价壁垒：</strong>最新财期综合毛利率录得 88.60%（对比起点 FY2016 的 82.64%），印证定价权与成本结构壁垒。"},{"k":"03 · 经营杠杆效率","t":"营业利润率中枢与费用纪律","m":"OpM 67.8% · 净利 $644M","body":"<strong>03 · 经营杠杆效率：</strong>最新财期实现营业利润 $886M（营业利润率 67.85%），累计归母净利润达 $7.44B。"},{"k":"04 · 现金流与资本配置","t":"自由现金流创造力与股东回报","m":"累计 FCF $8.43B","body":"<strong>04 · 现金流与资本配置：</strong>最新财期自由现金流 $739M（累计 $8.43B），持续支撑高回报研发投入、派息与回购复利。"}],"ch4Sub":"累计营收 $14.79B · 最新 FCF $739M","simDefaults":{"principal":100000,"years":10,"cagr":5,"boost":true,"boostRate":2},"simPresets":{"cons":4,"base":5,"bull":6.8},"simAnchorHtml":"<strong>历史锚点：</strong>FY2016 至 FY2026 营收复合增速 <strong>+1.35%</strong>，最新营业利润率 <strong>67.8%</strong>。","bullPoints":[{"k":"01 · 长期复利增长","v":"+1.35% 跨周期 CAGR"},{"k":"02 · 营业利润沉淀","v":"最新贡献 $886M"},{"k":"03 · 盈利能力壁垒","v":"GM 88.6% · OpM 67.8%"},{"k":"04 · 现金流底盘","v":"最新 FCF $739M"}],"riskPoints":[{"k":"01 · 行业与需求周期","v":"宏观景气与库存波动"},{"k":"02 · 竞争格局演进","v":"份额争夺与定价权考验"},{"k":"03 · 资本开支与投入","v":"阶段性压制 FCF 转化"},{"k":"04 · 估值安全边际","v":"防范高预期倍数回撤"}],"eras":[{"id":"era1","qJump":"FY18Q4","badge":"ERA 1 · FY16–FY18","title":"冻价守成与剥离聚焦","desc":".com 批发价锁定 $7.85，仅靠域名量增维持 2%–4% 温和增长；2018年10月迎来决定命运的 DOC 第 35 号修正案恢复 7% 涨价权，并剥离安全服务聚焦纯注册局。","foot":"代表季：FY18Q4 →"},{"id":"era2","qJump":"FY21Q3","badge":"ERA 2 · FY19–FY21","title":"疫情红利与九年首涨","desc":"纯注册局模式将毛利率推上 85%+、营利率推上 65%+；疫情线上化推动域名暴增至 173.4M，2021年9月 .com 迎来九年来首次涨价至 $8.39。","foot":"代表季：FY21Q3 →"},{"id":"era3","qJump":"FY24Q4","badge":"ERA 3 · FY22–FY24","title":"四连涨价与消化见底","desc":"批发价连跨 $8.97→$9.59→$10.26，即便注册商提价与中国市场消化令域名回调至 169.0M，营业利润仍破 $1B、营利率创 68.9%，2024.11 双合约续至 2030。","foot":"代表季：FY24Q4 →"},{"id":"era4","qJump":"FY26Q3","badge":"ERA 4 · FY25–FY26","title":"AI 域名回潮与首次派息","desc":"AI 创业潮引爆域名飙至 182.5M 史高（+6.1% YoY），2025年4月首启季度分红（$0.77→$0.81），2026年7月 .web 入根，11月新一轮涨价至 $10.97。","foot":"代表季：FY26Q3 →"}],"cases":[{"tag":"PROFITABILITY PEAK","title":"经营巅峰检验：FY2025 盈利质量与规模跃迁","bodyHtml":"<strong>营收与利润峰值：</strong>FY2025 录得总营收 <strong>$1.66B</strong>，营业利润 <strong>$1.12B</strong>（营利率 67.7%），归母净利润 <strong>$826M</strong>；单季营收峰值出现在 <strong>FY26Q3</strong>（$443M）。","footHtml":"跨周期验证：对比起点 FY2016（营收 $1.14B），核心盈利中枢完成系统性抬升。"},{"tag":"MARGIN & CASH DISCIPLINE","title":"利润率护城河与现金流转化：FY26Q3 结构复盘","bodyHtml":"<strong>利润率标杆：</strong>FY26Q3 录得周期高点毛利率 <strong>88.8%</strong>；最新财期 FY2026 核心引擎 营业利润沉淀 贡献 <strong>$886M</strong>，自由现金流 <strong>$739M</strong>。","footHtml":"投资纪律：长期跟踪 <strong>综合毛利率</strong>、<strong>营业利润率</strong> 与 <strong>自由现金流转化率</strong> 三大核心锚点。"}],"wbSummary":"威瑞信（VRSN）跨周期基本面核验：优质核心资产 · 盈利能力稳健，建议结合 24 项定性清单逐项复核护城河与估值安全边际。","wbPresetChecked":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,19,20,21,23,24],"wbPresetFlagged":[18,22],"wbNotes":{"2":"最新财期 FY2026 营收 $1.31B，核心引擎 营业利润沉淀 贡献 $886M（占比 67.8%）。","21":"最新财期 OCF $772M、FCF $739M，跨周期财务底座与现金流转化需结合资本开支节奏审视。","23":"FY2026 综合毛利率 88.60%、营业利润率 67.85%、净利率 49.26%。"},"secMethodologyHtml":"<strong>会计口径与核验说明：</strong>会计口径核验 会计口径与数据核验说明： 1）全部 43 个季度（FY2016 Q1 – FY2026 Q3，截止 2026年9月30日）损益表数据均直接采自 VeriSign, Inc. (CIK: 0001014473) SEC Form 8-K 季报公告与 Form 10-K/10-Q，并与 10 个完整自然财年（FY2016–FY2025）及 FY2026 9M YTD 精确对账；2） 递延收入摊销机制： 威瑞信在域名注册/续费时全额预收 1–10 年费用计入递延收入（Q3 2026 达 $1,463.3M），随后按月直线确认营收，因此 .com 涨价（如 2026.11 $10.97）会滞后 4–8 个季度平缓释放至利润表，但现金流（OCF/FCF）提前兑现；3） 一次性税项： 2020 年（$204.2M）、2021 Q4（$165.5M）","secFilings":[{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447326000038/q32026earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447326000026/q22026earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447326000019/q12026earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447325000045/q32025earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447325000034/q22025earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447325000020/q12025earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447325000002/q42024earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447324000039/q32024earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447324000032/q22024earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447324000002/q42023earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447323000037/q32023earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447323000032/q22023earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447323000018/q12023earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447323000003/q42022earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447322000026/q32022earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447322000022/q22022earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447322000005/q42021earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447321000026/q32021earningsrelease.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447321000005/vrsn-20201231.htm"},{"form":"EDGAR","period":"VRSN","desc":"SEC EDGAR ↗","url":"https://www.sec.gov/Archives/edgar/data/1014473/000101447319000005/vrsn-20181231x10k.htm"}],"quarters":[{"id":"FY16Q1","fy":2016,"q":1,"end":"2016-03-31","era":"era1","rev":281.7,"cos":50.6,"gm":231.1,"rd":16.7,"sga":47.8,"op_inc":166.6,"ni":107.4,"eps":0.82,"ocf":168,"capex":6.2,"fcf":161.8,"buy":155,"div":0,"gm_pct":82.04,"opm_pct":59.14,"nim_pct":38.13,"yoy_rev":null,"tag_zh":"$7.85 冻价守成 · 域名总量破 1.41 亿","hl_zh":"在 DOC 第 32 号修正案锁定 .com $7.85 批发价背景下，凭中国及新兴市场新注册潮推动单季营收 $281.7M，营业利润率 59.1%，单季回购 $155M。","us":180.3,"emea":46.5,"apac":38,"oth":16.9,"seg1":115.1,"seg2":166.6},{"id":"FY16Q2","fy":2016,"q":2,"end":"2016-06-30","era":"era1","rev":286.5,"cos":48.8,"gm":237.7,"rd":14.3,"sga":47.2,"op_inc":176.3,"ni":113,"eps":0.87,"ocf":160,"capex":6.8,"fcf":153.2,"buy":162.5,"div":0,"gm_pct":82.97,"opm_pct":61.54,"nim_pct":39.44,"yoy_rev":null,"tag_zh":"营利率首次稳站 61.5% · 现金牛本色","hl_zh":"单季营收环比增长至 $286.5M，毛利率升至 83.0%，营业利润达 $176.3M（营利率 61.5%），DNS 核心网络保持 100% 零宕机运行。","us":183.4,"emea":47.3,"apac":38.7,"oth":17.1,"seg1":110.19999999999999,"seg2":176.3},{"id":"FY16Q3","fy":2016,"q":3,"end":"2016-09-30","era":"era1","rev":287.6,"cos":49.8,"gm":237.8,"rd":14.3,"sga":48.7,"op_inc":174.8,"ni":114.2,"eps":0.9,"ocf":160,"capex":6.6,"fcf":153.4,"buy":165,"div":0,"gm_pct":82.68,"opm_pct":60.78,"nim_pct":39.71,"yoy_rev":null,"tag_zh":"ICANN .com 合约续期至 2024 年","hl_zh":"与 ICANN 签署 .com 注册局续约协议至 2024 年 11 月，锁定长期特许经营权；单季营收 $287.6M、净利润 $114.2M，稀释 EPS 升至 $0.90。","us":184.1,"emea":47.5,"apac":38.8,"oth":17.2,"seg1":112.80000000000001,"seg2":174.8},{"id":"FY16Q4","fy":2016,"q":4,"end":"2016-12-31","era":"era1","rev":286.4,"cos":49.1,"gm":237.3,"rd":13.8,"sga":54.7,"op_inc":168.9,"ni":106,"eps":0.83,"ocf":205,"capex":7,"fcf":198,"buy":180,"div":0,"gm_pct":82.86,"opm_pct":58.97,"nim_pct":37.01,"yoy_rev":null,"tag_zh":"FY16 收官 $1.14B · 回购耗尽 99% FCF","hl_zh":"受中国前期投机性域名到期消化影响，年底域名底座微调至 142.2M；全年营收 $1,142.2M，FCF $666.4M 中 99.4%（$662.5M）用于回购缩股。","us":183.3,"emea":47.3,"apac":38.7,"oth":17.1,"seg1":117.49999999999997,"seg2":168.9},{"id":"FY17Q1","fy":2017,"q":1,"end":"2017-03-31","era":"era1","rev":288.6,"cos":50.7,"gm":237.9,"rd":13.3,"sga":49.3,"op_inc":175.2,"ni":116,"eps":0.94,"ocf":172.8,"capex":11.5,"fcf":161.3,"buy":145,"div":0,"gm_pct":82.43,"opm_pct":60.71,"nim_pct":40.19,"yoy_rev":2.4,"tag_zh":"域名底座重拾净增 · 毛利率 82.4%","hl_zh":"域名底座重返净增长至 143.6M，营收同比 +2.4% 至 $288.6M；严格控制研发与销管费用，稀释 EPS 同比跃升 +14.6% 至 $0.94。","us":186.1,"emea":47.6,"apac":37.5,"oth":17.4,"seg1":113.40000000000003,"seg2":175.2},{"id":"FY17Q2","fy":2017,"q":2,"end":"2017-06-30","era":"era1","rev":288.6,"cos":47.6,"gm":241,"rd":13.5,"sga":52.4,"op_inc":175,"ni":123.1,"eps":0.99,"ocf":155,"capex":12,"fcf":143,"buy":155,"div":0,"gm_pct":83.51,"opm_pct":60.64,"nim_pct":42.65,"yoy_rev":0.7,"tag_zh":"毛利率跃升至 83.5% · 净利 $123M","hl_zh":"营收成本压降至 $47.6M，毛利率跃升 +108 bps 至 83.5%，单季净利润 $123.1M，EPS 逼近 $1.00 大关（$0.99）。","us":186.1,"emea":47.6,"apac":37.5,"oth":17.4,"seg1":113.60000000000002,"seg2":175},{"id":"FY17Q3","fy":2017,"q":3,"end":"2017-09-30","era":"era1","rev":292.4,"cos":47.3,"gm":245.1,"rd":12.7,"sga":51.3,"op_inc":181,"ni":115.2,"eps":0.93,"ocf":176,"capex":13,"fcf":163,"buy":160,"div":0,"gm_pct":83.82,"opm_pct":61.9,"nim_pct":39.4,"yoy_rev":1.7,"tag_zh":"营利率破 61.9% · 发债 $550M 锁低息","hl_zh":"单季营收跨过 $292M，营业利润达 $181.0M（营利率 61.9%）；发行 4.75% 2027 年到期优先票据补充流动性，支撑持续回购。","us":188.6,"emea":48.2,"apac":38,"oth":17.6,"seg1":111.39999999999998,"seg2":181},{"id":"FY17Q4","fy":2017,"q":4,"end":"2017-12-31","era":"era1","rev":295.6,"cos":47.7,"gm":247.9,"rd":12.8,"sga":58.6,"op_inc":176.5,"ni":103,"eps":0.82,"ocf":199,"capex":13,"fcf":186,"buy":161.2,"div":0,"gm_pct":83.86,"opm_pct":59.71,"nim_pct":34.84,"yoy_rev":3.2,"tag_zh":"TCJA 税改一次性影响 · 预收逼近 $1B","hl_zh":"受美国 TCJA 税改一次性过渡税计提影响 GAAP 净利微降至 $103.0M；但年底递延收入（预收账款）达 $999M，域名底座稳步扩至 146.4M。","us":190.7,"emea":48.8,"apac":38.4,"oth":17.7,"seg1":119.10000000000002,"seg2":176.5},{"id":"FY18Q1","fy":2018,"q":1,"end":"2018-03-31","era":"era1","rev":299.3,"cos":48.2,"gm":251.1,"rd":15.4,"sga":50.3,"op_inc":185.5,"ni":134,"eps":1.09,"ocf":165.8,"capex":9,"fcf":156.8,"buy":150,"div":0,"gm_pct":83.9,"opm_pct":61.98,"nim_pct":44.77,"yoy_rev":3.7,"tag_zh":"EPS 首破 $1.00 · 域名底座 148.3M","hl_zh":"营收逼近 $300M 关口（$299.3M，+3.7% YoY），营业利润率达 62.0%，TCJA 后有效税率下移推动稀释 EPS 史上首破 $1.00 至 $1.09。","us":194.5,"emea":47.9,"apac":38.9,"oth":18,"seg1":113.80000000000001,"seg2":185.5},{"id":"FY18Q2","fy":2018,"q":2,"end":"2018-06-30","era":"era1","rev":302.3,"cos":47.4,"gm":254.9,"rd":13.8,"sga":48.3,"op_inc":192.9,"ni":128.4,"eps":1.04,"ocf":150,"capex":9.5,"fcf":140.5,"buy":158,"div":0,"gm_pct":84.32,"opm_pct":63.81,"nim_pct":42.47,"yoy_rev":4.7,"tag_zh":"单季营收首破 $300M · 聚焦纯注册局","hl_zh":"单季营收首次跨过 $300M 里程碑（$302.3M），毛利率升至 84.3%、营利率达 63.8%；管理层着手剥离非核心安全业务以聚焦高利润域名底座。","us":196.5,"emea":48.4,"apac":39.3,"oth":18.1,"seg1":109.4,"seg2":192.9},{"id":"FY18Q3","fy":2018,"q":3,"end":"2018-09-30","era":"era1","rev":305.9,"cos":48.3,"gm":257.6,"rd":13.7,"sga":48.8,"op_inc":195.1,"ni":138,"eps":1.13,"ocf":163,"capex":9.5,"fcf":153.5,"buy":165,"div":0,"gm_pct":84.21,"opm_pct":63.78,"nim_pct":45.11,"yoy_rev":4.6,"tag_zh":"域名首破 1.5 亿 · 营利率逼近 64%","hl_zh":".com/.net 域名总数史上首破 1.5 亿大关（151.7M），单季营收 $305.9M（+4.6%），净利同比大增 +19.8% 至 $138.0M。","us":198.8,"emea":48.9,"apac":39.8,"oth":18.4,"seg1":110.79999999999998,"seg2":195.1},{"id":"FY18Q4","fy":2018,"q":4,"end":"2018-12-31","era":"era1","rev":307.4,"cos":48.4,"gm":259,"rd":15,"sga":50.1,"op_inc":193.9,"ni":182.1,"eps":1.49,"ocf":219,"capex":9,"fcf":210,"buy":165.2,"div":0,"gm_pct":84.26,"opm_pct":63.08,"nim_pct":59.24,"yoy_rev":4,"tag_zh":"DOC 第35号修正案破冰 · 剥离安全业务","hl_zh":"2018年10月美国商务部签署第35号修正案，恢复 .com 每六年周期内有四年可涨价 7% 的定价权！同期完成安全服务出售并清偿 $1.25B 可转债，净利录得 $182.1M。","us":199.8,"emea":49.2,"apac":40,"oth":18.4,"seg1":113.49999999999997,"seg2":193.9},{"id":"FY19Q1","fy":2019,"q":1,"end":"2019-03-31","era":"era2","rev":306.4,"cos":45.5,"gm":260.9,"rd":16.1,"sga":44.5,"op_inc":200.2,"ni":162.6,"eps":1.35,"ocf":185,"capex":9.8,"fcf":175.2,"buy":190,"div":0,"gm_pct":85.15,"opm_pct":65.34,"nim_pct":53.07,"yoy_rev":2.4,"tag_zh":"单季营业利润首破 $200M · 营利率 65.3%","hl_zh":"剥离低毛利安全服务后轻装上阵，营收成本骤降 5.6%，单季营业利润史上首破 $200M（$200.2M），营业利润率飙升至 65.3%。","us":200.7,"emea":49,"apac":38.3,"oth":18.4,"seg1":106.19999999999999,"seg2":200.2},{"id":"FY19Q2","fy":2019,"q":2,"end":"2019-06-30","era":"era2","rev":306.4,"cos":44.1,"gm":262.3,"rd":15,"sga":45.6,"op_inc":201.8,"ni":147.8,"eps":1.24,"ocf":174.9,"capex":10.2,"fcf":164.7,"buy":195,"div":0,"gm_pct":85.61,"opm_pct":65.86,"nim_pct":48.24,"yoy_rev":1.4,"tag_zh":"毛利率首破 85.6% · 纯注册局高盈利","hl_zh":"毛利率攀升至 85.6%，营业利润率再创 65.9% 新高；域名底座稳增至 156.1M，单季回购 $195M 持续收缩股本。","us":200.7,"emea":49,"apac":38.3,"oth":18.4,"seg1":104.59999999999997,"seg2":201.8},{"id":"FY19Q3","fy":2019,"q":3,"end":"2019-09-30","era":"era2","rev":308.4,"cos":44.4,"gm":264,"rd":14.6,"sga":43.7,"op_inc":205.6,"ni":153.6,"eps":1.3,"ocf":200,"capex":10.3,"fcf":189.7,"buy":198,"div":0,"gm_pct":85.6,"opm_pct":66.67,"nim_pct":49.81,"yoy_rev":0.8,"tag_zh":"营利率 66.7% 创十年阶段新高","hl_zh":"纯域名注册业务规模效应全面释放，单季营业利润达 $205.6M（营利率 66.7%），经营现金流单季达 $200M。","us":202,"emea":49.3,"apac":38.5,"oth":18.6,"seg1":102.79999999999998,"seg2":205.6},{"id":"FY19Q4","fy":2019,"q":4,"end":"2019-12-31","era":"era2","rev":310.5,"cos":46.5,"gm":264,"rd":15.1,"sga":50.4,"op_inc":198.6,"ni":148.3,"eps":1.26,"ocf":194,"capex":10,"fcf":184,"buy":199.6,"div":0,"gm_pct":85.02,"opm_pct":63.96,"nim_pct":47.76,"yoy_rev":1,"tag_zh":"全年营利破 $806M · 递延收入 $1.03B","hl_zh":"全年营收 $1,231.7M，营业利润首破 $800M（$806.1M，营利率 65.5%）；全年回购 $782.6M 超过 FCF（$713.6M），股本降至 117.7M。","us":203.4,"emea":49.7,"apac":38.8,"oth":18.6,"seg1":111.9,"seg2":198.6},{"id":"FY20Q1","fy":2020,"q":1,"end":"2020-03-31","era":"era2","rev":312.5,"cos":45.6,"gm":266.9,"rd":17.4,"sga":43.3,"op_inc":206.3,"ni":334.1,"eps":2.86,"ocf":180.4,"capex":10.5,"fcf":169.9,"buy":220,"div":0,"gm_pct":85.41,"opm_pct":66.02,"nim_pct":106.91,"yoy_rev":2,"tag_zh":"ICANN 正式批准涨价条款 · $168M 税务收益","hl_zh":"2020年3月 ICANN 正式批准 .com 协议第 3 次修订，明确 2021年9月起启动 7% 涨价窗口！当季因确认 $168M 一次性所得税收益推高 GAAP 净利至 $334.1M（EPS $2.86）。","us":206.2,"emea":49.4,"apac":38.1,"oth":18.8,"seg1":106.19999999999999,"seg2":206.3},{"id":"FY20Q2","fy":2020,"q":2,"end":"2020-06-30","era":"era2","rev":314.4,"cos":43.6,"gm":270.8,"rd":18.2,"sga":45.8,"op_inc":206.8,"ni":152.5,"eps":1.32,"ocf":215,"capex":11.4,"fcf":203.6,"buy":209.9,"div":0,"gm_pct":86.13,"opm_pct":65.78,"nim_pct":48.51,"yoy_rev":2.6,"tag_zh":"疫情线上化催化域名刚需 · 毛利率 86.1%","hl_zh":"全球封控催生中小企业建站潮，.com/.net 域名净增 140 万至 162.1M；毛利率史上首破 86%（86.1%），经营现金流达 $215.0M。","us":207.5,"emea":49.7,"apac":38.4,"oth":18.8,"seg1":107.59999999999997,"seg2":206.8},{"id":"FY20Q3","fy":2020,"q":3,"end":"2020-09-30","era":"era2","rev":317.9,"cos":45,"gm":272.9,"rd":19.7,"sga":46.5,"op_inc":206.6,"ni":171,"eps":1.49,"ocf":139.6,"capex":15,"fcf":124.6,"buy":173.9,"div":0,"gm_pct":85.84,"opm_pct":64.99,"nim_pct":53.79,"yoy_rev":3.1,"tag_zh":"疫情红利延续 · 域名底座 163.7M","hl_zh":"新注册量保持高位，域名底座增至 163.7M（+4.0% YoY）；营收 $317.9M（+3.1%），营业利润率稳居 65.0%。","us":209.8,"emea":50.2,"apac":38.8,"oth":19.1,"seg1":111.29999999999998,"seg2":206.6},{"id":"FY20Q4","fy":2020,"q":4,"end":"2020-12-31","era":"era2","rev":320.3,"cos":46,"gm":274.3,"rd":19.4,"sga":50.4,"op_inc":204.5,"ni":157.3,"eps":1.38,"ocf":195.2,"capex":6.5,"fcf":188.7,"buy":173.7,"div":0,"gm_pct":85.64,"opm_pct":63.85,"nim_pct":49.11,"yoy_rev":3.2,"tag_zh":"FY20 营收 $1.27B · 域名全年净增 640 万","hl_zh":"全年域名底座大增 +4.0%（+640万）至 165.2M；营收 $1,265.1M，含全年 $204.2M 税务收益后 GAAP 净利 $814.9M，回购 $777.5M。","us":211.4,"emea":50.6,"apac":39.1,"oth":19.2,"seg1":115.80000000000001,"seg2":204.5},{"id":"FY21Q1","fy":2021,"q":1,"end":"2021-03-31","era":"era2","rev":323.6,"cos":47,"gm":276.6,"rd":20.3,"sga":45.9,"op_inc":210.4,"ni":150.3,"eps":1.33,"ocf":197.8,"capex":12.2,"fcf":185.6,"buy":181,"div":0,"gm_pct":85.48,"opm_pct":65.02,"nim_pct":46.45,"yoy_rev":3.6,"tag_zh":"官宣 9 月首次涨价至 $8.39 · 域名暴增","hl_zh":"威瑞信正式官宣 2021年9月1日起将 .com 批发价由 $7.85 上调 7% 至 $8.39（九年来首次提价）！引发注册商提前多年续费潮，单季净增 280 万域名。","us":214.2,"emea":50.5,"apac":38.8,"oth":20.1,"seg1":113.20000000000002,"seg2":210.4},{"id":"FY21Q2","fy":2021,"q":2,"end":"2021-06-30","era":"era2","rev":329.4,"cos":47.8,"gm":281.6,"rd":19.8,"sga":48.8,"op_inc":213,"ni":147.8,"eps":1.31,"ocf":143,"capex":12,"fcf":131,"buy":180.2,"div":0,"gm_pct":85.49,"opm_pct":64.66,"nim_pct":44.87,"yoy_rev":4.8,"tag_zh":"域名首破 1.7 亿大关 · 营收加速 +4.8%","hl_zh":"电商与创业建站需求叠加涨价前抢注，.com/.net 域名总数史上首破 1.7 亿（170.6M），营收同比提速至 +4.8%（$329.4M）。","us":218.1,"emea":51.4,"apac":39.5,"oth":20.4,"seg1":116.39999999999998,"seg2":213},{"id":"FY21Q3","fy":2021,"q":3,"end":"2021-09-30","era":"era2","rev":334.2,"cos":47.8,"gm":286.4,"rd":19.6,"sga":45.6,"op_inc":221.3,"ni":156.6,"eps":1.4,"ocf":260.1,"capex":15.3,"fcf":244.8,"buy":175.6,"div":0,"gm_pct":85.7,"opm_pct":66.22,"nim_pct":46.86,"yoy_rev":5.1,"tag_zh":"9 月 1 日 $8.39 正式生效 · OCF 飙至 $260M","hl_zh":"2021年9月1日 .com 批发价正式跃至 $8.39！提前多年续费现金涌入推动单季经营现金流创历史新高 $260.1M，营业利润率达 66.2%。","us":221.2,"emea":52.1,"apac":40.1,"oth":20.8,"seg1":112.89999999999998,"seg2":221.3},{"id":"FY21Q4","fy":2021,"q":4,"end":"2021-12-31","era":"era2","rev":340.3,"cos":49.3,"gm":291,"rd":20.8,"sga":48.1,"op_inc":222.1,"ni":330.1,"eps":2.97,"ocf":206.2,"capex":13.5,"fcf":192.7,"buy":185.8,"div":0,"gm_pct":85.51,"opm_pct":65.27,"nim_pct":97,"yoy_rev":6.2,"tag_zh":"营收 +6.2% 加速 · $165.5M 跨国IP税务收益","hl_zh":"涨价红利逐月摊销兑现，营收同比加速至 +6.2%（$340.3M）；Q4 确认 $165.5M 知识产权跨国重组一次性税务收益（+$1.48 EPS），全年 OCF 首破 $807M。","us":225.3,"emea":53.1,"apac":40.8,"oth":21.1,"seg1":118.20000000000002,"seg2":222.1},{"id":"FY22Q1","fy":2022,"q":1,"end":"2022-03-31","era":"era3","rev":346.9,"cos":50.7,"gm":296.2,"rd":22.9,"sga":48.5,"op_inc":224.8,"ni":157.5,"eps":1.43,"ocf":207.1,"capex":6.8,"fcf":200.3,"buy":207.1,"div":0,"gm_pct":85.38,"opm_pct":64.8,"nim_pct":45.4,"yoy_rev":7.2,"tag_zh":"域名底座创 174.7M 高峰 · 营收 +7.2%","hl_zh":"受 $8.39 涨价摊销与 174.7M 域名高峰双轮驱动，营收同比加速至 +7.2%（$346.9M）；同期宣布 2022年9月将进行第二轮涨价至 $8.97。","us":230.7,"emea":53.4,"apac":40.9,"oth":21.9,"seg1":122.09999999999997,"seg2":224.8},{"id":"FY22Q2","fy":2022,"q":2,"end":"2022-06-30","era":"era3","rev":351.9,"cos":49.5,"gm":302.4,"rd":20.3,"sga":46.1,"op_inc":236,"ni":167.3,"eps":1.54,"ocf":144.9,"capex":6,"fcf":138.9,"buy":349,"div":0,"gm_pct":85.93,"opm_pct":67.06,"nim_pct":47.54,"yoy_rev":6.8,"tag_zh":"单季豪掷 $349M 逆势抄底回购 · 营利率 67.1%","hl_zh":"美股科技回调期间管理层精准逆势出击，单季斥资 $349M 大举回购；营业利润率首破 67%（67.1%），EPS 达 $1.54。","us":234,"emea":54.2,"apac":41.5,"oth":22.2,"seg1":115.89999999999998,"seg2":236},{"id":"FY22Q3","fy":2022,"q":3,"end":"2022-09-30","era":"era3","rev":356.9,"cos":50,"gm":306.9,"rd":21,"sga":49.1,"op_inc":236.8,"ni":169.5,"eps":1.58,"ocf":262.2,"capex":6.9,"fcf":255.3,"buy":277.9,"div":0,"gm_pct":85.99,"opm_pct":66.35,"nim_pct":47.49,"yoy_rev":6.8,"tag_zh":"第二轮涨价 $8.97 落地 · OCF $262M","hl_zh":"2022年9月1日 .com 批发价上调 7% 至 $8.97；尽管高通胀下域名净增趋平（174.2M），提前续费仍推动 OCF 创 $262.2M 新高。","us":237.3,"emea":55,"apac":42.1,"oth":22.5,"seg1":120.09999999999997,"seg2":236.8},{"id":"FY22Q4","fy":2022,"q":4,"end":"2022-12-31","era":"era3","rev":369.2,"cos":50.5,"gm":318.7,"rd":21.5,"sga":51.7,"op_inc":245.5,"ni":179.5,"eps":1.7,"ocf":216.9,"capex":7.7,"fcf":209.2,"buy":214.1,"div":0,"gm_pct":86.32,"opm_pct":66.5,"nim_pct":48.62,"yoy_rev":8.5,"tag_zh":"营收 +8.5% 创十年最快 · 年回购首破 $1B","hl_zh":"两轮涨价叠加释放推动单季营收大增 +8.5%（$369.2M），全年营收首破 $1.42B（+7.3%），年度回购史上首次突破十亿美元（$1,048.1M）！","us":245.5,"emea":56.9,"apac":43.6,"oth":23.2,"seg1":123.69999999999999,"seg2":245.5},{"id":"FY23Q1","fy":2023,"q":1,"end":"2023-03-31","era":"era3","rev":364.4,"cos":49.9,"gm":314.5,"rd":24.2,"sga":49,"op_inc":241.3,"ni":178.9,"eps":1.7,"ocf":259,"capex":11.5,"fcf":247.5,"buy":225,"div":0,"gm_pct":86.31,"opm_pct":66.22,"nim_pct":49.09,"yoy_rev":5,"tag_zh":".net 涨价 10% 至 $9.92 · 域名 174.8M 阶段顶","hl_zh":"2023年2月1日 .net 批发价上调 10% 至 $9.92；域名底座触及 174.8M 阶段峰值，单季 OCF 强劲录得 $259.0M。","us":242.7,"emea":55.8,"apac":42.6,"oth":23.3,"seg1":123.09999999999997,"seg2":241.3},{"id":"FY23Q2","fy":2023,"q":2,"end":"2023-06-30","era":"era3","rev":372,"cos":50.3,"gm":321.7,"rd":22.2,"sga":50.8,"op_inc":248.7,"ni":185.5,"eps":1.79,"ocf":145.6,"capex":13.8,"fcf":131.8,"buy":225.8,"div":0,"gm_pct":86.48,"opm_pct":66.85,"nim_pct":49.87,"yoy_rev":5.7,"tag_zh":"美国注册商提价压制新注 · 盈利逆势新高","hl_zh":"头部注册商（GoDaddy 等）大幅提高零售价并缩减营销，导致域名开始温和消化；但批发涨价仍推升营收 +5.7%、EPS 达 $1.79。","us":247.8,"emea":56.9,"apac":43.5,"oth":23.8,"seg1":123.30000000000001,"seg2":248.7},{"id":"FY23Q3","fy":2023,"q":3,"end":"2023-09-30","era":"era3","rev":376.3,"cos":48.6,"gm":327.7,"rd":21.7,"sga":51.7,"op_inc":254.3,"ni":188.5,"eps":1.83,"ocf":245,"capex":15.5,"fcf":229.5,"buy":225,"div":0,"gm_pct":87.08,"opm_pct":67.58,"nim_pct":50.09,"yoy_rev":5.4,"tag_zh":"第三轮涨价 $9.59 落地 · 毛利率破 87.1%","hl_zh":"2023年9月1日 .com 批发价第三连涨至 $9.59；毛利率史上首次突破 87%（87.1%），营业利润率高达 67.6%。","us":250.6,"emea":57.6,"apac":44,"oth":24.1,"seg1":122,"seg2":254.3},{"id":"FY23Q4","fy":2023,"q":4,"end":"2023-12-31","era":"era3","rev":380.4,"cos":48.5,"gm":331.9,"rd":22.9,"sga":52.7,"op_inc":256.3,"ni":264.7,"eps":2.6,"ocf":204.2,"capex":5,"fcf":199.2,"buy":225.6,"div":0,"gm_pct":87.25,"opm_pct":67.38,"nim_pct":69.58,"yoy_rev":3,"tag_zh":"年营业利润首破 $1B · $69.3M 税务收益","hl_zh":"FY23 全年营业利润历史上首次跨过十亿美元大关（$1,000.6M，营利率 67.0%）！Q4 含 $69.3M 税务收益（+$0.67 EPS），但中国注册商疲软致域名降至 172.7M。","us":253.3,"emea":58.2,"apac":44.5,"oth":24.4,"seg1":124.09999999999997,"seg2":256.3},{"id":"FY24Q1","fy":2024,"q":1,"end":"2024-03-31","era":"era3","rev":384.3,"cos":49.1,"gm":335.2,"rd":24.8,"sga":51.5,"op_inc":258.9,"ni":194.1,"eps":1.92,"ocf":257.3,"capex":3.8,"fcf":253.5,"buy":269.9,"div":0,"gm_pct":87.22,"opm_pct":67.37,"nim_pct":50.51,"yoy_rev":5.5,"tag_zh":"营收 +5.5% · 稀释股本逼近破亿","hl_zh":"尽管域名底座微降至 172.5M，定价权仍驱动营收 +5.5% 至 $384.3M；资本开支骤降至 $3.8M，单季 FCF 达 $253.5M，股本逼近 1 亿关口。","us":255.6,"emea":61.5,"apac":43.4,"oth":23.8,"seg1":125.40000000000003,"seg2":258.9},{"id":"FY24Q2","fy":2024,"q":2,"end":"2024-06-30","era":"era3","rev":387.1,"cos":47.1,"gm":340,"rd":23.8,"sga":50,"op_inc":266.2,"ni":198.8,"eps":2.01,"ocf":160.4,"capex":9.2,"fcf":151.2,"buy":390.3,"div":0,"gm_pct":87.83,"opm_pct":68.77,"nim_pct":51.36,"yoy_rev":4.1,"tag_zh":"EPS 首破 $2.00 · 股本破亿 & $390M 史高回购","hl_zh":"稀释股本史上首次跌破 1 亿股（99.0M），单季狂砸 $390.3M 创历史最高单季回购！剔除一次性税项后核心稀释 EPS 首次突破 $2.00（$2.01），营利率飙至 68.8%。","us":257.4,"emea":61.9,"apac":43.7,"oth":24.1,"seg1":120.90000000000003,"seg2":266.2},{"id":"FY24Q3","fy":2024,"q":3,"end":"2024-09-30","era":"era3","rev":390.6,"cos":46.8,"gm":343.8,"rd":23.2,"sga":51.3,"op_inc":269.3,"ni":201.3,"eps":2.07,"ocf":253.4,"capex":5.6,"fcf":247.8,"buy":303.1,"div":0,"gm_pct":88.02,"opm_pct":68.95,"nim_pct":51.54,"yoy_rev":3.8,"tag_zh":"第四轮涨价 $10.26 破十美元 · 营利率 68.9%","hl_zh":"2024年9月1日 .com 批发价突破 $10 大关至 $10.26（本轮六年期第四次涨价）；单季毛利率达 88.0%、营利率创 68.9% 历史峰值，单季净利首破 $200M（无税项扰动）。","us":259.7,"emea":62.5,"apac":44.1,"oth":24.3,"seg1":121.30000000000001,"seg2":269.3},{"id":"FY24Q4","fy":2024,"q":4,"end":"2024-12-31","era":"era3","rev":395.4,"cos":48.4,"gm":347,"rd":24.9,"sga":58.3,"op_inc":263.8,"ni":191.5,"eps":2,"ocf":231.5,"capex":9.5,"fcf":222,"buy":262.3,"div":0,"gm_pct":87.76,"opm_pct":66.72,"nim_pct":48.43,"yoy_rev":3.9,"tag_zh":"ICANN/NTIA 双续约至 2030 · 年回购 $1.23B","hl_zh":"2024年11月 .com 协议与美国 NTIA 合作协议双双自动续期 6 年至 2030年11月，彻底消除续约不确定性！全年回购达史高 $1,225.6M，域名底座于 169.0M 见底。","us":262.9,"emea":63.3,"apac":44.7,"oth":24.5,"seg1":131.59999999999997,"seg2":263.8},{"id":"FY25Q1","fy":2025,"q":1,"end":"2025-03-31","era":"era4","rev":402.3,"cos":49.4,"gm":352.9,"rd":26,"sga":55.7,"op_inc":271.2,"ni":199.3,"eps":2.1,"ocf":291.3,"capex":5.8,"fcf":285.5,"buy":241.7,"div":0,"gm_pct":87.72,"opm_pct":67.41,"nim_pct":49.54,"yoy_rev":4.7,"tag_zh":"营收首破 $400M · 域名重返净增 & 官宣首次分红","hl_zh":"单季营收史上首破 $400M（$402.3M，+4.7%），域名底座终结七连降重返净增（+78万至 169.8M）；2025年4月历史性宣布启动公司史上首次季度现金分红（$0.77/股）！","us":265.5,"emea":68,"apac":44.7,"oth":24.1,"seg1":131.10000000000002,"seg2":271.2},{"id":"FY25Q2","fy":2025,"q":2,"end":"2025-06-30","era":"era4","rev":409.9,"cos":49.1,"gm":360.8,"rd":25.7,"sga":54.4,"op_inc":280.7,"ni":207.4,"eps":2.21,"ocf":202.5,"capex":7.8,"fcf":194.7,"buy":166.8,"div":72.1,"gm_pct":88.02,"opm_pct":68.48,"nim_pct":50.6,"yoy_rev":5.9,"tag_zh":"首次派息 $72.1M 落地 · AI 带动域名回暖","hl_zh":"首笔 $0.77/股季度现金股息（$72.1M）于5月派发，开启“回购+分红”双轮回报；AI 创业建站与注册商营销回暖推动域名重返 170.5M，营业利润首破 $280M。","us":270.5,"emea":69.3,"apac":45.5,"oth":24.6,"seg1":129.2,"seg2":280.7},{"id":"FY25Q3","fy":2025,"q":3,"end":"2025-09-30","era":"era4","rev":419.1,"cos":48.8,"gm":370.3,"rd":25.4,"sga":60.6,"op_inc":284.3,"ni":212.8,"eps":2.27,"ocf":307.7,"capex":4.7,"fcf":303,"buy":218.7,"div":72,"gm_pct":88.36,"opm_pct":67.84,"nim_pct":50.78,"yoy_rev":7.3,"tag_zh":"单季 FCF 首破 $300M · 巴菲特小幅减持","hl_zh":"营收同比加速至 +7.3%（$419.1M），毛利率达 88.4%，单季 OCF 达 $307.7M、FCF 史上首次突破 $300M（$303.0M）！域名大增 +140万至 171.9M；伯克希尔 7月小幅减持 430万股。","us":276.6,"emea":70.8,"apac":46.5,"oth":25.2,"seg1":134.8,"seg2":284.3},{"id":"FY25Q4","fy":2025,"q":4,"end":"2025-12-31","era":"era4","rev":425.3,"cos":49,"gm":376.3,"rd":26.5,"sga":65,"op_inc":284.8,"ni":206.2,"eps":2.23,"ocf":289.6,"capex":4.5,"fcf":285.1,"buy":266,"div":71.1,"gm_pct":88.48,"opm_pct":66.96,"nim_pct":48.48,"yoy_rev":7.6,"tag_zh":"年 FCF 首破 $10.68 亿 · 域名年增 +2.6%","hl_zh":"FY25 完美收官：全年营收 $1,656.6M（+6.4%）、毛利率 88.2%、CapEx 仅 $22.8M（占营收 1.38%），推动年度 FCF 史上首次突破十亿美元大关（$1,068.3M，净利转化率 129.4%）！","us":280.7,"emea":71.9,"apac":47.2,"oth":25.5,"seg1":140.5,"seg2":284.8},{"id":"FY26Q1","fy":2026,"q":1,"end":"2026-03-31","era":"era4","rev":428.9,"cos":49.2,"gm":379.7,"rd":27.5,"sga":58.6,"op_inc":293.6,"ni":214.5,"eps":2.34,"ocf":272.4,"capex":7.2,"fcf":265.2,"buy":225.4,"div":74.2,"gm_pct":88.53,"opm_pct":68.45,"nim_pct":50.01,"yoy_rev":6.6,"tag_zh":"股息上调 +5.2% 至 $0.81 · 域名破 1.76 亿","hl_zh":"2026年2月将季度股息上调 +5.2% 至 $0.81/股；AI 驱动新注册大爆发，域名底座单季净增 +260 万至 176.1M 创历史新高，营业利润率飙升至 68.5%。","us":283.9,"emea":74.2,"apac":47.2,"oth":23.6,"seg1":135.29999999999995,"seg2":293.6},{"id":"FY26Q2","fy":2026,"q":2,"end":"2026-06-30","era":"era4","rev":434.6,"cos":50,"gm":384.6,"rd":27.5,"sga":60.8,"op_inc":296.3,"ni":216.5,"eps":2.38,"ocf":231.6,"capex":18.8,"fcf":212.8,"buy":201.4,"div":73.6,"gm_pct":88.5,"opm_pct":68.18,"nim_pct":49.82,"yoy_rev":6,"tag_zh":"官宣 11 月涨价至 $10.97 · 域名逼近 1.8 亿","hl_zh":"官宣新一轮六年期首涨：2026年11月1日起 .com 批发价上调 7% 至 $10.97！单季净增 +300 万域名至 179.1M，EPS 创新高 $2.38，毛利率升至 88.5%。","us":287.7,"emea":75.2,"apac":47.8,"oth":23.9,"seg1":138.3,"seg2":296.3},{"id":"FY26Q3","fy":2026,"q":3,"end":"2026-09-30","era":"era4","rev":443,"cos":49.8,"gm":393.2,"rd":26.5,"sga":70.2,"op_inc":296.5,"ni":212.6,"eps":2.35,"ocf":268.3,"capex":7.6,"fcf":260.7,"buy":193.2,"div":73,"gm_pct":88.76,"opm_pct":66.93,"nim_pct":47.99,"yoy_rev":5.7,"tag_zh":"域名狂破 1.825 亿 (+6.1%) · .web 获批入根","hl_zh":"Q3 2026 域名底座单季狂增 +336 万至 182.5M（+6.1% YoY，1,310 万新注），毛利率创史高 88.8%，递延收入达 $1,463.3M！7月 .web 正式获批入根区，推出 Verisign Informed™，全年营收指引上调至 $1.745B–$1.755B。","us":293.3,"emea":76.6,"apac":48.7,"oth":24.4,"seg1":146.5,"seg2":296.5}],"annuals":[{"id":"FY2016","fy":2016,"short":"FY16","is_ttm":false,"end":"","rev":1142.2,"cos":198.3,"gm":943.9,"rd":59.1,"sga":198.4,"op_inc":686.6,"ni":440.6,"eps":3.42,"ocf":693,"capex":26.6,"fcf":666.4,"buy":662.5,"div":0,"gm_pct":82.64,"opm_pct":60.11,"nim_pct":38.57,"yoy_rev":null,"tag_zh":"","hl_zh":"","us":731.1,"emea":188.6,"apac":154.2,"oth":68.3,"seg1":455.6,"seg2":686.6},{"id":"FY2017","fy":2017,"short":"FY17","is_ttm":false,"end":"","rev":1165.2,"cos":193.3,"gm":971.9,"rd":52.3,"sga":211.6,"op_inc":707.7,"ni":457.3,"eps":3.68,"ocf":702.8,"capex":49.5,"fcf":653.3,"buy":621.2,"div":0,"gm_pct":83.41,"opm_pct":60.74,"nim_pct":39.25,"yoy_rev":2,"tag_zh":"","hl_zh":"","us":751.5,"emea":192.2,"apac":151.4,"oth":70.1,"seg1":457.5,"seg2":707.7},{"id":"FY2018","fy":2018,"short":"FY18","is_ttm":false,"end":"","rev":1214.9,"cos":192.3,"gm":1022.6,"rd":57.9,"sga":197.5,"op_inc":767.4,"ni":582.5,"eps":4.75,"ocf":697.8,"capex":37,"fcf":660.8,"buy":638.2,"div":0,"gm_pct":84.17,"opm_pct":63.17,"nim_pct":47.95,"yoy_rev":4.3,"tag_zh":"","hl_zh":"","us":789.6,"emea":194.4,"apac":158,"oth":72.9,"seg1":447.5000000000001,"seg2":767.4},{"id":"FY2019","fy":2019,"short":"FY19","is_ttm":false,"end":"","rev":1231.7,"cos":180.5,"gm":1051.2,"rd":60.8,"sga":184.2,"op_inc":806.2,"ni":612.3,"eps":5.15,"ocf":753.9,"capex":40.3,"fcf":713.6,"buy":782.6,"div":0,"gm_pct":85.35,"opm_pct":65.45,"nim_pct":49.71,"yoy_rev":1.4,"tag_zh":"","hl_zh":"","us":806.8,"emea":197,"apac":153.9,"oth":74,"seg1":425.5,"seg2":806.2},{"id":"FY2020","fy":2020,"short":"FY20","is_ttm":false,"end":"","rev":1265.1,"cos":180.2,"gm":1084.9,"rd":74.7,"sga":186,"op_inc":824.2,"ni":814.9,"eps":7.05,"ocf":730.2,"capex":43.4,"fcf":686.8,"buy":777.5,"div":0,"gm_pct":85.76,"opm_pct":65.15,"nim_pct":64.41,"yoy_rev":2.7,"tag_zh":"","hl_zh":"","us":834.9,"emea":199.9,"apac":154.4,"oth":75.9,"seg1":440.89999999999986,"seg2":824.2},{"id":"FY2021","fy":2021,"short":"FY21","is_ttm":false,"end":"","rev":1327.5,"cos":191.9,"gm":1135.6,"rd":80.5,"sga":188.4,"op_inc":866.8,"ni":784.8,"eps":7.01,"ocf":807.1,"capex":53,"fcf":754.1,"buy":722.6,"div":0,"gm_pct":85.54,"opm_pct":65.3,"nim_pct":59.12,"yoy_rev":4.9,"tag_zh":"","hl_zh":"","us":878.8,"emea":207.1,"apac":159.2,"oth":82.4,"seg1":460.70000000000005,"seg2":866.8},{"id":"FY2022","fy":2022,"short":"FY22","is_ttm":false,"end":"","rev":1424.9,"cos":200.7,"gm":1224.2,"rd":85.7,"sga":195.4,"op_inc":943.1,"ni":673.8,"eps":6.25,"ocf":831.1,"capex":27.4,"fcf":803.7,"buy":1048.1,"div":0,"gm_pct":85.91,"opm_pct":66.19,"nim_pct":47.29,"yoy_rev":7.3,"tag_zh":"","hl_zh":"","us":947.5,"emea":219.5,"apac":168.1,"oth":89.8,"seg1":481.80000000000007,"seg2":943.1},{"id":"FY2023","fy":2023,"short":"FY23","is_ttm":false,"end":"","rev":1493.1,"cos":197.3,"gm":1295.8,"rd":91,"sga":204.2,"op_inc":1000.6,"ni":817.6,"eps":7.92,"ocf":853.8,"capex":45.8,"fcf":808,"buy":901.4,"div":0,"gm_pct":86.79,"opm_pct":67.01,"nim_pct":54.76,"yoy_rev":4.8,"tag_zh":"","hl_zh":"","us":994.4,"emea":228.5,"apac":174.6,"oth":95.6,"seg1":492.4999999999999,"seg2":1000.6},{"id":"FY2024","fy":2024,"short":"FY24","is_ttm":false,"end":"","rev":1557.4,"cos":191.4,"gm":1366,"rd":96.7,"sga":211.1,"op_inc":1058.2,"ni":785.7,"eps":8,"ocf":902.6,"capex":28.1,"fcf":874.5,"buy":1225.6,"div":0,"gm_pct":87.71,"opm_pct":67.95,"nim_pct":50.45,"yoy_rev":4.3,"tag_zh":"","hl_zh":"","us":1035.6,"emea":249.2,"apac":175.9,"oth":96.7,"seg1":499.20000000000005,"seg2":1058.2},{"id":"FY2025","fy":2025,"short":"FY25","is_ttm":false,"end":"","rev":1656.6,"cos":196.3,"gm":1460.3,"rd":103.6,"sga":235.7,"op_inc":1121,"ni":825.7,"eps":8.81,"ocf":1091.1,"capex":22.8,"fcf":1068.3,"buy":893.2,"div":215.2,"gm_pct":88.15,"opm_pct":67.67,"nim_pct":49.84,"yoy_rev":6.4,"tag_zh":"","hl_zh":"","us":1093.3,"emea":280,"apac":183.9,"oth":99.4,"seg1":535.5999999999999,"seg2":1121},{"id":"FY2026","fy":2026,"short":"FY26","is_ttm":false,"end":"","rev":1306.5,"cos":149,"gm":1157.5,"rd":81.5,"sga":189.6,"op_inc":886.4,"ni":643.6,"eps":7.07,"ocf":772.3,"capex":33.6,"fcf":738.7,"buy":620,"div":220.8,"gm_pct":88.6,"opm_pct":67.85,"nim_pct":49.26,"yoy_rev":6.1,"tag_zh":"","hl_zh":"","us":864.9,"emea":226,"apac":143.7,"oth":71.9,"seg1":420.1,"seg2":886.4}]};
 </script>
-<script src="../assets/mui-monograph-engine.js"></script>
+<script src="../assets/apple-monograph-engine.js"></script>
 </body>
 </html>
