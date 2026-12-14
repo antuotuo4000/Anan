@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>李录经典思想档案 · 第十五卷｜科举制与马尔萨斯陷阱、西雅图二十年架构、美光阿里分歧与机构传承</title>
+<style>
+  :root {
+    --primary: #78350F;
+    --primary-hover: #5C270B;
+    --primary-soft: rgba(120, 53, 15, 0.09);
+    --primary-border: rgba(120, 53, 15, 0.25);
+    --secondary: #0D9488;
+    --secondary-soft: rgba(13, 148, 136, 0.09);
+    --secondary-border: rgba(13, 148, 136, 0.26);
+    --success: #047857;
+    --success-soft: rgba(4, 120, 87, 0.1);
+    --warning: #B45309;
+    --warning-soft: rgba(180, 83, 9, 0.11);
+    --danger: #BE123C;
+    --danger-soft: rgba(190, 18, 60, 0.09);
+
+    --bg: #FBF9F6;
+    --bg-elevated: #FFFFFF;
+    --bg-subtle: #F3EFE9;
+    --bg-tint: #FEF3C7;
+    --bg-glass: rgba(255, 255, 255, 0.9);
+    --border: #E5DFD5;
+    --border-strong: #D0C7B8;
+    --text: #1C1917;
+    --text-secondary: #57534E;
+    --text-muted: #78716C;
+    --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.05);
+    --shadow-md: 0 6px 20px -4px rgba(28, 25, 23, 0.07), 0 2px 6px -2px rgba(28, 25, 23, 0.04);
+    --shadow-lg: 0 18px 40px -12px rgba(28, 25, 23, 0.14);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sidebar-w: 278px;
+    --appbar-h: 62px;
+  }
+
+  [data-theme="dark"] {
+    --primary: #F59E0B;
+    --primary-hover: #FBBF24;
+    --primary-soft: rgba(245, 158, 11, 0.15);
+    --primary-border: rgba(245, 158, 11, 0.35);
+    --secondary: #2DD4BF;
+    --secondary-soft: rgba(45, 212, 191, 0.14);
+    --secondary-border: rgba(45, 212, 191, 0.34);
+    --success: #34D399;
+    --success-soft: rgba(52, 211, 153, 0.14);
+    --warning: #FBBF24;
+    --warning-soft: rgba(251, 191, 36, 0.14);
+    --danger: #FB7185;
+    --danger-soft: rgba(251, 113, 133, 0.14);
+
+    --bg: #0F1419;
+    --bg-elevated: #161D24;
+    --bg-subtle: #1F2933;
+    --bg-tint: rgba(120, 53, 15, 0.24);
+    --bg-glass: rgba(15, 20, 25, 0.9);
+    --border: #25303C;
+    --border-strong: #374554;
+    --text: #F8FAFC;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.38);
+    --shadow-md: 0 8px 24px -6px rgba(0, 0, 0, 0.48);
+    --shadow-lg: 0 24px 50px -14px rgba(0, 0, 0, 0.68);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--text);
+    line-height: 1.62; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--secondary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font-family: inherit; cursor: pointer; }
+
+  .appbar {
+    position: sticky; top: 0; z-index: 60; height: var(--appbar-h);
+    background: var(--bg-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 18px; gap: 12px;
+  }
+  .appbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .icon-btn {
+    width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--bg-elevated); color: var(--text-secondary);
+    display: inline-flex; align-items: center; justify-content: center; transition: all 0.16s ease; flex-shrink: 0;
+  }
+  .icon-btn:hover { border-color: var(--primary-border); color: var(--primary); background: var(--primary-soft); }
+  .brand-mark {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, #78350F, #0D9488);
+    color: #fff; font-weight: 800; font-size: 13px; letter-spacing: 0.04em;
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 12px rgba(120, 53, 15, 0.28); flex-shrink: 0;
+  }
+  .crumbs {
+    display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .crumbs strong { color: var(--text); font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px;
+    border-radius: var(--radius-pill); font-size: 11.5px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text-secondary); white-space: nowrap;
+  }
+  .chip.primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+  .chip.secondary { background: var(--secondary-soft); border-color: var(--secondary-border); color: var(--secondary); }
+  .chip.success { background: var(--success-soft); border-color: rgba(4,120,87,0.28); color: var(--success); }
+
+  .appbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .cmdk-trigger {
+    display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px;
+    border-radius: 10px; border: 1px solid var(--border); background: var(--bg-elevated);
+    color: var(--text-muted); font-size: 12.5px; transition: all 0.16s ease;
+  }
+  .cmdk-trigger:hover { border-color: var(--primary-border); color: var(--text); }
+  .kbd {
+    font-family: var(--font-mono); font-size: 11px; padding: 1px 6px; border-radius: 5px;
+    border: 1px solid var(--border-strong); background: var(--bg-subtle); color: var(--text-secondary);
+  }
+  .seg-btn {
+    display: inline-flex; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-elevated); padding: 2px;
+  }
+  .seg-btn button {
+    border: none; background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 600;
+    padding: 4px 9px; border-radius: 7px; transition: all 0.15s ease;
+  }
+  .seg-btn button.active { background: var(--primary-soft); color: var(--primary); }
+
+  .shell {
+    max-width: 1460px; margin: 0 auto; display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+    gap: 22px; padding: 20px 20px 64px; align-items: start;
+  }
+  .shell.sidebar-collapsed { grid-template-columns: minmax(0, 1fr); }
+  .shell.sidebar-collapsed .sidebar { display: none; }
+
+  .sidebar {
+    position: sticky; top: calc(var(--appbar-h) + 16px); max-height: calc(100vh - var(--appbar-h) - 28px);
+    overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding-right: 4px;
+  }
+  .sidebar::-webkit-scrollbar { width: 5px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+  .side-card {
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 15px; box-shadow: var(--shadow-sm);
+  }
+  .side-title { font-size: 14.5px; font-weight: 800; line-height: 1.38; margin: 8px 0 6px; }
+  .side-desc { font-size: 12px; color: var(--text-secondary); margin: 0 0 12px; }
+  .kv-list { display: flex; flex-direction: column; gap: 6px; font-size: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+  .kv-row { display: flex; justify-content: space-between; gap: 8px; }
+  .kv-row span:first-child { color: var(--text-muted); }
+  .kv-row strong { color: var(--text); font-weight: 700; text-align: right; }
+
+  .side-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--text-muted); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .series-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .vol-pill {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 6px 4px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg-subtle); color: var(--text-secondary); font-size: 11px; font-weight: 700;
+    transition: all 0.15s ease; text-align: center;
+  }
+  .vol-pill small { font-size: 9.5px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
+  .vol-pill.current {
+    background: var(--primary-soft); border-color: var(--primary); color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary-border);
+  }
+  .vol-pill.current small { color: var(--primary); }
+
+  .toc-list { display: flex; flex-direction: column; gap: 4px; }
+  .toc-link {
+    display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 9px;
+    font-size: 12.5px; color: var(--text-secondary); font-weight: 600; transition: all 0.15s ease;
+  }
+  .toc-link:hover { background: var(--bg-subtle); color: var(--text); text-decoration: none; }
+  .toc-link.active { background: var(--primary-soft); color: var(--primary); }
+  .toc-badge {
+    font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; padding: 2px 6px;
+    border-radius: 6px; background: var(--bg-subtle); color: var(--text-muted);
+  }
+  .toc-link.active .toc-badge { background: var(--primary); color: #fff; }
+
+  .side-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 8px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 600;
+    border: 1px solid var(--border); background: var(--bg-elevated); color: var(--text);
+    transition: all 0.16s ease;
+  }
+  .btn:hover { border-color: var(--primary-border); background: var(--primary-soft); color: var(--primary); }
+  .btn.primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .btn.primary:hover { background: var(--primary-hover); color: #fff; }
+  .btn.sm { padding: 5px 10px; font-size: 11.5px; border-radius: 8px; }
+
+  .main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .section-card {
+    background: var(--bg-elevated); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm);
+    scroll-margin-top: calc(var(--appbar-h) + 18px);
+  }
+  .section-head {
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+    gap: 12px; margin-bottom: 18px;
+  }
+  .section-kicker {
+    display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); margin-bottom: 5px;
+  }
+  .section-title { font-size: 20px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+  .section-sub { font-size: 13px; color: var(--text-secondary); margin: 4px 0 0; }
+
+  /* L0 Asymmetric Command Deck */
+  .l0-grid { display: grid; grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr); gap: 18px; }
+  .hero-deck {
+    background: linear-gradient(145deg, var(--bg-elevated) 0%, var(--primary-soft) 100%);
+    border: 1px solid var(--primary-border); border-radius: var(--radius-lg); padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .hero-deck h1 { font-size: 25px; line-height: 1.28; margin: 8px 0 8px; letter-spacing: -0.025em; }
+  .hero-deck p { margin: 0; font-size: 13.5px; color: var(--text-secondary); }
+  .lens-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+  .lens-tab {
+    padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--border);
+    background: var(--bg-elevated); color: var(--text-secondary); font-size: 12px; font-weight: 700;
+    transition: all 0.15s ease;
+  }
+  .lens-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .formula-box {
+    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 14px 16px; box-shadow: var(--shadow-sm);
+  }
+  .formula-eq {
+    font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; color: var(--primary);
+    margin-bottom: 6px; word-break: break-word;
+  }
+  .formula-note { font-size: 12.5px; color: var(--text-secondary); margin: 0; }
+
+  .telemetry-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .kpi-card {
+    background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  }
+  .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--text-muted); }
+  .kpi-val { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: var(--text); }
+  .kpi-val.primary { color: var(--primary); }
+  .kpi-val.secondary { color: var(--secondary); }
+  .kpi-meta { font-size: 11.5px; color: var(--text-secondary); }
+
+  /* L1 5-Node Horizontal Pipeline */
+  .pipe-track {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px;
+  }
+  .pipe-node {
+    text-align: left; padding: 13px; border-radius: var(--radius-md); border: 1px solid var(--border);
+    background: var(--bg-subtle); transition: all 0.16s ease; position: relative;
+  }
+  .pipe-node:hover { border-color: var(--primary-border); transform: translateY(-1px); }
+  .pipe-node.active {
+    background: var(--primary-soft); border-color: var(--primary);
+    box-shadow: 0 6px 16px -6px rgba(120, 53, 15, 0.25);
+  }
+  .pipe-step { font-family: var(--font-mono); font-size: 11px; font-weight: 800; color: var(--primary); }
+  .pipe-name { font-size: 13.5px; font-weight: 800; color: var(--text); margin: 4px 0 3px; }
+  .pipe-brief { font-size: 11.5px; color: var(--text-secondary); line-height: 1.45; }
+  .inspector-box {
+    background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 16px 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: flex-start;
+  }
+  .inspector-main { flex: 1 1 420px; }
+  .inspector-main h3 { margin: 0 0 6px; font-size: 15.5px; font-weight: 800; }
+  .inspector-main p { margin: 0 0 10px; font-size: 13px; color: var(--text-secondary); }
+  .inspector-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* L2 7:5 Canvas & Filter Stack */
+  .l2-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 18px; align-items: stretch; }
+  .canvas-panel {
+    background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 14px; display: flex; flex-direction: column; gap: 10px; position: relative;
+  }
+  .canvas-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .canvas-wrap { position: relative; width: 100%; height: 290px; }
+  .canvas-wrap canvas { width: 100%; height: 100%; display: block; border-radius: 10px; }
+  .chart-tip {
+    position: absolute; pointer-events: none; opacity: 0; transition: opacity 0.12s ease;
+    background: var(--bg-elevated); border: 1px solid var(--border-strong); border-radius: 9px;
+    padding: 8px 11px; font-size: 11.5px; box-shadow: var(--shadow-md); z-index: 10; max-width: 220px;
+  }
+  .stack-list { display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
+  .stack-item {
+    text-align: left; width: 100%; padding: 13px 14px; border-radius: var(--radius-md);
+    border: 1px solid var(--border); background: var(--bg-subtle); transition: all 0.15s ease;
+  }
+  .stack-item:hover { border-color: var(--secondary-border); background: var(--secondary-soft); }
+  .stack-item.active { border-color: var(--primary); background: var(--primary-soft); }
+  .stack-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .stack-top strong { font-size: 13.5px; color: var(--text); }
+  .stack-desc { font-size: 12px; color: var(--text-secondary); margin: 0; }
+
+  /* L3 5:7 Contrasts & 8-Point Audit Lab */
+  .l3-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 18px; }
+  .contrast-col { display: flex; flex-direction: column; gap: 12px; }
+  .contrast-card {
+    background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px;
+  }
+  .contrast-card h4 { margin: 0 0 8px; font-size: 13.5px; font-weight: 800; }
+  .vs-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 12px; }
+  .vs-bad {
+    background: var(--danger-soft); border: 1px solid rgba(190,18,60,0.2); border-radius: 9px; padding: 9px;
+  }
+  .vs-good {
+    background: var(--success-soft); border: 1px solid rgba(4,120,87,0.22); border-radius: 9px; padding: 9px;
+  }
+  .vs-label { font-size: 10.5px; font-weight: 800; text-transform: uppercase; display: block; margin-bottom: 3px; }
+  .vs-bad .vs-label { color: var(--danger); }
+  .vs-good .vs-label { color: var(--success); }
+
+  .audit-panel {
+    background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .audit-meter {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .progress-bar { width: 100%; height: 8px; border-radius: 99px; background: var(--border); overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--secondary)); transition: width 0.25s ease; }
+  .audit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .audit-item {
+    display: flex; align-items: flex-start; gap: 9px; padding: 10px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg-elevated); font-size: 12px; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .audit-item.checked { border-color: var(--secondary); background: var(--secondary-soft); }
+  .audit-item input { margin-top: 2px; accent-color: var(--primary); }
+  .audit-item strong { display: block; font-size: 12.5px; color: var(--text); margin-bottom: 2px; }
+  .audit-item span { color: var(--text-secondary); font-size: 11.5px; line-height: 1.4; }
+
+  /* L4 Quotes Archive */
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px;
+  }
+  .filter-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-tab {
+    padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--border);
+    background: var(--bg-subtle); color: var(--text-secondary); font-size: 12px; font-weight: 700;
+  }
+  .filter-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .search-input {
+    height: 36px; min-width: 220px; padding: 0 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text); font-size: 12.5px;
+  }
+  .search-input:focus { outline: none; border-color: var(--primary); background: var(--bg-elevated); }
+
+  .quotes-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .q-card {
+    background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 11px;
+    transition: all 0.16s ease;
+  }
+  .q-card:hover { border-color: var(--primary-border); box-shadow: var(--shadow-md); }
+  .q-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .q-id {
+    font-family: var(--font-mono); font-size: 11.5px; font-weight: 800; padding: 2px 8px;
+    border-radius: 6px; background: var(--primary-soft); color: var(--primary);
+  }
+  .q-title { font-size: 15px; font-weight: 800; margin: 0; line-height: 1.4; }
+  .q-body { font-size: 13px; color: var(--text-secondary); margin: 0; }
+  .q-takeaway {
+    font-size: 12px; padding: 9px 11px; border-radius: 9px;
+    background: var(--bg-elevated); border-left: 3px solid var(--secondary); color: var(--text);
+  }
+  .q-foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding-top: 8px; border-top: 1px solid var(--border); font-size: 11.5px;
+  }
+  .q-actions { display: flex; align-items: center; gap: 6px; }
+  .star-btn.saved { background: var(--warning-soft); border-color: var(--warning); color: var(--warning); }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  th { background: var(--bg-subtle); font-weight: 800; color: var(--text-secondary); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+
+  /* L5 Stress Tests & Primary Sources */
+  .trap-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .trap-card {
+    background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 15px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .trap-card.done { border-color: var(--success); background: var(--success-soft); }
+  .trap-toggle { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 800; cursor: pointer; }
+  .trap-toggle input { accent-color: var(--success); }
+  .trap-card p { margin: 0; font-size: 12px; color: var(--text-secondary); }
+
+  .source-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .source-card {
+    background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+  }
+  .source-card strong { font-size: 13.5px; }
+  .source-card p { margin: 0; font-size: 12px; color: var(--text-secondary); }
+
+  /* Modal & Toast */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 20, 25, 0.56); backdrop-filter: blur(4px);
+    display: none; align-items: flex-start; justify-content: center; padding-top: 10vh; z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: min(620px, 92vw); background: var(--bg-elevated); border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); overflow: hidden;
+  }
+  .modal-input {
+    width: 100%; border: none; border-bottom: 1px solid var(--border); padding: 15px 18px;
+    background: transparent; color: var(--text); font-size: 14.5px; outline: none;
+  }
+  .modal-list { max-height: 340px; overflow-y: auto; padding: 8px; }
+  .modal-item {
+    width: 100%; text-align: left; border: none; background: transparent; color: var(--text);
+    padding: 10px 12px; border-radius: 9px; display: flex; justify-content: space-between; gap: 10px; font-size: 13px;
+  }
+  .modal-item:hover { background: var(--primary-soft); color: var(--primary); }
+
+  .toast {
+    position: fixed; bottom: 22px; right: 22px; z-index: 120;
+    background: var(--text); color: var(--bg-elevated); padding: 10px 16px; border-radius: 10px;
+    font-size: 12.5px; font-weight: 600; box-shadow: var(--shadow-lg);
+    opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s ease;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 1120px) {
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { position: static; max-height: none; }
+    .l0-grid, .l2-grid, .l3-grid { grid-template-columns: minmax(0, 1fr); }
+    .pipe-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .quotes-grid, .audit-grid, .trap-grid, .source-grid, .pipe-track { grid-template-columns: minmax(0, 1fr); }
+    .crumbs span:not(:last-child) { display: none; }
+  }
+  @media print {
+    .appbar, .sidebar, .toolbar, .modal-backdrop, .toast { display: none !important; }
+    .shell { display: block; padding: 0; }
+    .section-card { break-inside: avoid; box-shadow: none; border-color: #ccc; }
+  }
+</style>
+  <link rel="stylesheet" href="../assets/site-header.css" />
+  <link rel="stylesheet" href="../assets/report-sidebar.css" />
+  <script src="../assets/reports-catalog.js"></script>
+</head>
+<body>
+
+<header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
+  <script src="../assets/site-header.js"></script>
+
+<div class="shell" id="appShell">
+  <aside id="muiSidebar" class="mui-sidebar" aria-label="研究章节目录与站点导航">
+      <div class="sidebar-card">
+        <div class="sidebar-brand-top">
+          <span class="mui-chip mui-chip-primary mono">Bronze Espresso × Alpine Teal</span>
+        </div>
+        <div class="sidebar-title">第十五卷：制度跃迁、耐心资本与独立分歧</div>
+        <p class="sidebar-subtitle">聚焦科举制与马尔萨斯陷阱、西雅图二十年持仓架构、美光/阿里分歧、矿业重资产风控与衍生品去杠杆传承。</p>
+      </div>
+
+      <nav class="sidebar-card" aria-label="站点导航与章节目录">
+        <div class="co-side-nav" id="companySubfolderHub" data-series-rendered="zh|__default__" data-default-cap="当前激活：第十五卷：制度跃迁、耐心资本与独立分歧（知名投资人 · 企业文化）。"><div class="co-series-head"><span class="co-series-title">李录 · 系列总览</span><span class="co-series-pill">16/16 ALL LIVE</span></div><div class="co-series-grid"><a class="co-series-num" href="./drv_lilu_01.html" title="李录经典语录 · 第一卷（价值投资底层哲学与四大基石）" data-cap="当前激活：李录经典语录 · 第一卷（价值投资底层哲学与四大基石）（知名投资人）。">01</a><a class="co-series-num" href="./drv_lilu_02.html" title="李录经典语录 · 第二卷（深度研究、商业护城河与反做空纪律）" data-cap="当前激活：李录经典语录 · 第二卷（深度研究、商业护城河与反做空纪律）（知名投资人 · 商业模式）。">02</a><a class="co-series-num" href="./drv_lilu_03.html" title="李录经典语录 · 第三卷（文明 3.0、现代化铁律与中国机遇）" data-cap="当前激活：李录经典语录 · 第三卷（文明 3.0、现代化铁律与中国机遇）（知名投资人）。">03</a><a class="co-series-num" href="./drv_lilu_04.html" title="李录经典语录 · 第四卷收官篇（知行合一、普世智慧与人生复利）" data-cap="当前激活：李录经典语录 · 第四卷收官篇（知行合一、普世智慧与人生复利）（知名投资人）。">04</a><a class="co-series-num" href="./drv_lilu_05.html" title="李录经典语录 · 第五卷番外篇（独立研究、经典实战与全球视野）" data-cap="当前激活：李录经典语录 · 第五卷番外篇（独立研究、经典实战与全球视野）（知名投资人）。">05</a><a class="co-series-num" href="./drv_lilu_06.html" title="李录经典语录 · 第六卷（内在价值引擎、比亚迪案例与分析师修炼）" data-cap="当前激活：李录经典语录 · 第六卷（内在价值引擎、比亚迪案例与分析师修炼）（知名投资人）。">06</a><a class="co-series-num" href="./drv_lilu_07.html" title="李录经典语录 · 第七卷｜四项基本功、波动真相与定价权集中组合" data-cap="当前激活：李录经典语录 · 第七卷｜四项基本功、波动真相与定价权集中组合（知名投资人）。">07</a><a class="co-series-num" href="./drv_lilu_08.html" title="李录经典语录 · 第八卷｜卖出三原则、机会成本纪律与跨学科书单" data-cap="当前激活：李录经典语录 · 第八卷｜卖出三原则、机会成本纪律与跨学科书单（知名投资人）。">08</a><a class="co-series-num" href="./drv_lilu_09.html" title="李录经典语录 · 第九卷｜一生五到十次大洞见、牌桌生存与青年修炼" data-cap="当前激活：李录经典语录 · 第九卷｜一生五到十次大洞见、牌桌生存与青年修炼（知名投资人）。">09</a><a class="co-series-num" href="./drv_lilu_10.html" title="李录经典语录 · 第十卷（大满贯典藏篇）｜AI 时代经济学、圣杯折价与表外长期资产" data-cap="当前激活：李录经典语录 · 第十卷（大满贯典藏篇）｜AI 时代经济学、圣杯折价与表外长期资产（知名投资人）。">10</a><a class="co-series-num" href="./lilu_vol_11.html" title="第 11 卷 · 悼念芒格、赌场人性与文明拐点" data-cap="当前激活：第 11 卷 · 悼念芒格、赌场人性与文明拐点（知名投资人 · 企业文化）。">11</a><a class="co-series-num" href="./lilu_vol_12.html" title="第 12 卷 · 韩国优先股套利、图书馆式研究与全球重仓实战" data-cap="当前激活：第 12 卷 · 韩国优先股套利、图书馆式研究与全球重仓实战（知名投资人 · 企业文化）。">12</a><a class="co-series-num" href="./lilu_vol_13.html" title="第 13 卷 · 逆境淬炼、资本市场改革与学术回馈" data-cap="当前激活：第 13 卷 · 逆境淬炼、资本市场改革与学术回馈（知名投资人 · 企业文化）。">13</a><a class="co-series-num" href="./lilu_vol_14.html" title="第 14 卷 · 2026 格雷厄姆与多德午宴、价值投资六原则与大西洋文明史" data-cap="当前激活：第 14 卷 · 2026 格雷厄姆与多德午宴、价值投资六原则与大西洋文明史（知名投资人 · 企业文化）。">14</a><a class="co-series-num is-active" href="#" title="第十五卷：制度跃迁、耐心资本与独立分歧" data-cap="当前激活：第十五卷：制度跃迁、耐心资本与独立分歧（知名投资人 · 企业文化）。" aria-current="page">15</a><a class="co-series-num" href="./drv_lilu_11.html" title="李录与喜马拉雅资本全历史 26 家被投公司深度研报中枢（Alphabet·拼多多·伯克希尔·华美·比亚迪·邮储·茅台·添柏岚等）" data-cap="当前激活：李录与喜马拉雅资本全历史 26 家被投公司深度研报中枢（Alphabet·拼多多·伯克希尔·华美·比亚迪·邮储·茅台·添柏岚等）（知名投资人）。">16</a></div><div class="co-series-caption" id="co-series-cap">当前激活：第十五卷：制度跃迁、耐心资本与独立分歧（知名投资人 · 企业文化）。</div><div class="co-series-foot"><a href="../index.html" class="co-series-link">← 首页</a><a href="../google-executives.html?company=lilu" class="co-series-link">全部 16 份目录 →</a></div></div>
+
+        <div class="nav-divider"></div>
+
+        <div class="nav-section-label">核心研究章节 (01 – 06)</div>
+        <ul class="mui-nav-list" id="tocNavList">
+          <li><a href="#l0" class="mui-nav-link active" data-sec="l0"><span class="nav-idx mono">L0</span><span data-i18n-zh="指挥台与核心公式" data-i18n-en="指挥台与核心公式">指挥台与核心公式</span></a></li>
+          <li><a href="#l1" class="mui-nav-link" data-sec="l1"><span class="nav-idx mono">L1</span><span data-i18n-zh="五阶演进流水线" data-i18n-en="五阶演进流水线">五阶演进流水线</span></a></li>
+          <li><a href="#l2" class="mui-nav-link" data-sec="l2"><span class="nav-idx mono">L2</span><span data-i18n-zh="复利曲线与筛选栈" data-i18n-en="复利曲线与筛选栈">复利曲线与筛选栈</span></a></li>
+          <li><a href="#l3" class="mui-nav-link" data-sec="l3"><span class="nav-idx mono">L3</span><span data-i18n-zh="实战对照与审计室" data-i18n-en="实战对照与审计室">实战对照与审计室</span></a></li>
+          <li><a href="#l4" class="mui-nav-link" data-sec="l4"><span class="nav-idx mono">L4</span><span data-i18n-zh="16 条零重复观点库" data-i18n-en="16 条零重复观点库">16 条零重复观点库</span></a></li>
+          <li><a href="#l5" class="mui-nav-link" data-sec="l5"><span class="nav-idx mono">L5</span><span data-i18n-zh="陷阱压力测试与信源" data-i18n-en="陷阱压力测试与信源">陷阱压力测试与信源</span></a></li>
+        </ul>
+      </nav>
+      <div style="display:none;" aria-hidden="true"><button type="button" id="cmdkBtn"></button><button type="button" id="copySavedBtn"></button><button type="button" id="exportHtmlBtn"></button><button type="button" id="langEn"></button><button type="button" id="langZh"></button><button type="button" id="printBtn"></button><span id="seriesGrid"></span><span id="sideAuditScore"></span><span id="sideSavedCount"></span><button type="button" id="sideThemeBtn"></button><button type="button" id="sidebarToggle"></button><button type="button" id="themeToggle"></button></div>
+    </aside>
+
+  <main class="main">
+    <!-- L0 -->
+    <section class="section-card" id="l0">
+      <div class="l0-grid">
+        <div class="hero-deck">
+          <div>
+            <span class="chip primary">L0 · COMMAND DECK · VOL. 15</span>
+            <h1 data-i18n="hero_h1">从科举制度到二十年耐心资本：李录的长期治理与逆向分歧体系</h1>
+            <p data-i18n="hero_p">本卷全新提炼 16 条未在前十四卷出现的深度观点（Q225–Q240），贯穿文明史上的两大制度创新、喜马拉雅西雅图总部的超长持有架构、美光与阿里案例中的独立判断，以及重资产风控与衍生品去杠杆纪律。</p>
+          </div>
+          <div class="lens-tabs" id="lensTabs">
+            <button class="lens-tab active" data-lens="0" data-i18n="lens_0">制度跃迁公式</button>
+            <button class="lens-tab" data-lens="1" data-i18n="lens_1">二十年复利架构</button>
+            <button class="lens-tab" data-lens="2" data-i18n="lens_2">风险与认知公式</button>
+          </div>
+          <div class="formula-box">
+            <div class="formula-eq" id="formulaEq">文明突破力 = 自由市场 × 现代科技复利 &gt; 土地承载力上限（马尔萨斯陷阱）</div>
+            <p class="formula-note" id="formulaNote">科举制以知识与能力分配政治权力，堪称人类第二大制度创新；而现代科技与自由市场结合的第一大制度创新，才真正将人类带出零和扩张周期。</p>
+          </div>
+        </div>
+
+        <div class="telemetry-grid">
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="kpi_0">本卷 / 累计条目</span>
+            <span class="kpi-val primary">16 / 240</span>
+            <span class="kpi-meta" data-i18n="kpi_0_m">Q225–Q240 零重复原创提炼</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="kpi_1">L3 架构审计得分</span>
+            <span class="kpi-val secondary" id="kpiAudit">75%</span>
+            <span class="kpi-meta" id="kpiAuditMeta">6 / 8 项长期纪律已达标</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="kpi_2">已收藏核心洞见</span>
+            <span class="kpi-val" id="kpiSaved">0</span>
+            <span class="kpi-meta" data-i18n="kpi_2_m">本地持久化 · 支持一键复制</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="kpi_3">核心持仓周期锚</span>
+            <span class="kpi-val primary">~20 Yrs</span>
+            <span class="kpi-meta" data-i18n="kpi_3_m">捐赠基金底座 · 零衍生品杠杆</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- L1 -->
+    <section class="section-card" id="l1">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">L1 · FIVE-NODE ARCHITECTURE PIPELINE</div>
+          <h2 class="section-title" data-i18n="l1_title">五阶演进流水线：从文明制度底座到机构百年传承</h2>
+          <p class="section-sub" data-i18n="l1_sub">点击任意节点检视底层机制、对应条目编号与可执行检查清单。</p>
+        </div>
+        <button class="btn sm" id="copyBlueprintBtn" data-i18n="copy_bp">复制当前蓝图</button>
+      </div>
+      <div class="pipe-track" id="pipeTrack"></div>
+      <div class="inspector-box">
+        <div class="inspector-main">
+          <h3 id="inspTitle"></h3>
+          <p id="inspBody"></p>
+          <div class="inspector-tags" id="inspTags"></div>
+        </div>
+        <span class="chip secondary" id="inspBadge"></span>
+      </div>
+    </section>
+
+    <!-- L2 -->
+    <section class="section-card" id="l2">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">L2 · INTERACTIVE CANVAS &amp; TAXONOMY STACK</div>
+          <h2 class="section-title" data-i18n="l2_title">制度复利曲线与四层主题筛选栈</h2>
+          <p class="section-sub" data-i18n="l2_sub">左侧 HiDPI 画布支持悬停查看数值并实时响应 L3 审计实验室；右侧点击主题可直接筛选下方 L4 观点库。</p>
+        </div>
+        <div class="seg-btn">
+          <button id="chartTab0" class="active" data-i18n="chart_t0">制度与资本曲线</button>
+          <button id="chartTab1" data-i18n="chart_t1">L3 四维审计分布</button>
+        </div>
+      </div>
+      <div class="l2-grid">
+        <div class="canvas-panel">
+          <div class="canvas-head">
+            <strong id="canvasTitle" style="font-size:13.5px;"></strong>
+            <span class="chip" id="canvasHint" data-i18n="canvas_hint">移动鼠标悬停查看节点数值</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="mainCanvas"></canvas>
+            <div class="chart-tip" id="chartTip"></div>
+          </div>
+        </div>
+        <div class="stack-list" id="stackList"></div>
+      </div>
+    </section>
+
+    <!-- L3 -->
+    <section class="section-card" id="l3">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">L3 · PRACTICAL CONTRASTS &amp; 8-POINT AUDIT LAB</div>
+          <h2 class="section-title" data-i18n="l3_title">实战分歧对照与八维机构审计实验室</h2>
+          <p class="section-sub" data-i18n="l3_sub">左侧对比常见误区与李录框架；右侧勾选任意检查项将实时更新 L0 遥测分与 L2 雷达柱图。</p>
+        </div>
+        <button class="btn sm" id="resetAuditBtn" data-i18n="reset_audit">重置审计项</button>
+      </div>
+      <div class="l3-grid">
+        <div class="contrast-col" id="contrastCol"></div>
+        <div class="audit-panel">
+          <div class="audit-meter">
+            <div>
+              <strong style="font-size:14px;" data-i18n="audit_head">二十年持仓与机构风控自检表</strong>
+              <div style="font-size:12px;color:var(--text-secondary);" id="auditSummary"></div>
+            </div>
+            <span class="chip primary" id="auditChip">6 / 8 · 75%</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="auditBar" style="width:75%"></div></div>
+          <div class="audit-grid" id="auditGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- L4 -->
+    <section class="section-card" id="l4">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">L4 · ZERO-OVERLAP SYNTHESIS ARCHIVE (Q225–Q240)</div>
+          <h2 class="section-title" data-i18n="l4_title">卷十五 16 条全新原创深度提炼（累计第 225–240 条）</h2>
+          <p class="section-sub" data-i18n="l4_sub">全部为独立分析提炼，不与前十四卷任何条目重复，每条均附权威原始出处链接。</p>
+        </div>
+        <div class="seg-btn">
+          <button id="viewCardsBtn" class="active" data-i18n="view_cards">卡片视图</button>
+          <button id="viewTableBtn" data-i18n="view_table">表格视图</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="filter-tabs" id="filterTabs"></div>
+        <div class="toolbar-right">
+          <input type="search" class="search-input" id="searchInput" placeholder="搜索编号、关键词、美光、科举..." />
+          <span class="chip" id="resultCount">16 / 16</span>
+        </div>
+      </div>
+      <div id="quotesContainer"></div>
+    </section>
+
+    <!-- L5 -->
+    <section class="section-card" id="l5">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">L5 · COGNITIVE TRAP STRESS-TEST &amp; VERIFIED SOURCES</div>
+          <h2 class="section-title" data-i18n="l5_title">认知陷阱压力测试与核验权威信源</h2>
+          <p class="section-sub" data-i18n="l5_sub">勾选完成三项高危偏误压力测试（状态自动保存），下方列出本卷核心一级信源入口。</p>
+        </div>
+        <span class="chip success" id="trapStatus">0 / 3 已完成</span>
+      </div>
+      <div class="trap-grid" id="trapGrid"></div>
+      <div class="source-grid" id="sourceGrid"></div>
+    </section>
+  </main>
+</div>
+
+<!-- Quick Jump Modal -->
+<div class="modal-backdrop" id="cmdkModal" role="dialog" aria-modal="true" aria-label="Quick Jump">
+  <div class="modal-box">
+    <input class="modal-input" id="cmdkInput" placeholder="输入编号（如 Q233）、主题或工作台（L0–L5）快速跳转..." />
+    <div class="modal-list" id="cmdkList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const LS = {
+    get(k, fallback) {
+      try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; }
+    },
+    set(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+    }
+  };
+
+  const I18N = {
+    zh: {
+      brand_series: "李录思想档案",
+      brand_vol: "第 15 卷 · 制度创新、二十年架构与机构传承",
+      cum_chip: "累计 240 条零重复",
+      quick_jump: "快速跳转",
+      side_title: "第十五卷：制度跃迁、耐心资本与独立分歧",
+      side_desc: "聚焦科举制与马尔萨斯陷阱、西雅图二十年持仓架构、美光/阿里分歧、矿业重资产风控与衍生品去杠杆传承。",
+      kv_range: "编号区间", kv_total: "全系列累计", kv_saved: "本卷已收藏", kv_score: "审计成熟度",
+      series_hub: "全系列卷目导航", toc_title: "本卷六大工作台",
+      toc_l0: "指挥台与核心公式", toc_l1: "五阶演进流水线", toc_l2: "复利曲线与筛选栈",
+      toc_l3: "实战对照与审计室", toc_l4: "16 条零重复观点库", toc_l5: "陷阱压力测试与信源",
+      tools_title: "导出与快捷工具", btn_theme: "明暗切换", btn_export: "导出 HTML", btn_print: "打印 / PDF", btn_copy_saved: "复制收藏",
+      hero_h1: "从科举制度到二十年耐心资本：李录的长期治理与逆向分歧体系",
+      hero_p: "本卷全新提炼 16 条未在前十四卷出现的深度观点（Q225–Q240），贯穿文明史上的两大制度创新、喜马拉雅西雅图总部的超长持有架构、美光与阿里案例中的独立判断，以及重资产风控与衍生品去杠杆纪律。",
+      lens_0: "制度跃迁公式", lens_1: "二十年复利架构", lens_2: "风险与认知公式",
+      kpi_0: "本卷 / 累计条目", kpi_0_m: "Q225–Q240 零重复原创提炼",
+      kpi_1: "L3 架构审计得分", kpi_2: "已收藏核心洞见", kpi_2_m: "本地持久化 · 支持一键复制",
+      kpi_3: "核心持仓周期锚", kpi_3_m: "捐赠基金底座 · 零衍生品杠杆",
+      l1_title: "五阶演进流水线：从文明制度底座到机构百年传承",
+      l1_sub: "点击任意节点检视底层机制、对应条目编号与可执行检查清单。",
+      copy_bp: "复制当前蓝图",
+      l2_title: "制度复利曲线与四层主题筛选栈",
+      l2_sub: "左侧 HiDPI 画布支持悬停查看数值并实时响应 L3 审计实验室；右侧点击主题可直接筛选下方 L4 观点库。",
+      chart_t0: "制度与资本曲线", chart_t1: "L3 四维审计分布", canvas_hint: "移动鼠标悬停查看节点数值",
+      l3_title: "实战分歧对照与八维机构审计实验室",
+      l3_sub: "左侧对比常见误区与李录框架；右侧勾选任意检查项将实时更新 L0 遥测分与 L2 雷达柱图。",
+      reset_audit: "重置审计项", audit_head: "二十年持仓与机构风控自检表",
+      l4_title: "卷十五 16 条全新原创深度提炼（累计第 225–240 条）",
+      l4_sub: "全部为独立分析提炼，不与前十四卷任何条目重复，每条均附权威原始出处链接。",
+      view_cards: "卡片视图", view_table: "表格视图",
+      l5_title: "认知陷阱压力测试与核验权威信源",
+      l5_sub: "勾选完成三项高危偏误压力测试（状态自动保存），下方列出本卷核心一级信源入口。"
+    },
+    en: {
+      brand_series: "Li Lu Archive",
+      brand_vol: "Vol. 15 · Institutional Design, 20-Yr Architecture & Stewardship",
+      cum_chip: "240 Zero-Overlap Entries",
+      quick_jump: "Quick Jump",
+      side_title: "Vol. 15: Institutional Leaps, Patient Capital & Independent Conviction",
+      side_desc: "Covers the Imperial Exam & Malthusian ceiling, Seattle HQ 20-year holding design, Micron/Alibaba divergence, cyclical asset discipline, and derivatives risk.",
+      kv_range: "Entry Range", kv_total: "Series Total", kv_saved: "Saved Here", kv_score: "Audit Score",
+      series_hub: "Series Hub", toc_title: "Six Workbenches",
+      toc_l0: "Command Deck & Formulas", toc_l1: "5-Stage Evolution Pipeline", toc_l2: "Compounding Canvas & Stack",
+      toc_l3: "Contrasts & Audit Lab", toc_l4: "16 Zero-Overlap Insights", toc_l5: "Stress-Tests & Sources",
+      tools_title: "Export & Utilities", btn_theme: "Theme", btn_export: "Export HTML", btn_print: "Print / PDF", btn_copy_saved: "Copy Saved",
+      hero_h1: "From Meritocratic Institutions to 20-Year Patient Capital: Li Lu's Governance & Divergence System",
+      hero_p: "Sixteen brand-new analytical syntheses (Q225–Q240) with zero overlap across Vols. 01–14, linking institutional history, Himalaya's Seattle long-duration structure, Micron & Alibaba independence, and low-cost cyclical risk control.",
+      lens_0: "Institutional Leap", lens_1: "20-Yr Compounding", lens_2: "Risk & Knowledge",
+      kpi_0: "Vol. 15 / Cumulative", kpi_0_m: "Q225–Q240 Original Syntheses",
+      kpi_1: "L3 Audit Score", kpi_2: "Saved Insights", kpi_2_m: "Persisted locally · 1-click copy",
+      kpi_3: "Holding Horizon Anchor", kpi_3_m: "Endowment Base · Zero Derivatives",
+      l1_title: "Five-Stage Evolution Pipeline: From Civilizational Design to Institutional Continuity",
+      l1_sub: "Select any stage to inspect its mechanism, linked entries, and operational checklist.",
+      copy_bp: "Copy Blueprint",
+      l2_title: "Compounding Curves & Four-Layer Filter Stack",
+      l2_sub: "Hover the HiDPI canvas for exact node telemetry synced with L3; click any layer on the right to filter L4.",
+      chart_t0: "Civilization & Capital Curve", chart_t1: "L3 Audit Breakdown", canvas_hint: "Hover points for live values",
+      l3_title: "Practical Contrasts & 8-Point Institutional Audit Lab",
+      l3_sub: "Compare consensus traps against Li Lu's discipline; toggle audit checks to update L0 & L2 live.",
+      reset_audit: "Reset Audit", audit_head: "20-Year Holding & Risk Discipline Checklist",
+      l4_title: "Vol. 15 — 16 Zero-Overlap Analytical Syntheses (Q225–Q240)",
+      l4_sub: "Original bilingual distillations with zero duplication from Vols. 01–14 and verified primary links.",
+      view_cards: "Cards", view_table: "Table",
+      l5_title: "Cognitive Trap Stress-Tests & Verified Primary Sources",
+      l5_sub: "Check off three recurring institutional blind spots (saved locally) and inspect primary citations below."
+    }
+  };
+
+  const LENSES = [
+    {
+      eq_zh: "文明突破力 = 自由市场 × 现代科技复利 > 土地承载力上限（马尔萨斯陷阱）",
+      note_zh: "科举制以知识与能力分配政治权力，堪称人类第二大制度创新；而现代科技与自由市场结合的第一大制度创新，才真正将人类带出零和扩张周期。",
+      eq_en: "Civilizational Breakout = Free Market × Modern Tech Compounding > Land Carrying Ceiling",
+      note_en: "Meritocratic exams ranked as humanity's second greatest institutional innovation, surpassed only by the free market fused with modern science."
+    },
+    {
+      eq_zh: "二十年复利底座 = 捐赠基金耐心资本 × 知识家族文化 × 零衍生品杠杆",
+      note_zh: "喜马拉雅西雅图总部以大学捐赠基金、基金会与养老金为资金底座，辅以十余年稳定的核心运营团队，才使长达二十年的持股成为制度常态。",
+      eq_en: "20-Yr Compounding Base = Endowment Patient Capital × Intellectual Family × Zero Derivatives",
+      note_en: "Himalaya's Seattle structure pairs endowment-grade LPs with multi-decade leadership continuity, making ~20-year holding periods operationally viable."
+    },
+    {
+      eq_zh: "真实风险 = 认知无知（而非仓位集中）；纠偏机制 = 独立判断（甚至敢于与导师分歧）",
+      note_zh: "面对美光科技约 34% 的历史集中度或阿里巴巴上的“芒格—李录分歧”，核心解法始终是深化认知与严守低成本安全边际，而非盲从权威或机械分散。",
+      eq_en: "True Risk = Ignorance (Not Concentration); Safeguard = Independent Judgment Even From Mentors",
+      note_en: "Whether sizing Micron near 34% or diverging from Munger on Alibaba, risk control comes from deep understanding and low-cost economics."
+    }
+  ];
+
+  const PIPELINE = [
+    {
+      step: "01", cat: "inst",
+      name_zh: "制度洞察", brief_zh: "识别科举制与自由市场两大制度阶梯",
+      name_en: "Institutional Insight", brief_en: "Distinguish meritocracy from tech-market compounding",
+      title_zh: "第一阶：识别突破马尔萨斯上限的制度引擎（Q225–Q228）",
+      body_zh: "农业社会受制于土地承载力，人口增长必然撞上天花板并诱发周期性冲突。投资前须先判断经济体是否处于“科技 × 自由市场”驱动的正和复利轨道。",
+      title_en: "Stage 1: Identify the Institutional Engine Beyond Malthus (Q225–Q228)",
+      body_en: "Agrarian economies hit land-bound ceilings that trigger cyclical conflict. Durable compounding requires an economy anchored in science and open-market incentives.",
+      tags_zh: ["科举制", "马尔萨斯上限", "3.0 文明正和"], tags_en: ["Keju Meritocracy", "Malthusian Ceiling", "3.0 Positive-Sum"]
+    },
+    {
+      step: "02", cat: "arch",
+      name_zh: "耐心底座", brief_zh: "西雅图总部、捐赠基金与知识家族",
+      name_en: "Patient Architecture", brief_en: "Seattle HQ, endowments & intellectual family",
+      title_zh: "第二阶：匹配二十年视野的资金与组织架构（Q229–Q232）",
+      body_zh: "超长持股不是口号，而是负债端与组织文化的产物：以捐赠基金、基金会和养老金锁定长期资金，用“知识家族”式的深研与一对一讨论替代噪音交易。",
+      title_en: "Stage 2: Match 20-Year Horizons With Capital & Culture (Q229–Q232)",
+      body_en: "Two-decade holding periods rely on aligned LPs (endowments, foundations, pensions) and an intellectual-family culture built on reading and rigor.",
+      tags_zh: ["西雅图总部", "约20年持有", "深研治无知"], tags_en: ["Seattle HQ", "~20-Yr Holds", "Knowledge vs Risk"]
+    },
+    {
+      step: "03", cat: "edge",
+      name_zh: "独立分歧", brief_zh: "美光高配与阿里巴巴上的独立决策",
+      name_en: "Independent Edge", brief_en: "Micron sizing & diverging from Munger on Alibaba",
+      title_zh: "第三阶：在共识与导师观点面前坚守独立判断（Q233–Q235）",
+      body_zh: "无论是美光科技（MU）曾占美股组合约 34% 的逆周期聚焦，还是在阿里巴巴上与查理·芒格形成路径分歧，均体现“只向事实与概率负责”的独立纪律。",
+      title_en: "Stage 3: Maintain Independence From Consensus & Mentors (Q233–Q235)",
+      body_en: "From holding Micron near ~34% of the US book to diverging from Munger on Alibaba, every position must stand on independent primary evidence.",
+      tags_zh: ["美光 ~34%", "芒格—李录分歧", "邮储银行披露线"], tags_en: ["Micron ~34%", "Munger Divergence", "PSBC Disclosure"]
+    },
+    {
+      step: "04", cat: "edge",
+      name_zh: "重资产风控", brief_zh: "低成本曲线 AISC、防超支与防稀释",
+      name_en: "Cyclical Risk Control", brief_en: "Low-cost AISC, capex & anti-dilution discipline",
+      title_zh: "第四阶：重资产与周期行业的严苛底线审查（Q236, Q238）",
+      body_zh: "涉足矿业或资本密集型周期行业时，必须锁死最低成本曲线（AISC）、长寿命优质资产与稳定法域，并用合伙人标准剔除盲目扩产和摊薄股权的管理层。",
+      title_en: "Stage 4: Hard Floors for Capital-Intensive & Resource Assets (Q236, Q238)",
+      body_en: "In cyclical or mining sectors, anchor on bottom-quartile AISC, long asset life, stable jurisdictions, and management that avoids overruns and dilution.",
+      tags_zh: ["AISC 成本曲线", "稳定法域", "防股权稀释"], tags_en: ["Bottom-Quartile AISC", "Stable Jurisdiction", "Anti-Dilution"]
+    },
+    {
+      step: "05", cat: "gov",
+      name_zh: "去杠杆传承", brief_zh: "远离衍生品漏洞与十余年团队延续",
+      name_en: "De-Leveraged Legacy", brief_en: "Zero derivatives & multi-decade operational continuity",
+      title_zh: "第五阶：远离金融衍生品陷阱与机构长期治理（Q237, Q239–Q240）",
+      body_zh: "上世纪 90 年代末关于衍生品与审计漏洞的预警已在 2008 年危机中被残酷印证；结合 SEC 公共合规记录与十余年稳定高管团队，确保机构穿越周期稳健传承。",
+      title_en: "Stage 5: Shun Derivatives & Anchor Multi-Decade Governance (Q237, Q239–Q240)",
+      body_en: "Late-1990s warnings on derivatives and auditing loopholes were validated in 2008; public SEC filings and tenured leadership sustain institutional trust.",
+      tags_zh: ["零衍生品", "SEC Form ADV", "跨校董会治理"], tags_en: ["Zero Derivatives", "SEC Form ADV", "Trustee Governance"]
+    }
+  ];
+
+  const STACK_LAYERS = [
+    {
+      id: "inst", badge: "Q225–Q228",
+      title_zh: "① 制度创新与马尔萨斯陷阱", desc_zh: "科举制第二大创新、自由市场×科技第一大创新、农业承载力上限与 3.0 正和跃迁。",
+      title_en: "1. Institutional Innovation & Malthusian Trap", desc_en: "Keju meritocracy, free-market tech compounding, agrarian ceilings & 3.0 positive-sum breakout."
+    },
+    {
+      id: "arch", badge: "Q229–Q232",
+      title_zh: "② 西雅图总部与二十年持仓架构", desc_zh: "西雅图长期架构、捐赠基金耐心资本底座、“知识家族”文化与深研对冲无知。",
+      title_en: "2. Seattle HQ & 20-Year Holding Architecture", desc_en: "Seattle long-duration setup, endowment LPs, intellectual-family rigor & knowledge over diversification."
+    },
+    {
+      id: "edge", badge: "Q233–Q236",
+      title_zh: "③ 美光/阿里分歧与重资产风控", desc_zh: "美光 ~34% 集中配置、阿里巴巴上的芒格—李录分歧、邮储银行重仓与低成本矿业标准。",
+      title_en: "3. Micron/Alibaba Divergence & Cyclical Discipline", desc_en: "Micron ~34% stake, Munger-Li Lu Alibaba split, PSBC disclosure threshold & low-AISC asset floors."
+    },
+    {
+      id: "gov", badge: "Q237–Q240",
+      title_zh: "④ 去杠杆衍生品警示与机构传承", desc_zh: "衍生品与审计漏洞预警、重资产管理层合伙人考评、十余年核心高管与公共治理透明度。",
+      title_en: "4. Derivatives Warnings & Institutional Continuity", desc_en: "1990s derivatives warnings validated in 2008, anti-dilution capex, tenured COO & public filings."
+    }
+  ];
+
+  const CONTRASTS = [
+    {
+      title_zh: "风险观：机械分散 vs. 认知深化",
+      bad_zh: "误区：把仓位分散到 50 只不熟悉的股票，误以为波动降低就等于没有风险。",
+      good_zh: "李录框架：最大风险源于无知；用深度研究把少数高确定性标的（如美光周期低点）看透，才真正压缩永久亏损概率。",
+      title_en: "Risk View: Blind Diversification vs. Deep Knowledge",
+      bad_en: "Trap: Spreading capital across 50 unfamiliar stocks and mistaking lower volatility for safety.",
+      good_en: "Li Lu Frame: Ignorance is the primary risk; deep research on a concentrated few lowers permanent loss odds."
+    },
+    {
+      title_zh: "权威观：盲从导师 vs. 独立验证",
+      bad_zh: "误区：看到伟大投资人重仓某巨头便无条件抄作业，忽视自身能力圈与风控边界。",
+      good_zh: "李录框架：在阿里巴巴案例中即便面对最敬重的导师芒格，依然坚持独立评估风险收益并作出不同仓位决策。",
+      title_en: "Authority: Cloning Mentors vs. Independent Verification",
+      bad_en: "Trap: Blindly mirroring a famed investor's big bet without independent downside verification.",
+      good_en: "Li Lu Frame: Even when Charlie Munger built an Alibaba stake, Li Lu maintained an independent risk verdict."
+    },
+    {
+      title_zh: "周期观：赌商品价格 vs. 锁死低成本与治理",
+      bad_zh: "误区：押注短期大宗商品暴涨，容忍管理层在高位举债扩产、成本失控与频繁增发。",
+      good_zh: "李录框架：只考察最低成本曲线（AISC）、长寿命矿区、稳定法域，以及把资本配置当合伙人生意的管理层。",
+      title_en: "Cyclicals: Commodity Bets vs. Low-Cost & Governance",
+      bad_en: "Trap: Chasing spot price spikes while tolerating capex overruns and dilutive equity issuance.",
+      good_en: "Li Lu Frame: Demand bottom-quartile AISC, long mine life, stable jurisdictions, and owner-aligned capex."
+    }
+  ];
+
+  const AUDITS = [
+    { id: "a1", dim: 0, on: true, zh: "正和制度底座", desc_zh: "标的所在经济体具备现代科技与自由市场复利土壤", en: "Positive-Sum Economy", desc_en: "Operates within an open-market, tech-compounding ecosystem" },
+    { id: "a2", dim: 0, on: true, zh: "跳出马尔萨斯零和", desc_zh: "增长来自技术效率与创新，而非单纯资源掠夺", en: "Beyond Zero-Sum", desc_en: "Growth stems from productivity rather than fixed-pie capture" },
+    { id: "a3", dim: 1, on: true, zh: "负债端耐心匹配", desc_zh: "资金久期足以承受数年市场误解，无需被迫砍仓", en: "Patient Capital Match", desc_en: "Funding horizon tolerates multi-year mispricing without forced sales" },
+    { id: "a4", dim: 1, on: true, zh: "知识家族深研流程", desc_zh: "以原始阅读与一对一深度质询替代情绪化盯盘", en: "Intellectual Rigor", desc_en: "Primary reading & deep 1-on-1 inquiry replace screen noise" },
+    { id: "a5", dim: 2, on: true, zh: "敢于与权威分歧", desc_zh: "不因大咖背书而妥协，完全基于独立证据下注", en: "Independent Verdict", desc_en: "Willing to diverge even from respected mentors when facts differ" },
+    { id: "a6", dim: 2, on: false, zh: "低成本曲线防线", desc_zh: "周期/重资产标的是否处于行业最低成本分位与稳定法域", en: "Low-Cost Asset Floor", desc_en: "Cyclical holdings sit at low AISC in stable legal jurisdictions" },
+    { id: "a7", dim: 3, on: true, zh: "零衍生品与审计洁癖", desc_zh: "彻底回避复杂衍生品杠杆与不透明表外审计漏洞", en: "Zero Derivatives", desc_en: "Avoids opaque derivatives leverage and accounting loopholes" },
+    { id: "a8", dim: 3, on: false, zh: "长期治理与防稀释", desc_zh: "管理层与运营核心长期稳定，杜绝盲目扩产与股权摊薄", en: "Tenured Stewardship", desc_en: "Stable leadership team with disciplined, non-dilutive allocation" }
+  ];
+
+  const QUOTES = [
+    {
+      id: "Q225", cat: "inst",
+      title_zh: "科举制：人类历史上第二大制度创新",
+      body_zh: "李录在探讨现代化进程时指出，中国传统科举制以知识与个人能力作为分配政治权力的核心标尺，打破了世袭门阀垄断，堪称人类文明史上第二伟大的制度创新。",
+      take_zh: "实战映射：评估任何国家或大型组织时，人才选拔机制是否“唯才与知识论”决定了长期社会流动性与治理韧性。",
+      title_en: "Imperial Exam (Keju): Humanity's Second Greatest Institutional Innovation",
+      body_en: "In his modernization essays, Li Lu highlights China's historic Keju system as humanity's second greatest institutional breakthrough for allocating political power by knowledge and merit rather than birthright.",
+      take_en: "Practical Lens: Merit-based talent allocation is a durable indicator of institutional resilience in both nations and corporations.",
+      src_zh: "Mike Gorlon · 李录现代化讨论", src_en: "Mike Gorlon · Modernization Discussion",
+      url: "https://www.mikegorlon.com/News/a-discussion-on-modernization-by-li-lu"
+    },
+    {
+      id: "Q226", cat: "inst",
+      title_zh: "第一大制度创新：现代科技与自由市场的深度结合",
+      body_zh: "超越科举制的人类第一大制度创新，是将现代科学技术与自由市场经济融为一体——它让知识创造直接转化为开放竞争中的生产力复利，释放前所未有的增长能量。",
+      take_zh: "实战映射：长期股权回报的底层引擎正是“科学进步 × 自由交换”，投资应聚焦持续受益于这两股力量交汇的商业生态。",
+      title_en: "The Greatest Innovation: Fusing Modern Science With the Free Market",
+      body_en: "Surpassing even meritocratic governance, Li Lu identifies the fusion of modern science and the free market as humanity's single greatest institutional innovation, turning discovery into open-ended compounding.",
+      take_en: "Practical Lens: Long-run equity compounding thrives where scientific breakthroughs meet competitive market incentives.",
+      src_zh: "Mike Gorlon · 李录现代化讨论", src_en: "Mike Gorlon · Modernization Discussion",
+      url: "https://www.mikegorlon.com/News/a-discussion-on-modernization-by-li-lu"
+    },
+    {
+      id: "Q227", cat: "inst",
+      title_zh: "农业文明的马尔萨斯上限与土地承载力魔咒",
+      body_zh: "在 2024 年底芒格书院交流中，李录剖析了农业经济的硬约束：耕地扩张往往迅速被人口增长吞噬，一旦触及土地承载力上限，便极易触发争夺存量资源的扩张与防御冲突。",
+      take_zh: "实战映射：警惕商业世界中的“农业型存量内卷”——若行业缺乏技术外溢而只能靠资本堆砌抢地盘，最终必然陷入利润率归零循环。",
+      title_en: "Agrarian Malthusian Ceilings and Cyclical Resource Conflict",
+      body_en: "In his Dec 2024 Munger Institute talk, Li Lu explains how agrarian growth inevitably hits land carrying capacity as population expands, historically driving recurring territorial expansion and defense wars.",
+      take_en: "Practical Lens: Avoid zero-sum industries where capacity expansion merely triggers margin-destroying turf wars.",
+      src_zh: "2024 芒格书院演讲整理", src_en: "Dec 2024 Munger Institute Talk",
+      url: "https://www.scribd.com/document/966239239/Li-Lu-25-12-2024-TALK-on-Munger-Institute"
+    },
+    {
+      id: "Q228", cat: "inst",
+      title_zh: "3.0 文明以复利科技彻底改写资源天花板",
+      body_zh: "与受制于固定土地面积的农业时代不同，科技驱动的 3.0 文明通过知识累积与技术迭代不断抬高产出上限，使财富创造从零和博弈跃迁为持续扩张的正和系统。",
+      take_zh: "实战映射：辨别真复利企业的关键，在于其单位资本与单位知识投入能否持续放大边际产出，而不是线性消耗有限资源。",
+      title_en: "Civilization 3.0 Breaks Land-Bound Ceilings Through Tech Compounding",
+      body_en: "Unlike land-constrained agrarian eras, Civilization 3.0 compounds scientific and organizational knowledge to lift productivity ceilings, shifting economic life from zero-sum scarcity to positive-sum growth.",
+      take_en: "Practical Lens: Prioritize businesses whose knowledge base scales output non-linearly rather than depleting fixed inputs.",
+      src_zh: "《文明、现代化、价值投资与中国》书评", src_en: "Medium Book Review on Civilization 3.0",
+      url: "https://monkeyenroute.medium.com/book-review-civilization-modernization-value-investing-china-by-li-lu-22398102583c"
+    },
+    {
+      id: "Q229", cat: "arch",
+      title_zh: "喜马拉雅西雅图总部与长达二十年的超长持有周期",
+      body_zh: "自 1997 年创立并扎根华盛顿州西雅图以来，喜马拉雅资本围绕超长期复利重构投研节奏，部分核心持仓的持有周期长达约二十年，远离华尔街高频交易喧嚣。",
+      take_zh: "实战映射：物理距离与节奏隔离本身就是护城河——当你的投资周期拉长到一二十年，绝大多数季度噪音会自动失效。",
+      title_en: "Himalaya's Seattle Headquarters and Two-Decade Holding Architecture",
+      body_en: "Founded in 1997 and headquartered in Seattle, Washington, Himalaya Capital structures its investment process around extraordinary patience, holding select core positions for roughly two decades.",
+      take_en: "Practical Lens: Geographic and behavioral distance from short-term market chatter reinforces multi-decade compounding.",
+      src_zh: "GlobeNewswire 2026 喜马拉雅资本演进报道", src_en: "GlobeNewswire · Himalaya Capital Evolution (2026)",
+      url: "https://www.globenewswire.com/news-release/2026/11/16/3403992/0/en/himalaya-capital-the-evolution-of-a-u-s-value-investment-firm-and-related-sec-and-fincen-public-registration-records-draw-attention.html"
+    },
+    {
+      id: "Q230", cat: "arch",
+      title_zh: "大学捐赠基金、基金会与养老金构成的耐心资本底座",
+      body_zh: "喜马拉雅资本的客户结构以大学捐赠基金、慈善基金会、家族办公室、个人长期投资者与养老金计划为核心，这种高度契合的负债端保障了极端波动期不被迫卖出。",
+      take_zh: "实战映射：投资策略的上限由资金属性决定；若无法控制资金久期，再精准的长期估值模型也会在恐慌赎回中折戟。",
+      title_en: "Patient Capital Base: Endowments, Foundations & Pension Plans",
+      body_en: "Himalaya Capital serves university endowments, foundations, family offices, long-term individuals, and pension plans—aligning liability duration with multi-year value realization.",
+      take_en: "Practical Lens: Strategy durability starts with liability matching; impatient capital breaks even the soundest thesis.",
+      src_zh: "喜马拉雅资本官方网站 (himcap.com)", src_en: "Himalaya Capital Official Site",
+      url: "https://www.himcap.com/"
+    },
+    {
+      id: "Q231", cat: "arch",
+      title_zh: "以信任、阅读与一对一深研为核心的“知识家族”文化",
+      body_zh: "喜马拉雅资本的内部协作并非依靠血缘或僵化层级，而是被打造为一个以深度信任、严谨分析、大量阅读和一对一思想碰撞为纽带的“知识家族”。",
+      take_zh: "实战映射：小而精的深度研究团队往往胜过庞大的官僚投委会，因为高信任度允许成员坦诚暴露盲点并快速修正错误。",
+      title_en: "An 'Intellectual Family' Built on Trust, Reading & 1-on-1 Rigor",
+      body_en: "Rather than operating like a bureaucratic Wall Street desk, Himalaya is organized as an intellectual family anchored in mutual trust, heavy primary reading, and candid one-on-one analytical debate.",
+      take_en: "Practical Lens: High-trust, low-ego dialogue surfaces thesis flaws far faster than consensus committee voting.",
+      src_zh: "FasterThanNormal · 李录人物深度志", src_en: "FasterThanNormal · Li Lu Profile",
+      url: "https://fasterthannormal.co/people/li-lu"
+    },
+    {
+      id: "Q232", cat: "arch",
+      title_zh: "最大风险源于无知而非集中——用深研替代盲目分散",
+      body_zh: "李录认为投资中最致命的风险从来不是持仓集中，而是对所投生意的无知；化解无知的唯一解药是持续加厚认知壁垒，而非把资金摊薄在大量一知半解的标的上。",
+      take_zh: "实战映射：每次想通过“再多买几只股票”来求心安时，先反问自己：这是真正的风险对冲，还是在掩盖研究不足？",
+      title_en: "Ignorance—Not Concentration—Is the Greatest Investment Risk",
+      body_en: "Li Lu argues that the real danger in investing is ignorance rather than concentration; the antidote is deepening fundamental knowledge instead of diluting capital across poorly understood bets.",
+      take_en: "Practical Lens: Treat urges to over-diversify as a signal to deepen primary research rather than scatter capital.",
+      src_zh: "FasterThanNormal · 李录人物深度志", src_en: "FasterThanNormal · Li Lu Profile",
+      url: "https://fasterthannormal.co/people/li-lu"
+    },
+    {
+      id: "Q233", cat: "edge",
+      title_zh: "美光科技（MU）历史高配约 34% 的逆周期聚焦逻辑",
+      body_zh: "在喜马拉雅美股仅 6 只重仓股的极简结构中，存储芯片巨头美光科技（Micron）曾占据约 34% 的权重，凸显其在看清行业寡头格局与周期底线后的果断重注。",
+      take_zh: "实战映射：周期科技股并非价值投资禁区，关键在于行业是否完成供给整合，以及是否在市场悲观定价时具备足够安全边际。",
+      title_en: "Micron Technology (~34% Historic Weight): Concentrated Cyclical Conviction",
+      body_en: "Within Himalaya's concentrated six-stock US portfolio, Micron Technology once accounted for roughly 34% of disclosed holdings, reflecting bold sizing when industry consolidation and valuation align.",
+      take_en: "Practical Lens: Even cyclical tech can earn top sizing when supply discipline and pessimism create asymmetric odds.",
+      src_zh: "Seeking Alpha · 芒格与李录持仓分歧分析", src_en: "Seeking Alpha · Munger & Li Lu Analysis",
+      url: "https://seekingalpha.com/article/4541883-alibaba-the-charlie-munger-and-li-lu-divergence"
+    },
+    {
+      id: "Q234", cat: "edge",
+      title_zh: "阿里巴巴上的“芒格—李录分歧”：对导师亦坚持独立判断",
+      body_zh: "尽管查理·芒格是李录最亲密的人生与投资导师，二人在阿里巴巴的仓位演进上仍出现了显著分歧，生动诠释了成熟价值投资者绝不盲从权威的独立底线。",
+      take_zh: "实战映射：借力顶级头脑的思考框架，但永远亲手做最终的风险核验——哪怕对方是你最敬佩的导师。",
+      title_en: "The Munger–Li Lu Divergence on Alibaba: Independence Even From Mentors",
+      body_en: "Despite his decades-long bond with Charlie Munger, Li Lu's positioning in Alibaba diverged notably from his mentor's, proving that true value investing never outsources final judgment.",
+      take_en: "Practical Lens: Borrow mental models from great thinkers, never borrow conviction without running your own risk audit.",
+      src_zh: "Seeking Alpha · 芒格与李录持仓分歧分析", src_en: "Seeking Alpha · Munger & Li Lu Divergence",
+      url: "https://seekingalpha.com/article/4541883-alibaba-the-charlie-munger-and-li-lu-divergence"
+    },
+    {
+      id: "Q235", cat: "edge",
+      title_zh: "邮储银行（PSBC）大比例公开持股背后的体制与估值锚",
+      body_zh: "喜马拉雅在港股对中国邮政储蓄银行（PSBC）建立起触发公开披露线的大比例持股，展示其在极低估值区间下对零售网点护城河与国有银行风险特征的深度权衡。",
+      take_zh: "实战映射：分析具有强体制属性的金融机构时，必须把资产质量透明度、零售存款成本与治理边界一并纳入折价考量。",
+      title_en: "Postal Savings Bank of China (PSBC): High-Conviction HK Disclosure Stake",
+      body_en: "Himalaya accumulated a substantial position in partly state-owned Postal Savings Bank of China large enough to trigger Hong Kong public disclosure, weighing its retail deposit franchise against deep valuation discounts.",
+      take_en: "Practical Lens: Pricing state-linked banks requires jointly underwriting deposit cost moats, asset quality, and governance.",
+      src_zh: "Seeking Alpha · 芒格与李录持仓分歧分析", src_en: "Seeking Alpha · PSBC & Portfolio Review",
+      url: "https://seekingalpha.com/article/4541883-alibaba-the-charlie-munger-and-li-lu-divergence"
+    },
+    {
+      id: "Q236", cat: "edge",
+      title_zh: "周期与矿业重资产风控：AISC 成本曲线、矿寿与稳定法域",
+      body_zh: "将李录的价值投资框架应用于矿业等资本密集型资源股时，核心不在预测商品短期涨跌，而在于锁定最低维持成本（AISC）、长寿命矿体与法治稳定的开采法域。",
+      take_zh: "实战映射：在强周期行业中，处于成本曲线最底端的资产能在寒冬中活下来并收割出清红利，高成本边际产能则是价值陷阱。",
+      title_en: "Resource & Mining Risk Floors: Bottom-Quartile AISC, Mine Life & Jurisdiction",
+      body_en: "Applying Li Lu's discipline to mining and cyclical equities shifts focus away from commodity price forecasts toward low all-in sustaining costs (AISC), long reserve life, and politically stable jurisdictions.",
+      take_en: "Practical Lens: Low-cost assets survive cyclical troughs intact, whereas high-cost marginal producers destroy capital.",
+      src_zh: "Canadian Mining Report (2026) · 李录框架重资产应用", src_en: "Canadian Mining Report (2026) · Master Class",
+      url: "https://www.canadianminingreport.com/blog/li-lu-s-value-investing-master-class-for-mining-stock-investors-speculators"
+    },
+    {
+      id: "Q237", cat: "gov",
+      title_zh: "90 年代末衍生品与审计漏洞预警在 2008 年危机中的印证",
+      body_zh: "李录在 2010 年回顾指出，巴菲特与芒格早在上世纪 90 年代末便严厉警示金融衍生品失控与会计审计漏洞，这些预言在 2008–2009 年金融海啸中悉数爆发，也筑牢了喜马拉雅远离衍生品与杠杆的铁律。",
+      take_zh: "实战映射：当金融工程复杂到连资深审计师都难以穿透底层资产时，最明智的风控动作是直接将其划出投资清单。",
+      title_en: "Late-1990s Derivatives & Auditing Warnings Validated in 2008",
+      body_en: "Recounting Buffett and Munger's late-1990s warnings on unchecked financial derivatives and auditing loopholes, Li Lu notes how the 2008 crisis vindicated shunning leverage and opaque instruments.",
+      take_en: "Practical Lens: When financial engineering obscures underlying balance-sheet risk, simply pass rather than model it.",
+      src_zh: "李录 2010 年投资演讲整理", src_en: "Li Lu on Investing (2010 Lecture)",
+      url: "https://www.scribd.com/document/580101473/Li-Lu-on-Investing-2010"
+    },
+    {
+      id: "Q238", cat: "gov",
+      title_zh: "重资产管理层的合伙人审查：利益绑定、防超支与防稀释",
+      body_zh: "在资本密集型行业中，评估管理层必须像挑选长期合伙人：核查其是否真金白银利益绑定（skin in the game），以及在周期上行期能否克制资本开支超支与随意增发稀释股东权益。",
+      take_zh: "实战映射：一份优异的资产负债表若交到热衷“建帝国”的管理层手中，往往会在一轮资本开支周期内被迅速挥霍殆尽。",
+      title_en: "Owner-Partner Audit: Skin in the Game, Capex Discipline & Anti-Dilution",
+      body_en: "For capital-heavy enterprises, Li Lu's management test evaluates executives as true partners—demanding meaningful personal ownership, strict capex overrun control, and refusal to dilute shareholders.",
+      take_en: "Practical Lens: Even tier-one assets fail investors if empire-building executives overspend and dilute equity at peaks.",
+      src_zh: "Canadian Mining Report (2026) · 李录框架重资产应用", src_en: "Canadian Mining Report (2026) · Capital Allocation",
+      url: "https://www.canadianminingreport.com/blog/li-lu-s-value-investing-master-class-for-mining-stock-investors-speculators"
+    },
+    {
+      id: "Q239", cat: "gov",
+      title_zh: "核心高管十余年稳定任职与机构长期延续性（SEC Form ADV）",
+      body_zh: "根据 2026 年 3 月披露的 SEC Form ADV 公开文件，除李录自 1998 年起长期担任董事长外，首席运营官 Gene Jing Chang 自 2008 年 9 月起连续任职至今，与 Paul Lung-Fei Teng 等核心高管共同筑就了罕见的机构稳定性。",
+      take_zh: "实战映射：考察资管机构或上市公司时，核心运营与风控团队的十年级留任率，往往比短期业绩榜单更能预示长期靠谱程度。",
+      title_en: "Multi-Decade Operational Continuity in SEC Form ADV Filings",
+      body_en: "Public SEC Form ADV filings (March 2026) highlight rare leadership durability at Himalaya: alongside Chairman Li Lu (since Jan 1998), COO Gene Jing Chang (since Sept 2008) and senior officers anchor institutional continuity.",
+      take_en: "Practical Lens: Long executive tenure in operations and compliance is an underappreciated signal of institutional integrity.",
+      src_zh: "SEC Form ADV 公开注册文件 (2026-03)", src_en: "SEC Form ADV Public Filing (Mar 2026)",
+      url: "https://reports.adviserinfo.sec.gov/reports/ADV/157594/PDF/157594.pdf"
+    },
+    {
+      id: "Q240", cat: "gov",
+      title_zh: "SEC 合规透明度与跨校董会公共治理视野（哥大与加州理工）",
+      body_zh: "从公开可查的 SEC 注册实体（CIK 0001709323）合规透明，到 2017–2024 年出任哥伦比亚大学校董并持续担任加州理工学院校董，李录将投资机构的受托责任延伸至顶尖科研与公共教育治理。",
+      take_zh: "实战映射：真正顶级的长期主义者往往同时在商业合规与公共机构治理中坚持同一套高标准——透明、受托与跨代际视野。",
+      title_en: "Public SEC Transparency & University Trustee Governance (Columbia & Caltech)",
+      body_en: "Combining transparent SEC registration (CIK 0001709323) with governance service as a Columbia University Trustee (2017–2024) and Caltech Trustee, Li Lu extends fiduciary stewardship into science and education.",
+      take_en: "Practical Lens: Fiduciary standards in capital management and civic trusteeship reinforce one another over decades.",
+      src_zh: "GlobeNewswire 2026 喜马拉雅资本演进报道", src_en: "GlobeNewswire · SEC Records & Governance (2026)",
+      url: "https://www.globenewswire.com/news-release/2026/11/16/3403992/0/en/himalaya-capital-the-evolution-of-a-u-s-value-investment-firm-and-related-sec-and-fincen-public-registration-records-draw-attention.html"
+    }
+  ];
+
+  const TRAPS = [
+    {
+      id: "t1",
+      title_zh: "陷阱一：把“权威背书”当成独立研究",
+      body_zh: "自查：如果某笔重仓源自崇拜的投资大师，一旦发生类似“阿里巴巴分歧”的逆风，你能否不看他人动向、仅凭原始现金流与治理证据独立决策？",
+      title_en: "Trap 1: Mistaking Mentor Conviction for Your Own",
+      body_en: "Check: If a prized holding faces headwinds like the Alibaba divergence, can you decide purely from primary cash-flow and governance evidence?"
+    },
+    {
+      id: "t2",
+      title_zh: "陷阱二：在周期顶点忽视 AISC 成本与增发稀释",
+      body_zh: "自查：面对高景气资源股或重资产企业，你是否只盯着当下利润增速，而忽略了它在行业低谷时的成本分位与管理层过度扩产史？",
+      title_en: "Trap 2: Ignoring AISC Floors & Dilution at Cyclical Peaks",
+      body_en: "Check: Are you seduced by peak-cycle earnings while overlooking trough cost curves and management's history of capex overruns?"
+    },
+    {
+      id: "t3",
+      title_zh: "陷阱三：用短久期资金或衍生品杠杆做长周期押注",
+      body_zh: "自查：你的资金底座是否具备承受 3–5 年市场冷落的耐心？是否彻底剔除了可能在黑天鹅中触发强平的衍生品与表外杠杆？",
+      title_en: "Trap 3: Funding Long Theses With Short Capital or Derivatives",
+      body_en: "Check: Can your capital base endure 3–5 years of underperformance without forced liquidation or opaque derivative exposure?"
+    }
+  ];
+
+  const SOURCES = [
+    {
+      title_zh: "Mike Gorlon · 李录现代化制度讨论",
+      desc_zh: "系统梳理科举制（第二大制度创新）与“现代科技 × 自由市场”（第一大制度创新）的历史脉络。",
+      title_en: "Mike Gorlon · A Discussion on Modernization by Li Lu",
+      desc_en: "Covers Keju meritocracy and the free-market × modern-science institutional hierarchy.",
+      url: "https://www.mikegorlon.com/News/a-discussion-on-modernization-by-li-lu"
+    },
+    {
+      title_zh: "GlobeNewswire (2026-11-16) · 喜马拉雅资本演进与 SEC 注册记录",
+      desc_zh: "详述西雅图总部、约 20 年持仓周期、CIK 0001709323、捐赠基金客户底座及哥大/加州理工校董履历。",
+      title_en: "GlobeNewswire (Nov 2026) · Himalaya Capital Evolution & SEC Records",
+      desc_en: "Details Seattle HQ, ~20-year holding horizon, CIK 0001709323, LP base, and Columbia/Caltech trusteeships.",
+      url: "https://www.globenewswire.com/news-release/2026/11/16/3403992/0/en/himalaya-capital-the-evolution-of-a-u-s-value-investment-firm-and-related-sec-and-fincen-public-registration-records-draw-attention.html"
+    },
+    {
+      title_zh: "Seeking Alpha · 芒格与李录的阿里巴巴分歧及美光/邮储剖析",
+      desc_zh: "对比二人在阿里巴巴上的独立判断，并还原美光科技约 34% 历史仓位与邮储银行港股大比例持股。",
+      title_en: "Seeking Alpha · The Charlie Munger & Li Lu Divergence",
+      desc_en: "Analyzes independent positioning on Alibaba, Micron's ~34% historic weight, and PSBC's HK disclosure stake.",
+      url: "https://seekingalpha.com/article/4541883-alibaba-the-charlie-munger-and-li-lu-divergence"
+    },
+    {
+      title_zh: "SEC Form ADV (2026-03-31) & Canadian Mining Report (2026-06)",
+      desc_zh: "核验喜马拉雅核心运营团队十余年稳定任职记录，以及低成本 AISC、防超支与合伙人治理审查标准。",
+      title_en: "SEC Form ADV (Mar 2026) & Canadian Mining Report (Jun 2026)",
+      desc_en: "Verifies Himalaya's long-tenured operations team and low-AISC cyclical capital allocation framework.",
+      url: "https://reports.adviserinfo.sec.gov/reports/ADV/157594/PDF/157594.pdf"
+    }
+  ];
+
+  // State
+  let lang = LS.get("lilu_vol15_lang", "zh");
+  let theme = LS.get("lilu_vol15_theme", "light");
+  let activeLens = 0;
+  let activePipe = 0;
+  let chartTab = 0;
+  let activeCat = "all";
+  let viewMode = "cards";
+  let searchQuery = "";
+  let savedIds = new Set(LS.get("lilu_vol15_saved", []));
+  let auditState = LS.get("lilu_vol15_audit", AUDITS.reduce((acc, a) => (acc[a.id] = a.on, acc), {}));
+  let trapState = LS.get("lilu_vol15_traps", { t1: false, t2: false, t3: false });
+  let chartHoverIdx = -1;
+  let chartPoints = [];
+
+  const $ = (s) => document.querySelector(s);
+  const showToast = (msg) => {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(showToast._tid);
+    showToast._tid = setTimeout(() => t.classList.remove("show"), 2200);
+  };
+
+  const copyText = (text, label) => {
+    const done = () => showToast(label || (lang === "zh" ? "已复制到剪贴板" : "Copied to clipboard"));
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+    } else {
+      fallbackCopy(text, done);
+    }
+  };
+  const fallbackCopy = (text, cb) => {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); cb(); } catch { showToast(lang === "zh" ? "复制失败，请手动选中" : "Copy failed"); }
+    document.body.removeChild(ta);
+  };
+
+  const applyTheme = () => {
+    document.documentElement.setAttribute("data-theme", theme);
+    LS.set("lilu_vol15_theme", theme);
+    drawChart();
+  };
+
+  const applyLang = () => {
+    document.documentElement.setAttribute("data-lang", lang);
+    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+    $("#langZh").classList.toggle("active", lang === "zh");
+    $("#langEn").classList.toggle("active", lang === "en");
+    $("#searchInput").placeholder = lang === "zh" ? "搜索编号、关键词、美光、科举..." : "Search ID, Micron, Keju, Seattle...";
+    $("#cmdkInput").placeholder = lang === "zh" ? "输入编号（如 Q233）、主题或工作台（L0–L5）快速跳转..." : "Type ID (e.g. Q233), topic, or L0–L5 to jump...";
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (I18N[lang][k]) el.textContent = I18N[lang][k];
+    });
+    LS.set("lilu_vol15_lang", lang);
+    renderAll();
+  };
+
+  const renderSeriesHub = () => {
+    const el = $("#seriesGrid");
+    el.innerHTML = Array.from({ length: 15 }, (_, i) => {
+      const n = i + 1;
+      const start = (n - 1) * 16 + 1;
+      const end = n * 16;
+      const cls = n === 15 ? "vol-pill current" : "vol-pill";
+      return `<div class="${cls}" title="Vol. ${String(n).padStart(2,'0')} (Q${start}–Q${end})">V${String(n).padStart(2,'0')}<small>Q${start}-${end}</small></div>`;
+    }).join("");
+  };
+
+  const renderLens = () => {
+    const l = LENSES[activeLens];
+    $("#formulaEq").textContent = lang === "zh" ? l.eq_zh : l.eq_en;
+    $("#formulaNote").textContent = lang === "zh" ? l.note_zh : l.note_en;
+    document.querySelectorAll(".lens-tab").forEach(b => b.classList.toggle("active", Number(b.dataset.lens) === activeLens));
+  };
+
+  const renderPipeline = () => {
+    $("#pipeTrack").innerHTML = PIPELINE.map((p, idx) => `
+      <button class="pipe-node ${idx === activePipe ? 'active' : ''}" data-pidx="${idx}">
+        <div class="pipe-step">STAGE ${p.step}</div>
+        <div class="pipe-name">${lang === "zh" ? p.name_zh : p.name_en}</div>
+        <div class="pipe-brief">${lang === "zh" ? p.brief_zh : p.brief_en}</div>
+      </button>
+    `).join("");
+    const cur = PIPELINE[activePipe];
+    $("#inspTitle").textContent = lang === "zh" ? cur.title_zh : cur.title_en;
+    $("#inspBody").textContent = lang === "zh" ? cur.body_zh : cur.body_en;
+    const tags = lang === "zh" ? cur.tags_zh : cur.tags_en;
+    $("#inspTags").innerHTML = tags.map(t => `<span class="chip">${t}</span>`).join("");
+    $("#inspBadge").textContent = `STAGE ${cur.step} / 05`;
+    document.querySelectorAll(".pipe-node").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activePipe = Number(btn.dataset.pidx);
+        renderPipeline();
+      });
+    });
+  };
+
+  const renderStack = () => {
+    $("#stackList").innerHTML = STACK_LAYERS.map(st => `
+      <button class="stack-item ${activeCat === st.id ? 'active' : ''}" data-cat="${st.id}">
+        <div class="stack-top">
+          <strong>${lang === "zh" ? st.title_zh : st.title_en}</strong>
+          <span class="chip primary">${st.badge}</span>
+        </div>
+        <p class="stack-desc">${lang === "zh" ? st.desc_zh : st.desc_en}</p>
+      </button>
+    `).join("");
+    document.querySelectorAll(".stack-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const c = btn.dataset.cat;
+        activeCat = activeCat === c ? "all" : c;
+        renderStack();
+        renderFilterTabs();
+        renderQuotes();
+        $("#l4").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+  };
+
+  const getAuditMetrics = () => {
+    const checked = AUDITS.filter(a => auditState[a.id]).length;
+    const pct = Math.round((checked / AUDITS.length) * 100);
+    const dims = [0, 1, 2, 3].map(d => {
+      const items = AUDITS.filter(a => a.dim === d);
+      const hit = items.filter(a => auditState[a.id]).length;
+      return Math.round((hit / items.length) * 100);
+    });
+    return { checked, total: AUDITS.length, pct, dims };
+  };
+
+  const renderAuditAndTelemetry = () => {
+    const m = getAuditMetrics();
+    $("#kpiAudit").textContent = `${m.pct}%`;
+    $("#sideAuditScore").textContent = `${m.pct}%`;
+    $("#kpiAuditMeta").textContent = lang === "zh" ? `${m.checked} / ${m.total} 项长期纪律已达标` : `${m.checked} / ${m.total} discipline checks passed`;
+    $("#auditChip").textContent = `${m.checked} / ${m.total} · ${m.pct}%`;
+    $("#auditBar").style.width = `${m.pct}%`;
+    $("#auditSummary").textContent = lang === "zh"
+      ? (m.pct >= 75 ? "当前架构具备二十年复利韧性" : "存在关键盲点，建议优先补齐未勾选项")
+      : (m.pct >= 75 ? "Architecture meets 20-year compounding bar" : "Key gaps detected—tighten unchecked controls");
+    $("#kpiSaved").textContent = String(savedIds.size);
+    $("#sideSavedCount").textContent = `${savedIds.size} / 16`;
+
+    $("#contrastCol").innerHTML = CONTRASTS.map(c => `
+      <div class="contrast-card">
+        <h4>${lang === "zh" ? c.title_zh : c.title_en}</h4>
+        <div class="vs-row">
+          <div class="vs-bad"><span class="vs-label">${lang === "zh" ? "常见误区" : "Common Trap"}</span>${lang === "zh" ? c.bad_zh : c.bad_en}</div>
+          <div class="vs-good"><span class="vs-label">${lang === "zh" ? "李录框架" : "Li Lu Frame"}</span>${lang === "zh" ? c.good_zh : c.good_en}</div>
+        </div>
+      </div>
+    `).join("");
+
+    $("#auditGrid").innerHTML = AUDITS.map(a => `
+      <label class="audit-item ${auditState[a.id] ? 'checked' : ''}">
+        <input type="checkbox" data-aid="${a.id}" ${auditState[a.id] ? 'checked' : ''} />
+        <div>
+          <strong>${lang === "zh" ? a.zh : a.en}</strong>
+          <span>${lang === "zh" ? a.desc_zh : a.desc_en}</span>
+        </div>
+      </label>
+    `).join("");
+
+    document.querySelectorAll("[data-aid]").forEach(inp => {
+      inp.addEventListener("change", () => {
+        auditState[inp.dataset.aid] = inp.checked;
+        LS.set("lilu_vol15_audit", auditState);
+        renderAuditAndTelemetry();
+        drawChart();
+      });
+    });
+  };
+
+  const renderFilterTabs = () => {
+    const tabs = [
+      { id: "all", zh: "全部 (16)", en: "All (16)" },
+      { id: "inst", zh: "制度与马尔萨斯", en: "Institutions" },
+      { id: "arch", zh: "西雅图二十年架构", en: "20-Yr Architecture" },
+      { id: "edge", zh: "美光/阿里与重资产", en: "Divergence & Cyclicals" },
+      { id: "gov", zh: "衍生品与机构传承", en: "Governance" },
+      { id: "saved", zh: `已收藏 (${savedIds.size})`, en: `Saved (${savedIds.size})` }
+    ];
+    $("#filterTabs").innerHTML = tabs.map(t => `
+      <button class="filter-tab ${activeCat === t.id ? 'active' : ''}" data-fcat="${t.id}">${lang === "zh" ? t.zh : t.en}</button>
+    `).join("");
+    document.querySelectorAll("[data-fcat]").forEach(b => {
+      b.addEventListener("click", () => {
+        activeCat = b.dataset.fcat;
+        renderFilterTabs();
+        renderStack();
+        renderQuotes();
+      });
+    });
+  };
+
+  const getFilteredQuotes = () => {
+    const q = searchQuery.trim().toLowerCase();
+    return QUOTES.filter(item => {
+      if (activeCat === "saved" && !savedIds.has(item.id)) return false;
+      if (activeCat !== "all" && activeCat !== "saved" && item.cat !== activeCat) return false;
+      if (!q) return true;
+      const hay = `${item.id} ${item.title_zh} ${item.body_zh} ${item.take_zh} ${item.title_en} ${item.body_en} ${item.src_zh}`.toLowerCase();
+      return hay.includes(q);
+    });
+  };
+
+  const renderQuotes = () => {
+    const list = getFilteredQuotes();
+    $("#resultCount").textContent = `${list.length} / 16`;
+    const box = $("#quotesContainer");
+    if (!list.length) {
+      box.innerHTML = `<div style="padding:28px;text-align:center;color:var(--text-muted);font-size:13px;">${lang === "zh" ? "未找到匹配条目，请尝试清空检索词或切换分类。" : "No matching entries found."}</div>`;
+      return;
+    }
+    if (viewMode === "cards") {
+      box.innerHTML = `<div class="quotes-grid">${list.map(item => {
+        const isSaved = savedIds.has(item.id);
+        return `
+          <article class="q-card" id="card-${item.id}">
+            <div class="q-head">
+              <span class="q-id">${item.id}</span>
+              <div class="q-actions">
+                <button class="btn sm star-btn ${isSaved ? 'saved' : ''}" data-save="${item.id}">${isSaved ? '★' : '☆'} ${lang === "zh" ? (isSaved ? "已藏" : "收藏") : (isSaved ? "Saved" : "Save")}</button>
+                <button class="btn sm" data-copy="${item.id}">${lang === "zh" ? "复制" : "Copy"}</button>
+              </div>
+            </div>
+            <h3 class="q-title">${lang === "zh" ? item.title_zh : item.title_en}</h3>
+            <p class="q-body">${lang === "zh" ? item.body_zh : item.body_en}</p>
+            <div class="q-takeaway">${lang === "zh" ? item.take_zh : item.take_en}</div>
+            <div class="q-foot">
+              <span style="color:var(--text-muted);">${lang === "zh" ? "权威信源" : "Source"}</span>
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer">${lang === "zh" ? item.src_zh : item.src_en} ↗</a>
+            </div>
+          </article>
+        `;
+      }).join("")}</div>`;
+    } else {
+      box.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>${lang === "zh" ? "核心主题" : "Theme"}</th>
+                <th>${lang === "zh" ? "深度提炼与实战映射" : "Analytical Distillation"}</th>
+                <th>${lang === "zh" ? "信源" : "Source"}</th>
+                <th>${lang === "zh" ? "操作" : "Actions"}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(item => {
+                const isSaved = savedIds.has(item.id);
+                return `
+                  <tr id="card-${item.id}">
+                    <td><span class="q-id">${item.id}</span></td>
+                    <td><strong>${lang === "zh" ? item.title_zh : item.title_en}</strong></td>
+                    <td>${lang === "zh" ? item.body_zh : item.body_en}<div style="margin-top:6px;color:var(--primary);font-size:11.5px;">${lang === "zh" ? item.take_zh : item.take_en}</div></td>
+                    <td><a href="${item.url}" target="_blank" rel="noopener noreferrer">${lang === "zh" ? item.src_zh : item.src_en} ↗</a></td>
+                    <td style="white-space:nowrap;">
+                      <button class="btn sm star-btn ${isSaved ? 'saved' : ''}" data-save="${item.id}">${isSaved ? '★' : '☆'}</button>
+                      <button class="btn sm" data-copy="${item.id}">${lang === "zh" ? "复制" : "Copy"}</button>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+    box.querySelectorAll("[data-save]").forEach(b => {
+      b.addEventListener("click", () => {
+        const id = b.dataset.save;
+        if (savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+        LS.set("lilu_vol15_saved", [...savedIds]);
+        renderAuditAndTelemetry();
+        renderFilterTabs();
+        renderQuotes();
+      });
+    });
+    box.querySelectorAll("[data-copy]").forEach(b => {
+      b.addEventListener("click", () => {
+        const item = QUOTES.find(x => x.id === b.dataset.copy);
+        if (!item) return;
+        const txt = `[${item.id}] ${lang === "zh" ? item.title_zh : item.title_en}\n${lang === "zh" ? item.body_zh : item.body_en}\n${lang === "zh" ? item.take_zh : item.take_en}\nSource: ${item.url}`;
+        copyText(txt, lang === "zh" ? `已复制 ${item.id}` : `Copied ${item.id}`);
+      });
+    });
+  };
+
+  const renderTrapsAndSources = () => {
+    const done = Object.values(trapState).filter(Boolean).length;
+    $("#trapStatus").textContent = lang === "zh" ? `${done} / 3 已完成` : `${done} / 3 Completed`;
+    $("#trapGrid").innerHTML = TRAPS.map(t => `
+      <div class="trap-card ${trapState[t.id] ? 'done' : ''}">
+        <label class="trap-toggle">
+          <input type="checkbox" data-tid="${t.id}" ${trapState[t.id] ? 'checked' : ''} />
+          <span>${lang === "zh" ? t.title_zh : t.title_en}</span>
+        </label>
+        <p>${lang === "zh" ? t.body_zh : t.body_en}</p>
+      </div>
+    `).join("");
+    document.querySelectorAll("[data-tid]").forEach(inp => {
+      inp.addEventListener("change", () => {
+        trapState[inp.dataset.tid] = inp.checked;
+        LS.set("lilu_vol15_traps", trapState);
+        renderTrapsAndSources();
+      });
+    });
+
+    $("#sourceGrid").innerHTML = SOURCES.map(s => `
+      <div class="source-card">
+        <div>
+          <strong>${lang === "zh" ? s.title_zh : s.title_en}</strong>
+          <p style="margin-top:5px;">${lang === "zh" ? s.desc_zh : s.desc_en}</p>
+        </div>
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer">${lang === "zh" ? "打开原始信源 ↗" : "Open Primary Source ↗"}</a>
+      </div>
+    `).join("");
+  };
+
+  // HiDPI Canvas Visualization
+  const drawChart = () => {
+    const canvas = $("#mainCanvas");
+    if (!canvas) return;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.max(300, Math.floor(rect.width));
+    const H = Math.max(240, Math.floor(rect.height));
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.scale(dpr, dpr);
+
+    const cs = getComputedStyle(document.documentElement);
+    const cPrimary = cs.getPropertyValue("--primary").trim();
+    const cSecondary = cs.getPropertyValue("--secondary").trim();
+    const cBorder = cs.getPropertyValue("--border-strong").trim();
+    const cText = cs.getPropertyValue("--text").trim();
+    const cMuted = cs.getPropertyValue("--text-muted").trim();
+    const cBg = cs.getPropertyValue("--bg-elevated").trim();
+
+    ctx.fillStyle = cBg;
+    ctx.fillRect(0, 0, W, H);
+
+    const pad = { l: 46, r: 22, t: 24, b: 38 };
+    const pw = W - pad.l - pad.r;
+    const ph = H - pad.t - pad.b;
+    chartPoints = [];
+
+    if (chartTab === 0) {
+      $("#canvasTitle").textContent = lang === "zh"
+        ? "文明 2.0 土地上限 vs. 文明 3.0 科技复利与二十年耐心资本（受 L3 审计加权）"
+        : "Agrarian Ceiling vs. 3.0 Tech & 20-Yr Patient Capital (Weighted by L3 Audit)";
+      const m = getAuditMetrics();
+      const mult = 0.72 + (m.pct / 100) * 0.45;
+      const labels = ["Yr 0", "Yr 4", "Yr 8", "Yr 12", "Yr 16", "Yr 20"];
+      const agrarian = [18, 26, 22, 29, 24, 28];
+      const compound = [18, 30, 48, 72, 102, 138].map(v => Math.round(v * mult));
+      const maxVal = Math.max(160, ...compound) + 12;
+
+      ctx.strokeStyle = cBorder;
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + (ph / 4) * i;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+        ctx.fillStyle = cMuted; ctx.font = "11px sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(String(Math.round(maxVal - (maxVal / 4) * i)), pad.l - 8, y + 4);
+      }
+
+      const drawLine = (arr, color, dashed) => {
+        ctx.save();
+        ctx.strokeStyle = color; ctx.lineWidth = 2.6;
+        if (dashed) ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        arr.forEach((v, i) => {
+          const x = pad.l + (pw / (arr.length - 1)) * i;
+          const y = pad.t + ph - (v / maxVal) * ph;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      drawLine(agrarian, cMuted, true);
+      drawLine(compound, cPrimary, false);
+
+      labels.forEach((lb, i) => {
+        const x = pad.l + (pw / (labels.length - 1)) * i;
+        const y = pad.t + ph - (compound[i] / maxVal) * ph;
+        ctx.fillStyle = cMuted; ctx.font = "11px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(lb, x, H - 14);
+        ctx.beginPath();
+        ctx.arc(x, y, chartHoverIdx === i ? 6.5 : 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = chartHoverIdx === i ? cSecondary : cPrimary;
+        ctx.fill();
+        ctx.strokeStyle = cBg; ctx.lineWidth = 2; ctx.stroke();
+        chartPoints.push({
+          x, y,
+          title: lb,
+          detail: lang === "zh"
+            ? `3.0 耐心复利指数: ${compound[i]} ｜ 农业上限: ${agrarian[i]}`
+            : `3.0 Compounding Index: ${compound[i]} | Agrarian Cap: ${agrarian[i]}`
+        });
+      });
+    } else {
+      $("#canvasTitle").textContent = lang === "zh"
+        ? "L3 审计实验室四维达标率（实时同步）"
+        : "L3 Audit Lab 4-Dimension Readiness (Live Sync)";
+      const m = getAuditMetrics();
+      const cats = lang === "zh"
+        ? ["制度底座", "耐心架构", "独立与风控", "去杠杆传承"]
+        : ["Institutions", "Patient Base", "Edge & Risk", "Stewardship"];
+      const barW = Math.min(72, pw / 6.2);
+      const gap = (pw - barW * 4) / 5;
+
+      for (let i = 0; i <= 4; i++) {
+        const y = pad.t + (ph / 4) * i;
+        ctx.strokeStyle = cBorder; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+        ctx.fillStyle = cMuted; ctx.font = "11px sans-serif"; ctx.textAlign = "right";
+        ctx.fillText(`${100 - i * 25}%`, pad.l - 8, y + 4);
+      }
+
+      m.dims.forEach((val, i) => {
+        const x = pad.l + gap + i * (barW + gap);
+        const h = (val / 100) * ph;
+        const y = pad.t + ph - h;
+        ctx.fillStyle = chartHoverIdx === i ? cSecondary : (i % 2 === 0 ? cPrimary : cSecondary);
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(x, y, barW, h, [8, 8, 0, 0]) : ctx.rect(x, y, barW, h);
+        ctx.fill();
+        ctx.fillStyle = cText; ctx.font = "bold 12px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText(`${val}%`, x + barW / 2, y - 6);
+        ctx.fillStyle = cMuted; ctx.font = "11px sans-serif";
+        ctx.fillText(cats[i], x + barW / 2, H - 14);
+        chartPoints.push({
+          x: x + barW / 2, y: y + h / 2,
+          title: cats[i],
+          detail: lang === "zh" ? `当前维度审计达标率：${val}%` : `Current dimension score: ${val}%`
+        });
+      });
+    }
+  };
+
+  // Canvas hover
+  const setupCanvasHover = () => {
+    const canvas = $("#mainCanvas");
+    const tip = $("#chartTip");
+    canvas.addEventListener("mousemove", (e) => {
+      const r = canvas.getBoundingClientRect();
+      const mx = e.clientX - r.left;
+      const my = e.clientY - r.top;
+      let best = -1, minD = 42;
+      chartPoints.forEach((pt, idx) => {
+        const d = Math.hypot(pt.x - mx, pt.y - my);
+        if (d < minD) { minD = d; best = idx; }
+      });
+      if (best !== chartHoverIdx) { chartHoverIdx = best; drawChart(); }
+      if (best >= 0) {
+        const pt = chartPoints[best];
+        tip.innerHTML = `<strong>${pt.title}</strong><div style="margin-top:3px;color:var(--text-secondary);">${pt.detail}</div>`;
+        tip.style.left = `${Math.min(r.width - 190, Math.max(10, pt.x + 12))}px`;
+        tip.style.top = `${Math.max(10, pt.y - 36)}px`;
+        tip.style.opacity = "1";
+      } else {
+        tip.style.opacity = "0";
+      }
+    });
+    canvas.addEventListener("mouseleave", () => {
+      chartHoverIdx = -1;
+      tip.style.opacity = "0";
+      drawChart();
+    });
+  };
+
+  // Quick Jump Modal
+  const renderCmdk = (q = "") => {
+    const query = q.trim().toLowerCase();
+    const sections = [
+      { label: "L0 · " + I18N[lang].toc_l0, target: "#l0", tag: "Section" },
+      { label: "L1 · " + I18N[lang].toc_l1, target: "#l1", tag: "Section" },
+      { label: "L2 · " + I18N[lang].toc_l2, target: "#l2", tag: "Section" },
+      { label: "L3 · " + I18N[lang].toc_l3, target: "#l3", tag: "Section" },
+      { label: "L4 · " + I18N[lang].toc_l4, target: "#l4", tag: "Section" },
+      { label: "L5 · " + I18N[lang].toc_l5, target: "#l5", tag: "Section" }
+    ];
+    const items = [
+      ...sections,
+      ...QUOTES.map(x => ({ label: `${x.id} · ${lang === "zh" ? x.title_zh : x.title_en}`, target: `#card-${x.id}`, tag: x.id, isQuote: true }))
+    ].filter(x => !query || x.label.toLowerCase().includes(query));
+
+    $("#cmdkList").innerHTML = items.slice(0, 14).map((it, i) => `
+      <button class="modal-item" data-jump="${it.target}" data-q="${it.isQuote ? '1' : '0'}">
+        <span>${it.label}</span>
+        <span class="kbd">${it.tag}</span>
+      </button>
+    `).join("");
+
+    document.querySelectorAll("[data-jump]").forEach(b => {
+      b.addEventListener("click", () => {
+        if (b.dataset.q === "1") {
+          activeCat = "all"; searchQuery = ""; $("#searchInput").value = "";
+          renderFilterTabs(); renderQuotes();
+        }
+        $("#cmdkModal").classList.remove("open");
+        const el = document.querySelector(b.dataset.jump);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+  };
+
+  const renderAll = () => {
+    renderSeriesHub();
+    renderLens();
+    renderPipeline();
+    renderStack();
+    renderAuditAndTelemetry();
+    renderFilterTabs();
+    renderQuotes();
+    renderTrapsAndSources();
+    drawChart();
+  };
+
+  // Event wiring
+  $("#sidebarToggle").addEventListener("click", () => {
+    $("#appShell").classList.toggle("sidebar-collapsed");
+    setTimeout(drawChart, 60);
+  });
+  $("#langZh").addEventListener("click", () => { lang = "zh"; applyLang(); });
+  $("#langEn").addEventListener("click", () => { lang = "en"; applyLang(); });
+  const toggleTheme = () => { theme = theme === "light" ? "dark" : "light"; applyTheme(); };
+  $("#themeToggle").addEventListener("click", toggleTheme);
+  $("#sideThemeBtn").addEventListener("click", toggleTheme);
+
+  document.querySelectorAll(".lens-tab").forEach(b => {
+    b.addEventListener("click", () => { activeLens = Number(b.dataset.lens); renderLens(); });
+  });
+
+  $("#copyBlueprintBtn").addEventListener("click", () => {
+    const p = PIPELINE[activePipe];
+    const txt = `${lang === "zh" ? p.title_zh : p.title_en}\n${lang === "zh" ? p.body_zh : p.body_en}`;
+    copyText(txt, lang === "zh" ? "已复制当前阶段蓝图" : "Blueprint copied");
+  });
+
+  $("#chartTab0").addEventListener("click", () => {
+    chartTab = 0; $("#chartTab0").classList.add("active"); $("#chartTab1").classList.remove("active"); drawChart();
+  });
+  $("#chartTab1").addEventListener("click", () => {
+    chartTab = 1; $("#chartTab1").classList.add("active"); $("#chartTab0").classList.remove("active"); drawChart();
+  });
+
+  $("#resetAuditBtn").addEventListener("click", () => {
+    auditState = AUDITS.reduce((acc, a) => (acc[a.id] = a.on, acc), {});
+    LS.set("lilu_vol15_audit", auditState);
+    renderAuditAndTelemetry();
+    drawChart();
+    showToast(lang === "zh" ? "已重置默认审计状态" : "Audit reset");
+  });
+
+  $("#viewCardsBtn").addEventListener("click", () => {
+    viewMode = "cards"; $("#viewCardsBtn").classList.add("active"); $("#viewTableBtn").classList.remove("active"); renderQuotes();
+  });
+  $("#viewTableBtn").addEventListener("click", () => {
+    viewMode = "table"; $("#viewTableBtn").classList.add("active"); $("#viewCardsBtn").classList.remove("active"); renderQuotes();
+  });
+
+  $("#searchInput").addEventListener("input", (e) => { searchQuery = e.target.value; renderQuotes(); });
+
+  $("#copySavedBtn").addEventListener("click", () => {
+    const saved = QUOTES.filter(x => savedIds.has(x.id));
+    if (!saved.length) { showToast(lang === "zh" ? "尚未收藏任何条目" : "No saved entries yet"); return; }
+    const txt = saved.map(x => `[${x.id}] ${lang === "zh" ? x.title_zh : x.title_en}\n${lang === "zh" ? x.body_zh : x.body_en}\nSource: ${x.url}`).join("\n\n");
+    copyText(txt, lang === "zh" ? `已复制 ${saved.length} 条收藏` : `Copied ${saved.length} saved entries`);
+  });
+
+  $("#printBtn").addEventListener("click", () => window.print());
+  $("#exportHtmlBtn").addEventListener("click", () => {
+    const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = "li_lu_quotes_vol15.html";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(lang === "zh" ? "已触发卷十五 HTML 下载" : "Vol. 15 HTML exported");
+  });
+
+  const openCmdk = () => { $("#cmdkModal").classList.add("open"); $("#cmdkInput").value = ""; renderCmdk(""); setTimeout(() => $("#cmdkInput").focus(), 30); };
+  $("#cmdkBtn").addEventListener("click", openCmdk);
+  $("#cmdkModal").addEventListener("click", (e) => { if (e.target.id === "cmdkModal") $("#cmdkModal").classList.remove("open"); });
+  $("#cmdkInput").addEventListener("input", (e) => renderCmdk(e.target.value));
+  document.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openCmdk(); }
+    if (e.key === "Escape") $("#cmdkModal").classList.remove("open");
+  });
+
+  // Scroll-spy
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        document.querySelectorAll(".toc-link").forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${en.target.id}`));
+      }
+    });
+  }, { rootMargin: "-25% 0px -65% 0px" });
+  ["l0", "l1", "l2", "l3", "l4", "l5"].forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
+
+  window.addEventListener("resize", drawChart);
+  setupCanvasHover();
+  applyTheme();
+  applyLang();
+})();
+</script>
+</body>
+</html>

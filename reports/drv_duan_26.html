@@ -1,0 +1,1785 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>段永平论“差异化、护城河与持续高毛利”：英伟达 74.9% 毛利率背后的商业逻辑 · 交互式对话分析</title>
+<style>
+  :root {
+    --mui-bg: #F8FAFC;
+    --mui-surface: #FFFFFF;
+    --mui-surface-2: #F1F5F9;
+    --mui-surface-hover: #E2E8F0;
+    --mui-border: #E2E8F0;
+    --mui-border-strong: #CBD5E1;
+    --mui-text: #0F172A;
+    --mui-text-sec: #475569;
+    --mui-text-muted: #64748B;
+    --mui-primary: #0073E6;
+    --mui-primary-dark: #0059B2;
+    --mui-primary-lighter: #0284C7;
+    --mui-primary-soft: rgba(0, 115, 230, 0.08);
+    --mui-primary-border: rgba(0, 115, 230, 0.25);
+    --mui-emerald: #059669;
+    --mui-emerald-soft: rgba(5, 150, 105, 0.09);
+    --mui-amber: #D97706;
+    --mui-amber-soft: rgba(217, 119, 6, 0.10);
+    --mui-violet: #7C3AED;
+    --mui-violet-soft: rgba(124, 58, 237, 0.09);
+    --mui-crimson: #DC2626;
+    --mui-crimson-soft: rgba(220, 38, 38, 0.09);
+    --mui-appbar-bg: rgba(255, 255, 255, 0.86);
+    --mui-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --mui-shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --mui-radius: 14px;
+    --mui-radius-sm: 9px;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+  [data-theme="dark"] {
+    --mui-bg: #090D16;
+    --mui-surface: #0F172A;
+    --mui-surface-2: #162033;
+    --mui-surface-hover: #1E293B;
+    --mui-border: #1E293B;
+    --mui-border-strong: #334155;
+    --mui-text: #F1F5F9;
+    --mui-text-sec: #94A3B8;
+    --mui-text-muted: #64748B;
+    --mui-primary: #38BDF8;
+    --mui-primary-dark: #0EA5E9;
+    --mui-primary-lighter: #7DD3FC;
+    --mui-primary-soft: rgba(56, 189, 248, 0.12);
+    --mui-primary-border: rgba(56, 189, 248, 0.30);
+    --mui-emerald: #34D399;
+    --mui-emerald-soft: rgba(52, 211, 153, 0.12);
+    --mui-amber: #FBBF24;
+    --mui-amber-soft: rgba(251, 191, 36, 0.12);
+    --mui-violet: #A78BFA;
+    --mui-violet-soft: rgba(167, 139, 250, 0.14);
+    --mui-crimson: #F87171;
+    --mui-crimson-soft: rgba(248, 113, 113, 0.12);
+    --mui-appbar-bg: rgba(9, 13, 22, 0.85);
+    --mui-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --mui-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--mui-bg);
+    color: var(--mui-text);
+    line-height: 1.65;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: var(--font-mono); }
+  a { color: var(--mui-primary); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* AppBar */
+  .appbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: 60px;
+    background: var(--mui-appbar-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--mui-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    gap: 12px;
+  }
+  .appbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .sidebar-toggle {
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--mui-border);
+    background: var(--mui-surface);
+    color: var(--mui-text);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .sidebar-toggle:hover { background: var(--mui-surface-2); }
+  .brand-badge {
+    background: linear-gradient(135deg, #0073E6, #0284C7);
+    color: #fff;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    padding: 5px 9px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .brand-crumb {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--mui-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-crumb span.sep { color: var(--mui-text-muted); margin: 0 6px; font-weight: 400; }
+  .mui-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    border: 1px solid var(--mui-border);
+    background: var(--mui-surface-2);
+    color: var(--mui-text-sec);
+  }
+  .appbar-left .mui-chip { white-space: nowrap; flex-shrink: 0; }
+  .mui-chip.emerald { background: var(--mui-emerald-soft); color: var(--mui-emerald); border-color: rgba(5,150,105,0.28); }
+  .mui-chip.primary { background: var(--mui-primary-soft); color: var(--mui-primary); border-color: var(--mui-primary-border); }
+  .mui-chip.amber { background: var(--mui-amber-soft); color: var(--mui-amber); border-color: rgba(217,119,6,0.28); }
+  .mui-chip.violet { background: var(--mui-violet-soft); color: var(--mui-violet); border-color: rgba(124,58,237,0.28); }
+  .mui-chip.crimson { background: var(--mui-crimson-soft); color: var(--mui-crimson); border-color: rgba(220,38,38,0.28); }
+
+  .appbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .search-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 11px;
+    border-radius: 9px;
+    border: 1px solid var(--mui-border);
+    background: var(--mui-surface);
+    color: var(--mui-text-muted);
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  .search-trigger:hover { border-color: var(--mui-primary-border); color: var(--mui-text); }
+  .kbd {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: var(--mui-surface-2);
+    border: 1px solid var(--mui-border);
+    color: var(--mui-text-sec);
+  }
+  .seg-btn {
+    display: inline-flex;
+    border: 1px solid var(--mui-border);
+    border-radius: 9px;
+    overflow: hidden;
+    background: var(--mui-surface);
+  }
+  .seg-btn button {
+    border: 0;
+    background: transparent;
+    color: var(--mui-text-sec);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  .seg-btn button.active {
+    background: var(--mui-primary-soft);
+    color: var(--mui-primary);
+  }
+  .icon-btn {
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--mui-border);
+    background: var(--mui-surface);
+    color: var(--mui-text);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .icon-btn:hover { background: var(--mui-surface-2); }
+
+  /* Layout Shell */
+  .shell {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 20px 18px 60px;
+    display: grid;
+    grid-template-columns: 268px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+  }
+  .shell.sidebar-collapsed {
+    grid-template-columns: 0 minmax(0, 1fr);
+    gap: 0;
+  }
+  .shell.sidebar-collapsed .left-rail {
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+  }
+
+  /* Left Rail */
+  .left-rail {
+    position: sticky;
+    top: 76px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: opacity 0.2s ease;
+  }
+  .card {
+    background: var(--mui-surface);
+    border: 1px solid var(--mui-border);
+    border-radius: var(--mui-radius);
+    box-shadow: var(--mui-shadow-sm);
+    padding: 18px;
+  }
+  .rail-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    margin: 8px 0 6px;
+    color: var(--mui-text);
+  }
+  .rail-desc {
+    font-size: 12.5px;
+    color: var(--mui-text-sec);
+    margin: 0 0 12px;
+    line-height: 1.55;
+  }
+  .mini-kv {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+    padding: 5px 0;
+    border-top: 1px dashed var(--mui-border);
+  }
+  .mini-kv:first-of-type { border-top: 0; }
+  .mini-kv .k { color: var(--mui-text-muted); }
+  .mini-kv .v { font-weight: 700; color: var(--mui-text); text-align: right; }
+
+  .toc-head {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mui-text-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .toc-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--mui-text-sec);
+    transition: background 0.15s, color 0.15s;
+  }
+  .toc-item:hover { background: var(--mui-surface-2); color: var(--mui-text); text-decoration: none; }
+  .toc-item.active { background: var(--mui-primary-soft); color: var(--mui-primary); }
+  .toc-tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    background: var(--mui-surface-2);
+    color: var(--mui-text-sec);
+  }
+  .toc-item.active .toc-tag { background: var(--mui-primary); color: #fff; }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .tool-btn {
+    border: 1px solid var(--mui-border);
+    background: var(--mui-surface-2);
+    color: var(--mui-text);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+  }
+  .tool-btn:hover { border-color: var(--mui-primary-border); color: var(--mui-primary); }
+  .tool-btn.active { background: var(--mui-primary-soft); border-color: var(--mui-primary); color: var(--mui-primary); }
+
+  /* Main Content */
+  .main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  /* Hero Grid (M0 + Right Telemetry) */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+    gap: 18px;
+    align-items: stretch;
+  }
+  .hero-card {
+    border-top: 3px solid var(--mui-emerald);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+  .hero-h1 {
+    font-size: 25px;
+    line-height: 1.32;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.015em;
+  }
+  .hero-h1 .hl-blue { color: var(--mui-primary); }
+  .hero-h1 .hl-green { color: var(--mui-emerald); }
+
+  .quote-box {
+    background: var(--mui-surface-2);
+    border: 1px solid var(--mui-border);
+    border-left: 4px solid var(--mui-primary);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .quote-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--mui-text-muted);
+    margin-bottom: 8px;
+  }
+  .quote-author { font-weight: 700; color: var(--mui-primary); }
+  .quote-orig {
+    font-size: 12.5px;
+    color: var(--mui-text-sec);
+    background: var(--mui-surface);
+    border: 1px solid var(--mui-border);
+    border-radius: 8px;
+    padding: 8px 11px;
+    margin-bottom: 10px;
+  }
+  .quote-main {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--mui-text);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .src-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--mui-primary-soft);
+    color: var(--mui-primary);
+    border: 1px solid var(--mui-primary-border);
+    white-space: nowrap;
+  }
+  .src-pill:hover { text-decoration: none; filter: brightness(0.95); }
+
+  /* Lens Switcher */
+  .lens-wrap {
+    border: 1px solid var(--mui-border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: var(--mui-surface);
+  }
+  .lens-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .lens-tab {
+    border: 1px solid var(--mui-border);
+    background: var(--mui-surface-2);
+    color: var(--mui-text-sec);
+    border-radius: 8px;
+    padding: 6px 11px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .lens-tab.active {
+    background: var(--mui-primary-soft);
+    border-color: var(--mui-primary);
+    color: var(--mui-primary);
+  }
+  .lens-panel {
+    font-size: 13.5px;
+    color: var(--mui-text);
+    background: var(--mui-primary-soft);
+    border: 1px dashed var(--mui-primary-border);
+    border-radius: 9px;
+    padding: 11px 13px;
+    line-height: 1.6;
+  }
+
+  /* Right Telemetry Card */
+  .bm-telemetry-ledger {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+  .bm-tel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .bm-tel-title {
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .pulse-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--mui-emerald);
+    box-shadow: 0 0 0 4px var(--mui-emerald-soft);
+  }
+  .bm-telemetry-rows {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    gap: 12px;
+  }
+  .bm-tel-item {
+    background: var(--mui-surface-2);
+    border: 1px solid var(--mui-border);
+    border-radius: 11px;
+    padding: 12px;
+  }
+  .bm-tel-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .bm-tel-lbl { font-size: 12.5px; font-weight: 700; color: var(--mui-text); }
+  .bm-tel-val { font-size: 13px; font-weight: 800; white-space: nowrap; flex-shrink: 0; }
+  .bm-tel-bar-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--mui-border);
+    overflow: hidden;
+    display: flex;
+    margin-bottom: 7px;
+  }
+  .bm-tel-bar-fill { height: 100%; border-radius: 999px; }
+  .bm-tel-sub {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--mui-text-muted);
+  }
+
+  /* Section Headers */
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sec-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--mui-primary);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .sec-title {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 2px 0 0;
+  }
+
+  /* M1 Pipeline */
+  .pipe-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .pipe-node {
+    border: 1px solid var(--mui-border);
+    background: var(--mui-surface-2);
+    border-radius: 12px;
+    padding: 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .pipe-node:hover { border-color: var(--mui-primary-border); transform: translateY(-1px); }
+  .pipe-node.active {
+    background: var(--mui-primary-soft);
+    border-color: var(--mui-primary);
+    box-shadow: 0 0 0 2px var(--mui-primary-soft);
+  }
+  .pipe-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--mui-primary);
+  }
+  .pipe-name { font-size: 13.5px; font-weight: 800; margin: 4px 0 3px; color: var(--mui-text); }
+  .pipe-sub { font-size: 11.5px; color: var(--mui-text-sec); line-height: 1.4; }
+  .pipe-detail {
+    background: var(--mui-surface-2);
+    border: 1px solid var(--mui-border);
+    border-radius: 12px;
+    padding: 15px 16px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px;
+  }
+  .pipe-detail h4 { margin: 0 0 6px; font-size: 15px; color: var(--mui-primary); }
+  .pipe-detail p { margin: 0; font-size: 13.5px; color: var(--mui-text); }
+  .pipe-case {
+    background: var(--mui-surface);
+    border: 1px solid var(--mui-border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 12.5px;
+    color: var(--mui-text-sec);
+  }
+
+  /* Charts */
+  .chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .chart-box {
+    background: var(--mui-surface-2);
+    border: 1px solid var(--mui-border);
+    border-radius: 12px;
+    padding: 14px;
+    position: relative;
+  }
+  .chart-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .chart-title { font-size: 13.5px; font-weight: 800; }
+  .chart-canvas-wrap {
+    position: relative;
+    width: 100%;
+    height: 270px;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+  .chart-tip {
+    position: absolute;
+    pointer-events: none;
+    background: var(--mui-surface);
+    border: 1px solid var(--mui-primary-border);
+    box-shadow: var(--mui-shadow-md);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 12px;
+    color: var(--mui-text);
+    opacity: 0;
+    transition: opacity 0.12s;
+    z-index: 10;
+    white-space: nowrap;
+  }
+
+  /* M3 3-column Contrast */
+  .contrast-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .contrast-card {
+    border: 1px solid var(--mui-border);
+    border-radius: 12px;
+    padding: 15px;
+    background: var(--mui-surface-2);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .contrast-card.good { border-top: 3px solid var(--mui-emerald); }
+  .contrast-card.warn { border-top: 3px solid var(--mui-amber); }
+  .contrast-card.bad { border-top: 3px solid var(--mui-crimson); }
+  .contrast-card h4 { margin: 0; font-size: 15px; font-weight: 800; }
+  .contrast-list { margin: 0; padding-left: 18px; font-size: 13px; color: var(--mui-text-sec); display: flex; flex-direction: column; gap: 6px; }
+
+  /* M4 Simulator */
+  .sim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .slider-row {
+    background: var(--mui-surface-2);
+    border: 1px solid var(--mui-border);
+    border-radius: 10px;
+    padding: 11px 13px;
+  }
+  .slider-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .slider-top .val { font-family: var(--font-mono); color: var(--mui-primary); }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--mui-primary);
+    cursor: pointer;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .kpi-box {
+    background: var(--mui-surface-2);
+    border: 1px solid var(--mui-border);
+    border-radius: 10px;
+    padding: 11px 12px;
+  }
+  .kpi-lbl { font-size: 11.5px; color: var(--mui-text-muted); }
+  .kpi-num { font-size: 19px; font-weight: 800; font-family: var(--font-mono); margin-top: 3px; }
+  .preset-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+  }
+  .preset-btn {
+    border: 1px solid var(--mui-border);
+    background: var(--mui-surface);
+    color: var(--mui-text-sec);
+    border-radius: 7px;
+    padding: 5px 9px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .preset-btn:hover { border-color: var(--mui-primary); color: var(--mui-primary); }
+
+  /* M5 Table & Checklist */
+  .tbl-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 10px 11px;
+    border-bottom: 1px solid var(--mui-border);
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mui-text-muted);
+    background: var(--mui-surface-2);
+    white-space: nowrap;
+  }
+  tr:hover td { background: var(--mui-primary-soft); }
+
+  .check-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    border: 1px solid var(--mui-border);
+    background: var(--mui-surface-2);
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .check-item input { margin-top: 3px; accent-color: var(--mui-emerald); }
+  .check-item.done { border-color: rgba(5,150,105,0.35); background: var(--mui-emerald-soft); }
+  .check-progress {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mui-emerald);
+  }
+
+  /* Quick Jump Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 10vh;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    width: min(520px, 92vw);
+    background: var(--mui-surface);
+    border: 1px solid var(--mui-border-strong);
+    border-radius: 14px;
+    box-shadow: var(--mui-shadow-md);
+    overflow: hidden;
+  }
+  .modal-input {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid var(--mui-border);
+    background: transparent;
+    color: var(--mui-text);
+    font-size: 14.5px;
+    padding: 14px 16px;
+    outline: none;
+  }
+  .modal-list { max-height: 300px; overflow-y: auto; padding: 8px; }
+  .modal-opt {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    cursor: pointer;
+    color: var(--mui-text);
+  }
+  .modal-opt:hover { background: var(--mui-primary-soft); color: var(--mui-primary); }
+
+  .footer-note {
+    font-size: 12px;
+    color: var(--mui-text-muted);
+    text-align: center;
+    padding-top: 6px;
+  }
+
+  @media (max-width: 1120px) {
+    .shell { grid-template-columns: 1fr; }
+    .left-rail { position: static; }
+    .hero-grid, .chart-grid, .sim-grid, .pipe-detail { grid-template-columns: 1fr; }
+    .pipe-grid { grid-template-columns: repeat(2, 1fr); }
+    .contrast-grid { grid-template-columns: 1fr; }
+    .check-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .appbar, .left-rail, .modal-backdrop { display: none !important; }
+    .shell { grid-template-columns: 1fr !important; padding: 0; }
+    .card { break-inside: avoid; box-shadow: none; }
+  }
+</style>
+  <link rel="stylesheet" href="../assets/site-header.css" />
+  <link rel="stylesheet" href="../assets/report-sidebar.css" />
+  <script src="../assets/reports-catalog.js"></script>
+</head>
+<body>
+
+<header id="anan-site-header" class="anan-sh mui-appbar" data-page-type="report"></header>
+  <script src="../assets/site-header.js"></script>
+
+<div class="shell" id="appShell">
+  <aside id="muiSidebar" class="mui-sidebar" aria-label="研究章节目录与站点导航">
+      <div class="sidebar-card">
+        <div class="sidebar-brand-top">
+          <span class="mui-chip mui-chip-primary mono">MOAT · GROSS MARGIN</span>
+        </div>
+        <div class="sidebar-title">高毛利为什么是护城河体温计？</div>
+        
+      </div>
+
+      <nav class="sidebar-card" aria-label="站点导航与章节目录">
+        <div class="co-side-nav" id="companySubfolderHub" data-series-rendered="zh|duan-xueqiu" data-default-cap="当前激活：段永平论“差异化、护城河与持续高毛利”：英伟达 74.9% 毛利率背后的商业逻辑 · 交互式对话分析（知名投资人 · 财报分析 · 商业模式）。"><div class="co-series-head"><span class="co-series-title">段永平 · 雪球分享</span><span class="co-series-pill">12/12 ALL LIVE</span></div><div class="co-series-tabs" role="tablist"><button type="button" class="co-series-tab" data-series-tab="duan-quotes">经典语录 <span class="co-tab-cnt">37</span></button><button type="button" class="co-series-tab is-active" data-series-tab="duan-xueqiu">雪球分享 <span class="co-tab-cnt">12</span></button></div><div class="co-series-grid"><a class="co-series-num" href="./drv_duan_23.html" title="段永平“企业价值买断法”测算美股贵不贵（2026.11） | 价值投资观测站" data-cap="当前激活：段永平“企业价值买断法”测算美股贵不贵（2026.11） | 价值投资观测站（知名投资人）。">01</a><a class="co-series-num" href="./drv_duan_24.html" title="段永平“卖土豆”寓言：好企业文化能改变商业模式吗？| 价值投资深度拆解" data-cap="当前激活：段永平“卖土豆”寓言：好企业文化能改变商业模式吗？| 价值投资深度拆解（知名投资人 · 企业文化 · 商业模式）。">02</a><a class="co-series-num" href="./drv_duan_25.html" title="段永平论“不便宜的好公司”：苹果 10x 到 40x PE 与再平衡哲学 | 对话深度拆解" data-cap="当前激活：段永平论“不便宜的好公司”：苹果 10x 到 40x PE 与再平衡哲学 | 对话深度拆解（知名投资人）。">03</a><a class="co-series-num is-active" href="#" title="段永平论“差异化、护城河与持续高毛利”：英伟达 74.9% 毛利率背后的商业逻辑 · 交互式对话分析" data-cap="当前激活：段永平论“差异化、护城河与持续高毛利”：英伟达 74.9% 毛利率背后的商业逻辑 · 交互式对话分析（知名投资人 · 财报分析 · 商业模式）。" aria-current="page">04</a><a class="co-series-num" href="./drv_duan_27.html" title="段永平论“烟蒂股与 50% 执念”：为什么一旦这么问，大概率掉进价值陷阱？ · 交互式对话分析" data-cap="当前激活：段永平论“烟蒂股与 50% 执念”：为什么一旦这么问，大概率掉进价值陷阱？ · 交互式对话分析（知名投资人）。">05</a><a class="co-series-num" href="./drv_duan_28.html" title="段永平论“美光与海力士 3–5x PE”：如果 10 天赚回投入，为什么不呢？ · 交互式对话分析" data-cap="当前激活：段永平论“美光与海力士 3–5x PE”：如果 10 天赚回投入，为什么不呢？ · 交互式对话分析（知名投资人）。">06</a><a class="co-series-num" href="./drv_duan_29.html" title="段永平论字节跳动“好公司未必上市”与 $6,000 亿估值 | 对话深度拆解" data-cap="当前激活：段永平论字节跳动“好公司未必上市”与 $6,000 亿估值 | 对话深度拆解（知名投资人 · 财报分析）。">07</a><a class="co-series-num" href="./drv_duan_30.html" title="段永平论泡泡玛特多 SKU 与控量防风险 | 潮玩 vs 消费电子供应链深度拆解" data-cap="当前激活：段永平论泡泡玛特多 SKU 与控量防风险 | 潮玩 vs 消费电子供应链深度拆解（知名投资人 · 产品与服务）。">08</a><a class="co-series-num" href="./drv_duan_31.html" title="段永平论腾讯必须自研大模型 vs 苹果合作逻辑 | AI 生态位博弈深度拆解" data-cap="当前激活：段永平论腾讯必须自研大模型 vs 苹果合作逻辑 | AI 生态位博弈深度拆解（知名投资人 · 商业模式）。">09</a><a class="co-series-num" href="./drv_duan_32.html" title="段永平论英伟达：需要好管理团队 vs AI 未来十年成长 | 对话深度拆解" data-cap="当前激活：段永平论英伟达：需要好管理团队 vs AI 未来十年成长 | 对话深度拆解（知名投资人 · 商业模式）。">10</a><a class="co-series-num" href="./drv_duan_33.html" title="段永平 32 家投资公司深度研报中枢（苹果·茅台·腾讯·泡泡玛特·伯克希尔·拼多多·英伟达·网易等）" data-cap="当前激活：段永平 32 家投资公司深度研报中枢（苹果·茅台·腾讯·泡泡玛特·伯克希尔·拼多多·英伟达·网易等）（知名投资人）。">11</a><a class="co-series-num" href="./drv_duan_34.html" title="段永平 (H&amp;H International Investment) 2026Q3 持仓全景深度研报" data-cap="当前激活：段永平 (H&amp;H International Investment) 2026Q3 持仓全景深度研报（知名投资人 · 财报分析）。">12</a></div><div class="co-series-caption" id="co-series-cap">当前激活：段永平论“差异化、护城河与持续高毛利”：英伟达 74.9% 毛利率背后的商业逻辑 · 交互式对话分析（知名投资人 · 财报分析 · 商业模式）。</div><div class="co-series-foot"><a href="../index.html" class="co-series-link">← 首页</a><a href="../google-executives.html?company=duan" class="co-series-link">全部 49 份目录 →</a></div></div>
+
+        <div class="nav-divider"></div>
+
+        <div class="nav-section-label">核心研究章节 (01 – 06)</div>
+        <ul class="mui-nav-list" id="tocNavList">
+          <li><a href="#m0" class="mui-nav-link active" data-sec="m0"><span class="nav-idx mono">M0</span><span data-i18n-zh="雪球原帖与三层定义" data-i18n-en="Original Post &amp; Core Logic">雪球原帖与三层定义</span></a></li>
+          <li><a href="#m1" class="mui-nav-link" data-sec="m1"><span class="nav-idx mono">M1</span><span data-i18n-zh="五阶差异化传导链" data-i18n-en="5-Stage Moat Pipeline">五阶差异化传导链</span></a></li>
+          <li><a href="#m2" class="mui-nav-link" data-sec="m2"><span class="nav-idx mono">M2</span><span data-i18n-zh="10年毛利曲线与阶梯" data-i18n-en="10Y GM Curve &amp; Ladder">10年毛利曲线与阶梯</span></a></li>
+          <li><a href="#m3" class="mui-nav-link" data-sec="m3"><span class="nav-idx mono">M3</span><span data-i18n-zh="英伟达案例与反例拆解" data-i18n-en="NVIDIA vs Counterexamples">英伟达案例与反例拆解</span></a></li>
+          <li><a href="#m4" class="mui-nav-link" data-sec="m4"><span class="nav-idx mono">M4</span><span data-i18n-zh="护城河毛利定价模拟器" data-i18n-en="Moat Pricing Simulator">护城河毛利定价模拟器</span></a></li>
+          <li><a href="#m5" class="mui-nav-link" data-sec="m5"><span class="nav-idx mono">M5</span><span data-i18n-zh="跨行业对照与排雷清单" data-i18n-en="Benchmark &amp; Checklist">跨行业对照与排雷清单</span></a></li>
+        </ul>
+      </nav>
+      <div style="display:none;" aria-hidden="true"><button type="button" id="btnDark"></button><button type="button" id="btnExport"></button><button type="button" id="btnLight"></button><button type="button" id="btnPrint"></button><button type="button" id="btnQuickJump"></button><button type="button" id="btnSidebar"></button><button type="button" id="btnTheme"></button><button type="button" id="langEn"></button><button type="button" id="langZh"></button></div>
+    </aside>
+
+  <main class="main-col">
+    <!-- M0: Hero + Telemetry -->
+    <section id="m0" class="hero-grid">
+      <div class="card hero-card">
+        <div class="hero-badges">
+          <span class="mui-chip amber" data-i18n-zh="核心命题：真差异化 ≠ 标新立异，持续高毛利 = 护城河结果" data-i18n-en="Core Thesis: True Differentiation ≠ Novelty; Persistent High GM = Moat Proof">核心命题：真差异化 ≠ 标新立异，持续高毛利 = 护城河结果</span>
+          <span class="mui-chip primary">NVDA Q3 FY27 · $115.8B</span>
+          <span class="mui-chip emerald">TTM GM 74.92% (+11.6pp vs 10Y)</span>
+        </div>
+
+        <h1 class="hero-h1" data-i18n-zh='为什么段永平说<span class="hl-blue">“别人满足不了的用户需求”</span>才是差异化，<span class="hl-green">而持续高毛利公司大概率有强护城河？</span>' data-i18n-en='Why Duan Says <span class="hl-blue">Unmet Core User Needs</span> Define Differentiation, and <span class="hl-green">Persistent High Gross Margin Proves a Moat</span>'>为什么段永平说<span class="hl-blue">“别人满足不了的用户需求”</span>才是差异化，<span class="hl-green">而持续高毛利公司大概率有强护城河？</span></h1>
+
+        <div class="quote-box">
+          <div class="quote-meta">
+            <div><span class="quote-author">大道无形我有型（段永平）</span> · 2026-11-07 12:56 · 雪球十年知己</div>
+            <a class="src-pill" href="https://www.ayaseeri.com/chayihua" target="_blank" rel="noopener">段永平原典 ↗</a>
+          </div>
+          <div class="quote-orig" data-i18n-zh="<strong>网友原文：</strong>看了您的发言，关于商业模式我的理解简单说是：1.好的商业模式就是“人无我有”；2.差异化就是找到“人无我有”那一面当然是消费者认可的接受的" data-i18n-en="<strong>Original Post:</strong> My simple take on business models: 1. A great business model is having what others don't; 2. Differentiation is finding that unique side accepted by consumers."><strong>网友原文：</strong>看了您的发言，关于商业模式我的理解简单说是：1.好的商业模式就是“人无我有”；2.差异化就是找到“人无我有”那一面当然是消费者认可的接受的</div>
+          <p class="quote-main">“关键在于用户非常需要而别人满足不了的需求才是差异化，能长期维持这种差异化的能力就是护城河。英伟达就是个例子。所有持续毛利高的公司大概率都是有很强的护城河的。”</p>
+        </div>
+
+        <p style="margin:0;font-size:14px;color:var(--mui-text-sec);" data-i18n-zh='网友把差异化理解为“人无我有”，段永平一针见血地补上了两个决定生死的前置词：<strong>“用户非常需要”</strong>与<strong>“别人满足不了”</strong>。早在 2011 年他就指出“大部分所谓差异化本身就是渣渣”，2025 年浙大演讲再次强调差异化本质就是满足用户需求 <a class="src-pill" href="https://www.ayaseeri.com/chayihua" target="_blank" rel="noopener">历史语录 ↗</a>。截至 2026 年 Q3 FY27，英伟达单季营收达 <strong>$115.8B</strong>、毛利率仍稳居 <strong>74.9%</strong> <a class="src-pill" href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/" target="_blank" rel="noopener">NVIDIA IR ↗</a>，正是最直观的“长期差异化 → 护城河 → 持续高毛利”教科书样本。' data-i18n-en='While the commenter framed differentiation as mere uniqueness, Duan added two decisive qualifiers: <strong>deeply needed by users</strong> and <strong>unmet by competitors</strong>. In Q3 FY27, NVIDIA delivered <strong>$115.8B</strong> revenue at a <strong>74.9%</strong> gross margin <a class="src-pill" href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/" target="_blank" rel="noopener">NVIDIA IR ↗</a>, illustrating how durable differentiation translates directly into sustained gross margin power.'>网友把差异化理解为“人无我有”，段永平一针见血地补上了两个决定生死的前置词：<strong>“用户非常需要”</strong>与<strong>“别人满足不了”</strong>。早在 2011 年他就指出“大部分所谓差异化本身就是渣渣”，2025 年浙大演讲再次强调差异化本质就是满足用户需求 <a class="src-pill" href="https://www.ayaseeri.com/chayihua" target="_blank" rel="noopener">历史语录 ↗</a>。截至 2026 年 Q3 FY27，英伟达单季营收达 <strong>$115.8B</strong>、毛利率仍稳居 <strong>74.9%</strong> <a class="src-pill" href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/" target="_blank" rel="noopener">NVIDIA IR ↗</a>，正是最直观的“长期差异化 → 护城河 → 持续高毛利”教科书样本。</p>
+
+        <div class="lens-wrap">
+          <div style="font-size:12px;color:var(--mui-text-muted);margin-bottom:7px;font-weight:700;" data-i18n-zh="切换对话解码透镜：" data-i18n-en="Switch Analytical Lens:">切换对话解码透镜：</div>
+          <div class="lens-tabs" id="lensTabs">
+            <button class="lens-tab active" data-lens="0" data-i18n-zh="① 真差异化 vs 伪“人无我有”" data-i18n-en="① True vs Fake Differentiation">① 真差异化 vs 伪“人无我有”</button>
+            <button class="lens-tab" data-lens="1" data-i18n-zh="② 护城河 = 时间维度" data-i18n-en="② Moat = Time Dimension">② 护城河 = 时间维度</button>
+            <button class="lens-tab" data-lens="2" data-i18n-zh="③ 持续高毛利 = 财务验证" data-i18n-en="③ Persistent GM = Proof">③ 持续高毛利 = 财务验证</button>
+          </div>
+          <div class="lens-panel" id="lensPanel"></div>
+        </div>
+      </div>
+
+      <aside class="card bm-telemetry-ledger">
+        <div class="bm-tel-head">
+          <div class="bm-tel-title"><span class="pulse-dot"></span><span data-i18n-zh="2026 护城河毛利锚点" data-i18n-en="2026 Moat GM Telemetry">2026 护城河毛利锚点</span></div>
+          <a class="src-pill" href="https://www.macrotrends.net/stocks/charts/NVDA/nvidia/gross-margin" target="_blank" rel="noopener">Macrotrends ↗</a>
+        </div>
+
+        <div class="bm-telemetry-rows">
+          <div class="bm-tel-item">
+            <div class="bm-tel-top">
+              <span class="bm-tel-lbl" data-i18n-zh="英伟达毛利跃迁（10Y均值 vs 2026）" data-i18n-en="NVDA GM Shift (10Y Avg vs 2026)">英伟达毛利跃迁（10Y均值 vs 2026）</span>
+              <span class="bm-tel-val mono" style="color:var(--mui-emerald);">63.3% → 74.9%</span>
+            </div>
+            <div class="bm-tel-bar-track">
+              <div class="bm-tel-bar-fill" style="width:74.9%;background:linear-gradient(90deg,#059669,#10B981);"></div>
+            </div>
+            <div class="bm-tel-sub mono">
+              <span>Q3 FY27: 74.9% ($115.8B)</span>
+              <span>+11.6pp vs 10Y Avg</span>
+            </div>
+          </div>
+
+          <div class="bm-tel-item">
+            <div class="bm-tel-top">
+              <span class="bm-tel-lbl" data-i18n-zh="芯片三强毛利鸿沟（NVDA/AMD/INTC）" data-i18n-en="Chip Trio GM Spread">芯片三强毛利鸿沟（NVDA/AMD/INTC）</span>
+              <span class="bm-tel-val mono" style="color:var(--mui-primary);">74.9 / 53.7 / 39.9%</span>
+            </div>
+            <div class="bm-tel-bar-track">
+              <div style="width:45%;background:#059669;"></div>
+              <div style="width:32%;background:#0073E6;"></div>
+              <div style="width:23%;background:#DC2626;"></div>
+            </div>
+            <div class="bm-tel-sub mono">
+              <span>AMD +12.7pp vs 10Y</span>
+              <span>INTC -11.7pp vs 10Y</span>
+            </div>
+          </div>
+
+          <div class="bm-tel-item">
+            <div class="bm-tel-top">
+              <span class="bm-tel-lbl" data-i18n-zh="跨行业持续高毛利标杆" data-i18n-en="Cross-Sector High GM Peers">跨行业持续高毛利标杆</span>
+              <span class="bm-tel-val mono" style="color:var(--mui-violet);">91.2% / 67.7% / 65.9%</span>
+            </div>
+            <div class="bm-tel-bar-track">
+              <div style="width:91.2%;background:linear-gradient(90deg,#7C3AED,#0073E6);"></div>
+            </div>
+            <div class="bm-tel-sub mono">
+              <span>茅台 91.23% · 微软 67.66%</span>
+              <span>台积电 65.87%</span>
+            </div>
+          </div>
+
+          <div class="bm-tel-item">
+            <div class="bm-tel-top">
+              <span class="bm-tel-lbl" data-i18n-zh="护城河判别式（段永平 2011–2026）" data-i18n-en="Duan's Moat Formula">护城河判别式（段永平 2011–2026）</span>
+              <span class="bm-tel-val mono" style="color:var(--mui-amber);">刚需 × 不可替代</span>
+            </div>
+            <div class="bm-tel-bar-track">
+              <div class="bm-tel-bar-fill" style="width:88%;background:linear-gradient(90deg,#D97706,#F59E0B);"></div>
+            </div>
+            <div class="bm-tel-sub mono">
+              <span data-i18n-zh="缺“持续”=周期暴利" data-i18n-en="No persistence = cyclical">缺“持续”=周期暴利</span>
+              <span data-i18n-zh="缺“刚需”=自嗨噱头" data-i18n-en="No need = gimmick">缺“刚需”=自嗨噱头</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- M1: 5-Stage Pipeline -->
+    <section id="m1" class="card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">MODULE 01 · CAUSAL ARCHITECTURE</div>
+          <h2 class="sec-title" data-i18n-zh="五阶传导链：从“用户非常需要”到“持续高毛利”" data-i18n-en="5-Stage Pipeline: From Core User Need to Persistent High Gross Margin">五阶传导链：从“用户非常需要”到“持续高毛利”</h2>
+        </div>
+        <span class="mui-chip primary" data-i18n-zh="点击任意节点展开商业拆解" data-i18n-en="Click any node to inspect">点击任意节点展开商业拆解</span>
+      </div>
+
+      <div class="pipe-grid" id="pipeGrid"></div>
+      <div class="pipe-detail" id="pipeDetail"></div>
+    </section>
+
+    <!-- M2: Charts -->
+    <section id="m2" class="card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">MODULE 02 · EMPIRICAL TELEMETRY</div>
+          <h2 class="sec-title" data-i18n-zh="英伟达 10 年毛利率曲线 & 跨行业护城河阶梯图" data-i18n-en="NVIDIA 10-Year Gross Margin Trajectory & Cross-Sector Moat Ladder">英伟达 10 年毛利率曲线 & 跨行业护城河阶梯图</h2>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <a class="src-pill" href="https://www.macrotrends.net/stocks/charts/NVDA/nvidia/gross-margin" target="_blank" rel="noopener">NVDA GM ↗</a>
+          <a class="src-pill" href="https://www.macrotrends.net/stocks/charts/TSM/taiwan-semiconductor-manufacturing/gross-margin" target="_blank" rel="noopener">TSM GM ↗</a>
+          <a class="src-pill" href="https://www.macrotrends.net/stocks/charts/INTC/intel/gross-margin" target="_blank" rel="noopener">INTC GM ↗</a>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-box">
+          <div class="chart-head">
+            <span class="chart-title" data-i18n-zh="英伟达 2016–2026 TTM 毛利率 vs 10年均值 (63.34%)" data-i18n-en="NVIDIA 2016–2026 TTM Gross Margin vs 10Y Avg (63.34%)">英伟达 2016–2026 TTM 毛利率 vs 10年均值 (63.34%)</span>
+            <span class="mui-chip emerald mono">74.92%</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chartNvda"></canvas>
+            <div class="chart-tip" id="tipNvda"></div>
+          </div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-head">
+            <span class="chart-title" data-i18n-zh="跨行业代表公司毛利率阶梯（2025/2026 实测）" data-i18n-en="Cross-Industry Gross Margin Ladder (2025/2026 Actuals)">跨行业代表公司毛利率阶梯（2025/2026 实测）</span>
+            <span class="mui-chip primary mono">91.2% → 39.9%</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="chartPeers"></canvas>
+            <div class="chart-tip" id="tipPeers"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- M3: Contrast -->
+    <section id="m3" class="card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">MODULE 03 · CASE & COUNTEREXAMPLE</div>
+          <h2 class="sec-title" data-i18n-zh="为什么英伟达是典范？三类“差异化”的生死分水岭" data-i18n-en="Why NVIDIA Exemplifies It: Three Tiers of Differentiation">为什么英伟达是典范？三类“差异化”的生死分水岭</h2>
+        </div>
+        <a class="src-pill" href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/" target="_blank" rel="noopener">Q3 FY27 财报 ↗</a>
+      </div>
+
+      <div class="contrast-grid">
+        <div class="contrast-card good">
+          <span class="mui-chip emerald" data-i18n-zh="真差异化 + 宽护城河" data-i18n-en="True Differentiation + Wide Moat">真差异化 + 宽护城河</span>
+          <h4 data-i18n-zh="英伟达：全栈算力垄断（GM 74.9%）" data-i18n-en="NVIDIA: Full-Stack AI Compute (74.9% GM)">英伟达：全栈算力垄断（GM 74.9%）</h4>
+          <ul class="contrast-list">
+            <li data-i18n-zh="<strong>用户非常需要：</strong>全球云巨头与 AI 实验室对大规模训练/推理算力存在生存级刚需，单季营收冲至 $115.8B。"><strong>用户非常需要：</strong>全球云巨头与 AI 实验室对大规模训练/推理算力存在生存级刚需，单季营收冲至 $115.8B。</li>
+            <li data-i18n-zh="<strong>别人满足不了：</strong>并非只卖一颗 GPU，而是 CUDA 软件栈 + NVLink 互联 + 整机柜系统的协同交付。"><strong>别人满足不了：</strong>并非只卖一颗 GPU，而是 CUDA 软件栈 + NVLink 互联 + 整机柜系统的协同交付。</li>
+            <li data-i18n-zh="<strong>持续性验证：</strong>毛利率从 2016 年 57.8% 抬升至 2026 年 74.9%，连续多年站稳 70%+ 高位。"><strong>持续性验证：</strong>毛利率从 2016 年 57.8% 抬升至 2026 年 74.9%，连续多年站稳 70%+ 高位。</li>
+          </ul>
+        </div>
+
+        <div class="contrast-card warn">
+          <span class="mui-chip amber" data-i18n-zh="护城河侵蚀警示" data-i18n-en="Moat Erosion Warning">护城河侵蚀警示</span>
+          <h4 data-i18n-zh="英特尔：昔日霸主的毛利滑坡（GM 39.9%）" data-i18n-en="Intel: Erosion of Legacy Moat (39.9% GM)">英特尔：昔日霸主的毛利滑坡（GM 39.9%）</h4>
+          <ul class="contrast-list">
+            <li data-i18n-zh="<strong>曾经也有护城河：</strong>过去 10 年平均毛利率达 51.58%，x86 架构曾长期享有绝对定价权。"><strong>曾经也有护城河：</strong>过去 10 年平均毛利率达 51.58%，x86 架构曾长期享有绝对定价权。</li>
+            <li data-i18n-zh="<strong>差异化被追平：</strong>先进制程落后于台积电（65.9% GM），数据中心份额被 AMD（53.7% GM）与 AI GPU 挤压。"><strong>差异化被追平：</strong>先进制程落后于台积电（65.9% GM），数据中心份额被 AMD（53.7% GM）与 AI GPU 挤压。</li>
+            <li data-i18n-zh="<strong>财务直观反映：</strong>2026 Q3 TTM 毛利率跌至 39.9%，低于 10 年均值 11.7 个百分点，印证护城河并非永恒。"><strong>财务直观反映：</strong>2026 Q3 TTM 毛利率跌至 39.9%，低于 10 年均值 11.7 个百分点，印证护城河并非永恒。</li>
+          </ul>
+        </div>
+
+        <div class="contrast-card bad">
+          <span class="mui-chip crimson" data-i18n-zh="伪“人无我有”陷阱" data-i18n-en="Superficial Uniqueness Trap">伪“人无我有”陷阱</span>
+          <h4 data-i18n-zh="自嗨型功能 & 航空式同质化红海" data-i18n-en="Gimmick Features & Commodity Red Ocean">自嗨型功能 & 航空式同质化红海</h4>
+          <ul class="contrast-list">
+            <li data-i18n-zh="<strong>无刚需的独特：</strong>段永平直言“大部分所谓差异化本身就是渣渣”——只追求外观或噱头不同，用户并不愿付溢价。"><strong>无刚需的独特：</strong>段永平直言“大部分所谓差异化本身就是渣渣”——只追求外观或噱头不同，用户并不愿付溢价。</li>
+            <li data-i18n-zh="<strong>极易被抄袭的独特：</strong>短期“人无我有”若 3–6 个月就能被同行复制，就不构成护城河，最终滑向价格战。"><strong>极易被抄袭的独特：</strong>短期“人无我有”若 3–6 个月就能被同行复制，就不构成护城河，最终滑向价格战。</li>
+            <li data-i18n-zh="<strong>段氏经典反例：</strong>“A 到 B 航线你卖 100 块我也只能卖 100 块”，无差异化行业只能靠低成本苦撑，长期靠不住。"><strong>段氏经典反例：</strong>“A 到 B 航线你卖 100 块我也只能卖 100 块”，无差异化行业只能靠低成本苦撑，长期靠不住。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- M4: Interactive Simulator -->
+    <section id="m4" class="card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">MODULE 04 · INTERACTIVE SIMULATOR</div>
+          <h2 class="sec-title" data-i18n-zh="护城河定价权 × 10 年毛利率维持模拟器" data-i18n-en="Moat Pricing Power × 10-Year Gross Margin Durability Simulator">护城河定价权 × 10 年毛利率维持模拟器</h2>
+        </div>
+        <div class="preset-bar">
+          <button class="preset-btn" data-preset="nvda" data-i18n-zh="预设：英伟达" data-i18n-en="Preset: NVIDIA">预设：英伟达</button>
+          <button class="preset-btn" data-preset="moutai" data-i18n-zh="预设：贵州茅台" data-i18n-en="Preset: Moutai">预设：贵州茅台</button>
+          <button class="preset-btn" data-preset="intel" data-i18n-zh="预设：护城河衰减" data-i18n-en="Preset: Eroding Moat">预设：护城河衰减</button>
+          <button class="preset-btn" data-preset="gimmick" data-i18n-zh="预设：伪差异化" data-i18n-en="Preset: Fake Diff">预设：伪差异化</button>
+        </div>
+      </div>
+
+      <div class="sim-grid">
+        <div class="slider-group">
+          <div class="slider-row">
+            <div class="slider-top">
+              <span data-i18n-zh="① 用户需求刚性度（是否“非常需要”）" data-i18n-en="① User Need Intensity">① 用户需求刚性度（是否“非常需要”）</span>
+              <span class="val" id="valNeed">9 / 10</span>
+            </div>
+            <input type="range" id="slNeed" min="1" max="10" step="1" value="9" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-top">
+              <span data-i18n-zh="② 竞品追平所需年限（“别人满足不了”的时长）" data-i18n-en="② Competitor Catch-Up Years">② 竞品追平所需年限（“别人满足不了”的时长）</span>
+              <span class="val" id="valLag">7 年</span>
+            </div>
+            <input type="range" id="slLag" min="1" max="10" step="1" value="7" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-top">
+              <span data-i18n-zh="③ 生态与品牌转换成本（CUDA / 心智锁定）" data-i18n-en="③ Ecosystem / Brand Switching Cost">③ 生态与品牌转换成本（CUDA / 心智锁定）</span>
+              <span class="val" id="valSwitch">9 / 10</span>
+            </div>
+            <input type="range" id="slSwitch" min="1" max="10" step="1" value="9" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-top">
+              <span data-i18n-zh="④ 行业无差异化基准毛利率" data-i18n-en="④ Commodity Baseline Gross Margin">④ 行业无差异化基准毛利率</span>
+              <span class="val" id="valBase">35%</span>
+            </div>
+            <input type="range" id="slBase" min="15" max="55" step="1" value="35" />
+          </div>
+        </div>
+
+        <div>
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <div class="kpi-lbl" data-i18n-zh="第 10 年稳态毛利率" data-i18n-en="Year-10 Steady GM">第 10 年稳态毛利率</div>
+              <div class="kpi-num" id="kpiGm10" style="color:var(--mui-emerald);">73.4%</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-lbl" data-i18n-zh="护城河定价溢价" data-i18n-en="Moat GM Premium">护城河定价溢价</div>
+              <div class="kpi-num" id="kpiPrem" style="color:var(--mui-primary);">+38.4pp</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-lbl" data-i18n-zh="商业模式评级" data-i18n-en="Moat Verdict">商业模式评级</div>
+              <div class="kpi-num" id="kpiTier" style="font-size:15px;color:var(--mui-violet);">宽护城河</div>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <div class="chart-head">
+              <span class="chart-title" data-i18n-zh="10 年毛利率推演：有护城河维持 vs 无护城河价格战衰减" data-i18n-en="10Y GM Trajectory: Moat Retention vs Price-War Decay">10 年毛利率推演：有护城河维持 vs 无护城河价格战衰减</span>
+            </div>
+            <div class="chart-canvas-wrap" style="height:220px;">
+              <canvas id="chartSim"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- M5: Table & Checklist -->
+    <section id="m5" class="card">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">MODULE 05 · BENCHMARK & DUE DILIGENCE</div>
+          <h2 class="sec-title" data-i18n-zh="跨行业高毛利护城河对照表 & 6 项“假高毛利”排雷清单" data-i18n-en="Cross-Industry Moat Table & 6-Point False High-GM Checklist">跨行业高毛利护城河对照表 & 6 项“假高毛利”排雷清单</h2>
+        </div>
+        <span class="check-progress" id="checkProg">已完成 0 / 6</span>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n-zh="公司" data-i18n-en="Company">公司</th>
+              <th data-i18n-zh="最新毛利率 / 盈利指标" data-i18n-en="Latest Gross Margin">最新毛利率 / 盈利指标</th>
+              <th data-i18n-zh="用户刚需与不可替代性" data-i18n-en="Unmet User Need">用户刚需与不可替代性</th>
+              <th data-i18n-zh="护城河来源" data-i18n-en="Moat Source">护城河来源</th>
+              <th data-i18n-zh="数据来源" data-i18n-en="Source">数据来源</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>贵州茅台</strong> <span class="mono" style="color:var(--mui-text-muted);">600519</span></td>
+              <td class="mono" style="color:var(--mui-emerald);font-weight:700;">91.23% (FY25)</td>
+              <td>高端商务与社交硬通货，消费者认准唯一品牌心智</td>
+              <td>不可复制的产区工艺 + 百年品牌垄断</td>
+              <td><a href="http://www.news.cn/enterprise/20260418/b3b6931edc7d48fab67ca5716eceb6be/c.html" target="_blank" rel="noopener">新华网 ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>英伟达</strong> <span class="mono" style="color:var(--mui-text-muted);">NVDA</span></td>
+              <td class="mono" style="color:var(--mui-emerald);font-weight:700;">74.92% (TTM Oct'26)</td>
+              <td>AI 大模型训练与推理的算力底座，单季营收 $115.8B</td>
+              <td>CUDA 生态锁定 + 芯片/互联/系统全栈领先</td>
+              <td><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/" target="_blank" rel="noopener">NVIDIA IR ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>微软</strong> <span class="mono" style="color:var(--mui-text-muted);">MSFT</span></td>
+              <td class="mono" style="color:var(--mui-emerald);font-weight:700;">67.66% (TTM Sep'26)</td>
+              <td>企业级操作系统、办公套件与 Azure 云深度嵌入工作流</td>
+              <td>极高企业迁移成本 + 订阅制复利</td>
+              <td><a href="https://www.macrotrends.net/stocks/charts/MSFT/microsoft/gross-margin" target="_blank" rel="noopener">Macrotrends ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>台积电</strong> <span class="mono" style="color:var(--mui-text-muted);">TSM</span></td>
+              <td class="mono" style="color:var(--mui-primary);font-weight:700;">65.87% (TTM Sep'26)</td>
+              <td>全球最先进制程与 CoWoS 封装唯一高良率量产厂</td>
+              <td>制程良率学习曲线 + 巨额资本壁垒</td>
+              <td><a href="https://www.macrotrends.net/stocks/charts/TSM/taiwan-semiconductor-manufacturing/gross-margin" target="_blank" rel="noopener">Macrotrends ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>Visa</strong> <span class="mono" style="color:var(--mui-text-muted);">V</span></td>
+              <td class="mono" style="color:var(--mui-emerald);font-weight:700;">营业利润率 61.24%</td>
+              <td>全球跨境与卡组织支付清算网络，净利率 51.2%</td>
+              <td>双边网络效应 + 全球商户与发卡行标准</td>
+              <td><a href="https://www.macrotrends.net/stocks/charts/V/visa/operating-margin" target="_blank" rel="noopener">Macrotrends ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>苹果</strong> <span class="mono" style="color:var(--mui-text-muted);">AAPL</span></td>
+              <td class="mono" style="color:var(--mui-primary);font-weight:700;">综合 48.8%（服务 76.2%）</td>
+              <td>软硬一体闭环体验，用户留存与高毛利服务持续变现</td>
+              <td>iOS 生态锁定 + 品牌溢价 + 供应链掌控</td>
+              <td><span class="mui-chip">FY26 10-K</span></td>
+            </tr>
+            <tr>
+              <td><strong>AMD</strong> <span class="mono" style="color:var(--mui-text-muted);">AMD</span></td>
+              <td class="mono" style="color:var(--mui-amber);font-weight:700;">53.72% (TTM Sep'26)</td>
+              <td>数据中心 CPU 与 AI GPU 核心第二供应商（较 10Y 均值 +12.7pp）</td>
+              <td>架构迭代追赶 + 客户去单一化需求</td>
+              <td><a href="https://www.macrotrends.net/stocks/charts/AMD/amd/gross-margin" target="_blank" rel="noopener">Macrotrends ↗</a></td>
+            </tr>
+            <tr>
+              <td><strong>英特尔</strong> <span class="mono" style="color:var(--mui-text-muted);">INTC</span></td>
+              <td class="mono" style="color:var(--mui-crimson);font-weight:700;">39.90% (TTM Sep'26)</td>
+              <td>传统 x86 优势被侵蚀，毛利低于 10Y 均值 11.7pp</td>
+              <td>警示样本：差异化丧失后毛利快速均值回归</td>
+              <td><a href="https://www.macrotrends.net/stocks/charts/INTC/intel/gross-margin" target="_blank" rel="noopener">Macrotrends ↗</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:18px;font-size:13.5px;font-weight:800;" data-i18n-zh="段永平视角：6 项“持续高毛利”真伪排雷清单（自动保存进度）" data-i18n-en="6-Point Checklist to Separate True Moat from False High Margins">段永平视角：6 项“持续高毛利”真伪排雷清单（自动保存进度）</div>
+      <div class="check-grid" id="checkGrid"></div>
+    </section>
+
+    <div class="footer-note" data-i18n-zh="注：所有财务数据均来自 2025–2026 年公开财报与 Macrotrends / 官方 IR 披露，仅供商业模式研究参考，不构成投资建议。" data-i18n-en="Note: All financial figures are sourced from 2025–2026 public filings, NVIDIA IR, and Macrotrends for educational analysis only.">注：所有财务数据均来自 2025–2026 年公开财报与 Macrotrends / 官方 IR 披露，仅供商业模式研究参考，不构成投资建议。</div>
+  </main>
+</div>
+
+<!-- Quick Jump Modal -->
+<div class="modal-backdrop" id="jumpModal">
+  <div class="modal-box">
+    <input class="modal-input" id="jumpInput" placeholder="输入模块名称或关键词（如 M0 / 英伟达 / 模拟器）..." />
+    <div class="modal-list" id="jumpList"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const LENS_DATA = {
+    zh: [
+      '<strong>真差异化 ≠ 标新立异：</strong>网友说“人无我有”，但很多公司造出的是用户并不在乎的伪独特。段永平强调两个交集：<strong>① 用户非常需要</strong>（刚性痛点、愿付溢价）+ <strong>② 别人满足不了</strong>（供给稀缺）。缺前者叫自嗨，缺后者叫价格战。',
+      '<strong>护城河是差异化的“时间维度”：</strong>一次性的产品爆款或技术领先只是短暂差异化；只有靠生态（CUDA）、品牌心智（茅台）、转换成本（微软/苹果）或良率壁垒（台积电）把差异化<strong>长期维持 5–10 年以上</strong>，才叫护城河。',
+      '<strong>持续高毛利是护城河的“结果而非原因”：</strong>短期缺货或周期景气也能带来 1–2 年高毛利，唯有<strong>穿越周期的持续高毛利</strong>（“持续”二字是灵魂），才大概率证明企业拥有竞品无法攻破的定价权。'
+    ],
+    en: [
+      '<strong>True Differentiation ≠ Mere Novelty:</strong> Uniqueness only counts at the intersection of <strong>deep user need</strong> and <strong>competitor inability to match</strong>. Without real demand it is a gimmick; without scarcity it ends in a price war.',
+      '<strong>Moat Is the Time Dimension of Differentiation:</strong> A one-off hit product is temporary. Sustaining that gap for 5–10+ years via ecosystems (CUDA), brand trust (Moutai), switching costs (MSFT/AAPL), or process yields (TSMC) is the moat.',
+      '<strong>Persistent High Gross Margin Is the Thermometer:</strong> Short-term shortages create cyclical margin spikes; only <strong>multi-year sustained high gross margin</strong> proves durable pricing power.'
+    ]
+  };
+
+  const PIPELINE = [
+    {
+      num: '01',
+      zh: { name: '痛点真需求', sub: '用户非常需要', title: '起点：用户“非常需要”而非“可有可无”', desc: '差异化必须建立在高频、刚性或高价值痛点上。如果消费者对这项“人无我有”的功能漠不关心，再独特的创新也无法转化为定价权。', kase: '<strong>正例：</strong>AI 大模型训练对算力与能效的刚性需求；<strong>反例：</strong>手机行业大量炫技却少人使用的边缘硬件噱头。' },
+      en: { name: 'Core Need', sub: 'Deeply needed', title: 'Origin: Deeply Needed, Not Nice-to-Have', desc: 'Differentiation must solve an urgent, high-value problem. Uniqueness that users do not care enough to pay for yields zero pricing power.', kase: '<strong>Example:</strong> Mission-critical AI compute for hyperscalers vs. gimmicky hardware features consumers ignore.' }
+    },
+    {
+      num: '02',
+      zh: { name: '别人满足不了', sub: '供给稀缺性', title: '核心：竞品在体验、性能或成本上无法替代', desc: '哪怕需求很真实，如果五家竞争对手都能提供 95% 相似的替代品（如段永平举过的航空公司 A 到 B 航线），利润就会被迅速拉平。', kase: '<strong>英伟达例证：</strong>不仅是芯片算力领先，更是 CUDA + NVLink + 软件库让客户找不到等价替代方案。' },
+      en: { name: 'Unmet by Rivals', sub: 'Supply scarcity', title: 'Core: Competitors Cannot Match It', desc: 'Even with real demand, if multiple rivals offer 95% identical substitutes (like airlines on the same route), margins collapse.', kase: '<strong>NVIDIA Case:</strong> CUDA + NVLink + rack-scale delivery leave few equivalent turnkey substitutes.' }
+    },
+    {
+      num: '03',
+      zh: { name: '长期维持能力', sub: '这就是护城河', title: '护城河：把领先优势拉长到 5–10 年以上', desc: '短期领先不等于护城河。能长期维持差异化的底层机制通常是：开发者生态锁定、企业级转换成本、不可复制的工艺良率或百年品牌心智。', kase: '<strong>对比：</strong>台积电靠 20 年制程良率积累维持 65.9% 毛利；英特尔制程失守后毛利跌至 39.9%。' },
+      en: { name: 'Durability', sub: 'The real moat', title: 'Moat: Sustaining the Gap for 5–10+ Years', desc: 'Short-term leads fade. True durability comes from developer lock-in, switching costs, yield learning curves, or iconic brand trust.', kase: '<strong>Contrast:</strong> TSMC sustains 65.9% GM via leading-edge yields; Intel slipped to 39.9% as process lead eroded.' }
+    },
+    {
+      num: '04',
+      zh: { name: '持续高毛利', sub: '财务体温计', title: '验证：毛利率是护城河最诚实的财务投影', desc: '因为用户别无选择且离不开你，你不需要靠降价换销量。段永平特意加上“持续”和“大概率”，排除了周期暴利与特殊会计口径干扰。', kase: '<strong>数据锚点：</strong>英伟达 TTM 毛利率 74.92%、微软 67.66%、茅台 91.23%，皆穿越多轮经济周期。' },
+      en: { name: 'High Gross Margin', sub: 'Financial proof', title: 'Proof: Sustained High GM Reflects Pricing Power', desc: 'When customers cannot leave, you never need price wars. The word "persistent" filters out one-off cyclical spikes.', kase: '<strong>Anchors:</strong> NVDA 74.92%, MSFT 67.66%, Moutai 91.23% sustained across cycles.' }
+    },
+    {
+      num: '05',
+      zh: { name: '复利与防侵蚀', sub: '研发再投入闭环', title: '终局：高毛利反哺研发，筑高下一代护城河', desc: '高毛利带来充沛自由现金流，让龙头能用远超对手的研发投入（或品牌维护）拉开代差；但一旦文化懈怠或错失范式转移，毛利下滑会第一时间报警。', kase: '<strong>观察指标：</strong>紧盯毛利率是否跌破自身 5–10 年中枢，这是护城河松动最早的预警信号。' },
+      en: { name: 'Compounding', sub: 'R&D flywheel', title: 'Endgame: Margins Fund the Next-Gen Moat', desc: 'High margins generate cash to out-invest rivals, widening the lead—while a structural drop below 5–10Y GM averages is the earliest erosion alarm.', kase: '<strong>Watch Metric:</strong> Track structural gross margin breaks below 5–10Y historical bands.' }
+    }
+  ];
+
+  const CHECKLIST = [
+    { id: 'c1', zh: '【持续性检验】高毛利是否连续维持 5 年以上，而非仅靠 1–2 年行业缺货或涨价周期？', en: '[Persistence] Has high gross margin held for 5+ years rather than a 1–2 year shortage spike?' },
+    { id: 'c2', zh: '【刚需检验】如果提价 10% 或取消补贴，核心客户是否依然愿意留存并复购？', en: '[Need] Would core customers still stay and repurchase after a 10% price hike?' },
+    { id: 'c3', zh: '【费用率排雷】高毛利是否被同样畸高的销售/营销费用吃光（净利率与自由现金流极低）？', en: '[OpEx Trap] Is high GM eaten up by bloated marketing/sales expenses with weak FCF?' },
+    { id: 'c4', zh: '【替代品检验】竞品投入同等资金后，能否在 2 年内复制出 90% 相似的产品体验？', en: '[Substitutes] Can well-funded rivals replicate 90% of the experience within 2 years?' },
+    { id: 'c5', zh: '【转换成本】客户切换竞品是否面临生态迁移、数据重构或信任风险等高昂隐性成本？', en: '[Switching Cost] Do customers face high ecosystem, workflow, or trust costs to switch?' },
+    { id: 'c6', zh: '【中枢预警】最新季度毛利率是否稳居 10 年均值之上，未出现连续 4 个季度趋势性滑坡？', en: '[Trend] Is latest GM above its 10-year average without a 4-quarter structural slide?' }
+  ];
+
+  let curLang = 'zh';
+  let curLens = 0;
+  let curPipe = 0;
+
+  function applyLang(lang) {
+    curLang = lang;
+    document.documentElement.setAttribute('data-lang', lang);
+    document.getElementById('langZh').classList.toggle('active', lang === 'zh');
+    document.getElementById('langEn').classList.toggle('active', lang === 'en');
+    document.querySelectorAll('[data-i18n-zh]').forEach(el => {
+      const val = el.getAttribute(lang === 'zh' ? 'data-i18n-zh' : 'data-i18n-en');
+      if (val !== null) el.innerHTML = val;
+    });
+    renderLens();
+    renderPipeline();
+    renderChecklist();
+    updateSim();
+    drawAllCharts();
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('btnLight').classList.toggle('active', theme === 'light');
+    document.getElementById('btnDark').classList.toggle('active', theme === 'dark');
+    drawAllCharts();
+  }
+
+  function renderLens() {
+    document.getElementById('lensPanel').innerHTML = LENS_DATA[curLang][curLens];
+    document.querySelectorAll('.lens-tab').forEach(btn => {
+      btn.classList.toggle('active', Number(btn.dataset.lens) === curLens);
+    });
+  }
+
+  function renderPipeline() {
+    const grid = document.getElementById('pipeGrid');
+    grid.innerHTML = PIPELINE.map((p, i) => {
+      const d = p[curLang];
+      return `<button class="pipe-node ${i===curPipe?'active':''}" data-idx="${i}">
+        <div class="pipe-num">STEP ${p.num}</div>
+        <div class="pipe-name">${d.name}</div>
+        <div class="pipe-sub">${d.sub}</div>
+      </button>`;
+    }).join('');
+    grid.querySelectorAll('.pipe-node').forEach(btn => {
+      btn.addEventListener('click', () => { curPipe = Number(btn.dataset.idx); renderPipeline(); });
+    });
+    const active = PIPELINE[curPipe][curLang];
+    document.getElementById('pipeDetail').innerHTML = `
+      <div><h4>${active.title}</h4><p>${active.desc}</p></div>
+      <div class="pipe-case">${active.kase}</div>
+    `;
+  }
+
+  // Checklist with localStorage
+  const LS_KEY = 'duan_nvda_moat_checks_v1';
+  let checkedMap = {};
+  try { checkedMap = JSON.parse(localStorage.getItem(LS_KEY) || '{}'); } catch(e) {}
+
+  function renderChecklist() {
+    const wrap = document.getElementById('checkGrid');
+    wrap.innerHTML = CHECKLIST.map(item => {
+      const done = !!checkedMap[item.id];
+      return `<label class="check-item ${done?'done':''}">
+        <input type="checkbox" data-id="${item.id}" ${done?'checked':''} />
+        <span>${item[curLang]}</span>
+      </label>`;
+    }).join('');
+    wrap.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      cb.addEventListener('change', () => {
+        checkedMap[cb.dataset.id] = cb.checked;
+        try { localStorage.setItem(LS_KEY, JSON.stringify(checkedMap)); } catch(e) {}
+        renderChecklist();
+      });
+    });
+    const cnt = CHECKLIST.filter(i => checkedMap[i.id]).length;
+    document.getElementById('checkProg').textContent = curLang === 'zh' ? `已完成 ${cnt} / ${CHECKLIST.length}` : `Completed ${cnt} / ${CHECKLIST.length}`;
+  }
+
+  // Charts helper
+  function getColors() {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    return {
+      text: dark ? '#CBD5E1' : '#334155',
+      muted: dark ? '#64748B' : '#94A3B8',
+      grid: dark ? 'rgba(148,163,184,0.14)' : 'rgba(15,23,42,0.08)',
+      primary: dark ? '#38BDF8' : '#0073E6',
+      emerald: dark ? '#34D399' : '#059669',
+      amber: dark ? '#FBBF24' : '#D97706',
+      crimson: dark ? '#F87171' : '#DC2626',
+      violet: dark ? '#A78BFA' : '#7C3AED'
+    };
+  }
+
+  const NVDA_SERIES = [
+    { yr: '2016', gm: 57.84 },
+    { yr: '2017', gm: 59.31 },
+    { yr: '2018', gm: 62.51 },
+    { yr: '2019', gm: 59.49 },
+    { yr: '2020', gm: 62.62 },
+    { yr: '2021', gm: 64.40 },
+    { yr: '2022', gm: 57.84 },
+    { yr: '2023', gm: 69.85 },
+    { yr: '2024', gm: 75.86 },
+    { yr: '2025', gm: 70.05 },
+    { yr: '2026', gm: 74.92 }
+  ];
+  let nvdaPts = [];
+
+  function drawNvdaChart() {
+    const canvas = document.getElementById('chartNvda');
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    const W = rect.width, H = rect.height;
+    const c = getColors();
+    const pad = { l: 44, r: 18, t: 18, b: 30 };
+    const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+    const minY = 50, maxY = 80;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = '11px ui-monospace, Menlo, monospace';
+    for (let y = 50; y <= 80; y += 5) {
+      const py = pad.t + ch - ((y - minY) / (maxY - minY)) * ch;
+      ctx.strokeStyle = c.grid;
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(W - pad.r, py); ctx.stroke();
+      ctx.fillStyle = c.muted;
+      ctx.textAlign = 'right';
+      ctx.fillText(y + '%', pad.l - 7, py + 4);
+    }
+
+    // 10Y avg dashed line (63.34%)
+    const avgY = pad.t + ch - ((63.34 - minY) / (maxY - minY)) * ch;
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = c.amber;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(pad.l, avgY); ctx.lineTo(W - pad.r, avgY); ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = c.amber;
+    ctx.textAlign = 'left';
+    ctx.fillText('10Y Avg 63.34%', pad.l + 6, avgY - 6);
+
+    nvdaPts = NVDA_SERIES.map((d, i) => ({
+      x: pad.l + (i / (NVDA_SERIES.length - 1)) * cw,
+      y: pad.t + ch - ((d.gm - minY) / (maxY - minY)) * ch,
+      ...d
+    }));
+
+    // Gradient area
+    const grad = ctx.createLinearGradient(0, pad.t, 0, H - pad.b);
+    grad.addColorStop(0, 'rgba(5,150,105,0.26)');
+    grad.addColorStop(1, 'rgba(5,150,105,0.0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(nvdaPts[0].x, H - pad.b);
+    nvdaPts.forEach(p => ctx.lineTo(p.x, p.y));
+    ctx.lineTo(nvdaPts[nvdaPts.length - 1].x, H - pad.b);
+    ctx.closePath();
+    ctx.fill();
+
+    // Line
+    ctx.strokeStyle = c.emerald;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    nvdaPts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+    ctx.stroke();
+
+    // Points & X labels
+    nvdaPts.forEach((p, i) => {
+      ctx.fillStyle = c.emerald;
+      ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill();
+      if (i % 2 === 0 || i === nvdaPts.length - 1) {
+        ctx.fillStyle = c.muted;
+        ctx.textAlign = 'center';
+        ctx.fillText(p.yr, p.x, H - 10);
+      }
+    });
+  }
+
+  const PEER_DATA = [
+    { zh: '贵州茅台', en: 'Moutai', val: 91.23, type: 'good' },
+    { zh: '苹果服务', en: 'AAPL Svc', val: 76.20, type: 'good' },
+    { zh: '英伟达', en: 'NVIDIA', val: 74.92, type: 'good' },
+    { zh: '微软', en: 'MSFT', val: 67.66, type: 'good' },
+    { zh: '台积电', en: 'TSMC', val: 65.87, type: 'mid' },
+    { zh: 'AMD', en: 'AMD', val: 53.72, type: 'warn' },
+    { zh: '苹果综合', en: 'AAPL All', val: 48.80, type: 'mid' },
+    { zh: '英特尔', en: 'Intel', val: 39.90, type: 'bad' }
+  ];
+  let peerBars = [];
+
+  function drawPeerChart() {
+    const canvas = document.getElementById('chartPeers');
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    const W = rect.width, H = rect.height;
+    const c = getColors();
+    const pad = { l: 74, r: 44, t: 10, b: 14 };
+    const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+    const rowH = ch / PEER_DATA.length;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = '12px -apple-system, BlinkMacSystemFont, sans-serif';
+    peerBars = [];
+
+    PEER_DATA.forEach((d, i) => {
+      const y = pad.t + i * rowH + rowH * 0.18;
+      const bh = rowH * 0.62;
+      const bw = (d.val / 100) * cw;
+      const color = d.type === 'good' ? c.emerald : d.type === 'mid' ? c.primary : d.type === 'warn' ? c.amber : c.crimson;
+
+      ctx.fillStyle = c.text;
+      ctx.textAlign = 'right';
+      ctx.fillText(d[curLang], pad.l - 8, y + bh * 0.72);
+
+      ctx.fillStyle = c.grid;
+      ctx.fillRect(pad.l, y, cw, bh);
+
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.roundRect(pad.l, y, bw, bh, 5);
+      ctx.fill();
+
+      ctx.fillStyle = c.text;
+      ctx.textAlign = 'left';
+      ctx.font = '700 11.5px ui-monospace, Menlo, monospace';
+      ctx.fillText(d.val.toFixed(1) + '%', pad.l + bw + 6, y + bh * 0.72);
+      ctx.font = '12px -apple-system, BlinkMacSystemFont, sans-serif';
+
+      peerBars.push({ x: pad.l, y, w: cw, h: bh, ...d });
+    });
+  }
+
+  // Simulator
+  function updateSim() {
+    const need = Number(document.getElementById('slNeed').value);
+    const lag = Number(document.getElementById('slLag').value);
+    const sw = Number(document.getElementById('slSwitch').value);
+    const base = Number(document.getElementById('slBase').value);
+
+    document.getElementById('valNeed').textContent = `${need} / 10`;
+    document.getElementById('valLag').textContent = curLang === 'zh' ? `${lag} 年` : `${lag} yrs`;
+    document.getElementById('valSwitch').textContent = `${sw} / 10`;
+    document.getElementById('valBase').textContent = `${base}%`;
+
+    // Moat strength score (0-100)
+    const moatScore = (need * 0.35 + lag * 0.35 + sw * 0.30) * 10;
+    const initPremium = (need / 10) * 32 + (sw / 10) * 12;
+    const initGm = Math.min(93, base + initPremium);
+
+    const moatSeries = [];
+    const noMoatSeries = [];
+    for (let t = 0; t <= 10; t++) {
+      // Retention factor depends on lag & switching cost
+      const decayRate = Math.max(0.008, (11 - lag) * 0.018 * (1 - sw / 14));
+      const gmMoat = base + initPremium * Math.exp(-decayRate * t * (t > lag ? 1.4 : 0.45));
+      const gmNoMoat = base + initPremium * Math.exp(-0.34 * t);
+      moatSeries.push(Math.min(93, gmMoat));
+      noMoatSeries.push(Math.max(base, gmNoMoat));
+    }
+
+    const gm10 = moatSeries[10];
+    const prem10 = gm10 - base;
+    document.getElementById('kpiGm10').textContent = gm10.toFixed(1) + '%';
+    document.getElementById('kpiPrem').textContent = '+' + prem10.toFixed(1) + 'pp';
+
+    let tierZh = '伪差异化红海', tierEn = 'Commodity Red Ocean', tierCol = 'var(--mui-crimson)';
+    if (moatScore >= 75 && prem10 >= 22) { tierZh = '宽护城河（强定价权）'; tierEn = 'Wide Moat'; tierCol = 'var(--mui-emerald)'; }
+    else if (moatScore >= 52 && prem10 >= 10) { tierZh = '窄护城河（阶段领先）'; tierEn = 'Narrow Moat'; tierCol = 'var(--mui-amber)'; }
+    const kpiTier = document.getElementById('kpiTier');
+    kpiTier.textContent = curLang === 'zh' ? tierZh : tierEn;
+    kpiTier.style.color = tierCol;
+
+    drawSimChart(moatSeries, noMoatSeries, base);
+  }
+
+  function drawSimChart(moatS, noMoatS, base) {
+    const canvas = document.getElementById('chartSim');
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(dpr, dpr);
+    const W = rect.width, H = rect.height;
+    const c = getColors();
+    const pad = { l: 42, r: 16, t: 22, b: 26 };
+    const cw = W - pad.l - pad.r, ch = H - pad.t - pad.b;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = '11px ui-monospace, Menlo, monospace';
+    for (let y = 20; y <= 90; y += 17.5) {
+      const py = pad.t + ch - ((y - 10) / 85) * ch;
+      ctx.strokeStyle = c.grid;
+      ctx.beginPath(); ctx.moveTo(pad.l, py); ctx.lineTo(W - pad.r, py); ctx.stroke();
+      ctx.fillStyle = c.muted;
+      ctx.textAlign = 'right';
+      ctx.fillText(Math.round(y) + '%', pad.l - 6, py + 4);
+    }
+
+    const toX = i => pad.l + (i / 10) * cw;
+    const toY = v => pad.t + ch - ((v - 10) / 85) * ch;
+
+    // Baseline
+    ctx.save();
+    ctx.setLineDash([4, 4]);
+    ctx.strokeStyle = c.muted;
+    ctx.beginPath(); ctx.moveTo(pad.l, toY(base)); ctx.lineTo(W - pad.r, toY(base)); ctx.stroke();
+    ctx.restore();
+
+    // No moat line
+    ctx.strokeStyle = c.crimson;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    noMoatS.forEach((v, i) => i === 0 ? ctx.moveTo(toX(i), toY(v)) : ctx.lineTo(toX(i), toY(v)));
+    ctx.stroke();
+
+    // Moat line
+    ctx.strokeStyle = c.emerald;
+    ctx.lineWidth = 2.8;
+    ctx.beginPath();
+    moatS.forEach((v, i) => i === 0 ? ctx.moveTo(toX(i), toY(v)) : ctx.lineTo(toX(i), toY(v)));
+    ctx.stroke();
+
+    // X ticks
+    for (let i = 0; i <= 10; i += 2) {
+      ctx.fillStyle = c.muted;
+      ctx.textAlign = 'center';
+      ctx.fillText('Y' + i, toX(i), H - 8);
+    }
+
+    // Legend
+    ctx.textAlign = 'left';
+    ctx.fillStyle = c.emerald;
+    ctx.fillText(curLang === 'zh' ? '● 护城河维持曲线' : '● Moat Retention', pad.l + 6, 14);
+    ctx.fillStyle = c.crimson;
+    ctx.fillText(curLang === 'zh' ? '● 无护城河价格战衰减' : '● Price-War Decay', pad.l + 130, 14);
+  }
+
+  function drawAllCharts() {
+    drawNvdaChart();
+    drawPeerChart();
+    updateSim();
+  }
+
+  // Hover tooltips
+  const cNvda = document.getElementById('chartNvda');
+  const tipNvda = document.getElementById('tipNvda');
+  cNvda.addEventListener('mousemove', e => {
+    const r = cNvda.getBoundingClientRect();
+    const mx = e.clientX - r.left;
+    let best = null, dist = 999;
+    nvdaPts.forEach(p => { const d = Math.abs(p.x - mx); if (d < dist) { dist = d; best = p; } });
+    if (best && dist < 35) {
+      tipNvda.style.opacity = '1';
+      tipNvda.style.left = Math.min(r.width - 135, Math.max(8, best.x - 50)) + 'px';
+      tipNvda.style.top = Math.max(8, best.y - 42) + 'px';
+      tipNvda.innerHTML = `<strong>${best.yr}</strong> · TTM GM <span class="mono" style="color:var(--mui-emerald);font-weight:800;">${best.gm.toFixed(2)}%</span>`;
+    } else { tipNvda.style.opacity = '0'; }
+  });
+  cNvda.addEventListener('mouseleave', () => tipNvda.style.opacity = '0');
+
+  const cPeers = document.getElementById('chartPeers');
+  const tipPeers = document.getElementById('tipPeers');
+  cPeers.addEventListener('mousemove', e => {
+    const r = cPeers.getBoundingClientRect();
+    const my = e.clientY - r.top;
+    const hit = peerBars.find(b => my >= b.y - 3 && my <= b.y + b.h + 3);
+    if (hit) {
+      tipPeers.style.opacity = '1';
+      tipPeers.style.left = Math.min(r.width - 150, Math.max(76, e.clientX - r.left + 10)) + 'px';
+      tipPeers.style.top = Math.max(8, hit.y - 6) + 'px';
+      tipPeers.innerHTML = `<strong>${hit[curLang]}</strong>: <span class="mono" style="font-weight:800;">${hit.val.toFixed(2)}%</span>`;
+    } else { tipPeers.style.opacity = '0'; }
+  });
+  cPeers.addEventListener('mouseleave', () => tipPeers.style.opacity = '0');
+
+  // Event bindings
+  document.getElementById('btnSidebar').addEventListener('click', () => {
+    document.getElementById('appShell').classList.toggle('sidebar-collapsed');
+    setTimeout(drawAllCharts, 220);
+  });
+  document.getElementById('langZh').addEventListener('click', () => applyLang('zh'));
+  document.getElementById('langEn').addEventListener('click', () => applyLang('en'));
+  document.getElementById('btnTheme').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    applyTheme(cur === 'light' ? 'dark' : 'light');
+  });
+  document.getElementById('btnLight').addEventListener('click', () => applyTheme('light'));
+  document.getElementById('btnDark').addEventListener('click', () => applyTheme('dark'));
+  document.getElementById('btnPrint').addEventListener('click', () => window.print());
+  document.getElementById('btnExport').addEventListener('click', () => {
+    const blob = new Blob(['<!doctype html>\n' + document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'DuanYongping_Differentiation_Moat_GrossMargin.html';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  });
+
+  document.querySelectorAll('.lens-tab').forEach(btn => {
+    btn.addEventListener('click', () => { curLens = Number(btn.dataset.lens); renderLens(); });
+  });
+  ['slNeed', 'slLag', 'slSwitch', 'slBase'].forEach(id => {
+    document.getElementById(id).addEventListener('input', updateSim);
+  });
+
+  const PRESETS = {
+    nvda: [9, 7, 9, 35],
+    moutai: [10, 10, 10, 50],
+    intel: [6, 2, 4, 35],
+    gimmick: [2, 1, 2, 30]
+  };
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = PRESETS[btn.dataset.preset];
+      document.getElementById('slNeed').value = p[0];
+      document.getElementById('slLag').value = p[1];
+      document.getElementById('slSwitch').value = p[2];
+      document.getElementById('slBase').value = p[3];
+      updateSim();
+    });
+  });
+
+  // Quick Jump Modal
+  const JUMP_ITEMS = [
+    { id: '#m0', label: 'M0 · 雪球原帖与三层定义 (Original Post)' },
+    { id: '#m1', label: 'M1 · 五阶差异化传导链 (5-Stage Pipeline)' },
+    { id: '#m2', label: 'M2 · 英伟达 10 年毛利曲线与阶梯 (GM Charts)' },
+    { id: '#m3', label: 'M3 · 英伟达 vs 英特尔与伪差异化 (Case Contrast)' },
+    { id: '#m4', label: 'M4 · 护城河毛利定价模拟器 (Simulator)' },
+    { id: '#m5', label: 'M5 · 跨行业对照表与排雷清单 (Table & Checklist)' }
+  ];
+  const modal = document.getElementById('jumpModal');
+  const jInput = document.getElementById('jumpInput');
+  const jList = document.getElementById('jumpList');
+  function renderJump(q) {
+    const filtered = JUMP_ITEMS.filter(x => x.label.toLowerCase().includes((q || '').toLowerCase()));
+    jList.innerHTML = filtered.map(x => `<div class="modal-opt" data-id="${x.id}"><span>${x.label}</span><span class="kbd">↵</span></div>`).join('');
+    jList.querySelectorAll('.modal-opt').forEach(o => {
+      o.addEventListener('click', () => {
+        modal.classList.remove('open');
+        document.querySelector(o.dataset.id).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  }
+  document.getElementById('btnQuickJump').addEventListener('click', () => {
+    modal.classList.add('open'); jInput.value = ''; renderJump(''); jInput.focus();
+  });
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  jInput.addEventListener('input', () => renderJump(jInput.value));
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault(); modal.classList.add('open'); jInput.value = ''; renderJump(''); jInput.focus();
+    } else if (e.key === 'Escape') { modal.classList.remove('open'); }
+  });
+
+  // Scroll spy for TOC
+  const sections = ['m0','m1','m2','m3','m4','m5'].map(id => document.getElementById(id));
+  window.addEventListener('scroll', () => {
+    let activeId = 'm0';
+    sections.forEach(s => { if (s.getBoundingClientRect().top <= 120) activeId = s.id; });
+    document.querySelectorAll('.toc-item').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
+    });
+  }, { passive: true });
+
+  window.addEventListener('resize', drawAllCharts);
+
+  // Init
+  renderLens();
+  renderPipeline();
+  renderChecklist();
+  drawAllCharts();
+})();
+</script>
+</body>
+</html>
